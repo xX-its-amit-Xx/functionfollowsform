@@ -80,7 +80,7 @@ essential, which no experiment informs (`DECISIONS.md` D-013, D-023, D-024).
 |  `sandboxes/ffff-proto2/` (mirror, no hidden answers) | **current**. Per-protein, residue-level hold-out. `broadbox check`: 0 hard failures |
 |  `sandboxes/ffff-proto/` (mirror) | first design, kept for comparison. Held out whole genes, which an agent beat by recall alone |
 
-Run one: `cd starter/sandboxes/ffff-proto2 && uv run broadbox check`, then `uv run broadbox serve`.
+See **`RUNNING.md`** for the five-minute path from a fresh clone to an agent running in the box.
 `starter/` itself is a clone of <https://github.com/kev489/broadbox-starter> and is not ours to version;
 only our own sandboxes are tracked. **Hidden answers (`private/`) are deliberately not in git** - they
 reach the organizers as the private archive from `broadbox pack`.

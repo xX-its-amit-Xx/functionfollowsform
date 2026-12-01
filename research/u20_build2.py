@@ -3,7 +3,8 @@
 Run from the repository root (the folder that holds `starter/`):
     cd starter && uv run --with pandas python -P ../research/u20_build2.py
 
-Source: C:/Temp/ffff/curated/guide_lfc.csv  (Hanna et al. 2021 base-editing screens, repackaged on
+Source: the curated table from data/curate_zenodo.py, passed as the first argument
+(default C:/Temp/ffff/curated/guide_lfc.csv). Hanna et al. 2021 base-editing screens, repackaged on
 Zenodo dataset 4 "4_HannaClinVarGenes2021", CC BY 4.0 -- public data only).
 
 What this writes into starter/sandboxes/ffff-proto2/private/:
@@ -14,13 +15,13 @@ What this writes into starter/sandboxes/ffff-proto2/private/:
   reference.json     the reference answer, keyed by stage name.
   HIDDEN.md          the hidden rule in words.
 """
-import json
+import json, sys
 import os
 
 import numpy as np
 import pandas as pd
 
-SRC = "C:/Temp/ffff/curated/guide_lfc.csv"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "C:/Temp/ffff/curated/guide_lfc.csv"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "starter", "sandboxes", "ffff-proto2", "private") + os.sep
 SCREENS = ["HAP1", "MELJUSO", "OVCAR8"]
