@@ -1,0 +1,6 @@
+[
+  {"variant_id": "BRCA1:p.C61G", "mechanism": "interaction_loss"},
+  {"variant_id": "GCK:p.E300K", "mechanism": "destabilisation"},
+  {"variant_id": "GCK:p.A188T", "mechanism": "gain_of_function"},
+  {"variant_id": "NUDT15:p.R139C", "mechanism": "destabilisation"}
+]

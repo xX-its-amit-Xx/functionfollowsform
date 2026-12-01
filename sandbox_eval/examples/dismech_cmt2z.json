@@ -1,0 +1,24 @@
+[
+  {
+    "id": "MONDO:0014736",
+    "name": "Charcot-Marie-Tooth disease axonal type 2Z",
+    "source_file": "Charcot_Marie_Tooth_Disease_Axonal_Type_2Z.yaml",
+    "inheritance": ["autosomal dominant"],
+    "pathophysiology": [
+      {
+        "name": "MORC2 p.Arg252Trp hyperactivates HUSH-mediated repression in neuronal cells, a gain of function",
+        "genes": ["MORC2"],
+        "variants": [{"hgvs_p": "p.Arg252Trp"}],
+        "clinical_significance": "pathogenic",
+        "biological_processes": [{"label": "heterochromatin silencing"}],
+        "evidence": [{"reference": "PMID:26497905"}]
+      },
+      {
+        "name": "MORC2 ATPase module variants disrupt chromatin remodelling activity",
+        "genes": ["MORC2"],
+        "biological_processes": [{"label": "ATPase activity"}],
+        "evidence": [{"reference": "PMID:26497905"}]
+      }
+    ]
+  }
+]
