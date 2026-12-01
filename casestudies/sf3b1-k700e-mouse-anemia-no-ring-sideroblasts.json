@@ -1,0 +1,22 @@
+{
+ "id": "sf3b1-k700e-mouse-anemia-no-ring-sideroblasts",
+ "gene": "SF3B1",
+ "variant": "K700E (hematopoietic knock-in, mouse)",
+ "title": "Sf3b1-K700E knock-in mice copy the splicing defect but not the ring sideroblasts",
+ "system": "Hematopoietic-specific Sf3b1 K700E/+ knock-in mice; RNA-seq splicing analysis",
+ "observation": "Sf3b1 K700E/+ animals had impaired erythropoiesis, progressive anemia without ringed sideroblasts, and reduced stem cell numbers and repopulating fitness. Aberrant splicing used cryptic 3' splice and branchpoint sites as in human, but there was little overlap between mis-spliced mRNAs in mouse versus human, and orthologues of ring-sideroblast genes (Abcb7, Tmem14c) were not mis-spliced.",
+ "expected": "Same mutation, same cryptic-site mechanism, yet different target transcripts and phenotype across species.",
+ "explanation_status": "partly",
+ "evidence_tier": "T2",
+ "mechanism_class": "gain of altered splicing specificity (neomorph)",
+ "mechanism": "The mutation shifts which 3' splice and branch sites the spliceosome picks; which genes are hit depends on species-specific sequences. The authors suggest anemia may result from globally disrupted splicing.",
+ "difficulty_proposed": "hard",
+ "caveats": "Abstract only read; mouse, not human cells.",
+ "source": {
+  "id": "27604819",
+  "title": "Hemopoietic-specific Sf3b1-K700E knock-in mice display the splicing defect seen in human MDS but develop anemia without ring sideroblasts (Mupo 2017, Leukemia, doi 10.1038/leu.2016.251)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5336192/",
+  "read": "ABSTRACT"
+ },
+ "date": "2026-12-01"
+}

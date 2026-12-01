@@ -1,0 +1,18 @@
+# STATE (2026-12-01)
+- Project: hackathon sandbox, "function follows form": which mutations kill cells (base editing + literature).
+- Exists: `brief-2026-12-01.md` (saved meeting notes), `SANDBOX_SPEC.md` (draft six-question eval spec, Dry track, stage 1).
+- Not yet: code (oracle, baseline agents, validation tests), Google Doc, ClinVar overlap check, Slack post.
+- Deadline: eval sandbox (Doc + code) due 6 PM 2026-12-01. AI scientist agent due tomorrow.
+- Pushed vs local: nothing committed yet.
+- Open decisions for Amit: feedback option (default B), lethality threshold, query budget (see SANDBOX_SPEC.md).
+- Data access needed: BE3D supplement, Broad proprietary set (path, not in repo).
+- Starter repo cloned to `starter/` (github.com/kev489/broadbox-starter; gitignored). Read starter/AGENTS.md; build the sandbox in starter/sandboxes/.
+- Dashboard: https://ffff-dev-dashboard.ashenoy000.workers.dev (public). Update: put eval run JSONs in `runs/`, edit `dashboard/tasks.json`, run `python dashboard/build_status.py` then `cd dashboard && npx wrangler deploy`.
+- Plan: see PLAN.md (6 phases). Phase 1 research swarm running (3 agents). Closest example for the box: starter/examples/recorded-measurements (replay oracle).
+- Research done: u1,u2,u3,u4,u6 (research/*.json). Running: u5 gap-fill, u7 alignment, u8 spatial. Decisions: DECISIONS.md D-001..D-005. Need from Amit: 283-gene list / BE3D data path.
+- 2026-12-01: u7 tags s1,s7,s8,s9 downgraded to SUMMARY (summarising fetcher). Quotes from them must be removed or marked paraphrase before publishing.
+- u1-u9 research done (research/*.json). u9: BE3D smooths only screened genes. Waiting on Amit: gene list / BE3D data, page go-ahead, decisions D-009 open items.
+- 2026-12-01: dashboard live with Case studies/Glossary/charts. 47 genes = Zenodo dataset 4 (genes47.csv; paper list unverified, paper = Hanna 2021, Cell 403 NOT-OPENED). Running: u11 box skeleton (fake data), u12 curation of Zenodo ds4, u13 case mining group A. Next: swap real public data into skeleton -> prototype box -> baselines. HANDOFF-case-walkthrough.md for a separate walk-through session.
+- 2026-12-01: u15 could not resolve screen conditions (all unknown). Need paper supplement from Amit. u11 box skeleton passes check; stage 3 labels failed E3 (u17 investigating). Case studies: 29 logged (18 abstract-only). Running: u16 prototype box, u17 stage-3 design.
+- 2026-12-01: PROTOTYPE BOX ready: starter/sandboxes/ffff-proto (check: 0 hard failures). Baselines in runs/ and on dashboard. Run: cd there; uv run broadbox serve. Not yet run with an LLM agent. Open: no scripted reference strategy; describe.txt ~260 KB; screen conditions unknown (u15); 1 held-out set only.
+- 2026-12-01: u20 SECOND BOX ready: starter/sandboxes/ffff-proto2 (per protein, residue-level hold-out, D-013 + D-017; check: 0 hard failures, "Ready for review"). Build: `cd starter && uv run --with pandas python -P ../research/u20_build2.py`. Targets HNRNPU/KPNB1/SF3B1; all 3,467 rows of all 39 genes in private/lfc.csv; 96 held-out changes in 3 sets; stage 1 = binary fatal label scored by MCC (cut LFC < -0.8547, the control 5th percentile), stage 2 = LFC Spearman per protein, stage 3 = reviewed text; budget 60. Five scripted strategies in strategies/plays.py. Scores in runs/u20-*.json. **Acceptance test is a tie, not a pass: reference (60 experiments) mean MCC 0.316 vs no-experiment stop-gain shortcut 0.351, inside the declared ties_within 0.05; reference wins clearly only on HNRNPU (0.67 vs 0.44) and on mean Spearman (0.327 vs 0.300).** Why, with numbers: research/u20-proto2.md. ffff-proto untouched. Open for Amit: check flag D5 (shortcut gets more than half of what experimenting adds) needs his note.

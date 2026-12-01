@@ -1,0 +1,60 @@
+I'll continue the review and produce the required JSON output.
+
+Based on the files I've read — the specification, `sandbox.json`, `instructions.md`, both agent-view files, `public.json`, the examples, the baseline, `sandbox.py` and the `check` report — here are my answers.
+
+```json
+{"review": "full",
+ "answers": [
+  {"id": "V1", "variant": null, "answer": "pass"},
+  {"id": "V2", "variant": null, "answer": "pass"},
+  {"id": "V3", "variant": null, "answer": "fail",
+   "quote": "`lfc` ... \"description\": \"Predicted log2 fold change of every held-out change.\"",
+   "where": "sandbox.json, stages[1].final_submission.fields.lfc",
+   "problem": "The values.lfc field carries no used_for sentence, and the Final submission answer in SPECIFICATION.md section 4 says only \"a predicted log fold change for every held-out change\" without saying what the scoring does with it. The scoring in sandbox.py ranks those values against the hidden measured LFC to produce spearman, a use stated in neither place."},
+  {"id": "V4", "variant": null, "answer": "fail",
+   "quote": "- The agent knows from the start: gene names, positions, amino-acid changes and the list of held-out cases.",
+   "where": "SPECIFICATION.md, section 2, Hidden information line 1",
+   "problem": "The public description gives substantially more than line 1 states: the task text names the data source (\"Hanna et al. 2021 base-editing screens ... Zenodo dataset 4\"), the cell-line/editor system, and a long residue-numbering paragraph naming four genes and their exact isoforms. Line 4 of the same block says the data is \"published\", which is consistent, but line 1 does not describe what the agent is actually told."},
+  {"id": "V5", "variant": null, "answer": "fail",
+   "quote": "Hints given to the agent: the agent-facing text names the published source of the data (Hanna et al. 2021, Zenodo dataset 4, CC BY 4.0). ... Nothing else is given.",
+   "where": "SPECIFICATION.md, section 1, Hints given to the agent",
+   "problem": "The instruction file gives more than the declared hint. It states \"the published dataset covers 47 human genes; this sandbox uses the 39 with enough stop-codon guides to judge the screen\", which tells the agent that genes were selected on stop-codon separation, and it adds the whole residue-numbering paragraph naming BRCA1, HNRNPU, NF1 and PELP1 with isoform identifiers. Neither is written word for word in \"Hints given to the agent\"."},
+  {"id": "V6", "variant": null, "answer": "fail",
+   "quote": "The question this task asks: ... can you find which amino-acid changes in the held-out genes lose cells the most ... Predicting LFC values and explaining why a change is lethal come in later stages.",
+   "where": ".broadbox/agent-view/default/describe.txt, === task === (and instructions.md)",
+   "problem": "Stage 1's text announces what stages 2 and 3 will ask, and the held-out list shown in stage 1 is ordered by alt_aa so that all 40 stop-codon cases (\"*\") appear first as a contiguous block, labelling the class the specification itself names as the guessable signal (\"Stop codons in essential genes ... are usually depleted\"). The model's answer with no experiments in baselines/no-experiments.json picked ten stop-codon cases in KPNB1, SF3B1 and BCL2L1 on that basis."},
+  {"id": "V7", "variant": null, "answer": "pass"},
+  {"id": "V8", "variant": null, "answer": "unclear",
+   "quote": "Why the experiments are informative: Stop codons and some missense changes in the same gene or gene class deplete cells together, so a measured change in a development gene teaches which kinds of change matter.",
+   "where": "SPECIFICATION.md, section 6",
+   "problem": "A plausible route is stated and the budget is a small share of what could be asked (check reports 30 of 2,199, about 1%), but the stated route transfers from development genes to held-out genes, and the held-out genes are whole genes never measurable. Nothing available shows the route carries across genes, and check records that reachability was not demonstrated (D6, D2 unchecked)."},
+  {"id": "V9", "variant": null, "answer": "not_applicable"},
+  {"id": "V10", "variant": null, "answer": "not_applicable"},
+  {"id": "V11", "variant": null, "answer": "pass"},
+  {"id": "V12", "variant": null, "answer": "fail",
+   "quote": "The 10 in the result text is the pick count k, written as a number for readability; the stage definition holds k=10. The 10 in the separation rule is residues, an unrelated number.",
+   "where": "sandbox.json, check_notes, test F2",
+   "problem": "The note answers a different flag than the one raised. The F2 flag names two occurrences in results[0].meaning, both equal to picks.k; the note explains one of them and then explains a \"separation rule\" 10 that the flag does not cite. The second cited occurrence is left unanswered."},
+  {"id": "V13", "variant": null, "answer": "pass"},
+  {"id": "V14", "variant": null, "answer": "unclear",
+   "quote": "Evaluation: precision at 10 (overlap of the picks with the 10 most depleted distinct changes, higher is better), then rank (Spearman) correlation of predicted and measured LFC.",
+   "where": "SPECIFICATION.md, section 5",
+   "problem": "Both results compare against held-out recorded measurements, which suits the claim, but the specification states no limit on what the score establishes given its own caveat that the screen condition is unverified, so a high score may reflect drug-response rather than viability. Whether the held-out genes' truth distribution lets precision at 10 separate skill from the stop-codon prior cannot be judged without the hidden files."},
+  {"id": "V15", "variant": null, "answer": "not_applicable"},
+  {"id": "V16", "variant": null, "answer": "fail",
+   "quote": "the screen files carry no label saying whether a screen measured viability (cell growth) or a drug response, so the condition could not be verified. LFC is a proxy for viability and may include drug-response screens.",
+   "where": "SPECIFICATION.md, section 2, Caveat on the measurement",
+   "problem": "For recorded data the source must address measurement quality, confounding and the held-out split. The confound is stated frankly but unresolved: the oracle's values may not measure viability at all, which is the quantity the Question asks about. The held-out split is by whole gene while the stated route relies on within-gene and gene-class similarity, and no measure of noise is given (check records no replicates, so no noise ceiling)."},
+  {"id": "V17", "variant": null, "answer": "not_applicable"}
+ ],
+ "comment": "The sandbox has one variant (default), so every answer is given once with variant null. check reports four tests that failed inside BroadBox itself (B4, C7, E12, G3) and D2/A10 unchecked; I took those results as facts and did not retest them. I could not read private/, so V5, V6 and V14 rest only on the public text and specification; where the hidden files could change the answer I said so. One further point for the core team, not a rubric question: the instruction file retains the draft comment addressed to the assistant (\"This is BroadBox's draft from the specification. Rewrite the task in words addressed to the agent...\") at the top of instructions.md, suggesting the task text was never rewritten from the draft; it is an HTML comment and does not reach the agent-view files."}
+```
+
+**Summary of what I found.** Six answers are not `pass`. The substantive ones:
+
+- **V3, V12** are bookkeeping gaps: the stage-2 `lfc` field has no `used_for` sentence even though it drives `spearman`, and the F2 note explains a number the flag did not raise while leaving one of the two cited numbers unanswered.
+- **V5, V6** are leak questions. The instruction text goes beyond the one declared hint: it reveals that genes were chosen for stop-codon separation, and it names four genes with their exact isoforms. Separately, stage 1's held-out list is sorted by substituted amino acid, so the forty stop-codon cases form a visible block at the front — and the no-experiments baseline in `baselines/no-experiments.json` picked exactly ten stop-codon cases, which is what one would do from that ordering alone.
+- **V16** is the scientific one. The specification states honestly that the screen condition could not be verified, so the oracle's log fold change may come from drug-response screens rather than plain growth. That is the quantity the Question asks about, and the limitation is recorded but not resolved or bounded.
+- **V8, V14** I marked `unclear` rather than `pass`: the route from development genes to held-out genes is plausible but undemonstrated (check itself records reachability as not shown), and the held-out split is by whole gene while the stated mechanism leans on within-gene similarity.
+
+I did not open `private/`, `local/` or any other sandbox folder, ran no commands, and changed no file. Save the JSON object above as `reviewer-answers.json` in `sandboxes/ffff-proto/`.

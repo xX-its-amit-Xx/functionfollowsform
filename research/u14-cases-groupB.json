@@ -1,0 +1,337 @@
+{
+ "unit": "u14 case studies, gene group B (signalling, repair, trafficking, metabolism)",
+ "depth1": "12 cases logged across NF2, TFRC, STEAP3, CUL3, KRAS, NRAS, BRCA2, MED12, ERBB2, HPRT1, NF1, NUDT5, PEX6; one PART read (NF2), the rest ABSTRACT only.",
+ "depth2": "Variants that change cell fitness or drug response mostly act by one of a few routes: losing a partner interaction or location (NF2, TFRC), changing catalysis (KRAS G13D), converging on one altered protein through splicing (CUL3), bypassing a drug by re-lighting the pathway (KRAS/NRAS/BRAF, ERBB2 L755S, MED12, NF1), or removing a drug-activating enzyme (HPRT1). Surprises are where the tissue or drug context changes the sign of the effect (TFRC, PEX6, MED12).",
+ "sources": [
+  {
+   "id": "25026211",
+   "title": "Merlin/NF2 loss-driven tumorigenesis linked to CRL4(DCAF1)-mediated inhibition of the hippo pathway kinases Lats1 and 2 in the nucleus",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1016/j.ccr.2014.05.001 / PMID 25026211 / PMC4126592",
+   "url": "https://doi.org/10.1016/j.ccr.2014.05.001",
+   "read": "PART"
+  },
+  {
+   "id": "26642240",
+   "title": "A missense mutation in TFRC, encoding transferrin receptor 1, causes combined immunodeficiency",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1038/ng.3465 / PMID 26642240 / PMC4696875",
+   "url": "https://doi.org/10.1038/ng.3465",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "22266938",
+   "title": "Mutations in kelch-like 3 and cullin 3 cause hypertension and electrolyte abnormalities",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1038/nature10814 / PMID 22266938 / PMC3278668",
+   "url": "https://doi.org/10.1038/nature10814",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "26037647",
+   "title": "Biochemical and Structural Analysis of Common Cancer-Associated KRAS Mutations",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1158/1541-7786.MCR-15-0203 / PMID 26037647",
+   "url": "https://doi.org/10.1158/1541-7786.MCR-15-0203",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "34759319",
+   "title": "Diverse alterations associated with resistance to KRAS(G12C) inhibition",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1038/s41586-021-04065-2 / PMID 34759319 / PMC8887821",
+   "url": "https://doi.org/10.1038/s41586-021-04065-2",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "33609447",
+   "title": "Strong functional data for pathogenicity or neutrality classify BRCA2 DNA-binding-domain variants of uncertain significance",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1016/j.ajhg.2021.02.005 / PMID 33609447 / PMC8008494",
+   "url": "https://doi.org/10.1016/j.ajhg.2021.02.005",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "23178117",
+   "title": "MED12 controls the response to multiple cancer drugs through regulation of TGF-beta receptor signaling",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1016/j.cell.2012.10.035 / PMID 23178117 / PMC3672971",
+   "url": "https://doi.org/10.1016/j.cell.2012.10.035",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "28487443",
+   "title": "HER2 Reactivation through Acquisition of the HER2 L755S Mutation as a Mechanism of Acquired Resistance to HER2-targeted Therapy in HER2+ Breast Cancer",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1158/1078-0432.CCR-16-2191 / PMID 28487443 / PMC5762201",
+   "url": "https://doi.org/10.1158/1078-0432.CCR-16-2191",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "24929529",
+   "title": "DNA sequencing and CRISPR-Cas9 gene editing for target validation in mammalian cells",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1038/nchembio.1550 / PMID 24929529",
+   "url": "https://doi.org/10.1038/nchembio.1550",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "24336571",
+   "title": "Genome-scale CRISPR-Cas9 knockout screening in human cells",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1126/science.1247005 / PMID 24336571 / PMC4089965",
+   "url": "https://doi.org/10.1126/science.1247005",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "36543120",
+   "title": "The ADP-ribose hydrolase NUDT5 is important for DNA repair",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1016/j.celrep.2022.111866 / PMID 36543120",
+   "url": "https://doi.org/10.1016/j.celrep.2022.111866",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "33417209",
+   "title": "Heimler Syndrome",
+   "authors": "see PubMed",
+   "year": null,
+   "doi_or_pmid": "10.1007/978-3-030-60204-8_7 / PMID 33417209",
+   "url": "https://doi.org/10.1007/978-3-030-60204-8_7",
+   "read": "ABSTRACT"
+  }
+ ],
+ "nodes": [
+  {
+   "claim": "NF2 (Merlin) missense mutants fail to enter the nucleus or bind DCAF1, and lose control of YAP.",
+   "why": "mislocalisation / loss of partner binding (separation of a nuclear function from a membrane one)",
+   "source": "25026211",
+   "read": "PART",
+   "confidence": "med",
+   "children": [
+    {
+     "claim": "In the full text read here, a panel of patient-derived Merlin missense mutants that cannot combine with the ubiquitin ligase CRL4-DCAF1 (because they stay out of the nucleus or cannot bind DCAF1) all showed a severely reduced ability to inhibit YAP activation and cell proliferation. Paper conclusion: Merlin loss drives tumours by freeing CRL4-DCAF1 to inactivate the Lats1/2 kinases in the nucleus.",
+     "why": "A missense change in a tumour suppressor could act through destabilisation; here two distinct routes (mislocalisation vs. lost partner binding) give the same loss of function.",
+     "source": "25026211",
+     "read": "PART",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "TFRC Y20H breaks the receptor's internalization motif yet cells and erythroid lineage survive; STEAP3 may rescue.",
+   "why": "trafficking defect (endocytosis signal lost); tissue-specific compensation by a partner (STEAP3, proposed)",
+   "source": "26642240",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: the Y20H substitution disrupts the TfR1 internalization motif, so the receptor is not endocytosed and piles up on the cell surface; T and B cells are impaired (rescued by iron citrate), and mice recapitulate this. Despite TfR1 being critical for red cells, patients had only mild anemia. Authors report STEAP3 associates with TfR1 and partially rescues transferrin uptake in patient fibroblasts, suggesting an accessory internalization signal in erythroblasts.",
+     "why": "A mutation in the iron-uptake receptor should kill red-cell precursors; instead the effect is lymphocyte-specific.",
+     "source": "26642240",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Diverse CUL3 mutations all cause skipping of exon 9, an in-frame deletion, and dominant hypertension.",
+   "why": "splicing: many different edits converge on one in-frame exon-skipped protein (dominant-negative or loss of function proposed)",
+   "source": "22266938",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: CUL3 mutations are dominant and mostly de novo; the diverse mutations all result in skipping of exon 9, producing an in-frame deletion. Together with dominant KLHL3 mutations they phenocopy recessive KLHL3 loss, suggesting failed ubiquitination of KLHL3 substrates; thiazide diuretics reverse the disease.",
+     "why": "Different mutations normally give different effects; here many converge on one protein product.",
+     "source": "22266938",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "KRAS G13D exchanges nucleotide much faster than other common mutants, explained by active-site electrostatics.",
+   "why": "altered catalytic/exchange chemistry (charge change in the nucleotide pocket)",
+   "source": "26037647",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: of the common KRAS mutants, G13D shows rapid nucleotide exchange kinetics; this is attributed to changes in the electrostatic charge distribution of the active site seen by X-ray crystallography. High-resolution GDP-bound structures are given for G12V, G12R and Q61L. Biochemical differences are suggested to mark tumours that signal preferentially through RAF.",
+     "why": "All oncogenic KRAS mutants are expected to behave as one class (GTPase-dead).",
+     "source": "26037647",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Resistance to sotorasib (KRAS G12C inhibitor) arises from extra RAS/BRAF mutations in the same cells.",
+   "why": "pathway bypass: a second activating mutation downstream or in a paralog re-lights ERK signalling",
+   "source": "34759319",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: treatment-emergent alterations included low-allele-frequency hotspot mutations in KRAS (G12V or G13D), NRAS (Q61K or G13R), MRAS and BRAF. Single-cell sequencing placed secondary RAS/BRAF mutations in the same cells as KRAS G12C, where they bypassed inhibition without affecting target inactivation.",
+     "why": "Resistance to a covalent inhibitor is usually expected from changes at the drug-binding site.",
+     "source": "34759319",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Of 252 BRCA2 DNA-binding-domain missense variants of uncertain significance, 90 lost homology-directed repair.",
+   "why": "loss of repair function (mechanism per residue not given in abstract)",
+   "source": "33609447",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: 90 variants were non-functional and 162 functional in the HDR assay; applying the data reclassified 132 of 154 previously uncertain variants as likely pathogenic/pathogenic (39) or likely benign/benign (93). An earlier paper from the same assay family (139 variants) reported that sequence-based Align-GVGD over-predicted pathogenic variants relative to the assay (not read beyond abstract).",
+     "why": "Conservation-based predictors should rank damaging variants well.",
+     "source": "33609447",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Losing MED12 makes cancer cells resistant to ALK, EGFR, MEK and BRAF inhibitors through TGF-beta receptor 2.",
+   "why": "moonlighting cytoplasmic function: direct binding and restraint of a receptor",
+   "source": "23178117",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: MED12 is partly cytoplasmic where it negatively regulates TGF-beta receptor 2 by physical interaction; suppressing MED12 activates TGF-beta signalling, which is necessary and sufficient for resistance, drives MEK/ERK, and gives an EMT-like phenotype. A TGF-beta receptor inhibitor restores drug response.",
+     "why": "A transcription-complex subunit (Mediator) would be expected to act in the nucleus on gene expression.",
+     "source": "23178117",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "HER2 (ERBB2) L755S acquired under lapatinib treatment confers resistance; irreversible inhibitors still work.",
+   "why": "kinase-domain change reduces reversible-inhibitor binding / reactivates HER signalling",
+   "source": "28487443",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: L755S was the only common somatic mutation gained in two independently derived lapatinib-resistant lines; ectopic L755S gave lapatinib resistance in three parental lines, mutant-specific siRNA reversed it, and afatinib and neratinib (irreversible inhibitors) still inhibited growth and AKT/MAPK signalling. A second paper (Li 2019, abstract only) reports L755S hyperactivates MAPK and PI3K/AKT/mTOR.",
+     "why": "An activating kinase mutation would be expected to increase sensitivity or have no drug effect.",
+     "source": "28487443",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Disrupting HPRT1 makes HCT116 cells resistant to 6-thioguanine, a clean loss-of-function drug marker.",
+   "why": "prodrug activation lost: HPRT1 converts 6-thioguanine to a toxic nucleotide",
+   "source": "24929529",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: sequencing of drug-resistant clones followed by Cas9 editing showed that disrupting a functional HPRT1 allele confers resistance to 6-thioguanine (the same paper shows ERCC3 point mutations conferring resistance to triptolide).",
+     "why": "Loss of an enzyme is normally harmful; here it is protective because the drug needs the enzyme.",
+     "source": "24929529",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "A genome-wide CRISPR knockout screen found NF1, NF2, CUL3, MED12 (and others) loss gives vemurafenib resistance in melanoma cells.",
+   "why": "not given in abstract (candidates: de-repressed RAS signalling for NF1; others unclear)",
+   "source": "24336571",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: top-ranked genes for loss-mediated resistance to the RAF inhibitor vemurafenib included previously validated NF1 and MED12 plus novel NF2, CUL3, TADA2B and TADA1, with high agreement between independent guides.",
+     "why": "Knockouts of these genes might be expected to be neutral in a BRAF-driven line.",
+     "source": "24336571",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "NUDT5 loss lowers cellular ATP and impairs RAD51 recruitment and homologous recombination.",
+   "why": "energy supply to repair (ATP) rather than signalling; exact route unproven ('may be important')",
+   "source": "36543120",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract: NUDT5 is recruited to damage sites through PARG; its loss reduces basal ATP, worsens the ATP drop during repair, impairs RAD51 recruitment and homologous recombination, and does not regulate PARP or PARG activity.",
+     "why": "A metabolic nudix hydrolase would not be expected to be needed for DNA repair.",
+     "source": "36543120",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Biallelic PEX6 (or PEX1) variants can give mild Heimler syndrome instead of lethal peroxisome biogenesis disorder.",
+   "why": "partial loss of function (hypomorph) proposed; not stated in abstract",
+   "source": "33417209",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "Per the abstract of a review chapter: Heimler syndrome (hearing loss, retinal dystrophy, enamel defects) is due to PEX1 or PEX6 biallelic pathogenic variants and is one of the less severe peroxisome biogenesis disorders.",
+     "why": "Loss of a peroxisome assembly gene normally causes severe Zellweger-spectrum disease.",
+     "source": "33417209",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  }
+ ],
+ "terms": [],
+ "excerpts": [
+  {
+   "quote": "all of them exhibit a severely reduced capacity to inhibit activation of YAP and cell proliferation",
+   "where": "Results, patient-derived missense mutants of Merlin",
+   "source": "25026211",
+   "read": "PART",
+   "note": "the loss-of-function claim for NF2 missense panel"
+  }
+ ],
+ "figure_data": [],
+ "unknowns": [
+  "PIK3CA, YAP1, FOXA2, SOX10, PAX8, ARNT, RNH1, SLC25A28, CD33, CD81, ICAM1, FBXO42, PELP1, PEX10, NFE2L2, HRAS, BRCA1 not covered; searches for PIK3CA/NFE2L2 variant papers returned nothing usable.",
+  "Terms list not filled; only 1 excerpt; 11 of 12 cases are ABSTRACT-only."
+ ],
+ "generalises": "A variant's effect depends on what the cell needs the protein for; the same loss can be lethal, protective, or neutral depending on drug, tissue or compensating partners."
+}

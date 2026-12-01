@@ -1,0 +1,34 @@
+{
+ "id": "u20-neighbour-scan",
+ "time": "2026-12-01T20:48:25",
+ "agent": "scripted:plays.neighbour_scan",
+ "precision_at_10": 0.5738,
+ "spearman": 0.3267,
+ "random_baseline": 0.0,
+ "oracle_calls": 60,
+ "notes": "Reference strategy: spends all 60 experiments (20 per target protein). Per protein it first measures stop codons and amino-acid swaps spread along the sequence, to learn that protein's own fatal rate by change type, then measures changes within 12 residues of the held-out ones; each held-out change is scored by its measured neighbours' fatal fraction shrunk towards its own change type's rate. Sequence proxy for BE3D's 6-angstrom neighbour averaging.",
+ "mean_mcc": 0.316124,
+ "mcc_per_protein": {
+  "HNRNPU": 0.666667,
+  "KPNB1": 0.0489116,
+  "SF3B1": 0.232793
+ },
+ "precision_per_protein": {
+  "HNRNPU": 0.75,
+  "KPNB1": 0.4,
+  "SF3B1": 0.571429
+ },
+ "recall_per_protein": {
+  "HNRNPU": 0.75,
+  "KPNB1": 0.363636,
+  "SF3B1": 0.333333
+ },
+ "spearman_per_protein": {
+  "HNRNPU": 0.612998,
+  "KPNB1": 0.159468,
+  "SF3B1": 0.207493
+ },
+ "mean_recall": 0.4823,
+ "box": "ffff-proto2",
+ "metric_note": "Headline is mean_mcc (D-017). `precision_at_10` holds the mean precision over the three proteins, because stage 1 is no longer a top-10 selection; `random_baseline` is 0.0, the MCC of any constant answer (BroadBox's 95th-percentile bar is 0.20)."
+}

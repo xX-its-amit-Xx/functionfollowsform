@@ -1,0 +1,87 @@
+{
+ "id": "tfrc-y20h-endocytosis-motif-immunodeficiency",
+ "gene": "TFRC",
+ "variant": "Y20H (c.58T>C, NM_003234.2; UniProt P02786 numbering). Neighbours T21I and R22Q/R22W in the same motif ARE in our screen; Y20 itself is not.",
+ "title": "TFRC Y20H: one aromatic ring in a four-residue address label decides whether a receptor is pulled into the cell (full chain, 7 steps, with STEAP3 as the rescue)",
+ "system": "Two consanguineous families (Kuwait n=34 genotyped, Saudi Arabia n=4); patient T cells, B cells, Epstein-Barr-virus-transformed B cells, skin fibroblasts, bone-marrow erythroid precursors; Tfrc Y20H/Y20H knock-in mice; HEK293T co-transfection",
+ "observation": "Homozygous TFRC p.Tyr20His causes combined immunodeficiency with normal lymphocyte NUMBERS but failed proliferation and failed antibody class switching. Transferrin receptor 1 (TfR1) protein accumulates on the cell surface (13-fold on T cells, 7-fold on B cells, 6-fold on fibroblasts) because it is never internalised. Adding iron citrate, which delivers iron without needing the receptor, corrects the lymphocyte defects. Despite TfR1 being essential for red-cell development, anaemia is only mild: STEAP3, which carries a similar motif, co-immunoprecipitates with TfR1 and partially rescues transferrin uptake.",
+ "expected": "A receptor mutation would be expected to lower the receptor's surface level or its ligand binding. Here binding and synthesis are fine and surface level goes UP: the broken step is removal from the surface.",
+ "explanation_status": "explained",
+ "evidence_tier": "T2",
+ "mechanism_class": "lost trafficking signal (failed endocytosis), causing functional iron starvation",
+ "difficulty_proposed": "easy",
+ "overlap": 4,
+ "overlap_lines": [
+  "T2 patient cells: internalisation assay, transferrin-uptake imaging, lentiviral wild-type vs Y20H rescue in patient fibroblasts, iron-citrate correction of proliferation and class switching",
+  "T2 Tfrc Y20H/Y20H knock-in mouse reproducing the immune phenotype, with iron-citrate correction",
+  "T3 co-immunoprecipitation of TfR1 with STEAP3 and with the internalisation-dead STEAP3 Y288H in HEK293T cells",
+  "T1 human genetics: segregation in 34 family members, absent from variant databases and 731 genotyped controls, Y20 conserved in 81 non-human vertebrates; a shared 3.3 Mb homozygous haplotype links the two unrelated families"
+ ],
+ "source": {
+  "id": "26642240",
+  "title": "A missense mutation in TFRC, encoding transferrin receptor 1, causes combined immunodeficiency (Jabara HH et al., Nat Genet 2016)",
+  "url": "https://doi.org/10.1038/ng.3465",
+  "read": "FULL"
+ },
+ "chain": [
+  {
+   "step": "1. A cell cannot take up bare iron, so it imports iron bound to a carrier protein, via a receptor.",
+   "what_happens": "Free ferric iron (Fe3+) is almost insoluble at blood pH and is dangerous loose in a cell, because it drives Fenton chemistry that turns hydrogen peroxide into hydroxyl radicals. So iron travels bound to transferrin, a blood protein that grips two Fe3+ ions. Transferrin receptor 1 (TfR1, the product of TFRC) is the cell-surface protein that catches loaded transferrin.",
+   "evidence": "Background in the paper, cited to earlier work (refs 5-7).",
+   "tier": "T3",
+   "quote": "Circulating apotransferrin binds two Fe3+ ions to form holotransferrin, which binds to TfR1[5]. [Introduction/Results]",
+   "note": "The chemistry of why iron must be carried is standard biochemistry, not from this paper."
+  },
+  {
+   "step": "2. Catching transferrin is not enough: the receptor must be dragged inside, and the instruction to do that is a four-residue label on its inner tail.",
+   "what_happens": "The receptor's cytoplasmic tail carries the sequence 20-Tyr-Thr-Arg-Phe-23 (YTRF). This is a YXXF motif: an aromatic tyrosine, two spacer residues, then a bulky hydrophobic residue. The clathrin adaptor complex AP-2 has a pocket shaped to accept exactly that pattern: the tyrosine ring and the phenylalanine ring each drop into a greasy slot, and the binding recruits clathrin, which polymerises into a cage and pinches a vesicle inward. The motif is literally an address label read by the machinery that makes vesicles.",
+   "evidence": "Established motif biology cited by the authors (refs 4, 6, 15); the paper's Fig. 2b places Y20H inside the motif.",
+   "tier": "T3",
+   "quote": "The resulting p.Tyr20His (Y20H, NP_003225.2) substitution disrupts the TfR1 intracellular internalization motif[4] (Fig. 2b), and the p.Y20 residue is perfectly conserved in 81 non-human vertebrate species surveyed (Supplementary Fig. 2). [Results]"
+  },
+  {
+   "step": "3. Tyrosine to histidine removes the required aromatic ring's character: similar size, wrong chemistry.",
+   "what_happens": "This is the sharpest point of the case, and it is why the substitution matters more than the position. Tyrosine's side chain is a six-carbon benzene ring with a hydroxyl; histidine's is a five-membered imidazole ring with two nitrogens. Both are 'ring-shaped' and close in volume, so a size-based or a crude chemistry-based predictor may well call this conservative. But imidazole is polar and ionisable (its pKa is near 6, so it is part-protonated at cell pH), while the AP-2 pocket wants a flat, uncharged, greasy phenol ring. A charge-bearing ring will not sit in a hydrophobic slot. The reason the authors could be confident is conservation: Y20 is identical in 81 vertebrate species, and endocytosis requires an aromatic residue at that position.",
+   "evidence": "Conservation across 81 species; the cited requirement for an aromatic residue at this position (ref 6).",
+   "tier": "T3",
+   "quote": "The TfR1-holotransferrin complex is internalized by receptor-mediated endocytosis, which requires an aromatic residue at the p.Y20 position mutated in the patients[6]. [Results]",
+   "note": "The AP-2 pocket chemistry in the 'what_happens' field is my own explanation of established motif biology, not a claim from this paper."
+  },
+  {
+   "step": "4. With the label unreadable, the receptor stays on the surface and piles up, and the cell reads its own iron shortage as a reason to make more of it.",
+   "what_happens": "Two things stack. Uninternalised receptor accumulates on the membrane. Separately, when iron is low, iron regulatory proteins bind the 3' untranslated region of TFRC messenger RNA and protect it from degradation, so more receptor is made. The cell therefore looks receptor-rich and is iron-poor at the same time: a broken delivery van, ordered in bulk.",
+   "evidence": "TFRC mRNA and TfR1 protein both higher in patient blood cells; surface TfR1 13-fold higher on T cells, 7-fold on B cells, 6-fold on fibroblasts; soluble TfR1 raised in serum; antibody cross-linking collapsed surface TfR1 on control but not patient cells; labelled-transferrin uptake was corrected by lentiviral wild-type TfR1 but not by Y20H.",
+   "tier": "T2",
+   "quote": "Crosslinking of TfR1 dramatically decreased its surface expression on control but not patient cells, demonstrating that the p.Tyr20His mutation impairs TfR1 internalization (Fig. 2f and Supplementary Fig. 3b). [Results]"
+  },
+  {
+   "step": "5. Iron starvation stops lymphocytes dividing, and the proof is that bypassing the receptor fixes it.",
+   "what_happens": "Dividing cells need iron for ribonucleotide reductase, the enzyme that makes the deoxyribonucleotides for new DNA, and for the iron-sulphur clusters and haem of the respiratory chain. A resting lymphocyte barely needs the receptor (control resting cells show almost none on the surface); a lymphocyte asked to proliferate and class-switch needs a great deal of iron quickly. So the defect appears only on demand, which is exactly the clinical picture: normal cell NUMBERS, failed FUNCTION.",
+   "evidence": "Patient blood cells proliferated poorly to PHA, anti-CD3, and PMA plus ionomycin, and the failure was not rescued by anti-CD28 or interleukin-2 and was not caused by apoptosis. Iron citrate, which supersaturates transferrin so free iron enters independently of TfR1, corrected proliferation, IgE secretion and the mature switch transcript. The knock-in mouse showed the same defect and the same iron rescue.",
+   "tier": "T2",
+   "quote": "Addition of iron citrate, which supersaturates transferrin so that excess free iron is internalized independently of TfR1, corrected the patients' lymphocyte proliferation, IgE secretion, and I\u03bc-C\u03b5 transcript expression (Fig. 3). This observation demonstrates that insufficient iron uptake is the cause of the defective T and B cell activation underlying the patients' CID. [Results]",
+   "note": "This is the cleanest step in the chain: an orthogonal route in, and the phenotype goes away. That is what separates a cause from a correlate."
+  },
+  {
+   "step": "6. The disease is immune, not anaemic, because red-cell precursors have a second way to pull the receptor in - and that partner is STEAP3, also one of our 47 genes.",
+   "what_happens": "Knocking TFRC out entirely kills mouse embryos, because red-cell development needs it most; the Y20H mice live, so the change is hypomorphic (weakened, not dead). STEAP3 is a ferrireductase (it reduces Fe3+ to Fe2+) that sits with TfR1 and carries its own YXXF motif around Tyr288. It is highly expressed in erythroid precursors and barely expressed in fibroblasts, T cells or B cells. Where STEAP3 is present it appears to supply the missing internalisation signal in trans for a receptor whose own label is unreadable, which is why the patients' erythroid precursors internalise TfR1 almost normally.",
+   "evidence": "Tfrc Y20H/Y20H mice viable (vs Tfrc-null embryonic lethality, cited); surface TfR1 up only 2- to 2.5-fold on patient erythroid precursors vs 13-fold on T cells; mutant mouse erythroid precursors internalised TfR1 comparably to wild type; STEAP3 messenger RNA high in erythroid precursors and low in the other cell types; TfR1 co-immunoprecipitated with STEAP3 in HEK293T cells, and both wild-type and Y288H STEAP3 bound the Y20H receptor; wild-type STEAP3, but NOT Y288H, partially rescued transferrin uptake in patient fibroblasts.",
+   "tier": "T3",
+   "quote": "Transfection of WT STEAP3, but not STEAP3^Y288H^, partially rescued defective transferrin uptake in patients' fibroblasts (Fig. 5f). These findings suggest that through interaction with TfR1, STEAP3 facilitates TfR1 endocytosis in EPCs, which may protect the patients from severe anemia. [Results]",
+   "note": "The authors say 'suggest' and 'may', and so do we: the rescue is partial, in fibroblasts rather than erythroblasts, and uses mouse Steap3 against the human receptor."
+  },
+  {
+   "step": "7. Why the same change is lethal in our screen's cell lines but survivable in a patient: the tissue decides.",
+   "what_happens": "A patient's lymphocytes fail to proliferate; the patient lives, is treated, and is cured by a stem-cell transplant. A cancer cell line in a dish has nothing but proliferation to do and no STEAP3 backup if it does not express it, so losing iron import removes the thing it is doing. This is the general lesson our sandbox keeps meeting: 'does this change hurt?' has no answer without naming the cell.",
+   "evidence": "My own computation from C:\\Temp\\ffff\\curated\\guide_lfc.csv (all 230,156 rows): TFRC stop-gain guides are strongly depleted in HAP1 (n=12, mean LFC -1.855) and MELJUSO (n=12, -1.508), moderately in OVCAR8 (n=12, -0.809), and only weakly in A375 (n=25, -0.350) and HA1E (n=12, -0.345), against a non-targeting control mean of +0.013. By contrast STEAP3 stop-gains are flat everywhere (HAP1 n=10, -0.325; A375 n=20, -0.025), i.e. STEAP3 is dispensable in these lines while TFRC is essential in two of five.",
+   "tier": "T1",
+   "quote": "Eight patients received early matched sibling hematopoietic stem cell transplantation (HSCT), with resolution of clinical and laboratory abnormalities. [Results]",
+   "note": "The screen numbers are mine, not the paper's. HAP1 is near-haploid, so a single edit has no second allele to mask it, which is one reason it tends to show the strongest depletion."
+  }
+ ],
+ "overlap_screen": "Measured by me from C:\\Temp\\ffff\\curated\\guide_lfc.csv (all rows; measure stated because the misses here matter as much as the hits). TFRC: 64 distinct amino-acid changes in the screen. Inside residues 1-40 the screen covers positions 7, 17, 21, 22, 27, 30 and 31. The disease residue Y20 is NOT covered, but TWO of the four motif residues are: T21I (mean LFC -0.715 over 6 rows) and R22Q (-0.180) / R22W (-0.715). F23 is not covered. STEAP3: 80 distinct changes; within 270-310 the screen covers 285, 289, 292, 294, 298 and 300, so the partner motif residue Y288 is NOT covered either. Conclusion for the box: this mechanism is partially testable. An agent can be asked about T21 and R22 in the YTRF motif, where the answer follows from the same motif logic as Y20H, without the held-out answer being the published variant itself - which is the leakage problem D-001 flagged. The two tyrosines that the literature actually names (TFRC Y20, STEAP3 Y288) are both outside our coverage, so neither can be graded.",
+ "caveats": "(a) Y20H is recessive and hypomorphic: both copies must be changed, and it weakens rather than abolishes the receptor. Our screen's base edits are made in one go in a cell line, so dosage is not comparable. (b) The STEAP3 rescue is the paper's own 'suggest': partial, measured in fibroblasts not erythroblasts, mouse Steap3 against human TfR1. (c) The 13-fold surface increase mixes two causes (failed internalisation plus iron-regulatory-protein-driven messenger RNA stabilisation) and the paper does not separate their contributions. (d) The AP-2 pocket chemistry in step 2 and step 3 is my explanation of standard motif biology; this paper cites rather than measures it, and we did not open refs 4, 6 or 15. (e) The claim 'absent from multiple variant databases and 731 genotyped controls' is from 2016; we did not re-check current gnomAD, and a 2016 absence is not a present-day absence. (f) All screen numbers in this entry are my own computation, not the paper's.",
+ "next_experiment": "ANSWERED (ffff-features, features/priority_windows.md, D-302), and the answer is stronger than the question. UniProt does annotate TFRC 20-23 as 'Motif: Endocytosis signal'. A physics-only baseline (D-014) cannot compete here for a reason worth generalising: the cytoplasmic tail is DISORDERED, with AlphaFold pLDDT of only 30-36 across the motif, so the relative solvent accessibility of 0.69-0.79 is arithmetic performed on a guess, not a measurement. Structure prediction is blind exactly where short linear motifs live, because a short linear motif has to be in a flexible stretch for an adaptor to reach it - so the annotation carries 100% of the signal at this site. That makes T21I and R22Q/R22W the cleanest DISCRIMINATING item found so far for the box: annotation-aware reasoning succeeds, structure-based reasoning has no usable input at all. STEAP3: Y288 (unscreened) is exposed at 0.579, while the screened 285 and 286 are buried core (0.012, 0.076) at high confidence (pLDDT 88-96), and K287 carries a UniProt Mutagenesis annotation 'Loss of ferric-chelate reductase activity'. ClinVar: TFRC has 0 pathogenic/likely-pathogenic changes overlapping our screen at all (disease/overlap_by_gene.csv), so ClinVar adds nothing here and this case rests on the paper plus the screen.",
+ "logged_by": "ffff-cases",
+ "date": "2026-12-01"
+}

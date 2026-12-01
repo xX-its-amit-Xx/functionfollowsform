@@ -1,0 +1,714 @@
+{
+ "unit": "u7-alignment",
+ "depth1": "Each database answers a different question (gnomAD: how tolerated is change in healthy people; ClinVar: what do labs call a variant; STRING/HuRI/BioGRID/IntAct: who touches whom; Reactome: which pathway; DisMech: AI-drafted disease mechanism notes); none holds a cell-death-from-this-edit field, and they overlap in literature so agreement is not independent evidence.",
+ "depth2": "To rank mechanism classes by bona fide evidence, build one alignment row per case (variant) and one count per pathway, using only the field each database really has. gnomAD gives population constraint per gene (observed versus expected counts of damaging changes); ClinVar gives submitter classifications with a review level; STRING gives scored functional associations (not only physical contact); HuRI gives yeast two-hybrid direct contacts (limited sensitivity); BioGRID and IntAct gather curated interactions from papers; Reactome gives expert-curated reactions grouped into pathways. DisMech, read from its own site, is a Monarch Initiative knowledge base of disease mechanisms drafted by AI agents with human pull-request review; its own pages say automated checks confirm citations and ontology terms exist but not that the science is right. Because STRING, BioGRID, IntAct and Reactome all draw on the same published papers, and ClinVar and DisMech cite the same disease literature, a case supported by several databases may be supported by one paper counted several times. The row schema therefore records, per database, the underlying publication IDs so overlap can be counted.",
+ "sources": [
+  {
+   "id": "s1",
+   "title": "gnomAD v4.0 gene constraint (news post)",
+   "authors": "gnomAD team",
+   "year": "2024",
+   "doi_or_pmid": "none",
+   "url": "https://gnomad.broadinstitute.org/news/2024-03-gnomad-v4-0-gene-constraint",
+   "read": "SUMMARY",
+   "note": "2026-12-01 downgraded by orchestrator: page read via a summarising fetch tool"
+  },
+  {
+   "id": "s2",
+   "title": "The mutational constraint spectrum quantified from variation in 141,456 humans",
+   "authors": "Karczewski KJ et al.",
+   "year": "2020",
+   "doi_or_pmid": "10.1038/s41586-020-2308-7 / PMID 32461654",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7334197/",
+   "read": "NOT-OPENED"
+  },
+  {
+   "id": "s3",
+   "title": "The STRING database in 2023: protein-protein association networks and functional enrichment analyses for any sequenced genome of interest",
+   "authors": "Szklarczyk D et al.",
+   "year": "2023",
+   "doi_or_pmid": "10.1093/nar/gkac1000 / PMID 36370105",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825434/",
+   "read": "PART"
+  },
+  {
+   "id": "s4",
+   "title": "ClinVar: improving access to variant interpretations and supporting evidence",
+   "authors": "Landrum MJ et al.",
+   "year": "2018 (online 2017)",
+   "doi_or_pmid": "10.1093/nar/gkx1153 / PMID 29165669",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5753237/",
+   "read": "PART"
+  },
+  {
+   "id": "s5",
+   "title": "A reference map of the human binary protein interactome",
+   "authors": "Luck K et al.",
+   "year": "2020",
+   "doi_or_pmid": "10.1038/s41586-020-2188-x / PMID 32296183",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7169983/",
+   "read": "PART"
+  },
+  {
+   "id": "s6",
+   "title": "The Reactome Pathway Knowledgebase 2024",
+   "authors": "Milacic M et al.",
+   "year": "2024",
+   "doi_or_pmid": "10.1093/nar/gkad1025 / PMID 37941124",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10767911/",
+   "read": "PART"
+  },
+  {
+   "id": "s7",
+   "title": "DisMech: Disorder Mechanisms Knowledge Base (homepage)",
+   "authors": "Monarch Initiative",
+   "year": "2026 (no date shown)",
+   "doi_or_pmid": "none",
+   "url": "https://dismech.monarchinitiative.org/",
+   "read": "SUMMARY",
+   "note": "2026-12-01 downgraded by orchestrator: page read via a summarising fetch tool"
+  },
+  {
+   "id": "s8",
+   "title": "DisMech README (GitHub monarch-initiative/dismech)",
+   "authors": "Monarch Initiative",
+   "year": "undated",
+   "doi_or_pmid": "none",
+   "url": "https://raw.githubusercontent.com/monarch-initiative/dismech/main/README.md",
+   "read": "SUMMARY",
+   "note": "2026-12-01 downgraded by orchestrator: page read via a summarising fetch tool"
+  },
+  {
+   "id": "s9",
+   "title": "DisMech About page",
+   "authors": "Monarch Initiative",
+   "year": "undated",
+   "doi_or_pmid": "none",
+   "url": "https://dismech.monarchinitiative.org/elements/about/",
+   "read": "SUMMARY",
+   "note": "2026-12-01 downgraded by orchestrator: page read via a summarising fetch tool"
+  },
+  {
+   "id": "s10",
+   "title": "BioGRID monthly release notes 4.4.219 to 4.4.227 (via web search result)",
+   "authors": "BioGRID",
+   "year": "2023",
+   "doi_or_pmid": "none",
+   "url": "https://thebiogrid.org/news/307",
+   "read": "SUMMARY"
+  },
+  {
+   "id": "s11",
+   "title": "The IntAct database: efficient access to fine-grained molecular interaction data",
+   "authors": "Del Toro N et al.",
+   "year": "2022",
+   "doi_or_pmid": "10.1093/nar/gkab1006 (as found by search; not verified) / PMC8728211",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8728211",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "s12",
+   "title": "ClinVar review status documentation",
+   "authors": "NCBI",
+   "year": "n/a",
+   "doi_or_pmid": "none",
+   "url": "https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/",
+   "read": "NOT-OPENED"
+  },
+  {
+   "id": "s13",
+   "title": "gnomAD constraint help page",
+   "authors": "gnomAD team",
+   "year": "n/a",
+   "doi_or_pmid": "none",
+   "url": "https://gnomad.broadinstitute.org/help/constraint",
+   "read": "NOT-OPENED"
+  }
+ ],
+ "nodes": [
+  {
+   "claim": "gnomAD (Genome Aggregation Database) v4.0 reports gene-level constraint computed from 730,947 exomes on genome build GRCh38, with the metrics LOEUF, pLI, and missense observed/expected ratios and Z-scores.",
+   "why": "Constraint compares how many protein-damaging changes are seen in healthy people with how many a neutral mutation model predicts. A gene with far fewer than expected is under purifying selection (natural selection removing harmful changes), which suggests damage there is costly. LOEUF (loss-of-function observed/expected upper bound fraction) is the upper end of the confidence interval of that ratio for gene-breaking variants.",
+   "source": "s1",
+   "read": "SUMMARY",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "gnomAD recommends LOEUF below 0.6 for v4.0 (below 0.35 for v2), and labels the v4.0 metrics beta, pointing to v2.1.1 for more established results.",
+     "why": "With more samples the expected count rises and the ratio estimate tightens, so the same cut-off has a different meaning in each version; thresholds cannot be copied across versions.",
+     "source": "s1",
+     "read": "SUMMARY",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "v4.0 constraint covers only autosomes (non-sex chromosomes) in that post, and only well-covered bases (median exome depth at least 30).",
+     "why": "Low-coverage sites would be miscounted as 'no variants seen', which would look like constraint. Later gnomAD news (v4.1.1, 2026) reports X and Y were added; that later post was seen only as a search snippet.",
+     "source": "s1",
+     "read": "SUMMARY",
+     "confidence": "med",
+     "children": []
+    },
+    {
+     "claim": "gnomAD constraint is a per-gene (and per-region) population-tolerance measure; it has no field for cell death, mechanism class, or a specific edit's effect on a cell line.",
+     "why": "The data are allele counts in people who are mostly healthy adults. A gene can be constrained because loss kills embryos, causes infertility, or impairs a late-life trait, and the number cannot tell which.",
+     "source": "s1",
+     "read": "SUMMARY",
+     "confidence": "med",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "ClinVar is a public archive of submitters' interpretations of variants and their link to disease, aggregated per variant and per variant-condition pair, not an independently curated truth set.",
+   "why": "Clinical labs and research groups submit a classification (for example pathogenic, benign, uncertain) with their evidence; ClinVar computes whether submitters agree. Each record carries a review status that says how much review stands behind the call.",
+   "source": "s4",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "ClinVar can be downloaded from its FTP site (VCF and XML releases) and queried through NCBI E-utilities; its text states US-government public-domain status.",
+     "why": "This makes it feasible to join ClinVar to a case table by variant ID in bulk, rather than by hand.",
+     "source": "s4",
+     "read": "PART",
+     "confidence": "med",
+     "children": []
+    },
+    {
+     "claim": "The exact star-level definitions of ClinVar review status could not be read here because NCBI returned a browser check.",
+     "why": "A star-based evidence weight in our schema must wait until the documentation page is opened by another route; do not infer star meanings from memory.",
+     "source": "s12",
+     "read": "NOT-OPENED",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "STRING scores each protein-protein association from 0 to 1 as an estimated probability that it is true, calibrated against KEGG pathway membership, combining seven evidence channels; the network is functional, not only physical.",
+   "why": "Two proteins can be 'associated' because they act in one pathway without touching, so a STRING link is not proof that a mutation breaks a binding interface. A separate physical sub-network is available built from experiments, database and text-mining channels.",
+   "source": "s3",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "STRING v12 is licensed CC BY 4.0 and available through website, REST API (programmatic web access), and bulk download.",
+     "why": "Open licence plus API means per-case lookups can be scripted and the version recorded.",
+     "source": "s3",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "STRING's own paper says text mining and database channels inherit literature bias, and that high-throughput experiments score low (about 0.25 average) while low-throughput ones score higher (about 0.6).",
+     "why": "Well-studied genes are published about more, so they get more links; a high score may reflect research fashion rather than biology. This is the main non-independence route into our alignment.",
+     "source": "s3",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "HuRI (Human Reference Interactome) is a yeast two-hybrid map of about 53,000 binary protein-protein interactions among 8,275 proteins (HI-III-20), confirmed with two other binary assays.",
+   "why": "In yeast two-hybrid, two human proteins are fused to halves of a yeast transcription factor; if they bind, the halves reunite and switch on a reporter. It therefore tests direct contact in yeast, with no human cell context.",
+   "source": "s5",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "HuRI has limited sensitivity: it detected no interactions for half of the tested proteins, and misses partners needing human-specific modification, extra partner proteins, or other isoforms.",
+     "why": "Absence of a HuRI link is a weak negative; use it only as 'not detected', never as 'does not interact'.",
+     "source": "s5",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "HuRI is less biased toward well-studied genes than literature-curated sets: roughly 40% of its interactions had been reported before, and the authors note literature-curated binary sets are highly biased toward the most studied genes.",
+     "why": "Because HuRI came from systematic screening rather than papers, it is a partly independent check on STRING, BioGRID and IntAct, which lean on literature.",
+     "source": "s5",
+     "read": "PART",
+     "confidence": "med",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "BioGRID and IntAct are literature-curated interaction databases: BioGRID's 2023 monthly releases cite roughly 81,900 to 83,400 publications and about 2.03 to 2.07 million non-redundant interactions; IntAct (an IMEx consortium member) reported about 1.11 million interaction evidences from about 22,500 publications as of June 2021.",
+   "why": "Curators read papers and record which proteins were shown to interact, by which method. They are only as independent as the papers are, and the two share many papers, so counting both double-counts.",
+   "source": "s10",
+   "read": "SUMMARY",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "IntAct counts come from a search-result abstract of the 2022 paper, not the full text, and BioGRID counts from release-note snippets; licences and per-field details for both were not opened.",
+     "why": "Marked so the numbers are not reused as if verified.",
+     "source": "s11",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Reactome holds expert-curated human reactions grouped into pathways: release 86 had 14,803 reactions, 2,647 pathways and 11,148 human protein entries, with three review tiers (3, 4, 5 star) and 56.2% of predicted protein-coding genes annotated.",
+   "why": "Curators write each reaction (this enzyme converts this substrate) and link it to papers, then external experts review. A pathway label is therefore a curated summary of literature, strong for textbook biology and silent on poorly studied proteins.",
+   "source": "s6",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "Reactome data are open (article says 'open-source and open-access'), downloadable, with versioned Zenodo packages and a Neo4j/MySQL dump for v86; the exact data licence was not stated in the part read.",
+     "why": "Record the release number in every row so counts can be reproduced.",
+     "source": "s6",
+     "read": "PART",
+     "confidence": "med",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "DisMech (Disorder Mechanisms Knowledge Base) is a Monarch Initiative resource whose homepage lists 1,298 disorders (2,051 subtypes) and 21,000+ cited publications, licensed CC-BY 4.0, stored as YAML files in a GitHub repository.",
+   "why": "It is the closest listed resource to 'mechanism' per disease, but it records disease-level pathogenesis (gene to molecular defect to clinical signs), not per-variant effects on cell viability.",
+   "source": "s7",
+   "read": "SUMMARY",
+   "confidence": "med",
+   "children": [
+    {
+     "claim": "DisMech's content is drafted by AI agents (Claude Code) with human review as the merge gate; automated checks confirm schema, ontology IDs and that quoted snippets appear in cited abstracts, but its README says this does not confirm the science is correct.",
+     "why": "So a DisMech row is a literature summary of uncertain accuracy; treat as a lead to the cited paper, never as primary evidence, and it cites the same literature as ClinVar and Reactome.",
+     "source": "s8",
+     "read": "SUMMARY",
+     "confidence": "med",
+     "children": []
+    },
+    {
+     "claim": "The DisMech About page body text and a pathograph preprint page were truncated or navigation-only in what was read; peer-reviewed status of any DisMech paper is unverified.",
+     "why": "No paper in PubMed was identified for DisMech by this unit; do not cite it as peer reviewed.",
+     "source": "s9",
+     "read": "SUMMARY",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Non-independence: STRING (text mining, database channel), BioGRID, IntAct, Reactome, ClinVar (evidence text) and DisMech (cited PubMed papers) all draw on the published literature, so concordance among them can come from one paper.",
+   "why": "If one paper reports a mutation and a binding partner, five databases can each record it. An evidence count must therefore be over distinct underlying papers or assays, not over databases.",
+   "source": "s3",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "Partly independent sources are HuRI (systematic screening), gnomAD (population sequencing), and the screen itself; literature-based databases are mutually dependent.",
+     "why": "Independence is about the route to the fact, not the database name.",
+     "source": "s5",
+     "read": "PART",
+     "confidence": "med",
+     "children": []
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "gnomAD",
+   "plain": "Genome Aggregation Database: allele counts from sequencing hundreds of thousands of people, used to see which genes tolerate change.",
+   "connotation": "healthy-ish adult population, not disease cohort",
+   "context": "constraint",
+   "source": "s1",
+   "links": [
+    "constraint",
+    "LOEUF"
+   ]
+  },
+  {
+   "term": "constraint",
+   "plain": "Fewer damaging changes seen in people than a neutral model predicts.",
+   "connotation": "hints at harm",
+   "context": "gnomAD",
+   "source": "s1",
+   "links": [
+    "LOEUF",
+    "purifying selection"
+   ]
+  },
+  {
+   "term": "LOEUF",
+   "plain": "Loss-of-function observed/expected upper bound fraction: low means gene-breaking changes are rare.",
+   "connotation": "small = intolerant",
+   "context": "gnomAD",
+   "source": "s1",
+   "links": [
+    "constraint",
+    "pLI"
+   ]
+  },
+  {
+   "term": "pLI",
+   "plain": "Probability of being loss-of-function intolerant; older score, 0.9 cut-off.",
+   "connotation": "near 1 = intolerant",
+   "context": "gnomAD",
+   "source": "s1",
+   "links": [
+    "LOEUF"
+   ]
+  },
+  {
+   "term": "observed/expected (o/e)",
+   "plain": "Count of changes seen divided by count a neutral model predicts.",
+   "connotation": "below 1 = depleted",
+   "context": "gnomAD",
+   "source": "s1",
+   "links": [
+    "constraint"
+   ]
+  },
+  {
+   "term": "Z-score",
+   "plain": "How many standard deviations the observed count departs from expected; grows with sample size.",
+   "connotation": "bigger = more surprising",
+   "context": "gnomAD missense",
+   "source": "s1",
+   "links": [
+    "observed/expected (o/e)"
+   ]
+  },
+  {
+   "term": "purifying selection",
+   "plain": "Natural selection removing harmful changes from a population over generations.",
+   "connotation": "harm signal",
+   "context": "gnomAD",
+   "source": "s1",
+   "links": [
+    "constraint"
+   ]
+  },
+  {
+   "term": "GRCh38",
+   "plain": "The 2013 human reference genome coordinate system used by gnomAD v4.",
+   "connotation": "coordinate version",
+   "context": "joins",
+   "source": "s1",
+   "links": []
+  },
+  {
+   "term": "ClinVar",
+   "plain": "NCBI archive of variant classifications submitted by labs and researchers.",
+   "connotation": "clinical, not experimental",
+   "context": "alignment",
+   "source": "s4",
+   "links": [
+    "review status",
+    "submitter"
+   ]
+  },
+  {
+   "term": "review status",
+   "plain": "ClinVar's label of how much review backs a classification (star levels; definitions not read).",
+   "connotation": "evidence weight",
+   "context": "ClinVar",
+   "source": "s4",
+   "links": [
+    "ClinVar"
+   ]
+  },
+  {
+   "term": "submitter",
+   "plain": "Lab or group that deposits a variant classification.",
+   "connotation": "source of dependence",
+   "context": "ClinVar",
+   "source": "s4",
+   "links": [
+    "ClinVar"
+   ]
+  },
+  {
+   "term": "VCF",
+   "plain": "Variant Call Format: plain-text table of genome positions and changes.",
+   "connotation": "file format",
+   "context": "bulk download",
+   "source": "s4",
+   "links": []
+  },
+  {
+   "term": "STRING",
+   "plain": "Database of protein-protein associations with confidence scores from 0 to 1.",
+   "connotation": "functional, not only physical",
+   "context": "PPI",
+   "source": "s3",
+   "links": [
+    "evidence channel",
+    "physical subnetwork"
+   ]
+  },
+  {
+   "term": "evidence channel",
+   "plain": "One kind of STRING evidence (neighbourhood, fusion, co-occurrence, co-expression, experiments, database, text mining).",
+   "connotation": "separates sources",
+   "context": "STRING",
+   "source": "s3",
+   "links": [
+    "text mining"
+   ]
+  },
+  {
+   "term": "physical subnetwork",
+   "plain": "STRING subset where proteins are claimed to bind, not just share a pathway.",
+   "connotation": "closer to contact",
+   "context": "STRING",
+   "source": "s3",
+   "links": [
+    "STRING"
+   ]
+  },
+  {
+   "term": "text mining",
+   "plain": "Software reading abstracts for co-mentions of two proteins.",
+   "connotation": "literature bias route",
+   "context": "STRING",
+   "source": "s3",
+   "links": [
+    "literature bias"
+   ]
+  },
+  {
+   "term": "literature bias",
+   "plain": "Well-studied genes appear in more papers, so get more links.",
+   "connotation": "artefact warning",
+   "context": "all curated DBs",
+   "source": "s3",
+   "links": [
+    "non-independence"
+   ]
+  },
+  {
+   "term": "HuRI",
+   "plain": "Human Reference Interactome: systematic yeast two-hybrid map of direct protein pairs.",
+   "connotation": "direct, unbiased, low sensitivity",
+   "context": "PPI",
+   "source": "s5",
+   "links": [
+    "yeast two-hybrid"
+   ]
+  },
+  {
+   "term": "yeast two-hybrid",
+   "plain": "Assay where binding of two test proteins reunites a split yeast transcription factor and turns on a reporter gene.",
+   "connotation": "direct binding test in yeast",
+   "context": "HuRI",
+   "source": "s5",
+   "links": [
+    "HuRI"
+   ]
+  },
+  {
+   "term": "binary interaction",
+   "plain": "A direct pair-to-pair contact, as opposed to co-membership in a complex.",
+   "connotation": "tighter claim",
+   "context": "HuRI",
+   "source": "s5",
+   "links": []
+  },
+  {
+   "term": "BioGRID",
+   "plain": "Biological General Repository for Interaction Datasets: curators extract interactions from papers.",
+   "connotation": "literature-curated",
+   "context": "PPI",
+   "source": "s10",
+   "links": [
+    "IntAct"
+   ]
+  },
+  {
+   "term": "IntAct",
+   "plain": "EMBL-EBI molecular interaction database curated by the IMEx consortium.",
+   "connotation": "literature-curated, method detail",
+   "context": "PPI",
+   "source": "s11",
+   "links": [
+    "BioGRID"
+   ]
+  },
+  {
+   "term": "IMEx",
+   "plain": "International Molecular Exchange consortium: databases sharing curation rules.",
+   "connotation": "shared curation",
+   "context": "IntAct",
+   "source": "s11",
+   "links": [
+    "IntAct"
+   ]
+  },
+  {
+   "term": "Reactome",
+   "plain": "Expert-curated database of human biochemical reactions grouped into pathways.",
+   "connotation": "textbook biology",
+   "context": "pathway",
+   "source": "s6",
+   "links": [
+    "pathway"
+   ]
+  },
+  {
+   "term": "pathway",
+   "plain": "Ordered set of molecular reactions leading to a cell outcome.",
+   "connotation": "curated summary",
+   "context": "Reactome",
+   "source": "s6",
+   "links": [
+    "Reactome"
+   ]
+  },
+  {
+   "term": "DisMech",
+   "plain": "Disorder Mechanisms Knowledge Base from the Monarch Initiative; AI-drafted, human-reviewed disease mechanism records.",
+   "connotation": "lead, not proof",
+   "context": "alignment",
+   "source": "s7",
+   "links": [
+    "pathograph"
+   ]
+  },
+  {
+   "term": "pathograph",
+   "plain": "DisMech's term for a linked graph of mechanisms, phenotypes, genes and treatments for one disease.",
+   "connotation": "project's own word",
+   "context": "DisMech",
+   "source": "s7",
+   "links": [
+    "DisMech"
+   ]
+  },
+  {
+   "term": "non-independence",
+   "plain": "Two evidence lines that trace back to the same paper or curator.",
+   "connotation": "hidden double counting",
+   "context": "counting",
+   "source": "s3",
+   "links": [
+    "literature bias"
+   ]
+  }
+ ],
+ "excerpts": [
+  {
+   "quote": "The data can be accessed via the website, but also programmatically and via bulk downloads.",
+   "where": "STRING 2023, Abstract (as returned by fetch tool)",
+   "source": "s3",
+   "read": "PART",
+   "note": "Access route for scripted lookup."
+  },
+  {
+   "quote": "is a freely available, public archive of human genetic variants and interpretations of their significance to disease",
+   "where": "ClinVar 2018, Introduction (as returned by fetch tool)",
+   "source": "s4",
+   "read": "PART",
+   "note": "Interpretations, not experiments."
+  },
+  {
+   "quote": "has limited sensitivity, detecting no interactions for half of the tested proteins",
+   "where": "HuRI 2020, Discussion (as returned by fetch tool)",
+   "source": "s5",
+   "read": "PART",
+   "note": "No HuRI edge is a weak negative."
+  },
+  {
+   "quote": "we now recommend a threshold of LOEUF < 0.6 for v4.0",
+   "where": "gnomAD v4.0 constraint news post",
+   "source": "s1",
+   "read": "SUMMARY",
+   "note": "Thresholds change with version."
+  },
+  {
+   "quote": "leaving \u223c2350 annotatable human proteins not yet in Reactome",
+   "where": "Reactome 2024, Annotating the whole human proteome (as returned by fetch tool)",
+   "source": "s6",
+   "read": "PART",
+   "note": "Pathway absence is not biology absence."
+  }
+ ],
+ "figure_data": [
+  {
+   "title": "Per-case alignment row (schema)",
+   "what_it_teaches": "One row per case variant; each database fills only the columns it can; unfilled is recorded as 'silent', not 'negative'.",
+   "data": {
+    "columns": [
+     "case_id",
+     "gene",
+     "hgvs_protein",
+     "clinvar_id",
+     "clinvar_class",
+     "clinvar_review_status",
+     "clinvar_pmids",
+     "gnomad_version",
+     "gnomad_loeuf",
+     "gnomad_missense_z",
+     "gnomad_allele_count_for_variant",
+     "string_version",
+     "string_partners_score_ge_0.7",
+     "string_physical_flag",
+     "huri_edges",
+     "biogrid_release",
+     "biogrid_edges",
+     "intact_edges",
+     "reactome_release",
+     "reactome_pathway_ids",
+     "dismech_disorder_id",
+     "dismech_cited_pmids",
+     "tier_T1_T2_T3 (per D-001)",
+     "distinct_underlying_pmids",
+     "db_status_per_source: hit|no_hit|silent|not_opened"
+    ],
+    "note": "Column list is a proposal from this unit; field names for each database were not all verified against their schemas."
+   },
+   "interaction": "Reader toggles which databases count and sees how many cases keep 2+ independent lines."
+  },
+  {
+   "title": "Per-pathway evidence count (schema)",
+   "what_it_teaches": "Count distinct papers and tiers per pathway, not database hits.",
+   "data": {
+    "columns": [
+     "pathway_id (Reactome release N)",
+     "n_cases",
+     "n_cases_T2_or_T3",
+     "n_distinct_pmids_across_DBs",
+     "n_cases_with_independent_line (HuRI, gnomAD, screen)",
+     "n_cases_clinvar_pathogenic_review_ge_2",
+     "share_cases_unexplained"
+    ],
+    "note": "Proposal; counts are not yet computed."
+   },
+   "interaction": "Reader switches from per-database counts to per-paper counts and sees pathway ranking change."
+  },
+  {
+   "title": "Database size and scope as read",
+   "what_it_teaches": "Orders of magnitude and what each holds.",
+   "data": {
+    "gnomAD_v4.0_exomes": 730947,
+    "HuRI_HI-III-20_PPIs": 52569,
+    "HuRI_HI-III-20_proteins": 8275,
+    "Reactome_v86_reactions": 14803,
+    "Reactome_v86_pathways": 2647,
+    "Reactome_v86_human_proteins": 11148,
+    "DisMech_disorders": 1298,
+    "DisMech_cited_publications": "21000+",
+    "BioGRID_2023_nonredundant_interactions_range": "2030323 to 2069675",
+    "IntAct_evidences_June2021": 1114500,
+    "source": "s1,s5,s6,s7,s10,s11 (see read tags)"
+   },
+   "interaction": "Reader hovers a database to see its unit (people, pairs, reactions, disorders)."
+  }
+ ],
+ "unknowns": [
+  "ClinVar star-level definitions (NCBI page returned bot check; NOT-OPENED).",
+  "gnomAD help/constraint page not rendered (JavaScript site); the gnomAD v4 missense constraint method and any v4 flagship paper not read; Karczewski 2020 full text blocked by bot check on PMC fetch (NOT-OPENED); gnomAD licence not read.",
+  "STRING, ClinVar, HuRI, Reactome were read through a fetch tool that summarises the page, so quotes are as returned and not re-checked against the PDF.",
+  "BioGRID: no primary paper or licence page opened; counts come from release-note snippets. IntAct: abstract-level only.",
+  "DisMech: no peer-reviewed paper found; version, update cadence and per-variant field list not seen; homepage says daily refresh of browsers, but a release/version number was not shown.",
+  "No database was tested for fields on cell death, essentiality or base-editing outcome; DepMap, BioGRID ORCS (screen database) and mavedb were not examined in this unit.",
+  "No overlap rates between databases were measured; non-independence is argued from curation sources, not counted."
+ ],
+ "generalises": "Any time several databases agree, ask whether they are separate measurements or copies of one source. The same logic applies to polling (many polls sharing one sampling frame), news (many outlets quoting one wire story) and replication in science (many papers reusing one dataset)."
+}

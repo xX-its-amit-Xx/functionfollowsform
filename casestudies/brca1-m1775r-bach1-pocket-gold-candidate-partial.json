@@ -1,0 +1,92 @@
+{
+ "id": "brca1-m1775r-bach1-pocket-gold-candidate-partial",
+ "gene": "BRCA1",
+ "variant": "M1775R (BRCT domain)",
+ "title": "BRCA1 M1775R: a surface change that blocks the phosphopeptide pocket without unfolding the domain (gold-standard candidate; chain has gaps)",
+ "system": "In vitro translated BRCT domain (proteolysis, peptide pull-down); HEK293T GAL4 reporter; HAP1 saturation genome editing (gene level); family-based risk classes",
+ "observation": "M1775R is a cancer-associated missense in the BRCA1 BRCT domain. It keeps a nearly folded domain (trypsin assay places it between wild type and the strongly unfolded A1708E) but loses specific binding to pSer-x-x-Phe peptides and loses transcription-activation in cells. BRCA1 itself is essential in HAP1 cells, so loss of its repair-signalling function is expected to be selected against.",
+ "expected": "A variant that does not unfold the protein should be harmless; instead it is pathogenic because it fills the Phe pocket.",
+ "explanation_status": "partly",
+ "evidence_tier": "T3",
+ "mechanism_class": "lost partner interface (phosphopeptide-binding pocket blocked), not global destabilisation",
+ "mechanism": "BRCT repeats bind a phosphoserine plus a Phe at +3 in partner proteins (BACH1, CtIP, Abraxas). Arg replaces Met1775 in the hydrophobic +3 pocket between the two repeats; the long charged side chain fills the pocket and sterically blocks the Phe, so partner binding fails and the DNA-damage signalling relay is lost.",
+ "difficulty_proposed": "medium",
+ "overlap": 2,
+ "chain": [
+  {
+   "step": 1,
+   "what_happens": "BRCA1 is needed for HAP1 cell survival: Cas9 cutting of BRCA1 kills cells, with selection against frameshifts.",
+   "evidence": "Gene-level Cas9 knockout viability and frameshift selection in HAP1; not variant-specific.",
+   "tier": "T1",
+   "source": {
+    "id": "30209399",
+    "title": "Accurate classification of BRCA1 variants with saturation genome editing (Findlay 2018, Nature, doi 10.1038/s41586-018-0461-z)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6181777/",
+    "read": "FULL"
+   },
+   "quote": "targeting any of these genes substantially reduces HAP1 viability (Results, Saturation genome editing of BRCA1 exons)"
+  },
+  {
+   "step": 2,
+   "what_happens": "The domain encoding exons were saturated with all single-nucleotide changes and scored for depletion; scores were bimodal and agreed with ClinVar (162 of 169 pathogenic SNVs non-functional). The M1775R-specific score is in the supplementary table, which was NOT opened.",
+   "evidence": "Domain-level screen; per-variant score missing from what I read.",
+   "tier": "T1",
+   "source": {
+    "id": "30209399",
+    "title": "Findlay 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6181777/",
+    "read": "PART"
+   },
+   "quote": "Of 169 SNVs deemed 'pathogenic' in ClinVar that overlapped with our classifications, 162 were designated 'non-functional' (Results, Function scores accurately predict pathogenicity)"
+  },
+  {
+   "step": 3,
+   "what_happens": "The purified-style (in vitro translated) BRCT domain with M1775R is only moderately sensitive to trypsin, so it is mostly folded, yet it fails to bind phosphopeptide with the Phe at +3 and has a transcription defect.",
+   "evidence": "Limited proteolysis, biotin-phosphopeptide pull-down, GAL4 luciferase in HEK293T; M1775R used as a negative control.",
+   "tier": "T3",
+   "source": {
+    "id": "20516115",
+    "title": "Comprehensive Analysis of Missense Variations in the BRCT Domain of BRCA1 by Structural and Functional Assays (Lee 2010, Cancer Res, doi 10.1158/0008-5472.CAN-09-4563)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3040717/",
+    "read": "FULL"
+   },
+   "quote": "Each of these variants (R1699W, M1775R, and M1775K) is highly defective for specific phosphopeptide recognition and transcriptional activity. (Results, Correlation of structural and functional data)"
+  },
+  {
+   "step": 4,
+   "what_happens": "Structure: Arg1775 sterically clashes with the phenyl ring of the partner Phe, disrupting the BRCA1-CtIP interaction. Only the abstract was read; the Lee 2010 discussion relays the same finding from crystal structures (secondhand).",
+   "evidence": "Crystal structure of BRCT with CtIP phosphopeptide at 2.5 A.",
+   "tier": "T3",
+   "source": {
+    "id": "16101277",
+    "title": "Structural basis for cell cycle checkpoint control by the BRCA1-CtIP complex (Varma 2005, Biochemistry, doi 10.1021/bi0509651)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16101277/",
+    "read": "ABSTRACT"
+   },
+   "quote": null
+  },
+  {
+   "step": 5,
+   "what_happens": "Human genetics: M1775R is classed pathogenic by family-based likelihood ratios (IARC classes 4/5), inside a validation set of 14 deleterious and 10 neutral variants.",
+   "evidence": "Family history and co-segregation data, reported in a review-style table within the paper; the primary genetic study was not opened.",
+   "tier": "T3",
+   "source": {
+    "id": "20516115",
+    "title": "Lee 2010",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3040717/",
+    "read": "PART"
+   },
+   "quote": "All mutations that have been strongly linked to disease using family-based data, such as A1708E and M1775R (1, 35), fail to bind specifically to pSer-x-x-Phe-containing peptides (Results, Analysis of the phosphopeptide binding activity)"
+  }
+ ],
+ "caveats": "Does NOT meet the gold bar: no variant-level screen score read (step 2 is domain-level), no knock-in or rescue cell data read, the crystal-structure step is ABSTRACT only, and genetics is secondhand. Lee 2010 is internally inconsistent: it calls M1775R moderately destabilised in the Results yet not destabilised in the Discussion. Counted overlap = 2 (in vitro biochemistry; family genetics via a secondary table).",
+ "next_experiment": "Open Findlay Supplementary Table 1 for the M1775R SGE score; read Bouwman 2013 (mouse ES-cell complementation, no PMC copy found) and the BRCT crystal structures (Williams 2004; Clapperton 2004).",
+ "source": {
+  "id": "20516115",
+  "title": "Lee 2010, Cancer Res, doi 10.1158/0008-5472.CAN-09-4563",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3040717/",
+  "read": "FULL"
+ },
+ "logged_by": "u19-gold-lof",
+ "date": "2026-12-01"
+}

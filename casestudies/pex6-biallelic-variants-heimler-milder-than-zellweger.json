@@ -1,0 +1,23 @@
+{
+ "id": "pex6-biallelic-variants-heimler-milder-than-zellweger",
+ "title": "Biallelic PEX6 (or PEX1) variants can give mild Heimler syndrome instead of lethal peroxisome biogenesis disorder",
+ "system": "Human genetics, review chapter",
+ "gene": "PEX6",
+ "variant": "biallelic pathogenic variants (hypomorphic)",
+ "observation": "Per the abstract of a review chapter: Heimler syndrome (hearing loss, retinal dystrophy, enamel defects) is due to PEX1 or PEX6 biallelic pathogenic variants and is one of the less severe peroxisome biogenesis disorders.",
+ "expected": "Loss of a peroxisome assembly gene normally causes severe Zellweger-spectrum disease.",
+ "explanation_status": "unexplained",
+ "mechanism_class": "partial loss of function (hypomorph) proposed; not stated in abstract",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "hard",
+ "caveats": "Review abstract only; tier is a patient-genetics call, assay evidence not read. Treat as a pointer, not as evidence.",
+ "source": {
+  "id": "33417209",
+  "title": "Heimler Syndrome",
+  "url": "https://doi.org/10.1007/978-3-030-60204-8_7",
+  "read": "ABSTRACT",
+  "doi_or_pmid": "10.1007/978-3-030-60204-8_7 / PMID 33417209"
+ },
+ "logged_by": "u14",
+ "date": "2026-12-01"
+}

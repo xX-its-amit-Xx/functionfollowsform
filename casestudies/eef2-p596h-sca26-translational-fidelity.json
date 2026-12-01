@@ -1,0 +1,22 @@
+{
+ "id": "eef2-p596h-sca26-translational-fidelity",
+ "gene": "EEF2",
+ "variant": "P596H (yeast equivalent P580H)",
+ "title": "EEF2 P596H in a dominant ataxia family loosens reading-frame maintenance in yeast",
+ "system": "SCA26 family exome/targeted sequencing; Saccharomyces cerevisiae P580H model",
+ "observation": "Targeted deep sequencing of the SCA26 critical interval found one co-segregating variant, eEF2 P596H, in a domain critical for maintaining reading frame. The yeast equivalent P580H showed impaired translocation (increased -1 programmed ribosomal frameshift read-through, dual-luciferase assay) and stronger unfolded-protein-response activation after dithiothreitol or heat shock.",
+ "expected": "EEF2 is essential in screens, yet a missense that is compatible with life causes late-onset Purkinje-cell disease.",
+ "explanation_status": "partly",
+ "evidence_tier": "T2",
+ "mechanism_class": "loss of translational fidelity (hypomorph)",
+ "mechanism": "Residue sits in the domain that moves tRNA-mRNA through the ribosome; the variant raises frameshifting, producing mis-made proteins and proteostatic stress.",
+ "difficulty_proposed": "hard",
+ "caveats": "Evidence is in yeast, not human neurons; abstract only read.",
+ "source": {
+  "id": "23001565",
+  "title": "A conserved eEF2 coding variant in SCA26 leads to loss of translational fidelity and increased susceptibility to proteostatic insult (Hekman 2012, Hum Mol Genet, doi 10.1093/hmg/dds392)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3516132/",
+  "read": "ABSTRACT"
+ },
+ "date": "2026-12-01"
+}

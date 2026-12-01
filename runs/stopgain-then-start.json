@@ -1,0 +1,10 @@
+{
+ "id": "stopgain-then-start",
+ "time": "2026-12-01T20:04:01",
+ "agent": "scripted:stopgain-then-start",
+ "precision_at_10": 0.3,
+ "random_baseline": 0.1,
+ "oracle_calls": 0,
+ "spearman": 0.1367,
+ "notes": "stop codons first, then nearest the start; value -1/(1+pos/400) for stops, -0.1/(1+pos/400) otherwise. Held-out set: 10 genes, 120 cases. Uses only public case ids (gene, position, alt_aa). [ffff-proto, public data, 10 held-out genes, 120 cases]"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "fas-death-domain-dominant-negative-alps",
+ "gene": "FAS",
+ "variant": "missense/other in intracellular death domain (exons 7-9) vs extracellular",
+ "title": "FAS mutations in the death domain poison the wild-type copy; location predicts disease penetrance",
+ "system": "ALPS patients (17 unique mutations), transfected Fas-negative cell line, anti-Fas apoptosis assays",
+ "observation": "Among 17 unique FAS (APT1) mutations in ALPS probands, 12 (71%) lay in exons 7-9 (intracellular part). All patient lymphocytes had apoptotic defects; in cotransfection, intra- or extracellular mutants dominantly inhibited wild-type Fas, much more strongly for intracellular ones. ALPS-related morbidity occurred in 44% of relatives with intracellular mutations versus 0% with extracellular mutations.",
+ "expected": "A heterozygous loss of one copy would be expected to halve signalling; instead the mutant actively blocks the normal copy.",
+ "explanation_status": "partly",
+ "evidence_tier": "T2",
+ "mechanism_class": "dominant-negative",
+ "mechanism": "Fas works as a multimer; a mutant subunit joins the complex and disables it, so a heterozygote loses far more than half of the signal.",
+ "difficulty_proposed": "medium",
+ "caveats": "1999 data; abstract only read. [Orchestrator 2026-12-01: status lowered from explained to partly because the source was read only as ABSTRACT; the full text was not read.]",
+ "source": {
+  "id": "10090885",
+  "title": "Autoimmune lymphoproliferative syndrome with defective Fas: genotype influences penetrance (Jackson 1999, Am J Hum Genet, doi 10.1086/302333)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1377824/",
+  "read": "ABSTRACT"
+ },
+ "date": "2026-12-01"
+}

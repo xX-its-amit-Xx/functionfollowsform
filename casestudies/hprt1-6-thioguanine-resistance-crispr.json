@@ -1,0 +1,23 @@
+{
+ "id": "hprt1-6-thioguanine-resistance-crispr",
+ "title": "Disrupting HPRT1 makes HCT116 cells resistant to 6-thioguanine, a clean loss-of-function drug marker",
+ "system": "HCT116 cells; sequencing of drug-resistant clones; CRISPR-Cas9 validation",
+ "gene": "HPRT1",
+ "variant": "loss-of-function alleles (disrupted functional allele)",
+ "observation": "Per the abstract: sequencing of drug-resistant clones followed by Cas9 editing showed that disrupting a functional HPRT1 allele confers resistance to 6-thioguanine (the same paper shows ERCC3 point mutations conferring resistance to triptolide).",
+ "expected": "Loss of an enzyme is normally harmful; here it is protective because the drug needs the enzyme.",
+ "explanation_status": "partly",
+ "mechanism_class": "prodrug activation lost: HPRT1 converts 6-thioguanine to a toxic nucleotide",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "easy",
+ "caveats": "Abstract only; the toxic-conversion mechanism is textbook knowledge, not stated in this abstract. [Orchestrator 2026-12-01: status lowered from explained to partly because the source was read only as ABSTRACT; the full text was not read.]",
+ "source": {
+  "id": "24929529",
+  "title": "DNA sequencing and CRISPR-Cas9 gene editing for target validation in mammalian cells",
+  "url": "https://doi.org/10.1038/nchembio.1550",
+  "read": "ABSTRACT",
+  "doi_or_pmid": "10.1038/nchembio.1550 / PMID 24929529"
+ },
+ "logged_by": "u14",
+ "date": "2026-12-01"
+}

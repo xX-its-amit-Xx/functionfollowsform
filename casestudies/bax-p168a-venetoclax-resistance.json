@@ -1,0 +1,23 @@
+{
+ "id": "bax-p168a-venetoclax-resistance",
+ "gene": "BAX",
+ "variant": "P168A (missense, hinge before C-terminal helix)",
+ "title": "BAX P168A locks the tail in its pocket and lets AML cells survive venetoclax",
+ "system": "AML cell line MOLM-13 (BAX/BAK double knockout, re-expressing BAX WT or P168A); NSG mouse xenograft; patient CAL-035 relapse",
+ "observation": "In patient CAL-035 a relapse-specific BAX P168A missense variant (VAF 31.5%) emerged after venetoclax-based therapy. In BAX/BAK double-knockout MOLM-13 cells, re-expressing WT BAX restored venetoclax sensitivity but P168A did not. P168A showed no dominant-negative effect on endogenous BAX. Carbonate extraction showed venetoclax drove WT BAX, but not P168A, into the mitochondrial outer membrane; the mutant cells also resisted venetoclax in mice.",
+ "expected": "A missense change would be assumed mild; here it phenocopies loss of BAX for BH3-mimetic response.",
+ "explanation_status": "explained",
+ "evidence_tier": "T2",
+ "mechanism_class": "loss of function: failed conformational activation / membrane insertion",
+ "mechanism": "P168 is a hinge residue just before the transmembrane helix; the authors surmise P168A 'locks' the C-terminal tail in its hydrophobic pocket so BAX cannot translocate to the mitochondrial outer membrane and punch pores. The release mechanism is cited from earlier work, not tested here with purified protein.",
+ "difficulty_proposed": "medium",
+ "caveats": "Selection here is by a drug; a pooled viability screen without drug may show nothing (BAX loss is tolerated). Pocket-locking is inferred.",
+ "next_experiment": "Purified BAX P168A liposome permeabilisation assay (T3) and structure of tail release.",
+ "source": {
+  "id": "36219880",
+  "title": "Acquired mutations in BAX confer resistance to BH3-mimetic therapy in acute myeloid leukemia (Moujalled 2023, Blood, doi 10.1182/blood.2022016090)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651776/",
+  "read": "FULL"
+ },
+ "date": "2026-12-01"
+}

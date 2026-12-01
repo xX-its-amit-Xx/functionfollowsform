@@ -1,0 +1,24 @@
+{
+ "id": "brca1-e1682k-charge-flip-is-really-rna-loss",
+ "title": "BRCA1 p.Glu1682Lys: a textbook charge flip whose lethality is at the RNA level, not the salt bridge",
+ "gene": "BRCA1",
+ "variant": "NM_007294.3:c.5044G>A (NP_009225.1:p.Glu1682Lys)",
+ "system": "HAP1-Lig4KO human near-haploid cells (1N-sorted), saturation genome editing (SGE) of endogenous BRCA1, 11-day cell-survival selection; Findlay et al. 2018",
+ "observation": "In the saturation genome editing screen the single-nucleotide variant c.5044G>A, which changes glutamate 1682 to lysine (E->K) in the BRCT domain, has a function score of -1.80. That is below the authors' non-functional threshold of -1.328 and close to the nonsense median of -2.12, so the edited cells are lost from the population. The SAME study also measured, for this variant, an RNA score of -3.92: the variant allele is about 15-fold under-represented in BRCA1 messenger RNA (mRNA) relative to its share of the genomic DNA. The authors separately note that this variant's functional call contradicts the ClinVar clinical database.",
+ "expected": "A charge flip from a negatively charged glutamate (side chain -COO-, a carboxylate) to a positively charged lysine (side chain -NH3+, an ammonium) should, on Amit's D-014 mechanism, destroy a salt bridge: the attraction that held two parts of the fold (or two proteins) together becomes repulsion. The expected mechanism is therefore protein-level - a broken BRCT interface or a destabilised fold. Expected consequence: normal mRNA amount, broken protein.",
+ "explanation": "The mRNA measurement contradicts the protein-chemistry story. If the lysine were poisoning a salt bridge, the transcript would still be made at normal level and only the protein would misbehave; instead most of the transcript is gone. The most likely cause is that the single base change G->A at this position damages a splicing signal. Splicing is done by the spliceosome, which recognises short sequence motifs in the pre-mRNA (exonic splice enhancers, and the donor/acceptor consensus at exon edges) through base-pairing with small nuclear RNAs and binding by SR proteins; change one base in such a motif and the exon can be skipped or a cryptic site used, and the aberrant transcript is degraded. The paper reports exactly this class: 11% of non-functional missense SNVs are depleted from RNA by at least 4-fold, and variants depleted in mRNA are most likely affecting RNA splicing. So the amino-acid substitution printed on the variant label is, here, a side effect of a nucleotide change whose real damage is to the RNA.",
+ "explanation_status": "partly",
+ "evidence_tier": "T2",
+ "mechanism_class": "mRNA loss / splicing disruption (NOT salt-bridge loss, despite the charge flip)",
+ "difficulty_proposed": "hard",
+ "caveats": "The RNA score and the function score come from the same study, so they are not independent laboratories. The splicing explanation is the paper's general inference for low-RNA variants, not a variant-specific splicing experiment on this allele; the authors themselves propose testing BRCA1 mRNA levels in people carrying this SNV to settle it. ClinVar and the screen disagree on this variant. Cell line is HAP1-Lig4KO (a LIG4 knockout derivative of HAP1), not plain HAP1.",
+ "next_experiment": "RNA sequencing or RT-PCR across BRCA1 exons 16-17 in cells or carriers with c.5044G>A, to see whether the exon is skipped; and, to isolate the protein-chemistry question, install E1682K with a synonymous codon that leaves the splice motif intact (or express the E1682K protein from a cDNA) and ask whether the protein is still non-functional.",
+ "source": {
+  "id": "findlay2018",
+  "title": "Accurate classification of BRCA1 variants with saturation genome editing (Findlay GM et al., Nature 2018, DOI 10.1038/s41586-018-0461-z, PMID 30209399)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6181777/",
+  "read": "FULL"
+ },
+ "logged_by": "u22-dms-sources",
+ "date": "2026-12-01"
+}

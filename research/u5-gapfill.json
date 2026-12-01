@@ -1,0 +1,542 @@
+{
+ "unit": "gap-fill",
+ "depth1": "Hanna 2021 and BE3D remain unopened; a text-read lethal catalytic residue (pik1 D709A, yeast) and DepMap scale anchors (0 non-essential, -1 essential) are now sourced.",
+ "depth2": "Hanna's full text could not be opened (abstract only), so Cuella-Martin 2021, the companion screen in the same Cell issue, supplies read design and control details. Route 1 now has a named residue: Pik1 D709, a kinase-motif aspartate whose alanine swap abolishes lipid kinase activity, keeps partner binding and is reported essential. DepMap's essential scale is anchored by control genes (median 0 and -1), with separate staff-given cut-offs.",
+ "sources": [
+  {
+   "id": "hanna2021",
+   "title": "Massively parallel assessment of human variants with base editor screens",
+   "authors": "Hanna RE, Hegde M, Fagre CR, DeWeirdt PC, ... Liu DR, Neal JT, Doench JG",
+   "year": 2021,
+   "doi_or_pmid": "10.1016/j.cell.2021.01.012 / PMID 33606977",
+   "url": "https://doi.org/10.1016/j.cell.2021.01.012",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "hanna_ppr",
+   "title": "Massively parallel assessment of human variants with base editor screens (bioRxiv preprint v1)",
+   "authors": "Hanna RE et al.",
+   "year": 2020,
+   "doi_or_pmid": "10.1101/2020.05.17.100818",
+   "url": "https://www.biorxiv.org/content/10.1101/2020.05.17.100818v1.full",
+   "read": "NOT-OPENED"
+  },
+  {
+   "id": "cuella2021",
+   "title": "Functional interrogation of DNA damage response variants with base editing screens",
+   "authors": "Cuella-Martin R et al.",
+   "year": 2021,
+   "doi_or_pmid": "10.1016/j.cell.2021.01.041 / PMID 33606978 / PMC8018281",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8018281/",
+   "read": "PART"
+  },
+  {
+   "id": "park2009",
+   "title": "Essential role for Schizosaccharomyces pombe pik1 in septation",
+   "authors": "Park JS, Steinbach SK, Desautels M, Hemmingsen SM",
+   "year": 2009,
+   "doi_or_pmid": "10.1371/journal.pone.0006179 / PMID 19587793 / PMC2704394",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2704394/",
+   "read": "PART"
+  },
+  {
+   "id": "chronos2021",
+   "title": "Chronos: a cell population dynamics model of CRISPR experiments that improves inference of gene fitness effects",
+   "authors": "Dempster JM et al.",
+   "year": 2021,
+   "doi_or_pmid": "10.1186/s13059-021-02540-7 / PMID 34930405 / PMC8686573",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8686573/",
+   "read": "PART"
+  },
+  {
+   "id": "chronos_gh",
+   "title": "broadinstitute/chronos README",
+   "authors": "Broad Institute",
+   "year": 2021,
+   "doi_or_pmid": "n/a",
+   "url": "https://github.com/broadinstitute/chronos",
+   "read": "SUMMARY"
+  },
+  {
+   "id": "depmap_forum",
+   "title": "DepMap forum: Genetic Dependencies FAQ (Dempster, 2020/2022) and Common essentials (Montgomery, 2022)",
+   "authors": "DepMap staff",
+   "year": 2022,
+   "doi_or_pmid": "n/a",
+   "url": "https://forum.depmap.org/t/depmap-genetic-dependencies-faq/131 ; https://forum.depmap.org/t/common-essentials/1446",
+   "read": "SUMMARY"
+  },
+  {
+   "id": "be3d_search",
+   "title": "Web searches for 'BE3D' (two queries)",
+   "authors": "n/a",
+   "year": 2026,
+   "doi_or_pmid": "n/a",
+   "url": "n/a",
+   "read": "SUMMARY"
+  }
+ ],
+ "nodes": [
+  {
+   "claim": "Hanna et al. 2021 used cytosine base editors in pooled screens and, per its abstract, benchmarked them in positive and negative selection, finding known loss-of-function BRCA1/BRCA2 mutations with high precision, and built a library predicted to make 52,034 ClinVar variants in 3,584 genes.",
+   "why": "A cytosine base editor (a Cas9 that cannot cut both DNA strands, fused to an enzyme that turns C into T) changes one letter at a guide-chosen spot; cells whose edit breaks an essential protein shrink in the pool, and sequencing guide counts shows which edits hurt.",
+   "source": "hanna2021",
+   "read": "ABSTRACT",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "The full text of Hanna et al. (assay design, controls, per-result detail) was NOT opened: it is not in PMC or Europe PMC open full text, and the bioRxiv preprint returned HTTP 429 on every attempt.",
+     "why": "Only the abstract and metadata were read, so no verbatim excerpts or control details are claimed from this paper.",
+     "source": "hanna_ppr",
+     "read": "NOT-OPENED",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Same-issue companion paper (Cuella-Martin 2021) states its screen design: a ~11,000-guide library for 27 DNA-damage-response genes, cells expressing BE3 (a cytosine base editor), cultured 18 days, with nonsense/splice edits in common essential genes as lethal positive controls.",
+   "why": "Controls tell you what 'dead' and 'unharmed' look like so a missense edit can be placed between them: guides making stop codons in essential genes must drop out; non-targeting guides, guides at a safe-harbour site (AAVS1) and guides with no editable base in the window must not.",
+   "source": "cuella2021",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "In that screen, nonsense and splice edits were the categories most often below the cut-off (bottom 5% of negative controls), while missense edits gave variable outcomes.",
+     "why": "A stop codon or broken splice site usually removes the whole protein; a missense swaps one amino acid, which harms only if that residue matters, so missense effects spread out.",
+     "source": "cuella2021",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Route 1 (a catalytic-site residue change kills the cell) has a named, text-read example: Aspartate 709 of fission-yeast Pik1, a phosphatidylinositol 4-kinase (a lipid-phosphorylating enzyme), is a conserved residue in the lipid-kinase motif; D709A has little or no lipid kinase activity but still binds Cdc4, and the D709 residue is reported essential.",
+   "why": "The authors write that D709 sits in a DRH motif and is one of several residues involved in ATP binding and phosphate transfer, so swapping its acidic side chain for alanine removes the chemistry while leaving the protein folded and still able to bind its partner: the loss is of activity, not of presence or binding.",
+   "source": "park2009",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "The essentiality test was genetic: in heterozygous diploids carrying pik1 D709A, 6 of 8 dissected spore tetrads gave only 2 of 4 colonies, so spores carrying D709A could not grow.",
+     "why": "Each tetrad holds 4 spores; if the mutant allele were harmless all 4 would grow, so 2-of-4 means the half carrying the mutant die.",
+     "source": "park2009",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "The R838A change, which blocks Cdc4 binding but keeps kinase activity, is dispensable, which separates 'needs the enzyme chemistry' from 'needs the partner contact'.",
+     "why": "Two residues in one protein, two jobs; only the catalytic one is required for viability in this assay.",
+     "source": "park2009",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "Caveat: this is a yeast lipid kinase tested by classical genetics, not a human base-editing screen, and the abstract's own wording is that D709 is essential for kinase activity and septation (cell-division wall formation).",
+     "why": "It shows the principle (a single catalytic residue can be lethal) but not human numbers.",
+     "source": "park2009",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Hanna-type base-editing screens and the DepMap use the same logic to define 'dead': a reference set of known essential genes sets one end of a scale and non-essential genes the other.",
+   "why": "Raw guide dropout is unitless; anchoring to controls turns it into a comparable score.",
+   "source": "chronos2021",
+   "read": "PART",
+   "confidence": "med",
+   "children": [
+    {
+     "claim": "Chronos (the DepMap CRISPR gene-effect algorithm) is a model of cell proliferation after knockout; its authors recommend scaling the inferred matrix so the median of non-essential genes is 0 and the median of essential genes is -1, globally.",
+     "why": "A score of -1 therefore means 'as depleted as a typical essential gene'; 0 means 'as neutral as a typical non-essential gene'.",
+     "source": "chronos2021",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "The Chronos paper does not itself define the DepMap portal's 'common essential' list; it says it used a predefined common-essential set from independent data as positive controls, and its README leaves the essential list to the user.",
+     "why": "A paper that uses a control list is not the place that defines the list; the definition lives in DepMap's release documentation.",
+     "source": "chronos2021",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "DepMap staff (forum posts, not a formal methods paper) say: gene effect below -0.5 is depletion in most lines and below -1 is strong killing; probability-of-dependency 0.5 or higher is a sensible cut-off; and the portal's common-essential label derives from the CRISPR data, whereas common_essential.csv lists genes Hart/Biomen published as common essential.",
+     "why": "So 'essential' has at least three working meanings (score threshold, probability threshold, a published reference list) and a result can change with the one chosen.",
+     "source": "depmap_forum",
+     "read": "SUMMARY",
+     "confidence": "med",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "The 'BE3D' method (reported ~20-30% coverage; neighbour normalisation) could not be found in any paper, preprint or README by two web searches and PubMed.",
+   "why": "This is a negative result of limited power: 0 hits for the string 'BE3D' in a PubMed title/abstract search and two general web searches. The name may be internal, differently spelled, or in a repository not indexed; so the claim is 'not found', not 'does not exist'.",
+   "source": "be3d_search",
+   "read": "SUMMARY",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "The nearest published method that shares information among neighbouring guides and normalises per-guide editing activity is BEAN (Nature Genetics 2024), reported by search-result snippets only.",
+     "why": "Not opened; named only as a lead for what a neighbour-sharing normalisation looks like.",
+     "source": "be3d_search",
+     "read": "SUMMARY",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "base editor",
+   "plain": "A Cas9 protein that cannot cut both DNA strands, glued to an enzyme that chemically changes one DNA letter",
+   "connotation": "Precise single-letter edit without a double-strand break",
+   "context": "Hanna; Cuella-Martin",
+   "source": "hanna2021",
+   "links": [
+    "cytosine base editor",
+    "BE3"
+   ]
+  },
+  {
+   "term": "cytosine base editor",
+   "plain": "A base editor whose enzyme turns C into T (via uracil) so a C:G pair becomes T:A",
+   "connotation": "The type used in these screens",
+   "context": "Screens",
+   "source": "hanna2021",
+   "links": [
+    "base editor"
+   ]
+  },
+  {
+   "term": "BE3",
+   "plain": "An early cytosine base editor: rat APOBEC1 enzyme + Cas9 nickase + uracil glycosylase inhibitor",
+   "connotation": "Used in Cuella-Martin cells",
+   "context": "Screens",
+   "source": "cuella2021",
+   "links": [
+    "base editor"
+   ]
+  },
+  {
+   "term": "pooled screen",
+   "plain": "Thousands of edits made in one dish of cells, followed by counting which edits grow or shrink",
+   "connotation": "Efficient way to test many variants at once",
+   "context": "Hanna",
+   "source": "hanna2021",
+   "links": [
+    "log2 fold change"
+   ]
+  },
+  {
+   "term": "sgRNA",
+   "plain": "single guide RNA: the short RNA that steers Cas9 to a DNA address",
+   "connotation": "One guide, one target site",
+   "context": "Screens",
+   "source": "cuella2021",
+   "links": [
+    "base editor"
+   ]
+  },
+  {
+   "term": "log2 fold change (LFC)",
+   "plain": "log base 2 of guide count at the end divided by count at the start; -1 means halved",
+   "connotation": "Negative = dropout",
+   "context": "Cuella-Martin",
+   "source": "cuella2021",
+   "links": [
+    "pooled screen"
+   ]
+  },
+  {
+   "term": "nonsense mutation",
+   "plain": "An edit that turns an amino-acid codon into a stop signal, truncating the protein",
+   "connotation": "Positive control for lethality in essential genes",
+   "context": "Cuella-Martin",
+   "source": "cuella2021",
+   "links": [
+    "iSTOP"
+   ]
+  },
+  {
+   "term": "iSTOP",
+   "plain": "A design rule for choosing base-editing guides that create stop codons",
+   "connotation": "Used as lethal positive controls",
+   "context": "Cuella-Martin",
+   "source": "cuella2021",
+   "links": [
+    "nonsense mutation"
+   ]
+  },
+  {
+   "term": "missense mutation",
+   "plain": "An edit that swaps one amino acid for another",
+   "connotation": "Effect depends on which residue and how it is changed",
+   "context": "Screens",
+   "source": "cuella2021",
+   "links": [
+    "catalytic residue"
+   ]
+  },
+  {
+   "term": "splice-site mutation",
+   "plain": "An edit at the boundary where cells cut and join RNA pieces, often wrecking the message",
+   "connotation": "Often knocks the gene out",
+   "context": "Cuella-Martin",
+   "source": "cuella2021",
+   "links": []
+  },
+  {
+   "term": "negative control guide",
+   "plain": "A guide expected to do nothing (non-targeting, AAVS1 safe-harbour, or no editable base in window)",
+   "connotation": "Sets the 'unharmed' baseline",
+   "context": "Cuella-Martin",
+   "source": "cuella2021",
+   "links": [
+    "empty-window guide"
+   ]
+  },
+  {
+   "term": "empty-window guide",
+   "plain": "A guide whose editing window has no editable base, so no edit happens",
+   "connotation": "Control that still cuts-binds DNA",
+   "context": "Cuella-Martin",
+   "source": "cuella2021",
+   "links": [
+    "negative control guide"
+   ]
+  },
+  {
+   "term": "AAVS1",
+   "plain": "A genome 'safe harbour' where changes do not harm cells",
+   "connotation": "Negative control site",
+   "context": "Cuella-Martin",
+   "source": "cuella2021",
+   "links": []
+  },
+  {
+   "term": "ROC curve",
+   "plain": "A plot of true-positive rate vs false-positive rate across thresholds, showing how well a score separates two classes",
+   "connotation": "Used to judge screen quality",
+   "context": "Cuella-Martin",
+   "source": "cuella2021",
+   "links": []
+  },
+  {
+   "term": "catalytic residue",
+   "plain": "An amino acid whose side chain takes part in the chemical reaction an enzyme performs",
+   "connotation": "Changing it can kill activity while leaving the protein folded",
+   "context": "Pik1 D709",
+   "source": "park2009",
+   "links": [
+    "active site"
+   ]
+  },
+  {
+   "term": "active site",
+   "plain": "The pocket on an enzyme where substrate binds and reacts",
+   "connotation": "Where catalytic residues sit",
+   "context": "Enzymes",
+   "source": "park2009",
+   "links": [
+    "catalytic residue"
+   ]
+  },
+  {
+   "term": "kinase",
+   "plain": "An enzyme that attaches a phosphate group to another molecule using ATP",
+   "connotation": "Pik1 phosphorylates a lipid",
+   "context": "Pik1",
+   "source": "park2009",
+   "links": [
+    "ATP"
+   ]
+  },
+  {
+   "term": "ATP",
+   "plain": "Adenosine triphosphate, the cell's energy-carrying molecule that kinases use as phosphate donor",
+   "connotation": "Binding it is part of kinase chemistry",
+   "context": "Pik1",
+   "source": "park2009",
+   "links": [
+    "kinase"
+   ]
+  },
+  {
+   "term": "kinase-dead",
+   "plain": "A kinase with an altered residue so it no longer does the reaction",
+   "connotation": "Lets one ask if activity is needed",
+   "context": "Pik1 D709A",
+   "source": "park2009",
+   "links": [
+    "catalytic residue"
+   ]
+  },
+  {
+   "term": "heterozygous diploid",
+   "plain": "A cell with two chromosome sets, one carrying the wild-type gene and one the mutant",
+   "connotation": "Lets one test lethal alleles because the wild-type copy keeps the cell alive until spores form",
+   "context": "Pik1",
+   "source": "park2009",
+   "links": [
+    "tetrad"
+   ]
+  },
+  {
+   "term": "tetrad",
+   "plain": "The four spores from one yeast meiosis",
+   "connotation": "2-of-4 viability implies a lethal allele",
+   "context": "Pik1",
+   "source": "park2009",
+   "links": [
+    "heterozygous diploid"
+   ]
+  },
+  {
+   "term": "Chronos",
+   "plain": "DepMap's algorithm that estimates each gene's knockout effect from guide counts using a cell-growth model",
+   "connotation": "Source of CRISPR gene-effect scores",
+   "context": "DepMap",
+   "source": "chronos2021",
+   "links": [
+    "gene effect"
+   ]
+  },
+  {
+   "term": "gene effect",
+   "plain": "Chronos score; 0 ~ typical non-essential, -1 ~ typical essential",
+   "connotation": "Scale anchored by control gene sets",
+   "context": "DepMap",
+   "source": "chronos2021",
+   "links": [
+    "common essential"
+   ]
+  },
+  {
+   "term": "common essential gene",
+   "plain": "A gene needed in nearly all cell lines tested; definitions differ (published list vs data-derived)",
+   "connotation": "Not one fixed threshold",
+   "context": "DepMap",
+   "source": "depmap_forum",
+   "links": [
+    "gene effect"
+   ]
+  },
+  {
+   "term": "probability of dependency",
+   "plain": "DepMap's chance a gene's effect came from the essential rather than non-essential distribution; 0.5 suggested cut-off",
+   "connotation": "Binary call",
+   "context": "DepMap",
+   "source": "depmap_forum",
+   "links": [
+    "gene effect"
+   ]
+  },
+  {
+   "term": "DepMap",
+   "plain": "Cancer Dependency Map: a Broad Institute resource of knockout screens across many cancer cell lines",
+   "connotation": "Public data portal",
+   "context": "DepMap",
+   "source": "chronos2021",
+   "links": [
+    "Chronos"
+   ]
+  },
+  {
+   "term": "BEAN",
+   "plain": "A Bayesian method that models per-guide editing and shares information between neighbouring guides in base-editing screens",
+   "connotation": "Lead only; snippet-level",
+   "context": "Search",
+   "source": "be3d_search",
+   "links": []
+  }
+ ],
+ "excerpts": [
+  {
+   "quote": "Additionally, sgRNAs designed to generate stop codons in common essential genes were included as positive controls for cell lethality (hereafter, iSTOP controls) (Hart et al., 2015), while non-targeting sgRNAs, AAVS1-targeting sgRNAs and sgRNAs targeting essential loci without cytosines within the editing window (hereafter, empty-window) were used as negative controls.",
+   "where": "Results, first section (Cuella-Martin 2021)",
+   "source": "cuella2021",
+   "read": "PART",
+   "note": "What counts as 'dead' and 'unharmed' in a base-editing screen."
+  },
+  {
+   "quote": "The transduced cells were then cultured for 18 days and log_2_-fold change (LFC), p-value and gene rank for each sgRNA were com",
+   "where": "Results, first section (Cuella-Martin 2021; sentence truncated in extraction)",
+   "source": "cuella2021",
+   "read": "PART",
+   "note": "Assay duration."
+  },
+  {
+   "quote": "A conserved aspartic acid residue, D709, within a DRH motif unique to lipid kinases, is one of several residues involved in ATP binding and phosphate transfer [54].",
+   "where": "Results, 'Pik1 residues D709 and R838 are required for lipid kinase and Cdc4-binding activities'",
+   "source": "park2009",
+   "read": "PART",
+   "note": "Why D709 is a catalytic-site residue."
+  },
+  {
+   "quote": "In conclusion, Pik1 with the D709A substitution has little or no lipid kinase activity, but retains its ability to interact with Cdc4.",
+   "where": "Results, same section",
+   "source": "park2009",
+   "read": "PART",
+   "note": "Activity lost, binding kept."
+  },
+  {
+   "quote": "Analysis of the germination and growth potential of spores from 8 azygotic asci from the pik1/pik1^D709A^ strain (N1565) revealed that the D709 residue is essential, presumably reflecting a requirement for Pik1 lipid kinase activity at 30°C.",
+   "where": "Results, 'Pik1 lipid kinase activity is essential'",
+   "source": "park2009",
+   "read": "PART",
+   "note": "The lethality evidence."
+  },
+  {
+   "quote": "For interpretability, we recommend users shift and scale the whole inferred gene matrix so the median of all nonessential gene scores is 0 and the median of all essential gene scores is -1 globally, not per cell line.",
+   "where": "Chronos paper, Discussion/Methods (Dempster 2021)",
+   "source": "chronos2021",
+   "read": "PART",
+   "note": "What -1 means."
+  }
+ ],
+ "figure_data": [
+  {
+   "title": "Pik1 spore viability",
+   "what_it_teaches": "A lethal allele in a heterozygote shows up as half the spores dying",
+   "data": {
+    "asci_dissected_D709A": 8,
+    "asci_with_only_2_of_4_spores_growing": 6,
+    "asci_dissected_D709A_R838A": 9,
+    "asci_with_2_of_4_growing_double": 7,
+    "source": "Park 2009 Results (counts as quoted)"
+   },
+   "interaction": "Reader picks allele (WT, D709A, R838A, both) and sees expected vs observed tetrads"
+  },
+  {
+   "title": "What 'essential' means in DepMap",
+   "what_it_teaches": "Same gene can be essential or not depending on threshold",
+   "data": {
+    "gene_effect_thresholds": {
+     "depletion_in_most_lines": -0.5,
+     "strong_killing": -1.0
+    },
+    "probability_cutoff": 0.5,
+    "source": "DepMap forum, Dempster 2020 (secondhand summary, SUMMARY)"
+   },
+   "interaction": "Reader slides a gene-effect cutoff and watches the essential-gene count change (counts not supplied here)"
+  }
+ ],
+ "unknowns": [
+  "Hanna 2021 full text and preprint NOT opened (not in PMC/Europe PMC; bioRxiv 429); assay design, controls and per-result detail from Hanna are unverified. Cuella-Martin 2021 is the same-issue companion and was only searched by pattern (PART).",
+  "BE3D, ~20-30% coverage and neighbour normalisation: not found; 0 results by PubMed title/abstract query and two web searches, which could miss internal or differently named work.",
+  "Pik1 example is yeast, a lipid kinase, from classical genetics (not a screen); a human active-site mutant with a screen result is still not found. Cuella-Martin mentions CDK12 kinase-domain missense edits causing growth disadvantage but not a single named active-site residue.",
+  "DepMap's formal common-essential rule was not read from a primary methods document; the forum text is staff-posted and was read via a summarising fetch (SUMMARY), and the portal's definition image was unreadable. Chronos paper itself does not give the threshold.",
+  "Chronos and Cuella pass was text-pattern extraction, not a complete read."
+ ],
+ "generalises": "A measurement is only meaningful against reference points: a screen anchors to known dead and known harmless controls, a scale (-1/0) to essential and non-essential genes, and a mutant test to a wild-type copy; the same applies to any assay, e.g. clinical lab ranges."
+}

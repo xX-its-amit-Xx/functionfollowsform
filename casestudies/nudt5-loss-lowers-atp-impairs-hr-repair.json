@@ -1,0 +1,23 @@
+{
+ "id": "nudt5-loss-lowers-atp-impairs-hr-repair",
+ "title": "NUDT5 loss lowers cellular ATP and impairs RAD51 recruitment and homologous recombination",
+ "system": "Human cell lines, DNA-damage assays",
+ "gene": "NUDT5",
+ "variant": "loss of NUDT5 (knockout/knockdown)",
+ "observation": "Per the abstract: NUDT5 is recruited to damage sites through PARG; its loss reduces basal ATP, worsens the ATP drop during repair, impairs RAD51 recruitment and homologous recombination, and does not regulate PARP or PARG activity.",
+ "expected": "A metabolic nudix hydrolase would not be expected to be needed for DNA repair.",
+ "explanation_status": "partly",
+ "mechanism_class": "energy supply to repair (ATP) rather than signalling; exact route unproven ('may be important')",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "hard",
+ "caveats": "Abstract only; authors themselves hedge on ATP versus mono(ADP-ribose) clearance.",
+ "source": {
+  "id": "36543120",
+  "title": "The ADP-ribose hydrolase NUDT5 is important for DNA repair",
+  "url": "https://doi.org/10.1016/j.celrep.2022.111866",
+  "read": "ABSTRACT",
+  "doi_or_pmid": "10.1016/j.celrep.2022.111866 / PMID 36543120"
+ },
+ "logged_by": "u14",
+ "date": "2026-12-01"
+}

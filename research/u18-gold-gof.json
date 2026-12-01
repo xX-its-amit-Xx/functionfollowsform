@@ -1,0 +1,195 @@
+{
+ "unit": "u18-gold-gof",
+ "depth1": "Of the gain-of-function variants tried, only KRAS G12C (in the 47-gene box) reached 4 independent evidence lines with full-text support; PIK3CA H1047R and KRAS G12D did not.",
+ "depth2": "KRAS G12C has two independent screens (saturation mutagenesis in H358; base editing in H23), cell data (viability, apoptosis, RAF binding, KRAS siRNA) and crystal/biochemistry from one paper, plus patient resistance reports. The weak links are that the 'killing' is drug-induced (oncogene addiction), the hydrolysis defect is cited not tested, and ClinVar/gnomAD for G12C itself was not opened. PIK3CA H1047R has only one full-text mechanistic paper (HDX-MS, ATPase, membrane binding) and its crystal structure and cell data are abstract-only; base editors could not install H1047. KRAS G12D (MRTX1133) papers had no open full text.",
+ "sources": [
+  {
+   "id": "ostrem2013",
+   "title": "K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions",
+   "authors": "Ostrem JM et al.",
+   "year": 2013,
+   "doi_or_pmid": "10.1038/nature12796 / PMID 24256730",
+   "url": "https://doi.org/10.1038/nature12796",
+   "read": "FULL"
+  },
+  {
+   "id": "feng2022",
+   "title": "A saturation mutagenesis screen uncovers resistant and sensitizing secondary KRAS mutations to clinical KRAS-G12C inhibitors",
+   "authors": "Feng S et al.",
+   "year": 2022,
+   "doi_or_pmid": "10.1073/pnas.2120512119 / PMID 35471904",
+   "url": "https://doi.org/10.1073/pnas.2120512119",
+   "read": "FULL"
+  },
+  {
+   "id": "coelho2024",
+   "title": "Base editing screens define the genetic landscape of cancer drug resistance mechanisms",
+   "authors": "Coelho MA et al.",
+   "year": 2024,
+   "doi_or_pmid": "10.1038/s41588-024-01948-8 / PMID 39424923",
+   "url": "https://doi.org/10.1038/s41588-024-01948-8",
+   "read": "FULL"
+  },
+  {
+   "id": "jenkins2023",
+   "title": "Oncogenic mutations of PIK3CA lead to increased membrane recruitment driven by reorientation of the ABD, p85 and C-terminus",
+   "authors": "Jenkins ML et al.",
+   "year": 2023,
+   "doi_or_pmid": "10.1038/s41467-023-35789-6 / PMID 36635288",
+   "url": "https://doi.org/10.1038/s41467-023-35789-6",
+   "read": "FULL"
+  },
+  {
+   "id": "mandelker2009",
+   "title": "A frequent kinase domain mutation that changes the interaction between PI3Kalpha and the membrane",
+   "authors": "Mandelker D et al.",
+   "year": 2009,
+   "doi_or_pmid": "10.1073/pnas.0908444106 / PMID 19805105",
+   "url": "https://doi.org/10.1073/pnas.0908444106",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "hallin2022",
+   "title": "Anti-tumor efficacy of a potent and selective non-covalent KRAS G12D inhibitor",
+   "authors": "Hallin J et al.",
+   "year": 2022,
+   "doi_or_pmid": "10.1038/s41591-022-02007-7 / PMID 36216931",
+   "url": "https://doi.org/10.1038/s41591-022-02007-7",
+   "read": "ABSTRACT"
+  }
+ ],
+ "nodes": [
+  {
+   "claim": "KRAS G12C meets 4 evidence lines (T1 x2, T2, T3) with FULL reads.",
+   "why": "See casestudies/kras-g12c-gold-end-to-end-chain.json, 8-step chain with quotes.",
+   "source": "ostrem2013",
+   "read": "FULL",
+   "confidence": "med",
+   "children": [
+    {
+     "claim": "Cys 12 sits next to the nucleotide pocket and the switch regions.",
+     "why": "Puts a reactive thiol where a drug can lock the switch.",
+     "source": "ostrem2013",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "Drug binding shifts nucleotide preference from GTP (relative affinity 0.6) to GDP (3.5-3.9) and cuts RAF binding.",
+     "why": "Switch-II moves, Gly 60/Thr 35 leave the gamma-phosphate, Mg2+ lost.",
+     "source": "ostrem2013",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "G12C lines show lower viability and more apoptosis than non-G12C lines.",
+     "why": "They depend on mutant K-Ras signalling.",
+     "source": "ostrem2013",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "Saturation mutagenesis of KRAS G12C in H358 finds drug-pocket resistance variants and switch-region sensitizers.",
+     "why": "Variants that keep drug off or K-Ras on survive; others die.",
+     "source": "feng2022",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "Base editing in H23 finds R68G/D69G pocket variants and MEK1/2 activating variants rescue.",
+     "why": "Cells need K-Ras-MEK-ERK output.",
+     "source": "coelho2024",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "PIK3CA H1047R does NOT meet the bar.",
+   "why": "Only Jenkins 2023 is FULL (T3); Mandelker 2009 structure ABSTRACT only; Burke 2012 no PMC text; Coelho states H1047 was not detected by the base editors; no cell-dependence paper found.",
+   "source": "jenkins2023",
+   "read": "FULL",
+   "confidence": "med",
+   "children": [
+    {
+     "claim": "H1047R and G1049R raise basal ATPase activity and membrane binding by disrupting the inhibitory C-terminus contact.",
+     "why": "Reorients the lipid-binding WIF motif toward the membrane.",
+     "source": "jenkins2023",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "GTPase",
+   "plain": "An enzyme that cuts the end phosphate off GTP.",
+   "connotation": "on/off switch protein",
+   "context": "RAS",
+   "source": "ostrem2013",
+   "links": [
+    "GAP"
+   ]
+  },
+  {
+   "term": "GAP",
+   "plain": "GTPase-activating protein; speeds GTP cutting so RAS turns off.",
+   "connotation": "brake",
+   "context": "RAS cycle",
+   "source": "ostrem2013",
+   "links": [
+    "GTPase"
+   ]
+  },
+  {
+   "term": "Oncogene addiction",
+   "plain": "A cancer cell that needs its mutant driver protein to survive, so removing it kills the cell.",
+   "connotation": "vulnerability",
+   "context": "G12C lines",
+   "source": "ostrem2013",
+   "links": []
+  }
+ ],
+ "excerpts": [
+  {
+   "quote": "the group of cell lines containing G12C mutations (H1792, H358, H23 and Calu-1) showed decreased viability ... and increased apoptosis ... relative to the group lacking this mutation",
+   "where": "Ostrem 2013 Results",
+   "source": "ostrem2013",
+   "read": "FULL",
+   "note": "cell-kill line"
+  },
+  {
+   "quote": "PIK3CA H1047 driver variants were not detected due to the editing and saturation constraints of the CBE and ABE NGN base editors",
+   "where": "Coelho 2024 Results",
+   "source": "coelho2024",
+   "read": "FULL",
+   "note": "why H1047R has no screen line"
+  }
+ ],
+ "figure_data": [
+  {
+   "title": "GTP vs GDP affinity of K-Ras(G12C)",
+   "what_it_teaches": "Drug flips nucleotide preference",
+   "data": {
+    "no drug": 0.6,
+    "cpd 8": 3.9,
+    "cpd 12": 3.5,
+    "source": "Ostrem 2013 Results (relative GTP affinity; higher favours GDP)"
+   },
+   "interaction": "toggle drug"
+  }
+ ],
+ "unknowns": [
+  "ClinVar/gnomAD/COSMIC for KRAS G12C not opened",
+  "intrinsic and GAP hydrolysis rates for G12C not opened (Hunter 2015 no open text)",
+  "KRAS G12D, HRAS, NRAS, BAX/BCL2 family GOF candidates not assembled to 4 lines",
+  "PIK3CA cell-dependence full-text not found"
+ ],
+ "generalises": "Oncogene addiction plus a mutant-specific handle (here a cysteine): the same logic works for BRAF V600E and EGFR T790M drugs."
+}

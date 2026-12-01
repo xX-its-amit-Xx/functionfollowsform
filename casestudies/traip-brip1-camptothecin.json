@@ -1,0 +1,22 @@
+{
+ "id": "traip-brip1-camptothecin",
+ "title": "Base-editing guides in TRAIP and BRIP1 gave unexpected drug resistance",
+ "system": "Human cells, base-editing screen of DNA damage response genes",
+ "gene": "TRAIP, BRIP1",
+ "variant": "base-editing guides (varied)",
+ "observation": "Base-editing guides against TRAIP and BRIP1 gave unexpected resistance to the drug camptothecin, although TRAIP is described as required for cell viability.",
+ "expected": "Edits in an essential gene should reduce fitness, not give resistance.",
+ "explanation_status": "partly",
+ "mechanism_class": "unclear (separation-of-function candidate, our label)",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "hard",
+ "caveats": "TRAIP region characterised in follow-up; BRIP1 resistance reported without a full mechanism in the text read.",
+ "source": {
+  "id": "u4:S4",
+  "title": "Functional interrogation of DNA damage response variants with base editing screens",
+  "url": "https://doi.org/10.1016/j.cell.2021.01.041",
+  "read": "FULL",
+  "doi_or_pmid": "10.1016/j.cell.2021.01.041 / PMID 33606978 / PMC8018281"
+ },
+ "date": "2026-12-01"
+}

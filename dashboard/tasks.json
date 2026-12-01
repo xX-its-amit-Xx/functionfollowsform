@@ -1,0 +1,11 @@
+[
+ {"name":"Save meeting brief","track":"Eval","status":"done","due":"2026-12-01 18:00"},
+ {"name":"Draft six-question spec (SANDBOX_SPEC.md)","track":"Eval","status":"done","due":"2026-12-01 18:00"},
+ {"name":"Clone BroadBox starter repo","track":"Eval","status":"done","due":"2026-12-01 18:00"},
+ {"name":"Build sandbox from starter (sandbox.json/py, oracle)","track":"Eval","status":"todo","due":"2026-12-01 18:00"},
+ {"name":"broadbox check passes (must-fix)","track":"Eval","status":"todo","due":"2026-12-01 18:00"},
+ {"name":"Google Doc write-up shared with organizers","track":"Eval","status":"todo","due":"2026-12-01 18:00"},
+ {"name":"ClinVar overlap with the 283 genes","track":"Data","status":"todo","due":""},
+ {"name":"Post framing to team Slack","track":"Team","status":"todo","due":""},
+ {"name":"AI scientist agent design","track":"Agent","status":"todo","due":"2026-12-02 13:30"}
+]

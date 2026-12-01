@@ -1,0 +1,27 @@
+[
+ {
+  "gene": "ARNT",
+  "position": 453,
+  "alt_aa": "K"
+ },
+ {
+  "gene": "BRCA2",
+  "position": 1886,
+  "alt_aa": "*"
+ },
+ {
+  "gene": "MED12",
+  "position": 1032,
+  "alt_aa": "Y"
+ },
+ {
+  "gene": "NF1",
+  "position": 1550,
+  "alt_aa": "K"
+ },
+ {
+  "gene": "PIK3CA",
+  "position": 463,
+  "alt_aa": "K"
+ }
+]

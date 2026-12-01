@@ -1,0 +1,23 @@
+{
+ "id": "bak1-g126s-combo-bcl2-mcl1-resistance",
+ "gene": "BAK1",
+ "variant": "G126S (missense, emerged under drug)",
+ "title": "Unexpected BAK G126S appears alongside BAX loss after dual BCL-2 plus MCL1 inhibitor selection",
+ "system": "OCI-AML3 cells made resistant to combined BCL-2 and MCL1 inhibitors (3 months)",
+ "observation": "In OCI-AML3 cells resistant to combined BCL-2 and MCL1 inhibition, genomic analysis revealed 'the unexpected emergence of a BAK G126S variant' together with expanded BAX E41Gfs*33 (VAF 90%); BAK expression also appeared attenuated. No pathogenic BAK variants were found in patients relapsing after venetoclax or chemotherapy without MCL1 inhibitor exposure.",
+ "expected": "BAK variants were not expected; BAX was the dominant resistance route.",
+ "explanation_status": "unexplained",
+ "evidence_tier": "T2",
+ "mechanism_class": "unexplained",
+ "mechanism": "Not tested. The authors suggest MCL1-selective inhibitors may favour BAK variants with impaired function when BAX is already defective, but did not assay G126S itself.",
+ "difficulty_proposed": "hard",
+ "caveats": "Single cell line; G126S function untested; co-occurs with BAX loss so its own contribution is unknown.",
+ "next_experiment": "Express BAK G126S in BAX/BAK double-knockout cells and test killing by BH3-mimetics; purified-protein oligomerisation assay.",
+ "source": {
+  "id": "36219880",
+  "title": "Acquired mutations in BAX confer resistance to BH3-mimetic therapy in acute myeloid leukemia (Moujalled 2023, Blood, doi 10.1182/blood.2022016090)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651776/",
+  "read": "FULL"
+ },
+ "date": "2026-12-01"
+}

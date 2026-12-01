@@ -1,0 +1,22 @@
+{
+ "id": "rps20-missense-dba-yeast-growth",
+ "gene": "RPS20",
+ "variant": "de novo missense at one residue (two different substitutions)",
+ "title": "Two different missense changes at one RPS20 residue cause Diamond-Blackfan anemia",
+ "system": "Two unrelated children (exome); yeast mutation of the cognate residue",
+ "observation": "Two unrelated children with Diamond-Blackfan anemia carried de novo missense variants at the same RPS20 amino acid with different substitutions; both reduced RPS20 protein level. Yeast with the cognate mutation had defects in growth, ribosome biogenesis and polysome formation. Earlier truncating RPS20 carriers had familial colorectal cancer without DBA features.",
+ "expected": "Different allele types of the same gene give different tissues affected (blood versus colon).",
+ "explanation_status": "partly",
+ "evidence_tier": "T2",
+ "mechanism_class": "reduced protein level / ribosome biogenesis defect",
+ "mechanism": "Lower RPS20 protein means fewer functional small subunits; why red cell precursors are most sensitive is not explained in the abstract.",
+ "difficulty_proposed": "medium",
+ "caveats": "Abstract only; two patients.",
+ "source": {
+  "id": "32790018",
+  "title": "Expansion of germline RPS20 mutation phenotype to include Diamond-Blackfan anemia (Bhar 2020, Hum Mutat, doi 10.1002/humu.24092)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7857045/",
+  "read": "ABSTRACT"
+ },
+ "date": "2026-12-01"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "lacoste-mislocalization-clinvar",
+ "title": "1 in 6 ClinVar pathogenic variants moves to the wrong place in the cell",
+ "system": "Imaged missense variants of 1,269 proteins (3,448 variants)",
+ "gene": "many",
+ "variant": "missense, ClinVar-labelled",
+ "observation": "16% (135 of 822) of ClinVar pathogenic or likely pathogenic variants were mislocalized versus 6% (9 of 162) of benign or likely benign variants.",
+ "expected": "Pathogenic variants mostly act at the protein's site, not its location.",
+ "explanation_status": "partly",
+ "mechanism_class": "mislocalization, mainly via destabilisation (abstract)",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "medium",
+ "caveats": "Mechanism statement (destabilisation, failed membrane insertion) is from the abstract only. Cell-line imaging of tagged proteins.",
+ "source": {
+  "id": "u8:S5",
+  "title": "Pervasive mislocalization of pathogenic coding variants underlying human disorders",
+  "url": "https://doi.org/10.1016/j.cell.2024.09.003",
+  "read": "PART",
+  "doi_or_pmid": "10.1016/j.cell.2024.09.003 / PMID 39353438 / PMC11568917"
+ },
+ "date": "2026-12-01"
+}

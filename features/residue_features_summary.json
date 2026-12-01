@@ -1,0 +1,33 @@
+{
+ "screen_rows_read": 230156,
+ "screen_table": "C:\\Temp\\ffff\\curated\\guide_lfc.csv",
+ "rows_emitted": 21900,
+ "distinct_changes_gene_pos_ref_alt": 3658,
+ "rows_per_editor_cell_line": {
+  "be3/A375": 3650,
+  "be3/HA1E": 3650,
+  "be3/HAP1": 3650,
+  "be3/MELJUSO": 3650,
+  "be3/OVCAR8": 3650,
+  "be4/A375": 3650
+ },
+ "control_guides_per_editor_cell_line": {
+  "be3/A375": 31537,
+  "be3/HA1E": 31537,
+  "be3/HAP1": 31537,
+  "be3/MELJUSO": 31537,
+  "be3/OVCAR8": 31537,
+  "be4/A375": 31443
+ },
+ "rows_with_structural_annotation": 19554,
+ "frac_rows_with_structural_annotation": 0.8929,
+ "rows_with_CONFIDENT_structure_plddt_ge_70": 11186,
+ "frac_rows_with_confident_structure": 0.5108,
+ "rows_with_chemistry": 19578,
+ "rows_stop_gain": 2322,
+ "rows_single_guide": 17634,
+ "frac_rows_single_guide": 0.8052,
+ "reference_aa_mismatches": 0,
+ "note_structure": "RSA and pLDDT come from an AlphaFold PREDICTED model; pLDDT below 70 means the local geometry is not reliable and the RSA derived from it should not be used.",
+ "note_pooling": "LFC is per (editor, cell_line). Do not pool: essentiality is line-dependent (D-016)."
+}

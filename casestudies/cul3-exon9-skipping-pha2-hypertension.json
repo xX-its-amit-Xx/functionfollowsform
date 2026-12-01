@@ -1,0 +1,24 @@
+{
+ "id": "cul3-exon9-skipping-pha2-hypertension",
+ "title": "Diverse CUL3 mutations all cause skipping of exon 9, an in-frame deletion, and dominant hypertension",
+ "system": "Exome sequencing of 41 unrelated families with pseudohypoaldosteronism type II (PHAII)",
+ "gene": "CUL3",
+ "variant": "multiple de novo splice-region mutations, all giving skipping of exon 9 (in-frame deletion)",
+ "observation": "Per the abstract: CUL3 mutations are dominant and mostly de novo; the diverse mutations all result in skipping of exon 9, producing an in-frame deletion. Together with dominant KLHL3 mutations they phenocopy recessive KLHL3 loss, suggesting failed ubiquitination of KLHL3 substrates; thiazide diuretics reverse the disease.",
+ "expected": "Different mutations normally give different effects; here many converge on one protein product.",
+ "explanation_status": "partly",
+ "mechanism_class": "splicing: many different edits converge on one in-frame exon-skipped protein (dominant-negative or loss of function proposed)",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "medium",
+ "caveats": "Abstract only. Whether the exon-9-deleted protein is dominant-negative or simply inactive is inferred ('may abrogate'), not shown in the abstract. Relevant to base editing because splice-site edits can mimic this.",
+ "source": {
+  "id": "22266938",
+  "title": "Mutations in kelch-like 3 and cullin 3 cause hypertension and electrolyte abnormalities",
+  "url": "https://doi.org/10.1038/nature10814",
+  "read": "ABSTRACT",
+  "doi_or_pmid": "10.1038/nature10814 / PMID 22266938 / PMC3278668"
+ },
+ "logged_by": "u14",
+ "next_experiment": "Base-edit the CUL3 exon 9 splice sites in kidney cells and test KLHL3 substrate (WNK kinase) levels.",
+ "date": "2026-12-01"
+}

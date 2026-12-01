@@ -1,0 +1,22 @@
+{
+ "id": "salmonella-proa-synonymous",
+ "title": "Silent changes in four early codons swing bacterial growth from doubled to abolished",
+ "system": "Salmonella, proA* gene, codons 2, 3, 4 and 6",
+ "gene": "proA*",
+ "variant": "all synonymous changes in codons 2,3,4,6",
+ "observation": "All possible synonymous changes in codons 2, 3, 4 and 6 of proA* gave growth from doubled to completely abolished on glucose.",
+ "expected": "Same amino acid sequence, so same growth.",
+ "explanation_status": "explained",
+ "mechanism_class": "mRNA stability + translation efficiency",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "medium",
+ "caveats": "Bacterium, so it may not transfer to human cells.",
+ "source": {
+  "id": "u4:S2",
+  "title": "Synonymous mutations make dramatic contributions to fitness when growth is limited by a weak-link enzyme",
+  "url": "https://doi.org/10.1371/journal.pgen.1007615",
+  "read": "FULL",
+  "doi_or_pmid": "10.1371/journal.pgen.1007615 / PMID 30148850 / PMC6128649"
+ },
+ "date": "2026-12-01"
+}

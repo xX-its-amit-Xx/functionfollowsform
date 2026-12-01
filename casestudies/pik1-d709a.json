@@ -1,0 +1,22 @@
+{
+ "id": "pik1-d709a",
+ "title": "A catalytic-site residue change in a lipid kinase is lethal (yeast)",
+ "system": "Fission yeast, heterozygous diploids",
+ "gene": "pik1",
+ "variant": "D709A",
+ "observation": "In heterozygous diploids carrying pik1 D709A, 6 of 8 dissected spore tetrads gave only 2 of 4 colonies, so spores carrying D709A could not grow.",
+ "expected": "Loss of the catalytic residue kills the enzyme and so the cell.",
+ "explanation_status": "explained",
+ "mechanism_class": "route 1: loss of catalytic residue",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "easy",
+ "caveats": "Yeast genetics, not a screen and not human; the only named, text-read route-1 example found so far.",
+ "source": {
+  "id": "u5:park2009",
+  "title": "Essential role for Schizosaccharomyces pombe pik1 in septation",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2704394/",
+  "read": "PART",
+  "doi_or_pmid": "10.1371/journal.pone.0006179 / PMID 19587793 / PMC2704394"
+ },
+ "date": "2026-12-01"
+}

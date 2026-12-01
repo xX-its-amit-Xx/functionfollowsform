@@ -1,0 +1,22 @@
+{
+ "id": "yeast-synonymous-fitness",
+ "title": "Silent mutations cost yeast as much fitness as protein-changing ones",
+ "system": "Saccharomyces cerevisiae, 21 genes, 8,341 mutants",
+ "gene": "21 yeast genes",
+ "variant": "synonymous vs nonsynonymous",
+ "observation": "In 21 yeast genes, about three-quarters of synonymous mutations (75.9%) significantly lowered growth, almost the same fraction as nonsynonymous mutations (75.8%).",
+ "expected": "Synonymous mutations should be nearly neutral.",
+ "explanation_status": "partly",
+ "mechanism_class": "mRNA level (partly)",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "hard",
+ "caveats": "Measured mRNA level explained 61.5% of fitness variance among mutants with lowered mRNA; the rest is unexplained per the authors. Yeast, not human.",
+ "source": {
+  "id": "u4:S1",
+  "title": "Synonymous mutations in representative yeast genes are mostly strongly non-neutral",
+  "url": "https://doi.org/10.1038/s41586-022-04823-w",
+  "read": "FULL",
+  "doi_or_pmid": "10.1038/s41586-022-04823-w / PMID 35676473 / PMC9650438"
+ },
+ "date": "2026-12-01"
+}

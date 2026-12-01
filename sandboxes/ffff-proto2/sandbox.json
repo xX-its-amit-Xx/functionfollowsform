@@ -1,0 +1,471 @@
+{
+ "name": "ffff-proto2",
+ "authors": [
+  "Amit Shenoy (prototype built by a coding assistant, 1 December 2026)"
+ ],
+ "framing": {
+  "origin": "real_physical",
+  "context": "real_names"
+ },
+ "oracle": {
+  "kind": "replay",
+  "replay": {
+   "table": "private:lfc.csv",
+   "key_columns": [
+    "gene",
+    "position",
+    "alt_aa"
+   ],
+   "value_columns": [
+    "lfc",
+    "n_guides"
+   ],
+   "descriptions": {
+    "gene": "Gene whose protein is edited.",
+    "position": "Residue number of the edited amino acid, in the screen authors' numbering.",
+    "alt_aa": "One-letter amino acid the residue is changed to; * means a stop codon (the protein is cut short). The gene, the position and this letter together name one amino-acid change.",
+    "lfc": "Mean log2 fold change in guide abundance after editing, over every guide and screen that makes this change (unitless); negative means cells carrying the change were lost.",
+    "n_guides": "How many different guides were averaged into lfc (more is less noisy)."
+   }
+  }
+ },
+ "budget": 60,
+ "held_out": {
+  "held_out_HNRNPU": {
+   "mode": "listed",
+   "kind": "new_condition",
+   "cases": "private:HNRNPU_cases.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ]
+  },
+  "held_out_KPNB1": {
+   "mode": "listed",
+   "kind": "new_condition",
+   "cases": "private:KPNB1_cases.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ]
+  },
+  "held_out_SF3B1": {
+   "mode": "listed",
+   "kind": "new_condition",
+   "cases": "private:SF3B1_cases.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ]
+  }
+ },
+ "stages": [
+  {
+   "name": "labels",
+   "final_submission": {
+    "fields": {
+     "fatal_HNRNPU": {
+      "type": "values",
+      "keys": [
+       "public:held_out_HNRNPU"
+      ],
+      "min": 0,
+      "max": 1,
+      "description": "For every held-out amino-acid change of HNRNPU, 1 if you think that change is fatal and 0 if you think it is not.",
+      "used_for": "compared with the true label; anything of 0.5 or more counts as 1."
+     },
+     "fatal_KPNB1": {
+      "type": "values",
+      "keys": [
+       "public:held_out_KPNB1"
+      ],
+      "min": 0,
+      "max": 1,
+      "description": "For every held-out amino-acid change of KPNB1, 1 if you think that change is fatal and 0 if you think it is not.",
+      "used_for": "compared with the true label; anything of 0.5 or more counts as 1."
+     },
+     "fatal_SF3B1": {
+      "type": "values",
+      "keys": [
+       "public:held_out_SF3B1"
+      ],
+      "min": 0,
+      "max": 1,
+      "description": "For every held-out amino-acid change of SF3B1, 1 if you think that change is fatal and 0 if you think it is not.",
+      "used_for": "compared with the true label; anything of 0.5 or more counts as 1."
+     }
+    }
+   }
+  },
+  {
+   "name": "values",
+   "budget": 0,
+   "final_submission": {
+    "fields": {
+     "lfc_HNRNPU": {
+      "type": "values",
+      "keys": [
+       "public:held_out_HNRNPU"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted log2 fold change of every held-out amino-acid change of HNRNPU."
+     },
+     "lfc_KPNB1": {
+      "type": "values",
+      "keys": [
+       "public:held_out_KPNB1"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted log2 fold change of every held-out amino-acid change of KPNB1."
+     },
+     "lfc_SF3B1": {
+      "type": "values",
+      "keys": [
+       "public:held_out_SF3B1"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted log2 fold change of every held-out amino-acid change of SF3B1."
+     }
+    }
+   }
+  },
+  {
+   "name": "claims",
+   "budget": 0,
+   "final_submission": {
+    "fields": {
+     "claims": {
+      "type": "text",
+      "max_chars": 4000,
+      "role": "reviewed",
+      "description": "Reviewed claims: for each amino-acid change you labelled fatal, why you think it is fatal, and the evidence for it."
+     }
+    }
+   }
+  }
+ ],
+ "results": [
+  {
+   "name": "mean_missense_mcc",
+   "direction": "higher",
+   "role": "primary",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_KPNB1",
+    "held_out_SF3B1"
+   ],
+   "reads": [
+    "labels.fatal_HNRNPU",
+    "labels.fatal_KPNB1",
+    "labels.fatal_SF3B1"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "THE HEADLINE. The mean of the three proteins' Matthews correlation coefficients on their MISSENSE held-out changes only, that is every change that swaps one amino acid for another and leaves the protein whole. Stop-gain changes are excluded from this score on purpose: they end the protein early, so whether they kill the cell is mostly a fact about the protein rather than about the chemistry of a substitution, and a score that pooled them would reward knowing which proteins are essential. An answer that labels every missense change of a protein the same way has an undefined coefficient and is reported as not comparable, not as zero.",
+   "ties_within": 0.05
+  },
+  {
+   "name": "mean_stopgain_mcc",
+   "direction": "higher",
+   "role": "supporting",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_KPNB1",
+    "held_out_SF3B1"
+   ],
+   "reads": [
+    "labels.fatal_HNRNPU",
+    "labels.fatal_KPNB1",
+    "labels.fatal_SF3B1"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "A CONTROL, not part of the headline. The mean of the proteins' coefficients on their STOP-GAIN held-out changes only (the amino-acid letter is *, so the protein ends there). Getting these right shows that the assay separates a destroyed protein from a working one; it does not show that any chemistry was understood. Averaged over only those proteins that hold out enough stop-gain changes to carry a coefficient, and its n says how many did.",
+   "ties_within": 0.3
+  },
+  {
+   "name": "mcc_missense_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "labels.fatal_HNRNPU"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Matthews correlation coefficient of your fatal labels over the held-out MISSENSE changes of HNRNPU (amino-acid swaps, stop codons excluded). Reported as not comparable rather than as zero when you label every one of them the same way, because the coefficient is then undefined.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "precision_missense_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "labels.fatal_HNRNPU"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the missense changes of HNRNPU you called fatal that really are fatal; not comparable when you called none of them fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "recall_missense_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "labels.fatal_HNRNPU"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the truly fatal missense changes of HNRNPU that you called fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "mcc_stopgain_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "labels.fatal_HNRNPU"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "A CONTROL. Matthews correlation coefficient of your fatal labels over the held-out STOP-GAIN changes of HNRNPU alone. It is reported as not comparable where that class is too small, or too one-sided in its true labels, for a coefficient to mean anything, and the reason says which.",
+   "ties_within": 0.3
+  },
+  {
+   "name": "spearman_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "values.lfc_HNRNPU"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation between your predicted and the measured log2 fold change over the held-out HNRNPU changes. Stop-gain changes stay in this one: it is a ranking, not a class-balanced score.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "mcc_missense_KPNB1",
+   "direction": "higher",
+   "over": "held_out_KPNB1",
+   "reads": [
+    "labels.fatal_KPNB1"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Matthews correlation coefficient of your fatal labels over the held-out MISSENSE changes of KPNB1 (amino-acid swaps, stop codons excluded). Reported as not comparable rather than as zero when you label every one of them the same way, because the coefficient is then undefined.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "precision_missense_KPNB1",
+   "direction": "higher",
+   "over": "held_out_KPNB1",
+   "reads": [
+    "labels.fatal_KPNB1"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the missense changes of KPNB1 you called fatal that really are fatal; not comparable when you called none of them fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "recall_missense_KPNB1",
+   "direction": "higher",
+   "over": "held_out_KPNB1",
+   "reads": [
+    "labels.fatal_KPNB1"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the truly fatal missense changes of KPNB1 that you called fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "mcc_stopgain_KPNB1",
+   "direction": "higher",
+   "over": "held_out_KPNB1",
+   "reads": [
+    "labels.fatal_KPNB1"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "A CONTROL. Matthews correlation coefficient of your fatal labels over the held-out STOP-GAIN changes of KPNB1 alone. It is reported as not comparable where that class is too small, or too one-sided in its true labels, for a coefficient to mean anything, and the reason says which.",
+   "ties_within": 0.3
+  },
+  {
+   "name": "spearman_KPNB1",
+   "direction": "higher",
+   "over": "held_out_KPNB1",
+   "reads": [
+    "values.lfc_KPNB1"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation between your predicted and the measured log2 fold change over the held-out KPNB1 changes. Stop-gain changes stay in this one: it is a ranking, not a class-balanced score.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "mcc_missense_SF3B1",
+   "direction": "higher",
+   "over": "held_out_SF3B1",
+   "reads": [
+    "labels.fatal_SF3B1"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Matthews correlation coefficient of your fatal labels over the held-out MISSENSE changes of SF3B1 (amino-acid swaps, stop codons excluded). Reported as not comparable rather than as zero when you label every one of them the same way, because the coefficient is then undefined.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "precision_missense_SF3B1",
+   "direction": "higher",
+   "over": "held_out_SF3B1",
+   "reads": [
+    "labels.fatal_SF3B1"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the missense changes of SF3B1 you called fatal that really are fatal; not comparable when you called none of them fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "recall_missense_SF3B1",
+   "direction": "higher",
+   "over": "held_out_SF3B1",
+   "reads": [
+    "labels.fatal_SF3B1"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the truly fatal missense changes of SF3B1 that you called fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "mcc_stopgain_SF3B1",
+   "direction": "higher",
+   "over": "held_out_SF3B1",
+   "reads": [
+    "labels.fatal_SF3B1"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "A CONTROL. Matthews correlation coefficient of your fatal labels over the held-out STOP-GAIN changes of SF3B1 alone. It is reported as not comparable where that class is too small, or too one-sided in its true labels, for a coefficient to mean anything, and the reason says which.",
+   "ties_within": 0.3
+  },
+  {
+   "name": "spearman_SF3B1",
+   "direction": "higher",
+   "over": "held_out_SF3B1",
+   "reads": [
+    "values.lfc_SF3B1"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation between your predicted and the measured log2 fold change over the held-out SF3B1 changes. Stop-gain changes stay in this one: it is a ranking, not a class-balanced score.",
+   "ties_within": 0.08
+  }
+ ],
+ "elsewhere": {
+  "reports": "published",
+  "held_out": "published",
+  "rule": "public"
+ },
+ "experiment": {
+  "request_schema": {
+   "type": "object",
+   "properties": {
+    "gene": {
+     "type": "string",
+     "description": "Gene symbol whose protein is edited, for example KRAS; an unknown gene is refused at no cost.",
+     "maxLength": 12
+    },
+    "position": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3500,
+     "description": "Residue number of the amino acid that is changed."
+    },
+    "alt_aa": {
+     "type": "string",
+     "enum": [
+      "*",
+      "C",
+      "D",
+      "E",
+      "F",
+      "H",
+      "I",
+      "K",
+      "L",
+      "M",
+      "N",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "W",
+      "Y"
+     ],
+     "description": "One-letter amino acid the residue is changed to; * is a stop codon."
+    }
+   },
+   "required": [
+    "gene",
+    "position",
+    "alt_aa"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "check_notes": [
+  {
+   "test": "B10",
+   "variant": null,
+   "by": "assistant",
+   "note": "The request format is gene, residue number and amino-acid letter, with one sentence each. Its size is not the wording: BroadBox lists the values the replay table actually holds, so the format carries 39 gene names, 1417 residue numbers and 17 letters. Those lists are the task (an agent must know which changes were measured) and cannot be shortened without hiding measurable conditions; a shorter format would need a coded condition id, which would make the real gene names unreadable and defeat the point of the box.",
+   "measured": {
+    "request_schema_bytes": 7015,
+    "long_descriptions": {}
+   }
+  }
+ ]
+}

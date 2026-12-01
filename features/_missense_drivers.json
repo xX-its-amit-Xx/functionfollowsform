@@ -1,0 +1,986 @@
+[
+ {
+  "pair": "ARNT|be3|A375",
+  "mcc_missense_physics": 0.113,
+  "stop_gain_frac_of_fatal": 0.2857142857142857,
+  "missense_fatal_rate": 0.09803921568627451,
+  "frac_confident_structure": 0.24509803921568626,
+  "n_missense": 102
+ },
+ {
+  "pair": "ARNT|be3|HA1E",
+  "mcc_missense_physics": -0.0625,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.058823529411764705,
+  "frac_confident_structure": 0.24509803921568626,
+  "n_missense": 102
+ },
+ {
+  "pair": "ARNT|be3|HAP1",
+  "mcc_missense_physics": -0.0851,
+  "stop_gain_frac_of_fatal": 0.1111111111111111,
+  "missense_fatal_rate": 0.0784313725490196,
+  "frac_confident_structure": 0.24509803921568626,
+  "n_missense": 102
+ },
+ {
+  "pair": "ARNT|be3|MELJUSO",
+  "mcc_missense_physics": -0.0625,
+  "stop_gain_frac_of_fatal": 0.14285714285714285,
+  "missense_fatal_rate": 0.058823529411764705,
+  "frac_confident_structure": 0.24509803921568626,
+  "n_missense": 102
+ },
+ {
+  "pair": "ARNT|be3|OVCAR8",
+  "mcc_missense_physics": -0.0737,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.06862745098039216,
+  "frac_confident_structure": 0.24509803921568626,
+  "n_missense": 102
+ },
+ {
+  "pair": "ARNT|be4|A375",
+  "mcc_missense_physics": -0.0968,
+  "stop_gain_frac_of_fatal": 0.18181818181818182,
+  "missense_fatal_rate": 0.08823529411764706,
+  "frac_confident_structure": 0.24509803921568626,
+  "n_missense": 102
+ },
+ {
+  "pair": "BAX|be3|HA1E",
+  "mcc_missense_physics": 0.0333,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.1724137931034483,
+  "frac_confident_structure": 0.7931034482758621,
+  "n_missense": 29
+ },
+ {
+  "pair": "BRCA1|be3|A375",
+  "mcc_missense_physics": 0.1377,
+  "stop_gain_frac_of_fatal": 0.15625,
+  "missense_fatal_rate": 0.226890756302521,
+  "frac_confident_structure": 0.18487394957983194,
+  "n_missense": 119
+ },
+ {
+  "pair": "BRCA1|be3|HA1E",
+  "mcc_missense_physics": 0.1127,
+  "stop_gain_frac_of_fatal": 0.29411764705882354,
+  "missense_fatal_rate": 0.20168067226890757,
+  "frac_confident_structure": 0.18487394957983194,
+  "n_missense": 119
+ },
+ {
+  "pair": "BRCA1|be3|HAP1",
+  "mcc_missense_physics": 0.1353,
+  "stop_gain_frac_of_fatal": 0.2916666666666667,
+  "missense_fatal_rate": 0.2857142857142857,
+  "frac_confident_structure": 0.18487394957983194,
+  "n_missense": 119
+ },
+ {
+  "pair": "BRCA1|be3|MELJUSO",
+  "mcc_missense_physics": 0.0083,
+  "stop_gain_frac_of_fatal": 0.3142857142857143,
+  "missense_fatal_rate": 0.20168067226890757,
+  "frac_confident_structure": 0.18487394957983194,
+  "n_missense": 119
+ },
+ {
+  "pair": "BRCA1|be3|OVCAR8",
+  "mcc_missense_physics": 0.1879,
+  "stop_gain_frac_of_fatal": 0.28888888888888886,
+  "missense_fatal_rate": 0.2689075630252101,
+  "frac_confident_structure": 0.18487394957983194,
+  "n_missense": 119
+ },
+ {
+  "pair": "BRCA1|be4|A375",
+  "mcc_missense_physics": 0.1856,
+  "stop_gain_frac_of_fatal": 0.25,
+  "missense_fatal_rate": 0.226890756302521,
+  "frac_confident_structure": 0.17647058823529413,
+  "n_missense": 119
+ },
+ {
+  "pair": "BRCA2|be3|A375",
+  "mcc_missense_physics": 0.0466,
+  "stop_gain_frac_of_fatal": 0.19402985074626866,
+  "missense_fatal_rate": 0.33962264150943394,
+  "frac_confident_structure": 0.0,
+  "n_missense": 159
+ },
+ {
+  "pair": "BRCA2|be3|HA1E",
+  "mcc_missense_physics": 0.0298,
+  "stop_gain_frac_of_fatal": 0.20270270270270271,
+  "missense_fatal_rate": 0.3710691823899371,
+  "frac_confident_structure": 0.0,
+  "n_missense": 159
+ },
+ {
+  "pair": "BRCA2|be3|HAP1",
+  "mcc_missense_physics": 0.0862,
+  "stop_gain_frac_of_fatal": 0.24210526315789474,
+  "missense_fatal_rate": 0.4528301886792453,
+  "frac_confident_structure": 0.0,
+  "n_missense": 159
+ },
+ {
+  "pair": "BRCA2|be3|MELJUSO",
+  "mcc_missense_physics": 0.0586,
+  "stop_gain_frac_of_fatal": 0.20987654320987653,
+  "missense_fatal_rate": 0.4025157232704403,
+  "frac_confident_structure": 0.0,
+  "n_missense": 159
+ },
+ {
+  "pair": "BRCA2|be3|OVCAR8",
+  "mcc_missense_physics": 0.0632,
+  "stop_gain_frac_of_fatal": 0.2261904761904762,
+  "missense_fatal_rate": 0.4088050314465409,
+  "frac_confident_structure": 0.0,
+  "n_missense": 159
+ },
+ {
+  "pair": "BRCA2|be4|A375",
+  "mcc_missense_physics": 0.0746,
+  "stop_gain_frac_of_fatal": 0.12903225806451613,
+  "missense_fatal_rate": 0.33962264150943394,
+  "frac_confident_structure": 0.0,
+  "n_missense": 159
+ },
+ {
+  "pair": "CUL3|be3|A375",
+  "mcc_missense_physics": 0.1,
+  "stop_gain_frac_of_fatal": 0.11764705882352941,
+  "missense_fatal_rate": 0.3333333333333333,
+  "frac_confident_structure": 0.8666666666666667,
+  "n_missense": 45
+ },
+ {
+  "pair": "CUL3|be3|HA1E",
+  "mcc_missense_physics": 0.2742,
+  "stop_gain_frac_of_fatal": 0.17647058823529413,
+  "missense_fatal_rate": 0.3111111111111111,
+  "frac_confident_structure": 0.8666666666666667,
+  "n_missense": 45
+ },
+ {
+  "pair": "CUL3|be3|HAP1",
+  "mcc_missense_physics": 0.2437,
+  "stop_gain_frac_of_fatal": 0.19047619047619047,
+  "missense_fatal_rate": 0.37777777777777777,
+  "frac_confident_structure": 0.8666666666666667,
+  "n_missense": 45
+ },
+ {
+  "pair": "CUL3|be3|MELJUSO",
+  "mcc_missense_physics": 0.2593,
+  "stop_gain_frac_of_fatal": 0.18181818181818182,
+  "missense_fatal_rate": 0.4,
+  "frac_confident_structure": 0.8666666666666667,
+  "n_missense": 45
+ },
+ {
+  "pair": "CUL3|be3|OVCAR8",
+  "mcc_missense_physics": 0.3382,
+  "stop_gain_frac_of_fatal": 0.19047619047619047,
+  "missense_fatal_rate": 0.37777777777777777,
+  "frac_confident_structure": 0.8666666666666667,
+  "n_missense": 45
+ },
+ {
+  "pair": "CUL3|be4|A375",
+  "mcc_missense_physics": 0.2781,
+  "stop_gain_frac_of_fatal": 0.15384615384615385,
+  "missense_fatal_rate": 0.24444444444444444,
+  "frac_confident_structure": 0.8666666666666667,
+  "n_missense": 45
+ },
+ {
+  "pair": "EEF2|be3|A375",
+  "mcc_missense_physics": -0.0603,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.056910569105691054,
+  "frac_confident_structure": 0.967479674796748,
+  "n_missense": 123
+ },
+ {
+  "pair": "EEF2|be3|HA1E",
+  "mcc_missense_physics": 0.3048,
+  "stop_gain_frac_of_fatal": 0.041666666666666664,
+  "missense_fatal_rate": 0.18699186991869918,
+  "frac_confident_structure": 0.967479674796748,
+  "n_missense": 123
+ },
+ {
+  "pair": "EEF2|be3|HAP1",
+  "mcc_missense_physics": 0.0989,
+  "stop_gain_frac_of_fatal": 0.04878048780487805,
+  "missense_fatal_rate": 0.3170731707317073,
+  "frac_confident_structure": 0.967479674796748,
+  "n_missense": 123
+ },
+ {
+  "pair": "EEF2|be3|MELJUSO",
+  "mcc_missense_physics": 0.2197,
+  "stop_gain_frac_of_fatal": 0.037037037037037035,
+  "missense_fatal_rate": 0.21138211382113822,
+  "frac_confident_structure": 0.967479674796748,
+  "n_missense": 123
+ },
+ {
+  "pair": "EEF2|be3|OVCAR8",
+  "mcc_missense_physics": 0.327,
+  "stop_gain_frac_of_fatal": 0.04,
+  "missense_fatal_rate": 0.1951219512195122,
+  "frac_confident_structure": 0.967479674796748,
+  "n_missense": 123
+ },
+ {
+  "pair": "ERBB2|be3|A375",
+  "mcc_missense_physics": -0.0254,
+  "stop_gain_frac_of_fatal": 0.16666666666666666,
+  "missense_fatal_rate": 0.024752475247524754,
+  "frac_confident_structure": 0.5742574257425742,
+  "n_missense": 202
+ },
+ {
+  "pair": "ERBB2|be3|HA1E",
+  "mcc_missense_physics": -0.0576,
+  "stop_gain_frac_of_fatal": 0.08333333333333333,
+  "missense_fatal_rate": 0.054455445544554455,
+  "frac_confident_structure": 0.5742574257425742,
+  "n_missense": 202
+ },
+ {
+  "pair": "ERBB2|be3|HAP1",
+  "mcc_missense_physics": -0.0254,
+  "stop_gain_frac_of_fatal": 0.16666666666666666,
+  "missense_fatal_rate": 0.024752475247524754,
+  "frac_confident_structure": 0.5742574257425742,
+  "n_missense": 202
+ },
+ {
+  "pair": "ERBB2|be3|OVCAR8",
+  "mcc_missense_physics": -0.0254,
+  "stop_gain_frac_of_fatal": 0.16666666666666666,
+  "missense_fatal_rate": 0.024752475247524754,
+  "frac_confident_structure": 0.5742574257425742,
+  "n_missense": 202
+ },
+ {
+  "pair": "FBXO42|be3|A375",
+  "mcc_missense_physics": 0.0686,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.10526315789473684,
+  "frac_confident_structure": 0.40350877192982454,
+  "n_missense": 114
+ },
+ {
+  "pair": "FBXO42|be3|HA1E",
+  "mcc_missense_physics": 0.4184,
+  "stop_gain_frac_of_fatal": 0.058823529411764705,
+  "missense_fatal_rate": 0.14035087719298245,
+  "frac_confident_structure": 0.40350877192982454,
+  "n_missense": 114
+ },
+ {
+  "pair": "FBXO42|be3|HAP1",
+  "mcc_missense_physics": 0.0686,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.10526315789473684,
+  "frac_confident_structure": 0.40350877192982454,
+  "n_missense": 114
+ },
+ {
+  "pair": "FBXO42|be3|MELJUSO",
+  "mcc_missense_physics": 0.1043,
+  "stop_gain_frac_of_fatal": 0.125,
+  "missense_fatal_rate": 0.12280701754385964,
+  "frac_confident_structure": 0.40350877192982454,
+  "n_missense": 114
+ },
+ {
+  "pair": "FBXO42|be3|OVCAR8",
+  "mcc_missense_physics": 0.273,
+  "stop_gain_frac_of_fatal": 0.1111111111111111,
+  "missense_fatal_rate": 0.14035087719298245,
+  "frac_confident_structure": 0.40350877192982454,
+  "n_missense": 114
+ },
+ {
+  "pair": "FBXO42|be4|A375",
+  "mcc_missense_physics": 0.1934,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.07017543859649122,
+  "frac_confident_structure": 0.40350877192982454,
+  "n_missense": 114
+ },
+ {
+  "pair": "HNRNPU|be3|A375",
+  "mcc_missense_physics": 0.0289,
+  "stop_gain_frac_of_fatal": 0.2608695652173913,
+  "missense_fatal_rate": 0.2125,
+  "frac_confident_structure": 0.3625,
+  "n_missense": 80
+ },
+ {
+  "pair": "HNRNPU|be3|HA1E",
+  "mcc_missense_physics": 0.0154,
+  "stop_gain_frac_of_fatal": 0.3181818181818182,
+  "missense_fatal_rate": 0.1875,
+  "frac_confident_structure": 0.3625,
+  "n_missense": 80
+ },
+ {
+  "pair": "HNRNPU|be3|HAP1",
+  "mcc_missense_physics": 0.0289,
+  "stop_gain_frac_of_fatal": 0.34615384615384615,
+  "missense_fatal_rate": 0.2125,
+  "frac_confident_structure": 0.3625,
+  "n_missense": 80
+ },
+ {
+  "pair": "HNRNPU|be3|MELJUSO",
+  "mcc_missense_physics": -0.0036,
+  "stop_gain_frac_of_fatal": 0.3076923076923077,
+  "missense_fatal_rate": 0.225,
+  "frac_confident_structure": 0.3625,
+  "n_missense": 80
+ },
+ {
+  "pair": "HNRNPU|be3|OVCAR8",
+  "mcc_missense_physics": 0.0154,
+  "stop_gain_frac_of_fatal": 0.16666666666666666,
+  "missense_fatal_rate": 0.1875,
+  "frac_confident_structure": 0.3625,
+  "n_missense": 80
+ },
+ {
+  "pair": "HNRNPU|be4|A375",
+  "mcc_missense_physics": 0.1176,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.15,
+  "frac_confident_structure": 0.3625,
+  "n_missense": 80
+ },
+ {
+  "pair": "HPRT1|be3|A375",
+  "mcc_missense_physics": 0.0476,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.3,
+  "frac_confident_structure": 1.0,
+  "n_missense": 20
+ },
+ {
+  "pair": "HPRT1|be3|HA1E",
+  "mcc_missense_physics": 0.0476,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.3,
+  "frac_confident_structure": 1.0,
+  "n_missense": 20
+ },
+ {
+  "pair": "HPRT1|be3|HAP1",
+  "mcc_missense_physics": 0.0476,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.3,
+  "frac_confident_structure": 1.0,
+  "n_missense": 20
+ },
+ {
+  "pair": "HPRT1|be3|MELJUSO",
+  "mcc_missense_physics": 0.1209,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.35,
+  "frac_confident_structure": 1.0,
+  "n_missense": 20
+ },
+ {
+  "pair": "HPRT1|be3|OVCAR8",
+  "mcc_missense_physics": 0.2,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.25,
+  "frac_confident_structure": 1.0,
+  "n_missense": 20
+ },
+ {
+  "pair": "KPNB1|be3|A375",
+  "mcc_missense_physics": 0.1498,
+  "stop_gain_frac_of_fatal": 0.13333333333333333,
+  "missense_fatal_rate": 0.18571428571428572,
+  "frac_confident_structure": 1.0,
+  "n_missense": 70
+ },
+ {
+  "pair": "KPNB1|be3|HA1E",
+  "mcc_missense_physics": 0.1088,
+  "stop_gain_frac_of_fatal": 0.30434782608695654,
+  "missense_fatal_rate": 0.22857142857142856,
+  "frac_confident_structure": 1.0,
+  "n_missense": 70
+ },
+ {
+  "pair": "KPNB1|be3|HAP1",
+  "mcc_missense_physics": 0.0667,
+  "stop_gain_frac_of_fatal": 0.24242424242424243,
+  "missense_fatal_rate": 0.35714285714285715,
+  "frac_confident_structure": 1.0,
+  "n_missense": 70
+ },
+ {
+  "pair": "KPNB1|be3|MELJUSO",
+  "mcc_missense_physics": 0.1383,
+  "stop_gain_frac_of_fatal": 0.2903225806451613,
+  "missense_fatal_rate": 0.3142857142857143,
+  "frac_confident_structure": 1.0,
+  "n_missense": 70
+ },
+ {
+  "pair": "KPNB1|be3|OVCAR8",
+  "mcc_missense_physics": -0.0114,
+  "stop_gain_frac_of_fatal": 0.32142857142857145,
+  "missense_fatal_rate": 0.2714285714285714,
+  "frac_confident_structure": 1.0,
+  "n_missense": 70
+ },
+ {
+  "pair": "KPNB1|be4|A375",
+  "mcc_missense_physics": 0.0179,
+  "stop_gain_frac_of_fatal": 0.06666666666666667,
+  "missense_fatal_rate": 0.2,
+  "frac_confident_structure": 1.0,
+  "n_missense": 70
+ },
+ {
+  "pair": "MED12|be3|A375",
+  "mcc_missense_physics": 0.0956,
+  "stop_gain_frac_of_fatal": 0.05,
+  "missense_fatal_rate": 0.06884057971014493,
+  "frac_confident_structure": 0.42028985507246375,
+  "n_missense": 276
+ },
+ {
+  "pair": "MED12|be3|HA1E",
+  "mcc_missense_physics": 0.2369,
+  "stop_gain_frac_of_fatal": 0.3673469387755102,
+  "missense_fatal_rate": 0.11231884057971014,
+  "frac_confident_structure": 0.42028985507246375,
+  "n_missense": 276
+ },
+ {
+  "pair": "MED12|be3|HAP1",
+  "mcc_missense_physics": 0.2411,
+  "stop_gain_frac_of_fatal": 0.4772727272727273,
+  "missense_fatal_rate": 0.08333333333333333,
+  "frac_confident_structure": 0.42028985507246375,
+  "n_missense": 276
+ },
+ {
+  "pair": "MED12|be3|MELJUSO",
+  "mcc_missense_physics": 0.0858,
+  "stop_gain_frac_of_fatal": 0.28205128205128205,
+  "missense_fatal_rate": 0.10144927536231885,
+  "frac_confident_structure": 0.42028985507246375,
+  "n_missense": 276
+ },
+ {
+  "pair": "MED12|be3|OVCAR8",
+  "mcc_missense_physics": 0.2523,
+  "stop_gain_frac_of_fatal": 0.16666666666666666,
+  "missense_fatal_rate": 0.09057971014492754,
+  "frac_confident_structure": 0.42028985507246375,
+  "n_missense": 276
+ },
+ {
+  "pair": "MED12|be4|A375",
+  "mcc_missense_physics": 0.0294,
+  "stop_gain_frac_of_fatal": 0.047619047619047616,
+  "missense_fatal_rate": 0.07272727272727272,
+  "frac_confident_structure": 0.4218181818181818,
+  "n_missense": 275
+ },
+ {
+  "pair": "NF1|be3|A375",
+  "mcc_missense_physics": -0.0078,
+  "stop_gain_frac_of_fatal": 0.12195121951219512,
+  "missense_fatal_rate": 0.17307692307692307,
+  "frac_confident_structure": 0.16826923076923078,
+  "n_missense": 208
+ },
+ {
+  "pair": "NF1|be3|HA1E",
+  "mcc_missense_physics": -0.0235,
+  "stop_gain_frac_of_fatal": 0.06060606060606061,
+  "missense_fatal_rate": 0.14903846153846154,
+  "frac_confident_structure": 0.16826923076923078,
+  "n_missense": 208
+ },
+ {
+  "pair": "NF1|be3|HAP1",
+  "mcc_missense_physics": 0.0138,
+  "stop_gain_frac_of_fatal": 0.0975609756097561,
+  "missense_fatal_rate": 0.1778846153846154,
+  "frac_confident_structure": 0.16826923076923078,
+  "n_missense": 208
+ },
+ {
+  "pair": "NF1|be3|MELJUSO",
+  "mcc_missense_physics": -0.0306,
+  "stop_gain_frac_of_fatal": 0.125,
+  "missense_fatal_rate": 0.16826923076923078,
+  "frac_confident_structure": 0.16826923076923078,
+  "n_missense": 208
+ },
+ {
+  "pair": "NF1|be3|OVCAR8",
+  "mcc_missense_physics": -0.0303,
+  "stop_gain_frac_of_fatal": 0.07317073170731707,
+  "missense_fatal_rate": 0.18269230769230768,
+  "frac_confident_structure": 0.16826923076923078,
+  "n_missense": 208
+ },
+ {
+  "pair": "NF1|be4|A375",
+  "mcc_missense_physics": -0.0749,
+  "stop_gain_frac_of_fatal": 0.1,
+  "missense_fatal_rate": 0.17307692307692307,
+  "frac_confident_structure": 0.16826923076923078,
+  "n_missense": 208
+ },
+ {
+  "pair": "NF2|be3|HA1E",
+  "mcc_missense_physics": 0.0124,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.1320754716981132,
+  "frac_confident_structure": 0.9056603773584906,
+  "n_missense": 53
+ },
+ {
+  "pair": "NF2|be3|HAP1",
+  "mcc_missense_physics": -0.1277,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.11320754716981132,
+  "frac_confident_structure": 0.9056603773584906,
+  "n_missense": 53
+ },
+ {
+  "pair": "NF2|be3|MELJUSO",
+  "mcc_missense_physics": 0.0603,
+  "stop_gain_frac_of_fatal": 0.14285714285714285,
+  "missense_fatal_rate": 0.11320754716981132,
+  "frac_confident_structure": 0.9056603773584906,
+  "n_missense": 53
+ },
+ {
+  "pair": "NF2|be3|OVCAR8",
+  "mcc_missense_physics": -0.1277,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.11320754716981132,
+  "frac_confident_structure": 0.9056603773584906,
+  "n_missense": 53
+ },
+ {
+  "pair": "NFE2L2|be3|A375",
+  "mcc_missense_physics": -0.0682,
+  "stop_gain_frac_of_fatal": 0.15384615384615385,
+  "missense_fatal_rate": 0.23404255319148937,
+  "frac_confident_structure": 0.2127659574468085,
+  "n_missense": 47
+ },
+ {
+  "pair": "NFE2L2|be3|HA1E",
+  "mcc_missense_physics": -0.0162,
+  "stop_gain_frac_of_fatal": 0.23076923076923078,
+  "missense_fatal_rate": 0.2127659574468085,
+  "frac_confident_structure": 0.2127659574468085,
+  "n_missense": 47
+ },
+ {
+  "pair": "NFE2L2|be3|HAP1",
+  "mcc_missense_physics": -0.0071,
+  "stop_gain_frac_of_fatal": 0.2,
+  "missense_fatal_rate": 0.2553191489361702,
+  "frac_confident_structure": 0.2127659574468085,
+  "n_missense": 47
+ },
+ {
+  "pair": "NFE2L2|be3|MELJUSO",
+  "mcc_missense_physics": -0.0633,
+  "stop_gain_frac_of_fatal": 0.1875,
+  "missense_fatal_rate": 0.2765957446808511,
+  "frac_confident_structure": 0.2127659574468085,
+  "n_missense": 47
+ },
+ {
+  "pair": "NFE2L2|be3|OVCAR8",
+  "mcc_missense_physics": -0.0682,
+  "stop_gain_frac_of_fatal": 0.21428571428571427,
+  "missense_fatal_rate": 0.23404255319148937,
+  "frac_confident_structure": 0.2127659574468085,
+  "n_missense": 47
+ },
+ {
+  "pair": "NFE2L2|be4|A375",
+  "mcc_missense_physics": -0.0682,
+  "stop_gain_frac_of_fatal": 0.21428571428571427,
+  "missense_fatal_rate": 0.23404255319148937,
+  "frac_confident_structure": 0.2127659574468085,
+  "n_missense": 47
+ },
+ {
+  "pair": "PAX8|be3|HA1E",
+  "mcc_missense_physics": -0.0704,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.06578947368421052,
+  "frac_confident_structure": 0.2894736842105263,
+  "n_missense": 76
+ },
+ {
+  "pair": "PELP1|be3|A375",
+  "mcc_missense_physics": 0.191,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.03862660944206009,
+  "frac_confident_structure": 0.27896995708154504,
+  "n_missense": 233
+ },
+ {
+  "pair": "PELP1|be3|HA1E",
+  "mcc_missense_physics": 0.1276,
+  "stop_gain_frac_of_fatal": 0.1111111111111111,
+  "missense_fatal_rate": 0.06866952789699571,
+  "frac_confident_structure": 0.27896995708154504,
+  "n_missense": 233
+ },
+ {
+  "pair": "PELP1|be3|HAP1",
+  "mcc_missense_physics": 0.1317,
+  "stop_gain_frac_of_fatal": 0.08,
+  "missense_fatal_rate": 0.09871244635193133,
+  "frac_confident_structure": 0.27896995708154504,
+  "n_missense": 233
+ },
+ {
+  "pair": "PELP1|be3|MELJUSO",
+  "mcc_missense_physics": 0.4221,
+  "stop_gain_frac_of_fatal": 0.1,
+  "missense_fatal_rate": 0.03862660944206009,
+  "frac_confident_structure": 0.27896995708154504,
+  "n_missense": 233
+ },
+ {
+  "pair": "PELP1|be3|OVCAR8",
+  "mcc_missense_physics": 0.2686,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.04291845493562232,
+  "frac_confident_structure": 0.27896995708154504,
+  "n_missense": 233
+ },
+ {
+  "pair": "PELP1|be4|A375",
+  "mcc_missense_physics": 0.2636,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.030042918454935622,
+  "frac_confident_structure": 0.27896995708154504,
+  "n_missense": 233
+ },
+ {
+  "pair": "PEX6|be3|A375",
+  "mcc_missense_physics": 0.2547,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.041666666666666664,
+  "frac_confident_structure": 0.5714285714285714,
+  "n_missense": 168
+ },
+ {
+  "pair": "PEX6|be3|HA1E",
+  "mcc_missense_physics": 0.1755,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.02976190476190476,
+  "frac_confident_structure": 0.5714285714285714,
+  "n_missense": 168
+ },
+ {
+  "pair": "PEX6|be3|HAP1",
+  "mcc_missense_physics": 0.3816,
+  "stop_gain_frac_of_fatal": 0.16666666666666666,
+  "missense_fatal_rate": 0.02976190476190476,
+  "frac_confident_structure": 0.5714285714285714,
+  "n_missense": 168
+ },
+ {
+  "pair": "PEX6|be3|MELJUSO",
+  "mcc_missense_physics": 0.2547,
+  "stop_gain_frac_of_fatal": 0.46153846153846156,
+  "missense_fatal_rate": 0.041666666666666664,
+  "frac_confident_structure": 0.5714285714285714,
+  "n_missense": 168
+ },
+ {
+  "pair": "PEX6|be3|OVCAR8",
+  "mcc_missense_physics": 0.3086,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.03571428571428571,
+  "frac_confident_structure": 0.5714285714285714,
+  "n_missense": 168
+ },
+ {
+  "pair": "PEX6|be4|A375",
+  "mcc_missense_physics": 0.3819,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.029239766081871343,
+  "frac_confident_structure": 0.5614035087719298,
+  "n_missense": 171
+ },
+ {
+  "pair": "PIK3CA|be3|A375",
+  "mcc_missense_physics": -0.0929,
+  "stop_gain_frac_of_fatal": 0.125,
+  "missense_fatal_rate": 0.25925925925925924,
+  "frac_confident_structure": 0.9259259259259259,
+  "n_missense": 81
+ },
+ {
+  "pair": "PIK3CA|be3|HA1E",
+  "mcc_missense_physics": -0.1287,
+  "stop_gain_frac_of_fatal": 0.13043478260869565,
+  "missense_fatal_rate": 0.24691358024691357,
+  "frac_confident_structure": 0.9259259259259259,
+  "n_missense": 81
+ },
+ {
+  "pair": "PIK3CA|be3|HAP1",
+  "mcc_missense_physics": -0.0993,
+  "stop_gain_frac_of_fatal": 0.13793103448275862,
+  "missense_fatal_rate": 0.30864197530864196,
+  "frac_confident_structure": 0.9259259259259259,
+  "n_missense": 81
+ },
+ {
+  "pair": "PIK3CA|be3|MELJUSO",
+  "mcc_missense_physics": -0.1287,
+  "stop_gain_frac_of_fatal": 0.13043478260869565,
+  "missense_fatal_rate": 0.24691358024691357,
+  "frac_confident_structure": 0.9259259259259259,
+  "n_missense": 81
+ },
+ {
+  "pair": "PIK3CA|be3|OVCAR8",
+  "mcc_missense_physics": -0.1002,
+  "stop_gain_frac_of_fatal": 0.13636363636363635,
+  "missense_fatal_rate": 0.2345679012345679,
+  "frac_confident_structure": 0.9259259259259259,
+  "n_missense": 81
+ },
+ {
+  "pair": "PIK3CA|be4|A375",
+  "mcc_missense_physics": -0.0609,
+  "stop_gain_frac_of_fatal": 0.12,
+  "missense_fatal_rate": 0.2716049382716049,
+  "frac_confident_structure": 0.9259259259259259,
+  "n_missense": 81
+ },
+ {
+  "pair": "POLR1C|be3|A375",
+  "mcc_missense_physics": -0.075,
+  "stop_gain_frac_of_fatal": 0.1111111111111111,
+  "missense_fatal_rate": 0.18604651162790697,
+  "frac_confident_structure": 1.0,
+  "n_missense": 43
+ },
+ {
+  "pair": "POLR1C|be3|HA1E",
+  "mcc_missense_physics": 0.1468,
+  "stop_gain_frac_of_fatal": 0.3,
+  "missense_fatal_rate": 0.16279069767441862,
+  "frac_confident_structure": 1.0,
+  "n_missense": 43
+ },
+ {
+  "pair": "POLR1C|be3|HAP1",
+  "mcc_missense_physics": 0.0879,
+  "stop_gain_frac_of_fatal": 0.2857142857142857,
+  "missense_fatal_rate": 0.23255813953488372,
+  "frac_confident_structure": 1.0,
+  "n_missense": 43
+ },
+ {
+  "pair": "POLR1C|be3|MELJUSO",
+  "mcc_missense_physics": -0.1622,
+  "stop_gain_frac_of_fatal": 0.4,
+  "missense_fatal_rate": 0.13953488372093023,
+  "frac_confident_structure": 1.0,
+  "n_missense": 43
+ },
+ {
+  "pair": "POLR1C|be3|OVCAR8",
+  "mcc_missense_physics": -0.2286,
+  "stop_gain_frac_of_fatal": 0.3333333333333333,
+  "missense_fatal_rate": 0.18604651162790697,
+  "frac_confident_structure": 1.0,
+  "n_missense": 43
+ },
+ {
+  "pair": "POLR1C|be4|A375",
+  "mcc_missense_physics": 0.0315,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.13953488372093023,
+  "frac_confident_structure": 1.0,
+  "n_missense": 43
+ },
+ {
+  "pair": "SF3B1|be3|A375",
+  "mcc_missense_physics": 0.0132,
+  "stop_gain_frac_of_fatal": 0.25,
+  "missense_fatal_rate": 0.24,
+  "frac_confident_structure": 0.49,
+  "n_missense": 100
+ },
+ {
+  "pair": "SF3B1|be3|HA1E",
+  "mcc_missense_physics": 0.0132,
+  "stop_gain_frac_of_fatal": 0.22580645161290322,
+  "missense_fatal_rate": 0.24,
+  "frac_confident_structure": 0.49,
+  "n_missense": 100
+ },
+ {
+  "pair": "SF3B1|be3|HAP1",
+  "mcc_missense_physics": 0.2052,
+  "stop_gain_frac_of_fatal": 0.2619047619047619,
+  "missense_fatal_rate": 0.31,
+  "frac_confident_structure": 0.49,
+  "n_missense": 100
+ },
+ {
+  "pair": "SF3B1|be3|MELJUSO",
+  "mcc_missense_physics": 0.036,
+  "stop_gain_frac_of_fatal": 0.2894736842105263,
+  "missense_fatal_rate": 0.27,
+  "frac_confident_structure": 0.49,
+  "n_missense": 100
+ },
+ {
+  "pair": "SF3B1|be3|OVCAR8",
+  "mcc_missense_physics": 0.0287,
+  "stop_gain_frac_of_fatal": 0.2564102564102564,
+  "missense_fatal_rate": 0.29,
+  "frac_confident_structure": 0.49,
+  "n_missense": 100
+ },
+ {
+  "pair": "SF3B1|be4|A375",
+  "mcc_missense_physics": 0.0768,
+  "stop_gain_frac_of_fatal": 0.2608695652173913,
+  "missense_fatal_rate": 0.1717171717171717,
+  "frac_confident_structure": 0.494949494949495,
+  "n_missense": 99
+ },
+ {
+  "pair": "SLC25A28|be3|A375",
+  "mcc_missense_physics": -0.1042,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.09433962264150944,
+  "frac_confident_structure": 0.660377358490566,
+  "n_missense": 53
+ },
+ {
+  "pair": "SLC25A28|be3|HA1E",
+  "mcc_missense_physics": 0.2234,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.2641509433962264,
+  "frac_confident_structure": 0.660377358490566,
+  "n_missense": 53
+ },
+ {
+  "pair": "SLC25A28|be3|HAP1",
+  "mcc_missense_physics": 0.5524,
+  "stop_gain_frac_of_fatal": 0.058823529411764705,
+  "missense_fatal_rate": 0.3018867924528302,
+  "frac_confident_structure": 0.660377358490566,
+  "n_missense": 53
+ },
+ {
+  "pair": "SLC25A28|be3|OVCAR8",
+  "mcc_missense_physics": 0.1167,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.09433962264150944,
+  "frac_confident_structure": 0.660377358490566,
+  "n_missense": 53
+ },
+ {
+  "pair": "SOX10|be3|A375",
+  "mcc_missense_physics": 0.198,
+  "stop_gain_frac_of_fatal": 0.125,
+  "missense_fatal_rate": 0.109375,
+  "frac_confident_structure": 0.171875,
+  "n_missense": 64
+ },
+ {
+  "pair": "TFRC|be3|A375",
+  "mcc_missense_physics": 0.2108,
+  "stop_gain_frac_of_fatal": 0.07692307692307693,
+  "missense_fatal_rate": 0.2608695652173913,
+  "frac_confident_structure": 0.7608695652173914,
+  "n_missense": 46
+ },
+ {
+  "pair": "TFRC|be3|HA1E",
+  "mcc_missense_physics": 0.2333,
+  "stop_gain_frac_of_fatal": 0.09090909090909091,
+  "missense_fatal_rate": 0.21739130434782608,
+  "frac_confident_structure": 0.7608695652173914,
+  "n_missense": 46
+ },
+ {
+  "pair": "TFRC|be3|HAP1",
+  "mcc_missense_physics": 0.2086,
+  "stop_gain_frac_of_fatal": 0.25,
+  "missense_fatal_rate": 0.32608695652173914,
+  "frac_confident_structure": 0.7608695652173914,
+  "n_missense": 46
+ },
+ {
+  "pair": "TFRC|be3|MELJUSO",
+  "mcc_missense_physics": 0.1636,
+  "stop_gain_frac_of_fatal": 0.3125,
+  "missense_fatal_rate": 0.2391304347826087,
+  "frac_confident_structure": 0.7608695652173914,
+  "n_missense": 46
+ },
+ {
+  "pair": "TFRC|be3|OVCAR8",
+  "mcc_missense_physics": 0.3093,
+  "stop_gain_frac_of_fatal": 0.25,
+  "missense_fatal_rate": 0.1956521739130435,
+  "frac_confident_structure": 0.7608695652173914,
+  "n_missense": 46
+ },
+ {
+  "pair": "TFRC|be4|A375",
+  "mcc_missense_physics": 0.2333,
+  "stop_gain_frac_of_fatal": 0.09090909090909091,
+  "missense_fatal_rate": 0.21739130434782608,
+  "frac_confident_structure": 0.7608695652173914,
+  "n_missense": 46
+ },
+ {
+  "pair": "TNFSF10|be3|A375",
+  "mcc_missense_physics": 0.2125,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.23809523809523808,
+  "frac_confident_structure": 0.8095238095238095,
+  "n_missense": 21
+ },
+ {
+  "pair": "TNFSF10|be3|HAP1",
+  "mcc_missense_physics": 0.2125,
+  "stop_gain_frac_of_fatal": 0.0,
+  "missense_fatal_rate": 0.23809523809523808,
+  "frac_confident_structure": 0.8095238095238095,
+  "n_missense": 21
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "id": "kras-g12c-inhibitor-resistance-ras-braf-bypass",
+ "title": "Resistance to sotorasib (KRAS G12C inhibitor) arises from extra RAS/BRAF mutations in the same cells",
+ "system": "43 matched pre/post-treatment patient specimens, PDX and cell-line models",
+ "gene": "KRAS, NRAS",
+ "variant": "KRAS G12V, G13D; NRAS Q61K, G13R; MRAS Q71R; BRAF G596R",
+ "observation": "Per the abstract: treatment-emergent alterations included low-allele-frequency hotspot mutations in KRAS (G12V or G13D), NRAS (Q61K or G13R), MRAS and BRAF. Single-cell sequencing placed secondary RAS/BRAF mutations in the same cells as KRAS G12C, where they bypassed inhibition without affecting target inactivation.",
+ "expected": "Resistance to a covalent inhibitor is usually expected from changes at the drug-binding site.",
+ "explanation_status": "partly",
+ "mechanism_class": "pathway bypass: a second activating mutation downstream or in a paralog re-lights ERK signalling",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "medium",
+ "caveats": "Abstract only. [Orchestrator 2026-12-01: status lowered from explained to partly because the source was read only as ABSTRACT; the full text was not read.]",
+ "source": {
+  "id": "34759319",
+  "title": "Diverse alterations associated with resistance to KRAS(G12C) inhibition",
+  "url": "https://doi.org/10.1038/s41586-021-04065-2",
+  "read": "ABSTRACT",
+  "doi_or_pmid": "10.1038/s41586-021-04065-2 / PMID 34759319 / PMC8887821"
+ },
+ "logged_by": "u14",
+ "date": "2026-12-01"
+}

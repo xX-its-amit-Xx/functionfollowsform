@@ -1,0 +1,975 @@
+gene,screen_pos,clinvar_pos,ref,alt,clinvar_class,germline,review_stars,accession,n_rows,single_edit_guide,mean_lfc,mean_lfc_be3,min_lfc,fatal_at_d017,cell_lines,trait
+ARNT,180,180,S,L,OTHER,Uncertain significance,1,VCV004147664,12,True,0.008,0.057,-0.63,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ARNT,262,262,S,L,OTHER,Uncertain significance,1,VCV003129733,6,True,0.237,0.244,0.153,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ARNT,301,301,P,S,OTHER,Uncertain significance,1,VCV003431474,6,True,0.134,0.147,-0.109,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ARNT,481,481,R,K,OTHER,Uncertain significance,1,VCV002509622,6,True,0.098,0.1,0.002,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ARNT,562,562,H,Y,OTHER,Uncertain significance,1,VCV002291659,12,True,-1.468,-1.464,-1.651,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ARNT,700,700,R,H,OTHER,Uncertain significance,1,VCV002309818,12,False,0.127,0.129,0.012,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ARNT,748,748,P,L,OTHER,Uncertain significance,1,VCV004147625,6,False,-0.701,-0.699,-1.007,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BAK1,76,76,R,W,OTHER,Uncertain significance,1,VCV004193687,6,True,0.318,0.377,0.02,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BAK1,142,142,V,I,OTHER,Uncertain significance,1,VCV003132930,6,True,0.067,0.1,-0.096,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BAK1,148,148,T,I,OTHER,Uncertain significance,1,VCV004193690,6,True,-0.257,-0.253,-0.38,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BAK1,169,169,R,W,OTHER,Uncertain significance,1,VCV004645156,12,True,0.272,0.299,-0.064,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BAX,99,99,M,I,OTHER,Uncertain significance,1,VCV003133021,6,True,-0.605,-0.556,-0.85,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BCL2L2,160,160,R,Q,OTHER,Uncertain significance,1,VCV003991012,6,False,0.123,0.154,-0.032,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BCL2L2,161,161,R,H,OTHER,Uncertain significance,1,VCV002343019,12,True,0.161,0.137,-0.135,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA1,51,51,L,F,OTHER,Uncertain significance,1,VCV000865203,6,False,-1.067,-1.069,-1.519,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,52,52,L,F,BLB,Benign,3,VCV000037421,12,True,-1.319,-1.368,-2.049,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA1-related cancer predisposition
+BRCA1,64,64,C,Y,PLP,Pathogenic,3,VCV000054400,6,True,-1.623,-1.712,-2.739,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA1-related cancer predisposition
+BRCA1,67,67,D,N,OTHER,Uncertain significance,0,VCV000091572,6,True,-1.767,-1.79,-2.331,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,78,78,R,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000865585,6,True,-0.729,-0.728,-0.902,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,123,123,S,F,OTHER,Uncertain significance,2,VCV003261473,12,True,-1.144,-1.165,-1.876,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,131,131,R,K,OTHER,Uncertain significance,2,VCV001976881,6,True,-0.22,-0.182,-0.411,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,140,140,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000418067,6,True,-0.145,-0.082,-0.46,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,155,155,Q,*,PLP,Pathogenic,3,VCV000055248,6,True,-0.792,-0.875,-1.455,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,161,161,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000233021,6,True,-0.287,-0.213,-0.656,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,164,164,T,I,OTHER,Uncertain significance,2,VCV000482962,6,True,-0.567,-0.555,-0.782,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,177,177,S,F,OTHER,Uncertain significance,2,VCV000825633,12,True,-0.278,-0.288,-0.644,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,208,208,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV003765082,12,True,-1.196,-1.2,-1.913,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA1,209,209,P,S,OTHER,Uncertain significance,2,VCV000182125,6,False,-1.251,-1.254,-1.913,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,214,214,D,N,OTHER,Uncertain significance,2,VCV000187522,12,False,-0.668,-0.628,-0.993,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,215,215,E,K,OTHER,Uncertain significance,2,VCV001037513,12,False,-0.668,-0.628,-0.993,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,217,217,S,N,OTHER,Uncertain significance,2,VCV001705061,6,True,-0.522,-0.445,-0.904,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA1,258,258,P,S,OTHER,Conflicting classifications of pathogenicity,1,VCV002110682,6,True,0.098,0.099,-0.08,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,286,286,E,K,OTHER,Uncertain significance,1,VCV003779411,6,True,-1.216,-1.26,-1.527,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Fanconi anemia, complementation group S"
+BRCA1,310,310,Q,*,PLP,Pathogenic,3,VCV000055758,6,True,-0.944,-0.909,-1.234,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,317,317,Q,*,PLP,Pathogenic,3,VCV000055762,12,True,-0.931,-0.929,-1.725,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,321,321,W,*,PLP,Pathogenic,3,VCV000266597,6,False,-0.05,-0.114,-0.388,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,323,323,G,R,OTHER,Conflicting classifications of pathogenicity,1,VCV000643434,6,False,-0.05,-0.114,-0.388,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,327,327,T,I,BLB,Likely benign,1,VCV004856574,6,True,-0.062,0.025,-0.498,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,369,369,D,N,BLB,Benign,3,VCV000037390,6,False,-1.688,-1.643,-1.909,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,370,370,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000644245,6,False,-1.688,-1.643,-1.909,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,380,380,Q,*,PLP,Pathogenic,3,VCV000054144,6,True,-1.642,-1.677,-2.056,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,442,442,C,Y,OTHER,Uncertain significance,1,VCV002790182,6,True,-0.573,-0.549,-0.708,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,454,454,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000054220,6,True,-0.612,-0.58,-0.774,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,478,478,T,I,OTHER,Uncertain significance,1,VCV004867732,6,True,-1.544,-1.523,-1.933,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,496,496,R,H,BLB,Benign,3,VCV000041805,6,False,0.167,0.15,-0.013,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,538,538,Q,*,PLP,Pathogenic,3,VCV000054309,6,True,-1.489,-1.389,-1.987,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,553,553,H,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV001330004,6,True,-1.363,-1.347,-1.7,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,606,606,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV001329037,6,True,-0.029,-0.017,-0.266,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,638,638,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000037433,12,True,-0.896,-0.855,-1.266,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,712,712,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV001463053,6,True,-0.753,-0.716,-0.974,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,753,753,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000240782,12,True,-0.411,-0.351,-1.16,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,775,775,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000646088,6,True,0.004,0.014,-0.042,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,803,803,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV002064408,6,True,-0.287,-0.277,-0.38,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,817,817,G,S,OTHER,Conflicting classifications of pathogenicity,1,VCV000479245,6,True,-0.068,-0.039,-0.21,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,837,837,V,I,OTHER,Uncertain significance,1,VCV003226119,6,True,-0.155,-0.154,-0.264,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,875,875,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV001522093,6,True,-0.139,-0.11,-0.447,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,880,880,E,K,BLB,Likely benign,1,VCV004625766,6,False,-0.787,-0.766,-0.981,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,881,881,E,K,OTHER,Uncertain significance,1,VCV003634666,6,False,-0.787,-0.766,-0.981,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,903,903,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000821642,6,False,-0.003,-0.03,-0.282,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,905,905,Q,*,PLP,Pathogenic,3,VCV000054655,6,True,-1.23,-1.229,-1.609,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,922,922,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000187427,6,True,-0.633,-0.576,-0.917,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,926,926,T,I,OTHER,Uncertain significance,1,VCV003634663,6,True,-0.066,-0.046,-0.167,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,936,936,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV001796271,6,True,-1.112,-1.085,-1.445,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,944,944,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000230809,6,True,-1.136,-1.106,-1.288,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA1,967,967,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000821968,6,True,-1.486,-1.417,-1.83,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,1010,1010,P,S,OTHER,Conflicting classifications of pathogenicity,1,VCV000374941,6,False,-1.227,-1.26,-1.647,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1055,1055,G,S,OTHER,Conflicting classifications of pathogenicity,1,VCV000630124,6,True,-0.974,-0.958,-1.125,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1056,1056,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000231051,6,True,-0.2,-0.17,-0.573,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1131,1131,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000496366,6,True,-0.886,-0.867,-0.978,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1155,1155,D,N,OTHER,Uncertain significance,1,VCV003386213,6,False,-0.524,-0.482,-0.736,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA1-related cancer predisposition
+BRCA1,1156,1156,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000418557,6,False,-0.524,-0.482,-0.736,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1158,1158,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000650751,6,True,-1.592,-1.554,-1.807,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1195,1195,H,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000232653,12,True,0.041,0.036,-0.298,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1196,1196,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000054926,6,False,0.082,0.116,-0.085,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Fanconi anemia, complementation group S"
+BRCA1,1200,1200,Q,*,PLP,Pathogenic,3,VCV000054929,18,True,-0.92,-1.073,-1.984,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1201,1201,G,S,BLB,Benign/Likely benign,2,VCV000054932,6,True,0.22,0.215,0.126,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1227,1227,Q,*,PLP,Pathogenic,3,VCV000266399,6,True,-0.009,-0.049,-0.124,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1243,1243,R,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000824131,6,True,-0.745,-0.772,-1.151,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1251,1251,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000246072,6,True,-0.169,-0.197,-0.385,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1273,1273,Q,*,PLP,Pathogenic,3,VCV000055015,6,True,-1.647,-1.776,-2.793,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1283,1283,H,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000441432,6,True,-0.748,-0.878,-1.274,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1298,1298,S,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000245990,6,False,-0.223,-0.291,-0.697,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1299,1299,Q,*,PLP,Pathogenic,3,VCV000055040,6,False,-0.223,-0.291,-0.697,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1313,1313,Q,*,PLP,Pathogenic,3,VCV000037556,6,True,0.129,0.124,-0.013,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1319,1319,G,S,OTHER,Conflicting classifications of pathogenicity,1,VCV000096922,6,True,-0.247,-0.232,-0.621,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1320,1320,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV001008789,6,True,-0.189,-0.132,-0.471,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1327,1327,Q,*,PLP,Pathogenic,3,VCV000232360,12,True,-1.03,-1.103,-2.107,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1328,1328,S,F,OTHER,Uncertain significance,1,VCV004828263,6,True,0.089,0.06,-0.222,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1356,1356,Q,*,PLP,Pathogenic,3,VCV000266435,6,True,-2.045,-2.259,-2.661,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1410,1410,E,K,OTHER,Uncertain significance,1,VCV004686566,6,True,-0.327,-0.403,-0.533,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1413,1413,E,K,OTHER,Uncertain significance,2,VCV000824708,6,True,-0.549,-0.577,-0.776,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA1,1443,1443,R,Q,OTHER,Conflicting classifications of pathogenicity,1,VCV000055169,6,True,-0.354,-0.337,-0.467,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial pancreatic carcinoma
+BRCA1,1447,1447,Q,*,PLP,Pathogenic,3,VCV000055173,6,True,-0.936,-0.927,-1.137,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1523,1502,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000644764,12,True,-0.084,-0.046,-0.649,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1529,1508,W,*,PLP,Pathogenic,3,VCV000186016,6,False,-1.48,-1.476,-1.835,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1546,1525,Q,*,PLP,Pathogenic,3,VCV000266484,6,True,-0.483,-0.502,-0.885,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1559,1538,Q,*,PLP,Pathogenic,3,VCV000055239,12,True,-0.165,-0.193,-0.886,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1571,1550,T,I,OTHER,Uncertain significance,2,VCV000055251,6,True,-0.457,-0.438,-0.701,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1575,1554,P,L,OTHER,Uncertain significance,1,VCV004800827,6,True,0.137,0.144,0.05,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,1582,1561,T,I,BLB,Benign/Likely benign,2,VCV000055259,6,False,0.062,0.039,-0.168,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Fanconi anemia, complementation group S"
+BRCA1,1597,1576,E,K,OTHER,Uncertain significance,2,VCV000409355,6,True,0.108,0.116,-0.185,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1602,1581,E,K,OTHER,Uncertain significance,1,VCV002699149,6,True,0.123,0.093,-0.031,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,1606,1585,P,L,OTHER,Uncertain significance,1,VCV003073181,6,True,0.305,0.314,0.091,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1610,1589,R,H,BLB,Benign/Likely benign,2,VCV000055284,6,False,0.189,0.232,-0.027,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1611,1590,V,I,OTHER,Uncertain significance,2,VCV001742935,18,False,0.008,0.037,-0.534,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1612,1591,G,S,OTHER,Uncertain significance,2,VCV000142926,12,False,-0.082,-0.061,-0.534,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1639,1618,H,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000418981,6,False,-1.021,-1.017,-1.234,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,1640,1619,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000231443,6,False,-1.021,-1.017,-1.234,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA1-related disorder
+BRCA1,1661,1640,T,I,OTHER,Uncertain significance,1,VCV000865684,12,True,-1.341,-1.311,-1.747,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Fanconi anemia, complementation group S"
+BRCA1,1672,1651,S,F,OTHER,Uncertain significance,2,VCV000055330,6,True,0.281,0.347,-0.05,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1707,1686,H,Y,PLP,Likely pathogenic,3,VCV000531444,6,True,-0.225,-0.147,-0.617,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA1-related cancer predisposition
+BRCA1,1772,1751,R,Q,BLB,Benign,3,VCV000055481,6,True,-0.016,-0.029,-0.189,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1775,1754,E,K,OTHER,Uncertain significance,1,VCV000188419,5,True,0.048,0.048,-0.078,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,1786,1765,E,K,OTHER,Uncertain significance,1,VCV000865272,6,True,-0.294,-0.289,-0.425,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Fanconi anemia, complementation group S"
+BRCA1,1794,1773,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000055522,6,True,-1.098,-1.13,-1.654,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA1,1800,1779,Q,*,PLP,Pathogenic,3,VCV000055540,6,True,-0.812,-0.892,-1.682,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1817,1796,S,L,OTHER,Uncertain significance,1,VCV000496395,6,True,0.054,0.059,-0.348,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA1,1829,1808,V,M,OTHER,Uncertain significance,2,VCV002450691,6,True,-0.034,-0.034,-0.216,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1831,1810,V,M,OTHER,Conflicting classifications of pathogenicity,1,VCV000867385,6,True,-0.315,-0.324,-0.468,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,1833,1812,P,L,OTHER,,0,VCV000865504,6,True,0.12,0.14,-0.399,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,
+BRCA1,1838,1817,E,K,OTHER,,0,VCV000867396,6,False,-0.047,-0.07,-0.783,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,
+BRCA1,1839,1818,D,N,BLB,Likely benign,1,VCV000865532,6,False,-0.047,-0.07,-0.783,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1841,1820,G,S,OTHER,Conflicting classifications of pathogenicity,1,VCV000091650,6,True,0.018,0.043,-0.107,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1848,1827,M,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000142395,6,False,-0.928,-0.898,-1.164,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Fanconi anemia, complementation group S"
+BRCA1,1849,1828,C,Y,OTHER,,0,VCV000867590,6,False,-0.928,-0.898,-1.164,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,
+BRCA1,1852,1831,P,L,BLB,Likely benign,1,VCV000867597,6,True,0.365,0.357,0.272,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA1,1855,1834,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000182171,6,False,0.106,0.055,-0.355,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA1,1856,1835,R,*,PLP,Pathogenic,3,VCV000055601,6,False,0.106,0.055,-0.355,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1857,1836,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000055605,6,False,0.07,0.071,-0.055,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Breast and/or ovarian cancer
+BRCA1,1858,1837,W,*,PLP,Pathogenic,3,VCV000055609,6,False,0.07,0.071,-0.055,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA1,1861,1840,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000580534,12,True,-0.461,-0.479,-1.433,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,1865,1844,L,F,OTHER,Uncertain significance,1,VCV000868626,6,True,-0.001,-0.01,-0.141,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA1,1867,1846,Q,*,PLP,Pathogenic,3,VCV000055620,6,True,-0.186,-0.215,-0.788,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 1"
+BRCA2,2,2,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000051984,6,True,0.041,0.044,-0.292,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,7,7,E,K,OTHER,Uncertain significance,1,VCV001510336,6,False,-0.706,-0.7,-0.915,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,8,8,R,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000947251,6,False,-0.706,-0.7,-0.915,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,17,17,T,I,OTHER,Uncertain significance,2,VCV000041552,6,False,-0.665,-0.658,-0.859,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA2,18,18,R,C,OTHER,Conflicting classifications of pathogenicity,1,VCV000184598,6,False,-0.665,-0.658,-0.859,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,26,26,P,L,OTHER,Uncertain significance,2,VCV000619651,6,True,-1.113,-1.067,-1.345,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,31,31,W,*,PLP,Pathogenic,3,VCV000052829,6,True,-1.536,-1.457,-1.931,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,45,45,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV003066187,6,True,-0.241,-0.308,-0.828,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,51,51,E,K,OTHER,Uncertain significance,2,VCV000573291,6,True,-0.586,-0.586,-0.722,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,69,69,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV002128931,6,True,-1.452,-1.47,-1.701,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,95,95,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000583304,6,True,0.285,0.292,0.196,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,119,119,T,I,OTHER,Uncertain significance,1,VCV001732778,6,True,-1.681,-1.759,-1.891,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,138,138,C,Y,OTHER,Uncertain significance,2,VCV000631215,6,True,-0.933,-0.932,-1.282,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,148,148,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000926098,6,True,-0.787,-0.79,-0.912,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,153,153,P,L,OTHER,Uncertain significance,2,VCV000431188,6,False,-1.136,-1.305,-2.435,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,154,154,Q,*,PLP,Pathogenic,1,VCV002019096,6,False,-1.136,-1.305,-2.435,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,162,162,G,E,OTHER,Uncertain significance,1,VCV002960231,6,False,-0.756,-0.766,-1.394,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,167,167,T,I,OTHER,Uncertain significance,2,VCV000924188,6,False,-1.202,-1.233,-1.636,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,168,168,P,S,OTHER,Uncertain significance,2,VCV003825339,6,False,-1.202,-1.233,-1.636,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,179,179,H,Y,OTHER,Uncertain significance,2,VCV001416049,6,True,-0.874,-0.881,-1.379,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,183,183,S,N,OTHER,Uncertain significance,2,VCV000216250,6,False,-0.779,-0.85,-1.223,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,196,196,S,N,OTHER,Uncertain significance,2,VCV000051958,6,True,-1.145,-1.133,-1.329,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,206,206,S,F,OTHER,Uncertain significance,2,VCV001440199,6,True,-0.163,-0.141,-0.343,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,239,239,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV003386231,6,True,-0.459,-0.466,-0.618,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,294,294,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000918109,6,False,-0.234,-0.164,-0.684,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA2,307,307,S,N,OTHER,Uncertain significance,1,VCV003261619,6,True,-0.659,-0.606,-1.129,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,339,339,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000495428,6,False,-0.404,-0.422,-0.632,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA2,340,340,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV001515592,6,False,-0.404,-0.422,-0.632,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,353,353,S,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000627752,6,True,-0.758,-0.746,-1.009,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,370,370,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV001721372,6,True,-1.574,-1.568,-1.788,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,373,373,Q,*,PLP,Pathogenic,3,VCV000051065,6,True,-1.141,-1.351,-2.348,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,380,380,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV001400042,12,False,-1.131,-1.125,-1.526,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,381,381,D,N,BLB,Benign/Likely benign,2,VCV000091747,12,False,-1.131,-1.125,-1.526,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA2,389,389,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000037727,6,False,-0.021,-0.047,-0.259,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,394,394,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV001063205,6,False,-1.331,-1.322,-1.814,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,395,395,W,*,PLP,Pathogenic,3,VCV000266612,6,False,-1.331,-1.322,-1.814,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,396,396,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV001743746,6,False,-0.568,-0.543,-0.791,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,397,397,Q,*,PLP,Pathogenic,3,VCV000236829,6,False,-0.568,-0.543,-0.791,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,400,400,L,F,OTHER,Conflicting classifications of pathogenicity,1,VCV001746520,6,False,-1.098,-1.17,-1.329,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,464,464,V,M,OTHER,Uncertain significance,1,VCV003693826,6,True,-0.994,-1.037,-1.111,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,482,482,L,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000156164,6,True,-0.53,-0.56,-0.701,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,489,489,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000921377,6,True,0.023,-0.013,-0.165,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,533,533,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000187157,6,True,0.04,0.017,-0.131,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,544,544,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000051160,6,True,-1.167,-1.174,-1.607,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related disorder
+BRCA2,555,555,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000628275,6,True,-1.27,-1.295,-1.764,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,572,572,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000142782,6,True,0.21,0.2,0.127,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,658,658,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000409446,6,True,0.44,0.412,0.271,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,717,717,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000820803,6,False,-1.063,-1.081,-1.324,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,718,718,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000037775,6,False,-1.063,-1.081,-1.324,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial pancreatic carcinoma
+BRCA2,727,727,S,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000933658,6,True,-1.551,-1.499,-1.871,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,742,742,Q,*,PLP,Pathogenic,3,VCV000051257,6,True,-1.105,-1.149,-1.66,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,778,778,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000089044,6,True,0.017,-0.05,-0.194,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related disorder
+BRCA2,788,788,G,S,OTHER,Conflicting classifications of pathogenicity,1,VCV000409497,6,False,-0.4,-0.394,-0.631,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,795,795,S,L,OTHER,Conflicting classifications of pathogenicity,1,VCV001381996,6,True,-1.246,-1.198,-1.49,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,810,810,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000051282,6,True,-1.344,-1.217,-1.975,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,893,893,Q,*,PLP,Pathogenic,2,VCV000462269,6,True,-1.874,-1.981,-2.799,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA2,898,898,R,K,OTHER,Uncertain significance,1,VCV002823218,6,True,-1.059,-1.075,-1.318,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,931,931,G,E,OTHER,Conflicting classifications of pathogenicity,1,VCV000141358,6,False,-0.983,-0.943,-1.182,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,942,942,S,L,BLB,Likely benign,1,VCV004215251,6,True,-1.453,-1.583,-2.233,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,969,969,Q,*,PLP,Pathogenic,3,VCV000254509,6,True,-0.933,-0.952,-1.452,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,1001,1001,S,L,OTHER,Conflicting classifications of pathogenicity,1,VCV001319580,6,True,-0.416,-0.387,-0.562,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1004,1004,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000640143,6,True,-0.532,-0.562,-0.783,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1044,1044,C,Y,OTHER,Uncertain significance,1,VCV003386240,6,False,-1.223,-1.183,-1.479,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,1068,1068,V,I,OTHER,Uncertain significance,2,VCV002586318,6,True,-0.172,-0.169,-0.255,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,1113,1113,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000823626,6,True,-0.191,-0.187,-0.443,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,1116,1116,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000940478,6,True,-0.953,-0.951,-1.234,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1160,1160,R,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000096792,6,True,-0.911,-0.931,-1.304,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related disorder
+BRCA2,1171,1171,P,S,OTHER,Conflicting classifications of pathogenicity,1,VCV001732170,6,True,-0.145,-0.173,-0.512,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1176,1176,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000126016,18,True,-0.619,-0.577,-1.337,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,1177,1177,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000409444,12,False,-0.863,-0.811,-1.337,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,1185,1185,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000649270,6,True,-1.173,-1.213,-1.351,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,1209,1209,T,I,OTHER,Uncertain significance,1,VCV003636462,12,True,-0.214,-0.132,-1.288,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,1263,1263,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000483096,6,True,-1.26,-1.306,-1.564,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1369,1369,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000485417,6,True,-0.9,-0.854,-1.13,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,1371,1371,Q,*,PLP,Pathogenic,3,VCV000051599,12,True,-0.145,-0.191,-1.099,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,1396,1396,Q,*,PLP,Pathogenic,1,VCV002087225,6,True,-1.468,-1.491,-2.148,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,1502,1502,Q,*,PLP,Pathogenic,1,VCV004890763,12,True,-1.272,-1.344,-2.502,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,1511,1511,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000141630,6,True,-0.046,-0.089,-0.219,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1512,1512,R,H,OTHER,Conflicting classifications of pathogenicity,1,VCV000051661,6,False,0.27,0.303,0.11,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,1513,1513,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000051664,6,False,0.27,0.303,0.11,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1563,1563,W,*,PLP,Pathogenic,3,VCV000254539,6,True,-0.585,-0.664,-1.238,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,1581,1581,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000037920,6,True,-0.756,-0.705,-1.013,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1610,1610,V,M,OTHER,Conflicting classifications of pathogenicity,1,VCV000037927,6,True,-0.785,-0.797,-0.905,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Breast and/or ovarian cancer
+BRCA2,1617,1617,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000037928,6,False,-0.605,-0.653,-0.758,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1618,1618,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000849534,12,True,-0.667,-0.684,-0.975,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,1687,1687,L,F,OTHER,Conflicting classifications of pathogenicity,1,VCV001448185,6,True,-1.531,-1.549,-1.811,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1707,1707,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000185662,6,True,-0.781,-0.634,-1.512,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,1750,1750,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000051828,6,True,0.042,0.067,-0.084,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,1756,1756,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV001746468,6,True,-0.025,-0.014,-0.079,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1779,1779,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000096819,6,False,-1.546,-1.574,-1.766,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,1807,1807,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV001747404,12,False,-0.258,-0.253,-0.82,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1886,1886,Q,*,PLP,Pathogenic,3,VCV000051900,12,True,-0.997,-1.018,-1.775,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,1887,1887,T,M,OTHER,Conflicting classifications of pathogenicity,1,VCV000051901,6,False,-0.602,-0.582,-0.751,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,1932,1932,H,Y,BLB,Likely benign,1,VCV002451548,6,True,-1.145,-1.137,-1.446,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1934,1934,Q,*,PLP,Pathogenic,3,VCV000266895,6,True,-0.852,-0.93,-1.389,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,1970,1970,S,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000038008,6,False,-0.381,-0.402,-0.557,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,1971,1971,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000662063,6,False,-0.381,-0.402,-0.557,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2038,2038,H,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000133732,6,True,-1.154,-1.163,-1.325,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2052,2052,S,L,OTHER,Uncertain significance,1,VCV003008553,6,True,-1.121,-1.133,-1.358,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2072,2072,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV001319574,12,True,-0.783,-0.76,-1.16,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2160,2160,Q,*,PLP,Pathogenic,3,VCV000266950,6,True,-1.514,-1.51,-1.927,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,2163,2163,Q,*,PLP,Pathogenic,3,VCV000091451,6,True,0.149,0.155,-0.002,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,2276,2276,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV001037254,6,True,-0.204,-0.176,-0.401,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2395,2395,H,Y,OTHER,Uncertain significance,2,VCV000826891,6,True,-1.201,-1.228,-1.475,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2407,2407,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV001347010,6,True,-0.049,-0.059,-0.132,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2433,2433,Q,*,PLP,Likely pathogenic,1,VCV001709685,6,True,-1.334,-1.333,-1.613,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial cancer of breast
+BRCA2,2468,2468,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000182237,6,True,0.21,0.159,0.013,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2502,2502,R,C,OTHER,Conflicting classifications of pathogenicity,1,VCV000041563,6,True,-0.412,-0.439,-0.652,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2522,2522,S,F,OTHER,Uncertain significance,1,VCV003228692,6,True,-0.321,-0.34,-0.839,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2535,2535,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000187112,6,True,0.019,-0.015,-0.112,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2563,2563,H,Y,OTHER,Uncertain significance,1,VCV001489800,6,False,-0.756,-0.781,-0.969,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2564,2564,T,I,OTHER,Uncertain significance,2,VCV000096857,6,False,-0.756,-0.781,-0.969,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,2580,2580,Q,*,PLP,Pathogenic,3,VCV000052396,6,True,-1.471,-1.639,-2.329,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,2590,2590,S,F,OTHER,Uncertain significance,1,VCV002026523,6,True,-0.023,0.015,-0.216,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2617,2617,R,K,OTHER,Uncertain significance,1,VCV001015347,6,True,-1.256,-1.203,-1.556,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2645,2645,R,K,OTHER,Uncertain significance,1,VCV004532834,6,True,-0.983,-0.938,-1.211,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA2,2652,2652,V,M,OTHER,Uncertain significance,2,VCV000462460,6,True,0.149,0.102,-0.281,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2723,2723,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000485412,6,True,-1.13,-1.184,-2.272,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2739,2739,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000052529,6,True,0.103,0.06,-0.365,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inherited breast cancer and ovarian cancer
+BRCA2,2749,2749,Q,*,PLP,Pathogenic,3,VCV000431343,6,True,-0.515,-0.615,-1.083,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,2753,2753,L,F,BLB,Benign,1,VCV003825475,6,False,-1.145,-1.121,-1.478,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2772,2772,E,K,OTHER,Uncertain significance,2,VCV000142033,6,True,-0.109,-0.118,-0.272,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2779,2779,S,F,OTHER,Uncertain significance,1,VCV001465521,6,True,0.04,0.076,-0.143,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2782,2782,S,N,BLB,Likely benign,1,VCV003229257,6,True,-0.054,-0.01,-0.273,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2783,2783,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000657617,6,True,-0.423,-0.441,-0.803,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA2,2787,2787,R,C,OTHER,Conflicting classifications of pathogenicity,1,VCV000052562,6,True,0.095,0.069,-0.091,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related disorder
+BRCA2,2810,2810,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV001172192,12,True,-0.291,-0.297,-0.667,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2842,2842,R,C,OTHER,Conflicting classifications of pathogenicity,1,VCV000052610,6,True,-0.998,-1.041,-1.638,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,2888,2888,R,H,OTHER,Conflicting classifications of pathogenicity,1,VCV000052651,6,True,0.308,0.329,0.204,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2892,2892,R,K,OTHER,Uncertain significance,1,VCV004802355,6,True,-0.253,-0.199,-0.521,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2914,2914,P,S,OTHER,Uncertain significance,1,VCV001909908,6,True,0.124,0.107,-0.192,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2933,2933,R,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000142644,6,True,-0.714,-0.744,-0.964,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,2941,2941,Q,*,PLP,Pathogenic,3,VCV000052686,6,True,-0.801,-0.85,-1.311,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,2945,2945,Q,*,PLP,Pathogenic/Likely pathogenic,2,VCV003075859,6,True,-1.924,-2.171,-2.853,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,2960,2960,Q,*,PLP,Pathogenic,3,VCV000052694,6,True,-0.736,-0.66,-1.225,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,2973,2973,R,H,OTHER,Conflicting classifications of pathogenicity,1,VCV000038194,6,True,-1.242,-1.215,-1.46,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA2,2998,2998,S,F,OTHER,Uncertain significance,2,VCV000135819,6,True,-1.372,-1.396,-1.455,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3034,3034,Q,*,PLP,Pathogenic,3,VCV000052749,6,True,-1.698,-1.7,-2.19,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,3047,3047,Q,*,PLP,Pathogenic,3,VCV000267142,12,True,-1.411,-1.553,-2.564,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,3066,3066,Q,*,PLP,Pathogenic,3,VCV000009347,6,True,-0.142,-0.178,-0.522,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,3067,3067,P,L,OTHER,Uncertain significance,1,VCV002015865,6,True,-0.136,-0.153,-0.614,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,3069,3069,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000559995,6,True,0.099,0.065,-0.074,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3070,3070,S,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000186691,6,True,-0.125,-0.124,-0.231,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3073,3073,D,N,OTHER,Uncertain significance,2,VCV003690696,6,False,-1.828,-1.8,-2.28,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA2,3079,3079,V,I,BLB,Benign,3,VCV000038220,6,True,-0.83,-0.78,-1.081,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,3129,3129,P,L,OTHER,Uncertain significance,1,VCV003636563,6,True,0.132,0.096,0.044,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,3130,3130,E,K,BLB,Likely benign,1,VCV003481999,6,True,0.315,0.326,0.262,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3134,3134,G,S,OTHER,Uncertain significance,1,VCV003482163,6,True,0.378,0.408,0.227,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3135,3135,L,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000231858,6,False,-0.813,-0.875,-1.082,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA2,3141,3141,G,R,BLB,Likely benign,1,VCV004215896,6,True,-1.175,-1.149,-1.306,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3195,3195,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000096884,12,True,-0.774,-0.789,-1.509,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3198,3198,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000142398,12,True,0.273,0.27,0.117,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3204,3204,T,I,OTHER,Uncertain significance,1,VCV002505521,6,True,-1.218,-1.276,-1.502,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,3206,3206,Q,*,PLP,Pathogenic,2,VCV001451757,6,True,-0.6,-0.613,-1.158,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3211,3211,T,I,OTHER,Uncertain significance,2,VCV000409547,6,True,0.251,0.282,-0.008,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA2,3231,3231,S,L,OTHER,Uncertain significance,2,VCV001767807,6,False,-0.9,-0.835,-1.229,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,BRCA2-related cancer predisposition
+BRCA2,3232,3232,L,F,OTHER,Uncertain significance,2,VCV002806957,6,False,-0.9,-0.835,-1.229,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,3234,3234,M,I,OTHER,Uncertain significance,1,VCV000627854,6,True,-0.239,-0.204,-0.589,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3249,3249,T,I,OTHER,Uncertain significance,2,VCV000491389,12,False,-0.704,-0.689,-0.905,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3250,3250,S,L,BLB,Likely benign,1,VCV001708988,18,True,-0.567,-0.548,-0.905,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial cancer of breast
+BRCA2,3275,3275,S,N,OTHER,Uncertain significance,2,VCV000221009,6,False,-0.503,-0.526,-1.077,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3276,3276,R,K,OTHER,Uncertain significance,1,VCV000522621,6,False,-0.503,-0.526,-1.077,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Breast-ovarian cancer, familial, susceptibility to, 2"
+BRCA2,3283,3283,V,I,OTHER,Uncertain significance,2,VCV001678942,6,False,0.356,0.351,0.263,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,3284,3284,S,N,OTHER,Uncertain significance,1,VCV004772038,6,False,0.356,0.351,0.263,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+BRCA2,3287,3287,C,Y,OTHER,Uncertain significance,2,VCV002451480,12,True,-0.54,-0.46,-1.094,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3291,3291,S,F,OTHER,Uncertain significance,2,VCV000923092,6,False,-0.099,-0.161,-0.543,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3292,3292,P,S,OTHER,Uncertain significance,2,VCV000234197,6,False,-0.099,-0.161,-0.543,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3299,3299,Q,*,PLP,Pathogenic,2,VCV000462540,6,False,-0.704,-0.884,-1.758,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+BRCA2,3300,3300,P,L,OTHER,Uncertain significance,1,VCV003230221,6,False,-0.704,-0.884,-1.758,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3305,3305,G,S,OTHER,Uncertain significance,2,VCV000142971,6,True,0.235,0.273,0.046,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+BRCA2,3378,3378,D,N,OTHER,Uncertain significance,2,VCV000821985,6,True,-0.475,-0.422,-0.739,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+BRCA2,3389,3389,S,F,BLB,Likely benign,2,VCV000096760,6,True,-1.544,-1.499,-1.773,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+CD33,51,51,D,N,OTHER,Uncertain significance,2,VCV002349572,12,True,0.078,0.029,-0.181,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+CD33,55,55,P,L,OTHER,Uncertain significance,1,VCV003140549,6,False,0.32,0.298,0.158,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+CD33,267,267,V,I,BLB,Benign,2,VCV001239578,6,False,-0.452,-0.373,-0.85,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CD81,42,42,T,I,OTHER,Uncertain significance,1,VCV003829638,6,True,0.29,0.3,0.187,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+CD81,71,71,V,I,OTHER,Uncertain significance,1,VCV001922150,6,True,0.441,0.461,0.299,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CD81,92,92,G,E,OTHER,Uncertain significance,1,VCV003008960,6,True,0.278,0.326,0.037,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CD81,99,99,V,I,OTHER,Uncertain significance,1,VCV003645844,6,True,0.02,0.097,-0.363,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CD81,109,109,G,S,OTHER,Uncertain significance,1,VCV002180588,6,True,0.275,0.255,0.059,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CD81,135,135,V,M,OTHER,Uncertain significance,1,VCV001486892,6,True,0.569,0.575,0.422,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CD81,137,137,D,N,OTHER,Uncertain significance,2,VCV001347538,6,False,0.183,0.155,-0.115,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Immunodeficiency, common variable, 6"
+CUL3,19,19,R,Q,OTHER,Uncertain significance,1,VCV003696811,6,True,0.203,0.228,0.079,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CUL3,104,104,T,M,OTHER,Uncertain significance,1,VCV004078429,6,True,-1.181,-1.21,-1.708,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CUL3,153,153,R,C,OTHER,Uncertain significance,2,VCV003585720,12,True,0.184,0.21,-0.017,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Pseudohypoaldosteronism type 2E
+CUL3,286,286,H,Y,OTHER,Uncertain significance,1,VCV004881874,6,True,-0.889,-0.921,-1.316,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Neurodevelopmental disorder with or without autism or seizures
+CUL3,467,467,T,M,OTHER,Uncertain significance,1,VCV004702160,6,True,-1.253,-1.316,-1.395,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CUL3,483,483,T,M,BLB,Likely benign,1,VCV002052635,6,False,-0.157,-0.172,-0.431,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CUL3,506,506,R,W,OTHER,Uncertain significance,1,VCV004008319,6,True,-0.108,-0.148,-0.303,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+CUL3,546,546,R,Q,OTHER,Uncertain significance,2,VCV001959561,6,True,0.372,0.305,0.026,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CUL3,550,550,L,F,OTHER,Uncertain significance,1,VCV003371330,12,False,-1.135,-1.111,-1.42,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CUL3,567,567,V,I,BLB,Benign,2,VCV000259091,6,True,-0.605,-0.57,-0.844,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CUL3,628,628,V,I,OTHER,Uncertain significance,1,VCV003340637,12,True,-0.448,-0.439,-0.676,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CUL3,632,632,Q,*,PLP,Pathogenic,1,VCV002571122,6,True,-0.257,-0.458,-0.965,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+CUL3,637,637,G,S,OTHER,Uncertain significance,1,VCV004236088,6,False,0.209,0.157,-0.208,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+CUL3,744,744,R,H,OTHER,Uncertain significance,1,VCV002780826,6,True,-1.903,-1.864,-2.23,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+EEF2,14,14,D,N,OTHER,Uncertain significance,1,VCV003612381,6,False,-0.083,-0.209,-0.414,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+EEF2,80,80,E,K,OTHER,Uncertain significance,1,VCV002581454,6,True,-0.562,-0.655,-1.141,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+EEF2,185,185,V,M,OTHER,Uncertain significance,1,VCV004663122,6,True,-0.908,-0.927,-1.407,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+EEF2,216,216,S,F,OTHER,Uncertain significance,1,VCV003365415,12,True,-0.428,-0.517,-2.172,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+EEF2,395,395,M,I,OTHER,Uncertain significance,1,VCV004821820,18,True,0.022,0.023,-0.278,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+EEF2,404,404,T,I,OTHER,Uncertain significance,2,VCV004246750,6,False,-0.204,-0.25,-0.492,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+EEF2,430,430,M,I,OTHER,Uncertain significance,1,VCV001903719,6,False,-0.186,-0.178,-0.316,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+EEF2,435,435,T,I,OTHER,Uncertain significance,1,VCV002787242,6,False,-0.756,-0.886,-1.662,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+EEF2,453,453,M,I,OTHER,Uncertain significance,1,VCV001699353,6,False,-0.516,-0.51,-0.667,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Spinocerebellar ataxia type 26
+EEF2,518,518,P,L,OTHER,Uncertain significance,1,VCV003067760,12,True,0.049,0.059,-0.429,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+EEF2,595,595,S,F,OTHER,Uncertain significance,1,VCV000559558,6,False,-1.951,-2.224,-3.085,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+EEF2,601,601,R,W,OTHER,Uncertain significance,0,VCV003345427,6,True,-0.199,-0.221,-0.282,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,EEF2-related disorder
+EEF2,792,792,E,K,OTHER,Uncertain significance,1,VCV003506778,6,True,-0.039,-0.062,-0.725,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+EEF2,830,830,R,C,OTHER,Uncertain significance,2,VCV004016336,6,False,0.207,0.167,0.004,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,EEF2-related disorder
+ERBB2,84,84,V,M,OTHER,Uncertain significance,1,VCV001425259,6,True,0.028,-0.001,-0.163,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,95,95,P,L,OTHER,Uncertain significance,2,VCV004292367,6,True,0.341,0.349,0.167,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Gastric cancer
+ERBB2,100,100,R,Q,OTHER,Uncertain significance,1,VCV002885391,6,True,0.052,0.068,-0.069,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,198,198,M,I,OTHER,Uncertain significance,1,VCV001938899,12,True,-0.576,-0.602,-1.536,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,216,216,T,M,OTHER,Uncertain significance,1,VCV003581926,6,True,0.223,0.237,0.035,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Ovarian cancer
+ERBB2,243,243,G,S,OTHER,Uncertain significance,1,VCV003706915,6,True,0.295,0.269,0.198,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,256,256,L,F,OTHER,Uncertain significance,1,VCV001948884,6,False,-0.673,-0.614,-0.965,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,257,257,H,Y,OTHER,Uncertain significance,1,VCV001426736,6,False,-0.673,-0.614,-0.965,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,288,288,R,Q,OTHER,Uncertain significance,1,VCV001352851,12,True,0.423,0.406,0.187,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,378,378,P,L,OTHER,Uncertain significance,1,VCV001436810,12,True,-0.02,-0.011,-0.317,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,399,399,V,M,OTHER,Uncertain significance,1,VCV003581930,6,True,-0.468,-0.458,-0.652,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Ovarian cancer
+ERBB2,424,424,V,I,OTHER,Uncertain significance,2,VCV002170431,6,True,0.106,0.145,-0.091,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,481,481,P,L,OTHER,Uncertain significance,1,VCV003714290,6,True,0.525,0.469,0.332,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,487,487,R,Q,OTHER,Uncertain significance,1,VCV002884366,12,True,0.334,0.29,-0.162,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,496,496,T,I,OTHER,Uncertain significance,1,VCV002721956,6,True,0.134,0.154,0.034,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,499,499,R,W,OTHER,Uncertain significance,1,VCV000853340,6,False,0.112,0.048,-0.176,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,503,503,E,K,OTHER,Uncertain significance,1,VCV002172598,6,True,0.358,0.362,0.217,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,517,517,R,Q,OTHER,Uncertain significance,2,VCV002885022,6,False,0.557,0.503,0.405,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Ovarian cancer
+ERBB2,541,541,V,M,OTHER,Uncertain significance,1,VCV002169716,6,True,-0.008,-0.048,-0.197,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,609,609,S,F,OTHER,Uncertain significance,1,VCV002084709,6,True,0.198,0.22,0.09,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,653,653,S,F,PLP,Pathogenic,0,VCV002582289,6,True,-0.208,-0.244,-0.385,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Malignant tumor of urinary bladder
+ERBB2,766,766,E,K,OTHER,Uncertain significance,1,VCV001718217,12,True,0.027,-0.021,-0.329,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,816,816,R,C,OTHER,Uncertain significance,1,VCV003709592,6,True,0.263,0.244,0.146,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,842,842,V,I,OTHER,Uncertain significance,1,VCV000375994,6,True,-0.236,-0.227,-0.476,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,913,913,W,*,OTHER,Uncertain significance,1,VCV001504987,6,True,-0.472,-0.45,-0.693,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1006,1006,R,C,OTHER,Uncertain significance,1,VCV000862185,6,True,0.223,0.223,0.072,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1011,1011,D,N,OTHER,Uncertain significance,1,VCV001425373,6,False,0.421,0.424,0.181,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1012,1012,D,N,OTHER,Uncertain significance,1,VCV001419601,6,False,0.421,0.424,0.181,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1048,1048,R,C,OTHER,Uncertain significance,2,VCV001380837,12,True,-0.209,-0.181,-0.748,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Glioma susceptibility 1
+ERBB2,1064,1064,E,K,OTHER,Uncertain significance,1,VCV002172060,6,True,0.411,0.465,0.137,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1079,1079,E,K,OTHER,Uncertain significance,1,VCV002886799,1,False,0.433,,0.433,no,A375,not provided
+ERBB2,1084,1084,D,N,OTHER,Uncertain significance,1,VCV002890516,6,True,0.369,0.374,0.281,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1111,1111,R,Q,OTHER,Uncertain significance,1,VCV001034543,18,True,0.193,0.217,-0.154,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1132,1132,T,I,OTHER,Uncertain significance,1,VCV004019141,6,True,-0.322,-0.344,-0.538,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ERBB2,1153,1153,R,Q,OTHER,Uncertain significance,1,VCV001433960,6,True,0.423,0.406,0.144,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1161,1161,R,Q,BLB,Benign,1,VCV000134085,6,True,0.276,0.284,0.192,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1168,1168,E,K,OTHER,Uncertain significance,1,VCV003710175,6,True,-0.338,-0.351,-0.392,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1181,1181,V,I,OTHER,Uncertain significance,1,VCV002179817,12,False,-0.111,-0.071,-0.482,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1225,1225,Q,*,OTHER,Uncertain significance,1,VCV002099932,18,True,-0.0,-0.035,-0.583,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1230,1230,R,Q,OTHER,Uncertain significance,1,VCV002169413,6,False,0.316,0.259,0.202,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ERBB2,1252,1252,D,N,OTHER,Uncertain significance,1,VCV001397430,12,True,0.102,0.103,-0.097,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+FAS,84,84,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000879504,6,True,0.236,0.311,-0.141,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FAS,128,128,R,K,OTHER,Uncertain significance,2,VCV001463937,12,True,0.06,0.097,-0.16,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+FAS,163,163,T,I,OTHER,Uncertain significance,2,VCV000856011,6,True,-0.436,-0.441,-0.693,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FAS-related disorder
+FAS,175,175,G,E,OTHER,Uncertain significance,1,VCV001019777,6,False,-1.257,-1.191,-1.588,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Autoimmune lymphoproliferative syndrome type 1
+FAS,176,176,W,*,PLP,Pathogenic,2,VCV001457614,6,False,-1.257,-1.191,-1.588,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Autoimmune lymphoproliferative syndrome type 1
+FAS,183,183,P,L,OTHER,Uncertain significance,1,VCV004705695,6,True,-0.102,-0.087,-0.291,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Autoimmune lymphoproliferative syndrome type 1
+FAS,185,185,P,L,OTHER,Uncertain significance,1,VCV003013406,6,True,0.381,0.413,0.218,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Autoimmune lymphoproliferative syndrome type 1
+FAS,189,189,W,*,PLP,Likely pathogenic,1,VCV004908668,6,False,0.046,-0.009,-0.268,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FAS-related disorder
+FAS,321,321,D,N,OTHER,Uncertain significance,1,VCV000578102,6,False,0.283,0.314,0.128,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Autoimmune lymphoproliferative syndrome type 1
+FBXO42,32,32,P,L,OTHER,Uncertain significance,1,VCV003849523,6,False,0.342,0.348,0.286,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FBXO42,40,40,E,K,OTHER,Uncertain significance,1,VCV003278189,6,False,-0.282,-0.281,-0.343,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FBXO42,367,367,S,N,OTHER,Uncertain significance,1,VCV002234918,6,True,0.021,-0.042,-0.257,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FBXO42,425,425,E,K,OTHER,Uncertain significance,1,VCV003093746,6,False,-1.084,-1.132,-1.349,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FBXO42,448,448,T,M,OTHER,Uncertain significance,1,VCV003514056,6,True,0.324,0.31,0.171,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FBXO42,545,545,S,N,OTHER,Uncertain significance,1,VCV004667722,18,True,0.339,0.359,-0.037,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FBXO42,578,578,S,N,OTHER,Uncertain significance,1,VCV004023889,6,True,0.348,0.377,0.2,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FBXO42,659,659,R,Q,OTHER,Uncertain significance,1,VCV003849519,6,False,-0.169,-0.205,-0.355,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FBXO42,660,660,V,I,OTHER,Uncertain significance,1,VCV003849520,6,False,-0.169,-0.205,-0.355,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FBXO42,714,714,R,Q,OTHER,Uncertain significance,1,VCV002288679,6,True,-0.22,-0.162,-0.511,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+FOXA2,80,86,M,I,OTHER,Uncertain significance,1,VCV002969461,12,True,0.032,0.013,-0.253,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+FOXA2,93,99,S,L,OTHER,Uncertain significance,2,VCV001930296,6,True,0.467,0.487,0.309,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+FOXA2,102,108,M,I,OTHER,Uncertain significance,2,VCV002306369,6,False,0.088,0.142,-0.182,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+FOXA2,132,138,S,F,OTHER,Uncertain significance,1,VCV004774960,12,True,-0.013,-0.011,-0.365,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+FOXA2,286,292,Q,*,OTHER,Uncertain significance,1,VCV004536456,6,False,0.053,0.074,-0.224,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+FOXA2,424,430,M,I,OTHER,Uncertain significance,1,VCV003279487,6,False,0.05,0.028,-0.136,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+FOXA2,447,453,G,E,OTHER,Uncertain significance,0,VCV003356852,6,False,0.121,0.18,-0.174,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FOXA2-related disorder
+FOXA2,451,457,R,Q,OTHER,Uncertain significance,1,VCV001492754,6,True,0.321,0.31,0.153,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HNRNPU,24,24,R,C,OTHER,Uncertain significance,1,VCV003669769,12,True,0.171,0.178,-0.23,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,53,53,M,I,OTHER,Uncertain significance,1,VCV001368537,6,True,0.451,0.438,0.176,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,56,56,G,E,OTHER,Uncertain significance,1,VCV004282051,6,True,0.069,0.029,-0.173,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HNRNPU,58,58,G,S,OTHER,Uncertain significance,1,VCV000662427,6,True,0.17,0.133,0.028,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,61,61,D,N,OTHER,Uncertain significance,1,VCV003669641,12,True,0.315,0.334,0.063,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,66,66,S,F,OTHER,Uncertain significance,1,VCV001921110,6,True,0.245,0.283,0.054,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,74,74,L,F,BLB,Benign,1,VCV003713073,6,True,0.3,0.231,0.082,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,84,84,E,K,OTHER,Uncertain significance,1,VCV003367347,6,True,0.253,0.302,0.007,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HNRNPU,103,103,Q,*,PLP,Pathogenic,1,VCV000406728,6,True,-1.084,-1.279,-1.771,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,122,122,E,K,OTHER,Uncertain significance,1,VCV004703019,6,False,-0.108,-0.09,-0.201,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,174,174,Q,*,PLP,Pathogenic,2,VCV000280850,6,False,-0.543,-0.634,-1.297,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,185,185,G,E,OTHER,Uncertain significance,1,VCV002781987,6,True,0.184,0.178,-0.064,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,189,189,G,S,OTHER,Uncertain significance,1,VCV001436887,6,True,0.543,0.575,0.385,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,197,197,T,M,OTHER,not provided,0,VCV002505078,18,True,0.598,0.59,0.268,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,200,200,P,L,OTHER,Uncertain significance,1,VCV002178859,11,True,0.35,0.37,0.126,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,207,207,Q,*,PLP,Pathogenic,1,VCV004292896,6,True,0.071,0.026,-0.202,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,261,280,D,N,BLB,Likely benign,1,VCV002724330,12,False,-2.177,-2.191,-3.379,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,296,315,S,N,OTHER,Uncertain significance,1,VCV002626955,6,True,-1.312,-1.318,-1.598,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HNRNPU,338,357,H,Y,OTHER,Uncertain significance,1,VCV003663352,6,True,-0.956,-1.001,-1.148,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,400,419,L,F,BLB,Likely benign,1,VCV002111451,6,False,-1.265,-1.288,-1.492,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,401,420,S,L,OTHER,Uncertain significance,2,VCV000578810,6,False,-1.265,-1.288,-1.492,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,429,448,V,I,OTHER,Uncertain significance,1,VCV004950471,6,True,0.265,0.253,0.032,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HNRNPU,452,471,E,K,OTHER,Uncertain significance,1,VCV001328588,6,True,-0.361,-0.339,-0.491,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HNRNPU,458,477,Q,*,PLP,Pathogenic/Likely pathogenic,2,VCV000988469,6,True,-0.788,-0.911,-1.63,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,464,483,D,N,OTHER,Uncertain significance,1,VCV003898549,6,False,0.051,0.077,-0.077,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HNRNPU,465,484,R,*,PLP,Pathogenic,1,VCV000523871,12,True,-1.051,-1.154,-2.721,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HNRNPU,466,485,V,I,OTHER,Uncertain significance,1,VCV001934584,12,True,-1.207,-1.234,-1.833,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,474,493,E,K,OTHER,Uncertain significance,1,VCV000532555,6,True,0.05,0.026,-0.127,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,498,517,H,Y,OTHER,Uncertain significance,1,VCV004271553,6,True,-1.194,-1.198,-1.586,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+HNRNPU,615,634,L,F,OTHER,Uncertain significance,1,VCV001684800,6,True,-0.776,-0.801,-1.018,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+HNRNPU,708,727,R,C,OTHER,Uncertain significance,1,VCV004085543,6,True,0.026,-0.011,-0.067,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HNRNPU,718,737,P,L,BLB,Likely benign,1,VCV002752192,6,False,-0.529,-0.618,-1.255,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,743,762,R,H,OTHER,Conflicting classifications of pathogenicity,1,VCV000654384,18,True,-0.48,-0.423,-1.337,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Developmental and epileptic encephalopathy, 54"
+HNRNPU,770,789,R,*,PLP,Likely pathogenic,1,VCV002575984,6,True,-0.956,-1.154,-2.204,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HPRT1,51,51,R,*,PLP,Pathogenic,2,VCV000010060,6,True,0.19,0.189,0.016,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HPRT1,65,65,L,F,PLP,Pathogenic,0,VCV000010084,30,True,0.201,0.205,-0.01,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Partial hypoxanthine-guanine phosphoribosyltransferase deficiency
+HPRT1,122,122,L,F,OTHER,Uncertain significance,1,VCV000452353,6,True,-1.245,-1.266,-1.581,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HPRT1,168,168,T,I,PLP,Pathogenic,0,VCV000010073,6,True,0.047,-0.012,-0.21,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Partial hypoxanthine-guanine phosphoribosyltransferase deficiency
+HRAS,2,2,T,M,OTHER,Uncertain significance,1,VCV000659504,6,True,0.437,0.437,0.275,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Costello syndrome
+HRAS,30,30,D,N,OTHER,Uncertain significance,2,VCV001497843,6,False,0.218,0.231,0.112,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Costello syndrome
+HRAS,33,33,D,N,OTHER,Uncertain significance,1,VCV000948198,6,True,-0.592,-0.567,-0.761,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Costello syndrome
+HRAS,45,45,V,I,OTHER,Uncertain significance,1,VCV000842180,6,True,-0.114,-0.108,-0.255,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Costello syndrome
+HRAS,47,47,D,N,OTHER,Uncertain significance,1,VCV003623798,6,True,0.031,0.008,-0.089,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Costello syndrome
+HRAS,102,102,R,W,OTHER,Uncertain significance,2,VCV000372666,6,True,-0.12,-0.126,-0.336,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+HRAS,106,106,S,L,OTHER,Uncertain significance,1,VCV000409948,6,True,0.426,0.459,0.263,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Costello syndrome
+HRAS,110,110,P,L,OTHER,Uncertain significance,1,VCV001063136,12,True,0.3,0.302,-0.042,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Costello syndrome
+HRAS,123,123,R,C,OTHER,Uncertain significance,2,VCV000180851,6,True,0.253,0.279,0.002,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Thyroid cancer, nonmedullary, 2"
+HRAS,133,133,L,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000531190,6,True,0.105,0.077,-0.102,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,HRAS-related disorder
+HRAS,138,138,G,S,OTHER,Uncertain significance,3,VCV000045304,6,True,0.331,0.318,0.142,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,RASopathy
+HRAS,149,149,R,Q,OTHER,Uncertain significance,2,VCV002037387,6,True,0.23,0.246,0.147,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Costello syndrome
+HRAS,158,158,T,M,OTHER,Uncertain significance,2,VCV000134514,6,True,0.377,0.383,0.106,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+HRAS,161,161,R,H,OTHER,Uncertain significance,2,VCV000517437,6,True,0.067,0.116,-0.176,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+HRAS,164,164,R,W,OTHER,Uncertain significance,2,VCV000579709,6,True,0.295,0.302,0.102,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+HRAS,169,169,R,Q,OTHER,Conflicting classifications of pathogenicity,1,VCV000180856,6,True,0.161,0.119,-0.061,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Linear nevus sebaceous syndrome
+HRAS,178,178,G,S,OTHER,Uncertain significance,1,VCV002709469,12,True,0.02,0.021,-0.347,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Costello syndrome
+HRAS,180,180,G,S,OTHER,Uncertain significance,2,VCV000654278,6,True,0.361,0.377,0.279,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ICAM1,13,13,L,F,OTHER,Uncertain significance,1,VCV004273250,18,True,0.128,0.147,-0.352,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ICAM1,44,44,V,M,OTHER,Uncertain significance,1,VCV002538044,12,True,0.202,0.203,0.047,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ICAM1,76,76,R,Q,OTHER,Uncertain significance,1,VCV003527382,6,True,-0.135,-0.22,-0.365,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ICAM1,134,134,R,C,OTHER,Uncertain significance,1,VCV002517842,18,True,0.145,0.182,-0.095,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ICAM1,137,137,V,M,OTHER,Uncertain significance,1,VCV003859246,6,True,0.412,0.451,0.214,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ICAM1,148,148,V,M,OTHER,Uncertain significance,1,VCV002256500,6,True,0.539,0.528,0.346,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+ICAM1,458,458,R,W,BLB,Benign/Likely benign,2,VCV000717372,6,True,0.129,0.116,0.044,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+ICAM1,507,507,R,Q,OTHER,Uncertain significance,1,VCV003891367,6,True,0.394,0.361,0.209,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Malaria, susceptibility to"
+KPNB1,655,655,G,S,OTHER,Uncertain significance,1,VCV002558207,6,True,0.298,0.3,0.062,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+KPNB1,844,844,H,Y,OTHER,Uncertain significance,1,VCV004544857,6,True,-0.795,-0.744,-1.049,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+MCL1,45,45,R,W,OTHER,Uncertain significance,1,VCV002239465,18,True,0.422,0.391,0.124,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+MED12,28,28,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV002708290,12,True,0.133,0.097,-0.111,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,94,94,P,L,OTHER,Uncertain significance,1,VCV000640157,6,False,-1.493,-1.632,-2.159,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,127,127,T,M,OTHER,Conflicting classifications of pathogenicity,1,VCV000240097,6,True,0.029,0.029,-0.12,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,140,140,E,K,OTHER,Uncertain significance,1,VCV004685085,18,True,-0.959,-0.972,-1.507,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,158,158,W,*,PLP,Pathogenic,1,VCV000432691,6,True,0.341,0.404,0.026,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,179,179,H,Y,OTHER,Uncertain significance,1,VCV002771602,12,True,-0.332,-0.336,-0.502,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,206,206,R,W,OTHER,Uncertain significance,2,VCV002144781,6,True,-0.115,-0.142,-0.278,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,X-linked intellectual disability with marfanoid habitus
+MED12,241,241,M,I,OTHER,Uncertain significance,1,VCV004105998,6,True,0.007,-0.007,-0.115,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,261,261,C,Y,OTHER,Uncertain significance,1,VCV003772252,6,True,-1.303,-1.227,-1.682,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,303,303,R,Q,OTHER,Uncertain significance,2,VCV002822793,6,False,0.267,0.29,0.105,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,351,351,M,I,OTHER,Conflicting classifications of pathogenicity,1,VCV001695494,6,True,-1.146,-1.043,-1.66,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,418,418,R,C,OTHER,Uncertain significance,2,VCV001414869,6,True,0.241,0.233,0.009,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,455,455,R,W,OTHER,Uncertain significance,2,VCV001337044,6,True,0.288,0.281,0.057,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,505,505,S,L,OTHER,Uncertain significance,1,VCV003634950,12,True,0.162,0.193,-0.071,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,519,519,R,W,OTHER,Uncertain significance,1,VCV003730941,12,True,0.309,0.319,0.09,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,585,585,R,*,PLP,Likely pathogenic,1,VCV004795923,12,True,-0.61,-0.774,-1.688,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,X-linked MED12-related disorders
+MED12,590,590,R,Q,OTHER,Uncertain significance,2,VCV002065749,6,False,-0.254,-0.163,-0.707,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,621,621,R,*,PLP,Likely pathogenic,1,VCV001324712,6,True,0.191,0.193,0.028,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,624,624,L,F,OTHER,Uncertain significance,1,VCV004752535,6,True,0.222,0.272,-0.027,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,630,630,G,D,OTHER,Uncertain significance,1,VCV005008238,6,True,0.315,0.345,0.165,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,642,642,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000458814,12,True,-0.495,-0.471,-0.774,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,644,644,P,S,OTHER,Uncertain significance,1,VCV004801062,6,True,-0.679,-0.706,-1.185,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,675,675,L,F,OTHER,Uncertain significance,1,VCV000619996,6,True,0.109,0.123,-0.013,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Wilms tumor 1
+MED12,698,698,S,N,OTHER,Uncertain significance,2,VCV000213647,12,True,0.103,0.094,-0.138,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,706,706,V,I,OTHER,Uncertain significance,1,VCV001204995,12,True,-0.33,-0.313,-0.884,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,707,707,E,K,BLB,Likely benign,1,VCV001636688,6,False,0.074,0.099,-0.152,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,710,710,V,M,OTHER,Conflicting classifications of pathogenicity,1,VCV000211471,6,False,-0.185,-0.128,-0.468,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,727,727,D,N,BLB,Likely benign,1,VCV002497621,12,True,-0.253,-0.253,-0.837,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,781,781,V,I,OTHER,Uncertain significance,2,VCV001024426,6,True,-0.464,-0.461,-0.731,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,857,857,T,M,OTHER,Uncertain significance,2,VCV001719593,6,True,0.198,0.203,0.144,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,1003,1003,T,I,OTHER,Uncertain significance,1,VCV002134921,6,True,-1.011,-1.025,-1.289,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1024,1024,D,N,OTHER,Uncertain significance,2,VCV001380378,6,True,0.414,0.459,0.187,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1032,1032,H,Y,OTHER,Uncertain significance,1,VCV004540295,12,True,-1.099,-1.071,-1.475,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1062,1062,C,Y,OTHER,Uncertain significance,1,VCV004527221,6,False,-0.816,-0.851,-0.946,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1083,1083,G,S,OTHER,Uncertain significance,2,VCV003369695,6,True,0.013,-0.02,-0.173,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,1087,1087,S,L,OTHER,Uncertain significance,2,VCV002634652,6,True,-0.784,-0.76,-0.973,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,MED12-Related Disorders
+MED12,1138,1138,R,Q,OTHER,Uncertain significance,1,VCV000225091,6,True,0.128,0.053,-0.463,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+MED12,1138,1138,R,W,PLP,Pathogenic/Likely pathogenic,2,VCV001210242,6,True,0.099,0.071,-0.303,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,MED12-Related Disorders
+MED12,1159,1159,A,T,OTHER,,0,VCV004496698,6,True,-0.115,-0.158,-0.487,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,
+MED12,1220,1220,V,M,OTHER,Uncertain significance,2,VCV001525695,6,True,-0.044,-0.051,-0.263,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1249,1249,L,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000458816,18,True,0.092,0.088,-0.788,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1266,1266,R,C,OTHER,Uncertain significance,2,VCV000408881,6,True,0.203,0.225,0.087,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1396,1396,T,I,OTHER,Uncertain significance,1,VCV002098441,6,True,0.129,0.153,0.008,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1551,1551,T,I,OTHER,Uncertain significance,2,VCV002838986,6,False,-1.29,-1.478,-2.313,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1568,1568,G,S,OTHER,Uncertain significance,2,VCV001328593,6,True,0.075,0.12,-0.149,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1599,1599,S,F,OTHER,Uncertain significance,1,VCV003625516,6,True,-0.362,-0.329,-0.531,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1659,1659,D,N,OTHER,Uncertain significance,1,VCV003781228,6,True,0.104,0.146,-0.103,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1696,1696,P,L,OTHER,Uncertain significance,2,VCV001025624,6,False,0.166,0.191,-0.173,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1702,1702,W,*,PLP,Likely pathogenic,0,VCV003349085,6,True,-0.087,-0.21,-0.521,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,MED12-Related Disorders
+MED12,1704,1704,W,*,PLP,Pathogenic,0,VCV001210249,6,True,-0.414,-0.542,-0.978,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cholestasis-pigmentary retinopathy-cleft palate syndrome
+MED12,1709,1709,R,*,PLP,Pathogenic,1,VCV000280361,6,True,-0.045,-0.202,-0.975,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1712,1712,R,W,OTHER,Uncertain significance,2,VCV001200942,6,True,0.432,0.425,0.245,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1735,1735,R,C,OTHER,Uncertain significance,2,VCV001302065,6,False,0.207,0.292,-0.214,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1808,1808,R,W,OTHER,Uncertain significance,2,VCV001305001,6,True,0.365,0.375,0.177,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1832,1832,L,F,BLB,Likely benign,1,VCV004781356,6,False,-0.681,-0.685,-0.815,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1859,1859,R,H,BLB,Likely benign,2,VCV001585173,6,True,0.499,0.563,0.178,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1877,1877,V,M,BLB,Likely benign,1,VCV005024239,12,True,0.481,0.497,0.084,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,1884,1884,G,S,BLB,Benign/Likely benign,2,VCV000129593,6,False,0.28,0.277,0.108,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+MED12,1885,1885,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000654562,12,True,0.409,0.414,0.108,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1899,1899,R,W,OTHER,Uncertain significance,2,VCV003666287,6,True,0.25,0.206,0.05,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,1912,1912,R,C,OTHER,Uncertain significance,2,VCV001506434,6,False,0.19,0.195,0.014,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,1948,1948,V,I,OTHER,Uncertain significance,1,VCV004635413,6,True,-0.325,-0.285,-0.525,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,1963,1963,M,I,OTHER,,0,VCV004496759,6,False,0.173,0.239,-0.157,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,
+MED12,1989,1989,R,C,OTHER,Uncertain significance,2,VCV001303641,6,False,0.19,0.254,-0.127,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,1994,1994,R,Q,OTHER,Conflicting classifications of pathogenicity,1,VCV001648730,12,True,0.336,0.323,0.099,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,2030,2030,M,I,OTHER,Uncertain significance,1,VCV003906710,12,True,-0.034,-0.039,-0.305,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+MED12,2037,2037,G,S,OTHER,Conflicting classifications of pathogenicity,1,VCV002660853,6,False,-0.01,0.015,-0.135,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+MED12,2038,2038,V,I,BLB,Benign,1,VCV001164516,6,False,-0.01,0.015,-0.135,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,2041,2041,G,S,OTHER,Uncertain significance,2,VCV000423622,12,True,0.045,0.087,-0.269,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,2042,2042,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV001394996,6,False,0.037,0.09,-0.227,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,FG syndrome
+MED12,2120,2120,Q,*,PLP,Likely pathogenic,1,VCV000520705,6,True,0.059,0.018,-0.064,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+MED12,2150,2150,Q,*,PLP,Likely pathogenic,1,VCV001210257,6,True,0.375,0.388,0.297,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial thoracic aortic aneurysm and aortic dissection
+NF1,6,6,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000219691,6,True,0.516,0.527,0.364,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,16,16,R,C,OTHER,Uncertain significance,2,VCV000378270,6,True,-0.422,-0.424,-0.492,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,122,122,H,Y,OTHER,Uncertain significance,2,VCV000141914,6,False,-0.295,-0.291,-0.54,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,134,134,L,F,OTHER,Uncertain significance,1,VCV004860931,6,False,0.065,0.07,-0.13,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,135,135,R,W,OTHER,Conflicting classifications of pathogenicity,1,VCV000220180,18,True,0.082,0.088,-0.407,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,181,181,Q,*,PLP,Pathogenic,2,VCV000492874,6,True,-0.358,-0.295,-0.678,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,238,238,P,L,OTHER,Uncertain significance,2,VCV000560799,6,False,-0.039,0.041,-0.442,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,238,238,P,S,OTHER,Uncertain significance,1,VCV004800705,6,True,-0.639,-0.587,-0.903,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,239,239,Q,*,PLP,Pathogenic,1,VCV000658113,6,False,-0.039,0.041,-0.442,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,241,241,D,N,OTHER,Uncertain significance,2,VCV000840582,6,True,0.218,0.251,0.054,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,242,242,M,I,OTHER,Uncertain significance,1,VCV001758009,6,False,-0.125,-0.108,-0.34,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,244,244,E,K,PLP,Pathogenic/Likely pathogenic,2,VCV000571661,6,False,-0.125,-0.108,-0.34,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,262,262,R,C,OTHER,Conflicting classifications of pathogenicity,1,VCV000237599,6,True,-0.019,-0.046,-0.17,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,NF1-related disorder
+NF1,266,266,V,I,OTHER,Uncertain significance,1,VCV000836005,6,True,0.2,0.194,0.12,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,283,283,D,N,OTHER,Uncertain significance,1,VCV000644018,6,True,-0.752,-0.755,-0.946,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,288,288,V,M,OTHER,Conflicting classifications of pathogenicity,1,VCV000231063,6,False,-0.758,-0.735,-0.927,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,304,304,R,*,PLP,Pathogenic,2,VCV000187722,6,True,-0.93,-0.903,-1.393,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Juvenile myelomonocytic leukemia
+NF1,307,307,L,F,OTHER,Uncertain significance,1,VCV001766140,6,True,0.247,0.261,0.153,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,328,328,C,Y,OTHER,Uncertain significance,2,VCV001321789,6,True,-0.962,-0.954,-1.234,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,368,368,S,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000822179,6,True,-0.255,-0.248,-0.469,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,385,385,R,H,OTHER,Conflicting classifications of pathogenicity,1,VCV000457517,6,True,-1.01,-1.076,-1.405,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,409,409,V,M,OTHER,Uncertain significance,2,VCV001317230,6,True,-0.49,-0.448,-0.7,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,421,421,S,F,OTHER,Uncertain significance,2,VCV001927014,6,True,0.279,0.336,-0.008,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,426,426,W,*,PLP,Pathogenic,2,VCV002099056,6,True,0.061,0.031,-0.048,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,439,439,L,F,OTHER,Uncertain significance,1,VCV001769779,6,True,-0.216,-0.206,-0.327,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,447,447,L,F,OTHER,Uncertain significance,2,VCV002413018,6,False,-0.17,-0.153,-0.341,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,448,448,H,Y,OTHER,Uncertain significance,1,VCV000429207,6,False,-0.17,-0.153,-0.341,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,457,457,H,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000237515,6,False,-1.22,-1.245,-1.336,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,458,458,P,S,OTHER,Uncertain significance,1,VCV001771074,6,False,-1.22,-1.245,-1.336,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,462,462,M,I,OTHER,Uncertain significance,1,VCV001771412,6,True,0.535,0.551,0.45,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,487,487,R,K,OTHER,Uncertain significance,0,VCV000431584,6,True,0.253,0.238,0.059,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,514,514,Q,*,PLP,Pathogenic,2,VCV000547594,6,True,-0.441,-0.413,-0.61,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,521,521,S,N,OTHER,Uncertain significance,1,VCV004810035,12,True,0.391,0.351,0.216,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,522,522,T,I,OTHER,Uncertain significance,1,VCV001775353,12,True,-0.668,-0.649,-1.155,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,524,524,E,K,OTHER,Uncertain significance,1,VCV002756060,12,True,-0.354,-0.342,-0.854,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,543,543,Q,*,PLP,Pathogenic,2,VCV000485943,6,True,0.509,0.533,0.009,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,NF1-related disorder
+NF1,544,544,E,K,OTHER,Uncertain significance,2,VCV002111070,6,True,-0.007,-0.031,-0.389,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,NF1-related disorder
+NF1,571,571,W,*,PLP,Pathogenic,2,VCV000216061,6,False,-1.12,-1.05,-1.472,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,611,611,L,F,OTHER,Uncertain significance,2,VCV002114660,6,True,-1.474,-1.441,-2.153,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,640,640,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000635821,6,True,-0.292,-0.303,-0.708,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Juvenile myelomonocytic leukemia
+NF1,645,645,M,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000820376,6,False,-0.587,-0.58,-0.924,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,657,657,S,F,BLB,Likely benign,1,VCV001783615,6,False,-0.175,-0.167,-0.265,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,658,658,L,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000231610,6,False,-0.175,-0.167,-0.265,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,NF1-related disorder
+NF1,659,659,R,Q,OTHER,Conflicting classifications of pathogenicity,1,VCV000184221,6,True,0.286,0.246,0.1,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,681,681,R,Q,OTHER,Conflicting classifications of pathogenicity,1,VCV000184891,6,True,-0.119,-0.217,-0.414,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,NF1-related disorder
+NF1,684,684,Q,*,PLP,Pathogenic,2,VCV000964637,6,True,-0.704,-0.611,-1.421,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,696,696,W,*,PLP,Pathogenic/Likely pathogenic,2,VCV001364718,12,True,-0.353,-0.295,-1.401,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,739,739,M,I,OTHER,Uncertain significance,1,VCV003878994,6,True,-0.321,-0.31,-0.485,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,747,747,M,I,OTHER,Uncertain significance,2,VCV000820951,6,False,-0.213,-0.132,-0.619,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,748,748,M,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000185815,6,False,-0.213,-0.132,-0.619,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,755,755,L,F,OTHER,Uncertain significance,1,VCV004702329,6,False,-0.324,-0.32,-1.056,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,756,756,Q,*,PLP,Pathogenic,2,VCV000576444,6,False,-0.324,-0.32,-1.056,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,813,813,V,I,OTHER,Uncertain significance,1,VCV000237537,6,True,-0.558,-0.549,-0.676,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,853,853,Q,*,PLP,Pathogenic,2,VCV001318665,6,True,0.194,0.174,-0.035,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,NF1-related disorder
+NF1,869,869,P,L,OTHER,Uncertain significance,2,VCV000237539,12,True,-0.266,-0.27,-1.019,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,879,879,S,L,OTHER,Uncertain significance,1,VCV001373856,12,True,-0.29,-0.285,-0.775,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,895,895,M,I,BLB,Likely benign,2,VCV000996499,6,False,-0.688,-0.627,-0.99,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+NF1,914,914,R,W,OTHER,Conflicting classifications of pathogenicity,1,VCV000566843,6,True,-0.418,-0.421,-0.666,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,1089,1089,E,K,OTHER,Uncertain significance,1,VCV001477259,6,False,-0.612,-0.522,-1.065,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1090,1090,G,R,OTHER,Uncertain significance,1,VCV005025545,6,False,-0.612,-0.522,-1.065,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1093,1093,V,M,PLP,Pathogenic,2,VCV000457638,6,False,-0.602,-0.58,-0.864,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1118,1118,S,N,OTHER,Uncertain significance,1,VCV003634530,6,False,-1.171,-1.17,-1.387,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1160,1160,G,D,OTHER,Conflicting classifications of pathogenicity,1,VCV000861799,6,True,-0.034,0.035,-0.383,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,1175,1175,T,I,OTHER,Uncertain significance,2,VCV000480226,6,True,0.116,0.105,0.041,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,1196,1196,L,F,PLP,Pathogenic/Likely pathogenic,2,VCV001036158,6,True,-0.803,-0.736,-1.134,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,1199,1199,T,I,PLP,Pathogenic/Likely pathogenic,2,VCV000580044,6,True,0.174,0.171,0.018,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1204,1204,R,W,PLP,Pathogenic/Likely pathogenic,2,VCV000068338,12,True,0.406,0.41,0.212,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1221,1221,L,F,OTHER,Uncertain significance,1,VCV001733697,6,True,-0.042,0.008,-0.292,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,1233,1233,C,Y,OTHER,Uncertain significance,1,VCV002813412,6,True,-0.616,-0.614,-0.741,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1245,1245,T,I,OTHER,Uncertain significance,1,VCV001372131,6,True,0.364,0.356,0.136,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1276,1276,R,Q,PLP,Pathogenic,2,VCV000068341,6,True,0.391,0.478,-0.047,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Café-au-lait macules with pulmonary stenosis
+NF1,1306,1306,R,Q,OTHER,Uncertain significance,2,VCV000527599,6,True,-0.31,-0.29,-0.412,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1317,1317,V,I,OTHER,Uncertain significance,2,VCV000943779,6,True,-0.15,-0.129,-0.538,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1328,1328,P,L,OTHER,Uncertain significance,1,VCV003634545,6,True,0.141,0.151,0.074,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1364,1364,V,M,OTHER,Uncertain significance,2,VCV000835168,12,False,-0.195,-0.214,-0.548,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,1366,1366,H,Y,OTHER,Uncertain significance,2,VCV002835274,6,True,0.033,0.033,-0.248,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1402,1423,E,K,OTHER,Uncertain significance,2,VCV001008786,6,True,0.209,0.218,0.035,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,1410,1431,P,L,OTHER,Uncertain significance,2,VCV000968300,6,False,-1.013,-1.01,-1.404,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1411,1432,P,L,OTHER,Uncertain significance,1,VCV000824700,18,False,-0.95,-0.962,-1.579,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,1415,1436,E,K,OTHER,Conflicting classifications of pathogenicity,1,VCV000233469,6,False,0.475,0.482,0.151,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,1416,1437,R,K,OTHER,Uncertain significance,2,VCV000575825,12,False,-0.117,-0.104,-1.24,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1417,1438,G,S,OTHER,Uncertain significance,2,VCV000484098,12,True,-0.206,-0.186,-1.24,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,1435,1456,T,I,OTHER,Uncertain significance,1,VCV001739576,6,True,-0.466,-0.437,-0.844,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1475,1496,L,F,OTHER,Uncertain significance,2,VCV000480096,6,False,-1.109,-1.118,-1.236,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1476,1497,S,F,OTHER,Uncertain significance,2,VCV000640749,6,False,-1.109,-1.118,-1.236,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,1490,1511,L,F,OTHER,Uncertain significance,1,VCV000860648,6,True,-1.627,-1.659,-1.873,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1520,1541,T,I,OTHER,Uncertain significance,2,VCV001320833,12,False,-0.434,-0.391,-1.097,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,1521,1542,L,F,OTHER,Uncertain significance,2,VCV001372975,12,False,-0.434,-0.391,-1.097,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1532,1553,P,L,OTHER,Uncertain significance,1,VCV002872317,6,True,-1.148,-1.135,-1.245,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1538,1559,W,*,PLP,Pathogenic,2,VCV000996467,6,True,0.302,0.339,0.115,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1549,1570,E,K,OTHER,Uncertain significance,2,VCV003634562,6,True,-0.381,-0.383,-0.647,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1550,1571,E,K,OTHER,Uncertain significance,1,VCV003879090,6,True,-1.614,-1.603,-1.895,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1588,1609,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000231123,6,True,-1.572,-1.619,-1.906,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1622,1643,V,I,OTHER,Uncertain significance,2,VCV000825241,6,False,-0.804,-0.755,-1.296,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1623,1644,D,N,PLP,Pathogenic/Likely pathogenic,2,VCV000640039,6,False,-0.804,-0.755,-1.296,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1651,1672,D,N,OTHER,Uncertain significance,2,VCV000457735,6,True,-0.831,-0.844,-1.246,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1674,1695,R,Q,OTHER,Uncertain significance,2,VCV000481891,6,True,0.302,0.289,0.096,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1679,1700,L,F,OTHER,Conflicting classifications of pathogenicity,1,VCV000572107,6,True,-0.741,-0.763,-1.177,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Café-au-lait macules with pulmonary stenosis
+NF1,1696,1717,E,K,OTHER,Uncertain significance,1,VCV004037250,6,True,-0.212,-0.241,-0.318,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1706,1727,P,S,OTHER,Uncertain significance,1,VCV001745436,6,True,0.089,0.16,-0.263,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1709,1730,T,I,OTHER,Uncertain significance,1,VCV000647410,6,True,0.2,0.284,-0.219,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1715,1736,D,N,OTHER,Uncertain significance,1,VCV003237818,6,True,-0.719,-0.658,-1.024,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,1741,1762,V,I,OTHER,Uncertain significance,1,VCV000404481,6,True,-0.203,-0.246,-0.388,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1796,1817,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000825693,6,True,-1.275,-1.145,-1.925,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,1800,1821,V,I,OTHER,Uncertain significance,1,VCV001747257,6,True,0.056,0.029,-0.141,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1805,1826,H,Y,OTHER,Uncertain significance,2,VCV001747386,12,True,-0.271,-0.23,-0.659,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1819,1840,P,L,OTHER,Uncertain significance,1,VCV005025668,6,False,-0.466,-0.39,-0.904,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,1820,1841,Q,*,PLP,Pathogenic,2,VCV000220317,6,False,-0.466,-0.39,-0.904,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1825,1846,R,Q,OTHER,Uncertain significance,2,VCV000944389,18,True,0.358,0.344,0.096,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1825,1846,R,W,OTHER,Conflicting classifications of pathogenicity,1,VCV000835306,6,False,0.449,0.524,0.076,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,1826,1847,P,L,OTHER,Conflicting classifications of pathogenicity,1,VCV000571903,12,True,0.438,0.482,0.076,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Neurofibromatosis-Noonan syndrome
+NF1,1870,1891,Q,*,PLP,Pathogenic,2,VCV000237577,6,True,-0.111,-0.072,-0.328,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1876,1897,G,S,OTHER,Uncertain significance,1,VCV001387741,6,True,-0.288,-0.256,-0.521,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1889,1910,S,F,OTHER,Uncertain significance,1,VCV001494463,6,True,-0.12,-0.077,-0.339,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1936,1957,V,I,OTHER,Uncertain significance,1,VCV003665900,6,True,-0.701,-0.649,-0.962,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1972,1993,Q,*,PLP,Pathogenic,2,VCV001750463,12,True,-1.321,-1.29,-1.967,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,1996,2017,T,I,OTHER,Uncertain significance,1,VCV002711260,6,True,-0.296,-0.262,-0.485,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2050,2071,Q,*,PLP,Pathogenic,1,VCV000431668,6,True,-0.215,-0.228,-0.473,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2074,2095,D,N,OTHER,Uncertain significance,2,VCV001327880,6,True,-0.233,-0.186,-0.468,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2085,2106,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000457788,6,False,0.114,0.117,-0.03,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,2086,2107,V,I,OTHER,Uncertain significance,2,VCV001375498,12,True,0.067,0.049,-0.129,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,2087,2108,T,I,OTHER,Uncertain significance,2,VCV000231041,6,True,-0.365,-0.349,-0.533,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2103,2124,G,R,OTHER,Uncertain significance,1,VCV001752758,6,True,0.241,0.227,0.091,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2158,2179,R,C,OTHER,Conflicting classifications of pathogenicity,1,VCV000237586,6,True,0.389,0.462,0.025,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2159,2180,S,F,OTHER,Uncertain significance,1,VCV003404753,6,True,0.131,0.144,-0.129,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,2162,2183,R,Q,OTHER,Uncertain significance,2,VCV001008114,6,True,-0.041,-0.102,-0.133,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2163,2184,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV000826433,6,True,-0.049,-0.094,-0.468,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,2173,2194,R,K,OTHER,Uncertain significance,2,VCV001026202,6,False,-0.481,-0.47,-0.785,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2174,2195,E,K,OTHER,Uncertain significance,2,VCV003707905,6,False,-0.481,-0.47,-0.785,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2206,2227,D,N,OTHER,Uncertain significance,2,VCV000581211,6,True,-0.062,-0.033,-0.214,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,2229,2250,V,I,OTHER,Uncertain significance,1,VCV001017258,6,True,0.105,0.084,-0.069,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2248,2269,R,C,OTHER,Conflicting classifications of pathogenicity,1,VCV000480104,6,True,-0.527,-0.498,-0.728,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2281,2302,Q,*,PLP,Pathogenic,2,VCV000373973,6,True,-0.753,-0.756,-0.95,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,2335,2356,P,L,OTHER,Uncertain significance,1,VCV000480093,6,True,0.215,0.148,0.078,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,2340,2361,M,I,OTHER,Uncertain significance,2,VCV001022670,6,True,-0.976,-0.943,-1.153,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2343,2364,R,W,OTHER,Conflicting classifications of pathogenicity,1,VCV000648933,6,True,0.214,0.242,0.073,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2348,2369,W,*,PLP,Pathogenic,2,VCV000996432,6,True,0.572,0.594,0.415,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,2387,2408,R,K,OTHER,Uncertain significance,2,VCV000658849,6,True,-0.882,-0.923,-1.021,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2393,2414,H,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV000860996,6,True,-1.41,-1.484,-1.705,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,2442,2463,L,F,OTHER,Conflicting classifications of pathogenicity,1,VCV001758329,6,True,-1.326,-1.361,-1.422,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2454,2475,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000457842,6,True,-1.28,-1.262,-1.415,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2461,2482,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV001758620,6,True,0.143,0.173,-0.022,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2472,2493,P,L,OTHER,Uncertain significance,2,VCV001062874,6,True,-0.459,-0.443,-0.681,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2475,2496,S,F,OTHER,Uncertain significance,2,VCV000947131,6,False,-0.036,-0.08,-0.239,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF1,2486,2507,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000141844,6,True,-0.058,-0.006,-0.313,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2491,2512,G,S,OTHER,Conflicting classifications of pathogenicity,1,VCV000527419,6,True,0.398,0.461,0.085,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2501,2522,M,I,OTHER,Uncertain significance,2,VCV000937477,12,True,0.214,0.224,-0.124,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2543,2564,T,I,OTHER,Uncertain significance,1,VCV004809374,6,False,-0.276,-0.282,-0.478,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2544,2565,T,I,OTHER,Uncertain significance,2,VCV002109897,6,False,-0.276,-0.282,-0.478,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2554,2575,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000655149,6,True,-0.012,0.031,-0.228,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2575,2596,V,I,OTHER,Uncertain significance,1,VCV002154593,12,True,-0.442,-0.387,-1.343,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2601,2622,V,I,OTHER,Uncertain significance,2,VCV001318855,6,True,-0.155,-0.129,-0.343,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,2635,2656,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV001719221,6,False,-0.218,-0.162,-0.496,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,2636,2657,V,M,OTHER,Uncertain significance,2,VCV001761155,6,False,-0.218,-0.162,-0.496,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2653,2674,D,N,OTHER,Uncertain significance,1,VCV000652324,6,True,-0.27,-0.313,-0.382,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2667,2688,V,M,OTHER,Uncertain significance,2,VCV002782792,6,False,-1.171,-1.172,-1.27,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,2727,2748,E,K,OTHER,Uncertain significance,1,VCV004934659,6,False,-0.848,-0.842,-1.019,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,2761,2782,M,I,OTHER,Uncertain significance,1,VCV003879017,6,True,-0.281,-0.225,-0.562,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cardiovascular phenotype
+NF1,2766,2787,T,I,OTHER,Uncertain significance,1,VCV002429138,6,False,-1.077,-1.062,-1.217,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+NF1,2767,2788,S,F,OTHER,Uncertain significance,2,VCV000573427,6,False,-1.077,-1.062,-1.217,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2776,2797,E,K,OTHER,Uncertain significance,2,VCV001762941,6,True,0.275,0.296,0.109,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2787,2808,C,Y,OTHER,Conflicting classifications of pathogenicity,1,VCV001763090,18,True,0.349,0.376,0.136,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2789,2810,S,N,OTHER,Uncertain significance,1,VCV002711384,6,True,0.573,0.589,0.311,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 1"
+NF1,2791,2812,R,Q,OTHER,Uncertain significance,1,VCV004934663,6,True,0.37,0.338,0.14,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF1,2800,2821,V,M,OTHER,Uncertain significance,2,VCV000567320,6,True,0.302,0.25,0.146,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,25,25,R,K,OTHER,Uncertain significance,2,VCV000580062,12,True,-0.147,-0.154,-0.792,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,28,28,T,I,OTHER,Uncertain significance,2,VCV004746585,6,True,0.19,0.184,0.019,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,29,29,M,I,OTHER,Uncertain significance,2,VCV002182682,6,True,0.251,0.199,-0.0,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,33,33,M,I,OTHER,Uncertain significance,1,VCV003239945,6,False,0.412,0.348,-0.026,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial meningioma
+NF2,34,34,E,K,OTHER,Uncertain significance,1,VCV004861019,6,False,0.412,0.348,-0.026,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,57,57,R,*,PLP,Pathogenic,2,VCV000003285,6,True,0.202,0.233,-0.005,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,57,57,R,Q,OTHER,Conflicting classifications of pathogenicity,1,VCV000457905,6,False,0.243,0.204,0.012,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF2,67,67,T,I,OTHER,Uncertain significance,2,VCV001386346,6,True,-1.562,-1.597,-1.849,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,84,84,H,Y,OTHER,Uncertain significance,2,VCV002885274,6,True,-0.292,-0.331,-0.368,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,107,107,E,K,OTHER,Uncertain significance,2,VCV001000838,6,False,-0.799,-0.807,-0.915,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,116,116,H,Y,OTHER,Uncertain significance,1,VCV002720844,6,True,-1.171,-1.23,-1.41,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,139,139,V,M,OTHER,Uncertain significance,1,VCV004803065,12,True,0.297,0.193,-0.315,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,146,146,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000573553,6,True,-0.328,-0.289,-0.525,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,154,154,D,N,OTHER,Uncertain significance,2,VCV001741876,6,True,0.304,0.309,0.263,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,160,160,R,Q,OTHER,Uncertain significance,2,VCV000657018,18,False,-0.151,-0.183,-0.642,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NF2,161,161,G,R,OTHER,Uncertain significance,1,VCV004843853,6,False,-0.253,-0.295,-0.642,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,181,181,P,S,OTHER,Uncertain significance,1,VCV003405027,6,False,0.71,0.522,-0.189,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,187,187,R,K,OTHER,Uncertain significance,2,VCV000457919,6,False,-0.098,-0.094,-0.303,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,212,212,Q,*,PLP,Pathogenic,2,VCV001454214,6,True,0.381,0.328,-0.119,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,245,245,D,N,OTHER,Uncertain significance,2,VCV000948122,6,True,0.04,-0.024,-0.077,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,258,258,W,*,PLP,Pathogenic,2,VCV001457745,12,True,0.417,0.393,0.062,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,262,262,R,Q,OTHER,Uncertain significance,2,VCV000838908,12,True,-0.809,-0.754,-1.255,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,265,265,S,L,OTHER,Uncertain significance,2,VCV000827352,6,True,-0.383,-0.418,-0.759,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,267,267,S,N,OTHER,Uncertain significance,1,VCV004661334,6,False,-0.326,-0.335,-0.53,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,291,291,R,C,OTHER,Uncertain significance,2,VCV001764436,6,True,-1.192,-1.176,-1.344,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,308,308,M,I,OTHER,Uncertain significance,1,VCV001432845,6,False,-1.227,-1.276,-1.604,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,309,309,R,K,OTHER,Uncertain significance,1,VCV002453828,6,False,-1.227,-1.276,-1.604,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,341,341,R,*,PLP,Pathogenic,2,VCV000003292,12,True,0.507,0.418,-0.419,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,351,351,R,C,OTHER,Conflicting classifications of pathogenicity,1,VCV000822078,6,True,0.039,0.024,-0.145,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,352,352,T,M,OTHER,Conflicting classifications of pathogenicity,1,VCV000569661,6,True,0.259,0.209,-0.041,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Familial meningioma
+NF2,389,389,Q,*,PLP,Pathogenic,2,VCV004855322,12,True,0.538,0.306,-0.688,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,400,400,Q,*,PLP,Pathogenic,1,VCV001076273,6,True,0.539,0.41,-0.101,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,406,406,E,K,OTHER,Uncertain significance,1,VCV003879165,6,True,0.253,0.309,-0.025,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,420,420,E,K,OTHER,Uncertain significance,1,VCV004806865,6,True,-0.118,-0.046,-0.474,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Neurofibromatosis, type 2"
+NF2,463,463,E,K,BLB,Benign/Likely benign,2,VCV000237619,6,True,-0.304,-0.237,-0.642,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,NF2-related disorder
+NF2,477,477,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV001957809,6,True,0.333,0.331,0.228,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,542,542,L,F,OTHER,Uncertain significance,1,VCV001776667,6,True,-0.273,-0.211,-0.584,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,554,554,R,K,OTHER,Uncertain significance,2,VCV000960618,6,True,-0.383,-0.399,-0.627,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NF2,594,594,E,K,OTHER,Uncertain significance,1,VCV001779991,6,False,0.106,0.153,-0.129,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary cancer-predisposing syndrome
+NFE2L2,43,43,R,W,OTHER,Conflicting classifications of pathogenicity,1,VCV000134898,6,True,-0.372,-0.423,-0.571,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,NFE2L2-related disorder
+NFE2L2,309,309,L,F,BLB,Benign/Likely benign,2,VCV000134904,6,False,-1.776,-1.757,-1.928,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+NFE2L2,310,310,S,F,OTHER,Uncertain significance,1,VCV001305034,12,True,-1.435,-1.456,-1.928,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NFE2L2,402,402,D,N,OTHER,Uncertain significance,1,VCV003678458,6,False,-1.492,-1.5,-1.778,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NFE2L2,432,432,V,I,BLB,Benign,1,VCV001633519,6,True,-0.635,-0.576,-0.932,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NFE2L2,437,437,R,Q,OTHER,Uncertain significance,1,VCV003717865,6,True,-0.556,-0.51,-0.851,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NFE2L2,455,455,T,I,OTHER,Uncertain significance,1,VCV004537763,6,True,-0.527,-0.526,-0.898,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+NFE2L2,589,589,G,S,OTHER,Uncertain significance,1,VCV002630074,6,False,-0.16,-0.167,-0.441,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,NFE2L2-related disorder
+NRAS,2,2,T,I,OTHER,Uncertain significance,1,VCV000996245,6,True,-0.199,-0.174,-0.34,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+NRAS,106,106,S,L,OTHER,Uncertain significance,2,VCV000211686,6,True,0.217,0.24,0.063,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+NRAS,110,110,P,S,OTHER,,0,VCV004530445,6,True,0.058,0.092,-0.11,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,
+NRAS,145,145,S,L,OTHER,Uncertain significance,1,VCV000543964,6,True,-0.83,-0.873,-1.188,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,RASopathy
+NRAS,171,171,L,F,OTHER,Uncertain significance,1,VCV003669293,6,True,-0.087,-0.054,-0.248,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,RASopathy
+NUDT5,7,7,T,M,OTHER,Uncertain significance,1,VCV003408477,6,True,-0.361,-0.303,-0.649,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+PAX8,46,46,D,N,PLP,Likely pathogenic,1,VCV001711505,6,True,0.192,0.173,-0.046,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PAX8,78,78,G,S,OTHER,Uncertain significance,1,VCV004857250,12,True,-0.217,-0.246,-0.803,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Hypothyroidism, congenital, nongoitrous, 2"
+PAX8,102,102,M,I,OTHER,Uncertain significance,2,VCV004131460,6,True,0.316,0.338,0.203,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PAX8,108,108,R,*,PLP,Pathogenic,1,VCV000013783,6,True,0.35,0.34,0.244,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Hypothyroidism, congenital, nongoitrous, 2"
+PAX8,220,220,R,*,PLP,Pathogenic,0,VCV000988652,6,True,-0.122,-0.162,-0.348,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Congenital hypothyroidism
+PAX8,384,384,G,S,OTHER,Conflicting classifications of pathogenicity,1,VCV000763999,12,True,0.203,0.178,0.01,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+PEX10,18,18,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV002276898,6,False,0.161,0.116,-0.698,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX10,19,19,E,K,OTHER,Uncertain significance,1,VCV004894994,6,False,0.161,0.116,-0.698,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PEX10,60,60,L,F,OTHER,Uncertain significance,1,VCV001362395,6,True,-0.975,-0.947,-1.123,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,72,72,E,K,OTHER,Uncertain significance,1,VCV003691904,6,True,-0.196,-0.29,-1.495,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,74,74,V,I,OTHER,Uncertain significance,2,VCV000598728,12,True,0.04,0.04,-0.393,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX10,83,83,R,Q,OTHER,Uncertain significance,1,VCV000838963,6,True,0.181,0.172,0.129,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,92,92,R,H,OTHER,Uncertain significance,2,VCV000296283,12,False,0.182,0.168,0.031,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder 6A (Zellweger)
+PEX10,94,94,V,M,OTHER,Conflicting classifications of pathogenicity,1,VCV000296282,5,True,0.371,0.371,0.123,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,136,136,R,H,OTHER,Uncertain significance,1,VCV001450217,6,False,0.263,0.221,0.028,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,139,139,S,L,OTHER,Uncertain significance,1,VCV002064240,6,True,0.389,0.443,0.117,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,151,151,T,I,OTHER,Uncertain significance,1,VCV002193733,6,True,-0.197,-0.208,-0.296,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,157,157,R,K,OTHER,Uncertain significance,2,VCV000972560,12,True,-0.284,-0.299,-0.592,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX10,176,176,R,Q,OTHER,Uncertain significance,2,VCV000593419,6,True,0.164,0.172,-0.086,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,197,197,G,R,OTHER,Uncertain significance,1,VCV001517079,6,True,-0.05,-0.098,-0.268,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,202,202,R,C,OTHER,Uncertain significance,1,VCV001059425,6,True,-0.013,0.03,-0.226,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,204,204,R,C,OTHER,Uncertain significance,1,VCV001971870,6,True,0.272,0.308,-0.0,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,208,208,G,R,OTHER,Conflicting classifications of pathogenicity,1,VCV001038833,6,True,0.095,0.126,-0.062,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX10,250,250,R,K,OTHER,Conflicting classifications of pathogenicity,1,VCV002149279,6,True,-0.289,-0.352,-0.485,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,267,267,V,I,OTHER,Uncertain significance,2,VCV002153248,6,True,0.047,0.029,-0.165,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Peroxisome biogenesis disorder, complementation group 7"
+PEX10,289,289,G,S,OTHER,Uncertain significance,2,VCV000874476,12,True,0.545,0.566,0.318,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,PEX10-related disorder
+PEX10,294,294,W,*,PLP,Pathogenic/Likely pathogenic,2,VCV003240081,6,False,-0.603,-0.686,-1.668,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Zellweger spectrum disorders
+PEX10,323,323,R,W,OTHER,Uncertain significance,2,VCV000500751,6,True,-0.328,-0.318,-0.399,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder 6B
+PEX6,29,29,W,*,PLP,Pathogenic,1,VCV004728892,6,True,0.265,0.245,-0.139,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,35,35,G,S,OTHER,Uncertain significance,1,VCV003930974,6,True,0.18,0.195,-0.102,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX6,41,41,R,K,OTHER,Uncertain significance,1,VCV000948209,6,True,0.492,0.452,0.285,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,42,42,P,L,OTHER,Uncertain significance,1,VCV001042154,6,True,0.124,0.055,-0.312,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,63,63,G,S,OTHER,Uncertain significance,2,VCV001514563,6,True,0.615,0.586,0.461,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,64,64,T,I,OTHER,Uncertain significance,1,VCV002611959,12,True,0.397,0.364,0.123,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX6,65,65,E,K,OTHER,Uncertain significance,2,VCV002143216,6,False,0.392,0.378,0.29,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX6,66,66,E,K,OTHER,Uncertain significance,1,VCV001972272,6,False,0.392,0.378,0.29,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,76,76,V,I,OTHER,Uncertain significance,1,VCV002013311,6,True,0.19,0.157,0.044,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,95,95,R,Q,OTHER,Uncertain significance,1,VCV002104944,6,True,-0.398,-0.421,-0.56,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,105,105,W,*,PLP,Pathogenic,2,VCV002032354,18,True,-0.236,-0.304,-1.843,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,120,120,V,I,OTHER,Uncertain significance,1,VCV001449853,6,False,0.251,0.24,0.016,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,137,137,R,Q,OTHER,Uncertain significance,1,VCV001062210,12,False,0.307,0.28,-0.004,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,138,138,V,M,OTHER,Uncertain significance,2,VCV000951209,12,False,0.307,0.28,-0.004,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,151,151,P,S,OTHER,Uncertain significance,1,VCV003211520,6,True,-0.09,-0.075,-0.28,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX6,157,157,V,M,OTHER,Uncertain significance,1,VCV001354830,12,True,0.297,0.303,0.085,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,182,182,V,M,OTHER,Uncertain significance,1,VCV002085846,6,False,0.451,0.442,0.253,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,209,209,R,W,OTHER,Uncertain significance,2,VCV001364734,6,True,0.304,0.288,0.166,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PEX6,217,217,L,F,OTHER,Uncertain significance,0,VCV004059666,12,True,0.107,0.114,-0.235,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Zellweger spectrum disorders
+PEX6,219,219,Q,*,PLP,Pathogenic,1,VCV002026064,12,True,-0.244,-0.349,-2.083,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,220,220,G,S,OTHER,Uncertain significance,1,VCV001959695,6,False,-0.182,-0.262,-0.648,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,221,221,E,K,BLB,Likely benign,0,VCV002681481,6,False,-0.182,-0.262,-0.648,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,EBV-positive nodal T- and NK-cell lymphoma
+PEX6,222,222,W,*,PLP,Pathogenic,1,VCV005004070,6,False,-0.631,-0.711,-2.968,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,223,223,V,M,OTHER,Uncertain significance,1,VCV002161748,6,False,-0.631,-0.711,-2.968,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,224,224,W,*,PLP,Pathogenic,1,VCV002844229,6,False,-1.097,-1.163,-2.611,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,225,225,V,M,OTHER,Uncertain significance,2,VCV001390082,6,False,-1.097,-1.163,-2.611,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,PEX6-related disorder
+PEX6,234,234,T,I,OTHER,Uncertain significance,1,VCV002089590,6,True,-0.234,-0.176,-0.522,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,236,236,Q,*,PLP,Pathogenic,1,VCV001075322,12,True,-0.252,-0.318,-1.69,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,242,242,V,M,OTHER,Uncertain significance,1,VCV001436704,6,True,0.342,0.328,0.097,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,249,249,W,*,PLP,Pathogenic/Likely pathogenic,2,VCV001073936,6,False,0.147,0.105,-0.541,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Zellweger spectrum disorders
+PEX6,251,251,L,F,OTHER,Uncertain significance,2,VCV002153461,12,True,-0.099,-0.084,-0.258,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX6,253,253,D,N,OTHER,Uncertain significance,2,VCV000596707,6,True,0.097,0.153,-0.183,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,324,324,E,K,BLB,Likely benign,2,VCV000559078,6,True,-0.959,-0.935,-1.125,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PEX6,396,396,P,L,OTHER,Uncertain significance,1,VCV002156302,6,True,0.355,0.372,0.257,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,403,403,D,N,BLB,Benign/Likely benign,2,VCV000725388,6,True,0.071,0.112,-0.135,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+PEX6,408,408,S,F,OTHER,Uncertain significance,1,VCV004984773,6,False,0.172,0.161,0.016,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,PEX6-related disorder
+PEX6,421,421,W,*,PLP,Pathogenic/Likely pathogenic,2,VCV003239692,12,True,0.338,0.325,-0.168,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder 4A (Zellweger)
+PEX6,434,434,S,F,OTHER,Uncertain significance,2,VCV001936585,6,False,0.014,-0.019,-0.18,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Heimler syndrome 2
+PEX6,463,463,T,I,OTHER,Uncertain significance,2,VCV002057831,6,True,0.222,0.145,0.085,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX6,467,467,L,F,OTHER,Uncertain significance,1,VCV001497415,6,True,0.503,0.462,0.208,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,469,469,R,W,OTHER,Uncertain significance,2,VCV000288981,6,True,0.495,0.463,0.377,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PEX6,473,473,G,S,OTHER,Uncertain significance,2,VCV000594564,6,True,0.356,0.364,0.216,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PEX6,488,488,G,E,OTHER,Uncertain significance,1,VCV002177644,6,True,-0.006,0.044,-0.261,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,499,499,L,F,OTHER,Uncertain significance,1,VCV001013894,6,True,0.071,0.122,-0.188,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,504,504,S,N,OTHER,Uncertain significance,2,VCV000291292,6,False,-0.965,-0.949,-1.079,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,505,505,G,R,OTHER,Uncertain significance,0,VCV000992064,6,False,-0.965,-0.949,-1.079,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Zellweger spectrum disorders
+PEX6,522,522,R,Q,OTHER,Conflicting classifications of pathogenicity,1,VCV000969820,12,True,0.431,0.43,0.206,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder 4A (Zellweger)
+PEX6,529,529,T,I,OTHER,Uncertain significance,2,VCV001493690,12,True,-0.009,-0.007,-0.184,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,536,536,R,W,OTHER,Uncertain significance,2,VCV000499616,12,True,0.288,0.304,0.097,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,PEX6-related disorder
+PEX6,538,538,R,H,OTHER,Uncertain significance,2,VCV000972613,6,False,0.295,0.307,0.206,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,542,542,G,S,OTHER,Uncertain significance,1,VCV001024918,6,True,0.258,0.327,-0.087,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,543,543,E,K,OTHER,Uncertain significance,1,VCV001503845,6,False,-0.701,-0.735,-1.039,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,544,544,D,N,OTHER,Uncertain significance,1,VCV001489944,6,False,-0.701,-0.735,-1.039,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,572,572,T,I,PLP,Pathogenic/Likely pathogenic,2,VCV000224323,6,True,0.275,0.338,-0.036,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,583,583,V,M,OTHER,Uncertain significance,2,VCV001388323,6,False,0.261,0.297,0.082,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PEX6,593,593,V,M,OTHER,Uncertain significance,1,VCV004134933,6,True,0.315,0.324,0.175,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX6,594,594,P,L,OTHER,Uncertain significance,0,VCV004059675,12,True,0.259,0.265,0.001,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Zellweger spectrum disorders
+PEX6,609,609,T,I,OTHER,Uncertain significance,1,VCV001366082,12,True,-0.456,-0.455,-0.885,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,612,612,L,F,OTHER,Uncertain significance,1,VCV001497809,12,False,-0.01,-0.043,-0.5,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,617,617,E,K,OTHER,Uncertain significance,1,VCV001920992,6,False,-0.166,-0.191,-0.683,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,644,644,R,W,OTHER,Conflicting classifications of pathogenicity,1,VCV000217425,6,True,0.394,0.32,0.251,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,PEX6-related disorder
+PEX6,648,648,T,I,OTHER,Uncertain significance,1,VCV001410761,12,True,0.037,0.041,-0.334,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,660,660,T,I,OTHER,Uncertain significance,1,VCV000593163,12,True,0.087,0.103,-0.462,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PEX6,673,673,P,S,OTHER,Uncertain significance,1,VCV002068616,6,True,0.245,0.205,0.139,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,703,703,S,F,OTHER,Uncertain significance,1,VCV000970936,18,True,0.217,0.22,-0.023,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,748,748,T,I,OTHER,Uncertain significance,2,VCV001434788,6,True,0.433,0.439,0.314,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,749,749,G,S,OTHER,Conflicting classifications of pathogenicity,1,VCV000695030,6,True,0.516,0.487,0.314,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder 1A (Zellweger)
+PEX6,785,785,V,M,OTHER,Uncertain significance,1,VCV001397557,6,True,-0.571,-0.567,-0.88,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,814,814,R,Q,OTHER,Uncertain significance,2,VCV001024206,6,False,0.413,0.38,0.218,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PEX6,840,840,Q,*,PLP,Pathogenic,1,VCV002001688,6,True,0.384,0.371,0.298,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,858,858,L,F,OTHER,Uncertain significance,1,VCV002612566,6,True,-0.068,-0.054,-0.2,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX6,882,882,V,I,BLB,Benign/Likely benign,2,VCV000255739,6,True,-0.084,-0.074,-0.271,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+PEX6,908,908,Q,*,PLP,Pathogenic/Likely pathogenic,2,VCV001386889,5,False,0.617,0.617,0.357,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder 4A (Zellweger)
+PEX6,923,923,T,I,OTHER,Uncertain significance,1,VCV001944769,6,True,-0.196,-0.193,-0.575,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,928,928,R,C,OTHER,Uncertain significance,2,VCV002193614,6,True,0.136,0.141,-0.038,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PEX6,962,962,V,I,OTHER,Conflicting classifications of pathogenicity,1,VCV001487495,12,True,-0.236,-0.238,-0.589,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Peroxisome biogenesis disorder
+PEX6,966,966,E,K,OTHER,Uncertain significance,1,VCV004134943,12,True,0.086,0.117,-0.254,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PIK3CA,9,9,E,K,OTHER,Uncertain significance,1,VCV003372567,6,False,0.378,0.41,0.217,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PIK3CA,22,22,V,I,OTHER,Uncertain significance,1,VCV003306573,6,False,-1.215,-1.18,-1.56,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PIK3CA,74,74,T,I,OTHER,Uncertain significance,1,VCV003932410,6,False,-1.298,-1.281,-1.746,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PIK3CA,113,113,L,F,OTHER,Uncertain significance,0,VCV003344974,6,True,-0.394,-0.4,-0.5,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,PIK3CA-related disorder
+PIK3CA,146,146,V,I,OTHER,Uncertain significance,2,VCV000526641,6,True,-0.326,-0.3,-0.475,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Megalencephaly-capillary malformation-polymicrogyria syndrome
+PIK3CA,164,164,M,I,OTHER,Uncertain significance,1,VCV004627622,6,True,-0.563,-0.465,-1.048,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PIK3CA,218,218,E,K,PLP,Pathogenic,0,VCV000156448,6,True,-0.004,-0.033,-0.08,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cowden syndrome 5
+PIK3CA,223,223,E,K,OTHER,Uncertain significance,1,VCV003418530,6,True,-0.342,-0.348,-0.474,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PIK3CA,288,288,M,I,OTHER,Uncertain significance,1,VCV002567738,12,True,-1.128,-1.073,-1.558,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PIK3CA,318,318,M,I,OTHER,Uncertain significance,2,VCV000577897,6,True,0.177,0.165,0.008,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cowden syndrome 5
+PIK3CA,332,332,S,N,OTHER,Uncertain significance,2,VCV000947186,12,True,-1.273,-1.255,-1.611,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cowden syndrome
+PIK3CA,409,409,V,I,OTHER,Uncertain significance,1,VCV003306595,6,True,-1.174,-1.152,-1.52,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PIK3CA,453,453,E,K,PLP,Pathogenic,2,VCV000376470,6,True,0.208,0.139,-0.837,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,PIK3CA related overgrowth syndrome
+PIK3CA,470,470,T,I,OTHER,Uncertain significance,1,VCV001771969,6,False,-0.392,-0.234,-1.183,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+PIK3CA,476,476,E,K,OTHER,Uncertain significance,1,VCV002752945,6,True,-1.124,-1.125,-1.605,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cowden syndrome
+PIK3CA,502,502,R,Q,OTHER,Uncertain significance,1,VCV001428224,6,True,-0.63,-0.583,-0.873,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cowden syndrome
+PIK3CA,545,545,E,K,PLP,Pathogenic/Likely pathogenic,2,VCV000013655,6,True,0.658,0.608,-0.005,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,PIK3CA-related disorder
+PIK3CA,592,592,P,L,OTHER,Uncertain significance,2,VCV001779867,6,True,-1.512,-1.496,-1.689,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cowden syndrome
+PIK3CA,600,600,E,K,PLP,Pathogenic,1,VCV002662642,6,True,0.164,0.173,0.027,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PIK3CA,613,613,G,S,OTHER,not provided,0,VCV000135036,6,False,0.06,0.05,-0.327,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+PIK3CA,707,707,E,K,OTHER,Uncertain significance,1,VCV000948059,6,True,-0.039,-0.066,-0.22,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cowden syndrome
+PIK3CA,716,716,T,I,OTHER,Uncertain significance,1,VCV001691390,6,True,-1.627,-1.592,-1.884,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PIK3CA,875,875,H,Y,OTHER,Uncertain significance,1,VCV001501737,6,True,-0.298,-0.261,-0.511,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Cowden syndrome
+PIK3CA,899,899,R,H,OTHER,Uncertain significance,2,VCV001504759,6,True,0.222,0.263,0.017,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+PMAIP1,12,12,P,S,OTHER,Uncertain significance,1,VCV004569919,6,False,0.064,0.058,-0.236,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+POLR1C,13,13,R,C,OTHER,Uncertain significance,2,VCV000809939,6,True,0.176,0.146,-0.026,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+POLR1C,26,26,T,I,PLP,Pathogenic,2,VCV000204591,6,False,-0.567,-0.596,-0.757,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Leukodystrophy, hypomyelinating, 11"
+POLR1C,31,31,G,S,OTHER,Uncertain significance,1,VCV002128946,6,True,0.223,0.179,0.106,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+POLR1C,60,60,S,L,OTHER,Uncertain significance,1,VCV002314129,6,True,-0.654,-0.666,-0.872,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+POLR1C,78,78,R,*,PLP,Pathogenic/Likely pathogenic,2,VCV001368238,6,True,-0.001,-0.02,-0.094,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+POLR1C,78,78,R,Q,OTHER,Uncertain significance,1,VCV004754387,6,True,-0.831,-0.82,-1.031,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+POLR1C,125,125,R,Q,OTHER,Uncertain significance,2,VCV000910444,18,True,-1.356,-1.369,-1.743,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+POLR1C,148,148,R,Q,OTHER,Uncertain significance,2,VCV000356874,6,True,0.062,0.083,-0.042,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+POLR1C,177,177,P,S,OTHER,Uncertain significance,1,VCV003935940,6,True,0.248,0.24,-0.066,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+POLR1C,191,191,R,Q,OTHER,Conflicting classifications of pathogenicity,1,VCV000285658,6,True,0.214,0.265,-0.039,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,POLR1C-related disorder
+POLR1C,203,203,R,Q,OTHER,Uncertain significance,2,VCV001064896,6,True,0.356,0.391,0.176,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+POLR1C,279,279,R,Q,PLP,Pathogenic/Likely pathogenic,2,VCV000030811,6,True,0.427,0.447,0.323,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,POLR1C-related disorder
+POLR1C,323,323,S,N,BLB,Likely benign,1,VCV004988870,12,False,-0.756,-0.734,-1.165,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,POLR1C-related disorder
+POLR1C,324,324,E,K,PLP,Pathogenic,1,VCV000635153,6,False,-0.681,-0.704,-1.054,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Leukodystrophy, hypomyelinating, 11"
+PSMA6,38,38,T,I,OTHER,Uncertain significance,1,VCV003310952,6,False,-0.93,-0.961,-1.142,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,17,17,D,N,OTHER,Uncertain significance,1,VCV002210693,6,True,-0.263,-0.226,-0.466,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,33,33,V,I,OTHER,Uncertain significance,1,VCV002535363,6,True,-0.017,-0.031,-0.184,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,98,98,T,M,OTHER,Uncertain significance,1,VCV003434610,18,True,0.422,0.396,0.057,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,103,103,G,R,OTHER,Uncertain significance,1,VCV002457469,6,True,0.292,0.252,0.094,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,120,120,L,F,OTHER,Uncertain significance,1,VCV004579077,12,True,-0.381,-0.345,-0.699,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,135,135,E,K,OTHER,Uncertain significance,1,VCV004579074,6,False,-0.011,0.034,-0.233,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,160,160,E,K,OTHER,Uncertain significance,1,VCV003434615,6,True,0.175,0.152,-0.046,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,368,368,P,L,OTHER,Uncertain significance,1,VCV002341575,12,True,0.442,0.34,0.235,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,390,390,L,F,OTHER,Uncertain significance,1,VCV004155889,6,True,0.067,0.053,-0.153,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RNH1,446,446,R,W,OTHER,Uncertain significance,1,VCV002484850,6,True,0.341,0.356,0.247,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+RPS20,55,55,R,*,OTHER,Conflicting classifications of pathogenicity,1,VCV004738810,6,True,-2.441,-2.585,-3.163,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+SF3B1,203,203,T,I,OTHER,Uncertain significance,1,VCV003794757,6,True,-0.043,-0.024,-0.366,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+SF3B1,863,863,Q,*,OTHER,Uncertain significance,1,VCV000917660,6,True,-0.637,-0.576,-0.956,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+SLC25A28,124,124,T,M,OTHER,Uncertain significance,1,VCV003319220,6,True,0.147,0.144,-0.004,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+SLC25A28,236,236,V,I,OTHER,Uncertain significance,1,VCV003797066,12,True,-0.241,-0.238,-0.363,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+SOX10,34,34,D,N,OTHER,Uncertain significance,1,VCV004709963,6,False,0.095,0.075,-0.436,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+SOX10,73,73,R,C,OTHER,Uncertain significance,1,VCV003720127,6,True,-0.333,-0.308,-0.593,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+SOX10,84,84,D,N,OTHER,Uncertain significance,1,VCV002479335,6,True,0.136,0.177,-0.423,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+SOX10,175,175,P,L,PLP,Likely pathogenic,1,VCV004710625,12,True,0.241,0.238,-0.092,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+SOX10,189,189,E,K,OTHER,Uncertain significance,1,VCV003799964,6,True,0.193,0.177,0.127,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+SOX10,196,196,E,K,BLB,Likely benign,1,VCV004947878,12,True,0.205,0.243,-0.183,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+SOX10,215,215,R,Q,OTHER,Conflicting classifications of pathogenicity,1,VCV000986733,6,True,0.339,0.333,0.188,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,SOX10-related disorder
+SOX10,237,237,G,S,OTHER,Uncertain significance,1,VCV003731024,6,True,-0.083,-0.047,-0.26,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+SOX10,274,274,G,S,OTHER,Uncertain significance,1,VCV002155392,6,True,0.238,0.204,0.007,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+SOX10,308,308,G,S,OTHER,Uncertain significance,1,VCV004947867,12,True,0.506,0.492,0.145,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+SOX10,333,333,W,*,PLP,Pathogenic/Likely pathogenic,2,VCV003601863,6,True,-1.277,-0.992,-4.064,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,Waardenburg syndrome type 4C
+SOX10,344,344,T,M,OTHER,Conflicting classifications of pathogenicity,1,VCV003342428,6,False,0.088,0.045,-0.128,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+SOX10,365,365,G,E,OTHER,Uncertain significance,1,VCV000444587,1,True,0.132,,0.132,no,A375,not provided
+SOX10,371,371,D,N,OTHER,Uncertain significance,2,VCV000902432,6,True,0.397,0.404,0.177,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Waardenburg syndrome
+SOX10,389,389,G,S,OTHER,Uncertain significance,2,VCV001027697,6,True,0.322,0.311,0.164,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,PCWH syndrome
+SOX10,407,407,P,L,OTHER,Uncertain significance,1,VCV002531055,6,False,0.303,0.337,0.133,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Inborn genetic diseases
+SOX10,413,413,G,S,OTHER,Uncertain significance,1,VCV004988894,12,True,-0.021,0.022,-0.658,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,SOX10-related disorder
+SOX10,415,415,S,L,OTHER,Uncertain significance,2,VCV000900755,6,False,0.516,0.519,0.354,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Waardenburg syndrome
+STEAP3,26,36,D,N,OTHER,Conflicting classifications of pathogenicity,1,VCV002651297,6,False,-0.037,-0.046,-0.148,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+STEAP3,46,56,R,C,OTHER,Uncertain significance,1,VCV003450483,6,False,0.39,0.364,0.181,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+STEAP3,84,94,P,L,OTHER,Uncertain significance,2,VCV002514560,6,True,0.308,0.313,0.273,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+STEAP3,212,222,W,*,OTHER,Uncertain significance,1,VCV005020626,6,False,-0.216,-0.377,-1.531,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+STEAP3,216,226,T,I,OTHER,Conflicting classifications of pathogenicity,1,VCV000719383,6,False,0.487,0.502,0.413,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+STEAP3,285,295,G,S,OTHER,Uncertain significance,1,VCV004176511,12,True,0.338,0.382,0.007,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+STEAP3,348,358,L,F,OTHER,Uncertain significance,1,VCV004176508,6,False,0.115,0.07,-0.372,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+STEAP3,396,406,S,F,OTHER,Uncertain significance,1,VCV003963196,6,True,0.256,0.237,0.095,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+STEAP3,410,420,T,M,BLB,Likely benign,1,VCV002145855,6,True,-0.309,-0.231,-0.7,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+STEAP3,485,495,T,M,BLB,Benign,2,VCV003673136,6,True,0.313,0.314,0.174,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,22,22,R,Q,OTHER,Uncertain significance,1,VCV002712346,6,True,-0.182,-0.26,-0.768,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,22,22,R,W,OTHER,Uncertain significance,1,VCV002999809,6,False,-0.715,-0.793,-1.847,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,27,27,R,Q,OTHER,Uncertain significance,1,VCV003609748,6,True,0.2,0.202,0.013,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,104,104,T,I,OTHER,Uncertain significance,1,VCV001722209,12,True,-0.216,-0.227,-0.636,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,120,120,R,C,OTHER,Uncertain significance,1,VCV003628435,6,True,0.161,0.187,0.0,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,460,460,S,L,OTHER,Uncertain significance,1,VCV002976579,6,True,0.389,0.387,0.303,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,472,472,S,L,OTHER,Uncertain significance,1,VCV003701015,6,True,-0.018,0.007,-0.15,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,561,561,T,I,OTHER,Uncertain significance,1,VCV001496592,12,True,-0.069,-0.064,-0.282,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,698,698,R,Q,OTHER,Uncertain significance,1,VCV004965711,6,True,0.151,0.142,0.075,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+TFRC,708,708,T,M,OTHER,Uncertain significance,1,VCV000981815,6,True,-0.042,-0.034,-0.152,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,Hereditary breast ovarian cancer syndrome
+TNFSF10,149,149,R,C,OTHER,Uncertain significance,1,VCV003971428,12,True,-0.126,-0.076,-0.726,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+YAP1,17,17,G,E,OTHER,Uncertain significance,1,VCV004203041,6,True,0.294,0.287,0.208,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+YAP1,21,21,S,L,OTHER,Uncertain significance,1,VCV002637737,12,False,0.24,0.243,0.077,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified
+YAP1,238,238,Q,*,OTHER,Uncertain significance,2,VCV003656520,12,True,-0.278,-0.3,-1.138,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+YAP1,257,257,S,F,OTHER,Uncertain significance,1,VCV001033314,6,False,0.071,0.052,-0.201,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,"Coloboma, ocular, with or without hearing impairment, cleft lip/palate, and/or impaired intellectual development"
+YAP1,288,288,Q,*,OTHER,Uncertain significance,1,VCV002107478,6,False,-1.2,-1.44,-2.331,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+YAP1,353,353,P,L,OTHER,Uncertain significance,1,VCV003907771,6,False,-1.203,-1.22,-1.683,YES,A375|HA1E|HAP1|MELJUSO|OVCAR8,not provided
+YAP1,440,440,R,H,OTHER,Uncertain significance,1,VCV004203037,12,True,0.327,0.356,0.074,no,A375|HA1E|HAP1|MELJUSO|OVCAR8,not specified

@@ -1,0 +1,528 @@
+{
+ "unit": "u6-perturbseq",
+ "depth1": "Public genome-scale Perturb-seq (Replogle 2022: K562, RPE1, CRISPRi knockdown) and a 200-variant TP53/KRAS variant Perturb-seq (Ursu 2022) show expression fingerprints can separate loss, gain and dominant-negative effects, but nothing we found does this for endogenous base edits, so the idea is plausible yet untested at scale.",
+ "depth2": "Perturb-seq tags each cell with its perturbation and reads its RNA, giving a fingerprint. Replogle's CRISPRi fingerprints show what losing a gene looks like (partial knockdown, 85-92% median, no Cas9 cutting). If an edit's fingerprint matches the knockdown fingerprint, it is probably simple loss of function; if it differs, the protein has gained or poisoned something, as Ursu reports for TP53 and KRAS variants (abstract only). Main limits: knockdown is partial, Cas9 cutting causes gene-independent toxicity (Munoz 2016, Meyers 2017), lethal edits kill cells before profiling, and results depend on cell line. Strange-case candidates (KO viable, edit lethal) were not enumerated because the 283-gene list and DepMap download were not available; the filter design and evidence tiers are laid out instead.",
+ "sources": [
+  {
+   "id": "rep22",
+   "title": "Mapping information-rich genotype-phenotype landscapes with genome-scale Perturb-seq",
+   "authors": "Replogle JM et al.",
+   "year": 2022,
+   "doi_or_pmid": "10.1016/j.cell.2022.05.013 / PMID 35688146 / PMC9380471",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9380471/",
+   "read": "PART"
+  },
+  {
+   "id": "urs22",
+   "title": "Massively parallel phenotyping of coding variants in cancer with Perturb-seq",
+   "authors": "Ursu O et al.",
+   "year": 2022,
+   "doi_or_pmid": "10.1038/s41587-021-01160-7 / PMID 35058622",
+   "url": "https://doi.org/10.1038/s41587-021-01160-7",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "han21",
+   "title": "Massively parallel assessment of human variants with base editor screens",
+   "authors": "Hanna RE et al.",
+   "year": 2021,
+   "doi_or_pmid": "10.1016/j.cell.2021.01.012 / PMID 33606977",
+   "url": "https://doi.org/10.1016/j.cell.2021.01.012",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "cue21",
+   "title": "Functional interrogation of DNA damage response variants with base editing screens",
+   "authors": "Cuella-Martin R et al.",
+   "year": 2021,
+   "doi_or_pmid": "10.1016/j.cell.2021.01.041 / PMID 33606978 / PMC8018281",
+   "url": "https://doi.org/10.1016/j.cell.2021.01.041",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "tsh17",
+   "title": "Defining a Cancer Dependency Map",
+   "authors": "Tsherniak A et al.",
+   "year": 2017,
+   "doi_or_pmid": "10.1016/j.cell.2017.06.010 / PMID 28753430 / PMC5667678",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5667678/",
+   "read": "PART"
+  },
+  {
+   "id": "mey17",
+   "title": "Computational correction of copy number effect improves specificity of CRISPR-Cas9 essentiality screens in cancer cells",
+   "authors": "Meyers RM et al.",
+   "year": 2017,
+   "doi_or_pmid": "10.1038/ng.3984 / PMID 29083409",
+   "url": "https://doi.org/10.1038/ng.3984",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "mun16",
+   "title": "CRISPR Screens Provide a Comprehensive Assessment of Cancer Vulnerabilities but Generate False-Positive Hits for Highly Amplified Genomic Regions",
+   "authors": "Munoz DM et al.",
+   "year": 2016,
+   "doi_or_pmid": "10.1158/2159-8290.CD-16-0178 / PMID 27260157",
+   "url": "https://doi.org/10.1158/2159-8290.CD-16-0178",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "dix16",
+   "title": "Perturb-Seq: Dissecting Molecular Circuits with Scalable Single-Cell RNA Profiling of Pooled Genetic Screens",
+   "authors": "Dixit A et al.",
+   "year": 2016,
+   "doi_or_pmid": "10.1016/j.cell.2016.11.038 / PMID 27984732 / PMC5181115",
+   "url": "https://doi.org/10.1016/j.cell.2016.11.038",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "ada16",
+   "title": "A Multiplexed Single-Cell CRISPR Screening Platform Enables Systematic Dissection of the Unfolded Protein Response",
+   "authors": "Adamson B et al.",
+   "year": 2016,
+   "doi_or_pmid": "10.1016/j.cell.2016.11.048 / PMID 27984733 / PMC5315571",
+   "url": "https://doi.org/10.1016/j.cell.2016.11.048",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "haa18",
+   "title": "Haapaniemi et al. 2018 (CRISPR-Cas9 genome editing induces a p53-mediated DNA damage response); known here only as cited inside rep22",
+   "authors": "Haapaniemi E et al.",
+   "year": 2018,
+   "doi_or_pmid": "not looked up",
+   "url": "",
+   "read": "SECONDHAND"
+  }
+ ],
+ "nodes": [
+  {
+   "claim": "Perturb-seq reads out, for each single cell, both which gene was perturbed (the guide RNA) and that cell's whole RNA profile, in one pooled experiment.",
+   "why": "A guide RNA (a short RNA that tells the CRISPR protein where to bind) is captured with the cell's messenger RNAs during single-cell sequencing, so each cell's guide is its label and its thousands of RNA counts are its phenotype (observable trait).",
+   "source": "rep22",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "The first genome-scale Perturb-seq (Replogle 2022) used CRISPRi in two cell lines: K562 (chronic myeloid leukaemia) and RPE1 (non-cancerous, hTERT-immortalised retinal pigment epithelium, p53-positive).",
+     "why": "CRISPRi (CRISPR interference) uses a catalytically dead Cas9 fused to a KRAB repressor domain that sits on a gene's start site and switches it off without cutting DNA; this gives knockdown, not knockout.",
+     "source": "rep22",
+     "read": "PART",
+     "confidence": "high",
+     "children": [
+      {
+       "claim": "K562 genome-wide screen: 11,258 perturbations detected, median 171 cells each; K562 essential-gene screen: 2,057 genes; RPE1: essential-scale screen. Over 2.5 million cells in total; median knockdown 85.5% (K562) and 91.6% (RPE1).",
+       "why": "More cells per perturbation means a less noisy fingerprint, so median ~100+ cells is the power budget; knockdown below 100% means the 'KO' is partial.",
+       "source": "rep22",
+       "read": "PART",
+       "confidence": "high",
+       "children": []
+      },
+      {
+       "claim": "Replogle chose CRISPRi partly because CRISPR knockout 'can generate active in-frame indels' and, unlike CRISPRi, activates the DNA damage response that can alter transcriptional signatures.",
+       "why": "Cas9 cutting makes double-strand DNA breaks; p53 senses them and changes many genes, which would contaminate a fingerprint. (The cited p53 paper, haa18, was not opened by us.)",
+       "source": "rep22",
+       "read": "PART",
+       "confidence": "high",
+       "children": []
+      }
+     ]
+    },
+    {
+     "claim": "Perturb-seq data in this paper cover knockdown of whole genes only; no missense or base-edit perturbations are described in the parts we read.",
+     "why": "Replogle's perturbation is loss of gene dose, so it answers 'what does losing the gene look like' (the KO half of Amit's comparison), not 'what does this edit look like'.",
+     "source": "rep22",
+     "read": "PART",
+     "confidence": "med",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Public Perturb-seq on coding variants exists: Ursu 2022 measured 200 TP53 and KRAS variants in >300,000 single lung cancer cells and used RNA profiles to sort them into gain-of-function, loss-of-function and dominant-negative classes, validated against orthogonal assays.",
+   "why": "Variants were expressed from a vector (overexpressed, not edited in place), so the profile reflects mutant protein vs. the cell's own copy; a dominant-negative TP53 variant shows a different profile than TP53 loss because the mutant protein also jams the wild-type tetramer. We read only the abstract.",
+   "source": "urs22",
+   "read": "ABSTRACT",
+   "confidence": "med",
+   "children": [
+    {
+     "claim": "Precedent for Amit's idea therefore exists in principle (expression fingerprint separates LoF from dominant-negative), but for 2 genes, in one lung cancer cell line, by cDNA expression, not for base edits at endogenous loci.",
+     "why": "Fingerprint class labels were validated by other assays, which is T2/T3 evidence per D-001. Whether the method works for essential genes whose edits kill cells (so cells die before profiling) is not addressed in the abstract.",
+     "source": "urs22",
+     "read": "ABSTRACT",
+     "confidence": "low",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Public base-editing screens that could supply the 'lethal edit' side exist: Hanna 2021 (library predicted to make 52,034 ClinVar variants in 3,584 genes) and Cuella-Martin 2021 (>2,000 sgRNAs in 86 DNA damage response genes; found both loss- and gain-of-function mutants, e.g. 53BP1 Tudor domain, ATM mutations with opposing phenotypes).",
+   "why": "Cytosine base editors change C to T at a guide-defined window without a full double-strand cut; the cell's fitness readout is guide abundance over time. Opposing ATM phenotypes show that two edits in one gene can act in opposite directions, which is exactly why LFC alone cannot label mechanism.",
+   "source": "han21",
+   "read": "ABSTRACT",
+   "confidence": "med",
+   "children": [
+    {
+     "claim": "Cuella-Martin 2021 reports follow-up characterisation (binding to the deubiquitinase USP28 for 53BP1 Tudor variants; CHK2 variants of uncertain significance), i.e. T2/T3 evidence exists for a few genes.",
+     "why": "Binding mapping of a surface needed to hold a partner protein is a single-protein-level mechanism; such rows are candidate gold labels under D-001.",
+     "source": "cue21",
+     "read": "ABSTRACT",
+     "confidence": "med",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "DepMap (Dependency Map) tests which genes each cancer cell line needs; the original release (Tsherniak 2017) was based on pooled RNAi screens, later extended with CRISPR-Cas9 screens (Meyers 2017: 342 cell lines).",
+   "why": "'Non-essential in KO' is a statement per cell line per method; knockdown by shRNA (short hairpin RNA, a gene-silencing RNA) is often partial, so a gene scored non-essential by RNAi can still be essential at full loss.",
+   "source": "tsh17",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "Strange-case rule of thumb: a gene is a candidate only if it is non-essential in KO/CRISPRi in the same cell line AND lethal edits are replicated there; otherwise the gap may be method or cell line.",
+     "why": "Munoz 2016 found CRISPR dropout identifies more lethal genes than RNAi, 'implying that the identification of many cellular dependencies may require full gene inactivation'.",
+     "source": "mun16",
+     "read": "ABSTRACT",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Cas9 cutting itself is mildly toxic and gene-independent, worst at amplified regions, so Cas9-nuclease KO data over-call essentiality in aneuploid lines (Munoz 2016; Meyers 2017's CERES correction).",
+   "why": "Each cut triggers the DNA damage response regardless of the gene; more copies of a region means more cuts and more arrest. Base editors avoid a double-strand cut, so the toxicity artefact applies to KO data more than to BE data, which could create false 'KO viable, edit lethal' contrasts in the wrong direction.",
+   "source": "mey17",
+   "read": "ABSTRACT",
+   "confidence": "med",
+   "children": []
+  },
+  {
+   "claim": "Candidate explanations when a KO is viable but an edit is lethal: dominant-negative (mutant protein poisons a complex), gain-of-function (toxic new activity), complex-jamming (mutant stuck on a partner/DNA), or artefact (off-target edit, bystander edit, p53 response).",
+   "why": "Loss of a protein lowers its dose; a mutant keeps the dose but changes behaviour. Only the second can be worse than deletion, because the cell can compensate for absence but not for a poisonous presence.",
+   "source": "urs22",
+   "read": "ABSTRACT",
+   "confidence": "low",
+   "children": []
+  },
+  {
+   "claim": "Limits for a Perturb-seq fingerprint approach: partial knockdown, Cas9 DSB toxicity, dying-cell noise, cell-line dependence, few cells per perturbation.",
+   "why": "Replogle's own limitations: one library element per gene, limited cells per perturbation, limited time points and cell types. Lethal edits remove cells before sampling, leaving survivors (selection bias) with a weak signal.",
+   "source": "rep22",
+   "read": "PART",
+   "confidence": "med",
+   "children": []
+  }
+ ],
+ "terms": [
+  {
+   "term": "Perturb-seq",
+   "plain": "Pool many cells, each with a different gene switched off or changed, then read every cell's RNA to see what the change did.",
+   "connotation": "Cheap way to get a rich 'fingerprint' per perturbation",
+   "context": "Dixit 2016, Adamson 2016",
+   "source": "dix16",
+   "links": [
+    "single-cell RNA sequencing",
+    "guide RNA"
+   ]
+  },
+  {
+   "term": "single-cell RNA sequencing (scRNA-seq)",
+   "plain": "Reading which genes' messenger RNAs are present in each individual cell, by tagging every RNA with a cell barcode.",
+   "connotation": "Counts, noisy per cell",
+   "context": "Replogle 2022",
+   "source": "rep22",
+   "links": []
+  },
+  {
+   "term": "CRISPR",
+   "plain": "A bacterial immune system adapted into a tool: a protein plus a guide RNA finds a matching DNA address.",
+   "connotation": "Gene editing",
+   "context": "",
+   "source": "rep22",
+   "links": [
+    "guide RNA"
+   ]
+  },
+  {
+   "term": "guide RNA (sgRNA)",
+   "plain": "A short RNA matching 20 DNA letters; it steers the Cas9 protein to that address.",
+   "connotation": "The address label",
+   "context": "",
+   "source": "rep22",
+   "links": []
+  },
+  {
+   "term": "Cas9",
+   "plain": "DNA-cutting protein steered by a guide RNA; cutting creates a double-strand break.",
+   "connotation": "Cuts cause damage responses",
+   "context": "Munoz 2016",
+   "source": "mun16",
+   "links": [
+    "double-strand break"
+   ]
+  },
+  {
+   "term": "double-strand break (DSB)",
+   "plain": "Both strands of DNA snapped at one spot; the cell halts division until it repairs.",
+   "connotation": "Toxic, p53-triggering",
+   "context": "",
+   "source": "mun16",
+   "links": []
+  },
+  {
+   "term": "CRISPRi (CRISPR interference)",
+   "plain": "dead Cas9 plus a repressor domain parks on a gene's start and turns transcription down without cutting.",
+   "connotation": "Knockdown not knockout",
+   "context": "Replogle 2022",
+   "source": "rep22",
+   "links": [
+    "knockdown"
+   ]
+  },
+  {
+   "term": "KRAB",
+   "plain": "A repressor protein domain that recruits chromatin-silencing machinery to compact local DNA.",
+   "connotation": "Mechanism of CRISPRi",
+   "context": "",
+   "source": "rep22",
+   "links": []
+  },
+  {
+   "term": "knockdown vs knockout",
+   "plain": "Knockdown lowers a gene's output; knockout removes it. Median CRISPRi knockdown was 85.5-91.6%.",
+   "connotation": "Partial vs complete",
+   "context": "",
+   "source": "rep22",
+   "links": []
+  },
+  {
+   "term": "base editing",
+   "plain": "A Cas9 fused to an enzyme that chemically changes one DNA letter (e.g. C to T) in a small window without a full cut.",
+   "connotation": "Point mutations at scale",
+   "context": "Hanna 2021",
+   "source": "han21",
+   "links": [
+    "bystander edit"
+   ]
+  },
+  {
+   "term": "bystander edit",
+   "plain": "An unintended extra letter change inside the editing window.",
+   "connotation": "Artefact source",
+   "context": "",
+   "source": "han21",
+   "links": []
+  },
+  {
+   "term": "missense variant",
+   "plain": "A DNA change that swaps one amino acid in the protein.",
+   "connotation": "Protein changed, not removed",
+   "context": "",
+   "source": "urs22",
+   "links": []
+  },
+  {
+   "term": "loss-of-function (LoF)",
+   "plain": "The protein works less or not at all.",
+   "connotation": "Looks like a KO",
+   "context": "",
+   "source": "urs22",
+   "links": []
+  },
+  {
+   "term": "gain-of-function (GoF)",
+   "plain": "The protein gains a new or stronger activity.",
+   "connotation": "Can be toxic though KO is fine",
+   "context": "KRAS variants",
+   "source": "urs22",
+   "links": []
+  },
+  {
+   "term": "dominant-negative",
+   "plain": "A faulty protein that blocks the normal copy, e.g. by joining its complex and breaking it.",
+   "connotation": "Worse than deletion",
+   "context": "TP53 tetramer",
+   "source": "urs22",
+   "links": []
+  },
+  {
+   "term": "complex jamming",
+   "plain": "A mutant sticks to a partner or to DNA and blocks a machine from working.",
+   "connotation": "One form of dominant-negative",
+   "context": "",
+   "source": "urs22",
+   "links": []
+  },
+  {
+   "term": "DepMap",
+   "plain": "Public map of which genes each of many cancer cell lines needs to survive.",
+   "connotation": "Reference for essentiality",
+   "context": "",
+   "source": "tsh17",
+   "links": []
+  },
+  {
+   "term": "essential gene",
+   "plain": "A gene whose removal stops growth or kills the cell, in a given cell line and method.",
+   "connotation": "Context-dependent",
+   "context": "",
+   "source": "tsh17",
+   "links": []
+  },
+  {
+   "term": "RNAi / shRNA",
+   "plain": "RNA molecules that destroy a gene's messenger RNA; usually partial.",
+   "connotation": "Older knockdown method",
+   "context": "",
+   "source": "tsh17",
+   "links": []
+  },
+  {
+   "term": "CERES",
+   "plain": "Computer correction that removes the copy-number cutting effect from CRISPR essentiality scores.",
+   "connotation": "Cleans Cas9 toxicity",
+   "context": "",
+   "source": "mey17",
+   "links": []
+  },
+  {
+   "term": "copy number",
+   "plain": "How many copies of a DNA region a cell carries; cancers often have extra.",
+   "connotation": "More copies, more cuts",
+   "context": "",
+   "source": "mey17",
+   "links": []
+  },
+  {
+   "term": "log fold change (LFC)",
+   "plain": "How much a guide's abundance rises or falls over the screen (log scale).",
+   "connotation": "T1 evidence",
+   "context": "",
+   "source": "han21",
+   "links": []
+  },
+  {
+   "term": "p53",
+   "plain": "A protein that detects DNA damage and halts the cell cycle.",
+   "connotation": "Confounds Cas9 data",
+   "context": "",
+   "source": "rep22",
+   "links": []
+  },
+  {
+   "term": "transcriptional fingerprint",
+   "plain": "The vector of up/down changes in all genes after a perturbation.",
+   "connotation": "What Perturb-seq measures",
+   "context": "",
+   "source": "rep22",
+   "links": []
+  },
+  {
+   "term": "evidence tiers T1/T2/T3",
+   "plain": "T1 screen, T2 follow-up cell data, T3 single-protein assay (project decision D-001).",
+   "connotation": "Label needs T2 or T3",
+   "context": "DECISIONS.md D-001",
+   "source": "rep22",
+   "links": []
+  },
+  {
+   "term": "K562 / RPE1",
+   "plain": "K562: leukaemia cell line; RPE1: non-cancerous, p53-positive retinal cell line.",
+   "connotation": "Cell-line match matters",
+   "context": "",
+   "source": "rep22",
+   "links": []
+  },
+  {
+   "term": "variant of uncertain significance (VUS)",
+   "plain": "A variant whose disease effect is unknown.",
+   "connotation": "Targets of BE screens",
+   "context": "",
+   "source": "cue21",
+   "links": []
+  }
+ ],
+ "excerpts": [
+  {
+   "quote": "Compared with gain-of-function perturbations, a higher proportion of loss-of-function perturbations yield phenotypes in growth and chemical-genetic screens",
+   "where": "Results, 'A multiplexed CRISPRi strategy'",
+   "source": "rep22",
+   "read": "PART",
+   "note": "Why CRISPRi was chosen: it mimics loss, not a poisoned protein."
+  },
+  {
+   "quote": "Unlike CRISPR knockout, CRISPRi does not lead to activation of the DNA damage response which can alter transcriptional signatures",
+   "where": "Results, 'A multiplexed CRISPRi strategy'",
+   "source": "rep22",
+   "read": "PART",
+   "note": "Cas9 cutting confounds fingerprints."
+  },
+  {
+   "quote": "we retained >2.5 million high-quality cells with a median coverage of >100 cells per perturbation",
+   "where": "Results, 'A multiplexed CRISPRi strategy'",
+   "source": "rep22",
+   "read": "PART",
+   "note": "Scale and power."
+  },
+  {
+   "quote": "We observed a median target knockdown of 85.5% in K562 cells and 91.6% in RPE1 cells",
+   "where": "Results, Figure 1B text",
+   "source": "rep22",
+   "read": "PART",
+   "note": "Knockdown is partial."
+  },
+  {
+   "quote": "we targeted most genes with a single library element, preventing comparison between independent sgRNAs",
+   "where": "Limitations of the study",
+   "source": "rep22",
+   "read": "PART",
+   "note": "Single-guide data cannot separate artefact from effect."
+  },
+  {
+   "quote": "Cas9 endonuclease activity induces a gene-independent cell cycle arrest, likely due to DNA damage",
+   "where": "Results, RNAi vs CRISPR discussion",
+   "source": "tsh17",
+   "read": "PART",
+   "note": "Source of the Cas9 toxicity caveat."
+  }
+ ],
+ "figure_data": [
+  {
+   "title": "Scale of public Perturb-seq vs base-edit screens",
+   "what_it_teaches": "Perturb-seq is deep (many cells per perturbation) but covers gene knockdowns; base-edit screens are wide (thousands of variants) but report only fitness.",
+   "data": {
+    "Replogle K562 genome-wide: detected perturbations": 11258,
+    "median cells per perturbation (K562 day 8)": 171,
+    "median knockdown K562 %": 85.5,
+    "median knockdown RPE1 %": 91.6,
+    "total cells >": 2500000,
+    "Ursu variants (TP53+KRAS)": 200,
+    "Ursu cells >": 300000,
+    "Hanna ClinVar variants predicted": 52034,
+    "Hanna genes": 3584,
+    "Cuella-Martin sgRNAs >": 2000,
+    "Cuella-Martin DDR genes": 86,
+    "source": "rep22 (PART), urs22/han21/cue21 abstracts"
+   },
+   "interaction": "Reader picks a gene and sees which datasets could cover it."
+  },
+  {
+   "title": "Strange-case filter funnel",
+   "what_it_teaches": "Start from lethal edits, drop genes essential in KO, drop Cas9-artefact genes, drop cell-line mismatches; leftovers get T2/T3 checks. Counts are NOT computed (283-gene list and DepMap download not available to this unit).",
+   "data": {
+    "computed": "no",
+    "note": "template only"
+   },
+   "interaction": "Toggle each filter and watch candidate count."
+  }
+ ],
+ "unknowns": [
+  "The 283 base-editing gene list was not supplied, so Q2 overlap with Perturb-seq and Q3 DepMap strange-case list were NOT computed; needs gene list plus DepMap CRISPR download (public, NOT-OPENED).",
+  "Ursu 2022 and Hanna/Cuella-Martin full texts not opened (no PMC full text via tools); only abstracts. Which cell lines and how dying cells were handled is unknown.",
+  "No public Perturb-seq of endogenous base-edit or knock-in missense variants at scale was found in two PubMed searches ('Perturb-seq base editor variant...' and 'Perturb-seq missense dominant-negative...' returned 0); two searches and PubMed-only is a weak negative, preprints (bioRxiv) not searched by keyword (the tool has no keyword search).",
+  "Other genome-scale Perturb-seq (e.g. Nadig and colleagues, others) not opened; only Replogle 2022 read.",
+  "Haapaniemi 2018 p53 paper is cited only through Replogle (SECONDHAND).",
+  "Only the CRISPRi side of K562/RPE1 is cited; whether DepMap lines match BE-screen lines was not checked."
+ ],
+ "generalises": "Comparing a gentle perturbation (remove the part) with a specific one (change the part) and reading the difference in downstream behaviour is the same logic as a null vs missense allele in genetics, a drug vs a knockout in pharmacology, or removing vs breaking a component in debugging: a broken part can be worse than a missing one."
+}

@@ -1,0 +1,22 @@
+{
+ "id": "sf3b1-k700e-widespread-branchpoint-shifts",
+ "gene": "SF3B1",
+ "variant": "K700E",
+ "title": "SF3B1 K700E shifts branch-site recognition at thousands of sites that do not change splicing",
+ "system": "K562 leukemia cells carrying SF3B1 K700E; U2 IP-seq (preprint)",
+ "observation": "K700E disrupts SF3B1 interaction with SUGP1 and activates cryptic 3' splice sites. U2 IP-seq in K700E K562 cells showed cryptic sites have shifted branch sites, and also thousands of additional branch-site changes that do not alter 3' splice site choice, usually close to the natural site with stronger U2 base-pairing or adjacent stronger polypyrimidine tracts.",
+ "expected": "Only the cryptic splice-site usage was expected to change.",
+ "explanation_status": "partly",
+ "evidence_tier": "T2",
+ "mechanism_class": "gain of altered splicing specificity (neomorph)",
+ "mechanism": "Loss of SUGP1 contact makes branch-site choice imprecise; authors infer SUGP1 helps early branch-site choice.",
+ "difficulty_proposed": "hard",
+ "caveats": "bioRxiv preprint, not peer-reviewed in the record opened; abstract only. Relevance to cell viability not shown.",
+ "source": {
+  "id": "39605567",
+  "title": "Cancer-associated SF3B1 mutation K700E causes widespread changes in U2/branchpoint recognition without altering splicing (Damianov 2024, bioRxiv, doi 10.1101/2024.11.18.624191)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11601671/",
+  "read": "ABSTRACT"
+ },
+ "date": "2026-12-01"
+}

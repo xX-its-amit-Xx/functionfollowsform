@@ -1,0 +1,4 @@
+# Queued unit u21: chemistry- and structure-aware baseline (D-014)
+Build, from public data only: per held-out change, charge flip (D/E <-> K/R and to/from neutral), side-chain volume change (Angstrom^3, cite the table), hydrophobicity change (cite the scale), burial (relative solvent accessibility from the AlphaFold model, cite the version), secondary structure, proximity to an annotated catalytic or binding site (UniProt features).
+Then: (a) a scored baseline that ranks changes by these features alone - the bar an LLM agent must beat; (b) per-feature enrichment among the most depleted changes, with n and the measure stated; (c) the substitution spectrum actually present in the base-editing data, so we know which of Amit's three examples the box can test at all.
+Every number traces to a script kept with it. Label computed mechanism labels as computed, never observed.

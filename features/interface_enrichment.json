@@ -1,0 +1,141 @@
+{
+ "_meta": {
+  "measure": "fraction of changes carrying the feature among fatal vs non-fatal, restricted to scorable gene x cell-line pairs",
+  "why_not_mcc": "only 11.4% of measured positions are at a biological interface, so a feature applying to a ninth of rows cannot move a global mean MCC much even if perfectly right where it applies",
+  "z_caveat": "rows are not independent (each change recurs in up to six cell lines); z is an effect-size guide, not a quotable p-value"
+ },
+ "subsets": {
+  "all missense, scorable pairs": {
+   "n_fatal": 2181,
+   "n_nonfatal": 11878,
+   "at_biological_interface": {
+    "fatal_with": 257,
+    "fatal_frac": 0.1178,
+    "nonfatal_with": 1217,
+    "nonfatal_frac": 0.1025,
+    "enrichment": 1.15,
+    "z": 2.15
+   },
+   "at_self_interface": {
+    "fatal_with": 59,
+    "fatal_frac": 0.0271,
+    "nonfatal_with": 421,
+    "nonfatal_frac": 0.0354,
+    "enrichment": 0.763,
+    "z": -1.98
+   },
+   "at_ligand_site": {
+    "fatal_with": 44,
+    "fatal_frac": 0.0202,
+    "nonfatal_with": 181,
+    "nonfatal_frac": 0.0152,
+    "enrichment": 1.324,
+    "z": 1.69
+   },
+   "at_metal_or_ion_site": {
+    "fatal_with": 18,
+    "fatal_frac": 0.0083,
+    "nonfatal_with": 78,
+    "nonfatal_frac": 0.0066,
+    "enrichment": 1.257,
+    "z": 0.88
+   },
+   "contacts_crystallisation_tool_only": {
+    "fatal_with": 2,
+    "fatal_frac": 0.0009,
+    "nonfatal_with": 62,
+    "nonfatal_frac": 0.0052,
+    "enrichment": 0.176,
+    "z": -2.74
+   }
+  },
+  "missense + confident structure (pLDDT>=70)": {
+   "n_fatal": 1100,
+   "n_nonfatal": 5343,
+   "at_biological_interface": {
+    "fatal_with": 206,
+    "fatal_frac": 0.1873,
+    "nonfatal_with": 867,
+    "nonfatal_frac": 0.1623,
+    "enrichment": 1.154,
+    "z": 2.03
+   },
+   "at_self_interface": {
+    "fatal_with": 45,
+    "fatal_frac": 0.0409,
+    "nonfatal_with": 303,
+    "nonfatal_frac": 0.0567,
+    "enrichment": 0.721,
+    "z": -2.11
+   },
+   "at_ligand_site": {
+    "fatal_with": 31,
+    "fatal_frac": 0.0282,
+    "nonfatal_with": 164,
+    "nonfatal_frac": 0.0307,
+    "enrichment": 0.918,
+    "z": -0.44
+   },
+   "at_metal_or_ion_site": {
+    "fatal_with": 18,
+    "fatal_frac": 0.0164,
+    "nonfatal_with": 66,
+    "nonfatal_frac": 0.0124,
+    "enrichment": 1.325,
+    "z": 1.07
+   },
+   "contacts_crystallisation_tool_only": {
+    "fatal_with": 2,
+    "fatal_frac": 0.0018,
+    "nonfatal_with": 50,
+    "nonfatal_frac": 0.0094,
+    "enrichment": 0.194,
+    "z": -2.55
+   }
+  },
+  "stop-gains only (contrast, not a result)": {
+   "n_fatal": 537,
+   "n_nonfatal": 1136,
+   "at_biological_interface": {
+    "fatal_with": 109,
+    "fatal_frac": 0.203,
+    "nonfatal_with": 120,
+    "nonfatal_frac": 0.1056,
+    "enrichment": 1.922,
+    "z": 5.41
+   },
+   "at_self_interface": {
+    "fatal_with": 38,
+    "fatal_frac": 0.0708,
+    "nonfatal_with": 53,
+    "nonfatal_frac": 0.0467,
+    "enrichment": 1.517,
+    "z": 2.03
+   },
+   "at_ligand_site": {
+    "fatal_with": 28,
+    "fatal_frac": 0.0521,
+    "nonfatal_with": 47,
+    "nonfatal_frac": 0.0414,
+    "enrichment": 1.26,
+    "z": 0.99
+   },
+   "at_metal_or_ion_site": {
+    "fatal_with": 7,
+    "fatal_frac": 0.013,
+    "nonfatal_with": 25,
+    "nonfatal_frac": 0.022,
+    "enrichment": 0.592,
+    "z": -1.25
+   },
+   "contacts_crystallisation_tool_only": {
+    "fatal_with": 0,
+    "fatal_frac": 0.0,
+    "nonfatal_with": 17,
+    "nonfatal_frac": 0.015,
+    "enrichment": 0.0,
+    "z": -2.85
+   }
+  }
+ }
+}

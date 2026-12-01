@@ -1,0 +1,22 @@
+{
+ "id": "bax-e41gfs33-oci-aml3-bcl2i-selection",
+ "gene": "BAX",
+ "variant": "E41Gfs*33 (frameshift, exon 3)",
+ "title": "Heterozygous BAX frameshift in OCI-AML3 goes to loss of heterozygosity under BCL-2 inhibition",
+ "system": "OCI-AML3 AML cell line (naturally carries BAX E41Gfs*33), 3-month escalating drug exposure; xenograft",
+ "observation": "OCI-AML3 cells naturally carry a BAX E41Gfs*33 frameshift. Escalating BCL-2 inhibitor S55746 for 3 months raised the variant allele frequency from 41% (DMSO control) to 95% with BAX loss of heterozygosity and loss of BAX protein; the change was stable 6 weeks drug-free. Resistant cells were cross-resistant to venetoclax and the MCL1 inhibitor S63845 but stayed sensitive to cytarabine and anthracyclines. Doxycycline-inducible CRISPR BAX knockout reproduced this, and in mice venetoclax plus S63845 failed to prolong survival with BAX-knockout cells but worked with BAK-knockout cells.",
+ "expected": "Loss of a core death effector might be expected to be costly; instead it is selected under drug and the cells remain viable.",
+ "explanation_status": "explained",
+ "evidence_tier": "T2",
+ "mechanism_class": "loss of function: truncation / loss of expression",
+ "mechanism": "BAX is the effector that BH3-mimetics ultimately rely on to permeabilise mitochondria; with BAX gone (BAK is not sufficient in this line) the drug-released BH3-only proteins have no executioner.",
+ "difficulty_proposed": "easy",
+ "caveats": "Other co-acquired resistance mechanisms cannot be excluded in the drug-selected line (authors say so), hence the orthogonal CRISPR knockout.",
+ "source": {
+  "id": "36219880",
+  "title": "Acquired mutations in BAX confer resistance to BH3-mimetic therapy in acute myeloid leukemia (Moujalled 2023, Blood, doi 10.1182/blood.2022016090)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10651776/",
+  "read": "FULL"
+ },
+ "date": "2026-12-01"
+}

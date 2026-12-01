@@ -1,0 +1,323 @@
+{
+ "_meta": {
+  "fetched_utc": "2026-12-01T20:38:02Z",
+  "sources": [
+   "UniProt REST stream, includeIsoform=true",
+   "NCBI E-utilities esearch+efetch, db=protein, srcdb_refseq"
+  ]
+ },
+ "genes": {
+  "BRCA1": {
+   "n_pairs": 141,
+   "best": {
+    "source": "uniprot",
+    "id": "sp|P38398-7|BRCA1_HUMAN",
+    "header": "sp|P38398-7|BRCA1_HUMAN Isoform 7 of Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1",
+    "length": 1884,
+    "matches": 140,
+    "n": 140,
+    "frac": 1.0
+   },
+   "candidates": [
+    {
+     "source": "uniprot",
+     "id": "sp|P38398-7|BRCA1_HUMAN",
+     "header": "sp|P38398-7|BRCA1_HUMAN Isoform 7 of Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1",
+     "length": 1884,
+     "matches": 140,
+     "n": 140,
+     "frac": 1.0
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P38398|BRCA1_HUMAN",
+     "header": "sp|P38398|BRCA1_HUMAN Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1 PE=1 SV=2",
+     "length": 1863,
+     "matches": 101,
+     "n": 140,
+     "frac": 0.7214
+    },
+    {
+     "source": "refseq",
+     "id": "NP_009225.1",
+     "header": "NP_009225.1 breast cancer type 1 susceptibility protein isoform 1 [Homo sapiens]",
+     "length": 1863,
+     "matches": 101,
+     "n": 140,
+     "frac": 0.7214
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P38398-3|BRCA1_HUMAN",
+     "header": "sp|P38398-3|BRCA1_HUMAN Isoform 3 of Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1",
+     "length": 759,
+     "matches": 20,
+     "n": 140,
+     "frac": 0.1429
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P38398-6|BRCA1_HUMAN",
+     "header": "sp|P38398-6|BRCA1_HUMAN Isoform 6 of Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1",
+     "length": 699,
+     "matches": 20,
+     "n": 140,
+     "frac": 0.1429
+    },
+    {
+     "source": "refseq",
+     "id": "NP_009230.2",
+     "header": "NP_009230.2 breast cancer type 1 susceptibility protein isoform 5 [Homo sapiens]",
+     "length": 699,
+     "matches": 20,
+     "n": 140,
+     "frac": 0.1429
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P38398-5|BRCA1_HUMAN",
+     "header": "sp|P38398-5|BRCA1_HUMAN Isoform 5 of Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1",
+     "length": 721,
+     "matches": 19,
+     "n": 140,
+     "frac": 0.1357
+    },
+    {
+     "source": "refseq",
+     "id": "NP_001395352.1",
+     "header": "NP_001395352.1 breast cancer type 1 susceptibility protein isoform 107 [Homo sapiens]",
+     "length": 720,
+     "matches": 19,
+     "n": 140,
+     "frac": 0.1357
+    },
+    {
+     "source": "refseq",
+     "id": "NP_001395401.1",
+     "header": "NP_001395401.1 breast cancer type 1 susceptibility protein isoform 122 [Homo sapiens]",
+     "length": 699,
+     "matches": 19,
+     "n": 140,
+     "frac": 0.1357
+    },
+    {
+     "source": "refseq",
+     "id": "NP_001395368.1",
+     "header": "NP_001395368.1 breast cancer type 1 susceptibility protein isoform 111 [Homo sapiens]",
+     "length": 718,
+     "matches": 17,
+     "n": 140,
+     "frac": 0.1214
+    },
+    {
+     "source": "refseq",
+     "id": "NP_001395359.1",
+     "header": "NP_001395359.1 breast cancer type 1 susceptibility protein isoform 108 [Homo sapiens]",
+     "length": 719,
+     "matches": 17,
+     "n": 140,
+     "frac": 0.1214
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P38398-8|BRCA1_HUMAN",
+     "header": "sp|P38398-8|BRCA1_HUMAN Isoform 8 of Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1",
+     "length": 1816,
+     "matches": 14,
+     "n": 140,
+     "frac": 0.1
+    }
+   ],
+   "errors": []
+  },
+  "HNRNPU": {
+   "n_pairs": 87,
+   "best": {
+    "source": "uniprot",
+    "id": "sp|Q00839-2|HNRPU_HUMAN",
+    "header": "sp|Q00839-2|HNRPU_HUMAN Isoform 2 of Heterogeneous nuclear ribonucleoprotein U OS=Homo sapiens OX=9606 GN=HNRNPU",
+    "length": 806,
+    "matches": 87,
+    "n": 87,
+    "frac": 1.0
+   },
+   "candidates": [
+    {
+     "source": "uniprot",
+     "id": "sp|Q00839-2|HNRPU_HUMAN",
+     "header": "sp|Q00839-2|HNRPU_HUMAN Isoform 2 of Heterogeneous nuclear ribonucleoprotein U OS=Homo sapiens OX=9606 GN=HNRNPU",
+     "length": 806,
+     "matches": 87,
+     "n": 87,
+     "frac": 1.0
+    },
+    {
+     "source": "refseq",
+     "id": "NP_004492.2",
+     "header": "NP_004492.2 heterogeneous nuclear ribonucleoprotein U isoform b [Homo sapiens]",
+     "length": 806,
+     "matches": 87,
+     "n": 87,
+     "frac": 1.0
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|Q00839|HNRPU_HUMAN",
+     "header": "sp|Q00839|HNRPU_HUMAN Heterogeneous nuclear ribonucleoprotein U OS=Homo sapiens OX=9606 GN=HNRNPU PE=1 SV=6",
+     "length": 825,
+     "matches": 47,
+     "n": 87,
+     "frac": 0.5402
+    },
+    {
+     "source": "refseq",
+     "id": "NP_114032.2",
+     "header": "NP_114032.2 heterogeneous nuclear ribonucleoprotein U isoform a [Homo sapiens]",
+     "length": 825,
+     "matches": 47,
+     "n": 87,
+     "frac": 0.5402
+    }
+   ],
+   "errors": []
+  },
+  "NF1": {
+   "n_pairs": 223,
+   "best": {
+    "source": "uniprot",
+    "id": "sp|P21359-2|NF1_HUMAN",
+    "header": "sp|P21359-2|NF1_HUMAN Isoform I of Neurofibromin OS=Homo sapiens OX=9606 GN=NF1",
+    "length": 2818,
+    "matches": 223,
+    "n": 223,
+    "frac": 1.0
+   },
+   "candidates": [
+    {
+     "source": "uniprot",
+     "id": "sp|P21359-2|NF1_HUMAN",
+     "header": "sp|P21359-2|NF1_HUMAN Isoform I of Neurofibromin OS=Homo sapiens OX=9606 GN=NF1",
+     "length": 2818,
+     "matches": 223,
+     "n": 223,
+     "frac": 1.0
+    },
+    {
+     "source": "refseq",
+     "id": "NP_000258.1",
+     "header": "NP_000258.1 neurofibromin isoform 2 [Homo sapiens]",
+     "length": 2818,
+     "matches": 223,
+     "n": 223,
+     "frac": 1.0
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P21359-6|NF1_HUMAN",
+     "header": "sp|P21359-6|NF1_HUMAN Isoform 6 of Neurofibromin OS=Homo sapiens OX=9606 GN=NF1",
+     "length": 2836,
+     "matches": 215,
+     "n": 223,
+     "frac": 0.9641
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P21359|NF1_HUMAN",
+     "header": "sp|P21359|NF1_HUMAN Neurofibromin OS=Homo sapiens OX=9606 GN=NF1 PE=1 SV=2",
+     "length": 2839,
+     "matches": 101,
+     "n": 223,
+     "frac": 0.4529
+    },
+    {
+     "source": "refseq",
+     "id": "NP_001035957.1",
+     "header": "NP_001035957.1 neurofibromin isoform 1 [Homo sapiens]",
+     "length": 2839,
+     "matches": 101,
+     "n": 223,
+     "frac": 0.4529
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P21359-4|NF1_HUMAN",
+     "header": "sp|P21359-4|NF1_HUMAN Isoform 4 of Neurofibromin OS=Homo sapiens OX=9606 GN=NF1",
+     "length": 1598,
+     "matches": 96,
+     "n": 223,
+     "frac": 0.4305
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P21359-5|NF1_HUMAN",
+     "header": "sp|P21359-5|NF1_HUMAN Isoform 5 of Neurofibromin OS=Homo sapiens OX=9606 GN=NF1",
+     "length": 593,
+     "matches": 45,
+     "n": 223,
+     "frac": 0.2018
+    },
+    {
+     "source": "refseq",
+     "id": "NP_001121619.1",
+     "header": "NP_001121619.1 neurofibromin isoform 3 [Homo sapiens]",
+     "length": 593,
+     "matches": 45,
+     "n": 223,
+     "frac": 0.2018
+    },
+    {
+     "source": "uniprot",
+     "id": "sp|P21359-3|NF1_HUMAN",
+     "header": "sp|P21359-3|NF1_HUMAN Isoform 3 of Neurofibromin OS=Homo sapiens OX=9606 GN=NF1",
+     "length": 551,
+     "matches": 42,
+     "n": 223,
+     "frac": 0.1883
+    }
+   ],
+   "errors": []
+  },
+  "PELP1": {
+   "n_pairs": 218,
+   "best": {
+    "source": "uniprot",
+    "id": "sp|Q8IZL8|PELP1_HUMAN",
+    "header": "sp|Q8IZL8|PELP1_HUMAN Proline-, glutamic acid- and leucine-rich protein 1 OS=Homo sapiens OX=9606 GN=PELP1 PE=1 SV=2",
+    "length": 1130,
+    "matches": 19,
+    "n": 218,
+    "frac": 0.0872
+   },
+   "candidates": [
+    {
+     "source": "uniprot",
+     "id": "sp|Q8IZL8|PELP1_HUMAN",
+     "header": "sp|Q8IZL8|PELP1_HUMAN Proline-, glutamic acid- and leucine-rich protein 1 OS=Homo sapiens OX=9606 GN=PELP1 PE=1 SV=2",
+     "length": 1130,
+     "matches": 19,
+     "n": 218,
+     "frac": 0.0872
+    },
+    {
+     "source": "refseq",
+     "id": "NP_055204.4",
+     "header": "NP_055204.4 proline-, glutamic acid- and leucine-rich protein 1 isoform 1 [Homo sapiens]",
+     "length": 1130,
+     "matches": 19,
+     "n": 218,
+     "frac": 0.0872
+    },
+    {
+     "source": "refseq",
+     "id": "NP_001265170.1",
+     "header": "NP_001265170.1 proline-, glutamic acid- and leucine-rich protein 1 isoform 2 [Homo sapiens]",
+     "length": 906,
+     "matches": 14,
+     "n": 218,
+     "frac": 0.0642
+    }
+   ],
+   "errors": []
+  }
+ }
+}

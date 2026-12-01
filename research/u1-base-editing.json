@@ -1,0 +1,637 @@
+{
+ "unit": "base-editing-screens",
+ "depth1": "A base editor chemically rewrites one DNA letter inside a narrow window, a pooled screen counts which edits make cells disappear, and BE3D borrows signal from residues that touch each other in 3D to make those noisy counts more trustworthy.",
+ "depth2": "Cytosine base editors fuse a deaminase (an enzyme that strips an amine group) to a Cas9 nickase; Cas9 opens a small loop of single-stranded DNA and the deaminase turns cytosine into uracil, which the cell then reads as thymine. Adenine editors do the same with adenine to inosine (read as guanine). Because the enzyme edits every susceptible base in its few-letter window, one guide RNA can cause several changes (bystanders). In a pooled screen, each guide RNA is a barcode; sequencing counts before and after growth give a log fold change, scaled by controls (non-targeting, stop-gain, splice-site, silent). BE3D (Broad Institute workflow; paper not yet published) maps those per-residue scores onto an AlphaFold 3D structure, re-scores each residue from neighbours within 6 angstroms (LFC3D), clusters hotspots, and uses control guides to define the noise null. Its reach is limited by where editable bases and PAMs exist and by the few substitutions base editing can make; the 20-30% coverage figure remains unverified.",
+ "sources": [
+  {
+   "id": "porto2020",
+   "title": "Base editing: advances and therapeutic opportunities",
+   "authors": "Porto EM, Komor AC, Slaymaker IM, Yeo GW",
+   "year": 2020,
+   "doi_or_pmid": "PMID 33077937 / PMC7721651",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7721651/",
+   "read": "FULL"
+  },
+  {
+   "id": "hanna2021",
+   "title": "Massively parallel assessment of human variants with base editor screens",
+   "authors": "Hanna RE, Hegde M, Fagre CR, ... Neal JT, Doench JG",
+   "year": 2021,
+   "doi_or_pmid": "10.1016/j.cell.2021.01.012 / PMID 33606977",
+   "url": "https://doi.org/10.1016/j.cell.2021.01.012",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "be3d_readme",
+   "title": "BE3D public repository README (broadinstitute/BE3D)",
+   "authors": "Broad Institute (code authors per Zenodo record)",
+   "year": 2026,
+   "doi_or_pmid": "github.com/broadinstitute/BE3D",
+   "url": "https://github.com/broadinstitute/BE3D",
+   "read": "PART"
+  },
+  {
+   "id": "be3d_zenodo",
+   "title": "BE3D: An Integrative Workflow for Structure-Function Analyses of Base-Editing Tiling Mutagenesis Data (Zenodo record; manuscript 'in preparation')",
+   "authors": "Myung Y, Hu C, Mani S, Saif N, Pan E, Chen A, Halawi A, Lu V, Liau B, Poncet-Montange G, Griffin G, Iqbal S",
+   "year": 2026,
+   "doi_or_pmid": "Zenodo record 24689108",
+   "url": "https://zenodo.org/records/24689108",
+   "read": "PART"
+  },
+  {
+   "id": "schmidt2024",
+   "title": "Base-editing mutagenesis maps alleles to tune human T cell functions",
+   "authors": "Schmidt R, Ward CC, Dajani R, ... Dodgson SE, Marson A",
+   "year": 2024,
+   "doi_or_pmid": "10.1038/s41586-023-06835-6 / PMID 38093011 / PMC11065414",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11065414/",
+   "read": "FULL"
+  },
+  {
+   "id": "molla2019",
+   "title": "CRISPR/Cas-Mediated Base Editing: Technical Considerations and Practical Applications",
+   "authors": "Molla KA, Yang Y",
+   "year": 2019,
+   "doi_or_pmid": "10.1016/j.tibtech.2019.03.008 / PMID 30995964",
+   "url": "https://doi.org/10.1016/j.tibtech.2019.03.008",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "hanna_biorxiv",
+   "title": "Massively parallel assessment of human variants with base editor screens (bioRxiv preprint)",
+   "authors": "Hanna RE et al.",
+   "year": 2020,
+   "doi_or_pmid": "10.1101/2020.05.17.100818",
+   "url": "https://www.biorxiv.org/content/10.1101/2020.05.17.100818",
+   "read": "NOT-OPENED"
+  }
+ ],
+ "nodes": [
+  {
+   "claim": "A cytosine base editor (CBE) changes a C-G base pair into T-A without cutting both DNA strands, by chemically turning cytosine into uracil.",
+   "why": "A deaminase enzyme removes an amine group (NH2) from cytosine, leaving uracil. Uracil pairs with adenine like thymine does, so after the cell copies or repairs the DNA, the pair becomes T-A. This works because the deaminase only acts on single-stranded DNA, which Cas9 exposes.",
+   "source": "porto2020",
+   "read": "FULL",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "The fusion protein is a deaminase (rAPOBEC1) tethered to a Cas9 that cannot cut normally; Cas9 supplies the address, the deaminase supplies the chemistry.",
+     "why": "Cas9 is guided by a guide RNA (gRNA, a short RNA that base-pairs with the target DNA). When it binds, it unzips about 20 DNA letters into an R-loop, a loop where one DNA strand is pulled free. The freed strand is the only DNA the deaminase can reach.",
+     "source": "porto2020",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "Later versions added a uracil glycosylase inhibitor (UGI) and swapped dead Cas9 for a nickase (nCas9) that cuts only the unedited strand.",
+     "why": "Cells normally detect uracil in DNA and cut it out (base excision repair), undoing the edit; UGI blocks that enzyme. The nick on the other strand marks that strand as 'new' for mismatch repair, so the cell copies the edited uracil strand instead of the original. Paper reports about 3-fold gain from UGI and 2-6-fold more from the nickase.",
+     "source": "porto2020",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "An adenine base editor (ABE) changes A-T to G-C by turning adenine into inosine, which the cell reads as guanine.",
+   "why": "Deaminating adenine gives inosine, which pairs with cytosine. No natural enzyme deaminates adenine in DNA, so the TadA enzyme (normally acting on RNA) was evolved to do it. Inosine is rarely removed by the cell, so ABEs need no UGI.",
+   "source": "porto2020",
+   "read": "FULL",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "Each editor only edits letters inside a narrow editing window of the gRNA target, so which amino acid changes depends on where a gRNA lands.",
+   "why": "The deaminase is tethered to Cas9 by a flexible linker, so it can only reach the few exposed single-stranded bases. Review states positions 4-8 of the protospacer (PAM counted as 21-23) for the original CBE, a five-nucleotide window for CBEs and four for ABE7.10 with SpCas9 (the standard Cas9 from Streptococcus pyogenes).",
+   "source": "porto2020",
+   "read": "FULL",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "Bystander edits: any extra C (or A) inside the window is edited too, so one gRNA can make several changes at once.",
+     "why": "The deaminase does not see 'the one base you want'; it edits every susceptible base in reach. Bystanders matter for interpretation: if a gRNA changes three amino acids, a drop in cell survival cannot be pinned on one of them. Review notes bystanders are tolerable for knockouts (stop codons, splice sites) but not for precise single-base corrections.",
+     "source": "porto2020",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "Engineered, less processive deaminases narrow the window.",
+     "why": "Edits on the same strand tend to co-occur, suggesting several deamination events per Cas9 binding; a slower enzyme makes fewer.",
+     "source": "porto2020",
+     "read": "FULL",
+     "confidence": "med",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "A pooled base-editing screen puts thousands of different gRNAs into one dish of cells, then reads how many cells carry each gRNA at the start and end.",
+   "why": "Each cell receives about one gRNA, which acts as both the editing instruction and a barcode readable by DNA sequencing. If an edit hurts cell growth, cells carrying that gRNA become rarer over time (depletion); if it helps, they become more common (enrichment). Sequencing counts per gRNA turn growth into numbers.",
+   "source": "hanna2021",
+   "read": "ABSTRACT",
+   "confidence": "med",
+   "children": [
+    {
+     "claim": "The score for each gRNA is a log fold change (LFC): log base 2 of (final count / starting count), usually after normalising for total reads.",
+     "why": "Log2 makes halving and doubling symmetric: -1 means half as many cells carry it, +1 means twice as many. Ratios are used because gRNAs start at different abundances. (The exact normalisation differs per pipeline; the Hanna methods were not opened.)",
+     "source": "schmidt2024",
+     "read": "PART",
+     "confidence": "med",
+     "children": []
+    },
+    {
+     "claim": "Controls anchor the scale: non-targeting gRNAs (no edit, define 'nothing happened'), stop-gain gRNAs (make a premature stop codon, i.e. a knockout, define 'maximal damage in an essential gene'), splice-site gRNAs (break the signal that tells the cell how to cut exons together), and silent gRNAs (change the DNA but not the amino acid).",
+     "why": "Without these anchors an LFC of -0.8 is uninterpretable. Non-targeting controls give the noise floor; knockout controls give the ceiling of effect. Silent edits test whether the edit itself (rather than the protein change) is toxic. BE3D's README uses the same categories: nonsense, splice-donor, splice-acceptor, missense, intron, silent, UTR, no mutation, plus intergenic controls.",
+     "source": "be3d_readme",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "In a T-cell screen, knockouts via start-codon, splice-site or stop-codon edits recovered the known biology (CD3 family, ZAP70, LAT), validating the readout; guides making nonsense or non-conservative missense changes had larger effects than synonymous or conservative ones.",
+     "why": "A screen is trusted if edits predicted to destroy a protein behave like destroyed proteins. Note this screen read out FACS sorting bins (flow-cytometer sorting by marker level), not viability, but the logic of LFC vs controls is the same. BLOSUM62 is a table scoring how similar two amino acids are in nature; low scores mean chemically unlike swaps.",
+     "source": "schmidt2024",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Hanna et al. (2021) used cytosine base editors in pooled screens to assay variants at their natural genome locations; benchmarked on BRCA1/BRCA2, drug screens (BH3 mimetics, PARP inhibitors), and a library designed to make 52,034 ClinVar variants in 3,584 genes.",
+   "why": "Doing this in the real chromosome (not an over-expressed copy on a plasmid) keeps natural expression level and regulation. ClinVar is a public database of human variants with clinical labels, so the screen can be checked against known pathogenic ones.",
+   "source": "hanna2021",
+   "read": "ABSTRACT",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "BE3D is a Broad Institute workflow (Python package) that maps per-residue base-editing scores onto a 3D protein structure and re-scores each residue using its spatial neighbours.",
+   "why": "A single gRNA is noisy and edits only a few residues; but residues that touch each other in the folded protein often share a job. Borrowing signal from neighbours in 3D space (not neighbours along the sequence) raises power. README: it 'computes a per-residue 3D-normalized LFC score (LFC3D score) based on spatial proximity (default: 6 A)' (an angstrom is a ten-billionth of a metre, about the width of a small atom).",
+   "source": "be3d_readme",
+   "read": "PART",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "Pipeline has three modules: quality assessment (QA) and statistics per gene; extrapolation onto 3D structure with hotspot clustering; aggregation across screens.",
+     "why": "Hotspots come from agglomerative clustering (repeatedly merging nearby residues into groups) with a second distance parameter, default 6 A, run on raw LFC or LFC3D.",
+     "source": "be3d_readme",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "Structure comes automatically from AlphaFold (a neural network that predicts 3D protein shape) via UniProt ID, or from a user-supplied PDB file.",
+     "why": "AlphaFold gives a structure for every protein, so coverage is not limited by experiments; but low-confidence regions (disordered loops) have unreliable neighbour relationships.",
+     "source": "be3d_readme",
+     "read": "PART",
+     "confidence": "med",
+     "children": []
+    },
+    {
+     "claim": "The exact aggregation formula for LFC3D (mean, sum, weights), the hit threshold and the statistical test are not stated in the README text read.",
+     "why": "A fact the README does not carry must not be assumed; the paper (in preparation per Zenodo) was not found in PubMed/bioRxiv searches.",
+     "source": "be3d_readme",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    },
+    {
+     "claim": "Null-model design: the null should hold only non-perturbing guides, because real signal pooled into it inflates the noise estimate (sigma) and hides hits.",
+     "why": "A hit is defined as 'far from the null spread'; contaminate the null with true effects and the spread widens so fewer things look unusual.",
+     "source": "be3d_readme",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Coverage limits of base-editing screens: only residues whose codons contain an editable base inside some gRNA's window next to a PAM (the 3-letter motif Cas9 needs, NGG for SpCas9) can be probed, and only specific substitutions result.",
+   "why": "C-to-T (or A-to-G) on the coding strand allows few amino-acid outcomes per site (e.g. Pro to Leu, Ala to Val, Ser to Phe from C changes); most of the 19 possible substitutions are unreachable, unlike deep mutational scanning (DMS), which synthesises every substitution. The task's '~20-30% of residues' figure was NOT verified in any source opened.",
+   "source": "porto2020",
+   "read": "FULL",
+   "confidence": "low",
+   "children": [
+    {
+     "claim": "BE3D's input datasets illustrate scale: Hanna ClinVar screens re-analysed as 47 genes / 282 screens / 230,156 guides; Lue DNMT3A: 545 guides; Perner MEN1: 1,036 guides.",
+     "why": "Per-gene guide counts in the hundreds to low thousands show sparse tiling compared with the ~19 x length of a protein possible in DMS.",
+     "source": "be3d_zenodo",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Deep mutational scanning (DMS) is the complementary public approach: library of all (or most) amino-acid substitutions in one protein, with a selectable readout.",
+   "why": "DMS covers substitutions systematically but usually one overexpressed protein per experiment; base-editing screens cover many genes at endogenous loci but few substitutions each. Not directly sourced from an opened paper here.",
+   "source": "porto2020",
+   "read": "FULL",
+   "confidence": "low",
+   "children": []
+  }
+ ],
+ "terms": [
+  {
+   "term": "base editor",
+   "plain": "A molecular machine that rewrites one DNA letter into another without a full double cut.",
+   "connotation": "Sounds like text editing; it is really a chemical modification followed by cell repair.",
+   "context": "Gene therapy, screening",
+   "source": "porto2020",
+   "links": [
+    "deaminase",
+    "nCas9"
+   ]
+  },
+  {
+   "term": "deaminase",
+   "plain": "An enzyme that removes an amine (NH2) group from a base.",
+   "connotation": "Changes the base's identity: C becomes U, A becomes I.",
+   "context": "Also used in RNA editing and immunity (APOBEC enzymes)",
+   "source": "porto2020",
+   "links": [
+    "cytosine base editor",
+    "adenine base editor"
+   ]
+  },
+  {
+   "term": "cytosine base editor (CBE)",
+   "plain": "Editor producing C-G to T-A changes.",
+   "connotation": "",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "UGI",
+    "uracil"
+   ]
+  },
+  {
+   "term": "adenine base editor (ABE)",
+   "plain": "Editor producing A-T to G-C changes via inosine.",
+   "connotation": "",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "deaminase"
+   ]
+  },
+  {
+   "term": "uracil",
+   "plain": "RNA's version of thymine; if it shows in DNA it pairs like T.",
+   "connotation": "Normally a damage signal in DNA.",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "UGI"
+   ]
+  },
+  {
+   "term": "inosine",
+   "plain": "A base made from adenine; read as G.",
+   "connotation": "",
+   "context": "",
+   "source": "porto2020",
+   "links": []
+  },
+  {
+   "term": "UGI (uracil glycosylase inhibitor)",
+   "plain": "A phage protein blocking the enzyme that removes uracil from DNA.",
+   "connotation": "Keeps the edit from being undone.",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "uracil"
+   ]
+  },
+  {
+   "term": "Cas9",
+   "plain": "A protein that is steered by RNA to a matching DNA sequence.",
+   "connotation": "Usually called 'molecular scissors'.",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "gRNA",
+    "nCas9",
+    "PAM"
+   ]
+  },
+  {
+   "term": "nCas9 (nickase)",
+   "plain": "Cas9 with one cutting domain disabled so it cuts only one DNA strand.",
+   "connotation": "",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "Cas9"
+   ]
+  },
+  {
+   "term": "gRNA / sgRNA (single guide RNA)",
+   "plain": "Short RNA that tells Cas9 which 20-letter DNA sequence to bind.",
+   "connotation": "In pooled screens it doubles as a barcode.",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "pooled screen"
+   ]
+  },
+  {
+   "term": "PAM (protospacer adjacent motif)",
+   "plain": "A short DNA motif next to the target that Cas9 must recognise before binding (NGG for SpCas9).",
+   "connotation": "Limits where edits can be made.",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "editing window"
+   ]
+  },
+  {
+   "term": "R-loop",
+   "plain": "Region where Cas9 pries the DNA strands apart so one strand is free.",
+   "connotation": "",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "editing window"
+   ]
+  },
+  {
+   "term": "editing window",
+   "plain": "The few positions in the gRNA target where the deaminase can edit.",
+   "connotation": "Positions 4-8 for original CBE (PAM = 21-23).",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "bystander edit"
+   ]
+  },
+  {
+   "term": "bystander edit",
+   "plain": "An unwanted extra edit of another C or A in the same window.",
+   "connotation": "",
+   "context": "Confounds attributing phenotype to one change.",
+   "source": "porto2020",
+   "links": [
+    "editing window"
+   ]
+  },
+  {
+   "term": "pooled screen",
+   "plain": "One experiment where many perturbations (gRNAs) compete in one culture and are counted by sequencing.",
+   "connotation": "",
+   "context": "CRISPR knockout screens, drug screens",
+   "source": "hanna2021",
+   "links": [
+    "LFC",
+    "depletion"
+   ]
+  },
+  {
+   "term": "depletion / enrichment",
+   "plain": "Falling or rising frequency of a gRNA across time.",
+   "connotation": "",
+   "context": "",
+   "source": "hanna2021",
+   "links": [
+    "LFC"
+   ]
+  },
+  {
+   "term": "LFC (log2 fold change)",
+   "plain": "Log base 2 of the ratio of final to initial gRNA frequency.",
+   "connotation": "",
+   "context": "",
+   "source": "schmidt2024",
+   "links": [
+    "non-targeting control"
+   ]
+  },
+  {
+   "term": "non-targeting control",
+   "plain": "gRNA matching no genome site; shows noise.",
+   "connotation": "",
+   "context": "",
+   "source": "schmidt2024",
+   "links": [
+    "LFC"
+   ]
+  },
+  {
+   "term": "stop-gain / nonsense",
+   "plain": "Edit creating a premature stop codon, truncating the protein.",
+   "connotation": "",
+   "context": "",
+   "source": "porto2020",
+   "links": [
+    "splice-site edit"
+   ]
+  },
+  {
+   "term": "splice-site edit",
+   "plain": "Change to the DNA signal that guides exon joining, often destroying the protein.",
+   "connotation": "",
+   "context": "",
+   "source": "schmidt2024",
+   "links": [
+    "stop-gain / nonsense"
+   ]
+  },
+  {
+   "term": "synonymous / silent",
+   "plain": "A DNA change that leaves the amino acid unchanged.",
+   "connotation": "Used as a neutral control.",
+   "context": "",
+   "source": "be3d_readme",
+   "links": []
+  },
+  {
+   "term": "missense",
+   "plain": "A change that swaps one amino acid for another.",
+   "connotation": "",
+   "context": "",
+   "source": "be3d_readme",
+   "links": [
+    "BLOSUM62"
+   ]
+  },
+  {
+   "term": "BLOSUM62",
+   "plain": "A table scoring how commonly one amino acid replaces another in evolution.",
+   "connotation": "",
+   "context": "",
+   "source": "schmidt2024",
+   "links": [
+    "missense"
+   ]
+  },
+  {
+   "term": "ClinVar",
+   "plain": "Public database of human variants with clinical interpretation.",
+   "connotation": "",
+   "context": "",
+   "source": "hanna2021",
+   "links": []
+  },
+  {
+   "term": "AlphaFold",
+   "plain": "Neural network predicting 3D protein structure from sequence.",
+   "connotation": "",
+   "context": "",
+   "source": "be3d_readme",
+   "links": [
+    "LFC3D"
+   ]
+  },
+  {
+   "term": "LFC3D",
+   "plain": "BE3D's per-residue score combining LFC with spatial neighbours within 6 A.",
+   "connotation": "",
+   "context": "",
+   "source": "be3d_readme",
+   "links": [
+    "hotspot"
+   ]
+  },
+  {
+   "term": "hotspot",
+   "plain": "A cluster of nearby residues with strong effects, from agglomerative clustering.",
+   "connotation": "",
+   "context": "",
+   "source": "be3d_readme",
+   "links": [
+    "LFC3D"
+   ]
+  },
+  {
+   "term": "deep mutational scanning (DMS)",
+   "plain": "Systematic testing of nearly all substitutions in one protein.",
+   "connotation": "",
+   "context": "",
+   "source": "porto2020",
+   "links": []
+  },
+  {
+   "term": "angstrom (A)",
+   "plain": "One ten-billionth of a metre.",
+   "connotation": "",
+   "context": "",
+   "source": "be3d_readme",
+   "links": []
+  },
+  {
+   "term": "MAGeCK",
+   "plain": "Software that counts gRNAs and tests which are enriched against controls.",
+   "connotation": "",
+   "context": "",
+   "source": "schmidt2024",
+   "links": [
+    "LFC"
+   ]
+  }
+ ],
+ "excerpts": [
+  {
+   "quote": "Cas9n would nick the DNA backbone of the unedited, G-containing DNA strand, flagging it for removal by the eukaryotic mismatch repair pathway and forcing the cell to use the uracil as a template during downstream repair",
+   "where": "Porto 2020, section on C-G to T-A base editors",
+   "source": "porto2020",
+   "read": "FULL",
+   "note": "Why nCas9 raises efficiency: the nick biases which strand the cell treats as the template."
+  },
+  {
+   "quote": "'Bystander editing' occurs when additional cytosines or adenines beyond the desired target base are present in the base editor activity window and become edited",
+   "where": "Porto 2020, 'Minimizing bystander editing'",
+   "source": "porto2020",
+   "read": "FULL",
+   "note": "Bystanders are the central interpretability problem when a gRNA changes several residues."
+  },
+  {
+   "quote": "Whereas bystander edits can be acceptable in cases of gene disruption via the introduction of a premature stop codon or mutation of splice donors and acceptors, in many other instances they must be avoided.",
+   "where": "Porto 2020, 'Minimizing bystander editing'",
+   "source": "porto2020",
+   "read": "FULL",
+   "note": "Why knockouts are the cleaner controls."
+  },
+  {
+   "quote": "Guides predicted to induce nonsense or non-conservative missense mutations (based on BLOSUM62 score) tended to have larger effect sizes than those predicted to introduce synonymous or more conservative missense mutations, and base edits with the largest effect sizes were enriched in structured regions of proteins as predicted by AlphaFold",
+   "where": "Schmidt 2024, Results (Fig. 1d; Extended Data Fig. 3)",
+   "source": "schmidt2024",
+   "read": "FULL",
+   "note": "Evidence that effect depends on chemistry of the swap and on structure, motivating structure-aware analysis."
+  },
+  {
+   "quote": "computes a per-residue 3D-normalized LFC score (LFC3D score)",
+   "where": "BE3D GitHub README, BE-Clust3D description (default 6 A proximity)",
+   "source": "be3d_readme",
+   "read": "PART",
+   "note": "Quote from a fetched summary of the README; sentence continues 'Maps LFC values by amino acid residue onto 3D protein structures'. Aggregation formula not stated."
+  },
+  {
+   "quote": "the null should hold non-perturbing guides only, since any real signal pooled into it inflates sigma and hides hits.",
+   "where": "BE3D GitHub README, controls/null configuration",
+   "source": "be3d_readme",
+   "read": "PART",
+   "note": "Why control choice changes which residues are called hits."
+  }
+ ],
+ "figure_data": [
+  {
+   "title": "How many guides, screens and genes feed BE3D",
+   "what_it_teaches": "Base-editing screens are guide-count rich but per-gene sparse.",
+   "data": {
+    "source": "be3d_zenodo (dataset table, Zenodo record 24689108)",
+    "datasets": [
+     {
+      "name": "Lue DNMT3A 2023",
+      "screens": 1,
+      "guides": 545
+     },
+     {
+      "name": "Perner MEN1 2023",
+      "screens": 2,
+      "guides": 1036
+     },
+     {
+      "name": "Yeo KBTBD4-HDAC1 2025",
+      "screens": 2,
+      "guides": 7844
+     },
+     {
+      "name": "Hanna ClinVar genes 2021 (47 genes)",
+      "screens": 282,
+      "guides": 230156
+     },
+     {
+      "name": "Lu SETDB1 pathway 2026",
+      "screens": 61,
+      "guides": 360523
+     }
+    ]
+   },
+   "interaction": "Slider for guides per gene; show how many residues are reached versus 19 possible substitutions per residue."
+  },
+  {
+   "title": "Editing window and bystanders",
+   "what_it_teaches": "Why one gRNA often changes several residues.",
+   "data": {
+    "source": "porto2020",
+    "cbe_window_positions": "4-8 (PAM = 21-23); five-nucleotide window for CBE, four-nucleotide for ABE7.10",
+    "abe7_10_window": "4-7",
+    "schmidt_design_windows": "positions 3-8 ABE and 1-13 CBE (schmidt2024 Methods)"
+   },
+   "interaction": "User types a 20-letter protospacer; highlight Cs/As in the window and list all codon changes."
+  }
+ ],
+ "unknowns": [
+  "BE3D peer-reviewed paper not found in PubMed/bioRxiv searches (as of 2026-12-01); the Zenodo record says the manuscript is 'in preparation'. All BE3D statements come from README/Zenodo, not a paper.",
+  "The '~20-30% of residues' coverage figure and 'limited substitutions' were not verified in any opened source; README states no coverage fraction.",
+  "Exact LFC3D formula, hit threshold and statistical test are not in the README text read.",
+  "Hanna et al. 2021 read at abstract level only (not open access in PMC; bioRxiv fetch hit rate limit HTTP 429): its LFC computation, window, control definitions remain unread.",
+  "Viability-readout specifics (depletion over time points) are inferred from the abstract plus general logic; the one full-text screen opened (Schmidt 2024) used FACS bins, not viability.",
+  "DMS statements were not sourced from an opened DMS paper.",
+  "Search tool PubMed for 'BE3D' returned nothing; Hanna 2021 bioRxiv DOI 10.1101/2020.05.17.100818 not opened."
+ ],
+ "generalises": "Whenever a measurement is noisy but the objects measured are linked by physical proximity (residues in a fold, pixels in an image, neighbours in a city), pooling information from neighbours trades a little resolution for a lot of reliability; controls play the same role as calibration standards in any assay."
+}

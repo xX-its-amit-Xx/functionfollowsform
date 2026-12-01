@@ -1,0 +1,23 @@
+{
+ "id": "nf1-vemurafenib-crispr-screen-nf2-cul3-med12",
+ "title": "A genome-wide CRISPR knockout screen found NF1, NF2, CUL3, MED12 (and others) loss gives vemurafenib resistance in melanoma cells",
+ "system": "Human melanoma model, GeCKO CRISPR knockout library",
+ "gene": "NF1, NF2, CUL3, MED12",
+ "variant": "gene knockouts",
+ "observation": "Per the abstract: top-ranked genes for loss-mediated resistance to the RAF inhibitor vemurafenib included previously validated NF1 and MED12 plus novel NF2, CUL3, TADA2B and TADA1, with high agreement between independent guides.",
+ "expected": "Knockouts of these genes might be expected to be neutral in a BRAF-driven line.",
+ "explanation_status": "unexplained",
+ "mechanism_class": "not given in abstract (candidates: de-repressed RAS signalling for NF1; others unclear)",
+ "evidence_tier": "T1",
+ "difficulty_proposed": "hard",
+ "caveats": "Abstract only; screen-level evidence, mechanisms for NF2 and CUL3 in this setting are not stated.",
+ "source": {
+  "id": "24336571",
+  "title": "Genome-scale CRISPR-Cas9 knockout screening in human cells",
+  "url": "https://doi.org/10.1126/science.1247005",
+  "read": "ABSTRACT",
+  "doi_or_pmid": "10.1126/science.1247005 / PMID 24336571 / PMC4089965"
+ },
+ "logged_by": "u14",
+ "date": "2026-12-01"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "brca1-splice-region-synonymous",
+ "title": "Silent BRCA1 changes near splice junctions break the gene",
+ "system": "Human HAP1 cells, BRCA1 saturation genome editing",
+ "gene": "BRCA1",
+ "variant": "synonymous changes in the splice region",
+ "observation": "98.7% of synonymous changes more than 3 letters from a splice junction were functional, yet synonymous 'splice region' changes were non-functional 22.9% of the time.",
+ "expected": "A synonymous change keeps the protein sequence, so it should be tolerated.",
+ "explanation_status": "partly",
+ "mechanism_class": "splicing / RNA level (route 5 trigger class, our label)",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "hard",
+ "caveats": "Individual cases such as c.5044G>A remained to be tested by the authors. HAP1 is one cell line.",
+ "next_experiment": "Measure BRCA1 mRNA for the individual low-scoring synonymous changes.",
+ "source": {
+  "id": "u4:S3",
+  "title": "Accurate classification of BRCA1 variants with saturation genome editing",
+  "url": "https://doi.org/10.1038/s41586-018-0461-z",
+  "read": "FULL",
+  "doi_or_pmid": "10.1038/s41586-018-0461-z / PMID 30209399 / PMC6181777"
+ },
+ "date": "2026-12-01"
+}

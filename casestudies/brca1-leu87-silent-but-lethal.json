@@ -1,0 +1,24 @@
+{
+ "id": "brca1-leu87-silent-but-lethal",
+ "title": "BRCA1 c.261G>A is silent and its mRNA is normal, yet the cells die",
+ "gene": "BRCA1",
+ "variant": "NM_007294.3:c.261G>A (NP_009225.1:p.Leu87=, synonymous)",
+ "system": "HAP1-Lig4KO human near-haploid cells (1N-sorted), saturation genome editing of endogenous BRCA1, 11-day cell-survival selection; Findlay et al. 2018",
+ "observation": "This variant changes one DNA base but leaves the protein sequence identical (leucine 87 stays leucine, because several codons spell the same amino acid). Its function score is -2.27, which is past the authors' non-functional threshold of -1.328 and past the median nonsense score of -2.12 - it behaves as badly as a variant that truncates the protein. But its RNA score is +0.08, i.e. the variant allele is present in BRCA1 messenger RNA at essentially the same share as in the genomic DNA: there is no loss of transcript.",
+ "expected": "A silent change should be nearly free. And the paper's own explanation for the few non-functional synonymous variants is loss of transcript: it reports that the 12 synonymous SNVs classified as non-functional tended to markedly reduce mRNA levels, by a median of 5.4-fold. On that account, a non-functional synonymous variant with a NORMAL RNA score should not exist.",
+ "explanation": "No mechanism is established. The protein sequence is unchanged and the amount of transcript is unchanged, which rules out the two mechanisms the paper can measure. Candidates that remain, none tested here: (1) codon usage and translation speed - synonymous codons are read by different transfer RNAs present at different abundances, so a rarer codon slows the ribosome and can change how the nascent chain folds or how fast it is degraded, without changing the final sequence; (2) an aberrant transcript that is made in normal amount but is the wrong length, which a count of variant-containing reads would still score as present; (3) a technical artefact of the assay - the edit sits in a region where re-editing or positional bias inflates depletion, and the authors did filter for such effects but filters are imperfect.",
+ "explanation_status": "unexplained",
+ "evidence_tier": "T1",
+ "mechanism_class": "unexplained",
+ "difficulty_proposed": "hard",
+ "caveats": "A single variant from one multiplexed screen; the function score is a two-replicate mean. The RNA score is informative about transcript ABUNDANCE only - it cannot see a transcript that is made in normal quantity but spliced wrongly, if the variant-containing region is still read. The authors excluded RNA data from exon 18 for quality reasons, so RNA scores elsewhere are kept but are not individually validated. Cell line is HAP1-Lig4KO, a LIG4 knockout derivative of HAP1.",
+ "next_experiment": "Long-read or junction-spanning RNA sequencing of this allele to check transcript STRUCTURE rather than abundance; and a western blot or protein-abundance measurement for BRCA1 in a clonal c.261G>A line, to see whether protein rather than mRNA is lost.",
+ "source": {
+  "id": "findlay2018",
+  "title": "Accurate classification of BRCA1 variants with saturation genome editing (Findlay GM et al., Nature 2018, DOI 10.1038/s41586-018-0461-z, PMID 30209399)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6181777/",
+  "read": "FULL"
+ },
+ "logged_by": "u22-dms-sources",
+ "date": "2026-12-01"
+}

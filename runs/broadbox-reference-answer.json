@@ -1,0 +1,10 @@
+{
+ "id": "broadbox-reference-answer",
+ "time": "2026-12-01",
+ "agent": "broadbox-derived:broadbox-reference-answer",
+ "precision_at_10": 1.0,
+ "random_baseline": 0.1,
+ "oracle_calls": null,
+ "spearman": 1.0,
+ "notes": "The true answer (private/reference.json): ceiling. Not an agent run; oracle_calls null. [ffff-proto, public data, 10 held-out genes, 120 cases]"
+}

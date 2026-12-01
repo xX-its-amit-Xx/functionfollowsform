@@ -1,0 +1,21 @@
+# Hidden answers and anything private to a sandbox: never in git. They go to the organizers
+# as the private archive from `broadbox pack`, not through this repository.
+**/private/
+**/local/
+*.tar.gz
+
+# BroadBox itself is a clone of github.com/kev489/broadbox-starter and is its own git repository,
+# so git cannot track files inside it. Our sandboxes are mirrored into /sandboxes/ by sync.sh,
+# without their private/ folders. Work in starter/sandboxes/, commit from /sandboxes/.
+/starter/
+
+# Build and tool output
+node_modules/
+.wrangler/
+__pycache__/
+*.pyc
+.broadbox/
+dashboard/public/status.json
+
+# working backups made by agents mid-task
+_backup/

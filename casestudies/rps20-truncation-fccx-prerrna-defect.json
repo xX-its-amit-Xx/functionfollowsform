@@ -1,0 +1,22 @@
+{
+ "id": "rps20-truncation-fccx-prerrna-defect",
+ "gene": "RPS20",
+ "variant": "truncating germline mutation (family FCCX)",
+ "title": "Truncating RPS20 allele predisposes to colon cancer and blocks pre-rRNA maturation",
+ "system": "4-generation Finnish familial colorectal cancer type X family; functional studies (ribosomal RNA processing)",
+ "observation": "Linkage, exome sequencing and tumour studies identified a truncating germline RPS20 mutation in a family with microsatellite-stable hereditary colorectal cancer lacking mismatch-repair defects. The abstract states the mutation was associated with a defect in pre-ribosomal RNA maturation.",
+ "expected": "A loss-of-function allele in an essential ribosomal protein gene is tolerated in one copy and causes cancer risk, not cell death.",
+ "explanation_status": "partly",
+ "evidence_tier": "T2",
+ "mechanism_class": "haploinsufficiency: ribosome biogenesis defect",
+ "mechanism": "S20 is a small-subunit protein; losing it slows processing of precursor rRNA into mature 18S, reducing ribosome supply. Why this predisposes to cancer is not explained.",
+ "difficulty_proposed": "medium",
+ "caveats": "Abstract only; single family.",
+ "source": {
+  "id": "24941021",
+  "title": "Germline mutation of RPS20, encoding a ribosomal protein, causes predisposition to hereditary nonpolyposis colorectal carcinoma without DNA mismatch repair deficiency (Nieminen 2014, Gastroenterology, doi 10.1053/j.gastro.2014.06.009)",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4155505/",
+  "read": "ABSTRACT"
+ },
+ "date": "2026-12-01"
+}

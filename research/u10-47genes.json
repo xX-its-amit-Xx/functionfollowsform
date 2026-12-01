@@ -1,0 +1,1000 @@
+{
+ "unit": "u10-47genes",
+ "depth1": "The URL is Hanna et al. 2021 (Cell, Doench lab, PMID 33606977); the 47 genes verifiably exist only in the BE3D Zenodo dataset 4; the paper's own list was not opened.",
+ "depth2": "Cell returned 403; Europe PMC shows no PMC copy (not open access); bioRxiv preprint (10.1101/2020.05.17.100818) blocked by a bot check, so not evaded. Zenodo gives 47 genes x 6 screens each. Per-gene guide counts below are rows in those files (including negative-control guides borrowed from other genes), not paper-stated counts. Cell lines come from file names.",
+ "sources": [
+  {
+   "id": "cell-page",
+   "title": "Cell fulltext S0092-8674(21)00012-X",
+   "authors": "",
+   "year": 2021,
+   "doi_or_pmid": "10.1016/j.cell.2021.01.012",
+   "url": "https://www.cell.com/cell/fulltext/S0092-8674(21)00012-X",
+   "read": "NOT-OPENED"
+  },
+  {
+   "id": "pubmed",
+   "title": "Massively parallel assessment of human variants with base editor screens",
+   "authors": "Hanna RE, Hegde M, Fagre CR, DeWeirdt PC, ... Neal JT, Doench JG",
+   "year": 2021,
+   "doi_or_pmid": "PMID 33606977; DOI 10.1016/j.cell.2021.01.012",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33606977/",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "biorxiv",
+   "title": "Massively parallel assessment of human variants with base editor screens (preprint)",
+   "authors": "",
+   "year": 2020,
+   "doi_or_pmid": "10.1101/2020.05.17.100818",
+   "url": "https://www.biorxiv.org/content/10.1101/2020.05.17.100818v1",
+   "read": "NOT-OPENED"
+  },
+  {
+   "id": "zenodo-readme",
+   "title": "BE3D Zenodo record README",
+   "authors": "Myung Y et al. (in prep)",
+   "year": 2026,
+   "doi_or_pmid": "zenodo 24689108",
+   "url": "https://zenodo.org/records/24689108",
+   "read": "PART"
+  },
+  {
+   "id": "zenodo-d4",
+   "title": "4_HannaClinVarGenes2021.zip (282 per-screen files)",
+   "authors": "",
+   "year": 2026,
+   "doi_or_pmid": "zenodo 24689108",
+   "url": "https://zenodo.org/api/records/24689108/files/4_HannaClinVarGenes2021.zip/content",
+   "read": "FULL"
+  }
+ ],
+ "nodes": [
+  {
+   "claim": "The Cell URL is the paper 'Massively parallel assessment of human variants with base editor screens' (Hanna RE ... Doench JG, Cell 184(4):1064-1080, 18 Feb 2021, DOI 10.1016/j.cell.2021.01.012; PII matches the URL).",
+   "why": "Identified via PubMed metadata (PII S0092-8674(21)00012-X), not from the Cell page, which returned HTTP 403.",
+   "source": "pubmed",
+   "read": "ABSTRACT",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "The paper's abstract does not name 47 genes; it mentions a library predicting 52,034 ClinVar variants in 3,584 genes, plus BRCA1/BRCA2 and BH3-mimetic/PARP-inhibitor screens.",
+   "why": "So '47 genes' is not from the abstract; the paper's own 47-gene list was NOT read.",
+   "source": "pubmed",
+   "read": "ABSTRACT",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "Zenodo dataset 4 (HannaClinVarGenes2021) contains exactly 47 genes, 282 screen files, 230,156 guide rows (counted by us).",
+   "why": "Each gene has 6 files; file names encode editor (be3, be4), library (all panlethal) and cell line (A375, HA1E, HAP1, MELJUSO, OVCAR8 appear across the set).",
+   "source": "zenodo-d4",
+   "read": "FULL",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "Whether these 47 Zenodo genes equal a 47-gene list in the paper is UNVERIFIED.",
+   "why": "README cites Hanna 2021 as source but the paper full text was not opened; Zenodo is a re-packaging by another group.",
+   "source": "zenodo-readme",
+   "read": "PART",
+   "confidence": "low",
+   "children": []
+  }
+ ],
+ "terms": [],
+ "excerpts": [],
+ "figure_data": [
+  {
+   "title": "Zenodo dataset 4 per gene",
+   "what_it_teaches": "counts of screen files and rows per gene",
+   "data": {
+    "source": "zenodo-d4 counted by us",
+    "genes": [
+     {
+      "gene": "ARNT",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5182
+     },
+     {
+      "gene": "BAK1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4324
+     },
+     {
+      "gene": "BAX",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4594
+     },
+     {
+      "gene": "BCL2L1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4413
+     },
+     {
+      "gene": "BCL2L2",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4389
+     },
+     {
+      "gene": "BRCA1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5476
+     },
+     {
+      "gene": "BRCA2",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5638
+     },
+     {
+      "gene": "CD33",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4637
+     },
+     {
+      "gene": "CD81",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4504
+     },
+     {
+      "gene": "CUL3",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4486
+     },
+     {
+      "gene": "EEF2",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5981
+     },
+     {
+      "gene": "ELOF1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4156
+     },
+     {
+      "gene": "ERBB2",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 6718
+     },
+     {
+      "gene": "FAS",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4323
+     },
+     {
+      "gene": "FBXO42",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5260
+     },
+     {
+      "gene": "FOXA2",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5088
+     },
+     {
+      "gene": "HNRNPU",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4966
+     },
+     {
+      "gene": "HPRT1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4221
+     },
+     {
+      "gene": "HRAS",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4384
+     },
+     {
+      "gene": "ICAM1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5344
+     },
+     {
+      "gene": "KPNB1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5032
+     },
+     {
+      "gene": "KRAS",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4096
+     },
+     {
+      "gene": "MCL1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4672
+     },
+     {
+      "gene": "MED12",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 7233
+     },
+     {
+      "gene": "NF1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 6136
+     },
+     {
+      "gene": "NF2",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4804
+     },
+     {
+      "gene": "NFE2L2",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4570
+     },
+     {
+      "gene": "NRAS",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4240
+     },
+     {
+      "gene": "NUDT5",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4210
+     },
+     {
+      "gene": "PAX8",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5008
+     },
+     {
+      "gene": "PELP1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 6490
+     },
+     {
+      "gene": "PEX10",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4771
+     },
+     {
+      "gene": "PEX6",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 6199
+     },
+     {
+      "gene": "PIK3CA",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4846
+     },
+     {
+      "gene": "PMAIP1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4102
+     },
+     {
+      "gene": "POLR1C",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4582
+     },
+     {
+      "gene": "PSMA6",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4120
+     },
+     {
+      "gene": "RNH1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5026
+     },
+     {
+      "gene": "RPS20",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4042
+     },
+     {
+      "gene": "SF3B1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5150
+     },
+     {
+      "gene": "SLC25A28",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4725
+     },
+     {
+      "gene": "SNRPD1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4066
+     },
+     {
+      "gene": "SOX10",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4979
+     },
+     {
+      "gene": "STEAP3",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 5008
+     },
+     {
+      "gene": "TFRC",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4674
+     },
+     {
+      "gene": "TNFSF10",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4313
+     },
+     {
+      "gene": "YAP1",
+      "screens": 6,
+      "editors": [
+       "be3",
+       "be4"
+      ],
+      "libraries": [
+       "panlethal"
+      ],
+      "cell_lines": [
+       "A375",
+       "HA1E",
+       "HAP1",
+       "MELJUSO",
+       "OVCAR8"
+      ],
+      "guide_rows_all_files": 4978
+     }
+    ]
+   },
+   "interaction": "sort by rows"
+  }
+ ],
+ "unknowns": [
+  "Paper's own 47-gene list (Cell 403, no PMC, bioRxiv blocked)",
+  "Whether paper genes match Zenodo genes",
+  "Guide counts as stated in paper",
+  "UniProt IDs (left blank; not guessed)"
+ ],
+ "generalises": "A re-packaged dataset's label is a claim until matched against the primary paper."
+}

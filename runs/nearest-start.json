@@ -1,0 +1,10 @@
+{
+ "id": "nearest-start",
+ "time": "2026-12-01T20:04:01",
+ "agent": "scripted:nearest-start",
+ "precision_at_10": 0.1,
+ "random_baseline": 0.1,
+ "oracle_calls": 0,
+ "spearman": 0.0313,
+ "notes": "10 changes closest to residue 1 (greedy, 10-residue separation); value = -1/(1+position/200). Held-out set: 10 genes, 120 cases. Uses only public case ids (gene, position, alt_aa). [ffff-proto, public data, 10 held-out genes, 120 cases]"
+}

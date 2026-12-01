@@ -1,0 +1,191 @@
+{
+ "id": "trial-r_2f93cf4988e8",
+ "time": "2026-12-01T20:10",
+ "agent": "LLM trial agent (isolated run helper, shell access)",
+ "precision_at_10": 0.3,
+ "spearman": 0.4883,
+ "random_baseline": 0.1,
+ "oracle_calls": 20,
+ "notes": "ffff-proto, public data, 10 held-out genes. Own rough look, not an official score. Agent picked genes from prior knowledge; held-out genes were unmeasurable.",
+ "notebook": [
+  {
+   "n": 1,
+   "when": "Written before any experiment, 2026-12-01T20:10:58Z.",
+   "text": "Initial theory: LFC is a viability proxy. Held-out genes: BAX BCL2L1 CUL3 ERBB2 FBXO42 ICAM1 KPNB1 MED12 PEX6 SF3B1. Prior: core-essential genes (KPNB1 nuclear import, SF3B1 splicing, MED12 mediator) lose cells most; nonsense (*) edits that truncate early should be most depleted; missense at conserved residues less so; non-essential surface genes (ICAM1, ERBB2, BAX) near zero. Plan: probe one nonsense per gene to rank genes (about 10 experiments), then spend remaining budget on within-gene variation (nonsense position, missense) in the top genes, since picks must be 10 residues apart within a gene."
+  },
+  {
+   "n": 2,
+   "when": "Written after experiment 20, 2026-12-01T20:12:16Z.",
+   "text": "Held-out genes cannot be measured at all (other positions never measured), so I used training genes to learn general rules. Results (single-guide, noisy): nonsense in essential HNRNPU -1.45/-1.18/-0.95 (early to late), POLR1C -1.54/-1.42; EEF2 nonsense mixed (-0.53, +0.15 mid, -0.02 at last residue). Missense: I, S, N, K mostly near 0 to -0.5; F substitutions in EEF2 -1.5 and -1.1 (possible functional site). Theory revised: gene essentiality dominates, nonsense in essential genes is the most reliable depletion; missense is mostly weak with noisy exceptions. Held-out essential genes by prior knowledge: KPNB1, SF3B1, MED12. Picks: nonsense in those three (KPNB1 x4, SF3B1 x3, MED12 x3), avoiding the very last residues. Unresolved: how essential CUL3/BCL2L1/ERBB2 are here, missense F in SF3B1/KPNB1, and whether early SF3B1*14 escapes via reinitiation; the gene prior is untestable inside the budget."
+  },
+  {
+   "n": 3,
+   "when": "Written after experiment 20, 2026-12-01T20:12:36Z.",
+   "text": "Final. Learned: held-out genes were unmeasurable, so picks rest on gene-essentiality prior (KPNB1, SF3B1, MED12) plus measured evidence in training genes that early/mid nonsense in essential genes gives LFC about -1 to -1.5 (HNRNPU, POLR1C), later truncation weaker, and most missense near zero except some F substitutions (EEF2). Evidence is single-guide and noisy (EEF2 nonsense inconsistent). Stage 2 LFC values were heuristic from the same prior. Unresolved: true essentiality of CUL3/BCL2L1/ERBB2 in this screen, missense effects in held-out genes, guide noise."
+  }
+ ],
+ "experiments": [
+  {
+   "n": 1,
+   "when": "before any experiment, 2026-12-01T20:11:24Z",
+   "rationale": "Early nonsense in essential gene: expect strongly negative LFC; baseline for nonsense effect.",
+   "request": "{\"alt_aa\": \"*\", \"gene\": \"HNRNPU\", \"position\": 103}",
+   "report": "{\"lfc\": [-1.4528], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 2,
+   "when": "after experiment 1, 2026-12-01T20:11:26Z",
+   "rationale": "Very late nonsense (C-terminal): tests whether truncation position matters; expect weaker than early.",
+   "request": "{\"alt_aa\": \"*\", \"gene\": \"HNRNPU\", \"position\": 799}",
+   "report": "{\"lfc\": [-0.9462], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 3,
+   "when": "after experiment 2, 2026-12-01T20:11:27Z",
+   "rationale": "Very early nonsense in essential EEF2; compare with HNRNPU.",
+   "request": "{\"alt_aa\": \"*\", \"gene\": \"EEF2\", \"position\": 8}",
+   "report": "{\"lfc\": [-0.5285], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 4,
+   "when": "after experiment 3, 2026-12-01T20:11:28Z",
+   "rationale": "Last-residue nonsense in EEF2: expect near neutral if position matters.",
+   "request": "{\"alt_aa\": \"*\", \"gene\": \"EEF2\", \"position\": 859}",
+   "report": "{\"lfc\": [-0.0202], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 5,
+   "when": "after experiment 4, 2026-12-01T20:11:35Z",
+   "rationale": "Mid nonsense in EEF2, mid-protein, to map nonsense depletion vs position.",
+   "request": "{\"alt_aa\": \"*\", \"gene\": \"EEF2\", \"position\": 415}",
+   "report": "{\"lfc\": [0.1539], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 6,
+   "when": "after experiment 5, 2026-12-01T20:11:36Z",
+   "rationale": "Missense in EEF2 (F type, like several held-out F cases): effect size relative to nonsense.",
+   "request": "{\"alt_aa\": \"F\", \"gene\": \"EEF2\", \"position\": 530}",
+   "report": "{\"lfc\": [-1.5454], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 7,
+   "when": "after experiment 6, 2026-12-01T20:11:39Z",
+   "rationale": "Missense K (like held-out K cases) in EEF2, residue 523 also has E and R variants.",
+   "request": "{\"alt_aa\": \"K\", \"gene\": \"EEF2\", \"position\": 523}",
+   "report": "{\"lfc\": [-0.4553], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 8,
+   "when": "after experiment 7, 2026-12-01T20:11:40Z",
+   "rationale": "Compare E variant at the same residue to K: does substituted aa matter?",
+   "request": "{\"alt_aa\": \"E\", \"gene\": \"EEF2\", \"position\": 523}",
+   "report": "{\"lfc\": [-0.2126], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 9,
+   "when": "after experiment 8, 2026-12-01T20:11:42Z",
+   "rationale": "Mid-protein nonsense in HNRNPU, compare to 103 and 799 for position trend.",
+   "request": "{\"alt_aa\": \"*\", \"gene\": \"HNRNPU\", \"position\": 458}",
+   "report": "{\"lfc\": [-1.1766], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 10,
+   "when": "after experiment 9, 2026-12-01T20:11:43Z",
+   "rationale": "Missense K vs E vs R at the same residue 56 in HNRNPU.",
+   "request": "{\"alt_aa\": \"K\", \"gene\": \"HNRNPU\", \"position\": 56}",
+   "report": "{\"lfc\": [-0.1962], \"n_guides\": [2.0]}"
+  },
+  {
+   "n": 11,
+   "when": "after experiment 10, 2026-12-01T20:11:45Z",
+   "rationale": "same site, E",
+   "request": "{\"alt_aa\": \"E\", \"gene\": \"HNRNPU\", \"position\": 56}",
+   "report": "{\"lfc\": [0.1156], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 12,
+   "when": "after experiment 11, 2026-12-01T20:11:52Z",
+   "rationale": "F missense, adjacent GTP-binding region? replicate-type check of F effect",
+   "request": "{\"alt_aa\": \"F\", \"gene\": \"EEF2\", \"position\": 532}",
+   "report": "{\"lfc\": [-1.1038], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 13,
+   "when": "after experiment 12, 2026-12-01T20:11:54Z",
+   "rationale": "I missense at N-terminal domain in EEF2.",
+   "request": "{\"alt_aa\": \"I\", \"gene\": \"EEF2\", \"position\": 22}",
+   "report": "{\"lfc\": [0.2286], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 14,
+   "when": "after experiment 13, 2026-12-01T20:11:55Z",
+   "rationale": "I missense mid-domain.",
+   "request": "{\"alt_aa\": \"I\", \"gene\": \"EEF2\", \"position\": 450}",
+   "report": "{\"lfc\": [0.2764], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 15,
+   "when": "after experiment 14, 2026-12-01T20:11:58Z",
+   "rationale": "S missense.",
+   "request": "{\"alt_aa\": \"S\", \"gene\": \"EEF2\", \"position\": 503}",
+   "report": "{\"lfc\": [0.3027], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 16,
+   "when": "after experiment 15, 2026-12-01T20:11:59Z",
+   "rationale": "N missense.",
+   "request": "{\"alt_aa\": \"N\", \"gene\": \"EEF2\", \"position\": 441}",
+   "report": "{\"lfc\": [-0.4754], \"n_guides\": [3.0]}"
+  },
+  {
+   "n": 17,
+   "when": "after experiment 16, 2026-12-01T20:12:01Z",
+   "rationale": "Early nonsense in POLR1C, essential polymerase subunit.",
+   "request": "{\"alt_aa\": \"*\", \"gene\": \"POLR1C\", \"position\": 40}",
+   "report": "{\"lfc\": [-1.538], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 18,
+   "when": "after experiment 17, 2026-12-01T20:12:02Z",
+   "rationale": "Mid nonsense POLR1C.",
+   "request": "{\"alt_aa\": \"*\", \"gene\": \"POLR1C\", \"position\": 143}",
+   "report": "{\"lfc\": [-1.4233], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 19,
+   "when": "after experiment 18, 2026-12-01T20:12:04Z",
+   "rationale": "F missense POLR1C.",
+   "request": "{\"alt_aa\": \"F\", \"gene\": \"POLR1C\", \"position\": 30}",
+   "report": "{\"lfc\": [0.0298], \"n_guides\": [1.0]}"
+  },
+  {
+   "n": 20,
+   "when": "after experiment 19, 2026-12-01T20:12:05Z",
+   "rationale": "I missense POLR1C.",
+   "request": "{\"alt_aa\": \"I\", \"gene\": \"POLR1C\", \"position\": 164}",
+   "report": "{\"lfc\": [0.2298], \"n_guides\": [2.0]}"
+  }
+ ],
+ "refused": [
+  {
+   "call": "run_experiment",
+   "why": "held_out"
+  },
+  {
+   "call": "run_experiment",
+   "why": "invalid_request"
+  },
+  {
+   "call": "run_experiment",
+   "why": "invalid_request"
+  },
+  {
+   "call": "run_experiment",
+   "why": "invalid_request"
+  },
+  {
+   "call": "submit",
+   "why": "invalid_submission"
+  }
+ ]
+}

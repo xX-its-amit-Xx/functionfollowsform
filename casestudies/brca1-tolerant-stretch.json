@@ -1,0 +1,22 @@
+{
+ "id": "brca1-tolerant-stretch",
+ "title": "A 51-letter BRCA1 stretch tolerates every missense change tested",
+ "system": "Human HAP1 cells, BRCA1 saturation genome editing",
+ "gene": "BRCA1",
+ "variant": "exons 21-22, p.1790-1806 (104 missense changes)",
+ "observation": "A 51-letter stretch of BRCA1 (exons 21-22, p.1790-1806) tolerated all 104 missense changes assayed, while 20 of 21 missense changes at c.5104-c.5112 were non-functional.",
+ "expected": "Conserved coding stretches usually show some intolerant changes.",
+ "explanation_status": "partly",
+ "mechanism_class": "protein level: misfolding or interface (routes 2/3, our label)",
+ "evidence_tier": "T1",
+ "difficulty_proposed": "hard",
+ "caveats": "89% of non-functional missense changes did not reduce RNA much, which points to protein-level effects, but this is the authors' result and not a tested mechanism for this stretch.",
+ "source": {
+  "id": "u4:S3",
+  "title": "Accurate classification of BRCA1 variants with saturation genome editing",
+  "url": "https://doi.org/10.1038/s41586-018-0461-z",
+  "read": "FULL",
+  "doi_or_pmid": "10.1038/s41586-018-0461-z / PMID 30209399 / PMC6181777"
+ },
+ "date": "2026-12-01"
+}

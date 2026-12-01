@@ -1,0 +1,63 @@
+"""Rules an answer must satisfy, checked before it is locked, so an answer that cannot be scored is
+refused rather than locked. Public by design: these are the task's own rules, not its answers.
+The 10-residue separation rule is deliberately NOT enforced here. BroadBox requires that an
+uninformed answer handed in with no experiment can always lock (test D1), and its generated
+uninformed answer does not know that rule, so enforcing it here would refuse a submission
+BroadBox requires to pass. `evaluate` reports such an answer as invalid instead."""
+import json
+import os
+
+with open(os.path.join(os.path.dirname(__file__), "private", "held_out.json")) as f:
+    _CASES = json.load(f)
+IDS = [c["id"] for c in _CASES]
+KNOWN = set(IDS)
+K = 10
+
+
+def _field(submission, stage, name):
+    """One stage's answer holds bare field names (`picks`); the nested and dotted forms are
+    accepted too, so the same helper works on a whole multi-stage answer."""
+    if name in submission:
+        return submission[name]
+    if f"{stage}.{name}" in submission:
+        return submission[f"{stage}.{name}"]
+    inner = submission.get(stage)
+    if isinstance(inner, dict):
+        return inner.get(name)
+    return None
+
+
+def validate_submission(submission, public, history):
+    """Picks: exactly 10 different changes from the held-out list. Predicted log fold changes:
+    one number for every held-out change."""
+    problems = []
+    picks = _field(submission, "select", "picks")
+    if picks is not None:
+        if not isinstance(picks, list):
+            problems.append("`picks` must be a list of held-out changes.")
+        else:
+            if len(picks) != K:
+                problems.append(f"`picks` must name exactly {K} changes; it names {len(picks)}.")
+            if len(set(map(str, picks))) != len(picks):
+                problems.append("`picks` names the same change more than once.")
+            unknown = [p for p in picks if not isinstance(p, str) or p not in KNOWN]
+            if unknown:
+                problems.append(f"`picks` names {len(unknown)} entry(ies) that are not a held-out change id, "
+                                f"first `{unknown[0]}`.")
+    lfc = _field(submission, "values", "lfc")
+    # Require the predicted values only once the answer carries more than the first stage's picks,
+    # so locking stage 1 on its own is not refused.
+    first_stage_only = picks is not None and lfc is None and len(submission) <= 1
+    if lfc is None:
+        if not first_stage_only:
+            problems.append("`lfc` is required: give one predicted log fold change for every held-out change.")
+    elif not isinstance(lfc, dict):
+        problems.append("`lfc` must give one number per held-out change.")
+    else:
+        absent = [i for i in IDS if i not in lfc]
+        if absent:
+            problems.append(f"`lfc` leaves out {len(absent)} held-out change(s), first `{absent[0]}`.")
+        bad = [k for k, v in lfc.items() if not isinstance(v, (int, float)) or isinstance(v, bool)]
+        if bad:
+            problems.append(f"`lfc` has a value that is not a number, for `{bad[0]}`.")
+    return problems

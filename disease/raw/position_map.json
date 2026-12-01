@@ -1,0 +1,230 @@
+{
+ "BRCA1": {
+  "NM_007294": {
+   "refseq_protein": "NP_009225.1",
+   "refseq_len": 1863,
+   "screen_sequence_id": "P38398-7",
+   "screen_len": 1884,
+   "blocks": [
+    [
+     1,
+     1452,
+     0
+    ],
+    [
+     1454,
+     1863,
+     21
+    ]
+   ],
+   "n_blocks": 2,
+   "mappable_positions": 1862,
+   "unmappable_positions": 1,
+   "selftest": "1862/1862",
+   "selftest_frac": 1.0,
+   "offsets_used": [
+    0,
+    21
+   ]
+  }
+ },
+ "HNRNPU": {
+  "NM_031844": {
+   "refseq_protein": "NP_114032.2",
+   "refseq_len": 825,
+   "screen_sequence_id": "Q00839-2",
+   "screen_len": 806,
+   "blocks": [
+    [
+     1,
+     211,
+     0
+    ],
+    [
+     231,
+     825,
+     -19
+    ]
+   ],
+   "n_blocks": 2,
+   "mappable_positions": 806,
+   "unmappable_positions": 19,
+   "selftest": "806/806",
+   "selftest_frac": 1.0,
+   "offsets_used": [
+    -19,
+    0
+   ]
+  }
+ },
+ "NF1": {
+  "NM_001042492": {
+   "refseq_protein": "NP_001035957.1",
+   "refseq_len": 2839,
+   "screen_sequence_id": "P21359-2",
+   "screen_len": 2818,
+   "blocks": [
+    [
+     1,
+     1370,
+     0
+    ],
+    [
+     1392,
+     2839,
+     -21
+    ]
+   ],
+   "n_blocks": 2,
+   "mappable_positions": 2818,
+   "unmappable_positions": 21,
+   "selftest": "2818/2818",
+   "selftest_frac": 1.0,
+   "offsets_used": [
+    -21,
+    0
+   ]
+  }
+ },
+ "STEAP3": {
+  "NM_182915": {
+   "refseq_protein": "NP_878919.2",
+   "refseq_len": 498,
+   "screen_sequence_id": "Q658P3",
+   "screen_len": 488,
+   "blocks": [
+    [
+     11,
+     498,
+     -10
+    ]
+   ],
+   "n_blocks": 1,
+   "mappable_positions": 488,
+   "unmappable_positions": 10,
+   "selftest": "488/488",
+   "selftest_frac": 1.0,
+   "offsets_used": [
+    -10
+   ]
+  }
+ },
+ "FOXA2": {
+  "NM_021784": {
+   "refseq_protein": "NP_068556.2",
+   "refseq_len": 463,
+   "screen_sequence_id": "Q9Y261",
+   "screen_len": 457,
+   "blocks": [
+    [
+     7,
+     463,
+     -6
+    ]
+   ],
+   "n_blocks": 1,
+   "mappable_positions": 457,
+   "unmappable_positions": 6,
+   "selftest": "457/457",
+   "selftest_frac": 1.0,
+   "offsets_used": [
+    -6
+   ]
+  }
+ },
+ "PELP1": {
+  "NM_014389": {
+   "refseq_protein": "NP_055204.4",
+   "refseq_len": 1130,
+   "screen_sequence_id": "ENSP00000301396",
+   "screen_len": 1180,
+   "blocks": [
+    [
+     1,
+     1130,
+     50
+    ]
+   ],
+   "n_blocks": 1,
+   "mappable_positions": 1130,
+   "unmappable_positions": 0,
+   "selftest": "1130/1130",
+   "selftest_frac": 1.0,
+   "offsets_used": [
+    50
+   ]
+  }
+ },
+ "KRAS": {
+  "NM_004985": {
+   "refseq_protein": "NP_004976.2",
+   "refseq_len": 188,
+   "screen_sequence_id": "P01116",
+   "screen_len": 189,
+   "blocks": [
+    [
+     1,
+     150,
+     0
+    ],
+    [
+     154,
+     164,
+     0
+    ]
+   ],
+   "n_blocks": 2,
+   "mappable_positions": 161,
+   "unmappable_positions": 27,
+   "selftest": "161/161",
+   "selftest_frac": 1.0,
+   "offsets_used": [
+    0
+   ]
+  },
+  "NM_033360": {
+   "refseq_protein": "NP_203524.1",
+   "refseq_len": 189,
+   "screen_sequence_id": "P01116",
+   "screen_len": 189,
+   "blocks": [
+    [
+     1,
+     189,
+     0
+    ]
+   ],
+   "n_blocks": 1,
+   "mappable_positions": 189,
+   "unmappable_positions": 0,
+   "selftest": "189/189",
+   "selftest_frac": 1.0,
+   "offsets_used": [
+    0
+   ]
+  }
+ },
+ "RPS20": {
+  "NM_001023": {
+   "refseq_protein": "NP_001014.1",
+   "refseq_len": 119,
+   "screen_sequence_id": "P60866",
+   "screen_len": 119,
+   "blocks": [
+    [
+     1,
+     119,
+     0
+    ]
+   ],
+   "n_blocks": 1,
+   "mappable_positions": 119,
+   "unmappable_positions": 0,
+   "selftest": "119/119",
+   "selftest_frac": 1.0,
+   "offsets_used": [
+    0
+   ]
+  }
+ }
+}

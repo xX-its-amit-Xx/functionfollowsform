@@ -1,0 +1,4118 @@
+[
+ {
+  "gene": "ARNT",
+  "ensembl": "ENSG00000143437",
+  "name": "aryl hydrocarbon receptor nuclear translocator",
+  "n_assoc": 415,
+  "top": [
+   [
+    0.491,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.383,
+    "cutaneous melanoma",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.37,
+    "hemangioblastoma",
+    [
+     "cancer_gene_census"
+    ]
+   ],
+   [
+    0.37,
+    "ovarian endometrioid adenocarcinoma with squamous differentiation",
+    [
+     "cancer_gene_census"
+    ]
+   ],
+   [
+    0.37,
+    "endometrial endometrioid adenocarcinoma",
+    [
+     "cancer_gene_census"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0,
+    "hepatocellular carcinoma"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "cutaneous melanoma"
+   ],
+   "intogen": [
+    0.152,
+    "small cell lung carcinoma"
+   ]
+  },
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "gwas_credible_sets"
+  ],
+  "loeuf": 0.387,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "BAK1",
+  "ensembl": "ENSG00000030110",
+  "name": "BCL2 antagonist/killer 1",
+  "n_assoc": 608,
+  "top": [
+   [
+    0.477,
+    "B-cell chronic lymphocytic leukemia",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.434,
+    "type 2 diabetes mellitus",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.429,
+    "B-cell acute lymphoblastic leukemia",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.368,
+    "thrombocytopenia 4",
+    [
+     "gwas_credible_sets",
+     "impc"
+    ]
+   ],
+   [
+    0.352,
+    "rheumatoid arthritis",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {},
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 1.127,
+  "lof_bin6": 4
+ },
+ {
+  "gene": "BAX",
+  "ensembl": "ENSG00000087088",
+  "name": "BCL2 associated X, apoptosis regulator",
+  "n_assoc": 1564,
+  "top": [
+   [
+    0.463,
+    "T-cell acute lymphoblastic leukemia",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva_somatic"
+    ]
+   ],
+   [
+    0.427,
+    "colon carcinoma",
+    [
+     "europepmc",
+     "eva_somatic"
+    ]
+   ],
+   [
+    0.383,
+    "endometrial carcinoma",
+    [
+     "cancer_gene_census",
+     "europepmc"
+    ]
+   ],
+   [
+    0.38,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.375,
+    "gastric adenocarcinoma",
+    [
+     "cancer_gene_census",
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0,
+    "urinary bladder carcinoma"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "endometrial carcinoma"
+   ],
+   "eva_somatic": [
+    0.684,
+    "T-cell acute lymphoblastic leukemia"
+   ]
+  },
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas"
+  ],
+  "loeuf": 1.129,
+  "lof_bin6": 4
+ },
+ {
+  "gene": "BCL2L1",
+  "ensembl": "ENSG00000171552",
+  "name": "BCL2 like 1",
+  "n_assoc": 958,
+  "top": [
+   [
+    0.529,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.462,
+    "severe acute respiratory syndrome",
+    [
+     "europepmc",
+     "reactome"
+    ]
+   ],
+   [
+    0.415,
+    "neoplasm",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.367,
+    "myelofibrosis",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.311,
+    "small cell lung carcinoma",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0.195,
+    "hereditary breast ovarian cancer syndrome"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "clinical_precedence",
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.254,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "BCL2L2",
+  "ensembl": "ENSG00000129473",
+  "name": "BCL2 like 2",
+  "n_assoc": 319,
+  "top": [
+   [
+    0.527,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.406,
+    "neoplasm",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.363,
+    "myelofibrosis",
+    [
+     "clinical_precedence"
+    ]
+   ],
+   [
+    0.286,
+    "small cell lung carcinoma",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.109,
+    "acute lymphoblastic leukemia",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {},
+  "somatic": {},
+  "other_sources": [
+   "clinical_precedence",
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "impc"
+  ],
+  "loeuf": 0.809,
+  "lof_bin6": 2
+ },
+ {
+  "gene": "BRCA1",
+  "ensembl": "ENSG00000012048",
+  "name": "BRCA1 DNA repair associated",
+  "n_assoc": 1324,
+  "top": [
+   [
+    0.844,
+    "breast cancer",
+    [
+     "europepmc",
+     "eva",
+     "gene_burden",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.828,
+    "hereditary breast ovarian cancer syndrome",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.817,
+    "Fanconi anemia, complementation group S",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.811,
+    "ovarian cancer",
+    [
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "gene_burden",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.8,
+    "breast neoplasm",
+    [
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "gene_burden"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "Fanconi anemia, complementation group S"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "Fanconi anemia, complementation group S"
+   ],
+   "genomics_england": [
+    0.955,
+    "hereditary breast ovarian cancer syndrome"
+   ],
+   "orphanet": [
+    0.608,
+    "hereditary breast ovarian cancer syndrome"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "breast cancer"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.97,
+    "breast-ovarian cancer, familial, susceptibility to, 1"
+   ],
+   "uniprot_variants": [
+    0.995,
+    "breast cancer"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "prostate carcinoma"
+   ],
+   "intogen": [
+    0.761,
+    "ovarian epithelial tumor"
+   ],
+   "eva_somatic": [
+    0.955,
+    "breast-ovarian cancer, familial, susceptibility to, 1"
+   ]
+  },
+  "other_sources": [
+   "cancer_biomarkers",
+   "crispr_screen",
+   "europepmc",
+   "gene_burden",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.928,
+  "lof_bin6": 3
+ },
+ {
+  "gene": "BRCA2",
+  "ensembl": "ENSG00000139618",
+  "name": "BRCA2 DNA repair associated",
+  "n_assoc": 1240,
+  "top": [
+   [
+    0.863,
+    "breast cancer",
+    [
+     "europepmc",
+     "eva",
+     "gene_burden",
+     "gwas_credible_sets",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.841,
+    "Fanconi anemia complementation group D1",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.828,
+    "breast neoplasm",
+    [
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "gene_burden",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.822,
+    "breast carcinoma",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "gene_burden",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.818,
+    "cancer",
+    [
+     "europepmc",
+     "gene2phenotype",
+     "gene_burden",
+     "gwas_credible_sets",
+     "reactome"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "Fanconi anemia complementation group D1"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "Fanconi anemia complementation group D1"
+   ],
+   "genomics_england": [
+    0.958,
+    "Fanconi anemia complementation group D1"
+   ],
+   "orphanet": [
+    0.608,
+    "Fanconi anemia complementation group D1"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "breast cancer"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.97,
+    "breast-ovarian cancer, familial, susceptibility to, 2"
+   ],
+   "uniprot_variants": [
+    0.993,
+    "breast cancer"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "prostate carcinoma"
+   ],
+   "intogen": [
+    0.758,
+    "prostate adenocarcinoma"
+   ],
+   "eva_somatic": [
+    0.947,
+    "breast-ovarian cancer, familial, susceptibility to, 2"
+   ]
+  },
+  "other_sources": [
+   "cancer_biomarkers",
+   "europepmc",
+   "expression_atlas",
+   "gene_burden",
+   "gwas_credible_sets",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.824,
+  "lof_bin6": 2
+ },
+ {
+  "gene": "CD33",
+  "ensembl": "ENSG00000105383",
+  "name": "CD33 molecule",
+  "n_assoc": 622,
+  "top": [
+   [
+    0.613,
+    "Alzheimer disease",
+    [
+     "crispr_screen",
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.605,
+    "acute myeloid leukemia",
+    [
+     "clinical_precedence",
+     "europepmc",
+     "eva"
+    ]
+   ],
+   [
+    0.47,
+    "dementia",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.469,
+    "acute promyelocytic leukemia",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.425,
+    "smoking initiation",
+    [
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0,
+    "acute myeloid leukemia"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "clinical_precedence",
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 1.114,
+  "lof_bin6": 4
+ },
+ {
+  "gene": "CD81",
+  "ensembl": "ENSG00000110651",
+  "name": "CD81 molecule",
+  "n_assoc": 544,
+  "top": [
+   [
+    0.603,
+    "immunodeficiency, common variable, 6",
+    [
+     "clingen",
+     "eva",
+     "genomics_england",
+     "uniprot_literature"
+    ]
+   ],
+   [
+    0.467,
+    "common variable immunodeficiency",
+    [
+     "clingen",
+     "europepmc",
+     "genomics_england"
+    ]
+   ],
+   [
+    0.37,
+    "recurrent infections associated with rare immunoglobulin isotypes deficiency",
+    [
+     "genomics_england"
+    ]
+   ],
+   [
+    0.163,
+    "stroke disorder",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.161,
+    "alcohol drinking",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.006,
+    "common variable immunodeficiency"
+   ],
+   "genomics_england": [
+    0.76,
+    "immunodeficiency, common variable, 6"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "immunodeficiency, common variable, 6"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.656,
+    "immunodeficiency, common variable, 6"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.564,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "CUL3",
+  "ensembl": "ENSG00000036257",
+  "name": "cullin 3",
+  "n_assoc": 1395,
+  "top": [
+   [
+    0.775,
+    "neurodevelopmental disorder with or without autism or seizures",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.764,
+    "pseudohypoaldosteronism type 2E",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.569,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.541,
+    "hereditary disease",
+    [
+     "europepmc",
+     "eva"
+    ]
+   ],
+   [
+    0.535,
+    "pseudohypoaldosteronism type 2A",
+    [
+     "eva",
+     "impc"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "pseudohypoaldosteronism type 2E"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "neurodevelopmental disorder with or without autism or seizures"
+   ],
+   "genomics_england": [
+    0.794,
+    "neurodevelopmental disorder with or without autism or seizures"
+   ],
+   "orphanet": [
+    0.608,
+    "pseudohypoaldosteronism type 2E"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "neurodevelopmental disorder with or without autism or seizures"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.927,
+    "neurodevelopmental disorder with or without autism or seizures"
+   ],
+   "uniprot_variants": [
+    0.76,
+    "neurodevelopmental disorder with or without autism or seizures"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.304,
+    "papillary renal cell carcinoma"
+   ],
+   "intogen": [
+    0.596,
+    "papillary renal cell carcinoma"
+   ],
+   "eva_somatic": [
+    0.426,
+    "NK-cell enteropathy"
+   ]
+  },
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gene_burden",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.313,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "EEF2",
+  "ensembl": "ENSG00000167658",
+  "name": "eukaryotic translation elongation factor 2",
+  "n_assoc": 329,
+  "top": [
+   [
+    0.601,
+    "spinocerebellar ataxia type 26",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.544,
+    "primary cutaneous T-cell non-Hodgkin lymphoma",
+    [
+     "clinical_precedence"
+    ]
+   ],
+   [
+    0.543,
+    "neoplasm",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.526,
+    "hairy cell leukemia",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.488,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "gene2phenotype": [
+    0.006,
+    "neurodevelopmental disorder"
+   ],
+   "genomics_england": [
+    0.76,
+    "Hydrocephalus"
+   ],
+   "orphanet": [
+    0.608,
+    "spinocerebellar ataxia type 26"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "spinocerebellar ataxia type 26"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.714,
+    "spinocerebellar ataxia type 26"
+   ],
+   "uniprot_variants": [
+    0.608,
+    "spinocerebellar ataxia type 26"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "clinical_precedence",
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "reactome"
+  ],
+  "loeuf": 0.355,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "ELOF1",
+  "ensembl": "ENSG00000130165",
+  "name": "elongation factor 1",
+  "n_assoc": 37,
+  "top": [
+   [
+    0.499,
+    "neurodegenerative disease",
+    [
+     "crispr_screen"
+    ]
+   ],
+   [
+    0.108,
+    "Abnormality of the skeletal system",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.035,
+    "nephrogenic syndrome of inappropriate antidiuresis",
+    [
+     "impc"
+    ]
+   ],
+   [
+    0.034,
+    "isolated hyperchlorhidrosis",
+    [
+     "impc"
+    ]
+   ],
+   [
+    0.015,
+    "Cowden disease",
+    [
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0,
+    "melanoma"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 1.29,
+  "lof_bin6": 4
+ },
+ {
+  "gene": "ERBB2",
+  "ensembl": "ENSG00000141736",
+  "name": "erb-b2 receptor tyrosine kinase 2",
+  "n_assoc": 1852,
+  "top": [
+   [
+    0.779,
+    "non-small cell lung carcinoma",
+    [
+     "cancer_biomarkers",
+     "cancer_gene_census",
+     "clinical_precedence",
+     "europepmc",
+     "eva_somatic",
+     "intogen"
+    ]
+   ],
+   [
+    0.775,
+    "cancer",
+    [
+     "cancer_biomarkers",
+     "clinical_precedence",
+     "europepmc",
+     "reactome"
+    ]
+   ],
+   [
+    0.729,
+    "gastric cancer",
+    [
+     "clinical_precedence",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.697,
+    "breast carcinoma",
+    [
+     "cancer_gene_census",
+     "clinical_precedence",
+     "crispr",
+     "europepmc"
+    ]
+   ],
+   [
+    0.69,
+    "gastric adenocarcinoma",
+    [
+     "cancer_gene_census",
+     "clinical_precedence",
+     "europepmc",
+     "intogen"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "uniprot_literature": [
+    0.608,
+    "gastric cancer"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.772,
+    "hyperphosphatasia-intellectual disability syndrome"
+   ],
+   "uniprot_variants": [
+    0.76,
+    "lung cancer"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "breast carcinoma"
+   ],
+   "intogen": [
+    0.839,
+    "urinary bladder cancer"
+   ],
+   "eva_somatic": [
+    0.808,
+    "lung adenocarcinoma"
+   ]
+  },
+  "other_sources": [
+   "cancer_biomarkers",
+   "clinical_precedence",
+   "crispr",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.507,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "FAS",
+  "ensembl": "ENSG00000026103",
+  "name": "Fas cell surface death receptor",
+  "n_assoc": 3120,
+  "top": [
+   [
+    0.744,
+    "autoimmune lymphoproliferative syndrome type 1",
+    [
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "genomics_england",
+     "impc"
+    ]
+   ],
+   [
+    0.711,
+    "autoimmune lymphoproliferative syndrome",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "orphanet"
+    ]
+   ],
+   [
+    0.543,
+    "lymphoid neoplasm",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.513,
+    "lymphoma",
+    [
+     "europepmc",
+     "genomics_england",
+     "intogen"
+    ]
+   ],
+   [
+    0.488,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "gene2phenotype": [
+    0.76,
+    "autoimmune lymphoproliferative syndrome"
+   ],
+   "genomics_england": [
+    0.907,
+    "autoimmune lymphoproliferative syndrome type 1"
+   ],
+   "orphanet": [
+    0.608,
+    "autoimmune lymphoproliferative syndrome"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.94,
+    "autoimmune lymphoproliferative syndrome type 1"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "lymphoid neoplasm"
+   ],
+   "intogen": [
+    0.414,
+    "diffuse large B-cell lymphoma"
+   ],
+   "eva_somatic": [
+    0.433,
+    "autoimmune lymphoproliferative syndrome type 1"
+   ]
+  },
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.316,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "FBXO42",
+  "ensembl": "ENSG00000037637",
+  "name": "F-box protein 42",
+  "n_assoc": 163,
+  "top": [
+   [
+    0.551,
+    "neurodegenerative disease",
+    [
+     "crispr_screen"
+    ]
+   ],
+   [
+    0.362,
+    "lysosomal storage disease",
+    [
+     "crispr_screen"
+    ]
+   ],
+   [
+    0.267,
+    "chronic obstructive pulmonary disease",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.23,
+    "aneurysm",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.222,
+    "stroke disorder",
+    [
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0,
+    "hepatocellular carcinoma"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.271,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "FOXA2",
+  "ensembl": "ENSG00000125798",
+  "name": "forkhead box A2",
+  "n_assoc": 445,
+  "top": [
+   [
+    0.506,
+    "hypothyroidism",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.49,
+    "nontoxic goiter",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.478,
+    "nodular goiter",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.472,
+    "multinodular goiter",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.459,
+    "toxic multinodular goitre",
+    [
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.304,
+    "combined pituitary hormone deficiencies, genetic form"
+   ],
+   "genomics_england": [
+    0.608,
+    "non-acquired combined pituitary hormone deficiency"
+   ],
+   "orphanet": [
+    0.608,
+    "combined pituitary hormone deficiencies, genetic form"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.438,
+    "non-acquired combined pituitary hormone deficiency"
+   ]
+  },
+  "somatic": {
+   "intogen": [
+    0.717,
+    "endometrial cancer"
+   ]
+  },
+  "other_sources": [
+   "crispr",
+   "crispr_screen",
+   "europepmc",
+   "gwas_credible_sets"
+  ],
+  "loeuf": 0.472,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "HNRNPU",
+  "ensembl": "ENSG00000153187",
+  "name": "heterogeneous nuclear ribonucleoprotein U",
+  "n_assoc": 268,
+  "top": [
+   [
+    0.79,
+    "developmental and epileptic encephalopathy, 54",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.618,
+    "Epileptic encephalopathy",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england"
+    ]
+   ],
+   [
+    0.527,
+    "hereditary disease",
+    [
+     "europepmc",
+     "eva"
+    ]
+   ],
+   [
+    0.526,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.492,
+    "Seizure",
+    [
+     "europepmc",
+     "eva"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "complex neurodevelopmental disorder"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "developmental and epileptic encephalopathy, 54"
+   ],
+   "genomics_england": [
+    0.827,
+    "developmental and epileptic encephalopathy, 54"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "developmental and epileptic encephalopathy, 54"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.944,
+    "developmental and epileptic encephalopathy, 54"
+   ],
+   "uniprot_variants": [
+    0.76,
+    "developmental and epileptic encephalopathy, 54"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "gwas_credible_sets",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.111,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "HPRT1",
+  "ensembl": "ENSG00000165704",
+  "name": "hypoxanthine phosphoribosyltransferase 1",
+  "n_assoc": 1976,
+  "top": [
+   [
+    0.856,
+    "Lesch-Nyhan syndrome",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.827,
+    "hypoxanthine guanine phosphoribosyltransferase partial deficiency",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.439,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.372,
+    "dystonic disorder",
+    [
+     "europepmc",
+     "genomics_england"
+    ]
+   ],
+   [
+    0.37,
+    "autoimmune disorder of central nervous system",
+    [
+     "crispr_screen"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "Lesch-Nyhan syndrome"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "Lesch-Nyhan syndrome"
+   ],
+   "genomics_england": [
+    0.924,
+    "Lesch-Nyhan syndrome"
+   ],
+   "orphanet": [
+    0.608,
+    "Lesch-Nyhan syndrome"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "Lesch-Nyhan syndrome"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.933,
+    "Lesch-Nyhan syndrome"
+   ],
+   "uniprot_variants": [
+    0.978,
+    "Lesch-Nyhan syndrome"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.481,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "HRAS",
+  "ensembl": "ENSG00000174775",
+  "name": "HRas proto-oncogene, GTPase",
+  "n_assoc": 2671,
+  "top": [
+   [
+    0.883,
+    "Costello syndrome",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "reactome",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.763,
+    "linear nevus sebaceous syndrome",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "genomics_england",
+     "impc",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.722,
+    "urinary bladder cancer",
+    [
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "genomics_england",
+     "intogen"
+    ]
+   ],
+   [
+    0.719,
+    "nevus, epidermal",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "genomics_england"
+    ]
+   ],
+   [
+    0.688,
+    "urinary bladder carcinoma",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "uniprot_literature"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "Costello syndrome"
+   ],
+   "gene2phenotype": [
+    0.76,
+    "Costello syndrome"
+   ],
+   "genomics_england": [
+    0.976,
+    "Costello syndrome"
+   ],
+   "orphanet": [
+    0.608,
+    "Costello syndrome"
+   ],
+   "uniprot_literature": [
+    0.76,
+    "Costello syndrome"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.95,
+    "Costello syndrome"
+   ],
+   "uniprot_variants": [
+    0.965,
+    "Costello syndrome"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "linear nevus sebaceous syndrome"
+   ],
+   "intogen": [
+    0.827,
+    "urinary bladder cancer"
+   ],
+   "eva_somatic": [
+    0.816,
+    "lip and oral cavity carcinoma"
+   ]
+  },
+  "other_sources": [
+   "cancer_biomarkers",
+   "crispr",
+   "europepmc",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.918,
+  "lof_bin6": 3
+ },
+ {
+  "gene": "ICAM1",
+  "ensembl": "ENSG00000090339",
+  "name": "intercellular adhesion molecule 1",
+  "n_assoc": 1881,
+  "top": [
+   [
+    0.528,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.407,
+    "atrial fibrillation",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.358,
+    "vascular disorder",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.34,
+    "Crohn disease",
+    [
+     "clinical_precedence",
+     "europepmc",
+     "expression_atlas"
+    ]
+   ],
+   [
+    0.285,
+    "lymphatic system disorder",
+    [
+     "gene_burden",
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0,
+    "melanoma"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "clinical_precedence",
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gene_burden",
+   "gwas_credible_sets"
+  ],
+  "loeuf": 0.907,
+  "lof_bin6": 2
+ },
+ {
+  "gene": "KPNB1",
+  "ensembl": "ENSG00000108424",
+  "name": "karyopherin subunit beta 1",
+  "n_assoc": 158,
+  "top": [
+   [
+    0.551,
+    "HIV infectious disease",
+    [
+     "reactome"
+    ]
+   ],
+   [
+    0.542,
+    "Orthomyxoviridae infectious disease",
+    [
+     "europepmc",
+     "reactome"
+    ]
+   ],
+   [
+    0.503,
+    "tuberculosis",
+    [
+     "reactome"
+    ]
+   ],
+   [
+    0.465,
+    "dengue disease",
+    [
+     "europepmc",
+     "reactome"
+    ]
+   ],
+   [
+    0.371,
+    "severe acute respiratory syndrome",
+    [
+     "europepmc",
+     "reactome"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0,
+    "cervical cancer"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "reactome"
+  ],
+  "loeuf": 0.116,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "KRAS",
+  "ensembl": "ENSG00000133703",
+  "name": "KRas proto-oncogene, GTPase",
+  "n_assoc": 2262,
+  "top": [
+   [
+    0.834,
+    "Noonan syndrome",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "reactome"
+    ]
+   ],
+   [
+    0.829,
+    "Noonan syndrome 3",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.822,
+    "cardiofaciocutaneous syndrome 2",
+    [
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.816,
+    "cardiofaciocutaneous syndrome",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "reactome"
+    ]
+   ],
+   [
+    0.804,
+    "non-small cell lung carcinoma",
+    [
+     "cancer_biomarkers",
+     "cancer_gene_census",
+     "clinical_precedence",
+     "crispr",
+     "europepmc",
+     "eva_somatic",
+     "intogen"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "Noonan syndrome"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "Noonan syndrome"
+   ],
+   "genomics_england": [
+    0.973,
+    "cardiofaciocutaneous syndrome"
+   ],
+   "orphanet": [
+    0.608,
+    "Noonan syndrome"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "Noonan syndrome 3"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.952,
+    "RASopathy"
+   ],
+   "uniprot_variants": [
+    0.942,
+    "Noonan syndrome 3"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "non-small cell lung carcinoma"
+   ],
+   "intogen": [
+    0.919,
+    "pancreatic adenocarcinoma"
+   ],
+   "eva_somatic": [
+    0.886,
+    "non-small cell lung carcinoma"
+   ]
+  },
+  "other_sources": [
+   "cancer_biomarkers",
+   "clinical_precedence",
+   "crispr",
+   "europepmc",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.226,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "MCL1",
+  "ensembl": "ENSG00000143384",
+  "name": "MCL1 apoptosis regulator, BCL2 family member",
+  "n_assoc": 727,
+  "top": [
+   [
+    0.49,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.412,
+    "Epidermal Inclusion Cyst",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.388,
+    "prostate carcinoma",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.346,
+    "Abnormality of the skeletal system",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.304,
+    "small cell lung carcinoma",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0.182,
+    "myopia"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "cancer_biomarkers",
+   "clinical_precedence",
+   "crispr",
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets"
+  ],
+  "loeuf": 0.379,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "MED12",
+  "ensembl": "ENSG00000184634",
+  "name": "mediator complex subunit 12",
+  "n_assoc": 476,
+  "top": [
+   [
+    0.777,
+    "FG syndrome 1",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.768,
+    "blepharophimosis - intellectual disability syndrome, MKB type",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.766,
+    "cholestasis-pigmentary retinopathy-cleft palate syndrome",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.759,
+    "X-linked intellectual disability with marfanoid habitus",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.737,
+    "FG syndrome",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "MED12-related intellectual disability syndrome"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "FG syndrome 1"
+   ],
+   "genomics_england": [
+    0.919,
+    "FG syndrome"
+   ],
+   "orphanet": [
+    0.608,
+    "FG syndrome 1"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "FG syndrome 1"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.912,
+    "cholestasis-pigmentary retinopathy-cleft palate syndrome"
+   ],
+   "uniprot_variants": [
+    0.827,
+    "blepharophimosis - intellectual disability syndrome, MKB type"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "leiomyoma"
+   ],
+   "intogen": [
+    0.434,
+    "prostate adenocarcinoma"
+   ],
+   "eva_somatic": [
+    0.547,
+    "left ventricular noncompaction"
+   ]
+  },
+  "other_sources": [
+   "crispr",
+   "crispr_screen",
+   "europepmc"
+  ],
+  "loeuf": 0.095,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "NF1",
+  "ensembl": "ENSG00000196712",
+  "name": "neurofibromin 1",
+  "n_assoc": 3078,
+  "top": [
+   [
+    0.886,
+    "neurofibromatosis type 1",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.841,
+    "neurofibromatosis-Noonan syndrome",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "reactome",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.819,
+    "neurofibromatosis",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "gene_burden",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.769,
+    "juvenile myelomonocytic leukemia",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc",
+     "uniprot_literature"
+    ]
+   ],
+   [
+    0.756,
+    "Watson syndrome",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc",
+     "uniprot_literature"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "neurofibromatosis type 1"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "neurofibromatosis type 1"
+   ],
+   "genomics_england": [
+    0.986,
+    "neurofibromatosis type 1"
+   ],
+   "orphanet": [
+    0.608,
+    "neurofibromatosis-Noonan syndrome"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "neurofibromatosis type 1"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.95,
+    "neurofibromatosis type 1"
+   ],
+   "uniprot_variants": [
+    0.994,
+    "neurofibromatosis type 1"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "malignant peripheral nerve sheath tumor"
+   ],
+   "intogen": [
+    0.836,
+    "melanoma"
+   ],
+   "eva_somatic": [
+    0.898,
+    "neurofibromatosis type 1"
+   ]
+  },
+  "other_sources": [
+   "cancer_biomarkers",
+   "europepmc",
+   "gene_burden",
+   "gwas_credible_sets",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.435,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "NF2",
+  "ensembl": "ENSG00000186575",
+  "name": "NF2, moesin-ezrin-radixin like (MERLIN) tumor suppressor",
+  "n_assoc": 929,
+  "top": [
+   [
+    0.851,
+    "NF2-related schwannomatosis",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.68,
+    "schwannomatosis",
+    [
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "gene2phenotype",
+     "genomics_england",
+     "impc"
+    ]
+   ],
+   [
+    0.651,
+    "SMARCB1-related schwannomatosis",
+    [
+     "eva",
+     "eva_somatic",
+     "genomics_england"
+    ]
+   ],
+   [
+    0.628,
+    "familial meningioma",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc"
+    ]
+   ],
+   [
+    0.623,
+    "acoustic neuroma",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "NF2-related schwannomatosis"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "schwannomatosis"
+   ],
+   "genomics_england": [
+    0.955,
+    "NF2-related schwannomatosis"
+   ],
+   "orphanet": [
+    0.608,
+    "NF2-related schwannomatosis"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "NF2-related schwannomatosis"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.948,
+    "NF2-related schwannomatosis"
+   ],
+   "uniprot_variants": [
+    0.963,
+    "NF2-related schwannomatosis"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "pleural mesothelioma"
+   ],
+   "intogen": [
+    0.855,
+    "pleural mesothelioma"
+   ],
+   "eva_somatic": [
+    0.684,
+    "schwannomatosis"
+   ]
+  },
+  "other_sources": [
+   "cancer_biomarkers",
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "impc"
+  ],
+  "loeuf": 0.172,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "NFE2L2",
+  "ensembl": "ENSG00000116044",
+  "name": "NFE2 like bZIP transcription factor 2",
+  "n_assoc": 2262,
+  "top": [
+   [
+    0.766,
+    "immunodeficiency, developmental delay, and hypohomocysteinemia",
+    [
+     "clingen",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.602,
+    "hepatocellular carcinoma",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "intogen"
+    ]
+   ],
+   [
+    0.587,
+    "squamous cell lung carcinoma",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva",
+     "intogen"
+    ]
+   ],
+   [
+    0.547,
+    "Friedreich ataxia",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.511,
+    "head and neck squamous cell carcinoma",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "intogen"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.006,
+    "immunodeficiency, developmental delay, and hypohomocysteinemia"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "immunodeficiency, developmental delay, and hypohomocysteinemia"
+   ],
+   "genomics_england": [
+    0.865,
+    "immunodeficiency, developmental delay, and hypohomocysteinemia"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "immunodeficiency, developmental delay, and hypohomocysteinemia"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.818,
+    "immunodeficiency, developmental delay, and hypohomocysteinemia"
+   ],
+   "uniprot_variants": [
+    0.89,
+    "immunodeficiency, developmental delay, and hypohomocysteinemia"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "squamous cell lung carcinoma"
+   ],
+   "intogen": [
+    0.854,
+    "hepatocellular carcinoma"
+   ],
+   "eva_somatic": [
+    0.426,
+    "lung cancer"
+   ]
+  },
+  "other_sources": [
+   "clinical_precedence",
+   "crispr",
+   "crispr_screen",
+   "europepmc",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.585,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "NRAS",
+  "ensembl": "ENSG00000213281",
+  "name": "NRAS proto-oncogene, GTPase",
+  "n_assoc": 1096,
+  "top": [
+   [
+    0.828,
+    "Noonan syndrome",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "orphanet",
+     "reactome"
+    ]
+   ],
+   [
+    0.807,
+    "Noonan syndrome 6",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.707,
+    "large congenital melanocytic nevus",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.7,
+    "nevus, epidermal",
+    [
+     "cancer_gene_census",
+     "eva",
+     "eva_somatic",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.699,
+    "acute myeloid leukemia",
+    [
+     "cancer_biomarkers",
+     "cancer_gene_census",
+     "crispr",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "intogen"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "Noonan syndrome"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "Noonan syndrome"
+   ],
+   "genomics_england": [
+    0.955,
+    "Noonan syndrome"
+   ],
+   "orphanet": [
+    0.608,
+    "Noonan syndrome"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "Noonan syndrome 6"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.922,
+    "RASopathy"
+   ],
+   "uniprot_variants": [
+    0.827,
+    "nevus"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "large congenital melanocytic nevus"
+   ],
+   "intogen": [
+    0.896,
+    "melanoma"
+   ],
+   "eva_somatic": [
+    0.784,
+    "large congenital melanocytic nevus"
+   ]
+  },
+  "other_sources": [
+   "cancer_biomarkers",
+   "clinical_precedence",
+   "crispr",
+   "europepmc",
+   "expression_atlas",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.556,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "NUDT5",
+  "ensembl": "ENSG00000165609",
+  "name": "nudix hydrolase 5",
+  "n_assoc": 541,
+  "top": [
+   [
+    0.513,
+    "neurodegenerative disease",
+    [
+     "crispr_screen"
+    ]
+   ],
+   [
+    0.332,
+    "type 2 diabetes mellitus",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.324,
+    "coronary artery disorder",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.315,
+    "gout",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.315,
+    "diabetic neuropathy",
+    [
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {},
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.886,
+  "lof_bin6": 2
+ },
+ {
+  "gene": "PAX8",
+  "ensembl": "ENSG00000125618",
+  "name": "paired box 8",
+  "n_assoc": 2919,
+  "top": [
+   [
+    0.716,
+    "hypothyroidism, congenital, nongoitrous, 2",
+    [
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc"
+    ]
+   ],
+   [
+    0.601,
+    "congenital hypothyroidism",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc"
+    ]
+   ],
+   [
+    0.537,
+    "hypothyroidism",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.505,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.504,
+    "testicular hydrocele",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "gene2phenotype": [
+    0.608,
+    "hypothyroidism, congenital, nongoitrous, 2"
+   ],
+   "genomics_england": [
+    0.865,
+    "hypothyroidism, congenital, nongoitrous, 2"
+   ],
+   "orphanet": [
+    0.608,
+    "thyroid hypoplasia"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.89,
+    "hypothyroidism, congenital, nongoitrous, 2"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "thyroid gland papillary carcinoma"
+   ]
+  },
+  "other_sources": [
+   "crispr",
+   "crispr_screen",
+   "europepmc",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.441,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "PELP1",
+  "ensembl": "ENSG00000141456",
+  "name": "proline, glutamate and leucine rich protein 1",
+  "n_assoc": 111,
+  "top": [
+   [
+    0.113,
+    "neoplasm",
+    [
+     "europepmc"
+    ]
+   ],
+   [
+    0.111,
+    "Global developmental delay",
+    [
+     "eva"
+    ]
+   ],
+   [
+    0.11,
+    "breast cancer",
+    [
+     "europepmc"
+    ]
+   ],
+   [
+    0.106,
+    "triple-negative breast carcinoma",
+    [
+     "europepmc"
+    ]
+   ],
+   [
+    0.101,
+    "breast carcinoma",
+    [
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0.182,
+    "Global developmental delay"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "europepmc"
+  ],
+  "loeuf": 0.45,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "PEX10",
+  "ensembl": "ENSG00000157911",
+  "name": "peroxisomal biogenesis factor 10",
+  "n_assoc": 237,
+  "top": [
+   [
+    0.832,
+    "Zellweger spectrum disorders",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature"
+    ]
+   ],
+   [
+    0.808,
+    "peroxisome biogenesis disorder 6B",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.791,
+    "peroxisome biogenesis disorder",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.783,
+    "peroxisome biogenesis disorder 6A (Zellweger)",
+    [
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "uniprot_literature"
+    ]
+   ],
+   [
+    0.688,
+    "peroxisome biogenesis disorder, complementation group 7",
+    [
+     "eva",
+     "genomics_england"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "peroxisome biogenesis disorder"
+   ],
+   "gene2phenotype": [
+    0.76,
+    "Zellweger spectrum disorders"
+   ],
+   "genomics_england": [
+    0.978,
+    "Zellweger spectrum disorders"
+   ],
+   "orphanet": [
+    0.827,
+    "Zellweger spectrum disorders"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "Zellweger spectrum disorders"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.936,
+    "peroxisome biogenesis disorder"
+   ],
+   "uniprot_variants": [
+    0.89,
+    "peroxisome biogenesis disorder 6B"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "europepmc",
+   "gene_burden",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 1.13,
+  "lof_bin6": 4
+ },
+ {
+  "gene": "PEX6",
+  "ensembl": "ENSG00000124587",
+  "name": "peroxisomal biogenesis factor 6",
+  "n_assoc": 614,
+  "top": [
+   [
+    0.862,
+    "Zellweger spectrum disorders",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.836,
+    "peroxisome biogenesis disorder 4A (Zellweger)",
+    [
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.823,
+    "peroxisome biogenesis disorder",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.809,
+    "peroxisome biogenesis disorder 4B",
+    [
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature"
+    ]
+   ],
+   [
+    0.611,
+    "peroxisome biogenesis disorder due to PEX6 defect",
+    [
+     "gene2phenotype",
+     "genomics_england"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "peroxisome biogenesis disorder"
+   ],
+   "gene2phenotype": [
+    0.76,
+    "Zellweger spectrum disorders"
+   ],
+   "genomics_england": [
+    0.983,
+    "Zellweger spectrum disorders"
+   ],
+   "orphanet": [
+    0.827,
+    "Zellweger spectrum disorders"
+   ],
+   "uniprot_literature": [
+    0.76,
+    "Zellweger spectrum disorders"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.948,
+    "peroxisome biogenesis disorder"
+   ],
+   "uniprot_variants": [
+    0.929,
+    "peroxisome biogenesis disorder"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "impc"
+  ],
+  "loeuf": 0.805,
+  "lof_bin6": 2
+ },
+ {
+  "gene": "PIK3CA",
+  "ensembl": "ENSG00000121879",
+  "name": "phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit alpha",
+  "n_assoc": 1745,
+  "top": [
+   [
+    0.849,
+    "megalencephaly-capillary malformation-polymicrogyria syndrome",
+    [
+     "clinical_precedence",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.795,
+    "CLOVES syndrome",
+    [
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.77,
+    "PIK3CA-related overgrowth spectrum",
+    [
+     "clinical_precedence",
+     "europepmc",
+     "eva",
+     "eva_somatic",
+     "genomics_england"
+    ]
+   ],
+   [
+    0.754,
+    "breast cancer",
+    [
+     "clinical_precedence",
+     "europepmc",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.754,
+    "Cowden syndrome 5",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.006,
+    "hereditary breast carcinoma"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "overgrowth syndrome and/or cerebral malformations due to abnormalities in MTOR pathway genes"
+   ],
+   "genomics_england": [
+    0.951,
+    "megalencephaly-capillary malformation-polymicrogyria syndrome"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "megalencephaly-capillary malformation-polymicrogyria syndrome"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.931,
+    "megalencephaly-capillary malformation-polymicrogyria syndrome"
+   ],
+   "uniprot_variants": [
+    0.97,
+    "megalencephaly-capillary malformation-polymicrogyria syndrome"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "seborrheic keratosis"
+   ],
+   "intogen": [
+    0.951,
+    "breast adenocarcinoma"
+   ],
+   "eva_somatic": [
+    0.936,
+    "pik3ca related overgrowth spectrum"
+   ]
+  },
+  "other_sources": [
+   "cancer_biomarkers",
+   "clinical_precedence",
+   "crispr",
+   "europepmc",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.269,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "PMAIP1",
+  "ensembl": "ENSG00000141682",
+  "name": "phorbol-12-myristate-13-acetate-induced protein 1",
+  "n_assoc": 365,
+  "top": [
+   [
+    0.527,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.357,
+    "Abnormality of the skeletal system",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.307,
+    "B-cell chronic lymphocytic leukemia",
+    [
+     "europepmc",
+     "expression_atlas",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.27,
+    "diabetes mellitus",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.268,
+    "type 2 diabetes mellitus",
+    [
+     "europepmc",
+     "expression_atlas",
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {},
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets"
+  ],
+  "loeuf": 2.115,
+  "lof_bin6": 5
+ },
+ {
+  "gene": "POLR1C",
+  "ensembl": "ENSG00000171453",
+  "name": "RNA polymerase I and III subunit C",
+  "n_assoc": 430,
+  "top": [
+   [
+    0.748,
+    "POLR-related leukodystrophy",
+    [
+     "europepmc",
+     "genomics_england",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.74,
+    "leukodystrophy, hypomyelinating, 11",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england"
+    ]
+   ],
+   [
+    0.721,
+    "Treacher Collins syndrome 3",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc"
+    ]
+   ],
+   [
+    0.693,
+    "Treacher-Collins syndrome",
+    [
+     "clingen",
+     "europepmc",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.607,
+    "hypomyelination-hypogonadotropic hypogonadism-hypodontia syndrome",
+    [
+     "europepmc",
+     "genomics_england",
+     "orphanet"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "POLR1C-related disorder"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "leukodystrophy, hypomyelinating, 11"
+   ],
+   "genomics_england": [
+    0.919,
+    "Treacher Collins syndrome 3"
+   ],
+   "orphanet": [
+    0.608,
+    "Treacher-Collins syndrome"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "POLR-related leukodystrophy"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.937,
+    "leukodystrophy, hypomyelinating, 11"
+   ],
+   "uniprot_variants": [
+    0.951,
+    "POLR-related leukodystrophy"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "europepmc",
+   "gene_burden",
+   "impc"
+  ],
+  "loeuf": 1.419,
+  "lof_bin6": 5
+ },
+ {
+  "gene": "PSMA6",
+  "ensembl": "ENSG00000100902",
+  "name": "proteasome 20S subunit alpha 6",
+  "n_assoc": 805,
+  "top": [
+   [
+    0.606,
+    "plasma cell myeloma",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.542,
+    "mantle cell lymphoma",
+    [
+     "clinical_precedence"
+    ]
+   ],
+   [
+    0.526,
+    "neoplasm",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.476,
+    "HIV infectious disease",
+    [
+     "clinical_precedence",
+     "reactome"
+    ]
+   ],
+   [
+    0.473,
+    "amyloidosis",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0,
+    "diffuse large B-cell lymphoma"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "clinical_precedence",
+   "europepmc",
+   "gwas_credible_sets",
+   "reactome"
+  ],
+  "loeuf": null,
+  "lof_bin6": null
+ },
+ {
+  "gene": "RNH1",
+  "ensembl": "ENSG00000023191",
+  "name": "ribonuclease/angiogenin inhibitor 1",
+  "n_assoc": 115,
+  "top": [
+   [
+    0.327,
+    "encephalitis, acute, infection-induced, susceptibility to, 12",
+    [
+     "eva",
+     "gene2phenotype"
+    ]
+   ],
+   [
+    0.25,
+    "hypothyroidism",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.185,
+    "Encephalopathy",
+    [
+     "gene2phenotype"
+    ]
+   ],
+   [
+    0.129,
+    "psoriasis",
+    [
+     "expression_atlas",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.082,
+    "cancer",
+    [
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "gene2phenotype": [
+    0.304,
+    "encephalitis, acute, infection-induced, susceptibility to, 12"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.463,
+    "encephalitis, acute, infection-induced, susceptibility to, 12"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 1.08,
+  "lof_bin6": 3
+ },
+ {
+  "gene": "RPS20",
+  "ensembl": "ENSG00000008988",
+  "name": "ribosomal protein S20",
+  "n_assoc": 300,
+  "top": [
+   [
+    0.556,
+    "Diamond-Blackfan anemia",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc",
+     "orphanet"
+    ]
+   ],
+   [
+    0.503,
+    "Duchenne muscular dystrophy",
+    [
+     "clinical_precedence"
+    ]
+   ],
+   [
+    0.462,
+    "Orthomyxoviridae infectious disease",
+    [
+     "europepmc",
+     "reactome"
+    ]
+   ],
+   [
+    0.4,
+    "familial colorectal cancer type X",
+    [
+     "europepmc",
+     "eva",
+     "orphanet"
+    ]
+   ],
+   [
+    0.388,
+    "cystic fibrosis",
+    [
+     "clinical_precedence"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "genomics_england": [
+    0.304,
+    "Diamond-Blackfan anemia"
+   ],
+   "orphanet": [
+    0.608,
+    "Diamond-Blackfan anemia"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.722,
+    "Diamond-Blackfan anemia"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "clinical_precedence",
+   "crispr_screen",
+   "europepmc",
+   "gwas_credible_sets",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.508,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "SF3B1",
+  "ensembl": "ENSG00000115524",
+  "name": "splicing factor 3b subunit 1",
+  "n_assoc": 627,
+  "top": [
+   [
+    0.73,
+    "B-cell chronic lymphocytic leukemia",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "gene_burden",
+     "intogen"
+    ]
+   ],
+   [
+    0.638,
+    "myelodysplastic syndrome",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva",
+     "gene_burden"
+    ]
+   ],
+   [
+    0.562,
+    "lymphoid leukemia",
+    [
+     "europepmc",
+     "gene_burden"
+    ]
+   ],
+   [
+    0.543,
+    "myeloproliferative disorder",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "gene_burden"
+    ]
+   ],
+   [
+    0.535,
+    "breast adenocarcinoma",
+    [
+     "europepmc",
+     "intogen"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0.616,
+    "myelodysplastic syndrome"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "B-cell chronic lymphocytic leukemia"
+   ],
+   "intogen": [
+    0.879,
+    "breast adenocarcinoma"
+   ],
+   "eva_somatic": [
+    0.547,
+    "chronic myeloid leukemia"
+   ]
+  },
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gene_burden",
+   "gwas_credible_sets",
+   "impc",
+   "reactome"
+  ],
+  "loeuf": 0.126,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "SLC25A28",
+  "ensembl": "ENSG00000155287",
+  "name": "solute carrier family 25 member 28",
+  "n_assoc": 499,
+  "top": [
+   [
+    0.17,
+    "colorectal cancer",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.15,
+    "diverticular disease",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.1,
+    "retinitis pigmentosa",
+    [
+     "impc"
+    ]
+   ],
+   [
+    0.099,
+    "posterior polymorphous corneal dystrophy",
+    [
+     "impc"
+    ]
+   ],
+   [
+    0.097,
+    "Fuchs' endothelial dystrophy",
+    [
+     "impc"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {},
+  "somatic": {},
+  "other_sources": [
+   "europepmc",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.532,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "SNRPD1",
+  "ensembl": "ENSG00000167088",
+  "name": "small nuclear ribonucleoprotein D1 polypeptide",
+  "n_assoc": 91,
+  "top": [
+   [
+    0.483,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.37,
+    "dengue disease",
+    [
+     "reactome"
+    ]
+   ],
+   [
+    0.116,
+    "liver disorder",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.097,
+    "breast cancer",
+    [
+     "europepmc"
+    ]
+   ],
+   [
+    0.097,
+    "breast carcinoma",
+    [
+     "europepmc"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {},
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "reactome"
+  ],
+  "loeuf": 0.329,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "SOX10",
+  "ensembl": "ENSG00000100146",
+  "name": "SRY-box transcription factor 10",
+  "n_assoc": 1554,
+  "top": [
+   [
+    0.809,
+    "PCWH syndrome",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.797,
+    "Waardenburg syndrome type 2E",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.761,
+    "Waardenburg syndrome type 4C",
+    [
+     "clingen",
+     "europepmc",
+     "eva",
+     "genomics_england"
+    ]
+   ],
+   [
+    0.747,
+    "Waardenburg syndrome",
+    [
+     "europepmc",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc"
+    ]
+   ],
+   [
+    0.717,
+    "Waardenburg-Shah syndrome",
+    [
+     "clingen",
+     "europepmc",
+     "genomics_england",
+     "impc",
+     "orphanet"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "Waardenburg syndrome type 4C"
+   ],
+   "gene2phenotype": [
+    0.608,
+    "PCWH syndrome"
+   ],
+   "genomics_england": [
+    0.955,
+    "Waardenburg syndrome type 4C"
+   ],
+   "orphanet": [
+    0.608,
+    "PCWH syndrome"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "PCWH syndrome"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.917,
+    "PCWH syndrome"
+   ],
+   "uniprot_variants": [
+    0.827,
+    "Waardenburg syndrome type 2E"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "impc"
+  ],
+  "loeuf": 0.222,
+  "lof_bin6": 0
+ },
+ {
+  "gene": "STEAP3",
+  "ensembl": "ENSG00000115107",
+  "name": "STEAP3 metalloreductase",
+  "n_assoc": 477,
+  "top": [
+   [
+    0.495,
+    "severe congenital hypochromic anemia with ringed sideroblasts",
+    [
+     "clingen",
+     "eva",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "uniprot_literature"
+    ]
+   ],
+   [
+    0.295,
+    "ovarian neoplasm",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.286,
+    "autoimmune thyroid disease",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.258,
+    "ocular hypotension",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.242,
+    "trauma complication",
+    [
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.006,
+    "severe congenital hypochromic anemia with ringed sideroblasts"
+   ],
+   "genomics_england": [
+    0.304,
+    "severe congenital hypochromic anemia with ringed sideroblasts"
+   ],
+   "orphanet": [
+    0.608,
+    "severe congenital hypochromic anemia with ringed sideroblasts"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "severe congenital hypochromic anemia with ringed sideroblasts"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.265,
+    "severe congenital hypochromic anemia with ringed sideroblasts"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 1.328,
+  "lof_bin6": 4
+ },
+ {
+  "gene": "TFRC",
+  "ensembl": "ENSG00000072274",
+  "name": "transferrin receptor",
+  "n_assoc": 1105,
+  "top": [
+   [
+    0.623,
+    "TFRC-related combined immunodeficiency",
+    [
+     "clingen",
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "orphanet",
+     "uniprot_literature",
+     "uniprot_variants"
+    ]
+   ],
+   [
+    0.518,
+    "type 2 diabetes mellitus",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.49,
+    "mucopolysaccharidosis type 2",
+    [
+     "clinical_precedence",
+     "europepmc"
+    ]
+   ],
+   [
+    0.471,
+    "diabetes mellitus",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.343,
+    "diabetic retinopathy",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "clingen": [
+    0.608,
+    "TFRC-related combined immunodeficiency"
+   ],
+   "gene2phenotype": [
+    0.006,
+    "combined immunodeficiency"
+   ],
+   "genomics_england": [
+    0.608,
+    "TFRC-related combined immunodeficiency"
+   ],
+   "orphanet": [
+    0.608,
+    "TFRC-related combined immunodeficiency"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "TFRC-related combined immunodeficiency"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.726,
+    "TFRC-related combined immunodeficiency"
+   ],
+   "uniprot_variants": [
+    0.608,
+    "TFRC-related combined immunodeficiency"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.304,
+    "prostate adenocarcinoma"
+   ],
+   "intogen": [
+    0.283,
+    "prostate adenocarcinoma"
+   ]
+  },
+  "other_sources": [
+   "clinical_precedence",
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets"
+  ],
+  "loeuf": 0.541,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "TNFSF10",
+  "ensembl": "ENSG00000121858",
+  "name": "TNF superfamily member 10",
+  "n_assoc": 951,
+  "top": [
+   [
+    0.45,
+    "breast carcinoma",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.45,
+    "gout",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.446,
+    "triple-negative breast carcinoma",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.387,
+    "luminal A breast carcinoma",
+    [
+     "gwas_credible_sets"
+    ]
+   ],
+   [
+    0.367,
+    "cholelithiasis",
+    [
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {},
+  "variant": {
+   "eva": [
+    0,
+    "melanoma"
+   ]
+  },
+  "somatic": {},
+  "other_sources": [
+   "crispr",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets"
+  ],
+  "loeuf": 0.7,
+  "lof_bin6": 1
+ },
+ {
+  "gene": "YAP1",
+  "ensembl": "ENSG00000137693",
+  "name": "Yes1 associated transcriptional regulator",
+  "n_assoc": 1742,
+  "top": [
+   [
+    0.745,
+    "uveal coloboma-cleft lip and palate-intellectual disability",
+    [
+     "eva",
+     "gene2phenotype",
+     "genomics_england",
+     "impc",
+     "orphanet",
+     "uniprot_literature"
+    ]
+   ],
+   [
+    0.553,
+    "coloboma",
+    [
+     "europepmc",
+     "eva",
+     "genomics_england",
+     "impc"
+    ]
+   ],
+   [
+    0.544,
+    "neurodegenerative disease",
+    [
+     "crispr_screen",
+     "europepmc"
+    ]
+   ],
+   [
+    0.441,
+    "plasma cell myeloma",
+    [
+     "cancer_gene_census",
+     "europepmc",
+     "eva_somatic"
+    ]
+   ],
+   [
+    0.419,
+    "polycystic ovary syndrome",
+    [
+     "europepmc",
+     "gwas_credible_sets"
+    ]
+   ]
+  ],
+  "curated_germline": {
+   "gene2phenotype": [
+    0.608,
+    "uveal coloboma-cleft lip and palate-intellectual disability"
+   ],
+   "genomics_england": [
+    0.898,
+    "uveal coloboma-cleft lip and palate-intellectual disability"
+   ],
+   "orphanet": [
+    0.608,
+    "uveal coloboma-cleft lip and palate-intellectual disability"
+   ],
+   "uniprot_literature": [
+    0.608,
+    "uveal coloboma-cleft lip and palate-intellectual disability"
+   ]
+  },
+  "variant": {
+   "eva": [
+    0.777,
+    "uveal coloboma-cleft lip and palate-intellectual disability"
+   ]
+  },
+  "somatic": {
+   "cancer_gene_census": [
+    0.608,
+    "plasma cell myeloma"
+   ],
+   "eva_somatic": [
+    0.426,
+    "plasma cell myeloma"
+   ]
+  },
+  "other_sources": [
+   "crispr",
+   "crispr_screen",
+   "europepmc",
+   "expression_atlas",
+   "gwas_credible_sets",
+   "impc"
+  ],
+  "loeuf": 0.185,
+  "lof_bin6": 0
+ }
+]

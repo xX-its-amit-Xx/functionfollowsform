@@ -1,0 +1,23 @@
+{
+ "id": "nf2-missense-crl4-dcaf1-lats",
+ "title": "NF2 (Merlin) missense mutants fail to enter the nucleus or bind DCAF1, and lose control of YAP",
+ "system": "Human cells, patient-derived Merlin missense mutants (L46R, L64P, L141P, A211D, E270G), Hippo pathway readouts",
+ "gene": "NF2",
+ "variant": "L46R, L64P, L141P, A211D (fail to accumulate in nucleus); E270G (enters nucleus, does not bind DCAF1)",
+ "observation": "In the full text read here, a panel of patient-derived Merlin missense mutants that cannot combine with the ubiquitin ligase CRL4-DCAF1 (because they stay out of the nucleus or cannot bind DCAF1) all showed a severely reduced ability to inhibit YAP activation and cell proliferation. Paper conclusion: Merlin loss drives tumours by freeing CRL4-DCAF1 to inactivate the Lats1/2 kinases in the nucleus.",
+ "expected": "A missense change in a tumour suppressor could act through destabilisation; here two distinct routes (mislocalisation vs. lost partner binding) give the same loss of function.",
+ "explanation_status": "explained",
+ "mechanism_class": "mislocalisation / loss of partner binding (separation of a nuclear function from a membrane one)",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "medium",
+ "caveats": "Only the passages on missense mutants were extracted from the full text (PART); the paper's own caveat is that the membrane-vs-nucleus model of Merlin is debated.",
+ "source": {
+  "id": "25026211",
+  "title": "Merlin/NF2 loss-driven tumorigenesis linked to CRL4(DCAF1)-mediated inhibition of the hippo pathway kinases Lats1 and 2 in the nucleus",
+  "url": "https://doi.org/10.1016/j.ccr.2014.05.001",
+  "read": "PART",
+  "doi_or_pmid": "10.1016/j.ccr.2014.05.001 / PMID 25026211 / PMC4126592"
+ },
+ "logged_by": "u14",
+ "date": "2026-12-01"
+}

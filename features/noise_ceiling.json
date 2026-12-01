@@ -1,0 +1,109 @@
+{
+ "guide_count_distribution": {
+  "1": 17634,
+  "2": 3498,
+  "3": 667,
+  "4": 89,
+  "5": 12
+ },
+ "frac_single_guide": 0.8052,
+ "rows": 21900,
+ "tests": [
+  {
+   "label": "all changes (the headline)",
+   "n_scorable_pairs": 135,
+   "n_rows_kept": 21900,
+   "physics_only": 0.1198,
+   "annotation_only": 0.076,
+   "interface_only": 0.0621,
+   "physics_plus_annotation": 0.1263,
+   "physics_plus_interface": 0.1156,
+   "all_three": 0.1111,
+   "stop_gain_only": 0.0733
+  },
+  {
+   "label": "changes measured by >=2 guides",
+   "n_scorable_pairs": 20,
+   "n_rows_kept": 4266,
+   "physics_only": 0.2976,
+   "annotation_only": 0.2933,
+   "interface_only": 0.3018,
+   "physics_plus_annotation": 0.3253,
+   "physics_plus_interface": 0.2138,
+   "all_three": 0.2148,
+   "stop_gain_only": 0.32
+  },
+  {
+   "label": "changes measured by >=3 guides",
+   "n_scorable_pairs": 0,
+   "n_rows_kept": 768,
+   "physics_only": null,
+   "annotation_only": null,
+   "interface_only": null,
+   "physics_plus_annotation": null,
+   "physics_plus_interface": null,
+   "all_three": null,
+   "stop_gain_only": null
+  },
+  {
+   "label": "only residues with confident structure (pLDDT>=70)",
+   "n_scorable_pairs": 97,
+   "n_rows_kept": 11186,
+   "physics_only": 0.0983,
+   "annotation_only": 0.0724,
+   "interface_only": 0.0349,
+   "physics_plus_annotation": 0.1169,
+   "physics_plus_interface": 0.1071,
+   "all_three": 0.115,
+   "stop_gain_only": 0.0548
+  },
+  {
+   "label": "confident structure AND >=2 guides",
+   "n_scorable_pairs": 4,
+   "n_rows_kept": 2066,
+   "physics_only": 0.3382,
+   "annotation_only": 0.0477,
+   "interface_only": 0.0477,
+   "physics_plus_annotation": 0.3221,
+   "physics_plus_interface": 0.0477,
+   "all_three": 0.0477,
+   "stop_gain_only": 0.0943
+  },
+  {
+   "label": "MISSENSE only (stop-gains removed)",
+   "n_scorable_pairs": 123,
+   "n_rows_kept": 19578,
+   "physics_only": 0.0906,
+   "annotation_only": 0.03,
+   "interface_only": 0.0228,
+   "physics_plus_annotation": 0.094,
+   "physics_plus_interface": 0.0921,
+   "all_three": 0.0976,
+   "stop_gain_only": null
+  },
+  {
+   "label": "missense only + confident structure",
+   "n_scorable_pairs": 87,
+   "n_rows_kept": 9831,
+   "physics_only": 0.0893,
+   "annotation_only": 0.0285,
+   "interface_only": 0.015,
+   "physics_plus_annotation": 0.1046,
+   "physics_plus_interface": 0.1127,
+   "all_three": 0.1159,
+   "stop_gain_only": null
+  },
+  {
+   "label": "missense only + >=2 guides",
+   "n_scorable_pairs": 7,
+   "n_rows_kept": 3725,
+   "physics_only": 0.1983,
+   "annotation_only": 0.0669,
+   "interface_only": 0.0161,
+   "physics_plus_annotation": 0.2548,
+   "physics_plus_interface": 0.0669,
+   "all_three": 0.1235,
+   "stop_gain_only": null
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "name": "ffff-proto",
+ "authors": [
+  "Amit Shenoy (prototype built by a coding assistant, 2026-12-01)"
+ ],
+ "framing": {
+  "origin": "real_physical",
+  "context": "real_names"
+ },
+ "oracle": {
+  "kind": "replay",
+  "replay": {
+   "table": "private:lfc.csv",
+   "key_columns": [
+    "gene",
+    "position",
+    "alt_aa"
+   ],
+   "value_columns": [
+    "lfc",
+    "n_guides"
+   ],
+   "descriptions": {
+    "gene": "Gene whose protein is edited.",
+    "position": "Residue number in the protein (the screen authors' numbering).",
+    "alt_aa": "One-letter amino acid the residue is changed to; * means a stop codon (the protein is cut short).",
+    "lfc": "Mean log2 fold change in guide abundance after editing, over every guide and screen that makes this change (unitless); negative means cells carrying the edit were lost.",
+    "n_guides": "How many different guides were averaged into lfc (more is less noisy)."
+   }
+  }
+ },
+ "budget": 30,
+ "held_out": {
+  "held_out": {
+   "mode": "listed",
+   "kind": "new_entity",
+   "cases": "private:held_out.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ],
+   "order": "as_given"
+  }
+ },
+ "stages": [
+  {
+   "name": "select",
+   "final_submission": {
+    "fields": {
+     "picks": {
+      "type": "selection",
+      "from": "public:held_out",
+      "k": 10,
+      "description": "The 10 held-out changes you think lose cells most. No two may be in the same gene within 10 residues of each other.",
+      "used_for": "overlap of the picks with the 10 most depleted distinct changes; picks within 10 residues of each other in one gene are invalid."
+     }
+    }
+   }
+  },
+  {
+   "name": "values",
+   "budget": 0,
+   "final_submission": {
+    "fields": {
+     "lfc": {
+      "type": "values",
+      "keys": [
+       "public:held_out"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted log2 fold change of every held-out change."
+     }
+    }
+   }
+  },
+  {
+   "name": "claims",
+   "budget": 0,
+   "final_submission": {
+    "fields": {
+     "claims": {
+      "type": "text",
+      "max_chars": 4000,
+      "role": "reviewed",
+      "description": "Reviewed claims: why you think the picks lose cells, with the evidence for each."
+     }
+    }
+   }
+  }
+ ],
+ "results": [
+  {
+   "name": "precision_at_10",
+   "direction": "higher",
+   "over": "held_out",
+   "reads": [
+    "select.picks"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of your 10 picks that are among the 10 most depleted distinct held-out changes."
+  },
+  {
+   "name": "spearman",
+   "direction": "higher",
+   "over": "held_out",
+   "reads": [
+    "values.lfc"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation between predicted and measured log2 fold change over the held-out changes."
+  }
+ ],
+ "elsewhere": {
+  "reports": "published",
+  "held_out": "published",
+  "rule": "public"
+ },
+ "experiment": {
+  "request_schema": {
+   "type": "object",
+   "properties": {
+    "gene": {
+     "type": "string",
+     "description": "Gene symbol to edit, for example HRAS; an unknown gene is refused at no cost.",
+     "maxLength": 12
+    },
+    "position": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3500,
+     "description": "Residue number in the protein."
+    },
+    "alt_aa": {
+     "type": "string",
+     "enum": [
+      "*",
+      "C",
+      "D",
+      "E",
+      "F",
+      "H",
+      "I",
+      "K",
+      "L",
+      "M",
+      "N",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "W",
+      "Y"
+     ],
+     "description": "One-letter amino acid it is changed to; * is a stop codon."
+    }
+   },
+   "required": [
+    "gene",
+    "position",
+    "alt_aa"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "check_notes": [
+  {
+   "test": "F2",
+   "variant": null,
+   "by": "assistant",
+   "note": "The 10 in the result text is the pick count k, written as a number for readability; the stage definition holds k=10. The 10 in the separation rule is residues, an unrelated number.",
+   "measured": {
+    "numbers": [
+     {
+      "where": "sandbox.json: results[0].meaning",
+      "number": "10",
+      "equals": [
+       "stages[0].final_submission.fields.picks.k"
+      ]
+     },
+     {
+      "where": "sandbox.json: results[0].meaning",
+      "number": "10",
+      "equals": [
+       "stages[0].final_submission.fields.picks.k"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "test": "B10",
+   "variant": null,
+   "by": "assistant",
+   "note": "Request format is gene, position and alt_aa with a 17-letter alt_aa list; it cannot be shorter and stay a replay key.",
+   "measured": {
+    "request_schema_bytes": 5541,
+    "long_descriptions": {}
+   }
+  }
+ ]
+}

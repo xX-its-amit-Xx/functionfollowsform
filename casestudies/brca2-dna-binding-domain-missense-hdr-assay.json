@@ -1,0 +1,85 @@
+{
+ "id": "brca2-dna-binding-domain-missense-hdr-assay",
+ "gene": "BRCA2",
+ "variant": "252 missense changes in the DNA-binding domain (residues 2481-3186). Five of them are also in our screen: D2723N, L2753F, D3073N, D3095N, R2502C.",
+ "title": "BRCA2 DNA-binding domain: a calibrated repair assay that agrees with our screen 5 times out of 5, and proves the substitution matters more than the position (full text)",
+ "system": "BRCA2-deficient V-C8 hamster cells carrying a DR-GFP homology-directed-repair reporter, transfected with full-length FLAG-tagged human BRCA2 cDNA carrying each variant; read out by flow cytometry; plus clinical classification data from a diagnostic laboratory (Ambry Genetics) on 186 of the variants, and a ClinVar survey of 987 DNA-binding-domain missense variants",
+ "observation": "Of 252 missense changes assayed, 90 were non-functional and 162 functional. Different substitutions at the SAME residue often behave oppositely: L3180P is non-functional while L3180R is normal; the same split occurs at G2508, A2603, R2625, I2627 and N3124. Position 2723 is the opposite case - Asp to Asn, His, Tyr, Ala, Gly and Val ALL break it, so a negative charge is required there. Applying the assay reclassified 86% (132 of 154) of variants of uncertain significance, affecting results already reported to 1,900 tested people.",
+ "expected": "A per-residue conservation or 'this residue is pathogenic' rule would be expected to settle these variants. It does not: 53% of them scored inconclusive by the in-silico meta-predictor BayesDel, and the inconclusive calls were spread evenly across functional and non-functional, i.e. no better than uninformative on this set.",
+ "explanation_status": "explained",
+ "evidence_tier": "T2",
+ "mechanism_class": "loss of homology-directed DNA repair function (assay-defined, not resolved to a molecular route)",
+ "difficulty_proposed": "medium",
+ "overlap": 3,
+ "overlap_lines": [
+  "T2 the homology-directed repair assay itself, calibrated against 20 known pathogenic and 46 known benign variants, odds of pathogenicity 46.0 (32.0 when restricted to 10 pathogenic and 32 benign standards not used to set the thresholds)",
+  "T2 complete concordance with three independent studies of mouse embryonic stem cell survival rescue, and 48 of 49 agreement with multifactorial clinical likelihood models",
+  "T1 our own base-editing screen: 5 of the assayed residues are in our data, and all 5 agree in direction (my computation, below)"
+ ],
+ "source": {
+  "id": "33609447",
+  "title": "Strong functional data for pathogenicity or neutrality classify BRCA2 DNA-binding-domain variants of uncertain significance (Hu C et al., Am J Hum Genet 2021)",
+  "url": "https://doi.org/10.1016/j.ajhg.2021.02.005",
+  "read": "FULL"
+ },
+ "chain": [
+  {
+   "step": "1. What BRCA2 does, and therefore what a broken BRCA2 looks like in an assay.",
+   "what_happens": "When both strands of DNA are cut, the safe repair route is homology-directed repair: the cell finds the matching sequence on the sister chromosome and copies it back. The protein that does the copying is RAD51, which must be loaded onto the exposed single-stranded DNA end. BRCA2 is the loader: its DNA-binding domain grips single-stranded DNA and hands RAD51 onto it. No loading, no homology-directed repair; the cell falls back on error-prone routes and accumulates the chromosome damage that drives breast, ovarian, pancreatic and prostate cancer.",
+   "evidence": "Background in the paper; the assay's validity argument states the V-C8 line reproduces human BRCA2 deficiency including chromosomal instability, abnormal centrosomes, reduced nuclear RAD51 localisation, and sensitivity to DNA cross-linkers.",
+   "tier": "T3",
+   "quote": "the V-C8 brca2 deficient cell line is a physiologically relevant model system because it recapitulates many features that are consistent with human BRCA2 deficiency, including chromosomal instability, abnormal centrosomes, reduced nuclear localization of RAD51, and sensitivity to DNA cross-linking agents [Results]"
+  },
+  {
+   "step": "2. The assay turns repair into a countable green cell.",
+   "what_happens": "DR-GFP is a reporter built from two broken copies of the green fluorescent protein gene. A nuclease (I-SceI) cuts one of them. Only if the cell repairs the cut by copying the other copy does an intact GFP gene appear, and the cell turns green. So the percentage of green cells IS the repair rate, counted one cell at a time by flow cytometry. Each variant's score is rescaled onto a fixed ruler: 1 is the known-pathogenic D2723H control, 5 is wild-type BRCA2.",
+   "evidence": "Method as described; duplicate experiments on at least two independently derived clones per variant; protein level checked by immunoblot so that a low score cannot be a protein-expression artefact; Bayesian regression to put a 95% confidence interval on every score.",
+   "tier": "T2",
+   "quote": "Fold increases in GFP+ cells, which are equivalent to HDR-fold changes, were normalized and rescaled to a 1:5 ratio derived from the p.Asp2723His (c.8167G>C) pathogenic variant control and the benign wild-type BRCA2 control. [Material and methods]",
+   "note": "This is the design feature that makes the assay usable as ground truth: a stated threshold (upper 95% confidence interval below 1.66 = non-functional; lower 95% confidence interval above 2.25 = functional) and a deliberate inconclusive band between them, rather than a single cut applied to a point estimate."
+  },
+  {
+   "step": "3. It is calibrated, which is what separates a usable truth from a plausible one.",
+   "what_happens": "The assay was run against 20 variants already known to be pathogenic and 46 already known to be benign, classified WITHOUT any functional data, so the standards are not circular. From how well it separated them, the odds of pathogenicity come out at 46.0; restricted to the 42 standards that were not used to pick the thresholds in the first place, 32.0. Both clear the ClinGen bar of 18.7 for counting as strong evidence in either direction. Sensitivity was previously estimated at 100% (95% confidence interval 79-100%) and specificity 100% (93-100%).",
+   "evidence": "As stated; the sensitivity and specificity figures are cited to the authors' own earlier paper (ref 9), which we did not open.",
+   "tier": "T2",
+   "quote": "On the basis of 20 pathogenic and 46 benign standards, the oddspath was calculated as 46.0, and when restricting to 10 pathogenic and 32 benign standards not used for the original identification of HDR thresholds, the oddspath was estimated at 32.0. [Results]",
+   "note": "The wide lower bound on sensitivity (79%) is the honest limit: 20 pathogenic standards is a small calibration set."
+  },
+  {
+   "step": "4. The central result for our design: the same residue, two substitutions, opposite answers.",
+   "what_happens": "This is Amit's D-014 point measured rather than argued. At residue 3180, leucine to proline breaks repair and leucine to arginine does not. Proline is the one amino acid whose side chain loops back and bonds to its own backbone nitrogen, so it cannot donate the hydrogen bond that holds an alpha-helix together and it puts a kink in the chain: it breaks folds. Arginine is long and charged but leaves the backbone free, and here it is tolerated. The same split appears at G2508, A2603, R2625, I2627 and N3124. The opposite pattern holds at 2723, where six different substitutions all break it - the authors conclude a negative charge is required at that position, which is a statement about the chemistry, not the location.",
+   "evidence": "Direct assay results on each substitution, with confidence intervals.",
+   "tier": "T2",
+   "quote": "variants that change residue 2723 from Asp to Asn, His, Tyr, Ala, Gly, and Val also consistently resulted in loss of function, suggesting that a negatively charged amino acid is required at this position. In contrast, differential effects on function were observed for two alterations in residue Leu3180, where a Pro substitution resulted in loss of function but an Arg substitution resulted in a functional protein [Results]"
+  },
+  {
+   "step": "5. The authors draw the design conclusion themselves: you may not infer one substitution from another at the same residue.",
+   "what_happens": "The ACMG/AMP classification framework has a rule, PM5, that counts it as evidence if a different pathogenic change is already known at the same residue. The authors say outright that their data forbid applying it blindly. For our sandbox this is the direct justification for keying held-out cases on (gene, position, substitution) rather than on position: a box that scores position-level answers would score a prediction that this paper shows can be wrong half the time.",
+   "evidence": "The authors' own statement, and the residues listed above as its basis.",
+   "tier": "T2",
+   "quote": "suggesting that the PM5 rule, dealing with a missense variant occurring at the same amino acid as another pathogenic missense variant, cannot be applied in an uninformed manner [Results]"
+  },
+  {
+   "step": "6. Where the domain is NOT sensitive, which is as informative as where it is.",
+   "what_happens": "Non-functional variants were spread through the Helical, OB1 and OB3 subdomains, but only 7 fell in the OB2 region (residues 2804-3054) and NONE of the 23 tested in the tower domain (2838-2962) broke repair. OB folds are oligonucleotide-binding barrels; the tower is a protruding helix-turn-helix thought to contact double-stranded DNA. So within one domain of one protein there is a stretch that tolerates missense change almost completely. A model that treats 'inside the functional domain' as the feature will be wrong across that stretch.",
+   "evidence": "Spatial distribution of the 90 non-functional variants (Figure 1).",
+   "tier": "T2",
+   "quote": "However, only seven variants in OB2 region (residues 2804\u20133054) and none of the 23 variants in the OB2-associated tower domain of BRCA2 (residues 2838\u20132962) had non-functional HDR effects (Figure 1). [Results]",
+   "note": "Measure stated: none of 23 TESTED variants in the tower, not none possible. The variants were chosen partly for high in-silico scores, so the tower result is a negative on a biased sample."
+  },
+  {
+   "step": "7. Our screen agrees with it at every point where the two overlap - five changes, both directions.",
+   "what_happens": "My own computation from the curated screen table. Four screened changes sit at residues this assay calls non-functional, and all four are depleted past our fatal threshold (D-017: LFC below -0.855, the 5th percentile of non-targeting controls). One screened change, R2502C, is named in the paper as functional and benign in ClinVar, and it is NOT depleted past threshold. One of the five, D2723N, is the EXACT same substitution in both datasets.",
+   "evidence": "From C:\\Temp\\ffff\\curated\\guide_lfc.csv, mean log fold change over all rows carrying that edit, all five cell lines, both editors. Non-targeting control mean +0.013, standard deviation 0.421, n=4,024 (BRCA2 files). D2723N, exact substitution match, HDR 0.89 (upper 95% CI 1.04), clinically likely pathogenic: screen mean LFC -1.130, n=6 -> fatal. L2753F (HDR non-functional at L2753P): -1.145, n=6 -> fatal. D3073N (HDR non-functional at D3073G and D3073Y): -1.828, n=6 -> fatal, the strongest of the five. D3095N (HDR non-functional at D3095E and D3095G, both pathogenic): -0.970, n=12 -> fatal. R2502C, named functional and benign: -0.412, n=6 -> NOT fatal. BRCA2 stop-gains confirm the gene is essential in these lines: HAP1 -1.564 (n=32), OVCAR8 -1.108, MELJUSO -1.082, A375 -0.738, HA1E -0.689.",
+   "tier": "T1",
+   "quote": "The sensitivity and specificity of the HDR assay for pathogenic missense variants in the DBD of BRCA2 has previously been estimated at 100% (sensitivity, 95% CI: 79%\u2212100%; specificity, 95% CI: 93%\u2212100%) [Material and methods]",
+   "note": "5 of 5 in direction, including 1 exact substitution match and 1 true negative. n=5 is far too small to call this a validation - with 5 coin flips you get 5 heads once in 32 tries - but it is two-sided, which is the part the house rule demands, and it is the first cross-assay agreement this project has found at the (position, substitution) level."
+  }
+ ],
+ "overlap_screen": "Measured by me from C:\\Temp\\ffff\\curated\\guide_lfc.csv. BRCA2 is covered at 218 distinct protein positions overall. Inside the DNA-binding domain (2481-3186) our screen holds 51 distinct changes at 51 distinct positions - that is, exactly one substitution per covered position in that domain, so our data CANNOT by itself demonstrate the same-residue-different-substitution effect this paper shows; it can only be tested against an outside dataset. Of the 27 residues the paper's Table 1 reports as non-functional, 4 are in our screen (2723, 2753, 3073, 3095) and 1 named-functional residue is (2502). Matching key: gene symbol plus position plus reference and alternate amino acid; the reference amino acid agreed with the paper's own numbering at all 5, both using RefSeq NP_000050.2 / UniProt-equivalent numbering, so no offset correction was needed.",
+ "caveats": "(a) DIFFERENT CELL SYSTEM, which D-016 says must be stated: the assay is transfected human cDNA in a BRCA2-deficient Chinese hamster line (V-C8), not an endogenous edit in HAP1, MELJUSO, OVCAR8, A375 or HA1E. Our screen measures whether cells carrying the edit survive; the assay measures whether a transfected copy can repair a reporter cut. They agree here, but they are not the same measurement, and the comparison is a hypothesis, not interchangeable ground truth. (b) n=5 overlap. Not a validation. (c) Variant selection was biased: variants predicted to have splicing effects were deliberately excluded, and the uncertain variants were picked for high in-silico scores (BRCA-ML above 0.551), so the set is enriched for likely-damaging and the 'none in the tower domain' negative rests on that biased sample. (d) The assay cannot see splicing effects at all, so a benign call from it is only a benign call about the protein. This is the same trap as our own brca1-splice-region-synonymous case, where the real mechanism was RNA, not protein. (e) Sensitivity and specificity figures are cited to the authors' earlier paper (ref 9), NOT-OPENED by us; Table S1, which holds the 162 functional variants and their scores, is supplementary and NOT-OPENED, so the functional side of my comparison rests on the 10 variants the main text names, of which only R2502C is in our screen. (f) Two variants the assay called functional (V2908G, V2969M) were non-functional in a PARP-inhibitor sensitivity assay, and the authors read that as the drug assay needing calibration - a reminder that 'orthogonal assay disagrees' does not say which one is wrong.",
+ "next_experiment": "Get Table S1 (the per-variant HDR scores for all 252 variants, including the 162 functional ones) from the journal's supplementary material; that would raise the overlap from 5 to however many of our 51 DNA-binding-domain changes it covers, and would turn this from an anecdote into a measurable second ground truth for BRCA2 with a calibrated odds of pathogenicity. If it can be obtained, it is a stronger candidate for the second ground truth than ClinVar, because it is quantitative, calibrated, two-sided, and keyed to the exact substitution. Report to the orchestrator for the D-006 / D-008 ground-truth decision.",
+ "logged_by": "ffff-cases",
+ "date": "2026-12-01"
+}

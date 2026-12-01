@@ -1,0 +1,136 @@
+{
+ "id": "kras-g12c-gold-end-to-end-chain",
+ "title": "KRAS G12C: hydrolysis-defective switch, covalent drug lock, and the cells that die without it (end-to-end chain, 4 evidence lines)",
+ "system": "Human KRAS-G12C lung cancer lines (H358, H23, H1792, Calu-1); purified K-Ras(G12C) protein; patient tumour reports",
+ "gene": "KRAS",
+ "variant": "G12C (inside the 47-gene box)",
+ "observation": "Cells carrying KRAS G12C depend on that one mutant protein; blocking it with a cysteine-reactive drug kills or arrests them while cells without G12C survive.",
+ "explanation_status": "explained",
+ "evidence_tier": "T3",
+ "mechanism_class": "gain-of-function oncogene dependence (impaired GTP hydrolysis; mutant-specific covalent lock)",
+ "difficulty_proposed": "easy",
+ "overlap": 4,
+ "overlap_lines": [
+  "T1 saturation mutagenesis in H358 (Feng 2022)",
+  "T1 base-editing screen in H23 (Coelho 2024)",
+  "T2 viability/apoptosis/Ras-RAF co-IP/siRNA dependence in cell lines (Ostrem 2013)",
+  "T3 crystal structures + nucleotide-affinity/exchange assays on purified protein (Ostrem 2013)"
+ ],
+ "source": {
+  "id": "ostrem2013",
+  "title": "K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions",
+  "url": "https://doi.org/10.1038/nature12796",
+  "read": "FULL"
+ },
+ "chain": [
+  {
+   "step": "1. Wild-type RAS is an on/off switch: it holds GTP (on) and a GTPase-activating protein (GAP) speeds hydrolysis of GTP to GDP (off).",
+   "what_happens": "A small GTP-binding protein sits at the inner cell membrane. Bound to GTP it grips effector proteins such as RAF (which starts the MAP-kinase growth signal); a GAP helper pokes a water molecule into the right place so the terminal phosphate of GTP is cut off, flipping it to the inactive GDP form.",
+   "evidence": "Background statement in the paper that oncogenic mutations impair GTP hydrolysis (cited there to earlier work, not tested in this paper).",
+   "tier": "T3",
+   "source": {
+    "id": "ostrem2013",
+    "title": "K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions",
+    "url": "https://doi.org/10.1038/nature12796",
+    "read": "FULL"
+   },
+   "quote": "Oncogenic mutations result in functional activation of Ras family proteins by impairing GTP hydrolysis.  With diminished regulation by GTPase activity, the nucleotide state of Ras becomes more dependent on relative nucleotide affinity and concentration. This gives GTP an advantage over GDP and increases the proportion of active GTP-bound Ras. [Abstract]",
+   "note": "read=FULL for the paper, but this specific step is the authors citing refs 5-7; the hydrolysis assay itself was NOT opened by us."
+  },
+  {
+   "step": "2. The G12C change (glycine to cysteine at residue 12) sits next to the nucleotide pocket and the switch regions that contact effectors.",
+   "what_happens": "Glycine is the smallest residue, so position 12 leaves room for the GAP's catalytic machinery; cysteine has a bulkier, reactive sulphur side chain at that spot, which (per the cited literature) blocks efficient GAP-catalysed hydrolysis so RAS stays GTP-loaded and keeps signalling.",
+   "evidence": "Crystal structure of K-Ras(G12C)-GDP at 1.29 A showing Cys 12 beside switch-II; mutant locks signalling on.",
+   "tier": "T3",
+   "source": {
+    "id": "ostrem2013",
+    "title": "K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions",
+    "url": "https://doi.org/10.1038/nature12796",
+    "read": "FULL"
+   },
+   "quote": "Notably, the mutant Cys 12 sits in close proximity to both the nucleotide pocket and the switch regions involved in effector interactions (Fig. 1a). [Results, para 1]"
+  },
+  {
+   "step": "3. Cys 12 is a chemical handle: a drug can form a covalent bond to it, and so binds the mutant and not wild-type K-Ras.",
+   "what_happens": "Cysteine's thiol (-SH) is nucleophilic and reacts with acrylamide or vinyl-sulphonamide groups on the drug, forming an irreversible sulphur-carbon bond. Wild-type has glycine there, so there is nothing to react with.",
+   "evidence": "Intact-protein mass spectrometry: compounds modify G12C but not WT K-Ras; optimized electrophiles show no WT modification; co-crystal structures (PDB 4LUC etc.).",
+   "tier": "T3",
+   "source": {
+    "id": "ostrem2013",
+    "title": "K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions",
+    "url": "https://doi.org/10.1038/nature12796",
+    "read": "FULL"
+   },
+   "quote": "Optimized electrophiles show no detectable modification of wild-type K-Ras (Extended Data Fig. 3d). [Results, para 3]"
+  },
+  {
+   "step": "4. Bound drug opens a hidden pocket under switch-II and pulls GTP-binding residues away, so K-Ras prefers GDP and cannot hold effectors.",
+   "what_happens": "Switch-II (a flexible loop) moves aside to make the 'switch-II pocket'; Gly 60 and Thr 35, which normally clamp the gamma-phosphate of GTP, are displaced, and the magnesium ion needed for tight nucleotide binding is lost. K-Ras then favours GDP, SOS cannot reload it with GTP, and RAF stops binding.",
+   "evidence": "Nucleotide-affinity assay: relative GTP affinity 0.6 +/- 0.2 without drug vs 3.9 +/- 0.6 (cpd 8) and 3.5 +/- 0.8 (cpd 12) with drug; SOS exchange blocked; Ras-RAF co-immunoprecipitation reduced in H1792 and H358 cells.",
+   "tier": "T3",
+   "source": {
+    "id": "ostrem2013",
+    "title": "K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions",
+    "url": "https://doi.org/10.1038/nature12796",
+    "read": "FULL"
+   },
+   "quote": "In the absence of inhibitor, K-Ras(G12C) shows a slight preference for GTP (relative affinity 0.6 +/- 0.2) ... However, in the presence of either 8 or 12, GTP affinity is significantly decreased relative to GDP (relative affinity 3.9 +/- 0.6 (8) and 3.5 +/- 0.8 (12), P = 0.004, t-test) [Results, para 8]"
+  },
+  {
+   "step": "5. Cells carrying G12C die or stop growing when this output is cut, because they depend on K-Ras.",
+   "what_happens": "Without RAF-MAPK signalling the cell loses the growth/survival signal and activates apoptosis (programmed cell death).",
+   "evidence": "Treated G12C lines (H1792, H358, H23, Calu-1) had lower viability and more apoptosis than non-G12C lines (H1437, H1299, A549); H1792 is highly K-Ras-dependent by KRAS siRNA; an inactive analogue (cpd 17) had no effect. Feng 2022: H358 IC90 for sotorasib 130 nM, adagrasib 285 nM.",
+   "tier": "T2",
+   "source": {
+    "id": "ostrem2013",
+    "title": "K-Ras(G12C) inhibitors allosterically control GTP affinity and effector interactions",
+    "url": "https://doi.org/10.1038/nature12796",
+    "read": "FULL"
+   },
+   "quote": "the group of cell lines containing G12C mutations (H1792, H358, H23 and Calu-1) showed decreased viability (Fig. 4g and Extended Data Fig. 5; P = 0.005, t-test) and increased apoptosis (Fig. 4h; P <0.001, t-test) relative to the group lacking this mutation (H1437, H1299 and A549) after treatment with 12. [Results, para 10]"
+  },
+  {
+   "step": "6. Independent screen 1 (saturation mutagenesis in H358 cells) reads out the same drug-binding site and switch-region residues.",
+   "what_happens": "Every possible single-residue change on the G12C background was introduced (>3,570 missense) and the cells were grown with drug; variants that survive sit at the drug contact surface (e.g. H95, Y96, R68), while changes in switch residues (V14, G15, S17, Y32, D33, M67) made cells MORE sensitive, consistent with step 4's switch-region mechanism.",
+   "evidence": "Z-score of log2 fold change per variant, drug vs DMSO.",
+   "tier": "T1",
+   "source": {
+    "id": "feng2022",
+    "title": "A saturation mutagenesis screen uncovers resistant and sensitizing secondary KRAS mutations to clinical KRAS-G12C inhibitors (Feng S et al., PNAS 2022, PMID 35471904)",
+    "url": "https://doi.org/10.1073/pnas.2120512119",
+    "read": "FULL"
+   },
+   "quote": "Surprisingly, we also discovered a subgroup of KRASG12C variants at residues V14, G15, S17, Y32, D33, and M67 that were depleted in the KRASG12C inhibitor-treated groups compared to the DMSO control, suggesting that they may sensitize H358 cells to inhibition. [Results and Discussion]"
+  },
+  {
+   "step": "7. Independent screen 2 (base editing in H23 cells) finds the same resistance residues and shows the cells are rescued by reactivating the pathway downstream.",
+   "what_happens": "Base editors (which change one DNA letter without cutting) installed point variants genome-wide in KRAS-G12C H23 cells; resistance came from drug-pocket variants (KRAS R68G, D69G) and from activating MEK1/MEK2 variants, i.e. the cells must keep the K-Ras-to-MEK-to-ERK signal alive to survive.",
+   "evidence": "Base-editing screen z-scores in sotorasib/adagrasib arms vs plasmid library.",
+   "tier": "T1",
+   "source": {
+    "id": "coelho2024",
+    "title": "Base editing screens define the genetic landscape of cancer drug resistance mechanisms (Coelho MA et al., Nat Genet 2024, PMID 39424923)",
+    "url": "https://doi.org/10.1038/s41588-024-01948-8",
+    "read": "FULL"
+   },
+   "quote": "KRAS variants proximal to the drug binding pocket (for example, R68G and D69G), gave cross-resistance to sotorasib and adagrasib, consistent with clinical findings. ... Many of these activating variants in downstream kinases MEK1 (gene MAP2K1 - Y130H, F129S) and MEK2 (gene MAP2K2 Y134H and Q60R, K61R/E) conferred resistance to both inhibitors. [Results, 'Driver variants conferring drug resistance']"
+  },
+  {
+   "step": "8. Patients' tumours show the same resistance variants.",
+   "what_happens": "Residues found in the lab screen (C12F/W/V, G13D, R68S, H95D/R, Y96C/D) have been reported in patients who relapsed on the drug, which shows the lab chain is the real in-patient chain.",
+   "evidence": "Feng cites patient reports and checks the Foundation Medicine (FMI) tumour database for co-occurring KRAS variants; this is patient tumour genetics, NOT ClinVar or gnomAD constraint for G12C itself.",
+   "tier": "T1",
+   "source": {
+    "id": "feng2022",
+    "title": "A saturation mutagenesis screen uncovers resistant and sensitizing secondary KRAS mutations to clinical KRAS-G12C inhibitors (Feng S et al., PNAS 2022, PMID 35471904)",
+    "url": "https://doi.org/10.1073/pnas.2120512119",
+    "read": "FULL"
+   },
+   "quote": "is consistent with multiple on-target mutations in KRAS including C12W/F/V, G13D, R68S, H95D/R, and Y96C/D that have been reported in patients who had acquired resistance to the KRASG12C inhibitor [Results and Discussion]"
+  }
+ ],
+ "caveats": "(a) The 'kill' is drug-mediated dependence, not a lethal edit: G12C is oncogenic and cells become addicted; the screens measure drug resistance, not loss of fitness of G12C itself. (b) Step 1/2 (impaired GTP hydrolysis by Cys 12) is the authors citing earlier work; the hydrolysis assay on G12C was not opened. (c) Human genetics line is partial: patient resistance reports and FMI co-occurrence (via Feng), but ClinVar/gnomAD for KRAS G12C was not opened; 'gnomAD/UK Biobank' in Feng concerns germline secondary variants. (d) Ostrem used early tool compounds (EC50 0.32 uM in H1792), not the clinical drugs; clinical-drug evidence is from the two screens. (e) Hunter 2015 (KRAS mutant biochemistry) and Hallin 2022 (MRTX1133) had no open full text and were NOT used.",
+ "next_experiment": "Open Hunter 2015 Mol Cancer Res for intrinsic/GAP hydrolysis rates of G12C vs WT (PMID 26037647, no PMC full text found); pull ClinVar/COSMIC counts for G12C.",
+ "logged_by": "u18-gold-gof",
+ "date": "2026-12-01"
+}

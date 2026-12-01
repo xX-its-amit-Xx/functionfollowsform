@@ -1,0 +1,2782 @@
+{
+ "unit": "u15-conditions",
+ "depth1": "Nothing readable labels the 282 Hanna screens as viability vs drug: file names carry only gene, editor (BE3 x235, BE4 x47), library ('panlethal') and cell line, so every screen is marked condition 'unknown'.",
+ "depth2": "I read the Zenodo README, the BE3D repo, a BE3D run config and the PubMed abstract. The file names split into 47 genes x 6 (five BE3 cell lines plus A375 BE4), with identical tokens for every gene, and no drug, day, dropout or '+' tokens. The abstract confirms BH3-mimetic and PARP-inhibitor screens and stressor screens exist in the paper, but no source I opened says which files they are, and the Cell/preprint full text was inaccessible. The mapping needs the paper's supplementary screen table; this is a negative result from the measures named (file-name tokens, README, config, abstract), not proof that all are viability screens.",
+ "sources": [
+  {
+   "id": "zen-readme",
+   "title": "Zenodo record 24689108 README.md and description API JSON",
+   "authors": "Myung Y et al.",
+   "year": 2026,
+   "doi_or_pmid": "zenodo 24689108",
+   "url": "https://zenodo.org/records/24689108",
+   "read": "FULL"
+  },
+  {
+   "id": "doench-zip",
+   "title": "results_Doench.zip (central directory + BRCA1.yaml only, via HTTP range reads)",
+   "authors": "Myung Y et al.",
+   "year": 2026,
+   "doi_or_pmid": "zenodo 24689108",
+   "url": "https://zenodo.org/api/records/24689108/files/results_Doench.zip/content",
+   "read": "PART"
+  },
+  {
+   "id": "be3d",
+   "title": "broadinstitute/BE3D repository (shallow clone; README, examples/ listing, grep)",
+   "authors": "Broad Institute",
+   "year": 2026,
+   "doi_or_pmid": "n/a",
+   "url": "https://github.com/broadinstitute/BE3D",
+   "read": "PART"
+  },
+  {
+   "id": "pubmed",
+   "title": "Massively parallel assessment of human variants with base editor screens (abstract)",
+   "authors": "Hanna RE et al.",
+   "year": 2021,
+   "doi_or_pmid": "PMID 33606977; doi 10.1016/j.cell.2021.01.012",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33606977/",
+   "read": "ABSTRACT"
+  },
+  {
+   "id": "epmc",
+   "title": "Europe PMC records for the paper and its preprint (metadata only: not open access, not in PMC)",
+   "authors": "",
+   "year": 2021,
+   "doi_or_pmid": "PPR164028; 10.1101/2020.05.17.100818",
+   "url": "https://www.ebi.ac.uk/europepmc/",
+   "read": "SUMMARY"
+  },
+  {
+   "id": "cell",
+   "title": "Cell full text",
+   "authors": "",
+   "year": 2021,
+   "doi_or_pmid": "10.1016/j.cell.2021.01.012",
+   "url": "https://www.cell.com/cell/fulltext/S0092-8674(21)00012-X",
+   "read": "NOT-OPENED"
+  },
+  {
+   "id": "biorxiv",
+   "title": "bioRxiv preprint full text",
+   "authors": "",
+   "year": 2020,
+   "doi_or_pmid": "10.1101/2020.05.17.100818",
+   "url": "https://www.biorxiv.org/content/10.1101/2020.05.17.100818v1",
+   "read": "NOT-OPENED"
+  }
+ ],
+ "nodes": [
+  {
+   "claim": "The 282 file names contain exactly these distinct tokens: 'panlethal' x282, 'neg' x282, 'control' x282, 'be3' x235, 'be4' x47, A375 x94, HA1E x47, HAP1 x47, MELJUSO x47, OVCAR8 x47, plus 47 gene symbols x6 each. No drug name, 'Day', 'Dropout' or '+' token exists.",
+   "why": "Counted by splitting every file name on '_'. The 6 files per gene are 5 cell lines with BE3 plus A375 with BE4 (47 x 6 = 282). Every gene has the identical set, so file names cannot separate viability from drug screens.",
+   "source": "doench-zip",
+   "read": "FULL",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "The Zenodo README says the file names give gene, base editor, library and cell line, and nothing else; the columns are ID, Gene, Mutation_list, Mutation_type, Mutation_Category, sgRNA_score (= LFC, log fold change in guide abundance).",
+   "why": "A column or name with no condition field cannot encode one. 'Not stated' here is silence, not proof of viability-only.",
+   "source": "zen-readme",
+   "read": "FULL",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "The BE3D run configuration (BRCA1.yaml) lists the same 6 screens per gene and has no condition, drug or timepoint field; BE3D's repo README and examples hold no mention of Hanna screens' conditions.",
+   "why": "Config keys read: screens, database (val_col LFC), qa cases/controls. The BE3D repo grep for panlethal/viability/proliferation/drug names found only an image blob.",
+   "source": "doench-zip",
+   "read": "PART",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "The abstract says the paper did two kinds of work: screens with BH3 mimetics (BCL2L1/MCL1-related) and PARP inhibitors, and a ClinVar library screened 'in the presence of cellular stressors'; it does not say which dataset files are which.",
+   "why": "BH3 mimetics are drugs that block anti-death BCL2-family proteins; PARP inhibitors block a DNA-repair enzyme. The abstract names the conditions but not the files.",
+   "source": "pubmed",
+   "read": "ABSTRACT",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "Verdict: no read source labels any of the 282 screens as viability or drug/condition; the 'panlethal' token is a library name per the README, meaning is undocumented; all 282 stay 'unknown'.",
+   "why": "One missing label is not an absence of drug screens: the paper's own tables (Cell / preprint) were not opened (403 / bot check / not in Europe PMC), and those would hold it. Supplementary tables are the likely place.",
+   "source": "pubmed",
+   "read": "ABSTRACT",
+   "confidence": "med",
+   "children": []
+  }
+ ],
+ "terms": [
+  {
+   "term": "LFC",
+   "plain": "log fold change: how much a guide's count changed between start and end of the screen, on a log2 scale; negative means cells carrying it dropped out",
+   "connotation": "",
+   "context": "sgRNA_score column",
+   "source": "zen-readme",
+   "links": []
+  },
+  {
+   "term": "viability (proliferation) screen",
+   "plain": "a screen with no drug where guides that slow cell growth fall in abundance",
+   "connotation": "",
+   "context": "the label we want",
+   "source": "pubmed",
+   "links": []
+  },
+  {
+   "term": "BH3 mimetic",
+   "plain": "a drug that mimics the BH3 part of death-promoting proteins and jams anti-death BCL2-family proteins",
+   "connotation": "",
+   "context": "abstract",
+   "source": "pubmed",
+   "links": []
+  },
+  {
+   "term": "PARP inhibitor",
+   "plain": "a drug blocking the DNA-repair enzyme PARP; kills cells already poor at repair (e.g. BRCA-mutant)",
+   "connotation": "",
+   "context": "abstract",
+   "source": "pubmed",
+   "links": []
+  }
+ ],
+ "excerpts": [
+  {
+   "quote": "file names give gene, base editor (`be3`, `be4`), library and cell line.",
+   "where": "README.md, notes under Section 1",
+   "source": "zen-readme",
+   "read": "FULL",
+   "note": "the complete list of what a name encodes"
+  }
+ ],
+ "figure_data": [
+  {
+   "title": "Distinct file-name tokens in dataset 4",
+   "what_it_teaches": "Names carry no condition information",
+   "data": {
+    "source": "counted from 282 file names in the zip",
+    "panlethal": 282,
+    "neg": 282,
+    "control": 282,
+    "be3": 235,
+    "be4": 47,
+    "A375": 94,
+    "HA1E": 47,
+    "HAP1": 47,
+    "MELJUSO": 47,
+    "OVCAR8": 47,
+    "genes": 47,
+    "files_per_gene": 6
+   },
+   "interaction": "filter tokens"
+  }
+ ],
+ "unknowns": [
+  "Which screens are viability vs BH3-mimetic/PARP-inhibitor/stressor: needs paper supplementary tables (Cell full text 403, bioRxiv bot check, not in Europe PMC; not evaded).",
+  "Meaning of 'panlethal'.",
+  "Whether the 6 screens per gene include any drug arm."
+ ],
+ "generalises": "A dataset's labels live in its metadata; when files are repackaged, absence of a label in the file is silence, so trace to the paper's own table.",
+ "token_counts": {
+  "ARNT": 6,
+  "be3": 235,
+  "panlethal": 282,
+  "A375": 94,
+  "neg": 282,
+  "control": 282,
+  "HA1E": 47,
+  "HAP1": 47,
+  "MELJUSO": 47,
+  "OVCAR8": 47,
+  "be4": 47,
+  "BAK1": 6,
+  "BAX": 6,
+  "BCL2L1": 6,
+  "BCL2L2": 6,
+  "BRCA1": 6,
+  "BRCA2": 6,
+  "CD33": 6,
+  "CD81": 6,
+  "CUL3": 6,
+  "EEF2": 6,
+  "ELOF1": 6,
+  "ERBB2": 6,
+  "FAS": 6,
+  "FBXO42": 6,
+  "FOXA2": 6,
+  "HNRNPU": 6,
+  "HPRT1": 6,
+  "HRAS": 6,
+  "ICAM1": 6,
+  "KPNB1": 6,
+  "KRAS": 6,
+  "MCL1": 6,
+  "MED12": 6,
+  "NF1": 6,
+  "NF2": 6,
+  "NFE2L2": 6,
+  "NRAS": 6,
+  "NUDT5": 6,
+  "PAX8": 6,
+  "PELP1": 6,
+  "PEX10": 6,
+  "PEX6": 6,
+  "PIK3CA": 6,
+  "PMAIP1": 6,
+  "POLR1C": 6,
+  "PSMA6": 6,
+  "RNH1": 6,
+  "RPS20": 6,
+  "SF3B1": 6,
+  "SLC25A28": 6,
+  "SNRPD1": 6,
+  "SOX10": 6,
+  "STEAP3": 6,
+  "TFRC": 6,
+  "TNFSF10": 6,
+  "YAP1": 6
+ },
+ "screen_map": [
+  {
+   "screen": "ARNT_be3_panlethal_A375_neg_control.tsv",
+   "gene": "ARNT",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ARNT_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "ARNT",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ARNT_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "ARNT",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ARNT_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "ARNT",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ARNT_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "ARNT",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ARNT_be4_panlethal_A375_neg_control.tsv",
+   "gene": "ARNT",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAK1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "BAK1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAK1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "BAK1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAK1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "BAK1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAK1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "BAK1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAK1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "BAK1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAK1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "BAK1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAX_be3_panlethal_A375_neg_control.tsv",
+   "gene": "BAX",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAX_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "BAX",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAX_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "BAX",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAX_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "BAX",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAX_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "BAX",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BAX_be4_panlethal_A375_neg_control.tsv",
+   "gene": "BAX",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "BCL2L1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "BCL2L1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "BCL2L1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "BCL2L1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "BCL2L1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "BCL2L1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L2_be3_panlethal_A375_neg_control.tsv",
+   "gene": "BCL2L2",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L2_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "BCL2L2",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L2_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "BCL2L2",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L2_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "BCL2L2",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L2_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "BCL2L2",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BCL2L2_be4_panlethal_A375_neg_control.tsv",
+   "gene": "BCL2L2",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "BRCA1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "BRCA1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "BRCA1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "BRCA1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "BRCA1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "BRCA1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA2_be3_panlethal_A375_neg_control.tsv",
+   "gene": "BRCA2",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA2_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "BRCA2",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA2_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "BRCA2",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA2_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "BRCA2",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA2_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "BRCA2",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "BRCA2_be4_panlethal_A375_neg_control.tsv",
+   "gene": "BRCA2",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD33_be3_panlethal_A375_neg_control.tsv",
+   "gene": "CD33",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD33_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "CD33",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD33_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "CD33",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD33_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "CD33",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD33_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "CD33",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD33_be4_panlethal_A375_neg_control.tsv",
+   "gene": "CD33",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD81_be3_panlethal_A375_neg_control.tsv",
+   "gene": "CD81",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD81_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "CD81",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD81_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "CD81",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD81_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "CD81",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD81_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "CD81",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CD81_be4_panlethal_A375_neg_control.tsv",
+   "gene": "CD81",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CUL3_be3_panlethal_A375_neg_control.tsv",
+   "gene": "CUL3",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CUL3_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "CUL3",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CUL3_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "CUL3",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CUL3_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "CUL3",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CUL3_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "CUL3",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "CUL3_be4_panlethal_A375_neg_control.tsv",
+   "gene": "CUL3",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "EEF2_be3_panlethal_A375_neg_control.tsv",
+   "gene": "EEF2",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "EEF2_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "EEF2",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "EEF2_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "EEF2",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "EEF2_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "EEF2",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "EEF2_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "EEF2",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "EEF2_be4_panlethal_A375_neg_control.tsv",
+   "gene": "EEF2",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ELOF1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "ELOF1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ELOF1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "ELOF1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ELOF1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "ELOF1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ELOF1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "ELOF1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ELOF1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "ELOF1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ELOF1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "ELOF1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ERBB2_be3_panlethal_A375_neg_control.tsv",
+   "gene": "ERBB2",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ERBB2_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "ERBB2",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ERBB2_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "ERBB2",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ERBB2_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "ERBB2",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ERBB2_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "ERBB2",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ERBB2_be4_panlethal_A375_neg_control.tsv",
+   "gene": "ERBB2",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FAS_be3_panlethal_A375_neg_control.tsv",
+   "gene": "FAS",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FAS_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "FAS",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FAS_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "FAS",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FAS_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "FAS",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FAS_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "FAS",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FAS_be4_panlethal_A375_neg_control.tsv",
+   "gene": "FAS",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FBXO42_be3_panlethal_A375_neg_control.tsv",
+   "gene": "FBXO42",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FBXO42_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "FBXO42",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FBXO42_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "FBXO42",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FBXO42_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "FBXO42",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FBXO42_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "FBXO42",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FBXO42_be4_panlethal_A375_neg_control.tsv",
+   "gene": "FBXO42",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FOXA2_be3_panlethal_A375_neg_control.tsv",
+   "gene": "FOXA2",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FOXA2_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "FOXA2",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FOXA2_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "FOXA2",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FOXA2_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "FOXA2",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FOXA2_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "FOXA2",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "FOXA2_be4_panlethal_A375_neg_control.tsv",
+   "gene": "FOXA2",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HNRNPU_be3_panlethal_A375_neg_control.tsv",
+   "gene": "HNRNPU",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HNRNPU_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "HNRNPU",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HNRNPU_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "HNRNPU",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HNRNPU_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "HNRNPU",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HNRNPU_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "HNRNPU",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HNRNPU_be4_panlethal_A375_neg_control.tsv",
+   "gene": "HNRNPU",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HPRT1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "HPRT1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HPRT1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "HPRT1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HPRT1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "HPRT1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HPRT1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "HPRT1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HPRT1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "HPRT1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HPRT1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "HPRT1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HRAS_be3_panlethal_A375_neg_control.tsv",
+   "gene": "HRAS",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HRAS_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "HRAS",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HRAS_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "HRAS",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HRAS_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "HRAS",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HRAS_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "HRAS",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "HRAS_be4_panlethal_A375_neg_control.tsv",
+   "gene": "HRAS",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ICAM1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "ICAM1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ICAM1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "ICAM1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ICAM1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "ICAM1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ICAM1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "ICAM1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ICAM1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "ICAM1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "ICAM1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "ICAM1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KPNB1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "KPNB1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KPNB1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "KPNB1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KPNB1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "KPNB1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KPNB1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "KPNB1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KPNB1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "KPNB1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KPNB1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "KPNB1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KRAS_be3_panlethal_A375_neg_control.tsv",
+   "gene": "KRAS",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KRAS_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "KRAS",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KRAS_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "KRAS",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KRAS_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "KRAS",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KRAS_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "KRAS",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "KRAS_be4_panlethal_A375_neg_control.tsv",
+   "gene": "KRAS",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MCL1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "MCL1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MCL1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "MCL1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MCL1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "MCL1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MCL1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "MCL1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MCL1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "MCL1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MCL1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "MCL1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MED12_be3_panlethal_A375_neg_control.tsv",
+   "gene": "MED12",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MED12_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "MED12",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MED12_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "MED12",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MED12_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "MED12",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MED12_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "MED12",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "MED12_be4_panlethal_A375_neg_control.tsv",
+   "gene": "MED12",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "NF1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "NF1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "NF1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "NF1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "NF1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "NF1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF2_be3_panlethal_A375_neg_control.tsv",
+   "gene": "NF2",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF2_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "NF2",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF2_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "NF2",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF2_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "NF2",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF2_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "NF2",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NF2_be4_panlethal_A375_neg_control.tsv",
+   "gene": "NF2",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NFE2L2_be3_panlethal_A375_neg_control.tsv",
+   "gene": "NFE2L2",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NFE2L2_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "NFE2L2",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NFE2L2_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "NFE2L2",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NFE2L2_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "NFE2L2",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NFE2L2_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "NFE2L2",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NFE2L2_be4_panlethal_A375_neg_control.tsv",
+   "gene": "NFE2L2",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NRAS_be3_panlethal_A375_neg_control.tsv",
+   "gene": "NRAS",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NRAS_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "NRAS",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NRAS_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "NRAS",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NRAS_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "NRAS",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NRAS_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "NRAS",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NRAS_be4_panlethal_A375_neg_control.tsv",
+   "gene": "NRAS",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NUDT5_be3_panlethal_A375_neg_control.tsv",
+   "gene": "NUDT5",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NUDT5_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "NUDT5",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NUDT5_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "NUDT5",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NUDT5_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "NUDT5",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NUDT5_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "NUDT5",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "NUDT5_be4_panlethal_A375_neg_control.tsv",
+   "gene": "NUDT5",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PAX8_be3_panlethal_A375_neg_control.tsv",
+   "gene": "PAX8",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PAX8_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "PAX8",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PAX8_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "PAX8",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PAX8_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "PAX8",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PAX8_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "PAX8",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PAX8_be4_panlethal_A375_neg_control.tsv",
+   "gene": "PAX8",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PELP1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "PELP1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PELP1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "PELP1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PELP1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "PELP1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PELP1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "PELP1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PELP1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "PELP1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PELP1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "PELP1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX10_be3_panlethal_A375_neg_control.tsv",
+   "gene": "PEX10",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX10_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "PEX10",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX10_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "PEX10",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX10_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "PEX10",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX10_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "PEX10",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX10_be4_panlethal_A375_neg_control.tsv",
+   "gene": "PEX10",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX6_be3_panlethal_A375_neg_control.tsv",
+   "gene": "PEX6",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX6_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "PEX6",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX6_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "PEX6",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX6_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "PEX6",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX6_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "PEX6",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PEX6_be4_panlethal_A375_neg_control.tsv",
+   "gene": "PEX6",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PIK3CA_be3_panlethal_A375_neg_control.tsv",
+   "gene": "PIK3CA",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PIK3CA_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "PIK3CA",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PIK3CA_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "PIK3CA",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PIK3CA_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "PIK3CA",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PIK3CA_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "PIK3CA",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PIK3CA_be4_panlethal_A375_neg_control.tsv",
+   "gene": "PIK3CA",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PMAIP1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "PMAIP1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PMAIP1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "PMAIP1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PMAIP1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "PMAIP1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PMAIP1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "PMAIP1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PMAIP1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "PMAIP1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PMAIP1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "PMAIP1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "POLR1C_be3_panlethal_A375_neg_control.tsv",
+   "gene": "POLR1C",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "POLR1C_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "POLR1C",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "POLR1C_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "POLR1C",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "POLR1C_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "POLR1C",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "POLR1C_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "POLR1C",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "POLR1C_be4_panlethal_A375_neg_control.tsv",
+   "gene": "POLR1C",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PSMA6_be3_panlethal_A375_neg_control.tsv",
+   "gene": "PSMA6",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PSMA6_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "PSMA6",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PSMA6_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "PSMA6",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PSMA6_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "PSMA6",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PSMA6_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "PSMA6",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "PSMA6_be4_panlethal_A375_neg_control.tsv",
+   "gene": "PSMA6",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RNH1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "RNH1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RNH1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "RNH1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RNH1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "RNH1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RNH1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "RNH1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RNH1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "RNH1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RNH1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "RNH1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RPS20_be3_panlethal_A375_neg_control.tsv",
+   "gene": "RPS20",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RPS20_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "RPS20",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RPS20_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "RPS20",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RPS20_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "RPS20",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RPS20_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "RPS20",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "RPS20_be4_panlethal_A375_neg_control.tsv",
+   "gene": "RPS20",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SF3B1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "SF3B1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SF3B1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "SF3B1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SF3B1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "SF3B1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SF3B1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "SF3B1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SF3B1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "SF3B1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SF3B1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "SF3B1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SLC25A28_be3_panlethal_A375_neg_control.tsv",
+   "gene": "SLC25A28",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SLC25A28_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "SLC25A28",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SLC25A28_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "SLC25A28",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SLC25A28_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "SLC25A28",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SLC25A28_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "SLC25A28",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SLC25A28_be4_panlethal_A375_neg_control.tsv",
+   "gene": "SLC25A28",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SNRPD1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "SNRPD1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SNRPD1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "SNRPD1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SNRPD1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "SNRPD1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SNRPD1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "SNRPD1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SNRPD1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "SNRPD1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SNRPD1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "SNRPD1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SOX10_be3_panlethal_A375_neg_control.tsv",
+   "gene": "SOX10",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SOX10_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "SOX10",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SOX10_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "SOX10",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SOX10_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "SOX10",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SOX10_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "SOX10",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "SOX10_be4_panlethal_A375_neg_control.tsv",
+   "gene": "SOX10",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "STEAP3_be3_panlethal_A375_neg_control.tsv",
+   "gene": "STEAP3",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "STEAP3_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "STEAP3",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "STEAP3_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "STEAP3",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "STEAP3_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "STEAP3",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "STEAP3_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "STEAP3",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "STEAP3_be4_panlethal_A375_neg_control.tsv",
+   "gene": "STEAP3",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TFRC_be3_panlethal_A375_neg_control.tsv",
+   "gene": "TFRC",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TFRC_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "TFRC",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TFRC_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "TFRC",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TFRC_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "TFRC",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TFRC_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "TFRC",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TFRC_be4_panlethal_A375_neg_control.tsv",
+   "gene": "TFRC",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TNFSF10_be3_panlethal_A375_neg_control.tsv",
+   "gene": "TNFSF10",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TNFSF10_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "TNFSF10",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TNFSF10_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "TNFSF10",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TNFSF10_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "TNFSF10",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TNFSF10_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "TNFSF10",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "TNFSF10_be4_panlethal_A375_neg_control.tsv",
+   "gene": "TNFSF10",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "YAP1_be3_panlethal_A375_neg_control.tsv",
+   "gene": "YAP1",
+   "cell_line": "A375",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "YAP1_be3_panlethal_HA1E_neg_control.tsv",
+   "gene": "YAP1",
+   "cell_line": "HA1E",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "YAP1_be3_panlethal_HAP1_neg_control.tsv",
+   "gene": "YAP1",
+   "cell_line": "HAP1",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "YAP1_be3_panlethal_MELJUSO_neg_control.tsv",
+   "gene": "YAP1",
+   "cell_line": "MELJUSO",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "YAP1_be3_panlethal_OVCAR8_neg_control.tsv",
+   "gene": "YAP1",
+   "cell_line": "OVCAR8",
+   "base_editor": "BE3",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  },
+  {
+   "screen": "YAP1_be4_panlethal_A375_neg_control.tsv",
+   "gene": "YAP1",
+   "cell_line": "A375",
+   "base_editor": "BE4",
+   "condition": "unknown",
+   "evidence": "Cell line, editor and library name read from file name (Zenodo README: 'file names give gene, base editor, library and cell line'); no source read states viability vs drug/stress condition.",
+   "read_tag": "PART"
+  }
+ ]
+}

@@ -1,0 +1,750 @@
+{
+ "per_gene": {
+  "ARNT": {
+   "measured": 113,
+   "mapped": 113,
+   "cov": {
+    "Chain": 112,
+    "Region": 73,
+    "Compositional bias": 27,
+    "Alternative sequence": 3,
+    "Domain": 29,
+    "Mutagenesis": 1,
+    "Helix": 14,
+    "Beta strand": 9
+   },
+   "n_mutagenesis_feats": 7,
+   "n_natvar_feats": 4
+  },
+  "BAK1": {
+   "measured": 26,
+   "mapped": 26,
+   "cov": {
+    "Chain": 26,
+    "Region": 4,
+    "Helix": 15,
+    "Motif": 6,
+    "Alternative sequence": 17,
+    "Beta strand": 2,
+    "Transmembrane": 1
+   },
+   "n_mutagenesis_feats": 1,
+   "n_natvar_feats": 3
+  },
+  "BAX": {
+   "measured": 33,
+   "mapped": 33,
+   "cov": {
+    "Chain": 33,
+    "Alternative sequence": 83,
+    "Turn": 3,
+    "Beta strand": 2,
+    "Helix": 24,
+    "Motif": 10,
+    "Transmembrane": 8,
+    "Mutagenesis": 8
+   },
+   "n_mutagenesis_feats": 8,
+   "n_natvar_feats": 4
+  },
+  "BCL2L1": {
+   "measured": 35,
+   "mapped": 35,
+   "cov": {
+    "Chain": 35,
+    "Helix": 21,
+    "Motif": 12,
+    "Region": 8,
+    "Beta strand": 3,
+    "Site": 1,
+    "Mutagenesis": 6,
+    "Turn": 3,
+    "Alternative sequence": 16,
+    "Transmembrane": 4
+   },
+   "n_mutagenesis_feats": 13,
+   "n_natvar_feats": 0
+  },
+  "BCL2L2": {
+   "measured": 26,
+   "mapped": 26,
+   "cov": {
+    "Chain": 25,
+    "Motif": 10,
+    "Helix": 18,
+    "Turn": 3,
+    "Alternative sequence": 4
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 1
+  },
+  "BRCA1": {
+   "measured": 141,
+   "mapped": 140,
+   "cov": {
+    "Chain": 140,
+    "Zinc finger": 3,
+    "Helix": 12,
+    "Alternative sequence": 303,
+    "Natural variant": 101,
+    "Beta strand": 9,
+    "Region": 35,
+    "Compositional bias": 8,
+    "Modified residue": 5,
+    "Domain": 18,
+    "Mutagenesis": 1
+   },
+   "n_mutagenesis_feats": 27,
+   "n_natvar_feats": 170
+  },
+  "BRCA2": {
+   "measured": 187,
+   "mapped": 187,
+   "cov": {
+    "Chain": 187,
+    "Region": 136,
+    "Natural variant": 14,
+    "Helix": 2,
+    "Beta strand": 1,
+    "Repeat": 7,
+    "Modified residue": 2,
+    "Mutagenesis": 2,
+    "Compositional bias": 1
+   },
+   "n_mutagenesis_feats": 12,
+   "n_natvar_feats": 160
+  },
+  "CD33": {
+   "measured": 57,
+   "mapped": 57,
+   "cov": {
+    "Signal": 1,
+    "Alternative sequence": 31,
+    "Chain": 56,
+    "Topological domain": 54,
+    "Domain": 28,
+    "Beta strand": 12,
+    "Disulfide bond": 36,
+    "Helix": 5,
+    "Turn": 1,
+    "Binding site": 1,
+    "Transmembrane": 2,
+    "Natural variant": 3,
+    "Region": 19,
+    "Motif": 4
+   },
+   "n_mutagenesis_feats": 5,
+   "n_natvar_feats": 11
+  },
+  "CD81": {
+   "measured": 26,
+   "mapped": 26,
+   "cov": {
+    "Chain": 26,
+    "Topological domain": 20,
+    "Transmembrane": 6,
+    "Helix": 11,
+    "Mutagenesis": 2
+   },
+   "n_mutagenesis_feats": 14,
+   "n_natvar_feats": 0
+  },
+  "CUL3": {
+   "measured": 50,
+   "mapped": 50,
+   "cov": {
+    "Chain": 50,
+    "Region": 6,
+    "Modified residue": 1,
+    "Alternative sequence": 6,
+    "Helix": 14,
+    "Natural variant": 12,
+    "Compositional bias": 3,
+    "Domain": 1
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 8
+  },
+  "EEF2": {
+   "measured": 125,
+   "mapped": 125,
+   "cov": {
+    "Chain": 124,
+    "Helix": 40,
+    "Domain": 43,
+    "Beta strand": 53,
+    "Modified residue": 4,
+    "Turn": 5,
+    "Binding site": 2,
+    "Mutagenesis": 1
+   },
+   "n_mutagenesis_feats": 3,
+   "n_natvar_feats": 1
+  },
+  "ELOF1": {
+   "measured": 10,
+   "mapped": 10,
+   "cov": {
+    "Chain": 10,
+    "Mutagenesis": 2,
+    "Beta strand": 3,
+    "Turn": 1,
+    "Binding site": 1,
+    "Helix": 2
+   },
+   "n_mutagenesis_feats": 4,
+   "n_natvar_feats": 0
+  },
+  "ERBB2": {
+   "measured": 217,
+   "mapped": 217,
+   "cov": {
+    "Signal": 3,
+    "Alternative sequence": 319,
+    "Chain": 214,
+    "Topological domain": 212,
+    "Disulfide bond": 68,
+    "Helix": 50,
+    "Beta strand": 44,
+    "Turn": 5,
+    "Transmembrane": 2,
+    "Region": 52,
+    "Motif": 3,
+    "Domain": 40,
+    "Natural variant": 2,
+    "Modified residue": 1,
+    "Compositional bias": 3
+   },
+   "n_mutagenesis_feats": 5,
+   "n_natvar_feats": 13
+  },
+  "FAS": {
+   "measured": 24,
+   "mapped": 24,
+   "cov": {
+    "Signal": 1,
+    "Chain": 22,
+    "Topological domain": 18,
+    "Glycosylation": 1,
+    "Natural variant": 4,
+    "Repeat": 8,
+    "Disulfide bond": 8,
+    "Alternative sequence": 70,
+    "Beta strand": 2,
+    "Transmembrane": 4,
+    "Helix": 7,
+    "Domain": 4,
+    "Region": 6
+   },
+   "n_mutagenesis_feats": 8,
+   "n_natvar_feats": 36
+  },
+  "FBXO42": {
+   "measured": 124,
+   "mapped": 124,
+   "cov": {
+    "Chain": 124,
+    "Region": 45,
+    "Compositional bias": 16,
+    "Domain": 9,
+    "Helix": 6,
+    "Turn": 4,
+    "Repeat": 33,
+    "Beta strand": 19
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 1
+  },
+  "FOXA2": {
+   "measured": 74,
+   "mapped": 74,
+   "cov": {
+    "Chain": 74,
+    "Region": 52,
+    "Motif": 2,
+    "DNA binding": 11,
+    "Helix": 1,
+    "Beta strand": 3,
+    "Compositional bias": 10,
+    "Modified residue": 1
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 1
+  },
+  "HNRNPU": {
+   "measured": 87,
+   "mapped": 87,
+   "cov": {
+    "Chain": 87,
+    "Domain": 18,
+    "Region": 64,
+    "Modified residue": 4,
+    "Compositional bias": 23,
+    "Natural variant": 61
+   },
+   "n_mutagenesis_feats": 4,
+   "n_natvar_feats": 3
+  },
+  "HPRT1": {
+   "measured": 21,
+   "mapped": 21,
+   "cov": {
+    "Chain": 21,
+    "Beta strand": 5,
+    "Natural variant": 9,
+    "Helix": 5,
+    "Turn": 3
+   },
+   "n_mutagenesis_feats": 1,
+   "n_natvar_feats": 73
+  },
+  "HRAS": {
+   "measured": 32,
+   "mapped": 32,
+   "cov": {
+    "Chain": 64,
+    "Modified residue": 1,
+    "Binding site": 3,
+    "Mutagenesis": 9,
+    "Helix": 7,
+    "Beta strand": 10,
+    "Motif": 2,
+    "Alternative sequence": 8,
+    "Region": 5
+   },
+   "n_mutagenesis_feats": 22,
+   "n_natvar_feats": 19
+  },
+  "ICAM1": {
+   "measured": 102,
+   "mapped": 102,
+   "cov": {
+    "Signal": 1,
+    "Chain": 101,
+    "Topological domain": 99,
+    "Beta strand": 59,
+    "Domain": 75,
+    "Disulfide bond": 66,
+    "Helix": 5,
+    "Motif": 1,
+    "Natural variant": 1,
+    "Turn": 1,
+    "Transmembrane": 2
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 8
+  },
+  "KPNB1": {
+   "measured": 80,
+   "mapped": 80,
+   "cov": {
+    "Chain": 80,
+    "Repeat": 71,
+    "Alternative sequence": 16,
+    "Helix": 55,
+    "Domain": 6,
+    "Region": 31,
+    "Beta strand": 4,
+    "Turn": 4
+   },
+   "n_mutagenesis_feats": 2,
+   "n_natvar_feats": 0
+  },
+  "KRAS": {
+   "measured": 7,
+   "mapped": 7,
+   "cov": {
+    "Chain": 14,
+    "Helix": 3,
+    "Beta strand": 2,
+    "Binding site": 1
+   },
+   "n_mutagenesis_feats": 8,
+   "n_natvar_feats": 35
+  },
+  "MCL1": {
+   "measured": 62,
+   "mapped": 62,
+   "cov": {
+    "Chain": 62,
+    "Region": 39,
+    "Compositional bias": 3,
+    "Motif": 8,
+    "Helix": 14,
+    "Modified residue": 2,
+    "Site": 1,
+    "Mutagenesis": 2,
+    "Beta strand": 1,
+    "Alternative sequence": 5
+   },
+   "n_mutagenesis_feats": 14,
+   "n_natvar_feats": 3
+  },
+  "MED12": {
+   "measured": 300,
+   "mapped": 300,
+   "cov": {
+    "Chain": 300,
+    "Region": 140,
+    "Natural variant": 397,
+    "Modified residue": 4,
+    "Compositional bias": 18
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 10
+  },
+  "NF1": {
+   "measured": 223,
+   "mapped": 223,
+   "cov": {
+    "Chain": 311,
+    "Helix": 114,
+    "Beta strand": 8,
+    "Alternative sequence": 469,
+    "Turn": 13,
+    "Natural variant": 8,
+    "Domain": 31,
+    "Site": 1,
+    "Region": 30,
+    "Mutagenesis": 1,
+    "Modified residue": 3,
+    "Motif": 1,
+    "Compositional bias": 7
+   },
+   "n_mutagenesis_feats": 5,
+   "n_natvar_feats": 111
+  },
+  "NF2": {
+   "measured": 59,
+   "mapped": 59,
+   "cov": {
+    "Chain": 59,
+    "Domain": 34,
+    "Beta strand": 7,
+    "Alternative sequence": 125,
+    "Helix": 17,
+    "Turn": 2,
+    "Natural variant": 4
+   },
+   "n_mutagenesis_feats": 3,
+   "n_natvar_feats": 29
+  },
+  "NFE2L2": {
+   "measured": 50,
+   "mapped": 50,
+   "cov": {
+    "Chain": 50,
+    "Alternative sequence": 1,
+    "Natural variant": 3,
+    "Region": 21,
+    "Compositional bias": 3,
+    "Beta strand": 1,
+    "Helix": 5,
+    "Domain": 1,
+    "Glycosylation": 1,
+    "Mutagenesis": 1
+   },
+   "n_mutagenesis_feats": 9,
+   "n_natvar_feats": 7
+  },
+  "NRAS": {
+   "measured": 18,
+   "mapped": 18,
+   "cov": {
+    "Chain": 18,
+    "Beta strand": 5,
+    "Motif": 3,
+    "Natural variant": 1,
+    "Helix": 4,
+    "Region": 2
+   },
+   "n_mutagenesis_feats": 4,
+   "n_natvar_feats": 9
+  },
+  "NUDT5": {
+   "measured": 16,
+   "mapped": 16,
+   "cov": {
+    "Chain": 16,
+    "Beta strand": 6,
+    "Domain": 11,
+    "Binding site": 6,
+    "Mutagenesis": 2,
+    "Motif": 3,
+    "Helix": 4
+   },
+   "n_mutagenesis_feats": 10,
+   "n_natvar_feats": 1
+  },
+  "PAX8": {
+   "measured": 78,
+   "mapped": 78,
+   "cov": {
+    "Chain": 77,
+    "DNA binding": 21,
+    "Region": 31,
+    "Beta strand": 3,
+    "Helix": 11,
+    "Compositional bias": 7,
+    "Alternative sequence": 89
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 5
+  },
+  "PELP1": {
+   "measured": 218,
+   "mapped": 204,
+   "cov": {
+    "Chain": 204,
+    "Region": 137,
+    "Modified residue": 1,
+    "Motif": 4,
+    "Helix": 56,
+    "Turn": 3,
+    "Beta strand": 4,
+    "Compositional bias": 39
+   },
+   "n_mutagenesis_feats": 1,
+   "n_natvar_feats": 1
+  },
+  "PEX10": {
+   "measured": 49,
+   "mapped": 49,
+   "cov": {
+    "Chain": 48,
+    "Transmembrane": 21,
+    "Topological domain": 27,
+    "Natural variant": 10,
+    "Zinc finger": 5,
+    "Binding site": 1
+   },
+   "n_mutagenesis_feats": 2,
+   "n_natvar_feats": 7
+  },
+  "PEX6": {
+   "measured": 181,
+   "mapped": 181,
+   "cov": {
+    "Chain": 181,
+    "Alternative sequence": 67,
+    "Binding site": 3,
+    "Mutagenesis": 2,
+    "Natural variant": 3
+   },
+   "n_mutagenesis_feats": 4,
+   "n_natvar_feats": 20
+  },
+  "PIK3CA": {
+   "measured": 93,
+   "mapped": 93,
+   "cov": {
+    "Chain": 93,
+    "Beta strand": 26,
+    "Domain": 65,
+    "Helix": 34,
+    "Natural variant": 10,
+    "Turn": 3,
+    "Region": 3
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 51
+  },
+  "PMAIP1": {
+   "measured": 6,
+   "mapped": 6,
+   "cov": {
+    "Chain": 6,
+    "Alternative sequence": 4,
+    "Helix": 1,
+    "Region": 1
+   },
+   "n_mutagenesis_feats": 6,
+   "n_natvar_feats": 0
+  },
+  "POLR1C": {
+   "measured": 46,
+   "mapped": 46,
+   "cov": {
+    "Chain": 46,
+    "Beta strand": 19,
+    "Helix": 13,
+    "Turn": 1,
+    "Natural variant": 4,
+    "Alternative sequence": 5
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 14
+  },
+  "PSMA6": {
+   "measured": 10,
+   "mapped": 10,
+   "cov": {
+    "Chain": 10,
+    "Alternative sequence": 7,
+    "Beta strand": 4,
+    "Turn": 1
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 0
+  },
+  "RNH1": {
+   "measured": 71,
+   "mapped": 71,
+   "cov": {
+    "Chain": 71,
+    "Region": 1,
+    "Beta strand": 15,
+    "Natural variant": 71,
+    "Helix": 28,
+    "Repeat": 68,
+    "Sequence conflict": 1,
+    "Mutagenesis": 2
+   },
+   "n_mutagenesis_feats": 7,
+   "n_natvar_feats": 6
+  },
+  "RPS20": {
+   "measured": 2,
+   "mapped": 2,
+   "cov": {
+    "Chain": 2,
+    "Beta strand": 2
+   },
+   "n_mutagenesis_feats": 2,
+   "n_natvar_feats": 0
+  },
+  "SF3B1": {
+   "measured": 120,
+   "mapped": 120,
+   "cov": {
+    "Chain": 120,
+    "Helix": 64,
+    "Region": 122,
+    "Compositional bias": 12,
+    "Turn": 3,
+    "Alternative sequence": 106,
+    "Modified residue": 13,
+    "Mutagenesis": 9,
+    "Beta strand": 3,
+    "Repeat": 30
+   },
+   "n_mutagenesis_feats": 21,
+   "n_natvar_feats": 0
+  },
+  "SLC25A28": {
+   "measured": 54,
+   "mapped": 54,
+   "cov": {
+    "Chain": 54,
+    "Region": 13,
+    "Compositional bias": 5,
+    "Alternative sequence": 64,
+    "Repeat": 38,
+    "Transmembrane": 21
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 0
+  },
+  "SNRPD1": {
+   "measured": 5,
+   "mapped": 5,
+   "cov": {
+    "Chain": 5,
+    "Domain": 4,
+    "Region": 7,
+    "Beta strand": 2,
+    "Turn": 1
+   },
+   "n_mutagenesis_feats": 2,
+   "n_natvar_feats": 0
+  },
+  "SOX10": {
+   "measured": 66,
+   "mapped": 66,
+   "cov": {
+    "Chain": 66,
+    "Region": 69,
+    "Compositional bias": 10,
+    "DNA binding": 5,
+    "Natural variant": 3,
+    "Alternative sequence": 30
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 19
+  },
+  "STEAP3": {
+   "measured": 67,
+   "mapped": 67,
+   "cov": {
+    "Chain": 67,
+    "Topological domain": 54,
+    "Beta strand": 5,
+    "Helix": 11,
+    "Binding site": 1,
+    "Sequence conflict": 1,
+    "Transmembrane": 13,
+    "Domain": 20,
+    "Mutagenesis": 1,
+    "Alternative sequence": 10
+   },
+   "n_mutagenesis_feats": 20,
+   "n_natvar_feats": 1
+  },
+  "TFRC": {
+   "measured": 52,
+   "mapped": 52,
+   "cov": {
+    "Chain": 97,
+    "Topological domain": 52,
+    "Region": 21,
+    "Motif": 3,
+    "Modified residue": 1,
+    "Mutagenesis": 13,
+    "Glycosylation": 1,
+    "Sequence conflict": 1,
+    "Helix": 15,
+    "Domain": 3,
+    "Beta strand": 7,
+    "Disulfide bond": 2,
+    "Turn": 2
+   },
+   "n_mutagenesis_feats": 35,
+   "n_natvar_feats": 5
+  },
+  "TNFSF10": {
+   "measured": 23,
+   "mapped": 23,
+   "cov": {
+    "Chain": 23,
+    "Topological domain": 22,
+    "Transmembrane": 1,
+    "Alternative sequence": 13,
+    "Domain": 11,
+    "Region": 1,
+    "Beta strand": 8,
+    "Turn": 1
+   },
+   "n_mutagenesis_feats": 0,
+   "n_natvar_feats": 2
+  },
+  "YAP1": {
+   "measured": 86,
+   "mapped": 86,
+   "cov": {
+    "Chain": 86,
+    "Region": 73,
+    "Compositional bias": 19,
+    "Alternative sequence": 43,
+    "Beta strand": 9,
+    "Modified residue": 4,
+    "Mutagenesis": 4,
+    "Helix": 5,
+    "Coiled coil": 10,
+    "Domain": 12,
+    "Turn": 1
+   },
+   "n_mutagenesis_feats": 26,
+   "n_natvar_feats": 4
+  }
+ }
+}

@@ -1,0 +1,836 @@
+{
+ "unit": "u12-curation",
+ "depth1": "The 4_HannaClinVarGenes2021 zip parses cleanly into 230,156 guide-by-screen rows (47 genes, 282 screens); every guide carries protein edits (e.g. Q506*), but no viability-vs-drug labels exist in the files, and HAP1/MELJUSO/OVCAR8 (BE3) separate stop-gain guides best.",
+ "depth2": "Each file holds one score per guide (no replicates, no timepoints, no drug names in file names). The same 671 'No Mutation' control guides are appended to every gene file, so they are 189,128 of 230,156 rows but only 671 distinct guides per screen. Protein edit strings (letter-position-letter, e.g. P875L, Q506*) are given by the data's authors as 'predicted amino-acid edits'; the transcript/isoform they count along is not stated in the file, so mapping to UniProt numbering is unverified. Stop-gain (Nonsense) guides are 485 per BE3 cell line; their median score is clearly below controls in HAP1 (-0.43 vs +0.13), MELJUSO, OVCAR8, weakly in HA1E and A375. Whether 'panlethal' means a pan-lethal (essential-gene) library or a readout type was not documented anywhere I read.",
+ "sources": [
+  {
+   "id": "zip",
+   "title": "4_HannaClinVarGenes2021.zip (282 TSV files), Zenodo record 24689108",
+   "authors": "Myung Y et al. repackaging of Hanna RE et al. 2021",
+   "year": 2026,
+   "doi_or_pmid": "zenodo 24689108; Hanna: PMID 33606977",
+   "url": "https://zenodo.org/api/records/24689108/files/4_HannaClinVarGenes2021.zip/content",
+   "read": "FULL"
+  },
+  {
+   "id": "readme",
+   "title": "Zenodo record 24689108 description (API JSON, column definitions and dataset table)",
+   "authors": "Myung Y et al.",
+   "year": 2026,
+   "doi_or_pmid": "zenodo 24689108",
+   "url": "https://zenodo.org/records/24689108",
+   "read": "PART"
+  },
+  {
+   "id": "paper",
+   "title": "Massively parallel assessment of human variants with base editor screens",
+   "authors": "Hanna RE et al.",
+   "year": 2021,
+   "doi_or_pmid": "PMID 33606977",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33606977/",
+   "read": "NOT-OPENED"
+  }
+ ],
+ "nodes": [
+  {
+   "claim": "Each of the 282 files has the columns ID, Gene, Mutation_list, Mutation_type, Mutation_Category, sgRNA_score and exactly one score per guide.",
+   "why": "No replicate columns, timepoints, conditions or drug fields exist, so replicates and conditions cannot be recovered from this file. Guide scores are final per-guide LFC values (log fold change) as released.",
+   "source": "zip",
+   "read": "FULL",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "Screens are 47 genes x 6: five cell lines (A375, HA1E, HAP1, MELJUSO, OVCAR8) with the BE3 base editor, plus one A375 screen with BE4; all file names say 'panlethal' and end 'neg_control'.",
+   "why": "These are read from file names only; 'panlethal' and 'neg_control' meanings are not defined in the README sections I read. neg_control plausibly means scores are normalised to the control guides, but that is a guess to be checked.",
+   "source": "zip",
+   "read": "FULL",
+   "confidence": "med",
+   "children": []
+  },
+  {
+   "claim": "The 'No Mutation' control rows are one identical set of 671 guides repeated in every gene file (same ID 0-670, same score per cell line/editor), so 189,128 control rows = 671 unique guides per screen.",
+   "why": "Counting rows as independent guides would inflate control n by 47-fold. After de-duplication there are 41,028 non-control rows (6,933 distinct gene-specific guides across genes) plus 671 controls per cell line/editor.",
+   "source": "zip",
+   "read": "FULL",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "The control set cannot be split into non-targeting vs intergenic/other controls.",
+     "why": "The category is just 'No Mutation'; no sub-label in the file.",
+     "source": "zip",
+     "read": "FULL",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Protein position and amino-acid change are present for every Missense and Nonsense guide (100% of 24,070 and 2,911 rows) as strings like 'P875L;' or 'V37V;Q38*;'; Silent guides list same-residue edits; Intron, Splice Site and UTR guides have none.",
+   "why": "About 5.1% of rows list more than one edit (a guide can change several nearby bases). curated CSV keeps the full list plus the first stop-gain or changing edit (position, ref, alt).",
+   "source": "zip",
+   "read": "FULL",
+   "confidence": "high",
+   "children": [
+    {
+     "claim": "Numbering reference (which transcript/isoform and which UniProt entry) is not stated in the files, so conversion to AlphaFold/UniProt residue numbers is unverified.",
+     "why": "Needs a check against the BE3D example YAML/inputs (UniProt ID per gene) before structure mapping; mismatch would shift residues.",
+     "source": "readme",
+     "read": "PART",
+     "confidence": "high",
+     "children": []
+    }
+   ]
+  },
+  {
+   "claim": "Stop-gain separation from controls is strongest in HAP1, MELJUSO and OVCAR8 (BE3): AUC 0.74, 0.72, 0.71, and weakest in A375 (BE3 0.63, BE4 0.59).",
+   "why": "AUC here = probability a random stop-gain guide scores lower than a random control guide (0.5 = no separation), pooled over genes. It mixes genes that are essential with genes that are not, so per-gene values are more informative.",
+   "source": "zip",
+   "read": "FULL",
+   "confidence": "high",
+   "children": []
+  },
+  {
+   "claim": "Per gene (median over 5 BE3 cell lines), 12 of 39 genes with at least 3 stop-gain guides have AUC above 0.8 and 13 have AUC below 0.6; 8 genes have fewer than 3 stop-gain guides.",
+   "why": "Expected because only genes whose loss hurts growth in a cell line can show depletion. Genes with few stop-gain guides (e.g. SNRPD1: 0) give no control separation at all.",
+   "source": "zip",
+   "read": "FULL",
+   "confidence": "high",
+   "children": []
+  }
+ ],
+ "terms": [
+  {
+   "term": "LFC",
+   "plain": "log2 of how much a guide's count changed between start and end; negative = fewer cells carrying that edit.",
+   "connotation": "depletion",
+   "context": "sgRNA_score",
+   "source": "zip",
+   "links": []
+  },
+  {
+   "term": "stop-gain (nonsense)",
+   "plain": "An edit that turns an amino-acid codon into a stop signal, ending the protein early.",
+   "connotation": "positive control for loss of function",
+   "context": "Mutation_Category Nonsense",
+   "source": "zip",
+   "links": []
+  },
+  {
+   "term": "AUC (area under the curve)",
+   "plain": "Chance that a randomly picked guide from one group scores lower than a random guide from another; 0.5 means no difference.",
+   "connotation": "separation",
+   "context": "control separation",
+   "source": "zip",
+   "links": []
+  }
+ ],
+ "excerpts": [
+  {
+   "quote": "Mutation_Category  (one category per guide, as used in the manuscript);  sgRNA_score  (the guide's score in the source data).",
+   "where": "Zenodo record description, Columns",
+   "source": "readme",
+   "read": "PART",
+   "note": "Authors define only these columns; no condition or replicate fields."
+  },
+  {
+   "quote": "ID\tGene\tMutation_list\tMutation_type\tMutation_Category\tsgRNA_score",
+   "where": "header line of all 282 TSV files",
+   "source": "zip",
+   "read": "FULL",
+   "note": "Identical header across all files."
+  }
+ ],
+ "figure_data": [
+  {
+   "title": "Rows, guides and controls",
+   "what_it_teaches": "Raw row count overstates independent controls 47-fold.",
+   "data": {
+    "source": "zip parsed by C:/Temp/ffff/scripts/curate.py",
+    "rows": 230156,
+    "genes": 47,
+    "screens": 282,
+    "screens_per_gene": 6,
+    "control_rows": 189128,
+    "control_unique_per_screen": 671,
+    "non_control_rows": 41028,
+    "distinct_gene_guides": 6933,
+    "categories": {
+     "No Mutation": 189128,
+     "Missense": 24070,
+     "Silent": 10716,
+     "Nonsense": 2911,
+     "Intron": 2196,
+     "Splice Site": 888,
+     "UTR": 247
+    }
+   },
+   "interaction": "toggle de-duplicated controls"
+  },
+  {
+   "title": "Stop-gain vs control by cell line",
+   "what_it_teaches": "Which screens separate loss-of-function from neutral guides.",
+   "data": {
+    "source": "zip, pooled over genes, controls de-duplicated",
+    "by_cell_line_editor": {
+     "A375_be3": {
+      "n_ctrl_unique": 671,
+      "n_nonsense": 485,
+      "n_silent": 1786,
+      "ctrl_median": 0.09,
+      "ctrl_p5": -0.881,
+      "nonsense_median": -0.12,
+      "silent_median": 0.052,
+      "auc_nonsense_lower": 0.626,
+      "frac_nonsense_below_ctrl_p5": 0.173,
+      "frac_silent_below_ctrl_p5": 0.085
+     },
+     "A375_be4": {
+      "n_ctrl_unique": 669,
+      "n_nonsense": 486,
+      "n_silent": 1786,
+      "ctrl_median": 0.091,
+      "ctrl_p5": -0.931,
+      "nonsense_median": -0.078,
+      "silent_median": 0.066,
+      "auc_nonsense_lower": 0.592,
+      "frac_nonsense_below_ctrl_p5": 0.128,
+      "frac_silent_below_ctrl_p5": 0.078
+     },
+     "HA1E_be3": {
+      "n_ctrl_unique": 671,
+      "n_nonsense": 485,
+      "n_silent": 1786,
+      "ctrl_median": 0.093,
+      "ctrl_p5": -0.638,
+      "nonsense_median": -0.157,
+      "silent_median": 0.068,
+      "auc_nonsense_lower": 0.672,
+      "frac_nonsense_below_ctrl_p5": 0.28,
+      "frac_silent_below_ctrl_p5": 0.079
+     },
+     "HAP1_be3": {
+      "n_ctrl_unique": 671,
+      "n_nonsense": 485,
+      "n_silent": 1786,
+      "ctrl_median": 0.132,
+      "ctrl_p5": -0.834,
+      "nonsense_median": -0.426,
+      "silent_median": 0.079,
+      "auc_nonsense_lower": 0.744,
+      "frac_nonsense_below_ctrl_p5": 0.367,
+      "frac_silent_below_ctrl_p5": 0.097
+     },
+     "MELJUSO_be3": {
+      "n_ctrl_unique": 671,
+      "n_nonsense": 485,
+      "n_silent": 1786,
+      "ctrl_median": 0.131,
+      "ctrl_p5": -0.827,
+      "nonsense_median": -0.347,
+      "silent_median": 0.08,
+      "auc_nonsense_lower": 0.722,
+      "frac_nonsense_below_ctrl_p5": 0.315,
+      "frac_silent_below_ctrl_p5": 0.084
+     },
+     "OVCAR8_be3": {
+      "n_ctrl_unique": 671,
+      "n_nonsense": 485,
+      "n_silent": 1786,
+      "ctrl_median": 0.136,
+      "ctrl_p5": -0.89,
+      "nonsense_median": -0.296,
+      "silent_median": 0.099,
+      "auc_nonsense_lower": 0.711,
+      "frac_nonsense_below_ctrl_p5": 0.27,
+      "frac_silent_below_ctrl_p5": 0.078
+     }
+    }
+   },
+   "interaction": "pick cell line"
+  },
+  {
+   "title": "Per-gene summary (BE3, median across 5 cell lines)",
+   "what_it_teaches": "Per-gene guide counts, stop-gain n and separation.",
+   "data": {
+    "source": "zip; file C:/Temp/ffff/curated/per_gene_summary.csv",
+    "genes": [
+     {
+      "gene": "ARNT",
+      "n_screens": 5,
+      "n_edit_guides": 864,
+      "n_ctrl": 671,
+      "n_nonsense": 16,
+      "n_silent": 30,
+      "n_missense": 128,
+      "nonsense_median": -0.394,
+      "auc": 0.762,
+      "frac_edit_depleted": 0.083
+     },
+     {
+      "gene": "BAK1",
+      "n_screens": 5,
+      "n_edit_guides": 721,
+      "n_ctrl": 671,
+      "n_nonsense": 3,
+      "n_silent": 9,
+      "n_missense": 25,
+      "nonsense_median": 0.223,
+      "auc": 0.391,
+      "frac_edit_depleted": 0.08
+     },
+     {
+      "gene": "BAX",
+      "n_screens": 5,
+      "n_edit_guides": 766,
+      "n_ctrl": 671,
+      "n_nonsense": 10,
+      "n_silent": 32,
+      "n_missense": 35,
+      "nonsense_median": 0.344,
+      "auc": 0.273,
+      "frac_edit_depleted": 0.095
+     },
+     {
+      "gene": "BCL2L1",
+      "n_screens": 5,
+      "n_edit_guides": 736,
+      "n_ctrl": 671,
+      "n_nonsense": 11,
+      "n_silent": 23,
+      "n_missense": 31,
+      "nonsense_median": -0.79,
+      "auc": 0.928,
+      "frac_edit_depleted": 0.108
+     },
+     {
+      "gene": "BCL2L2",
+      "n_screens": 5,
+      "n_edit_guides": 732,
+      "n_ctrl": 671,
+      "n_nonsense": 4,
+      "n_silent": 27,
+      "n_missense": 30,
+      "nonsense_median": 0.032,
+      "auc": 0.618,
+      "frac_edit_depleted": 0.033
+     },
+     {
+      "gene": "BRCA1",
+      "n_screens": 5,
+      "n_edit_guides": 913,
+      "n_ctrl": 671,
+      "n_nonsense": 27,
+      "n_silent": 55,
+      "n_missense": 144,
+      "nonsense_median": -0.819,
+      "auc": 0.864,
+      "frac_edit_depleted": 0.256
+     },
+     {
+      "gene": "BRCA2",
+      "n_screens": 5,
+      "n_edit_guides": 940,
+      "n_ctrl": 671,
+      "n_nonsense": 32,
+      "n_silent": 45,
+      "n_missense": 179,
+      "nonsense_median": -1.151,
+      "auc": 0.918,
+      "frac_edit_depleted": 0.387
+     },
+     {
+      "gene": "CD33",
+      "n_screens": 5,
+      "n_edit_guides": 773,
+      "n_ctrl": 671,
+      "n_nonsense": 11,
+      "n_silent": 21,
+      "n_missense": 61,
+      "nonsense_median": 0.072,
+      "auc": 0.59,
+      "frac_edit_depleted": 0.059
+     },
+     {
+      "gene": "CD81",
+      "n_screens": 5,
+      "n_edit_guides": 751,
+      "n_ctrl": 671,
+      "n_nonsense": 4,
+      "n_silent": 36,
+      "n_missense": 28,
+      "nonsense_median": -0.051,
+      "auc": 0.629,
+      "frac_edit_depleted": 0.05
+     },
+     {
+      "gene": "CUL3",
+      "n_screens": 5,
+      "n_edit_guides": 748,
+      "n_ctrl": 671,
+      "n_nonsense": 6,
+      "n_silent": 18,
+      "n_missense": 49,
+      "nonsense_median": -0.984,
+      "auc": 0.874,
+      "frac_edit_depleted": 0.338
+     },
+     {
+      "gene": "EEF2",
+      "n_screens": 5,
+      "n_edit_guides": 997,
+      "n_ctrl": 671,
+      "n_nonsense": 10,
+      "n_silent": 130,
+      "n_missense": 154,
+      "nonsense_median": -0.286,
+      "auc": 0.712,
+      "frac_edit_depleted": 0.144
+     },
+     {
+      "gene": "ELOF1",
+      "n_screens": 5,
+      "n_edit_guides": 693,
+      "n_ctrl": 671,
+      "n_nonsense": 0,
+      "n_silent": 5,
+      "n_missense": 13,
+      "nonsense_median": NaN,
+      "auc": NaN,
+      "frac_edit_depleted": 0.091
+     },
+     {
+      "gene": "ERBB2",
+      "n_screens": 5,
+      "n_edit_guides": 1120,
+      "n_ctrl": 671,
+      "n_nonsense": 30,
+      "n_silent": 108,
+      "n_missense": 267,
+      "nonsense_median": -0.015,
+      "auc": 0.55,
+      "frac_edit_depleted": 0.029
+     },
+     {
+      "gene": "FAS",
+      "n_screens": 5,
+      "n_edit_guides": 721,
+      "n_ctrl": 671,
+      "n_nonsense": 5,
+      "n_silent": 11,
+      "n_missense": 24,
+      "nonsense_median": -0.268,
+      "auc": 0.768,
+      "frac_edit_depleted": 0.22
+     },
+     {
+      "gene": "FBXO42",
+      "n_screens": 5,
+      "n_edit_guides": 877,
+      "n_ctrl": 671,
+      "n_nonsense": 16,
+      "n_silent": 40,
+      "n_missense": 141,
+      "nonsense_median": -0.078,
+      "auc": 0.652,
+      "frac_edit_depleted": 0.112
+     },
+     {
+      "gene": "FOXA2",
+      "n_screens": 5,
+      "n_edit_guides": 848,
+      "n_ctrl": 671,
+      "n_nonsense": 11,
+      "n_silent": 69,
+      "n_missense": 93,
+      "nonsense_median": -0.03,
+      "auc": 0.574,
+      "frac_edit_depleted": 0.023
+     },
+     {
+      "gene": "HNRNPU",
+      "n_screens": 5,
+      "n_edit_guides": 828,
+      "n_ctrl": 671,
+      "n_nonsense": 18,
+      "n_silent": 45,
+      "n_missense": 91,
+      "nonsense_median": -0.884,
+      "auc": 0.836,
+      "frac_edit_depleted": 0.229
+     },
+     {
+      "gene": "HPRT1",
+      "n_screens": 5,
+      "n_edit_guides": 704,
+      "n_ctrl": 671,
+      "n_nonsense": 1,
+      "n_silent": 4,
+      "n_missense": 24,
+      "nonsense_median": 0.164,
+      "auc": NaN,
+      "frac_edit_depleted": 0.273
+     },
+     {
+      "gene": "HRAS",
+      "n_screens": 5,
+      "n_edit_guides": 731,
+      "n_ctrl": 671,
+      "n_nonsense": 3,
+      "n_silent": 18,
+      "n_missense": 33,
+      "nonsense_median": -0.104,
+      "auc": 0.547,
+      "frac_edit_depleted": 0.0
+     },
+     {
+      "gene": "ICAM1",
+      "n_screens": 5,
+      "n_edit_guides": 891,
+      "n_ctrl": 671,
+      "n_nonsense": 16,
+      "n_silent": 68,
+      "n_missense": 127,
+      "nonsense_median": 0.142,
+      "auc": 0.439,
+      "frac_edit_depleted": 0.027
+     },
+     {
+      "gene": "KPNB1",
+      "n_screens": 5,
+      "n_edit_guides": 839,
+      "n_ctrl": 671,
+      "n_nonsense": 15,
+      "n_silent": 51,
+      "n_missense": 83,
+      "nonsense_median": -1.161,
+      "auc": 0.913,
+      "frac_edit_depleted": 0.31
+     },
+     {
+      "gene": "KRAS",
+      "n_screens": 5,
+      "n_edit_guides": 683,
+      "n_ctrl": 671,
+      "n_nonsense": 2,
+      "n_silent": 4,
+      "n_missense": 5,
+      "nonsense_median": -0.519,
+      "auc": NaN,
+      "frac_edit_depleted": 0.167
+     },
+     {
+      "gene": "MCL1",
+      "n_screens": 5,
+      "n_edit_guides": 779,
+      "n_ctrl": 671,
+      "n_nonsense": 1,
+      "n_silent": 24,
+      "n_missense": 81,
+      "nonsense_median": -0.271,
+      "auc": NaN,
+      "frac_edit_depleted": 0.037
+     },
+     {
+      "gene": "MED12",
+      "n_screens": 5,
+      "n_edit_guides": 1206,
+      "n_ctrl": 671,
+      "n_nonsense": 43,
+      "n_silent": 100,
+      "n_missense": 325,
+      "nonsense_median": -0.491,
+      "auc": 0.748,
+      "frac_edit_depleted": 0.121
+     },
+     {
+      "gene": "NF1",
+      "n_screens": 5,
+      "n_edit_guides": 1023,
+      "n_ctrl": 671,
+      "n_nonsense": 20,
+      "n_silent": 67,
+      "n_missense": 236,
+      "nonsense_median": -0.383,
+      "auc": 0.739,
+      "frac_edit_depleted": 0.176
+     },
+     {
+      "gene": "NF2",
+      "n_screens": 5,
+      "n_edit_guides": 801,
+      "n_ctrl": 671,
+      "n_nonsense": 10,
+      "n_silent": 44,
+      "n_missense": 61,
+      "nonsense_median": 0.227,
+      "auc": 0.28,
+      "frac_edit_depleted": 0.108
+     },
+     {
+      "gene": "NFE2L2",
+      "n_screens": 5,
+      "n_edit_guides": 762,
+      "n_ctrl": 671,
+      "n_nonsense": 5,
+      "n_silent": 18,
+      "n_missense": 63,
+      "nonsense_median": -1.117,
+      "auc": 0.966,
+      "frac_edit_depleted": 0.264
+     },
+     {
+      "gene": "NRAS",
+      "n_screens": 5,
+      "n_edit_guides": 707,
+      "n_ctrl": 671,
+      "n_nonsense": 3,
+      "n_silent": 11,
+      "n_missense": 17,
+      "nonsense_median": -0.931,
+      "auc": 0.952,
+      "frac_edit_depleted": 0.139
+     },
+     {
+      "gene": "NUDT5",
+      "n_screens": 5,
+      "n_edit_guides": 702,
+      "n_ctrl": 671,
+      "n_nonsense": 5,
+      "n_silent": 6,
+      "n_missense": 15,
+      "nonsense_median": -0.062,
+      "auc": 0.658,
+      "frac_edit_depleted": 0.194
+     },
+     {
+      "gene": "PAX8",
+      "n_screens": 5,
+      "n_edit_guides": 835,
+      "n_ctrl": 671,
+      "n_nonsense": 11,
+      "n_silent": 39,
+      "n_missense": 93,
+      "nonsense_median": 0.036,
+      "auc": 0.54,
+      "frac_edit_depleted": 0.061
+     },
+     {
+      "gene": "PELP1",
+      "n_screens": 5,
+      "n_edit_guides": 1082,
+      "n_ctrl": 671,
+      "n_nonsense": 10,
+      "n_silent": 76,
+      "n_missense": 301,
+      "nonsense_median": -0.108,
+      "auc": 0.7,
+      "frac_edit_depleted": 0.046
+     },
+     {
+      "gene": "PEX10",
+      "n_screens": 5,
+      "n_edit_guides": 796,
+      "n_ctrl": 671,
+      "n_nonsense": 3,
+      "n_silent": 54,
+      "n_missense": 56,
+      "nonsense_median": 0.206,
+      "auc": 0.432,
+      "frac_edit_depleted": 0.016
+     },
+     {
+      "gene": "PEX6",
+      "n_screens": 5,
+      "n_edit_guides": 1033,
+      "n_ctrl": 671,
+      "n_nonsense": 18,
+      "n_silent": 93,
+      "n_missense": 219,
+      "nonsense_median": 0.118,
+      "auc": 0.48,
+      "frac_edit_depleted": 0.03
+     },
+     {
+      "gene": "PIK3CA",
+      "n_screens": 5,
+      "n_edit_guides": 808,
+      "n_ctrl": 671,
+      "n_nonsense": 13,
+      "n_silent": 17,
+      "n_missense": 98,
+      "nonsense_median": -0.159,
+      "auc": 0.717,
+      "frac_edit_depleted": 0.241
+     },
+     {
+      "gene": "PMAIP1",
+      "n_screens": 5,
+      "n_edit_guides": 684,
+      "n_ctrl": 671,
+      "n_nonsense": 3,
+      "n_silent": 2,
+      "n_missense": 4,
+      "nonsense_median": 0.159,
+      "auc": 0.395,
+      "frac_edit_depleted": 0.154
+     },
+     {
+      "gene": "POLR1C",
+      "n_screens": 5,
+      "n_edit_guides": 764,
+      "n_ctrl": 671,
+      "n_nonsense": 5,
+      "n_silent": 27,
+      "n_missense": 55,
+      "nonsense_median": -1.148,
+      "auc": 0.908,
+      "frac_edit_depleted": 0.194
+     },
+     {
+      "gene": "PSMA6",
+      "n_screens": 5,
+      "n_edit_guides": 687,
+      "n_ctrl": 671,
+      "n_nonsense": 1,
+      "n_silent": 1,
+      "n_missense": 11,
+      "nonsense_median": -1.429,
+      "auc": NaN,
+      "frac_edit_depleted": 0.438
+     },
+     {
+      "gene": "RNH1",
+      "n_screens": 5,
+      "n_edit_guides": 838,
+      "n_ctrl": 671,
+      "n_nonsense": 11,
+      "n_silent": 74,
+      "n_missense": 75,
+      "nonsense_median": -0.665,
+      "auc": 0.884,
+      "frac_edit_depleted": 0.06
+     },
+     {
+      "gene": "RPS20",
+      "n_screens": 5,
+      "n_edit_guides": 674,
+      "n_ctrl": 671,
+      "n_nonsense": 1,
+      "n_silent": 1,
+      "n_missense": 1,
+      "nonsense_median": -2.399,
+      "auc": NaN,
+      "frac_edit_depleted": 0.667
+     },
+     {
+      "gene": "SF3B1",
+      "n_screens": 5,
+      "n_edit_guides": 859,
+      "n_ctrl": 671,
+      "n_nonsense": 23,
+      "n_silent": 33,
+      "n_missense": 117,
+      "nonsense_median": -0.804,
+      "auc": 0.834,
+      "frac_edit_depleted": 0.298
+     },
+     {
+      "gene": "SLC25A28",
+      "n_screens": 5,
+      "n_edit_guides": 788,
+      "n_ctrl": 671,
+      "n_nonsense": 4,
+      "n_silent": 36,
+      "n_missense": 68,
+      "nonsense_median": -0.077,
+      "auc": 0.702,
+      "frac_edit_depleted": 0.111
+     },
+     {
+      "gene": "SNRPD1",
+      "n_screens": 5,
+      "n_edit_guides": 678,
+      "n_ctrl": 671,
+      "n_nonsense": 0,
+      "n_silent": 0,
+      "n_missense": 5,
+      "nonsense_median": NaN,
+      "auc": NaN,
+      "frac_edit_depleted": 0.286
+     },
+     {
+      "gene": "SOX10",
+      "n_screens": 5,
+      "n_edit_guides": 830,
+      "n_ctrl": 671,
+      "n_nonsense": 1,
+      "n_silent": 59,
+      "n_missense": 88,
+      "nonsense_median": 0.226,
+      "auc": NaN,
+      "frac_edit_depleted": 0.019
+     },
+     {
+      "gene": "STEAP3",
+      "n_screens": 5,
+      "n_edit_guides": 835,
+      "n_ctrl": 671,
+      "n_nonsense": 10,
+      "n_silent": 72,
+      "n_missense": 77,
+      "nonsense_median": -0.027,
+      "auc": 0.613,
+      "frac_edit_depleted": 0.037
+     },
+     {
+      "gene": "TFRC",
+      "n_screens": 5,
+      "n_edit_guides": 779,
+      "n_ctrl": 671,
+      "n_nonsense": 12,
+      "n_silent": 37,
+      "n_missense": 52,
+      "nonsense_median": -0.678,
+      "auc": 0.879,
+      "frac_edit_depleted": 0.25
+     },
+     {
+      "gene": "TNFSF10",
+      "n_screens": 5,
+      "n_edit_guides": 719,
+      "n_ctrl": 671,
+      "n_nonsense": 4,
+      "n_silent": 14,
+      "n_missense": 25,
+      "nonsense_median": 0.2,
+      "auc": 0.426,
+      "frac_edit_depleted": 0.208
+     },
+     {
+      "gene": "YAP1",
+      "n_screens": 5,
+      "n_edit_guides": 830,
+      "n_ctrl": 671,
+      "n_nonsense": 17,
+      "n_silent": 32,
+      "n_missense": 104,
+      "nonsense_median": -0.107,
+      "auc": 0.612,
+      "frac_edit_depleted": 0.05
+     }
+    ]
+   },
+   "interaction": "sort by AUC"
+  }
+ ],
+ "unknowns": [
+  "What 'panlethal' and 'neg_control' mean (not in README text read; paper NOT-OPENED).",
+  "Whether these are viability/proliferation endpoints or include drug arms: no drug or condition names appear in file names or columns; Hanna 2021's abstract mentions BH3-mimetic/PARP-inhibitor screens, but nothing here is labelled as such.",
+  "Transcript/isoform used for residue numbers; UniProt mapping not done.",
+  "Replicates, timepoints and raw counts are absent (one score per guide).",
+  "Control composition (non-targeting vs other) is not labelled.",
+  "Whether sgRNA_score is already normalised to controls or to the screen median."
+ ],
+ "generalises": "A released table is a processed view: check what was collapsed (replicates, conditions) and what was duplicated (shared controls) before counting rows as independent evidence."
+}

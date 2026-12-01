@@ -1,0 +1,79 @@
+{
+ "id": "fas-fadd-death-domain-structure-alps",
+ "gene": "FAS",
+ "variant": "ALPS death-domain surface changes R250Q, A257D, D260Y (UniProt P25445 precursor numbering, confirmed against the paper's own convention)",
+ "title": "FAS death domain: how one changed surface residue in a five-fold oligomer silences the other copy (full chain, 6 steps)",
+ "system": "Purified human and mouse Fas death domain (DD) with human FADD DD: electron microscopy, tandem mass spectrometry, multi-angle light scattering, a 6.8 A crystal structure, His-tag pulldowns, circular dichroism; FRET in live 293T cells; anti-Fas and FasL-LZ apoptosis assays in Jurkat E6.1 T cells",
+ "observation": "The Fas DD-FADD DD complex is an asymmetric two-layer oligomer of 5-7 Fas DD over 5 FADD DD. Three of six surface residues carrying ALPS mutations (Arg250, Thr270, Glu272) sit at the centre of an interface; two more (Ala257, Asp260) sit near one. Those mutants fail to pull down FADD DD in vitro, lose FRET signal in cells, and block apoptosis of a wild-type-sufficient cell almost completely. One surface ALPS residue that is NOT at an interface (Tyr232) binds FADD normally.",
+ "expected": "Losing one of two gene copies should remove about half the signal. It removes nearly all of it.",
+ "explanation_status": "explained",
+ "evidence_tier": "T3",
+ "mechanism_class": "lost protein-protein interface, amplified by cooperative oligomerisation (dominant negative)",
+ "difficulty_proposed": "medium",
+ "overlap": 3,
+ "overlap_lines": [
+  "T3 crystal structure at 6.8 A + EM + native mass spectrometry + MALS stoichiometry + CD folding controls + in vitro pulldowns (Wang 2010)",
+  "T2 FRET in live 293T cells and anti-Fas / FasL-LZ apoptosis assays in Jurkat T cells (Wang 2010)",
+  "T1 human genetics: the same residues recur in ALPS probands (NHGRI ALPS mutation list, cited by the paper; list itself NOT-OPENED by us)"
+ ],
+ "source": {
+  "id": "20935634",
+  "title": "The Fas-FADD death domain complex structure reveals the basis of DISC assembly and disease mutations (Wang L et al., Nat Struct Mol Biol 2010)",
+  "url": "https://doi.org/10.1038/nsmb.1920",
+  "read": "FULL"
+ },
+ "chain": [
+  {
+   "step": "1. Fas is a death receptor: the cell kills itself only when enough Fas molecules are clustered at once.",
+   "what_happens": "Fas (also called CD95) sits in the plasma membrane. Its outside end binds Fas ligand (FasL); its inside end is a death domain (DD), a bundle of six alpha-helices. Soluble three-armed FasL does not trigger death; a dimer of two FasL trimers (six arms) does, because six arms pull six Fas tails together on the inner face of the membrane. The threshold is the point: an irreversible decision to die must not fire by accident.",
+   "evidence": "Established literature cited by the authors (membrane-bound or cross-linked FasL signals, processed soluble trimer does not; engineered hexameric FasL signals), plus their own model placing a FasL trimer-dimer over 6 Fas DDs.",
+   "tier": "T3",
+   "quote": "a dimer of FasL trimers would bring 6 Fas intracellular DDs into proximity, which is ideal in inducing the formation of the oligomeric complex comprised of 5-7 Fas molecules (Fig. 4e). [Discussion]",
+   "note": "The FasL hexamer requirement is the authors citing refs 21-24; we did not open those."
+  },
+  {
+   "step": "2. Those gathered tails do not pair off: they polymerise into a two-layer stack of 5-7 Fas DD on 5 FADD DD.",
+   "what_happens": "FADD is the adapter that carries the protease. Five FADD DDs form a lower disc, five to seven Fas DDs a layer above. Each subunit touches its neighbours through three distinct kinds of asymmetric contact (type I, II, III) at six unique surfaces, so the assembly grows like a spiral staircase rather than as a symmetric ring.",
+   "evidence": "Electron microscopy class averages from 10,397 human and 15,271 mouse particles; native tandem mass spectrometry giving 5:5 as the main species with 6:5 and 7:5 minor; multi-angle light scattering masses consistent with a 5+5 core plus loosely bound extras; a 6.8 A crystal structure of the mouse Fas-human FADD complex solved by molecular replacement with the known monomer structures.",
+   "tier": "T3",
+   "quote": "The Fas DD-FADD DD complexes are assembled via an elegant polymerization mechanism involving 3 types of asymmetric interactions at 6 unique interfaces that mediate Fas-FADD, Fas-Fas and FADD-FADD interactions (Fig. 2a, 2b). [Results]",
+   "caveat": "6.8 A is low resolution: side-chain positions come from docking the previously solved monomers, not from this map. R_work/R_free 35.4/34.9 % on 1,941 reflections. A competing crystal structure (ref 16, high salt, pH 4.0) gives a symmetric tetramer in which these same ALPS residues are NOT at an interface; the authors argue against it on the grounds that acid and salt are known to disrupt Fas DD function and that their EM projections do not match it."
+  },
+  {
+   "step": "3. The contacts are mostly electrostatic, so the disease residues are charged or polar surface residues.",
+   "what_happens": "More than half the buried interface residues chosen for testing are positively or negatively charged: an interface held together by salt bridges, the attraction between a negative carboxylate (-COO-, on aspartate D or glutamate E) and a positive ammonium or guanidinium (-NH3+ on lysine K, or the planar +1 group on arginine R). Complex formation is salt-dependent, which is the signature of such a pairing: added salt ions screen the charges and the partners let go.",
+   "evidence": "Residue choice by buried surface area; salt-dependence of complex formation (Supplementary Fig. 3b); surface charge maps (Fig. 2g, 2h).",
+   "tier": "T3",
+   "quote": "More than half of the selected residues are either positively or negatively charged, consistent with the salt-dependence of complex formation (Supplementary Fig. 3b) and suggesting that complex formation is driven considerably by electrostatic interactions (Fig. 2g, 2h). [Results]"
+  },
+  {
+   "step": "4. Three ALPS residues sit at the centre of an interface, and flipping their charge breaks the contact without unfolding the protein.",
+   "what_happens": "Arg250 is the middle of the type Ib surface, Thr270 of type IIIb, Glu272 of type Ia; Ala257 and Asp260 are near the centre of type IIIa. Reversing the sign (R250E, E272K, D260Y) or adding a charge where none was (T270K, A257D) removes the attraction that held two subunits together. The fold itself survives: circular dichroism, which reads the helical content from how the backbone twists plane-polarised light, is unchanged, and earlier NMR work found no perturbation for R250Q, A257D and D260V. So the defect is a lost contact, not a misfolded protein.",
+   "evidence": "Blind structure-based mutagenesis of the most-buried residue at each interface, then the ALPS set: pulldown with His-tagged FADD DD; CD spectra as a folding control; control mutations at conserved surface residues away from the interface keep binding.",
+   "tier": "T3",
+   "quote": "Unexpectedly, three of the residues involved, Arg250, Thr270 and Glu272, are at the centers of type Ib, IIIb and Ia interfaces, respectively. ... Pulldown of wild-type and mutant Fas DD with His-tagged FADD DD showed that ALPS mutants, R250Q, A257D, and D260Y, as well as T270K and E272K, were severely defective in interaction with FADD DD (Fig. 3c). [Results]",
+   "note": "Tyr232 is the internal control: an ALPS-listed residue that is NOT at an interface, and it binds FADD normally. In its own family it caused disease only together with an extracellular R137W on the other allele, by lowering Fas at the cell surface. Surface exposure alone is therefore not the predictor; being at an interface is. UNRESOLVED CONFLICT, recorded rather than settled: this paper states Tyr232 is EXPOSED (it was selected under a criterion of surface exposure), but ffff-features reports AlphaFold relative solvent accessibility 0.047 at pLDDT 87.9 - confidently BURIED, inside a Death-domain helix (features/priority_windows.md, D-302). Two possible readings: the authors computed exposure on the NMR monomer or on the assembled complex rather than on a predicted model, or one of the two is wrong. UniProt independently annotates 232 as a Natural variant in ALPS1A with 'no effect on interaction with FADD', which agrees with the paper's FUNCTIONAL result either way. The burial disagreement does not change the mechanism conclusion, because the conclusion rests on the measured pulldown and FRET, not on exposure."
+  },
+  {
+   "step": "5. Because five subunits must all be intact, one bad copy poisons the whole assembly: the heterozygote keeps about 3 per cent of signalling, not 50 per cent.",
+   "what_happens": "If mutant and wild-type protein are made in equal amounts, the chance that all five positions in one complex are filled by wild type is (1/2)^5 = 1/32, about 3 per cent. The mutant subunit is not merely absent; it joins and terminates the chain. This is why nearly every ALPS death-domain mutation is dominant and heterozygous. The arithmetic also predicts a gradient, and the data show it: Arg250 sits at a type Ib interface used only twice in the assembly rather than three to five times, and R250E is correspondingly the weakest of the mutants.",
+   "evidence": "Cooperativity argument from the measured 5:5 stoichiometry; FRET between YFP-tagged full-length Fas and CFP-tagged FADD DD in live 293T cells (every in vitro-defective mutant loses FRET, every in vitro-competent one keeps it); apoptosis of Jurkat T cells transfected with each mutant and triggered with cross-linked anti-Fas or leucine-zipper FasL: A257D, D260Y, D260V, Q283K, E272K, T270K and E261K abolish death, R250E gives over 50 per cent inhibition, and the non-interface T305K does nothing.",
+   "tier": "T2",
+   "quote": "Assuming the complete loss of function of a Fas mutant and a 1:1 mix of wild-type: mutant Fas in a heterozygous patient, the amount of the wild-type signaling complex would be <1/2^5, which is ~3%, explaining the strong dominant negative phenotype of ALPS-associated Fas DD mutations. [Results]"
+  },
+  {
+   "step": "6. With the complex unbuilt, caspase-8 is never clustered, so the extrinsic apoptosis programme never starts and self-reactive lymphocytes accumulate.",
+   "what_happens": "Each FADD also carries a death effector domain (DED) which, in the structure, points outward with nothing in its way, positioned to grab the DED of caspase-8 (a protease that activates by being concentrated and cleaving its neighbour). No oligomer means no caspase-8 cluster, no proteolytic cascade, and no apoptosis. In a person, the lymphocytes that should have been deleted survive: autoimmune lymphoproliferative syndrome, with enlarged lymph nodes and spleen and autoimmunity.",
+   "evidence": "Model built from the full-length FADD structure showing the DED free and outward-facing (structural inference, not a measured caspase assay in this paper); the Jurkat apoptosis assays above are the functional readout. Disease link is the ALPS patient literature cited by the authors.",
+   "tier": "T3",
+   "quote": "Importantly, the DED domain of FADD does not have any steric clashes with the Fas DD-FADD DD structure and points towards the outside of the complex, poised for interaction with the DED domain of caspase-8. [Discussion]",
+   "note": "The last step is the weakest link: caspase-8 recruitment to this particular complex is modelled and argued from DED geometry, not measured here."
+  }
+ ],
+ "overlap_screen": "Measured by me from C:\\Temp\\ffff\\curated\\guide_lfc.csv (all 230,156 rows; FAS rows only). Our base-editing screen covers 28 distinct FAS amino-acid changes. Protein numbering agrees with UniProt P25445 exactly: the reference amino acid matches at 28 of 28 changes, so no offset correction is needed for FAS. Inside the death domain (P25445 residues 230-314) the screen touches only 4 positions: 240, 241, 276 and 311. NONE of the interface residues this paper identifies (232, 250, 257, 260, 261, 270, 272, 283, 287, 302, 305) is covered, so the box cannot test this mechanism on FAS at all. Measure stated because the zero is a property of the coverage, not of the biology: the key is gene symbol plus position, over Missense and Nonsense rows, counting every edit in mutation_list rather than only the first.",
+ "caveats": "(a) Direction of effect is opposite to a lethality screen: FAS changes REMOVE a death signal, so they should make cells live longer, not die. In our data FAS stop-gains are only mildly depleted relative to non-targeting controls (mean LFC: A375 -0.571 vs control -0.016; HAP1 -0.345 vs +0.035; MELJUSO -0.431 vs +0.025; OVCAR8 -0.502 vs +0.028; HA1E -0.431 vs +0.021; my own computation from guide_lfc.csv), i.e. FAS is not essential in these lines, as expected for a death receptor in culture without FasL. This case is therefore evidence about disease relevance and about mechanism reasoning, NOT a lethal-edit case. (b) The 6.8 A resolution and the conflicting high-salt tetramer structure (ref 16) are a genuine dispute in the literature; the authors' case against ref 16 rests on their EM projections and on salt/pH being known disruptors. (c) The ALPS mutation list (NHGRI) and the earlier NMR and patient papers were NOT opened by us. (d) Human genetics is cited, not re-derived: we have not checked ClinVar for these residues in this entry.",
+ "next_experiment": "ANSWERED for the structural part (ffff-features, features/priority_windows.md, D-302): FAS Y232 is predicted BURIED (relative solvent accessibility 0.047, pLDDT 87.9), which contradicts this paper's 'exposed' and is recorded in the step-4 note as an open conflict. Remaining: 31% of FAS residues sit below pLDDT 70, so the predicted burial of the OTHER interface residues (250, 257, 260, 261, 270, 272, 283, 287, 302, 305) needs its per-residue confidence checked before any physics baseline is scored on them. ClinVar: the 47-gene pull is done and FAS has 55 pathogenic/likely-pathogenic changes with 2 exact overlaps with our screen (disease/overlap_by_gene.csv), but FAS is measurably essential in NONE of the five cell lines (disease/gene_disease.md), so neither overlap can be graded against this screen - consistent with this case being about disease mechanism rather than lethality.",
+ "value_for_stage3": "Noted by ffff-features and worth keeping: Y232 is a case where the OBVIOUS mechanism answer is provably wrong. The death domain binds FADD, so 'a death-domain variant breaks the FADD interface' is the inference any agent would reach; for Y232 the paper measured that it does not. An item whose plausible answer is refuted by published measurement is worth more for grading stage 3 than one that merely confirms the expected answer.",
+ "logged_by": "ffff-cases",
+ "date": "2026-12-01"
+}

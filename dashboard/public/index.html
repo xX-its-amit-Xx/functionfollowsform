@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Function Follows Form: dev dashboard</title>
+<style>
+:root{color-scheme:light dark;--b:#8884;--ok:#2a9d5c;--wip:#d98e04;--todo:#888;--ac:#3b7ddd}
+body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:0}h2{font-size:14px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em;opacity:.7}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;position:sticky;top:0;background:Canvas;padding:6px 0;z-index:2}
+nav button{border:1px solid var(--b);background:none;color:inherit;padding:5px 10px;border-radius:14px;cursor:pointer;font:inherit}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{height:10px;background:var(--b);border-radius:5px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok)}
+table{width:100%;border-collapse:collapse}td,th{padding:5px 7px;border-bottom:1px solid var(--b);text-align:left;font-size:14px;vertical-align:top}
+.done{color:var(--ok)}.wip{color:var(--wip)}.todo{color:var(--todo)}.s{font-weight:600}
+details{border-left:2px solid var(--b);margin:4px 0 4px 6px;padding-left:10px}summary{cursor:pointer}
+pre{white-space:pre-wrap;font:13px/1.45 ui-monospace,monospace;margin:6px 0}
+.tag{font-size:11px;border:1px solid var(--b);border-radius:8px;padding:0 6px;margin-left:6px;opacity:.85}
+.tag.FULL,.tag.PART,.tag.SCAN{border-color:var(--ok)}.tag.NOT-OPENED,.tag.SUMMARY,.tag.ABSTRACT{border-color:var(--wip)}
+blockquote{margin:6px 0;padding:4px 10px;border-left:3px solid var(--ac);font-style:italic}
+small,.mut{opacity:.7}input{font:inherit;padding:5px;width:100%;box-sizing:border-box;margin:6px 0}
+</style></head><body>
+<h1>Function Follows Form: dev dashboard</h1><small id="up"></small>
+<nav id="nav"></nav><div id="view"></div>
+<small>Public literature, decisions and aggregate scores only. No hidden answers or Broad data are published here. Claims show how their source was read (FULL, PART, SCAN, ABSTRACT, SUMMARY, NOT-OPENED).</small>
+<script>
+const $=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x==='class'?e.className=v:e[x]=v;k.flat().forEach(c=>e.append(c));return e};
+const tag=r=>r?$('span',{class:'tag '+r,textContent:r}):'';
+let D,cur='Overview';
+let G=null,RX=null;
+function buildG(){G={};D.units.forEach(u=>u.terms.forEach(t=>{const k=t.term.toLowerCase().replace(/\s*\(.*\)$/,'');const o=G[k];
+ if(!o||(t.plain||'').length>(o.plain||'').length)G[k]=Object.assign({},t,{unit:u.unit,key:k})}));
+ const names=Object.keys(G).filter(n=>n.length>=4).sort((a,b)=>b.length-a.length).map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ RX=new RegExp('(?<![\\w])('+names.join('|')+')(?![\\w])','gi')}
+function lin(text,path=[]){const out=[];let last=0;String(text||'').replace(RX,(m,_,i)=>{out.push(text.slice(last,i));last=i+m.length;const k=m.toLowerCase();
+ out.push(path.includes(k)||path.length>=5?$('span',{textContent:m}):termLink(m,k,path));return m});out.push(String(text||'').slice(last));return out}
+function termLink(label,k,path){const slot=$('div');const a=$('a',{href:'#',textContent:label,style:'text-decoration:underline dotted;cursor:pointer;color:var(--ac)',
+ onclick:e=>{e.preventDefault();if(slot.firstChild){slot.replaceChildren();return}slot.replaceChildren(defCard(k,path.concat(k)))}});
+ const w=$('span');w.append(a);w.append(slot);slot.style.display='block';return w}
+function defCard(k,path){const t=G[k];return $('div',{style:'border-left:3px solid var(--ac);margin:4px 0 6px 6px;padding:2px 10px;font-size:14px'},
+ $('b',{textContent:t.term}),': ',lin(t.plain,path),$('div',{class:'mut',style:'font-size:12px'},'Signals: ',lin(t.connotation||'',path),' | Context: ',lin(t.context||'',path),' | from ',t.unit),
+ (t.links||[]).length?$('div',{class:'mut',style:'font-size:12px'},'See also: ',(t.links||[]).map(x=>{const kk=x.toLowerCase().replace(/\s*\(.*\)$/,'');return G[kk]&&!path.includes(kk)?[termLink(x,kk,path),' · ']:[x+' · ']})):'')}
+const num=v=>typeof v==='number';
+function bars(items,unit,log){const mx=Math.max(...items.map(i=>i.v)),W=520;
+ const f=v=>log?Math.log10(Math.max(v,1))/Math.log10(Math.max(mx,10)):v/mx;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 700 '+(items.length*24+6));svg.style.width='100%';
+ items.forEach((it,i)=>{const y=i*24+4,w=Math.max(2,f(it.v)*W*.55);
+  const t=document.createElementNS(svg.namespaceURI,'text');t.setAttribute('x',0);t.setAttribute('y',y+14);t.setAttribute('font-size','11');t.setAttribute('fill','currentColor');t.textContent=it.k.length>46?it.k.slice(0,45)+'…':it.k;svg.append(t);
+  const r=document.createElementNS(svg.namespaceURI,'rect');r.setAttribute('x',270);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',16);r.setAttribute('fill','#3b7ddd');r.setAttribute('rx',3);svg.append(r);
+  const v=document.createElementNS(svg.namespaceURI,'text');v.setAttribute('x',275+w);v.setAttribute('y',y+13);v.setAttribute('font-size','11');v.setAttribute('fill','currentColor');v.textContent=it.v.toLocaleString()+(unit||'');svg.append(v)});return svg}
+function figure(f){const d=f.data||{};if(d.computed==='no'||d.columns)return $('div',{},$('pre',{textContent:JSON.stringify(d,null,1)}),$('small',{class:'mut',textContent:'Schema or template, no counted numbers to chart.'}));
+ let items=[],unit='';
+ if(d.datasets){items=d.datasets.filter(x=>num(x.guides)).map(x=>({k:x.name,v:x.guides}));unit=' guides'}
+ else{const flat=Object.entries(d).filter(([k,v])=>num(v)&&k!=='source');
+  const nest=Object.entries(d).filter(([k,v])=>v&&typeof v==='object'&&num(v.pct));
+  if(nest.length){items=nest.map(([k,v])=>({k:k.replace(/_/g,' ')+' ('+v.mislocalized+'/'+v.total+')',v:v.pct}));unit='%'}
+  else items=flat.map(([k,v])=>({k:k.replace(/_/g,' '),v}))}
+ const box=$('div');if(!items.length||items.some(i=>i.v<0))return $('pre',{textContent:JSON.stringify(d,null,1)});
+ const span=Math.max(...items.map(i=>i.v))/Math.max(1,Math.min(...items.map(i=>i.v)));
+ const draw=log=>{ch.replaceChildren(bars(items,unit,log))};const ch=$('div');
+ const lg=$('label',{},$('input',{type:'checkbox',style:'width:auto;margin-right:6px',onchange:e=>draw(e.target.checked)}),'log scale (use when values span orders of magnitude)');
+ box.append(ch);if(span>50)box.append(lg);draw(false);
+ box.append($('small',{class:'mut',textContent:'Source: '+(d.source||f.source||'see unit sources')+'. Bars drawn from the counted values in research/*.json; nothing was dropped.'}));
+ if(d.pathogenic_or_likely_pathogenic&&d.benign_or_likely_benign){const p=d.pathogenic_or_likely_pathogenic,out=$('div'),
+  sl=$('input',{type:'range',min:0,max:100,value:50,style:'width:60%'}),lab=$('span',{textContent:' 50%'});sl.oninput=()=>lab.textContent=' '+sl.value+'%';
+  box.prepend($('div',{style:'margin:8px 0;padding:8px;border:1px solid var(--b);border-radius:6px'},$('b',{textContent:'Predict first: '}),'what share of ClinVar pathogenic variants moved to the wrong place in the cell? ',sl,lab,' ',
+   $('button',{textContent:'Reveal',onclick:()=>out.textContent='Measured: '+p.pct+'% ('+p.mislocalized+' of '+p.total+'); you said '+sl.value+'%. Benign variants: '+d.benign_or_likely_benign.pct+'%. Source: Lacoste 2024 results text.'}),out))}
+ return box}
+
+const tabs={
+Runs(){const R=D.runs.slice().reverse();return [$('p',{class:'mut',textContent:'Scripted baselines and agent trials. Open a trial to read its notebook and experiment log, in order.'}),
+ tbl(['Run','Agent','P@10','Spearman','Queries'],R.map(r=>[r.id,r.agent,r.precision_at_10,r.spearman??'',r.oracle_calls??''])),
+ ...R.filter(r=>r.notebook).map(r=>$('details',{open:true},$('summary',{textContent:'Notebook and log: '+r.id}),$('p',{textContent:r.notes}),
+  ...r.notebook.map(e=>$('details',{},$('summary',{textContent:'Notebook entry '+e.n+' ('+e.when.replace(/^Written /,'')+')'}),$('p',{textContent:e.text}))),
+  $('details',{},$('summary',{textContent:'Experiments ('+r.experiments.length+') with the stated reason for each'}),tbl(['#','Request','Result','Reason given'],r.experiments.map(x=>[x.n,x.request,x.report,x.rationale]))),
+  $('small',{textContent:r.refused.length+' refused calls (free): '+r.refused.map(x=>x.why).join(', ')})))]},
+Overview(){const done=D.tasks.filter(t=>t.status==='done').length;
+ return [$('div',{class:'bar'},$('i',{style:'width:'+100*done/D.tasks.length+'%'})),$('div',{textContent:done+' of '+D.tasks.length+' tasks done'}),
+ $('h2',{textContent:'Tasks'}),tbl(['Task','Track','Due','Status'],D.tasks.map(t=>[t.name,t.track,t.due||'',$('span',{class:'s '+t.status,textContent:t.status})])),
+ $('h2',{textContent:'Plan'}),$('pre',{textContent:D.plan.join('\n')}),
+ $('h2',{textContent:'Eval runs'}),D.runs.length?tbl(['Run','Agent','P@10','Random','Oracle calls'],D.runs.map(r=>[r.id,r.agent,r.precision_at_10,r.random_baseline,r.oracle_calls])):$('div',{class:'mut',textContent:'No eval runs yet.'})]},
+Decisions(){return D.decisions.map(d=>$('details',{},$('summary',{textContent:d.title}),$('pre',{textContent:d.body})))},
+Research(){return D.units.map(u=>$('details',{},$('summary',{},$('b',{textContent:u.unit}),' ',$('span',{class:'mut',textContent:u.depth1||''})),
+ u.depth2?$('p',{},lin(u.depth2)):'',
+ sec('Claims ('+u.nodes.length+' top-level)',u.nodes.map(node)),
+ sec('Excerpts, verbatim, read FULL or PART ('+u.excerpts.length+')',u.excerpts.map(e=>$('div',{},$('blockquote',{textContent:'"'+e.quote+'"'}),$('small',{textContent:e.where+' · source '+e.source+' · '}),tag(e.read),$('div',{class:'mut',textContent:e.note||''})))),
+ sec('Terms ('+u.terms.length+')',u.terms.map(t=>$('details',{},$('summary',{textContent:t.term}),$('div',{},lin(t.plain)),$('small',{textContent:'Signals: '+(t.connotation||'')+' | Context: '+(t.context||'')})))),
+ sec('Figures ('+u.figure_data.length+')',u.figure_data.map(f=>$('details',{},$('summary',{textContent:f.title}),$('div',{},lin(f.what_it_teaches)),figure(f),$('small',{textContent:'Reader changes: '+(f.interaction||'')})))),
+ sec('Sources ('+u.sources.length+')',u.sources.map(s=>$('div',{},$('a',{href:s.url,target:'_blank',rel:'noopener',textContent:s.title}),' ',tag(s.read),$('small',{textContent:' '+(s.authors||'')+' '+(s.year||'')+' '+(s.doi_or_pmid||'')})))),
+ sec('Not known / not opened ('+u.unknowns.length+')',[$('ul',{},u.unknowns.map(x=>$('li',{textContent:x})))]),
+ u.generalises?$('p',{},$('b',{textContent:'Generalises: '}),u.generalises):''))},
+'Case studies'(){const q=$('input',{placeholder:'filter (gene, mechanism, status, tier)'}),sel=$('select',{},['all','explained','partly','unexplained'].map(x=>$('option',{textContent:x}))),b=$('div');
+ const draw=()=>{const C=D.casestudies.slice().sort((a,b)=>((b.overlap||0)-(a.overlap||0))||((b.chain||[]).length-(a.chain||[]).length)).filter(c=>(sel.value==='all'||c.explanation_status===sel.value)&&JSON.stringify(c).toLowerCase().includes(q.value.toLowerCase()));
+  b.replaceChildren($('div',{class:'mut',textContent:C.length+' of '+D.casestudies.length+' case studies. Explained: '+D.casestudies.filter(c=>c.explanation_status==='explained').length+', partly: '+D.casestudies.filter(c=>c.explanation_status==='partly').length+', unexplained: '+D.casestudies.filter(c=>c.explanation_status==='unexplained').length}),
+  ...C.map(c=>$('details',{},$('summary',{},$('b',{textContent:c.title}),(c.chain||[]).length?$('span',{class:'tag FULL',textContent:'chain: '+c.chain.length+' steps, '+(c.overlap||'?')+' lines'}):'',$('span',{class:'tag '+(c.explanation_status==='explained'?'FULL':'SUMMARY'),textContent:c.explanation_status}),$('span',{class:'tag',textContent:c.evidence_tier}),c.difficulty_proposed?$('span',{class:'tag',textContent:c.difficulty_proposed+' (proposed)'}):''),
+   $('div',{},$('b',{textContent:'System: '}),c.system,' · ',$('b',{textContent:'Gene/variant: '}),(c.gene||'')+' '+(c.variant||'')),
+   $('div',{},$('b',{textContent:'Observed: '}),lin(c.observation)),c.expected?$('div',{},$('b',{textContent:'Expected: '}),lin(c.expected)):'',
+   c.mechanism_class?$('div',{},$('b',{textContent:'Candidate mechanism: '}),lin(c.mechanism_class)):'',c.caveats?$('div',{class:'mut',},$('b',{textContent:'Caveats: '}),lin(c.caveats)):'',
+   c.next_experiment?$('div',{},$('b',{textContent:'Would separate the explanations: '}),c.next_experiment):'',
+   (c.chain||[]).length?$('details',{},$('summary',{},$('b',{textContent:'Mechanism chain, step by step ('+c.chain.length+' steps, '+(c.overlap||'?')+' independent evidence lines)'})),
+     ...c.chain.map((st,i)=>$('details',{},$('summary',{},String(i+1)+'. ',lin(String(st.step).replace(/^\d+\.?\s*/,'')||'step '+(i+1)),$('span',{class:'tag',textContent:st.tier||''}),tag(st.source&&st.source.read)),
+       st.what_happens?$('div',{},lin(st.what_happens)):'',
+       st.quote?$('blockquote',{textContent:'"'+st.quote+'"'}):'',
+       st.source?$('small',{},st.source.url?$('a',{href:st.source.url,target:'_blank',rel:'noopener',textContent:st.source.title||st.source.id}):(st.source.title||''),' ',tag(st.source.read)):''))):'',
+   $('small',{},'Source: ',$('a',{href:c.source.url,target:'_blank',rel:'noopener',textContent:c.source.title}),tag(c.source.read),' · logged '+c.date))))};
+ q.oninput=sel.onchange=draw;draw();return [sel,q,b]},
+Glossary(){const q=$('input',{placeholder:'search terms'}),b=$('div');const ks=Object.keys(G).sort();
+ const draw=()=>b.replaceChildren(...ks.filter(k=>k.includes(q.value.toLowerCase())).map(k=>$('details',{},$('summary',{textContent:G[k].term}),defCard(k,[k]))));q.oninput=draw;draw();
+ return [$('p',{class:'mut',textContent:ks.length+' terms from all units. Blue dotted words inside any definition or claim open their own definition in place; open as deep as you like, click again to close.'}),q,b]},
+'Box design'(){return [$('pre',{textContent:D.box_design}),$('h2',{textContent:'Ground-truth schema'}),$('pre',{textContent:D.ground_truth})]},
+'Human attention'(){return [$('p',{class:'mut',textContent:'Where team time is most valuable: strange, overlapping cases. Items are reasoning until sourced.'}),$('ol',{},D.attention.map(a=>$('li',{textContent:a.replace(/^\d+\.\s*/,'')})))]},
+Cases(){const q=$('input',{placeholder:'filter by gene or mechanism'}),b=$('div');
+ const draw=()=>{b.replaceChildren(D.cases.length?tbl(['Gene','Change','LFC','Lethal','Mechanism','Evidence','Tier'],D.cases.filter(c=>JSON.stringify(c).toLowerCase().includes(q.value.toLowerCase())).map(c=>[c.gene,c.ref_aa+c.position+c.alt_aa,c.lfc??'',String(c.stage1_lethal),c.mechanism_class,c.evidence_tier,c.difficulty])):$('div',{class:'mut',textContent:'No cases yet. The dev set is built from public data only; the held-out set is never shown here.'}))};
+ q.oninput=draw;draw();return [q,b]}
+};
+function tbl(h,rows){return $('table',{},$('tr',{},h.map(x=>$('th',{textContent:x}))),rows.map(r=>$('tr',{},r.map(c=>$('td',{},c)))))}
+function sec(t,k){return $('details',{},$('summary',{textContent:t}),k)}
+function node(n){const s=$('summary',{},lin(n.claim||''),tag(n.read),n.confidence?$('span',{class:'tag',textContent:n.confidence}):'');
+ return $('details',{},s,n.why?$('div',{},lin(n.why)):'',n.source?$('small',{textContent:'source '+n.source}):'',n.children.map(node))}
+function show(){const nav=document.getElementById('nav');nav.replaceChildren(...Object.keys(tabs).map(k=>$('button',{textContent:k,className:k===cur?'on':'',onclick:()=>{cur=k;location.hash=k;show()}})));
+ view.replaceChildren(...[tabs[cur]()].flat())}
+fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;buildG();up.textContent='Updated '+d.updated;const h=decodeURIComponent(location.hash.slice(1));if(tabs[h])cur=h;show()});
+</script></body></html>

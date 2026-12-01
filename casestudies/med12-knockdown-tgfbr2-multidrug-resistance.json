@@ -1,0 +1,24 @@
+{
+ "id": "med12-knockdown-tgfbr2-multidrug-resistance",
+ "title": "Losing MED12 makes cancer cells resistant to ALK, EGFR, MEK and BRAF inhibitors through TGF-beta receptor 2",
+ "system": "Large-scale RNAi screen; lung and other cancer cell lines; patient data",
+ "gene": "MED12",
+ "variant": "knockdown / loss (MED12 is also mutated in cancers)",
+ "observation": "Per the abstract: MED12 is partly cytoplasmic where it negatively regulates TGF-beta receptor 2 by physical interaction; suppressing MED12 activates TGF-beta signalling, which is necessary and sufficient for resistance, drives MEK/ERK, and gives an EMT-like phenotype. A TGF-beta receptor inhibitor restores drug response.",
+ "expected": "A transcription-complex subunit (Mediator) would be expected to act in the nucleus on gene expression.",
+ "explanation_status": "partly",
+ "mechanism_class": "moonlighting cytoplasmic function: direct binding and restraint of a receptor",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "hard",
+ "caveats": "Abstract only; it is about loss of MED12, not specific missense variants. [Orchestrator 2026-12-01: status lowered from explained to partly because the source was read only as ABSTRACT; the full text was not read.]",
+ "source": {
+  "id": "23178117",
+  "title": "MED12 controls the response to multiple cancer drugs through regulation of TGF-beta receptor signaling",
+  "url": "https://doi.org/10.1016/j.cell.2012.10.035",
+  "read": "ABSTRACT",
+  "doi_or_pmid": "10.1016/j.cell.2012.10.035 / PMID 23178117 / PMC3672971"
+ },
+ "logged_by": "u14",
+ "next_experiment": "Test whether cancer-associated MED12 missense alleles (exon 1/2 hotspot) lose TGFBR2 binding.",
+ "date": "2026-12-01"
+}

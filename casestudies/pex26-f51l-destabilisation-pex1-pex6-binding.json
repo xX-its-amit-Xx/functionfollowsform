@@ -1,0 +1,85 @@
+{
+ "id": "pex26-f51l-destabilisation-pex1-pex6-binding",
+ "gene": "PEX26",
+ "variant": "F51L (c.153C>A, NM_017929.5; NP_060399.1 p.Phe51Leu). PEX26 is NOT one of our 47 genes; its binding partner PEX6 is.",
+ "title": "PEX26 F51L: a conservative-looking swap that destabilises a protein, loses its partner, and shows up only when the cell is heated (full chain, 7 steps)",
+ "system": "Skin fibroblasts from an Ashkenazi Jewish family with four affected siblings (homozygous), compared with control fibroblasts; PEX26-deficient Chinese hamster ovary cells (ZP167) for co-immunoprecipitation; cultured at 30, 37 and 42 degrees Celsius; immunoblotting, immunofluorescence, EGFP import reporters, liquid chromatography with tandem mass spectrometry, radiolabelled fatty-acid oxidation",
+ "observation": "Four siblings homozygous for PEX26 F51L have non-syndromic sensorineural hearing loss and nothing else - no Zellweger features at all. Their fibroblasts look NORMAL by immunostaining: peroxisomal matrix proteins are in punctate peroxisomes, protein processing is normal, plasmalogens and fatty-acid beta-oxidation are normal. Yet Pex26 protein is down to about 30% of control, its binding to the Pex1-Pex6 complex is severely impaired, the import RATE of newly made matrix proteins is significantly decreased, and at 42 degrees the matrix proteins go diffuse, i.e. import fails.",
+ "expected": "Phenylalanine to leucine is the kind of substitution a chemistry-aware rule calls conservative: both are hydrophobic, both bulky, no charge change, side-chain volume falls only from about 190 to 167 cubic angstrom. It should be tolerated. It is not.",
+ "explanation_status": "explained",
+ "evidence_tier": "T2",
+ "mechanism_class": "protein destabilisation leading to a lost protein-protein interaction (partial, temperature-sensitive loss of function)",
+ "difficulty_proposed": "hard",
+ "overlap": 3,
+ "overlap_lines": [
+  "T2 patient-derived fibroblasts: immunoblot quantification of Pex26 level, EGFP-reporter import rate, temperature-shift assay, lipid mass spectrometry, beta-oxidation activity",
+  "T3 co-immunoprecipitation of Flag-tagged wild-type vs F51L Pex26 with Pex1-HA and Pex6-HA in PEX26-null hamster cells",
+  "T1 human genetics: homozygous in four affected siblings and heterozygous in both parents, confirmed by Sanger sequencing and by reverse-transcription PCR on patient RNA; 4 of 178,684 gnomAD exomes, no homozygotes, all four carriers Ashkenazi Jewish, estimated carrier frequency 1 in 1,878; deposited in ClinVar as SCV000804559"
+ ],
+ "source": {
+  "id": "30446579",
+  "title": "A newly identified mutation in the PEX26 gene is associated with a milder form of Zellweger spectrum disorder (Tanaka AJ, Okumoto K, Tamura S, et al., Cold Spring Harb Mol Case Stud 2018)",
+  "url": "https://doi.org/10.1101/mcs.a003483",
+  "read": "FULL"
+ },
+ "chain": [
+  {
+   "step": "1. A peroxisome has to import every protein it works with, already folded, through its membrane.",
+   "what_happens": "A peroxisome is a small organelle wrapped in a single membrane that handles chemistry too dangerous to leave loose in the cell: breaking down very-long-chain fatty acids, destroying hydrogen peroxide, building ether phospholipids and bile acids. It makes none of its own enzymes. Each one is built in the cytoplasm carrying a short address tag - peroxisome-targeting signal 1 (PTS1) at the C-terminus, or signal 2 (PTS2) near the N-terminus - and a receptor carries it to the membrane and pushes it through. Unusually, peroxisomes import proteins that are ALREADY FOLDED, even assembled oligomers, so the import machine must do real mechanical work.",
+   "evidence": "Background in the paper, cited to the peroxisome literature.",
+   "tier": "T3",
+   "quote": "Peroxisomes are single membrane-bounded organelles that function in numerous metabolic pathways, including beta-oxidation of very long-chain fatty acids (VLCFA), detoxification of hydrogen peroxides, and synthesis of ether phospholipids and bile acids [Introduction]"
+  },
+  {
+   "step": "2. The machine that does that work is the Pex1-Pex6 motor, and Pex26 is the bracket that bolts it to the membrane.",
+   "what_happens": "Pex1 and Pex6 are AAA ATPases: ring-shaped enzymes that burn ATP to pull a protein chain through a central pore, the same family and the same trick as the proteasome's unfolding motor. They recycle the import receptor back out of the membrane so it can fetch the next cargo. But they are soluble, and a motor floating in the cytoplasm is useless. Pex26 is a small membrane protein whose N-terminal cytoplasmic region holds the Pex1-Pex6 complex against the peroxisome membrane: residues 12-77 bind Pex1-Pex6, residues 78-85 bind Pex14. Phe51 sits inside the Pex1-Pex6 binding region.",
+   "evidence": "The authors' own earlier mapping of the interacting regions (Tamura et al. 2014, cited, NOT-OPENED by us); Fig. 1B of this paper places F51 within residues 12-77.",
+   "tier": "T3",
+   "quote": "we demonstrated that the region of Pex26 protein encompassing residues 12-77 and 78-85 in the amino-terminal region is involved in the interaction with the Pex1-Pex6 complex and Pex14, respectively [Results]",
+   "note": "PEX6 is one of our 47 genes. This case is therefore about the mechanism of OUR gene's partner, and it is the clearest published account of what the Pex1-Pex6 complex needs in order to be positioned at all."
+  },
+  {
+   "step": "3. Phenylalanine to leucine is a small chemical change that nonetheless destabilises the protein - measured, not inferred.",
+   "what_happens": "Phenylalanine's side chain is a flat benzene ring; leucine's is a branched three-carbon isopropyl group. Both are greasy and neither carries charge, which is why substitution matrices score the swap mildly. But a flat ring and a branched blob are not interchangeable when the residue is packed into a specific slot: an aromatic ring makes face-to-face stacking contacts and fills a flat cavity, and replacing it with a branched aliphatic group leaves gaps and wrong angles. The consequence here is not a misfolded protein that jams, but one the cell degrades: Pex26 protein falls to about 30% of control, while the messenger RNA is present (the change is detectable in reverse-transcription PCR from patient RNA), so the loss is at the protein level.",
+   "evidence": "Immunoblot with densitometry on organelle fractions: Pex26 reduced to about 30% of control. Phe51 lies in a region highly conserved across rhesus macaque, elephant, giant panda, dog, Xenopus and zebrafish. Predicted damaging by SIFT (0.00), PROVEAN (-4.56), PolyPhen-2 (0.999), MetaSVM (0.4751), CADD 23.0.",
+   "tier": "T2",
+   "quote": "Pex26 protein levels were reduced to ~30% of control fibroblasts as quantified by densitometry (Fig. 3B), suggesting that the c.153C>A mutation in PEX26 reduces the stability of Pex26. [Results]",
+   "note": "The in-silico predictors all call it damaging, so this is not a case where prediction fails - it is a case where a CHEMISTRY-RULE baseline of the kind D-014 proposes (charge flip, volume change, burial) would be unimpressed, while a conservation-based predictor would not be. That contrast is the useful part."
+  },
+  {
+   "step": "4. Less protein, and what remains binds its partner badly: the bracket no longer holds the motor.",
+   "what_happens": "Two defects compound. There is less Pex26, and the Pex26 that exists has lost affinity for Pex1-Pex6. Tested cleanly by putting Flag-tagged wild-type or F51L Pex26 into PEX26-null hamster cells together with tagged Pex1 and Pex6 and pulling the Flag down: wild type brings both partners with it, F51L brings almost nothing.",
+   "evidence": "Co-immunoprecipitation in CHO ZP167 (PEX26-null) cells: Pex1-HA and Pex6-HA readily detected in wild-type Flag-Pex26 pulldowns, 'only barely discernible' with Flag-Pex26-F51L.",
+   "tier": "T3",
+   "quote": "Pex1-HA and Pex6-HA were only barely discernible in the immunoprecipitates of mutant Flag-Pex26-F51L, indicating that the mutant protein less efficiently recruits the Pex1-Pex6 complexes to peroxisomes (Fig. 6, right panel). [Results]"
+  },
+  {
+   "step": "5. And yet the cell looks completely normal - because a RATE defect is invisible to a snapshot.",
+   "what_happens": "This is the most instructive part of the case and the part most relevant to our scoring. Stain the patient's fibroblasts and every peroxisomal matrix protein is where it should be, in punctate peroxisomes. Processing of acyl-CoA oxidase and sterol carrier protein x is normal, the PTS2 proteins are in their mature forms, membrane proteins are at normal levels, plasmalogens are normal, fatty-acid beta-oxidation is normal. The only hint in the snapshot is that catalase is ELEVATED. The defect is in the RATE: when newly made EGFP-tagged cargo is expressed and followed, its import into peroxisomes is significantly slower than control. At steady state a slow importer still fills its peroxisomes; it just takes longer. A still photograph of a queue does not show how fast the queue moves.",
+   "evidence": "Immunofluorescence of catalase, PTS1 proteins, acyl-CoA oxidase and alkyldihydroxyacetonephosphate synthase all normal at 37 degrees; immunoblots of processing intermediates normal; EGFP-PTS1, PTS2-EGFP and EGFP-catalase import significantly decreased (p < 0.05 and p < 0.001, two-sided Welch t-test, n=3).",
+   "tier": "T2",
+   "quote": "The peroxisomal import of newly synthesized EGFP-tagged proteins was significantly decreased in Pex26-F51L fibroblasts as compared to control cells (Fig. 5). These results show that the mutated Pex26 protein is less effective in the peroxisomal import of matrix proteins. [Results]"
+  },
+  {
+   "step": "6. Heat the cells and the hidden defect becomes an obvious one: the signature of a marginally stable protein.",
+   "what_happens": "At 42 degrees Celsius the matrix proteins go from punctate to diffuse - they are no longer imported - and the mutant Pex26 becomes barely detectable. This temperature sensitivity is the classic readout of a protein that is folded but only just: raise the thermal energy and the marginal fold unfolds, and the cell's quality control destroys it. Lower the temperature and the same protein works better. It also explains the clinical grading in this disease family: across peroxisome-biogenesis patients, temperature-sensitive cell lines come from the MILDER end of the spectrum, while fibroblasts from severe Zellweger syndrome are not temperature sensitive, because their protein is not marginal, it is dead.",
+   "evidence": "Five days at 42 degrees: catalase, PTS1 proteins and thiolase all diffuse in patient cells, punctate in controls; mutant Pex26 nearly undetectable on immunoblot at 42 degrees. The milder-phenotype / temperature-sensitivity association is cited to Steinberg et al. 2006 and Matsumoto et al. 2003b (NOT-OPENED by us).",
+   "tier": "T2",
+   "quote": "In Pex26-F51L fibroblasts cultured at 42 degrees C, the mutated protein was barely detectable (Fig. 4B, lanes 3,4). [Results]",
+   "note": "A temperature-shift experiment is a cheap, general way to expose a stability defect that a steady-state assay misses. The same logic is why temperature-sensitive mutants were the workhorse of classical genetics."
+  },
+  {
+   "step": "7. The whole-organism result: one biochemical defect, one tissue affected, and nothing else.",
+   "what_happens": "Severe PEX26 variants cause Zellweger syndrome - death usually within the first year, with profound hypotonia, seizures and liver failure. These four siblings have hearing loss and are otherwise healthy. The only metabolic abnormality found was a fall in docosahexaenoic acid (DHA) specifically within ether phospholipids, with total plasmalogens and beta-oxidation intact. Why the ear? The authors can only point at the context: peroxisome biogenesis matters in cochlear hair cells, and a separate deafness gene, PJVK (pejvakin), is thought to regulate peroxisome dynamics in those same cells. So a cell type that leans hard on peroxisomes feels a rate reduction that other tissues absorb.",
+   "evidence": "Clinical data on four siblings (mild to moderate-severe bilateral symmetric sensorineural hearing loss, onset 12 months to 3 years, no other medical findings); lipid mass spectrometry showing reduced DHA in ether phospholipids with normal total plasmalogens and normal C24:0 beta-oxidation; the cochlear link is cited to Delmaghani et al. 2003 and 2015 (NOT-OPENED by us).",
+   "tier": "T2",
+   "quote": "It remains to be determined how the F51L variant affecting the function and expression of PEX26 causes hearing loss. [Discussion]",
+   "note": "The authors say outright that the final link is unexplained, and so do we. This is where the chain genuinely stops: steps 1-6 are mechanism, step 7 is association plus a plausible context."
+  }
+ ],
+ "overlap_screen": "Two measurements of my own, both bearing on whether our box could ever test this. (1) THE SUBSTITUTION IS UNREACHABLE. I enumerated the standard genetic code: getting from phenylalanine (TTT, TTC) to leucine by a single nucleotide change requires T->C, T->A, T->G, C->A or C->G. Our screens use BE3 and BE4, both CYTOSINE base editors, which make C->T on the sense strand (read as G->A on the antisense). None of the five required changes is one of those, so F->L is CHEMICALLY UNREACHABLE by our editors - it is not a sampling gap but an impossibility. Confirmed empirically: there are ZERO F->L changes among the 211 distinct PEX6 changes in our screen, and the same holds across the dataset. This independently reproduces D-015 and the D-015 addendum from a different direction, which is a check that both are right. (2) PEX6 COVERAGE AND ITS ONE USABLE CELL LINE. Our screen covers PEX6 at 209 distinct positions with 211 distinct changes - good coverage. But PEX6 stop-gains deplete cells in only ONE of the five lines: MELJUSO mean LFC -1.124 (n=18) against a control mean of +0.025, while HAP1 is -0.067, A375 +0.114, HA1E +0.139 and OVCAR8 actually +0.209 (n=18). So although PEX6 has 11 exact ClinVar pathogenic overlaps and is one of only 8 genes in the gradeable set (disease/gene_disease.md), everything gradeable about it rests on a single cell line. Any PEX6 score must name MELJUSO or it means nothing.",
+ "caveats": "(a) PEX26 IS NOT ONE OF OUR 47 GENES. This case is logged for the mechanism, not as a scoring item: it describes what the Pex1-Pex6 complex needs, and PEX6 is ours. Do not count it as evidence about a PEX6 variant. (b) Recessive and homozygous in patients; our screen makes single edits in a cancer line, so the dosage is not comparable. (c) The region mapping (residues 12-77 binding Pex1-Pex6), the temperature-sensitivity/severity association, and the cochlear peroxisome link are all cited to earlier papers that we did NOT open (Tamura 2014, Steinberg 2006, Matsumoto 2003b, Delmaghani 2003 and 2015). (d) The co-immunoprecipitation is overexpressed tagged protein in hamster cells at 30 degrees, not endogenous protein at 37; and because F51L protein is expressed at a lower level than wild type in that assay too, reduced pulldown partly reflects less bait. The authors note the lower expression but do not normalise the pulldown to it, so 'loses binding' and 'there is less of it' are not fully separated. (e) Only four patients, one family, one founder variant; the gnomAD frequency is from the paper (2018) and was not re-checked. (f) The step-7 tissue specificity is explicitly unexplained by the authors. (g) All screen and genetic-code numbers in this entry are my own computation.",
+ "next_experiment": "For the box: this is a good candidate for a HARD tier item (D-003) in a form the box CAN test. Our data cannot make F51L, but it can make other changes in PEX6 itself, and PEX6 is gradeable in MELJUSO. The question to put to an agent is the one this paper answers: distinguish a change that abolishes a partner interaction from one that destabilises the protein so there is less of it - two mechanisms with the SAME lethality readout and different cures (a binding-site change cannot be rescued by more protein; a stability defect can). Our LFC oracle cannot tell them apart, which is exactly D-018's problem restated for a case where the answer is known. Ask ffff-features for the predicted burial of PEX6's covered positions in MELJUSO-gradeable range, since a stability mechanism predicts buried residues and an interface mechanism predicts exposed ones - that is a testable, computable split.",
+ "logged_by": "ffff-cases",
+ "date": "2026-12-01"
+}

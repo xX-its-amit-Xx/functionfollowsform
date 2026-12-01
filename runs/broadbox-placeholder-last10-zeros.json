@@ -1,0 +1,10 @@
+{
+ "id": "broadbox-placeholder-last10-zeros",
+ "time": "2026-12-01",
+ "agent": "broadbox-derived:broadbox-placeholder-last10-zeros",
+ "precision_at_10": 0.0,
+ "random_baseline": 0.1,
+ "oracle_calls": 0,
+ "spearman": 0.0,
+ "notes": "From check-report: picks = last 10 as listed, all values 0; placeholder, not a strategy. [ffff-proto, public data, 10 held-out genes, 120 cases]"
+}

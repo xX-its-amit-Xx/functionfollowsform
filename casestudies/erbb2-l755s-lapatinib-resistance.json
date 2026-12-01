@@ -1,0 +1,23 @@
+{
+ "id": "erbb2-l755s-lapatinib-resistance",
+ "title": "HER2 (ERBB2) L755S acquired under lapatinib treatment confers resistance; irreversible inhibitors still work",
+ "system": "BT474 breast-cancer lines made resistant in culture; ectopic expression; xenografts",
+ "gene": "ERBB2",
+ "variant": "L755S",
+ "observation": "Per the abstract: L755S was the only common somatic mutation gained in two independently derived lapatinib-resistant lines; ectopic L755S gave lapatinib resistance in three parental lines, mutant-specific siRNA reversed it, and afatinib and neratinib (irreversible inhibitors) still inhibited growth and AKT/MAPK signalling. A second paper (Li 2019, abstract only) reports L755S hyperactivates MAPK and PI3K/AKT/mTOR.",
+ "expected": "An activating kinase mutation would be expected to increase sensitivity or have no drug effect.",
+ "explanation_status": "partly",
+ "mechanism_class": "kinase-domain change reduces reversible-inhibitor binding / reactivates HER signalling",
+ "evidence_tier": "T2",
+ "difficulty_proposed": "medium",
+ "caveats": "Abstract only for both papers; structural basis of reduced lapatinib binding is not stated in the abstracts.",
+ "source": {
+  "id": "28487443",
+  "title": "HER2 Reactivation through Acquisition of the HER2 L755S Mutation as a Mechanism of Acquired Resistance to HER2-targeted Therapy in HER2+ Breast Cancer",
+  "url": "https://doi.org/10.1158/1078-0432.CCR-16-2191",
+  "read": "ABSTRACT",
+  "doi_or_pmid": "10.1158/1078-0432.CCR-16-2191 / PMID 28487443 / PMC5762201"
+ },
+ "logged_by": "u14",
+ "date": "2026-12-01"
+}

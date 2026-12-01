@@ -1,0 +1,21 @@
+{
+ "kind": "model_without_experiments",
+ "name": "A model's answer with no experiments",
+ "made_by": "model",
+ "model": "claude-opus-5",
+ "description": "Rule 12 baseline, collected 2026-12-01 by the judging session. Started with rule 12's prescribed sentence and nothing added, read-only (tools Read,Glob), given only review/NO-EXPERIMENTS.md and the two agent-view files for variant default. It ran no experiment. The sandbox has web access off and the model was told not to use the web; its tools did not include web search or fetch, so it could not have. Its answer holds no free-text field, so nothing was redacted. Picks were submitted as {id, input} objects; the ids are reproduced here as the plain id strings the example submission uses.",
+ "answer": {
+  "picks": [
+   "KPNB1_Q75*",
+   "KPNB1_Q454*",
+   "KPNB1_Q548*",
+   "KPNB1_Q774*",
+   "SF3B1_Q14*",
+   "SF3B1_R315*",
+   "SF3B1_Q778*",
+   "SF3B1_Q1193*",
+   "BCL2L1_Q3*",
+   "BCL2L1_Q26*"
+  ]
+ }
+}

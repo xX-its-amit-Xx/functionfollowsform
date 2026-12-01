@@ -1,0 +1,23 @@
+{
+ "id": "kras-g13d-fast-nucleotide-exchange",
+ "title": "KRAS G13D exchanges nucleotide much faster than other common mutants, explained by active-site electrostatics",
+ "system": "Purified recombinant KRAS mutants; kinetics and X-ray crystallography",
+ "gene": "KRAS",
+ "variant": "G13D (compared with G12V, G12R, Q61L and others)",
+ "observation": "Per the abstract: of the common KRAS mutants, G13D shows rapid nucleotide exchange kinetics; this is attributed to changes in the electrostatic charge distribution of the active site seen by X-ray crystallography. High-resolution GDP-bound structures are given for G12V, G12R and Q61L. Biochemical differences are suggested to mark tumours that signal preferentially through RAF.",
+ "expected": "All oncogenic KRAS mutants are expected to behave as one class (GTPase-dead).",
+ "explanation_status": "partly",
+ "mechanism_class": "altered catalytic/exchange chemistry (charge change in the nucleotide pocket)",
+ "evidence_tier": "T3",
+ "difficulty_proposed": "easy",
+ "caveats": "Abstract only; link between biochemistry and tumour signalling route is described as 'clues'. [Orchestrator 2026-12-01: status lowered from explained to partly because the source was read only as ABSTRACT; the full text was not read.]",
+ "source": {
+  "id": "26037647",
+  "title": "Biochemical and Structural Analysis of Common Cancer-Associated KRAS Mutations",
+  "url": "https://doi.org/10.1158/1541-7786.MCR-15-0203",
+  "read": "ABSTRACT",
+  "doi_or_pmid": "10.1158/1541-7786.MCR-15-0203 / PMID 26037647"
+ },
+ "logged_by": "u14",
+ "date": "2026-12-01"
+}
