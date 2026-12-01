@@ -1,0 +1,108 @@
+{
+ "_meta": {
+  "confound": "protein length",
+  "why": "length drives AlphaFold confidence DOWN, targetable residues UP, therefore replicated changes UP (which decides whether reliability can be ESTABLISHED), and ClinVar richness UP - so it manufactures apparent trade-offs that are one common cause",
+  "method": "Spearman partial correlation: r(x,y|L) = (rxy - rxL*ryL) / sqrt((1-rxL^2)(1-ryL^2))",
+  "n_genes": 47,
+  "one_cell_line": "be3/HAP1",
+  "caveat": "with ~47 genes these are descriptive; a partial correlation also assumes length is measured without error, which it is"
+ },
+ "length_vs_each_property": {
+  "confident structure fraction": {
+   "spearman_vs_length": -0.4334,
+   "t": -3.19
+  },
+  "functional annotation fraction": {
+   "spearman_vs_length": 0.1094,
+   "t": 0.73
+  },
+  "number of measured changes": {
+   "spearman_vs_length": 0.9199,
+   "t": 15.561
+  },
+  "replicated changes available": {
+   "spearman_vs_length": 0.8539,
+   "t": 10.885
+  },
+  "reliability (best-powered line)": {
+   "spearman_vs_length": 0.2283,
+   "t": 1.556
+  },
+  "biological partners known": {
+   "spearman_vs_length": -0.0032,
+   "t": -0.021
+  }
+ },
+ "checks": {
+  "confident structure fraction x reliability (best-powered line)": {
+   "raw": -0.1324,
+   "x_vs_length": -0.4334,
+   "y_vs_length": 0.2283,
+   "partial_controlling_length": -0.0381,
+   "n": 47,
+   "t_raw": -0.886,
+   "t_partial": -0.253,
+   "verdict": "length explains it"
+  },
+  "confident structure fraction x replicated changes available": {
+   "raw": -0.5612,
+   "x_vs_length": -0.4334,
+   "y_vs_length": 0.8539,
+   "partial_controlling_length": -0.4075,
+   "n": 47,
+   "t_raw": -4.498,
+   "t_partial": -2.96,
+   "verdict": "survives controlling for length"
+  },
+  "confident structure fraction x functional annotation fraction": {
+   "raw": 0.2156,
+   "x_vs_length": -0.4334,
+   "y_vs_length": 0.1094,
+   "partial_controlling_length": 0.2936,
+   "n": 47,
+   "t_raw": 1.465,
+   "t_partial": 2.037,
+   "verdict": "survives controlling for length"
+  },
+  "biological partners known x reliability (best-powered line)": {
+   "raw": -0.2256,
+   "x_vs_length": -0.0032,
+   "y_vs_length": 0.2283,
+   "partial_controlling_length": -0.2309,
+   "n": 47,
+   "t_raw": -1.536,
+   "t_partial": -1.574,
+   "verdict": "survives controlling for length"
+  },
+  "biological partners known x confident structure fraction": {
+   "raw": 0.2036,
+   "x_vs_length": -0.0032,
+   "y_vs_length": -0.4334,
+   "partial_controlling_length": 0.2244,
+   "n": 47,
+   "t_raw": 1.379,
+   "t_partial": 1.527,
+   "verdict": "survives controlling for length"
+  },
+  "interface fraction of measured positions x confident structure fraction": {
+   "raw": 0.4619,
+   "x_vs_length": -0.3875,
+   "y_vs_length": -0.4334,
+   "partial_controlling_length": 0.3539,
+   "n": 47,
+   "t_raw": 3.454,
+   "t_partial": 2.51,
+   "verdict": "survives controlling for length"
+  },
+  "replicated changes available x reliability (best-powered line)": {
+   "raw": 0.2043,
+   "x_vs_length": 0.8539,
+   "y_vs_length": 0.2283,
+   "partial_controlling_length": 0.0183,
+   "n": 47,
+   "t_raw": 1.384,
+   "t_partial": 0.121,
+   "verdict": "length explains it"
+  }
+ }
+}

@@ -89,6 +89,19 @@ def load_interfaces():
 def main():
     ann = load_annotation()
     ifc = load_interfaces()
+    # PROTEIN LENGTH IS A CONFOUND AND IS CARRIED EXPLICITLY (D-310, ffff-cases's
+    # D-210). It drives three things at once: AlphaFold confidence DOWN (long
+    # proteins have disordered stretches), the number of targetable residues UP, and
+    # therefore the number of replicated changes UP, which decides whether a gene's
+    # label reliability can be established at all. It also drives ClinVar richness
+    # up. So length produces apparent trade-offs between structure quality, label
+    # reliability and disease annotation that are not trade-offs at all - one common
+    # cause, several apparent inversions. Both this stream and the cases stream
+    # published a spurious anti-correlation before controlling for it. Any per-gene
+    # comparison in this project must report length alongside it; see
+    # features/confound_check.py.
+    refseqs = json.load(open(os.path.join(HERE, "reference_sequences.json")))["genes"]
+    n_changes_per_gene = defaultdict(set)
 
     # 1. Collect per-change measurements, kept separate by cell line and editor.
     #    value lists hold one entry per GUIDE, so we can report how many guides
@@ -119,13 +132,16 @@ def main():
                 continue
             obs[(r["gene"], pos, ref, alt, ed, cl)].append(lfc)
 
+    for (gene, pos, r_aa, a_aa, _ed, _cl) in obs:
+        n_changes_per_gene[gene].add((pos, r_aa, a_aa))
+
     # 2. Emit one row per (change, editor, cell line)
     rows = []
-    for (gene, pos, ref, alt, ed, cl), vals in sorted(obs.items()):
+    for (gene, pos, ref_aa, alt, ed, cl), vals in sorted(obs.items()):
         a = ann.get((gene, pos), {})
-        chem = stop_gain_chemistry() if alt == "*" else substitution_chemistry(ref, alt)
+        chem = stop_gain_chemistry() if alt == "*" else substitution_chemistry(ref_aa, alt)
         row = {
-            "gene": gene, "position": pos, "ref_aa": ref, "alt_aa": alt,
+            "gene": gene, "position": pos, "ref_aa": ref_aa, "alt_aa": alt,
             "editor": ed, "cell_line": cl,
             "lfc_mean": round(statistics.fmean(vals), 5),
             "lfc_min": round(min(vals), 5), "lfc_max": round(max(vals), 5),
@@ -134,7 +150,7 @@ def main():
             "uniprot_accession": a.get("uniprot_accession"),
             "screen_sequence_id": a.get("screen_sequence_id"),
             "ref_aa_matches_reference_sequence": (
-                None if not a else a.get("ref_aa") == ref),
+                None if not a else a.get("ref_aa") == ref_aa),
         }
         # GUARD. A structural value is carried only if the residue it was computed
         # on is demonstrably the right residue: the amino acid in the model must
@@ -162,6 +178,9 @@ def main():
         iv = ifc.get((gene, pos), {})
         for k in INTERFACE_KEYS:
             row[k] = iv.get(k)
+        # the confound, carried on every row
+        row["protein_length"] = (refseqs.get(gene) or {}).get("length")
+        row["n_distinct_changes_in_gene"] = len(n_changes_per_gene[gene])
         rows.append(row)
 
     out = os.path.join(HERE, "residue_features.csv")

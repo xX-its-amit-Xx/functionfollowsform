@@ -1,0 +1,152 @@
+{
+ "_meta": {
+  "question": "does D-306's destabilisation result depend on the exact numbers in the UNVERIFIED volume/hydropathy scales?",
+  "logic": "verifying the digits tells you whether these numbers are right; perturbing them tells you whether the FINDING depends on them, which is the stronger question",
+  "n_fatal": 2181,
+  "n_nonfatal": 11878,
+  "baseline_result_being_tested": "buried + volume increase >=60 A^3 = 2.15x (z=+10.14); >=40 A^3 = 1.66x (z=+8.73)",
+  "seed": 20261201
+ },
+ "as_published": {
+  "ge_40_A3": {
+   "fatal_with": 340,
+   "nonfatal_with": 1116,
+   "enrichment": 1.659,
+   "z": 8.73
+  },
+  "ge_60_A3": {
+   "fatal_with": 220,
+   "nonfatal_with": 557,
+   "enrichment": 2.151,
+   "z": 10.14
+  }
+ },
+ "jitter_plus_minus_10pct": {
+  "ge_40_A3": {
+   "trials": 200,
+   "median_enrichment": 1.659,
+   "min": 1.304,
+   "max": 2.139
+  },
+  "ge_60_A3": {
+   "trials": 200,
+   "median_enrichment": 1.986,
+   "min": 1.433,
+   "max": 2.244
+  }
+ },
+ "heavy_atom_count_instead_of_volume": {
+  "gain_ge_2_heavy_atoms": {
+   "fatal_with": 386,
+   "nonfatal_with": 1223,
+   "enrichment": 1.719,
+   "z": 9.98
+  },
+  "gain_ge_3_heavy_atoms": {
+   "fatal_with": 285,
+   "nonfatal_with": 854,
+   "enrichment": 1.818,
+   "z": 9.25
+  },
+  "gain_ge_4_heavy_atoms": {
+   "fatal_with": 205,
+   "nonfatal_with": 514,
+   "enrichment": 2.172,
+   "z": 9.88
+  }
+ },
+ "rank_only_no_magnitudes": {
+  "up_ge_1_rank_steps": {
+   "fatal_with": 685,
+   "nonfatal_with": 2545,
+   "enrichment": 1.466,
+   "z": 10.19
+  },
+  "up_ge_5_rank_steps": {
+   "fatal_with": 408,
+   "nonfatal_with": 1226,
+   "enrichment": 1.812,
+   "z": 11.23
+  },
+  "up_ge_8_rank_steps": {
+   "fatal_with": 221,
+   "nonfatal_with": 657,
+   "enrichment": 1.832,
+   "z": 8.16
+  },
+  "up_ge_10_rank_steps": {
+   "fatal_with": 214,
+   "nonfatal_with": 533,
+   "enrichment": 2.187,
+   "z": 10.19
+  }
+ },
+ "threshold_sweep_A3": {
+  "10": {
+   "fatal_with": 595,
+   "nonfatal_with": 2295,
+   "enrichment": 1.412,
+   "z": 8.45
+  },
+  "20": {
+   "fatal_with": 595,
+   "nonfatal_with": 2295,
+   "enrichment": 1.412,
+   "z": 8.45
+  },
+  "30": {
+   "fatal_with": 414,
+   "nonfatal_with": 1284,
+   "enrichment": 1.756,
+   "z": 10.77
+  },
+  "40": {
+   "fatal_with": 340,
+   "nonfatal_with": 1116,
+   "enrichment": 1.659,
+   "z": 8.73
+  },
+  "50": {
+   "fatal_with": 289,
+   "nonfatal_with": 1011,
+   "enrichment": 1.557,
+   "z": 7.02
+  },
+  "60": {
+   "fatal_with": 220,
+   "nonfatal_with": 557,
+   "enrichment": 2.151,
+   "z": 10.14
+  },
+  "80": {
+   "fatal_with": 140,
+   "nonfatal_with": 359,
+   "enrichment": 2.124,
+   "z": 7.88
+  },
+  "100": {
+   "fatal_with": 99,
+   "nonfatal_with": 264,
+   "enrichment": 2.042,
+   "z": 6.27
+  },
+  "120": {
+   "fatal_with": 0,
+   "nonfatal_with": 0,
+   "enrichment": null,
+   "z": null
+  }
+ },
+ "interface_probe_for_comparison": {
+  "fatal_with": 257,
+  "nonfatal_with": 1217,
+  "enrichment": 1.15,
+  "z": 2.15
+ },
+ "_summary": {
+  "interface_enrichment": 1.15,
+  "destabilisation_probes_tested": 9,
+  "probes_exceeding_the_interface_probe": 9,
+  "conclusion": "the ordering destabilisation > interface holds under every formulation tested, including ones that use no published scale at all"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "u31-all-zeros",
+ "time": "2026-12-01T21:57:08",
+ "agent": "scripted:plays.all_zeros",
+ "precision_at_10": null,
+ "spearman": 0.0,
+ "random_baseline": 0.195176,
+ "oracle_calls": 0,
+ "notes": "Every held-out change called not fatal. No experiments. Plain accuracy would look like 79 per cent on these 112 cases; the coefficient is not comparable and the recall is nothing at all.",
+ "box": "ffff-proto3",
+ "mean_missense_mcc": null,
+ "mean_missense_mcc_pct_of_ceiling": null,
+ "missense_mcc_per_protein": {
+  "HNRNPU": null,
+  "MED12": null,
+  "NFE2L2": null
+ },
+ "missense_mcc_per_protein_pct_of_ceiling": {
+  "HNRNPU": null,
+  "MED12": null,
+  "NFE2L2": null
+ },
+ "stopgain_mcc_per_protein": {
+  "HNRNPU": null,
+  "MED12": null,
+  "NFE2L2": null
+ },
+ "precision_missense_per_protein": {
+  "HNRNPU": null,
+  "MED12": null,
+  "NFE2L2": null
+ },
+ "recall_missense_per_protein": {
+  "HNRNPU": 0.0,
+  "MED12": 0.0,
+  "NFE2L2": 0.0
+ },
+ "spearman_per_protein": {
+  "HNRNPU": 0.0,
+  "MED12": 0.0,
+  "NFE2L2": 0.0
+ },
+ "metric_note": "`precision_at_10` holds the MEAN MISSENSE MCC (D-023's headline); stage 1 is not a top-10 selection, so the field name is kept only for compatibility with the earlier run files. `spearman` is the mean of the three per-protein rank correlations. `random_baseline` is 0.1952, the 95th percentile of BroadBox's own 100 uninformed draws on this box (its median is -0.0136). null means the result is NOT COMPARABLE, never zero: a constant answer's coefficient has no denominator (D-021). Percentages of ceiling use the POOLED measured ceiling of +0.45 MCC (D-030: +0.441 and +0.462 by two independent implementations); it is pooled over genes and so slightly overstates what is reachable inside one gene."
+}

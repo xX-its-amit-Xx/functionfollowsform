@@ -1,0 +1,544 @@
+{
+ "_meta": {
+  "why": "perturbing an input is the only check for a structural artefact that needs no second reader, and the only one that would have caught the shared-keying failure in D-309",
+  "rule_adopted": "sweep every constant either stream chose (ffff-cases D-211)",
+  "seed": 20261201
+ },
+ "sweep_1_fatal_pair_gate": {
+  "constant": "MIN_FATAL_PAIRS",
+  "chosen_value": 5,
+  "what_it_decides": "which genes can support task 1 (binary) at all",
+  "note": "counted as replicate pairs where EITHER guide made a fatal call, in the gene's best cell line",
+  "sweep": {
+   "1": {
+    "n_genes": 37,
+    "genes": [
+     "ARNT",
+     "BAX",
+     "BCL2L1",
+     "BCL2L2",
+     "BRCA1",
+     "BRCA2",
+     "CD33",
+     "CUL3",
+     "EEF2",
+     "ELOF1",
+     "ERBB2",
+     "FAS",
+     "FBXO42",
+     "FOXA2",
+     "HNRNPU",
+     "ICAM1",
+     "KPNB1",
+     "MCL1",
+     "MED12",
+     "NF1",
+     "NF2",
+     "NFE2L2",
+     "NUDT5",
+     "PAX8",
+     "PELP1",
+     "PEX6",
+     "PIK3CA",
+     "POLR1C",
+     "PSMA6",
+     "RNH1",
+     "SF3B1",
+     "SLC25A28",
+     "SOX10",
+     "STEAP3",
+     "TFRC",
+     "TNFSF10",
+     "YAP1"
+    ],
+    "CUL3_in": true,
+    "POLR1C_in": true
+   },
+   "2": {
+    "n_genes": 27,
+    "genes": [
+     "ARNT",
+     "BCL2L1",
+     "BRCA1",
+     "BRCA2",
+     "CD33",
+     "EEF2",
+     "ERBB2",
+     "FAS",
+     "FBXO42",
+     "FOXA2",
+     "HNRNPU",
+     "ICAM1",
+     "KPNB1",
+     "MED12",
+     "NF1",
+     "NF2",
+     "NFE2L2",
+     "NUDT5",
+     "PELP1",
+     "PEX6",
+     "PIK3CA",
+     "RNH1",
+     "SF3B1",
+     "SLC25A28",
+     "SOX10",
+     "TFRC",
+     "YAP1"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "3": {
+    "n_genes": 21,
+    "genes": [
+     "ARNT",
+     "BRCA1",
+     "BRCA2",
+     "CD33",
+     "EEF2",
+     "ERBB2",
+     "FBXO42",
+     "HNRNPU",
+     "ICAM1",
+     "KPNB1",
+     "MED12",
+     "NF1",
+     "NFE2L2",
+     "PELP1",
+     "PEX6",
+     "PIK3CA",
+     "RNH1",
+     "SF3B1",
+     "SLC25A28",
+     "TFRC",
+     "YAP1"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "4": {
+    "n_genes": 20,
+    "genes": [
+     "ARNT",
+     "BRCA1",
+     "BRCA2",
+     "CD33",
+     "EEF2",
+     "ERBB2",
+     "FBXO42",
+     "HNRNPU",
+     "ICAM1",
+     "KPNB1",
+     "MED12",
+     "NF1",
+     "NFE2L2",
+     "PELP1",
+     "PEX6",
+     "PIK3CA",
+     "SF3B1",
+     "SLC25A28",
+     "TFRC",
+     "YAP1"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "5": {
+    "n_genes": 16,
+    "genes": [
+     "ARNT",
+     "BRCA1",
+     "BRCA2",
+     "CD33",
+     "EEF2",
+     "ERBB2",
+     "HNRNPU",
+     "KPNB1",
+     "MED12",
+     "NF1",
+     "NFE2L2",
+     "PELP1",
+     "PEX6",
+     "PIK3CA",
+     "SF3B1",
+     "TFRC"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "6": {
+    "n_genes": 12,
+    "genes": [
+     "BRCA1",
+     "BRCA2",
+     "EEF2",
+     "ERBB2",
+     "HNRNPU",
+     "KPNB1",
+     "MED12",
+     "NF1",
+     "NFE2L2",
+     "PELP1",
+     "PIK3CA",
+     "SF3B1"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "7": {
+    "n_genes": 11,
+    "genes": [
+     "BRCA1",
+     "BRCA2",
+     "EEF2",
+     "ERBB2",
+     "KPNB1",
+     "MED12",
+     "NF1",
+     "NFE2L2",
+     "PELP1",
+     "PIK3CA",
+     "SF3B1"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "8": {
+    "n_genes": 7,
+    "genes": [
+     "BRCA1",
+     "BRCA2",
+     "EEF2",
+     "ERBB2",
+     "KPNB1",
+     "MED12",
+     "SF3B1"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "9": {
+    "n_genes": 6,
+    "genes": [
+     "BRCA1",
+     "BRCA2",
+     "EEF2",
+     "KPNB1",
+     "MED12",
+     "SF3B1"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "10": {
+    "n_genes": 5,
+    "genes": [
+     "BRCA1",
+     "BRCA2",
+     "EEF2",
+     "MED12",
+     "SF3B1"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "11": {
+    "n_genes": 4,
+    "genes": [
+     "BRCA1",
+     "BRCA2",
+     "EEF2",
+     "MED12"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "12": {
+    "n_genes": 4,
+    "genes": [
+     "BRCA1",
+     "BRCA2",
+     "EEF2",
+     "MED12"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "13": {
+    "n_genes": 4,
+    "genes": [
+     "BRCA1",
+     "BRCA2",
+     "EEF2",
+     "MED12"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "14": {
+    "n_genes": 2,
+    "genes": [
+     "BRCA1",
+     "BRCA2"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   },
+   "15": {
+    "n_genes": 2,
+    "genes": [
+     "BRCA1",
+     "BRCA2"
+    ],
+    "CUL3_in": false,
+    "POLR1C_in": false
+   }
+  },
+  "cul3_polr1c_enter_at": {
+   "CUL3": 1,
+   "POLR1C": 1
+  }
+ },
+ "sweep_2_rsa_buried_threshold": {
+  "constant": "RSA_BURIED_THRESHOLD",
+  "chosen_value": 0.25,
+  "what_it_decides": "buried vs exposed, which defines the destabilisation probes",
+  "interface_probe_for_comparison": 1.15,
+  "sweep": {
+   "0.05": {
+    "volume_ge_60": {
+     "fatal_with": 107,
+     "nonfatal_with": 261,
+     "enrichment": 2.233,
+     "z": 7.28
+    },
+    "polar_buried": {
+     "fatal_with": 72,
+     "nonfatal_with": 176,
+     "enrichment": 2.228,
+     "z": 5.93
+    }
+   },
+   "0.1": {
+    "volume_ge_60": {
+     "fatal_with": 132,
+     "nonfatal_with": 374,
+     "enrichment": 1.922,
+     "z": 6.69
+    },
+    "polar_buried": {
+     "fatal_with": 79,
+     "nonfatal_with": 235,
+     "enrichment": 1.831,
+     "z": 4.78
+    }
+   },
+   "0.15": {
+    "volume_ge_60": {
+     "fatal_with": 161,
+     "nonfatal_with": 453,
+     "enrichment": 1.936,
+     "z": 7.49
+    },
+    "polar_buried": {
+     "fatal_with": 96,
+     "nonfatal_with": 281,
+     "enrichment": 1.861,
+     "z": 5.41
+    }
+   },
+   "0.2": {
+    "volume_ge_60": {
+     "fatal_with": 192,
+     "nonfatal_with": 536,
+     "enrichment": 1.951,
+     "z": 8.31
+    },
+    "polar_buried": {
+     "fatal_with": 116,
+     "nonfatal_with": 303,
+     "enrichment": 2.085,
+     "z": 6.99
+    }
+   },
+   "0.25": {
+    "volume_ge_60": {
+     "fatal_with": 220,
+     "nonfatal_with": 557,
+     "enrichment": 2.151,
+     "z": 10.14
+    },
+    "polar_buried": {
+     "fatal_with": 128,
+     "nonfatal_with": 305,
+     "enrichment": 2.286,
+     "z": 8.2
+    }
+   },
+   "0.3": {
+    "volume_ge_60": {
+     "fatal_with": 238,
+     "nonfatal_with": 609,
+     "enrichment": 2.128,
+     "z": 10.44
+    },
+    "polar_buried": {
+     "fatal_with": 151,
+     "nonfatal_with": 320,
+     "enrichment": 2.57,
+     "z": 10.09
+    }
+   },
+   "0.35": {
+    "volume_ge_60": {
+     "fatal_with": 251,
+     "nonfatal_with": 669,
+     "enrichment": 2.043,
+     "z": 10.2
+    },
+    "polar_buried": {
+     "fatal_with": 158,
+     "nonfatal_with": 363,
+     "enrichment": 2.37,
+     "z": 9.52
+    }
+   },
+   "0.4": {
+    "volume_ge_60": {
+     "fatal_with": 254,
+     "nonfatal_with": 762,
+     "enrichment": 1.815,
+     "z": 8.67
+    },
+    "polar_buried": {
+     "fatal_with": 158,
+     "nonfatal_with": 388,
+     "enrichment": 2.218,
+     "z": 8.84
+    }
+   },
+   "0.5": {
+    "volume_ge_60": {
+     "fatal_with": 263,
+     "nonfatal_with": 882,
+     "enrichment": 1.624,
+     "z": 7.27
+    },
+    "polar_buried": {
+     "fatal_with": 159,
+     "nonfatal_with": 413,
+     "enrichment": 2.097,
+     "z": 8.29
+    }
+   }
+  }
+ },
+ "sweep_3_plddt_threshold": {
+  "constant": "PLDDT_MIN",
+  "chosen_value": 70,
+  "what_it_decides": "when a predicted structure's local geometry is usable",
+  "interface_probe_for_comparison": 1.15,
+  "sweep": {
+   "0": {
+    "volume_ge_60": {
+     "fatal_with": 221,
+     "nonfatal_with": 626,
+     "enrichment": 1.923,
+     "z": 8.77
+    },
+    "n_usable_rows": 11989
+   },
+   "30": {
+    "volume_ge_60": {
+     "fatal_with": 221,
+     "nonfatal_with": 626,
+     "enrichment": 1.923,
+     "z": 8.77
+    },
+    "n_usable_rows": 10950
+   },
+   "50": {
+    "volume_ge_60": {
+     "fatal_with": 220,
+     "nonfatal_with": 605,
+     "enrichment": 1.98,
+     "z": 9.12
+    },
+    "n_usable_rows": 7402
+   },
+   "60": {
+    "volume_ge_60": {
+     "fatal_with": 220,
+     "nonfatal_with": 593,
+     "enrichment": 2.02,
+     "z": 9.37
+    },
+    "n_usable_rows": 6941
+   },
+   "70": {
+    "volume_ge_60": {
+     "fatal_with": 220,
+     "nonfatal_with": 557,
+     "enrichment": 2.151,
+     "z": 10.14
+    },
+    "n_usable_rows": 6443
+   },
+   "80": {
+    "volume_ge_60": {
+     "fatal_with": 207,
+     "nonfatal_with": 506,
+     "enrichment": 2.228,
+     "z": 10.23
+    },
+    "n_usable_rows": 5783
+   },
+   "90": {
+    "volume_ge_60": {
+     "fatal_with": 154,
+     "nonfatal_with": 380,
+     "enrichment": 2.207,
+     "z": 8.67
+    },
+    "n_usable_rows": 3906
+   }
+  }
+ },
+ "sweep_4_scorability_gates": {
+  "constant": "MIN_FATAL_TO_SCORE / MIN_TOTAL_TO_SCORE",
+  "chosen_value": "5 / 20",
+  "what_it_decides": "which pairs the headline bar (+0.091) is averaged over",
+  "sweep": {
+   "fatal>=2,total>=10": {
+    "n_pairs": 206,
+    "mean_physics_mcc_missense": 0.0574,
+    "median": 0.0166
+   },
+   "fatal>=3,total>=15": {
+    "n_pairs": 162,
+    "mean_physics_mcc_missense": 0.0686,
+    "median": 0.0471
+   },
+   "fatal>=5,total>=20": {
+    "n_pairs": 123,
+    "mean_physics_mcc_missense": 0.0906,
+    "median": 0.0686
+   },
+   "fatal>=8,total>=30": {
+    "n_pairs": 90,
+    "mean_physics_mcc_missense": 0.0951,
+    "median": 0.0813
+   },
+   "fatal>=10,total>=40": {
+    "n_pairs": 82,
+    "mean_physics_mcc_missense": 0.0967,
+    "median": 0.0813
+   },
+   "fatal>=15,total>=60": {
+    "n_pairs": 53,
+    "mean_physics_mcc_missense": 0.0748,
+    "median": 0.0586
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "u31-neighbour-scan",
+ "time": "2026-12-01T21:57:08",
+ "agent": "scripted:plays.neighbour_scan",
+ "precision_at_10": -0.024135,
+ "spearman": 0.37833,
+ "random_baseline": 0.195176,
+ "oracle_calls": 60,
+ "notes": "Reference strategy: spends all 60 experiments (20 per target protein). Per protein it first measures stop codons and amino-acid swaps spread along the sequence, to learn that protein's own fatal rate by change type, then measures changes within 12 residues of the held-out ones; each held-out change is scored by its measured neighbours' fatal fraction shrunk towards its own change type's rate. Sequence proxy for BE3D's 6-angstrom neighbour averaging. RESULT, reported as measured and not tuned: on the headline (mean missense MCC) it scores BELOW the uninformed coin flip and below BroadBox's 95th-percentile guessing bar. On stage 2 (rank correlation) it beats every no-experiment strategy including the stop-gain shortcut, which is where spending the experiments does show.",
+ "box": "ffff-proto3",
+ "mean_missense_mcc": -0.024135,
+ "mean_missense_mcc_pct_of_ceiling": -5.4,
+ "missense_mcc_per_protein": {
+  "HNRNPU": 0.055048,
+  "MED12": 0.188776,
+  "NFE2L2": -0.316228
+ },
+ "missense_mcc_per_protein_pct_of_ceiling": {
+  "HNRNPU": 12.2,
+  "MED12": 42.0,
+  "NFE2L2": -70.3
+ },
+ "stopgain_mcc_per_protein": {
+  "HNRNPU": null,
+  "MED12": null,
+  "NFE2L2": null
+ },
+ "precision_missense_per_protein": {
+  "HNRNPU": 0.25,
+  "MED12": 0.25,
+  "NFE2L2": 0.0
+ },
+ "recall_missense_per_protein": {
+  "HNRNPU": 0.333333,
+  "MED12": 0.25,
+  "NFE2L2": 0.0
+ },
+ "spearman_per_protein": {
+  "HNRNPU": 0.607211,
+  "MED12": 0.386647,
+  "NFE2L2": 0.141133
+ },
+ "metric_note": "`precision_at_10` holds the MEAN MISSENSE MCC (D-023's headline); stage 1 is not a top-10 selection, so the field name is kept only for compatibility with the earlier run files. `spearman` is the mean of the three per-protein rank correlations. `random_baseline` is 0.1952, the 95th percentile of BroadBox's own 100 uninformed draws on this box (its median is -0.0136). null means the result is NOT COMPARABLE, never zero: a constant answer's coefficient has no denominator (D-021). Percentages of ceiling use the POOLED measured ceiling of +0.45 MCC (D-030: +0.441 and +0.462 by two independent implementations); it is pooled over genes and so slightly overstates what is reachable inside one gene."
+}

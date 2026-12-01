@@ -46,22 +46,22 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
    BRCA2 has no AlphaFold model at all. The genes richest in disease annotation are large disordered
    scaffolds, which is exactly where structure prediction fails.
 
-4. **Only 13 of 44 genes can support task 1 at all, and 5 pass every gate (D-309).** My D-308 per-gene table
-   was inflated **6×** — I collected one replicate pair per (change, editor, cell line), so one change with
-   two guides contributed six pairs from the *same two sgRNAs*. Median gene has **13** distinct changes, not
-   hundreds. Corrected, with Fisher-z intervals:
-   - **Zero genes are confidently below the 0.2 reliability floor.** D-308's exclusion of CD81/PEX10/STEAP3/
-     TNFSF10 is **withdrawn**. The criterion is **asymmetric**: it may INCLUDE a gene whose interval sits
-     above the floor, never EXCLUDE one whose point estimate falls below it.
-   - **Task-1-capable (≥5 fatal replicate pairs in some line), 13 genes:** BRCA1 12, BRCA2 10, MED12 10,
-     SF3B1 10, EEF2 9, KPNB1 7, HNRNPU 6, PELP1 6, PIK3CA 6, ERBB2 5, NFE2L2 5, PEX6 5, TFRC 5.
-   - **Passing both gates: ERBB2, HNRNPU, MED12, NFE2L2, PIK3CA.**
-   - **CUL3 and POLR1C retracted** as best picks (5 and 7 changes; one fatal replicate pair each). ffff-cases
-     and I recommended them from the same inflated counts — shared error, so agreement was not corroboration.
+4. **Only 13 of 44 genes clear the task-1 gate — but that gate is a PROTEIN-LENGTH gate (D-313).** The
+   fatal-replicate-pair count correlates **+0.844** with protein length, so the list is substantially "the
+   13 longest adequately-sampled genes", not the genes where lethality is measurable. Genes it excludes are
+   **UNDETERMINED, not incapable**: CUL3 and POLR1C pass at a gate of 1 and fail at 2, so their exclusion
+   rested on an arbitrary constant. The asymmetric rule applies to counts as well as correlations — a count
+   is decidable in the sense that you know its value, *not* in the sense of establishing absence of signal.
+   Task-1-capable at the chosen gate: BRCA1 12, BRCA2 10, MED12 10, SF3B1 10, EEF2 9, KPNB1 7, HNRNPU 6,
+   PELP1 6, PIK3CA 6, ERBB2 5, NFE2L2 5, PEX6 5, TFRC 5.
+   - **Zero genes are confidently below the 0.2 reliability floor** (D-309). D-308's exclusion of CD81/
+     PEX10/STEAP3/TNFSF10 is withdrawn.
    - My **YAP1/HA1E +0.586 stays withdrawn** (2 fatal replicate pairs).
-   - Per-gene-×-line *ceilings* remain NOT estimable; never quote the 63% or 95% figures.
-   - D-307's **pooled** numbers are unaffected: per-line n is 711 distinct changes computed separately, so
-     reliability 0.57–0.67 per line and the 0.441 ceiling stand.
+   - My D-308 per-gene table was inflated **6×** (one pair per change *per cell line*, same two sgRNAs).
+     Median gene has **13** distinct replicated changes.
+   - **CUL3/POLR1C retracted as "best picks"** (5 and 7 changes). ffff-cases and I recommended them from the
+     same inflated counts — shared error, so agreement was not corroboration.
+   - D-307's **pooled** numbers are unaffected: per-line n is 711 distinct changes computed separately.
 
 5. **The quality axes are NOT anti-correlated (D-310) — my repeated claim is withdrawn.** Full intersection
    of five gates: observed 2 (ERBB2, PIK3CA) against **1.47 expected if independent**, ratio 1.36 — slightly
@@ -72,6 +72,33 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
    offer few residues to target. **The honest headline is "most per-gene properties cannot be established at
    this measurement count", not "the panel's good properties are mutually exclusive"** — the first is fixable
    with more guides per change, the second would not be.
+
+## The single most important thing a successor should know
+
+**Every per-gene criterion this project built is downstream of protein length.** Length → targetable
+residues → replicated changes → *whether label reliability can be established*, *how many fatal replicate
+pairs exist*, AlphaFold confidence (via disorder), and ClinVar richness (via accumulation). Five apparently
+independent axes, one upstream cause. Nine confident wrong answers were produced across two streams today
+and **every withdrawal was a per-gene claim — nothing pooled has fallen.**
+
+Two guards, both cheap, that would have caught almost all of them:
+1. **Control for protein length** before reporting any per-gene comparison (below).
+2. **Sweep every constant you chose.** Perturbing an input is the only check for a structural artefact that
+   needs no second reader — and the only one that would have caught the shared-keying failure, which two
+   readers could not. See `features/constant_sweep.md` and `features/scale_sensitivity.md`.
+
+## Before reporting ANY per-gene comparison
+
+Control for **protein length** (D-311). `residue_features.csv` carries `protein_length` and
+`n_distinct_changes_in_gene` on every row; `features/confound_check.py` computes the partial correlation.
+Length predicts measured changes **+0.920**, replicated changes **+0.854** and confident structure
+**−0.433**, so it manufactures apparent trade-offs. Two of our withdrawn claims were pure length
+artefacts: structure × reliability raw −0.132 → partial **−0.038**, and replicated-changes × reliability
+raw +0.204 → partial **+0.018**. That second one measures a distinction worth keeping: more replicated
+changes do not make reliability *higher*, only *establishable*.
+
+Cheaper than controlling afterwards: **normalise per-gene quantities by length**. A ClinVar *count*
+correlates +0.905 with length; an annotation *fraction* correlates +0.109.
 
 ## What stands on the firmest ground
 
@@ -100,8 +127,12 @@ The **per-gene** layer is where this project's measurement runs out.
   the above. On ≥2-guide labels, structural quality vs MCC goes rho +0.075 (n=123) → **+0.874 (n=7)**.
   Fragile at n=7; do not quote as established.
 - **InterPro/Pfam not pulled.** UniProt `Domain` is being used, which is a narrower set.
-- **The three numeric scales are UNVERIFIED** against their papers (`SOURCES.md`). Fine for relative
-  comparison; must be checked before any absolute figure is published.
+- **The three numeric scales are still UNVERIFIED** against their papers (`SOURCES.md`) and must be checked
+  before any absolute figure reaches a spec or the dashboard. But this is **no longer load-bearing**
+  (D-312): D-306's destabilisation result survives jittering every volume by ±10% (median 1.99x at the 60
+  cut-off), replacing the scale with a side-chain heavy-atom count that needs no citation (1.72–2.17x),
+  discarding magnitudes for rank order (1.47–2.19x), and sweeping the threshold from 10 to 100 Å³
+  (1.41–2.15x). All 9 formulations exceed the interface probe's 1.15x.
 - **Genomics 2 Proteins portal and ProtVar** (D-301, Amit's G2P answer) — access route and licence not yet
   established; nothing built on them yet.
 - No DSSP binary on this machine, so secondary structure is phi/psi-approximated and prefixed `approx_`.
