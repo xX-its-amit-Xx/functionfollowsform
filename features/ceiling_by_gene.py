@@ -288,14 +288,14 @@ def main():
           "scored and recorded as a failure: any score against an unreliable label, high or low, is reading",
           "noise. Reliability belongs in the criterion alongside the counts.", "",
           "## Per scorable gene x cell line: baseline against its OWN ceiling", "",
-          "| gene / editor / line | baseline physics MCC | gene reliability | pair binary ceiling | fraction of ceiling | below floor |",
+          "| gene / editor / line | baseline physics MCC | gene reliability | pair binary ceiling | ceiling estimate | below floor |",
           "|---|---|---|---|---|---|"]
     for k, v in sorted(out["per_gene_cell_line"].items(),
-                       key=lambda kv: -(kv[1]["frac_of_ceiling"]
-                                        if kv[1]["frac_of_ceiling"] is not None else -9)):
+                       key=lambda kv: -(kv[1]["baseline_physics_mcc"]
+                                        if kv[1]["baseline_physics_mcc"] is not None else -9)):
         L.append(f"| {k} | {v['baseline_physics_mcc']} | {v['gene_reliability']} | "
-                 f"{v['pair_binary_ceiling_mcc']} | "
-                 f"{v['frac_of_ceiling'] if v['frac_of_ceiling'] is not None else '-'} | "
+                 f"{v['pair_binary_ceiling_mcc'] if v['pair_binary_ceiling_mcc'] is not None else '-'} | "
+                 f"{'unstable - not reportable' if v['ceiling_estimate_unstable'] else 'usable'} | "
                  f"{'**YES**' if v['gene_below_reliability_floor'] else ''} |")
     L.append("")
     with open(os.path.join(HERE, "ceiling_by_gene.md"), "w") as f:

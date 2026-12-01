@@ -46,6 +46,23 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
    BRCA2 has no AlphaFold model at all. The genes richest in disease annotation are large disordered
    scaffolds, which is exactly where structure prediction fails.
 
+4. **Only 13 of 44 genes can support task 1 at all, and 5 pass every gate (D-309).** My D-308 per-gene table
+   was inflated **6×** — I collected one replicate pair per (change, editor, cell line), so one change with
+   two guides contributed six pairs from the *same two sgRNAs*. Median gene has **13** distinct changes, not
+   hundreds. Corrected, with Fisher-z intervals:
+   - **Zero genes are confidently below the 0.2 reliability floor.** D-308's exclusion of CD81/PEX10/STEAP3/
+     TNFSF10 is **withdrawn**. The criterion is **asymmetric**: it may INCLUDE a gene whose interval sits
+     above the floor, never EXCLUDE one whose point estimate falls below it.
+   - **Task-1-capable (≥5 fatal replicate pairs in some line), 13 genes:** BRCA1 12, BRCA2 10, MED12 10,
+     SF3B1 10, EEF2 9, KPNB1 7, HNRNPU 6, PELP1 6, PIK3CA 6, ERBB2 5, NFE2L2 5, PEX6 5, TFRC 5.
+   - **Passing both gates: ERBB2, HNRNPU, MED12, NFE2L2, PIK3CA.**
+   - **CUL3 and POLR1C retracted** as best picks (5 and 7 changes; one fatal replicate pair each). ffff-cases
+     and I recommended them from the same inflated counts — shared error, so agreement was not corroboration.
+   - My **YAP1/HA1E +0.586 stays withdrawn** (2 fatal replicate pairs).
+   - Per-gene-×-line *ceilings* remain NOT estimable; never quote the 63% or 95% figures.
+   - D-307's **pooled** numbers are unaffected: per-line n is 711 distinct changes computed separately, so
+     reliability 0.57–0.67 per line and the 0.441 ceiling stand.
+
 ## Open, and what I would do next
 
 - **Interface column is DONE** (D-305), from PDBe's aggregation of experimentally observed contacts — 406 of
