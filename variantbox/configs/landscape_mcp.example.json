@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "protein-landscape": {
+      "command": "/ABSOLUTE/PATH/VariantBox/.venv/bin/python",
+      "args": [
+        "-m", "variantbox", "mcp",
+        "--public", "/ABSOLUTE/PATH/VariantBox/data/public/kras_landscape_v2",
+        "--session", "/ABSOLUTE/PATH/agent.session.json",
+        "--server-url", "http://127.0.0.1:8766"
+      ]
+    }
+  }
+}

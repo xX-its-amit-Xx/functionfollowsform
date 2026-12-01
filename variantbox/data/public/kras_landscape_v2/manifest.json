@@ -1,0 +1,49 @@
+{
+  "schema": "landscape-v1",
+  "dataset_id": "kras_landscape_v2",
+  "dataset_hash": "ad34d9df45af09c0711f6b06ef2aaa516982a6f7f148da748dcc986e5734bf53",
+  "protein_id": "KRAS",
+  "fixture": false,
+  "role": "target",
+  "assays": [
+    "abundance",
+    "activity"
+  ],
+  "n_variants": 3572,
+  "purchase_unit": "one_variant_all_available_assays",
+  "budget": {
+    "credits": 500,
+    "checkpoints": [
+      0,
+      25,
+      50,
+      100,
+      250,
+      500
+    ]
+  },
+  "engine": {
+    "prior_precision": 2.0,
+    "noise": 0.25,
+    "position_width": 8.0,
+    "prior_blosum_weight": 0.035
+  },
+  "calibration": {
+    "dataset_id": "mras_calibration_v1",
+    "report_sha256": "a01539ac9e9df069f5fab695b97c09403327e3b15508ec7d6f727ae7c3a116d9",
+    "rule": "Retain engine settings from the original MRAS calibration; the new 500-credit ceiling is operator-defined.",
+    "scope": "engine_settings_only",
+    "tested_max_purchases": 250
+  },
+  "config_hash": "9908e825c2e24604",
+  "public_control_fields": [
+    "synonymous_median"
+  ],
+  "files": {
+    "AGENT.md": "ef4fbc4b4096b3107eb61a5182f03bb1dc7fec2f5482862c19c97543d3a068fd",
+    "assays.json": "3c259ad84647c1316a6504fe8a1a18fa9e3c4b08531c4226d061c18b5272e299",
+    "availability.csv": "24369bd7354e30c7b1a48ef1ff4f7470584bf97a6b7bde21578815584950d204",
+    "reference.fasta": "1fccd0f7cf15aed6f320ab2c9cf9fea3143a6838ca643d80cc18ef0798736377",
+    "variants.csv": "2755ec0448881ca0dcd635d131861c2b2aaaa18cad1331ab06d3e4b7771c32ad"
+  }
+}

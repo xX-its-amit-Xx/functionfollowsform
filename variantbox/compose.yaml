@@ -1,0 +1,52 @@
+# Prepare data and the host output directory before starting this deployment.
+# export LOCAL_UID=$(id -u) LOCAL_GID=$(id -g)
+services:
+  oracle:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: variantbox:local
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: ["--config", "/run/config.yaml", "serve", "--host", "0.0.0.0", "--port", "8766"]
+    volumes:
+      - ./configs/kras_landscape.yaml:/run/config.yaml:ro
+      - ./data/public/kras_landscape_v2:/workspace/data/public/kras_landscape_v2:ro
+      - ./data/private/oracle/kras_landscape_v2:/workspace/data/private/oracle/kras_landscape_v2
+      - ./outputs/landscape/kras_landscape_v2:/workspace/outputs/landscape/kras_landscape_v2
+    networks: [lab]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  agent:
+    image: variantbox:local
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    command: ["run", "--public", "/public", "--session", "/run/session.json", "--server-url", "http://oracle:8766", "--policy", "adaptive"]
+    volumes:
+      - ./data/public/kras_landscape_v2:/public:ro
+      - ${LANDSCAPE_SESSION_FILE:-./outputs/landscape/kras_landscape_v2/agent.session.json}:/run/session.json:ro
+    networks: [lab]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    profiles: [agent]
+  evaluator:
+    image: variantbox:local
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    entrypoint: ["python", "-m", "variantbox", "--config", "/run/config.yaml", "evaluate"]
+    volumes:
+      - ./configs/kras_landscape.yaml:/run/config.yaml:ro
+      - ./data/public/kras_landscape_v2:/workspace/data/public/kras_landscape_v2:ro
+      - ./data/private/oracle/kras_landscape_v2:/workspace/data/private/oracle/kras_landscape_v2
+      - ./data/private/evaluator/kras_landscape_v2:/workspace/data/private/evaluator/kras_landscape_v2:ro
+      - ./outputs/landscape/kras_landscape_v2:/workspace/outputs/landscape/kras_landscape_v2
+    network_mode: none
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    profiles: [evaluator]
+networks:
+  lab:
+    internal: true

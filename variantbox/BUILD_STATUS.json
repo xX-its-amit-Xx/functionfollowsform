@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-01",
+  "boxes": [
+    "KRAS",
+    "BRCA1",
+    "BRCA2"
+  ],
+  "standard_broadbox_check": "passed_zero_hard_failures_all_three",
+  "docker_check": "not_run_docker_unavailable",
+  "agent_execution": "disabled_pending_separate_api",
+  "private_material": "excluded_from_git",
+  "submission": "not_sent",
+  "official_starter_commit": "da770460ba604ef94c76b31cc205b72a6ff132dd"
+}

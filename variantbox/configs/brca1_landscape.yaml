@@ -1,0 +1,64 @@
+task: landscape
+dataset_id: brca1_landscape_v1
+protein_id: BRCA1
+source_kind: brca_sge
+mode: real
+role: target
+seed: 42
+paths:
+  raw: data/private/raw/brca1_sge
+  public: data/public/brca1_landscape_v1
+  oracle_private: data/private/oracle/brca1_landscape_v1
+  evaluator_private: data/private/evaluator/brca1_landscape_v1
+  runs: outputs/landscape/brca1_landscape_v1
+source:
+  urn: urn:mavedb:00000097-0-2
+  transcript: NM_007294.3
+  title_contains: BRCA1 SGE Normalized Scores
+  processing: Published exon-normalized log2 function and RNA scores
+assays:
+  function:
+    urn: urn:mavedb:00000097-0-2
+    description: Cellular function from depletion of edited HAP1 cells
+    scale: Deposited normalized log2 functional score
+    score_column: score
+    replicate_columns:
+    - score_rep1
+    - score_rep2
+  rna:
+    urn: urn:mavedb:00000097-0-2
+    description: RNA abundance relative to genomic DNA after editing
+    scale: Deposited RNA log2 score
+    score_column: score_rna
+    replicate_columns:
+    - score_rna_rep1
+    - score_rna_rep2
+budget:
+  credits: 500
+  checkpoints:
+  - 0
+  - 25
+  - 50
+  - 100
+  - 250
+  - 500
+engine:
+  prior_precision: 2.0
+  noise: 0.25
+  position_width: 8.0
+  prior_blosum_weight: 0.035
+evaluation:
+  bootstrap_samples: 200
+  min_synonymous_controls: 20
+  quantile_method: linear
+calibration:
+  scope: transferred_engine_settings_without_target_tuning
+  note: Engine regularization transferred from the prior MRAS development exercise.
+    BRCA score center is the synonymous median, unit log-score scale, zero normalized
+    baseline. DNA base and codon-phase features distinguish nucleotide variants. No
+    BRCA performance calibration.
+budget_selection:
+  method: operator_defined
+  max_purchases: 500
+prior_target_inspection: Source metadata, sequence identity and coverage were inspected
+  for ingestion. No target-performance hyperparameter selection.

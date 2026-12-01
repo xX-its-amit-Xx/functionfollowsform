@@ -1,0 +1,25 @@
+[project]
+name = "variantbox"
+version = "0.1.0"
+description = "Budgeted protein landscape reconstruction with hidden laboratory measurements"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "pydantic>=2", "pyyaml", "biopython"]
+
+[project.optional-dependencies]
+llm = ["anthropic"]
+test = ["pytest"]
+plot = ["matplotlib>=3.9"]
+sandbox = ["mcp>=1.28,<2"]
+
+[project.scripts]
+variantbox = "variantbox.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

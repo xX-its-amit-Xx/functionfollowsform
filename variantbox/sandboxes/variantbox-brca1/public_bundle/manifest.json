@@ -1,0 +1,51 @@
+{
+  "schema": "landscape-v1",
+  "dataset_id": "brca1_landscape_v1",
+  "dataset_hash": "9c5de72423809b9e1426dbc966998b29a3b723daaa8fe6002a9031cc5f55de7f",
+  "protein_id": "BRCA1",
+  "fixture": false,
+  "role": "target",
+  "assays": [
+    "function",
+    "rna"
+  ],
+  "n_variants": 2146,
+  "purchase_unit": "one_variant_all_available_assays",
+  "budget": {
+    "credits": 500,
+    "checkpoints": [
+      0,
+      25,
+      50,
+      100,
+      250,
+      500
+    ]
+  },
+  "engine": {
+    "prior_precision": 2.0,
+    "noise": 0.25,
+    "position_width": 8.0,
+    "prior_blosum_weight": 0.035
+  },
+  "calibration": {
+    "scope": "transferred_engine_settings_without_target_tuning",
+    "note": "Engine regularization transferred from the prior MRAS development exercise. BRCA score center is the synonymous median, unit log-score scale, zero normalized baseline. DNA base and codon-phase features distinguish nucleotide variants. No BRCA performance calibration."
+  },
+  "config_hash": "b273e6d2e431c756",
+  "source_kind": "brca_sge",
+  "budget_selection": {
+    "method": "operator_defined",
+    "max_purchases": 500
+  },
+  "public_control_fields": [
+    "synonymous_median"
+  ],
+  "files": {
+    "AGENT.md": "f98d5268ee10a3bcb4ab0dcddffe201b7970acf40da64bde9113ee6736137c0a",
+    "assays.json": "9cbaaf7517b1203a951add59c84a16a8dff0053d5795fb34826c1e03e7199461",
+    "availability.csv": "7a0d83726ec965746a2a523f012d425f5efcb2445919519c3bb3565e57a823aa",
+    "reference.fasta": "c86b6a5e3e919a5118ecd7750494033d877ea11750d770cf1e4b00029fc86631",
+    "variants.csv": "407f02f110e031e2ac02b30096988dc778f7fbfbc0acfe03497761c086a59483"
+  }
+}

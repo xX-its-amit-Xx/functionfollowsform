@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: variantbox
+Version: 0.1.0
+Summary: Budgeted protein landscape reconstruction with hidden laboratory measurements
+Requires-Python: >=3.11
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: scipy
+Requires-Dist: scikit-learn
+Requires-Dist: pydantic>=2
+Requires-Dist: pyyaml
+Requires-Dist: biopython
+Provides-Extra: llm
+Requires-Dist: anthropic; extra == "llm"
+Provides-Extra: test
+Requires-Dist: pytest; extra == "test"
+Provides-Extra: sandbox
+Requires-Dist: mcp<2,>=1.28; extra == "sandbox"

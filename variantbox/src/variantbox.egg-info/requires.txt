@@ -1,0 +1,16 @@
+numpy
+pandas
+scipy
+scikit-learn
+pydantic>=2
+pyyaml
+biopython
+
+[llm]
+anthropic
+
+[sandbox]
+mcp<2,>=1.28
+
+[test]
+pytest

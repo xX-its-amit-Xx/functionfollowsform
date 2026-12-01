@@ -1,0 +1,13 @@
+{
+  "operation": "preview",
+  "credits_spent": 0,
+  "is_measurement": false,
+  "predictions": [
+    {
+      "variant_id": "M1A",
+      "assay_id": "abundance",
+      "score": 0.314159,
+      "uncertainty": 0.271828
+    }
+  ]
+}

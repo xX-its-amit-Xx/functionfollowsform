@@ -1,0 +1,18 @@
+# Hidden measurements and answers never belong in this repository.
+**/private/
+**/local/
+**/.broadbox/
+**/__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.env
+.env.*
+outputs/
+reference_results/
+distribution/
+broadbox/
+*.session.json
+*.sqlite*
+*.tar.gz
+*.zip
