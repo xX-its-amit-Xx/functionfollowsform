@@ -1,0 +1,4 @@
+gene,cell_line,expression
+GENE1,A375,5.2
+GENE1,HAP1,4.8
+GENE1,OVCAR8,0.3

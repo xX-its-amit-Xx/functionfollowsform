@@ -24,6 +24,7 @@ import csv
 import hashlib
 import json
 import random
+import statistics
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -69,6 +70,39 @@ def residue_group(gene: str, position: int, window: int) -> str:
     return f"{gene}:{(position // window) * window}-{(position // window) * window + window - 1}"
 
 
+def length_stratum(length: int, edges: list[int]) -> str:
+    """Name the length band a protein falls in."""
+    for index, edge in enumerate(edges):
+        if length <= edge:
+            lower = 0 if index == 0 else edges[index - 1] + 1
+            return f"{lower}-{edge}"
+    return f"{edges[-1] + 1}+"
+
+
+def assign_partitions_stratified(
+    group_strata: dict[str, str],
+    fractions: tuple[float, float, float],
+    seed: int,
+) -> dict[str, str]:
+    """Assign residue groups within each length stratum.
+
+    Residue-group count is almost a deterministic function of protein length,
+    so an unstratified draw hands most of every partition to the longest
+    proteins and the sealed test ends up selected by length rather than by
+    biology. Drawing the same proportions inside each stratum keeps the length
+    distribution comparable across anchor, query and test.
+    """
+    by_stratum: dict[str, list[str]] = defaultdict(list)
+    for group, stratum in group_strata.items():
+        by_stratum[stratum].append(group)
+    assignment: dict[str, str] = {}
+    for stratum in sorted(by_stratum):
+        assignment.update(
+            assign_partitions(sorted(by_stratum[stratum]), fractions, seed)
+        )
+    return assignment
+
+
 def assign_partitions(
     groups: list[str],
     fractions: tuple[float, float, float],
@@ -104,6 +138,7 @@ def build(
     seed: int,
     fractions: tuple[float, float, float],
     min_guide_count: int,
+    length_strata_edges: list[int] | None = None,
 ) -> dict[str, Any]:
     rows = read_csv(variants_path)
     if not rows:
@@ -128,7 +163,38 @@ def build(
         )
 
     groups = sorted({row["residue_group"] for row in kept})
-    assignment = assign_partitions(groups, fractions, seed)
+
+    # Length proxy: the highest residue observed for each protein.
+    protein_length: dict[str, int] = {}
+    for row in kept:
+        gene = row["gene"]
+        protein_length[gene] = max(protein_length.get(gene, 0), row["position"])
+
+    group_gene = {row["residue_group"]: row["gene"] for row in kept}
+
+    if length_strata_edges:
+        group_strata = {
+            group: length_stratum(protein_length[gene], length_strata_edges)
+            for group, gene in group_gene.items()
+        }
+        assignment = assign_partitions_stratified(group_strata, fractions, seed)
+        stratification = {
+            "enabled": True,
+            "edges": length_strata_edges,
+            "groups_per_stratum": {
+                stratum: sum(1 for value in group_strata.values() if value == stratum)
+                for stratum in sorted(set(group_strata.values()))
+            },
+        }
+    else:
+        assignment = assign_partitions(groups, fractions, seed)
+        stratification = {
+            "enabled": False,
+            "warning": (
+                "Residue-group count tracks protein length, so this split is "
+                "partly a draw by length. Pass --length-strata to balance it."
+            ),
+        }
     for row in kept:
         row["partition"] = assignment[row["residue_group"]]
 
@@ -202,6 +268,15 @@ def build(
             "test": sum(1 for g in groups if assignment[g] == "test"),
         },
         "groups_straddling_partitions": straddling,
+        "length_stratification": stratification,
+        "median_protein_length_by_partition": {
+            name: statistics.median(
+                [protein_length[row["gene"]] for row in rows_in]
+            ) if rows_in else None
+            for name, rows_in in (
+                ("anchor", anchors), ("query", query), ("test", test)
+            )
+        },
         "checksums": {
             "public/anchor_observations.csv": anchor_sum,
             "public/eligible_experiments.csv": menu_sum,
@@ -302,6 +377,11 @@ def main() -> None:
     parser.add_argument("--anchor-fraction", type=float, default=0.30)
     parser.add_argument("--query-fraction", type=float, default=0.40)
     parser.add_argument("--min-guide-count", type=int, default=1)
+    parser.add_argument(
+        "--length-strata", type=int, nargs="+",
+        help="Upper edges of protein-length bands, for example 250 600 1200. "
+             "Residue groups are then drawn within each band.",
+    )
     args = parser.parse_args()
 
     test_fraction = 1.0 - args.anchor_fraction - args.query_fraction
@@ -316,6 +396,7 @@ def main() -> None:
         args.seed,
         (args.anchor_fraction, args.query_fraction, test_fraction),
         args.min_guide_count,
+        args.length_strata,
     )
     report = audit_leakage(args.output_directory)
     manifest["leakage_audit"] = report

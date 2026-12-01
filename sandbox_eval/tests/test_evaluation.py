@@ -74,13 +74,40 @@ class TestStages(unittest.TestCase):
         report = stage1.score(
             EXAMPLES / "stage1_truth.csv",
             EXAMPLES / "stage1_predictions.csv",
-            None,
-            True,
-            [10],
+            None, True, [10], min_positives=1,
         )
         self.assertEqual(report["fixed_denominator"], 6)
         self.assertEqual(report["coverage"], 1.0)
         self.assertAlmostEqual(report["macro_gene_auprc"], 1.0)
+
+    def test_underpowered_genes_are_undetermined_not_dropped(self) -> None:
+        # The fixture has 2 and 1 positives. At the default threshold neither
+        # gene can be assessed, and the macro average must say so rather than
+        # quietly averaging whatever happened to be computable.
+        report = stage1.score(
+            EXAMPLES / "stage1_truth.csv",
+            EXAMPLES / "stage1_predictions.csv",
+            None, True, [10], min_positives=5,
+        )
+        self.assertEqual(report["genes_capable"], 0)
+        self.assertEqual(report["genes_undetermined"], 2)
+        self.assertIsNone(report["macro_gene_auprc"])
+        self.assertIsNotNone(report["pooled_auprc"])
+
+    def test_gene_with_no_positives_is_named_not_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            truth = write(root, "t.csv",
+                "gene,variant_id,lfc,lethal\n"
+                "G1,p.A1V,-2.0,1\nG1,p.B2C,-0.1,0\n"
+                "G2,p.C3D,-0.1,0\nG2,p.D4E,0.1,0")
+            predictions = write(root, "p.csv",
+                "gene,variant_id,lethal_probability\n"
+                "G1,p.A1V,0.9\nG1,p.B2C,0.1\nG2,p.C3D,0.2\nG2,p.D4E,0.1")
+            report = stage1.score(truth, predictions, None, True, [10], min_positives=1)
+            self.assertIn("G2", report["undetermined_genes"])
+            self.assertIn("no positive", report["undetermined_genes"]["G2"]["reason"])
+            self.assertEqual(report["genes_capable"], 1)
 
     def test_stage1_requires_a_preregistered_threshold(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
