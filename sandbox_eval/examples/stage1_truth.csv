@@ -1,0 +1,7 @@
+gene,variant_id,lfc,lethal
+GENE1,p.A10V,-2.0,1
+GENE1,p.G11D,-0.2,0
+GENE1,p.C12Y,-1.4,1
+GENE2,p.R20W,0.1,0
+GENE2,p.L21P,-1.8,1
+GENE2,p.S22A,-0.4,0

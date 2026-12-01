@@ -1,0 +1,5 @@
+variant_id,mechanism_labels,prob__reduced_abundance,prob__catalytic_loss,prob__partner_binding_loss,prob__unknown
+GENE1:p.A10V,reduced_abundance,0.90,0.10,0.20,0.05
+GENE1:p.C12Y,catalytic_loss;partner_binding_loss,0.20,0.82,0.88,0.04
+GENE2:p.L21P,partner_binding_loss,0.15,0.25,0.79,0.10
+GENE2:p.S22A,unknown,0.10,0.10,0.20,0.75

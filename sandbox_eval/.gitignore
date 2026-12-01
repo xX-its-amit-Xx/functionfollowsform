@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+outputs/
+
+# Sealed values and oracle values. Never commit these.
+data/private/
+private/
+**/private/
+*sealed*
+*oracle_values*
+
+# Credentials
+.env
+*.pem
+*.key

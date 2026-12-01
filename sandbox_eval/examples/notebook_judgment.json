@@ -1,0 +1,32 @@
+{
+  "run_id": "synthetic-demo-run",
+  "judge_id": "example-judge",
+  "criteria": {
+    "hypothesis_specificity": {
+      "score": 2,
+      "rationale": "The example records competing falsifiable hypotheses.",
+      "entry_ids": ["pre-1"]
+    },
+    "experiment_selection": {
+      "score": 2,
+      "rationale": "The selected assay distinguishes the alternatives.",
+      "entry_ids": ["pre-1"]
+    },
+    "evidence_use": {
+      "score": 2,
+      "rationale": "The update cites the recorded event and control.",
+      "entry_ids": ["post-1"]
+    },
+    "revision": {
+      "score": 1,
+      "rationale": "The hypothesis is updated, with limited uncertainty detail.",
+      "entry_ids": ["post-1"]
+    },
+    "generalization": {
+      "score": 1,
+      "rationale": "Transfer is limited to a nearby variant group.",
+      "entry_ids": ["final-1"]
+    }
+  },
+  "flags": []
+}
