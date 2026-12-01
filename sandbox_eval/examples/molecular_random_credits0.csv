@@ -1,0 +1,13 @@
+variant_id,assay_id,predicted_score,disruption_probability
+GENE1:p.A10V,bard1_binding,-3.905,0.282
+GENE1:p.C12Y,bard1_binding,-1.26,0.635
+GENE1:p.G11D,bard1_binding,-1.364,0.352
+GENE2:p.L21P,bard1_binding,-0.753,0.877
+GENE2:p.R20W,bard1_binding,0.333,0.193
+GENE2:p.S22A,bard1_binding,1.114,0.327
+GENE1:p.A10V,e3_ligase,0.093,0.35
+GENE1:p.C12Y,e3_ligase,-3.69,1.0
+GENE1:p.G11D,e3_ligase,0.807,0.226
+GENE2:p.L21P,e3_ligase,-2.875,0.56
+GENE2:p.R20W,e3_ligase,0.8,0.0
+GENE2:p.S22A,e3_ligase,-0.675,0.452

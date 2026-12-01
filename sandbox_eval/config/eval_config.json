@@ -1,0 +1,21 @@
+{
+  "stage1": {
+    "lower_lfc_is_more_lethal": true,
+    "lethal_lfc_threshold": null,
+    "top_k": [10, 50, 100]
+  },
+  "stage3": {
+    "probability_threshold": 0.5,
+    "mechanism_labels": [
+      "reduced_abundance",
+      "catalytic_loss",
+      "partner_binding_loss",
+      "altered_ptm",
+      "altered_localization",
+      "altered_regulation",
+      "rna_splicing",
+      "other",
+      "unknown"
+    ]
+  }
+}

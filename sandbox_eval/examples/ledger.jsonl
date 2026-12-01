@@ -1,0 +1,2 @@
+{"event_id":"event-1","variant_id":"GENE1:p.A10V","assay_id":"binding","status":"observed","charge":1,"remaining":9,"pre_entry_id":"pre-1","timestamp":"2026-12-01T10:01:00Z"}
+{"event_id":"event-2","variant_id":"GENE1:p.A10V","assay_id":"binding","status":"observed","charge":0,"remaining":9,"pre_entry_id":"pre-1","timestamp":"2026-12-01T10:03:00Z"}

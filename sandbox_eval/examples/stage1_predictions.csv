@@ -1,0 +1,7 @@
+gene,variant_id,lethal_probability
+GENE1,p.A10V,0.92
+GENE1,p.G11D,0.08
+GENE1,p.C12Y,0.76
+GENE2,p.R20W,0.12
+GENE2,p.L21P,0.85
+GENE2,p.S22A,0.25

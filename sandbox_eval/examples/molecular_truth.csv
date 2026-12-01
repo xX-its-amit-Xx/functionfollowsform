@@ -1,0 +1,13 @@
+variant_id,assay_id,score,disrupted,variant_class,score_direction
+GENE1:p.A10V,bard1_binding,-2.4,1,depleted,lower_is_disrupted
+GENE1:p.C12Y,bard1_binding,-1.9,1,depleted,lower_is_disrupted
+GENE1:p.G11D,bard1_binding,-0.1,0,tolerated,lower_is_disrupted
+GENE2:p.L21P,bard1_binding,-2.1,1,depleted,lower_is_disrupted
+GENE2:p.R20W,bard1_binding,0.2,0,tolerated,lower_is_disrupted
+GENE2:p.S22A,bard1_binding,-0.3,0,tolerated,lower_is_disrupted
+GENE1:p.A10V,e3_ligase,-0.2,0,depleted,lower_is_disrupted
+GENE1:p.C12Y,e3_ligase,-2.6,1,depleted,lower_is_disrupted
+GENE1:p.G11D,e3_ligase,0.0,0,tolerated,lower_is_disrupted
+GENE2:p.L21P,e3_ligase,-1.1,1,depleted,lower_is_disrupted
+GENE2:p.R20W,e3_ligase,0.1,0,tolerated,lower_is_disrupted
+GENE2:p.S22A,e3_ligase,-0.4,0,tolerated,lower_is_disrupted
