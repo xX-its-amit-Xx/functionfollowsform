@@ -22,9 +22,15 @@ effects at all, they are backbone effects, and the brief names both:
 
 `features()` returns the reference numbers, each as its own named feature. It does not
 compose them into a severity score, because any composition weight would be a number
-chosen by us. The weights are fitted per episode on the run's own public anchors, in
-`policies.AnchorFit`, so every number in this file stays a citation and every number
-that multiplies it stays inside one episode's public data.
+chosen by us rather than cited, and a composite would hide which part earned anything.
+The weights live in `engine.CHANNEL_WEIGHTS`, where each one is recorded with the
+measurement that set it, so every number in *this* file stays a citation.
+
+On the BRCA1/BRCA2 base-editor slice only two of the six features earn a non-zero
+weight, and both carry the opposite sign to the structural reading above. That is a
+property of the slice, not of these tables; `engine.py` documents what was ruled out.
+`proline_introduced` is never true there at all, because a cytosine base editor cannot
+build a proline, so that special case waits for a slice that can reach it.
 
 Self-check at import: the matrix is symmetric, square over the 20 residues, and carries
 the published diagonal. A transcription slip in 210 hand-entered integers would

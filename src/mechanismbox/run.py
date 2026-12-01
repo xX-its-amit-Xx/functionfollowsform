@@ -130,7 +130,7 @@ def run_episode(
         "policy_summary": policy.summary(),
         "engine": {
             "channels": sorted(engine.config.channels),
-            "anchor_fit": engine.anchor_fit.report(),
+            "calibration": engine.calibration.report(),
             "protein_context": engine.config.knowledge.summary(),
             "arm_reliability": {k: round(v, 4) for k, v in engine.arm_reliability().items()},
             "median_sealed_region_support": _median_support(engine, split.sealed),

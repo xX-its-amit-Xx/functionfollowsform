@@ -1,0 +1,2095 @@
+{
+ "schema": "protein_prior/1.0",
+ "gene": "BRCA1",
+ "uniprot": "P38398",
+ "isoform": "P38398-1 (canonical, UniProt sequence version 2, CRC64 89C6D83FF56312AF)",
+ "length": 1863,
+ "numbering": "1-based on the canonical isoform above",
+ "built": "2026-12-01",
+ "anti_leakage_statement": "This file encodes prior structural and biochemical knowledge only. It contains no measured variant effect of any kind: no base-editor, saturation-genome-editing, deep-mutational-scanning or other multiplexed assay score, no variant pathogenicity classification, and no precomputed per-variant predictor output. Hanna et al. 2021 (Cell 184:1064-1080, PMID 33606977) was never opened. Findlay et al. 2018, Starita variant score sets and MaveDB were never consulted. UniProt's Natural variant feature section was deliberately excluded because it is a disease-variant list. See README.md.",
+ "sources": {
+  "uniprot": "UniProt Consortium. UniProtKB P38398 (BRCA1_HUMAN), canonical isoform P38398-1, sequence version 2, 1863 aa, CRC64 89C6D83FF56312AF. https://rest.uniprot.org/uniprotkb/P38398.json (fetched 2026-12-01).",
+  "interpro": "Blum M et al. (2025) InterPro. Matches computed on P38398 via https://www.ebi.ac.uk/interpro/api/entry/all/protein/uniprot/P38398/ (fetched 2026-12-01).",
+  "brzovic2001ring": "Brzovic PS, Rajagopal P, Hoyt DW, King MC, Klevit RE (2001) Structure of a BRCA1-BARD1 heterodimeric RING-RING complex. Nat Struct Biol 8:833-837. doi:10.1038/nsb1001-833. PMID:11573085. PDB 1JM7.",
+  "brzovic2001jbc": "Brzovic PS, Meza J, King MC, Klevit RE (2001) BRCA1 RING domain cancer-predisposing mutations: structural consequences and effects on protein-protein interactions. J Biol Chem 276:41399-41406. doi:10.1074/jbc.M106551200. PMID:11526114.",
+  "brzovic2003": "Brzovic PS, Keeffe JR, Nishikawa H, Miyamoto K, Fox D 3rd, Fukuda M, Ohta T, Klevit R (2003) Binding and recognition in the assembly of an active BRCA1/BARD1 ubiquitin-ligase complex. PNAS 100:5646-5651. doi:10.1073/pnas.0836054100. PMID:12732733.",
+  "meza1999": "Meza JE, Brzovic PS, King MC, Klevit RE (1999) Mapping the functional domains of BRCA1. Interaction of the ring finger domains of BRCA1 and BARD1. J Biol Chem 274:5659-5665. doi:10.1074/jbc.274.9.5659. PMID:10026184.",
+  "stewart2017": "Stewart MD, Duncan ED, Coronado E, DaRosa PA, Pruneda JN, Brzovic PS, Klevit RE (2017) Tuning BRCA1 and BARD1 activity to investigate RING ubiquitin ligase mechanisms. Protein Sci 26:475-483. doi:10.1002/pro.3091. PMID:27977889.",
+  "witus2021": "Witus SR, Burrell AL, Farrell DP, et al. (2021) BRCA1/BARD1 site-specific ubiquitylation of nucleosomal H2A is directed by BARD1. Nat Struct Mol Biol 28:268-277. doi:10.1038/s41594-020-00556-4. PMID:33589814. PDB 7JZV.",
+  "hu2021": "Hu Q, Botuyan MV, Zhao D, Cui G, Mer E, Mer G (2021) Mechanisms of BRCA1-BARD1 nucleosome recognition and ubiquitylation. Nature 596:438-443. doi:10.1038/s41586-021-03716-8. PMID:34321665. PDB 7LYB. Note an author correction exists: Nature 597:E5, doi:10.1038/s41586-021-03881-w, PMID:34404953.",
+  "witus2023": "Witus SR, Tuttle LM, Li W, et al. (2023) BRCA1/BARD1 intrinsically disordered regions facilitate chromatin recognition and ubiquitylation. EMBO J 42:e113565. doi:10.15252/embj.2023113565. PMID:37305927.",
+  "williams2001": "Williams RS, Green R, Glover JNM (2001) Crystal structure of the BRCT repeat region from the breast cancer-associated protein BRCA1. Nat Struct Biol 8:838-842. doi:10.1038/nsb1001-838. PMID:11573086. PDB 1JNX.",
+  "shiozaki2004": "Shiozaki EN, Gu L, Yan N, Shi Y (2004) Structure of the BRCT repeats of BRCA1 bound to a BACH1 phosphorylated peptide: implications for signaling. Mol Cell 14:405-412. doi:10.1016/s1097-2765(04)00238-2. PMID:15125843. PDB 1T29 (2.30 A).",
+  "clapperton2004": "Clapperton JA, Manke IA, Lowery DM, Ho T, Haire LF, Yaffe MB, Smerdon SJ (2004) Structure and mechanism of BRCA1 BRCT domain recognition of phosphorylated BACH1 with implications for cancer. Nat Struct Mol Biol 11:512-518. doi:10.1038/nsmb775. PMID:15133502. PDB 1T15 (1.85 A).",
+  "williams2004": "Williams RS, Lee MS, Hau DD, Glover JNM (2004) Structural basis of phosphopeptide recognition by the BRCT domain of BRCA1. Nat Struct Mol Biol 11:519-525. doi:10.1038/nsmb776. PMID:15133503. PDB 1T2V.",
+  "williams2003": "Williams RS, Glover JNM (2003) Structural consequences of a cancer-causing BRCA1-BRCT missense mutation. J Biol Chem 278:2630-2635. doi:10.1074/jbc.M210019200. PMID:12427738.",
+  "varma2005": "Varma AK, Brown RS, Birrane G, Ladias JAA (2005) Structural basis for cell cycle checkpoint control by the BRCA1-CtIP complex. Biochemistry 44:10941-10946. doi:10.1021/bi0509651. PMID:16101277. PDB 1Y98.",
+  "campbell2010": "Campbell SJ, Edwards RA, Glover JNM (2010) Comparison of the structures and peptide binding specificities of the BRCT domains of MDC1 and BRCA1. Structure 18:167-176. doi:10.1016/j.str.2009.12.008. PMID:20159462. PDB 3K0H, 3K0K.",
+  "wu2015": "Wu Q, Jubb H, Blundell TL (2015) Phosphopeptide interactions with BRCA1 BRCT domains: more than just a motif. Prog Biophys Mol Biol 117:143-148. doi:10.1016/j.pbiomolbio.2015.02.003. PMID:25701377.",
+  "wu2016": "Wu Q, Paul A, Su D, Mehmood S, Foo TK, Ochi T, Bunting EL, Xia B, Robinson CV, Wang B, Blundell TL (2016) Structure of BRCA1-BRCT/Abraxas complex reveals phosphorylation-dependent BRCT dimerization at DNA damage sites. Mol Cell 61:434-448. doi:10.1016/j.molcel.2015.12.017. PMID:26778126. PDB 4Y18, 4Y2G.",
+  "dong2025": "Dong Y, Day J, Saito Y, et al. (2025) Molecular basis of RIF1 recruitment by BRCA1 BRCT domains. Nat Commun 16:5820. doi:10.1038/s41467-025-60817-y. PMID:40595496. PDB 8RS8 (1.31 A), BRCA1 BRCT bound to a RIF1-Long phosphopeptide.",
+  "yu2003": "Yu X, Chini CCS, He M, Mer G, Chen J (2003) The BRCT domain is a phospho-protein binding domain. Science 302:639-642. doi:10.1126/science.1088753. PMID:14576433.",
+  "mark2005": "Mark WY, Liao JCC, Lu Y, Ayed A, Laister R, Szymczyna B, Chakrabartty A, Arrowsmith CH (2005) Characterization of segments from the central region of BRCA1: an intrinsically disordered scaffold for multiple protein-protein and protein-DNA interactions? J Mol Biol 345:275-287. doi:10.1016/j.jmb.2004.10.045. PMID:15571721.",
+  "clark2012": "Clark SL, Rodriguez AM, Snyder RR, Hankins GDV, Boehning D (2012) Structure-function of the tumor suppressor BRCA1. Comput Struct Biotechnol J 1:e201204005. doi:10.5936/csbj.201204005. PMID:22737296. Used only for structural and binding-site content; its Figure 1 mutation-frequency analysis is BIC-derived and was deliberately not used.",
+  "song2018": "Song F, Li M, Liu G, et al. (2018) Antiparallel coiled-coil interactions mediate the heterodimerization of BRCA2/PALB2. Biochemistry 57:6460-6468. doi:10.1021/acs.biochem.8b00789. PMID:30289697.",
+  "sy2009": "Sy SMH, Huen MSY, Chen J (2009) PALB2 is an integral component of the BRCA complex required for homologous recombination repair. PNAS 106:7155-7160. doi:10.1073/pnas.0811159106. PMID:19369211. No structure; coiled-coil heptad positions were predicted, not observed.",
+  "pdb7k3s": "PDB 7K3S. Solution NMR, 15 conformers. Chain A = MOUSE Brca1 (UniProt P48754) residues 1337-1388; chain B = mouse Palb2 1-60. RCSB lists its primary citation as 'To Be Published', so this is a public deposition without an accompanying peer-reviewed paper. Mouse-to-human mapping verified by alignment as human = mouse + 44 with no indels across human 1388-1424.",
+  "chen1996": "Chen CF, Li S, Chen Y, Chen PL, Sharp ZD, Lee WH (1996) The nuclear localization sequences of the BRCA1 protein interact with the importin-alpha subunit of the nuclear transport signal receptor. J Biol Chem 271:32863-32868. doi:10.1074/jbc.271.51.32863. PMID:8955125.",
+  "gatei2001": "Gatei M, Zhou BB, Hobson K, Scott S, Young D, Khanna KK (2001) Ataxia telangiectasia mutated (ATM) kinase and ATM and Rad3 related kinase mediate phosphorylation of Brca1 at distinct and overlapping sites. J Biol Chem 276:17276-17280. doi:10.1074/jbc.M011681200. PMID:11278964.",
+  "naseem2006": "Naseem R, Webb M (2006) Analysis of the DNA binding activity of BRCA1 and its modulation by the tumour suppressor p53. Biochem J 395:529-535. doi:10.1042/BJ20051646. PMID:16460311.",
+  "paull2001": "Paull TT, Cortez D, Bowers B, Elledge SJ, Gellert M (2001) Direct DNA binding by Brca1. PNAS 98:6086-6091. doi:10.1073/pnas.111125998. PMID:11353843. The abstract supports only 'a domain in the center of the Brca1 polypeptide' with a preference for branched DNA and no sequence specificity; the frequently quoted 452-1079 endpoints are in a figure we could not retrieve and are NOT asserted here.",
+  "mobidb": "Piovesan D, Del Conte A, Clementel D, et al. (2023) MobiDB: 10 years of intrinsically disordered proteins. Nucleic Acids Res 51:D438-D444. doi:10.1093/nar/gkac1065. Consensus for P38398 fetched from https://mobidb.org/api/download?acc=P38398 (2026-12-01).",
+  "disprot": "Aspromonte MC et al. (2024) DisProt in 2024. Nucleic Acids Res 52:D434-D441. doi:10.1093/nar/gkad928. Curated disorder region 100-1649 for P38398, carrying NMR, far-UV circular dichroism and limited-proteolysis evidence codes, from Mark et al. 2005.",
+  "alphafold": "Varadi M, Bertoni D, Magana P, et al. (2024) AlphaFold Protein Structure Database in 2024. Nucleic Acids Res 52:D368-D375. doi:10.1093/nar/gkad1011. Jumper J et al. (2021) Nature 596:583-589. doi:10.1038/s41586-021-03819-2. Model AF-P38398-F1-model_v6 downloaded 2026-12-01; its modelled sequence matches P38398-1 at all 1863 positions, verified residue by residue in this work.",
+  "computed_rsa": "Computed in this work: Shrake-Rupley solvent-accessible surface area (1.4 A probe, 256 sphere points), expressed as relative solvent accessibility against the theoretical maxima of Tien et al. 2013 (PLoS ONE 8:e80635, doi:10.1371/journal.pone.0080635). RING computed on the isolated BRCA1 chain of 1JM7 model 1, so BARD1-interface residues correctly read as exposed in the monomer. Tandem BRCT computed on 8RS8 chain A (1.31 A). Independently reproduced by a second agent in this run with agreeing values.",
+  "computed_zinc": "Computed in this work from PDB 1JM7 model 1: every protein N, O or S atom within 2.8 A of each zinc ion. Zinc-to-ligand distances 2.39-2.45 A. Independently reproduced from the sequence spacing of the C3HC4 motif and from PDB 7LYB and 7JZV by a second agent in this run, with identical ligand assignments.",
+  "computed_contacts": "Computed in this work from PDB 1JM7 (BRCA1 chain A versus BARD1 chain B, 4.0 A heavy-atom cutoff) and from PDB 1T29 and 1T15 (BRCA1 BRCT chain A versus the bound phosphopeptide chain B, 4.0 A for the phosphate and 4.5 A for the +3 side chain). The two phosphopeptide structures were analysed independently and agree on every pocket residue.",
+  "tien2013": "Tien MZ, Meyer AG, Sydykova DK, Spielman SJ, Wilke CO (2013) Maximum allowed solvent accessibilities of residues in proteins. PLoS ONE 8:e80635. doi:10.1371/journal.pone.0080635."
+ },
+ "domains": [
+  {
+   "name": "RING domain",
+   "start": 1,
+   "end": 109,
+   "fold": "structured",
+   "function": "Zinc-stabilised C3HC4 RING finger (motif 24-64) flanked by alpha-helices a1 (7-22) and a3 (80-97) that form an antiparallel four-helix bundle with the BARD1 RING. The heterodimer is the E3 ubiquitin ligase that ubiquitylates nucleosomal histone H2A at K125/K127/K129. The central helix a2 (45-54) lies inside the motif and forms part of the E2 (UbcH5c/UBE2D3) binding site, so the BARD1 and E2 surfaces are structurally separate.",
+   "partner": "BARD1 (obligate heterodimer), UbcH5c/UBE2D3 (E2), nucleosome acidic patch",
+   "tolerance": "low",
+   "why": "A small zinc-dependent fold that packs two structural zinc sites, a large obligate-dimerisation interface burying about 1307 A2 on the BRCA1 side, and an E2 docking site into 109 residues. Almost every position is doing something. Two zinc sites mean eight cysteine/histidine ligands for which no substitution is tolerable. The RING is the minimal stable folded unit: the C3HC4 motif alone (24-64) is NOT independently stable, so the flanking helices are part of the fold, not decoration.",
+   "citation": "brzovic2001ring",
+   "evidence": "NMR 1JM7 (models 1-103); cryo-EM 7LYB (3.28 A), 7JZV (3.90 A), 8GRQ (3.87 A); minimal stable unit from Meza et al. 1999",
+   "alphafold": {
+    "mean_plddt": 81.4,
+    "pct_plddt_ge70": 82.6,
+    "pct_plddt_lt50": 7.3
+   }
+  },
+  {
+   "name": "PALB2-binding coiled coil",
+   "start": 1391,
+   "end": 1424,
+   "fold": "disorder_to_order",
+   "function": "Amphipathic helix (observed helix 1393-1422) that forms a classical ANTIPARALLEL coiled-coil leucine zipper with the N-terminal coiled coil of PALB2 (PALB2 residues 9-44). This is the physical link from BRCA1 to PALB2 and hence to BRCA2 and RAD51, so it is the connection that makes BRCA1 a homologous-recombination factor. Measured crossing angle 159.8 +/- 2.2 degrees.",
+   "partner": "PALB2",
+   "tolerance": "low",
+   "why": "A short helix whose hydrophobic face is the entire interface. The buried core is six alternating positions (M1400, L1404, L1407, M1411, L1414, L1418) plus I1391 and L1392, flanked by two interhelical salt bridges (E1415, E1419). Substituting a core position attenuates PALB2 binding and so uncouples BRCA1 from the rest of the recombination machinery. Crucially this helix is DISORDERED when free and folds only on binding, so it is a coupled folding-and-binding element, not a constitutive domain; a substitution damages the interface rather than unfolding a pre-existing structure. Heterodimer Kd about 6 uM.",
+   "citation": "song2018",
+   "evidence": "NMR 7K3S (MOUSE Brca1 1337-1388 with mouse Palb2 1-60; human = mouse + 44, verified by alignment). AlphaFold independently gives a high-confidence helix at 1392-1419, and the hydrophobic register derived from the human sequence alone picks out the same six core positions. No human structure exists.",
+   "alphafold": {
+    "mean_plddt": 80.0,
+    "pct_plddt_ge70": 82.4,
+    "pct_plddt_lt50": 8.8
+   }
+  },
+  {
+   "name": "BRCT repeat 1 (BRCT-N)",
+   "start": 1646,
+   "end": 1736,
+   "fold": "structured",
+   "function": "First of two tandem BRCT repeats, fold order bab-bab-a giving a four-stranded parallel beta-sheet. Carries the phosphoserine anchor of the pSer-X-X-Phe phosphopeptide-binding site: S1655 and G1656 on strand b1 and K1702 on helix a2.",
+   "partner": "phosphorylated ABRAXAS1, BRIP1/BACH1 (pS990), RBBP8/CtIP (pS327), RIF1",
+   "tolerance": "low",
+   "why": "A compact globular repeat that is 48% buried by solvent accessibility and that additionally builds both the phosphate-binding pocket and, through helix a2, most of the inter-repeat packing interface. Buried core positions (W1718 is fully buried) tolerate nothing, and pocket positions abolish partner binding.",
+   "citation": "williams2001",
+   "evidence": "X-ray 1JNX (2.50 A) and 30 further entries, best 8RS8 at 1.31 A. Boundary from UniProt/PROSITE PS50172 1642-1736; CDD gives 1650-1746 and SMART 1644-1726, see notes.",
+   "alphafold": {
+    "mean_plddt": 93.2,
+    "pct_plddt_ge70": 96.7,
+    "pct_plddt_lt50": 2.2
+   }
+  },
+  {
+   "name": "BRCT inter-repeat linker",
+   "start": 1737,
+   "end": 1755,
+   "fold": "structured",
+   "function": "Short linker carrying two beta elements and the helix aL (1748-1754). It is part of the packing interface between the two repeats and contributes V1741 to the +3 phenylalanine pocket.",
+   "partner": "intramolecular (BRCT1-BRCT2 packing)",
+   "tolerance": "low",
+   "why": "This is NOT a flexible tether, and treating it as one would be a significant error. It is ordered and helical: AlphaFold gives 100% of its residues pLDDT at or above 70 with a mean of 94.0, the highest-confidence stretch in the whole protein. Counting the linker as part of BRCT-N raises the buried inter-repeat interface from about 484 to about 693 A2 per side, so the linker contributes roughly 30% of the packing. S1755 alone buries 79 A2.",
+   "citation": "wu2015",
+   "evidence": "X-ray 1JNX and 8RS8; helix aL from DSSP on 1JNX and 8RS8 agreeing within one residue",
+   "alphafold": {
+    "mean_plddt": 94.0,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   }
+  },
+  {
+   "name": "BRCT repeat 2 (BRCT-C)",
+   "start": 1756,
+   "end": 1859,
+   "fold": "structured",
+   "function": "Second tandem BRCT repeat, same bab-bab-a fold, packed head-to-tail against BRCT-N. Contributes N1774, M1775, R1835 and L1839 to the +3 phenylalanine specificity pocket, so the peptide-binding site is built from both repeats plus the linker, not from BRCT-C alone.",
+   "partner": "phosphorylated ABRAXAS1, BRIP1/BACH1, RBBP8/CtIP, RIF1",
+   "tolerance": "low",
+   "why": "Globular, densely packed (W1837 fully buried, A1843 goes from 70% exposed alone to 0% in the intact module) and simultaneously half of the peptide-binding groove. Destabilising substitutions are known structurally to concentrate at the interface between the two repeats, because a residue there can unfold the module rather than merely weaken one contact. M1775 is the textbook case: it is both the pocket floor and a core position, so substitution both extrudes a side chain from the hydrophobic core and clashes with the partner's +3 phenylalanine.",
+   "citation": "williams2001",
+   "evidence": "X-ray 1JNX and 30 further entries; boundary from UniProt/PROSITE PS50172 1756-1855, extended to 1859 to match the structurally observed limit",
+   "alphafold": {
+    "mean_plddt": 89.3,
+    "pct_plddt_ge70": 95.2,
+    "pct_plddt_lt50": 0.0
+   }
+  }
+ ],
+ "regions": [
+  {
+   "start": 110,
+   "end": 344,
+   "name": "post-RING disordered linker",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "No experimental structure in any species. Inside DisProt's curated disordered region 100-1649. AlphaFold mean pLDDT 31.4, 100.0% of residues below 50 and 0.0% at or above 70. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "disprot",
+   "alphafold": {
+    "mean_plddt": 31.4,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   }
+  },
+  {
+   "start": 345,
+   "end": 502,
+   "name": "serine-rich low-complexity region",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "Pfam PF12820 / InterPro IPR025994 is called here and is named 'Serine-rich domain associated with BRCT'. THIS IS A TRAP: the entry has no structural representative, serine content over 351-450 is about 15%, and a serine-rich low-complexity segment is evidence AGAINST a globular fold. AlphaFold mean pLDDT 32.3, not one residue at or above 70. Do not treat as folded. Recorded as medium rather than high tolerance only because the region is conserved enough to be picked up by an HMM and overlaps mapped p53-, RB- and c-Myc-binding segments, so it may contribute binding surface.",
+   "citation": "interpro",
+   "alphafold": {
+    "mean_plddt": 32.3,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 94.3
+   }
+  },
+  {
+   "start": 503,
+   "end": 508,
+   "name": "nuclear localisation signal 1 (KRKRRP)",
+   "fold": "disordered",
+   "tolerance": "low",
+   "why": "Functional importin-alpha-binding basic patch, verified character by character against the canonical sequence. Mutating it abolishes nuclear localisation entirely and abolishes importin-alpha binding, so BRCA1 cannot reach chromatin. A short functional motif inside disorder behaves like an interface, not like linker. This is the stronger of the two signals.",
+   "citation": "chen1996",
+   "alphafold": {
+    "mean_plddt": 35.4,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   }
+  },
+  {
+   "start": 509,
+   "end": 605,
+   "name": "disordered linker",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "No experimental structure. AlphaFold mean pLDDT 30.7, 100.0% below 50. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "disprot",
+   "alphafold": {
+    "mean_plddt": 30.7,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   }
+  },
+  {
+   "start": 606,
+   "end": 615,
+   "name": "nuclear localisation signal 2 (PKKNRLRRKS)",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "Second importin-alpha-binding site, verified against the canonical sequence. Mutating it leaves the protein mostly cytoplasmic, so it is functional but weaker than NLS1.",
+   "citation": "chen1996",
+   "alphafold": {
+    "mean_plddt": 30.7,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   }
+  },
+  {
+   "start": 616,
+   "end": 1390,
+   "name": "central intrinsically disordered scaffold",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "The largest single region of the protein and the main reason positional context dominates substitution chemistry for BRCA1. There is NO folded globular domain anywhere here, established four independent ways: zero PDB coverage across 111-1645 from any species; a method-validated PDB sequence search returning zero hits for 170-1390 while positive controls return 139 and 30 hits; no structure-based fold assignment from CATH-Gene3D or SCOP/SUPERFAMILY anywhere in 113-1607; and direct experimental characterisation by NMR, circular dichroism and limited proteolysis concluding that the central region 'lacks any pre-existing independently folded globular domains' while still binding DNA and p53 with low-micromolar affinity, consistent with a long flexible scaffold. AlphaFold mean pLDDT 30.3 with 98.6% of residues below 50 and 0.0% at or above 70. This region nevertheless carries many mapped partner-binding segments (see functional_annotations) and the ATM/ATR serine-cluster phosphosites, so a substitution that lands on a phosphosite or inside a short recognition motif is not equivalent to one in bulk linker. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mark2005",
+   "alphafold": {
+    "mean_plddt": 30.3,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 98.6
+   }
+  },
+  {
+   "start": 1425,
+   "end": 1645,
+   "name": "disordered linker before the BRCT module",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "No experimental structure. AlphaFold mean pLDDT 30.2, 100.0% below 50 and 0.0% at or above 70. Note that SCOP/SUPERFAMILY SSF52113 begins its BRCT signature at 1608, ahead of the structurally observed BRCT start at 1649; we follow the structure and treat 1608-1645 as disordered, flagged in notes. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "disprot",
+   "alphafold": {
+    "mean_plddt": 30.2,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   }
+  },
+  {
+   "start": 1860,
+   "end": 1863,
+   "name": "C-terminal tail",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Four residues beyond the last structurally observed BRCT residue. AlphaFold mean pLDDT 45.6. An eight-residue C-terminal truncation is tolerated for BRCT folding, so this tail is not part of the fold.",
+   "citation": "williams2001",
+   "alphafold": {
+    "mean_plddt": 45.6,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 75.0
+   }
+  }
+ ],
+ "critical_residues": [
+  {
+   "position": 24,
+   "wt": "C",
+   "role": "zinc coordination, RING site I",
+   "severity": "high",
+   "why": "One of the eight ligands of the two structural zinc ions of the C3HC4 cross-brace. Site I is C24/C27/C44/C47 and site II is C39/H41/C61/C64; the two sites interleave rather than forming two sequential fingers. Computed zinc-ligand distances 2.39-2.45 A. Loss of a zinc ligand collapses the local fold, and no substitution preserves coordination: sulfur or imidazole nitrogen is chemically required, so even a conservative change such as cysteine to serine abolishes it. Substitutions at C24, C27, C39, C44, C61 and C64 abrogate ubiquitin-ligase activity, and C27, C39, C44, C61 and C64 also impair BRCA1-BARD1 complex formation. Also partly buried in the RING's own hydrophobic core.",
+   "citation": "computed_zinc",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.065
+  },
+  {
+   "position": 27,
+   "wt": "C",
+   "role": "zinc coordination, RING site I",
+   "severity": "high",
+   "why": "One of the eight ligands of the two structural zinc ions of the C3HC4 cross-brace. Site I is C24/C27/C44/C47 and site II is C39/H41/C61/C64; the two sites interleave rather than forming two sequential fingers. Computed zinc-ligand distances 2.39-2.45 A. Loss of a zinc ligand collapses the local fold, and no substitution preserves coordination: sulfur or imidazole nitrogen is chemically required, so even a conservative change such as cysteine to serine abolishes it. Substitutions at C24, C27, C39, C44, C61 and C64 abrogate ubiquitin-ligase activity, and C27, C39, C44, C61 and C64 also impair BRCA1-BARD1 complex formation.",
+   "citation": "computed_zinc",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.345
+  },
+  {
+   "position": 39,
+   "wt": "C",
+   "role": "zinc coordination, RING site II",
+   "severity": "high",
+   "why": "One of the eight ligands of the two structural zinc ions of the C3HC4 cross-brace. Site I is C24/C27/C44/C47 and site II is C39/H41/C61/C64; the two sites interleave rather than forming two sequential fingers. Computed zinc-ligand distances 2.39-2.45 A. Loss of a zinc ligand collapses the local fold, and no substitution preserves coordination: sulfur or imidazole nitrogen is chemically required, so even a conservative change such as cysteine to serine abolishes it. Substitutions at C24, C27, C39, C44, C61 and C64 abrogate ubiquitin-ligase activity, and C27, C39, C44, C61 and C64 also impair BRCA1-BARD1 complex formation.",
+   "citation": "computed_zinc",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.223
+  },
+  {
+   "position": 41,
+   "wt": "H",
+   "role": "zinc coordination, RING site II",
+   "severity": "high",
+   "why": "One of the eight ligands of the two structural zinc ions of the C3HC4 cross-brace. Site I is C24/C27/C44/C47 and site II is C39/H41/C61/C64; the two sites interleave rather than forming two sequential fingers. Computed zinc-ligand distances 2.39-2.45 A. Loss of a zinc ligand collapses the local fold, and no substitution preserves coordination: sulfur or imidazole nitrogen is chemically required, so even a conservative change such as cysteine to serine abolishes it. Substitutions at C24, C27, C39, C44, C61 and C64 abrogate ubiquitin-ligase activity, and C27, C39, C44, C61 and C64 also impair BRCA1-BARD1 complex formation. This is the only non-cysteine ligand, the 'H' of C3HC4, coordinating through its N-epsilon-2 atom. It is also the one zinc-site exception for dimerisation: H41A still heterodimerises with BARD1.",
+   "citation": "computed_zinc",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.215
+  },
+  {
+   "position": 44,
+   "wt": "C",
+   "role": "zinc coordination, RING site I",
+   "severity": "high",
+   "why": "One of the eight ligands of the two structural zinc ions of the C3HC4 cross-brace. Site I is C24/C27/C44/C47 and site II is C39/H41/C61/C64; the two sites interleave rather than forming two sequential fingers. Computed zinc-ligand distances 2.39-2.45 A. Loss of a zinc ligand collapses the local fold, and no substitution preserves coordination: sulfur or imidazole nitrogen is chemically required, so even a conservative change such as cysteine to serine abolishes it. Substitutions at C24, C27, C39, C44, C61 and C64 abrogate ubiquitin-ligase activity, and C27, C39, C44, C61 and C64 also impair BRCA1-BARD1 complex formation.",
+   "citation": "computed_zinc",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.16
+  },
+  {
+   "position": 47,
+   "wt": "C",
+   "role": "zinc coordination, RING site I",
+   "severity": "high",
+   "why": "One of the eight ligands of the two structural zinc ions of the C3HC4 cross-brace. Site I is C24/C27/C44/C47 and site II is C39/H41/C61/C64; the two sites interleave rather than forming two sequential fingers. Computed zinc-ligand distances 2.39-2.45 A. Loss of a zinc ligand collapses the local fold, and no substitution preserves coordination: sulfur or imidazole nitrogen is chemically required, so even a conservative change such as cysteine to serine abolishes it. Substitutions at C24, C27, C39, C44, C61 and C64 abrogate ubiquitin-ligase activity, and C27, C39, C44, C61 and C64 also impair BRCA1-BARD1 complex formation.",
+   "citation": "computed_zinc",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.106
+  },
+  {
+   "position": 61,
+   "wt": "C",
+   "role": "zinc coordination, RING site II",
+   "severity": "high",
+   "why": "One of the eight ligands of the two structural zinc ions of the C3HC4 cross-brace. Site I is C24/C27/C44/C47 and site II is C39/H41/C61/C64; the two sites interleave rather than forming two sequential fingers. Computed zinc-ligand distances 2.39-2.45 A. Loss of a zinc ligand collapses the local fold, and no substitution preserves coordination: sulfur or imidazole nitrogen is chemically required, so even a conservative change such as cysteine to serine abolishes it. Substitutions at C24, C27, C39, C44, C61 and C64 abrogate ubiquitin-ligase activity, and C27, C39, C44, C61 and C64 also impair BRCA1-BARD1 complex formation. Completely buried, relative accessibility 0.000, so it is both a zinc ligand and a core position.",
+   "citation": "computed_zinc",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.0
+  },
+  {
+   "position": 64,
+   "wt": "C",
+   "role": "zinc coordination, RING site II",
+   "severity": "high",
+   "why": "One of the eight ligands of the two structural zinc ions of the C3HC4 cross-brace. Site I is C24/C27/C44/C47 and site II is C39/H41/C61/C64; the two sites interleave rather than forming two sequential fingers. Computed zinc-ligand distances 2.39-2.45 A. Loss of a zinc ligand collapses the local fold, and no substitution preserves coordination: sulfur or imidazole nitrogen is chemically required, so even a conservative change such as cysteine to serine abolishes it. Substitutions at C24, C27, C39, C44, C61 and C64 abrogate ubiquitin-ligase activity, and C27, C39, C44, C61 and C64 also impair BRCA1-BARD1 complex formation.",
+   "citation": "computed_zinc",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.423
+  },
+  {
+   "position": 25,
+   "wt": "P",
+   "role": "E2 (UbcH5c/UBE2D3) binding site",
+   "severity": "moderate",
+   "why": "First zinc loop, part of the tripartite E2 site. The E2 site is tripartite, built from the first zinc loop, the central helix a2 and the second zinc loop, and it is structurally separate from the BARD1 interface.",
+   "citation": "brzovic2003",
+   "evidence_type": "mutagenesis_biochem",
+   "rsa_1JM7_monomer": 0.256
+  },
+  {
+   "position": 26,
+   "wt": "I",
+   "role": "E2 (UbcH5c/UBE2D3) binding site",
+   "severity": "high",
+   "why": "THE key E2 contact. By NMR its amide crosspeak is the only one that disappears completely on first addition of UbcH5c, and in the cryo-EM structures it contacts the canonical E2 RING-binding residues UbcH5c R5, P61, F62 and P95 at 2.86 A. I26A does not hinder BARD1 heterodimerisation but nearly abolishes UbcH5c binding, a clean separation of function. The E2 site is tripartite, built from the first zinc loop, the central helix a2 and the second zinc loop, and it is structurally separate from the BARD1 interface.",
+   "citation": "brzovic2003",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.348
+  },
+  {
+   "position": 28,
+   "wt": "L",
+   "role": "E2 (UbcH5c/UBE2D3) binding site",
+   "severity": "moderate",
+   "why": "First zinc loop; L28A abolishes or strongly reduces ligase activity. The E2 site is tripartite, built from the first zinc loop, the central helix a2 and the second zinc loop, and it is structurally separate from the BARD1 interface.",
+   "citation": "brzovic2003",
+   "evidence_type": "mutagenesis_biochem",
+   "rsa_1JM7_monomer": 0.499
+  },
+  {
+   "position": 50,
+   "wt": "K",
+   "role": "E2 (UbcH5c/UBE2D3) binding site",
+   "severity": "low",
+   "why": "Central helix a2 contact. Central-helix substitutions give only modest effects on ligase activity. The E2 site is tripartite, built from the first zinc loop, the central helix a2 and the second zinc loop, and it is structurally separate from the BARD1 interface.",
+   "citation": "brzovic2003",
+   "evidence_type": "mutagenesis_biochem",
+   "rsa_1JM7_monomer": 0.465
+  },
+  {
+   "position": 51,
+   "wt": "L",
+   "role": "E2 (UbcH5c/UBE2D3) binding site",
+   "severity": "low",
+   "why": "Central helix a2; an activity-tuning position rather than a required one. L51W is hyperactivating. The E2 site is tripartite, built from the first zinc loop, the central helix a2 and the second zinc loop, and it is structurally separate from the BARD1 interface.",
+   "citation": "brzovic2003",
+   "evidence_type": "mutagenesis_biochem",
+   "rsa_1JM7_monomer": 0.178
+  },
+  {
+   "position": 54,
+   "wt": "Q",
+   "role": "E2 (UbcH5c/UBE2D3) binding site",
+   "severity": "low",
+   "why": "Central helix a2 contact. Note position 54 is Gln; a figure legend in the source paper reads 'N54', which is a typo. The E2 site is tripartite, built from the first zinc loop, the central helix a2 and the second zinc loop, and it is structurally separate from the BARD1 interface.",
+   "citation": "brzovic2003",
+   "evidence_type": "mutagenesis_biochem",
+   "rsa_1JM7_monomer": 0.254
+  },
+  {
+   "position": 62,
+   "wt": "P",
+   "role": "E2 (UbcH5c/UBE2D3) binding site",
+   "severity": "moderate",
+   "why": "Second zinc loop, part of the E2 site. The E2 site is tripartite, built from the first zinc loop, the central helix a2 and the second zinc loop, and it is structurally separate from the BARD1 interface.",
+   "citation": "brzovic2003",
+   "evidence_type": "mutagenesis_biochem",
+   "rsa_1JM7_monomer": 0.422
+  },
+  {
+   "position": 63,
+   "wt": "L",
+   "role": "E2 (UbcH5c/UBE2D3) binding site",
+   "severity": "moderate",
+   "why": "Second zinc loop; L63F strongly reduces ligase activity. The E2 site is tripartite, built from the first zinc loop, the central helix a2 and the second zinc loop, and it is structurally separate from the BARD1 interface.",
+   "citation": "brzovic2003",
+   "evidence_type": "mutagenesis_biochem",
+   "rsa_1JM7_monomer": 0.355
+  },
+  {
+   "position": 65,
+   "wt": "K",
+   "role": "E2 (UbcH5c/UBE2D3) binding site",
+   "severity": "moderate",
+   "why": "Second zinc loop and an allosteric linchpin: K65R is hyperactivating, and removing ligase activity without disrupting structure requires three substitutions, I26A plus L63A plus K65A. The E2 site is tripartite, built from the first zinc loop, the central helix a2 and the second zinc loop, and it is structurally separate from the BARD1 interface.",
+   "citation": "brzovic2003",
+   "evidence_type": "mutagenesis_biochem",
+   "rsa_1JM7_monomer": 0.633
+  },
+  {
+   "position": 7,
+   "wt": "R",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 114 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.6
+  },
+  {
+   "position": 11,
+   "wt": "V",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 56 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.336
+  },
+  {
+   "position": 14,
+   "wt": "V",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 76 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.446
+  },
+  {
+   "position": 18,
+   "wt": "M",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 78 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.351
+  },
+  {
+   "position": 21,
+   "wt": "I",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 88 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.503
+  },
+  {
+   "position": 40,
+   "wt": "D",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 88 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.63
+  },
+  {
+   "position": 78,
+   "wt": "R",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 97 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.449
+  },
+  {
+   "position": 82,
+   "wt": "L",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 81 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.403
+  },
+  {
+   "position": 85,
+   "wt": "E",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 59 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.46
+  },
+  {
+   "position": 89,
+   "wt": "I",
+   "role": "BARD1 heterodimerisation interface, most buried",
+   "severity": "high",
+   "why": "Buries 59 A2 on BARD1 binding, among the ten most buried positions of the interface. M18, I21, L82, V11, V14 and F79 go from roughly 35-50% exposed in the monomer to under 1% in the heterodimer, so they form the hydrophobic core of the antiparallel four-helix bundle. BARD1 is an obligate partner: the heterodimer is the functional ligase and the isolated BRCA1 RING is poorly behaved, so losing this interface costs the whole E3 activity. Interface totals about 2614 A2, with 1307 A2 buried on the BRCA1 side.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.342
+  },
+  {
+   "position": 3,
+   "wt": "L",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.265
+  },
+  {
+   "position": 6,
+   "wt": "L",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.499
+  },
+  {
+   "position": 10,
+   "wt": "E",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.44
+  },
+  {
+   "position": 17,
+   "wt": "A",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.395
+  },
+  {
+   "position": 20,
+   "wt": "K",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.535
+  },
+  {
+   "position": 22,
+   "wt": "L",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.038
+  },
+  {
+   "position": 38,
+   "wt": "K",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.518
+  },
+  {
+   "position": 79,
+   "wt": "F",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.183
+  },
+  {
+   "position": 81,
+   "wt": "Q",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.601
+  },
+  {
+   "position": 92,
+   "wt": "A",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.332
+  },
+  {
+   "position": 93,
+   "wt": "F",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.098
+  },
+  {
+   "position": 96,
+   "wt": "D",
+   "role": "BARD1 heterodimerisation interface",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in the antiparallel four-helix bundle, invariantly across all 14 NMR models of 1JM7 and reproduced in the cryo-EM structures. Helix a1 (7-22) and helix a3 (80-97) supply the bundle; the zinc-loop-II face contributes K38, D40, T77 and R78.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.469
+  },
+  {
+   "position": 8,
+   "wt": "V",
+   "role": "BARD1 interface, strong but not invariant",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in 9 to 13 of the 14 NMR models of 1JM7, so a real but less certain interface position than the invariant set.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.019
+  },
+  {
+   "position": 15,
+   "wt": "I",
+   "role": "BARD1 interface, strong but not invariant",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in 9 to 13 of the 14 NMR models of 1JM7, so a real but less certain interface position than the invariant set.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.065
+  },
+  {
+   "position": 74,
+   "wt": "Q",
+   "role": "BARD1 interface, strong but not invariant",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in 9 to 13 of the 14 NMR models of 1JM7, so a real but less certain interface position than the invariant set.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.401
+  },
+  {
+   "position": 76,
+   "wt": "S",
+   "role": "BARD1 interface, strong but not invariant",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in 9 to 13 of the 14 NMR models of 1JM7, so a real but less certain interface position than the invariant set.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.44
+  },
+  {
+   "position": 86,
+   "wt": "L",
+   "role": "BARD1 interface, strong but not invariant",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in 9 to 13 of the 14 NMR models of 1JM7, so a real but less certain interface position than the invariant set.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.033
+  },
+  {
+   "position": 97,
+   "wt": "T",
+   "role": "BARD1 interface, strong but not invariant",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in 9 to 13 of the 14 NMR models of 1JM7, so a real but less certain interface position than the invariant set.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.052
+  },
+  {
+   "position": 77,
+   "wt": "T",
+   "role": "BARD1 interface, strong but not invariant",
+   "severity": "moderate",
+   "why": "Contacts BARD1 in 9 to 13 of the 14 NMR models of 1JM7, so a real but less certain interface position than the invariant set.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.507
+  },
+  {
+   "position": 31,
+   "wt": "I",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.014 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: buried. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.014
+  },
+  {
+   "position": 34,
+   "wt": "P",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.039 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: buried. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.039
+  },
+  {
+   "position": 35,
+   "wt": "V",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.003 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: among the most completely buried. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.003
+  },
+  {
+   "position": 37,
+   "wt": "T",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.037 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: buried. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.037
+  },
+  {
+   "position": 43,
+   "wt": "F",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.002 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: among the most completely buried. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.002
+  },
+  {
+   "position": 48,
+   "wt": "M",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: the single most buried residue of the RING, zero accessible surface. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.0
+  },
+  {
+   "position": 59,
+   "wt": "S",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.016 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: buried. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.016
+  },
+  {
+   "position": 68,
+   "wt": "I",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.022 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: buried. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.022
+  },
+  {
+   "position": 83,
+   "wt": "V",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.048 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: buried. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.048
+  },
+  {
+   "position": 90,
+   "wt": "I",
+   "role": "buried hydrophobic core of the RING fold",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.060 computed on the isolated BRCA1 chain, so this is burial in BRCA1's own fold and not burial by BARD1: buried. Buried positions carry most of the destabilising tail of the mutational stability distribution, and M48, F43, V35 and C61 are the RING positions that tolerate essentially nothing.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.06
+  },
+  {
+   "position": 71,
+   "wt": "R",
+   "role": "nucleosome acidic-patch arginine anchor",
+   "severity": "high",
+   "why": "The arginine anchor. Its side chain inserts into the nucleosome acidic patch formed by histone H2A E61, D90 and E92, measured at 2.55 A in 7LYB and 2.62 A in 7JZV. R71A abolishes detectable nucleosome ubiquitylation and shows no detectable nucleosome binding by calorimetry. An arginine anchor into the acidic patch is the canonical chromatin-engagement mechanism and nothing substitutes for the guanidinium. Note that its relative accessibility in the isolated RING is high (0.821), so this is a surface functional residue, not a core one, and burial-based reasoning alone would miss it.",
+   "citation": "witus2021",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.821
+  },
+  {
+   "position": 70,
+   "wt": "K",
+   "role": "nucleosome binding, adjacent to the anchor",
+   "severity": "moderate",
+   "why": "Contacts histone H2A E64. K70A severely reduces nucleosome ubiquitylation.",
+   "citation": "witus2021",
+   "evidence_type": "mutagenesis_biochem",
+   "rsa_1JM7_monomer": 0.604
+  },
+  {
+   "position": 72,
+   "wt": "S",
+   "role": "nucleosome binding",
+   "severity": "moderate",
+   "why": "Contacts histone H2B H109/E105 in both cryo-EM structures. One of only two nucleosome contacts (with R71) common to both structures, so it is better supported than the structure-specific contacts.",
+   "citation": "witus2021",
+   "evidence_type": "structural",
+   "rsa_1JM7_monomer": 0.146
+  },
+  {
+   "position": 1654,
+   "wt": "V",
+   "role": "phosphoserine (position 0) binding pocket",
+   "severity": "moderate",
+   "why": "Main-chain carbonyl in the phosphate's second shell at 3.98/3.44/3.82 A; also a hydrophobic-patch-3 residue. S1655, G1656 and K1702 are the conserved phosphate triad of the BRCT phosphopeptide module. The requirement is specifically for a phosphate: a carboxylate cannot substitute, shown on the peptide side by the failure of an EPTF tetrapeptide to bind where pSPTF binds.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.071
+  },
+  {
+   "position": 1655,
+   "wt": "S",
+   "role": "phosphoserine (position 0) binding pocket",
+   "severity": "high",
+   "why": "The side-chain hydroxyl donates the direct hydrogen bond to a phosphate oxygen, at 2.68 A in 1T15, 2.55 A in 1T29 and 2.62 A in 8RS8: the most consistent polar contact in the pocket. Largely buried. Losing the hydroxyl removes the primary phosphate recognition. S1655, G1656 and K1702 are the conserved phosphate triad of the BRCT phosphopeptide module. The requirement is specifically for a phosphate: a carboxylate cannot substitute, shown on the peptide side by the failure of an EPTF tetrapeptide to bind where pSPTF binds.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.053
+  },
+  {
+   "position": 1656,
+   "wt": "G",
+   "role": "phosphoserine (position 0) binding pocket",
+   "severity": "high",
+   "why": "Its BACKBONE amide nitrogen donates a hydrogen bond to phosphate O2P at 2.69/2.76/2.77 A, so the contact is main-chain, not side-chain. Glycine here also supplies a backbone conformation no other residue can adopt. Encode as backbone-mediated: a substitution damages through backbone strain and packing, not through loss of a side-chain group, which is exactly the glycine mechanism that substitution matrices miss. S1655, G1656 and K1702 are the conserved phosphate triad of the BRCT phosphopeptide module. The requirement is specifically for a phosphate: a carboxylate cannot substitute, shown on the peptide side by the failure of an EPTF tetrapeptide to bind where pSPTF binds.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.556
+  },
+  {
+   "position": 1700,
+   "wt": "T",
+   "role": "phosphoserine (position 0) binding pocket",
+   "severity": "moderate",
+   "why": "Pocket rim, 3.91-4.25 A from phosphate O3P. S1655, G1656 and K1702 are the conserved phosphate triad of the BRCT phosphopeptide module. The requirement is specifically for a phosphate: a carboxylate cannot substitute, shown on the peptide side by the failure of an EPTF tetrapeptide to bind where pSPTF binds.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.266
+  },
+  {
+   "position": 1702,
+   "wt": "K",
+   "role": "phosphoserine (position 0) binding pocket",
+   "severity": "high",
+   "why": "Side-chain amine forms a salt bridge to a phosphate oxygen at 2.77/2.92/2.70 A, on helix a2. Loss of the positive charge removes the main electrostatic grip on the phosphate. S1655, G1656 and K1702 are the conserved phosphate triad of the BRCT phosphopeptide module. The requirement is specifically for a phosphate: a carboxylate cannot substitute, shown on the peptide side by the failure of an EPTF tetrapeptide to bind where pSPTF binds.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.19
+  },
+  {
+   "position": 1699,
+   "wt": "R",
+   "role": "+3 phenylalanine specificity pocket",
+   "severity": "high",
+   "why": "Its MAIN-CHAIN carbonyl hydrogen bonds the +3 phenylalanine's amide nitrogen at 2.77-2.84 A, so part of its role is backbone-mediated. Its side chain adds a salt bridge to the partner's free C-terminal carboxylate when the +3 phenylalanine is the last residue, which is how BRCT sets its carboxylate preference. Also an inter-repeat interface residue burying 59 A2. IMPORTANT: this pocket SPANS the interface between the two repeats and is not owned by BRCT-C. It is built from BRCT-N helix a2 (L1701, F1704), the linker (V1741) and BRCT-C (N1774, M1775, R1835, L1839) together, so substitutions in either repeat or the linker can destroy it.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.197
+  },
+  {
+   "position": 1701,
+   "wt": "L",
+   "role": "+3 phenylalanine specificity pocket",
+   "severity": "high",
+   "why": "Pocket wall, 3.71-3.91 A to the +3 phenylalanine ring, and simultaneously an inter-repeat interface residue burying 68 A2. In BRCT-N helix a2. IMPORTANT: this pocket SPANS the interface between the two repeats and is not owned by BRCT-C. It is built from BRCT-N helix a2 (L1701, F1704), the linker (V1741) and BRCT-C (N1774, M1775, R1835, L1839) together, so substitutions in either repeat or the linker can destroy it.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.253
+  },
+  {
+   "position": 1704,
+   "wt": "F",
+   "role": "+3 phenylalanine specificity pocket",
+   "severity": "high",
+   "why": "Aromatic wall, 3.89-4.00 A. It goes from 38.7% exposed in isolated BRCT-N to 2.0% in the intact tandem, so it is buried only once the two repeats pack: it reports on both the pocket and the inter-repeat interface, and it has the largest single inter-repeat buried area on the BRCT-N side (88 A2). IMPORTANT: this pocket SPANS the interface between the two repeats and is not owned by BRCT-C. It is built from BRCT-N helix a2 (L1701, F1704), the linker (V1741) and BRCT-C (N1774, M1775, R1835, L1839) together, so substitutions in either repeat or the linker can destroy it.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.026
+  },
+  {
+   "position": 1741,
+   "wt": "V",
+   "role": "+3 phenylalanine specificity pocket",
+   "severity": "moderate",
+   "why": "A LINKER residue forming the pocket rim, contacting the +3 phenylalanine backbone at 3.56-3.80 A and burying 94 A2 against BRCT-C. It is absent from the published pocket lists; we report it because it is in the structures. IMPORTANT: this pocket SPANS the interface between the two repeats and is not owned by BRCT-C. It is built from BRCT-N helix a2 (L1701, F1704), the linker (V1741) and BRCT-C (N1774, M1775, R1835, L1839) together, so substitutions in either repeat or the linker can destroy it.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.5
+  },
+  {
+   "position": 1774,
+   "wt": "N",
+   "role": "+3 phenylalanine specificity pocket",
+   "severity": "high",
+   "why": "The closest pocket contact to the +3 phenylalanine ring, 3.32-3.41 A. Surface-exposed in the apo domain, so pocket-lining rather than core: another position that burial-based reasoning alone would miss. IMPORTANT: this pocket SPANS the interface between the two repeats and is not owned by BRCT-C. It is built from BRCT-N helix a2 (L1701, F1704), the linker (V1741) and BRCT-C (N1774, M1775, R1835, L1839) together, so substitutions in either repeat or the linker can destroy it.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.819
+  },
+  {
+   "position": 1775,
+   "wt": "M",
+   "role": "+3 phenylalanine specificity pocket",
+   "severity": "high",
+   "why": "Pocket floor, making a sulfur-aromatic contact with the +3 phenylalanine at 3.54-3.88 A, AND an inter-repeat interface and core residue. This dual role is why it is the textbook destabilising position: a substitution to arginine extrudes the side chain from the hydrophobic core, causing charge-charge repulsion, rearrangement of the core and disruption of the hydrogen-bond network at the inter-repeat interface, producing global unfolding at physiological temperature; independently, an arginine there sterically clashes with the +3 phenylalanine of CtIP and so directly blocks partner binding. Two separate damage mechanisms at one position. IMPORTANT: this pocket SPANS the interface between the two repeats and is not owned by BRCT-C. It is built from BRCT-N helix a2 (L1701, F1704), the linker (V1741) and BRCT-C (N1774, M1775, R1835, L1839) together, so substitutions in either repeat or the linker can destroy it.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.062
+  },
+  {
+   "position": 1835,
+   "wt": "R",
+   "role": "+3 phenylalanine specificity pocket",
+   "severity": "moderate",
+   "why": "Its guanidinium stacks against the +3 phenylalanine ring at 3.77-3.97 A in all three complexes, closer than F1704 or L1839, and it is a substantially buried arginine. It is OMITTED from both published pocket lists; we computed it independently twice in this run and report it with the disagreement flagged rather than silently adopting or dropping it. IMPORTANT: this pocket SPANS the interface between the two repeats and is not owned by BRCT-C. It is built from BRCT-N helix a2 (L1701, F1704), the linker (V1741) and BRCT-C (N1774, M1775, R1835, L1839) together, so substitutions in either repeat or the linker can destroy it.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.11
+  },
+  {
+   "position": 1839,
+   "wt": "L",
+   "role": "+3 phenylalanine specificity pocket",
+   "severity": "moderate",
+   "why": "Outer pocket wall, 4.00-4.18 A to the +3 phenylalanine, just beyond a strict 4.0 A cutoff; also an inter-repeat interface residue. IMPORTANT: this pocket SPANS the interface between the two repeats and is not owned by BRCT-C. It is built from BRCT-N helix a2 (L1701, F1704), the linker (V1741) and BRCT-C (N1774, M1775, R1835, L1839) together, so substitutions in either repeat or the linker can destroy it.",
+   "citation": "computed_contacts",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.047
+  },
+  {
+   "position": 1698,
+   "wt": "E",
+   "role": "+2 position reader, partner selectivity",
+   "severity": "moderate",
+   "why": "Its carboxylate reads the peptide's +2 side chain: a 2.83 A salt bridge to RIF1 Lys2267 in 8RS8 versus a 3.7-4.0 A van der Waals contact with the threonine of BACH1 in 1T15 and 1T29. At +2 the partner residue cannot be large or negatively charged because of unfavourable interaction with this glutamate. This is the main determinant of selectivity among pSer-X-X-Phe partners and explains why RIF1's pSer-Pro-Lys-Phe binds the BRCA1 BRCT but not the 53BP1, MDC1 or TOPBP1 tandem BRCTs.",
+   "citation": "dong2025",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.569
+  },
+  {
+   "position": 1696,
+   "wt": "V",
+   "role": "hydrophobic patch 1, binds peptide N-terminal to the motif",
+   "severity": "low",
+   "why": "Part of hydrophobic patch 1, which grips the partner peptide upstream of the pSer-X-X-Phe core: binds the -5 isoleucine of BACH1. These patches tune affinity and selectivity rather than providing the core anchor, so substitutions here are expected to weaken binding, not abolish it.",
+   "citation": "wu2015",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.044
+  },
+  {
+   "position": 1697,
+   "wt": "C",
+   "role": "hydrophobic patch 1, binds peptide N-terminal to the motif",
+   "severity": "low",
+   "why": "Part of hydrophobic patch 1, which grips the partner peptide upstream of the pSer-X-X-Phe core: binds the -5 isoleucine of BACH1. These patches tune affinity and selectivity rather than providing the core anchor, so substitutions here are expected to weaken binding, not abolish it.",
+   "citation": "wu2015",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.011
+  },
+  {
+   "position": 1740,
+   "wt": "V",
+   "role": "hydrophobic patch 1, binds peptide N-terminal to the motif",
+   "severity": "low",
+   "why": "Part of hydrophobic patch 1, which grips the partner peptide upstream of the pSer-X-X-Phe core: binds the -5 isoleucine of BACH1. These patches tune affinity and selectivity rather than providing the core anchor, so substitutions here are expected to weaken binding, not abolish it.",
+   "citation": "wu2015",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.549
+  },
+  {
+   "position": 1657,
+   "wt": "L",
+   "role": "hydrophobic patch 2, binds peptide N-terminal to the motif",
+   "severity": "low",
+   "why": "Part of hydrophobic patch 2, which grips the partner peptide upstream of the pSer-X-X-Phe core: binds the -3 tyrosine of the optimised peptide. These patches tune affinity and selectivity rather than providing the core anchor, so substitutions here are expected to weaken binding, not abolish it.",
+   "citation": "wu2015",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.161
+  },
+  {
+   "position": 1659,
+   "wt": "P",
+   "role": "hydrophobic patch 2, binds peptide N-terminal to the motif",
+   "severity": "low",
+   "why": "Part of hydrophobic patch 2, which grips the partner peptide upstream of the pSer-X-X-Phe core: contacts ABRAXAS1 Y403 at 3.39 A. These patches tune affinity and selectivity rather than providing the core anchor, so substitutions here are expected to weaken binding, not abolish it.",
+   "citation": "wu2015",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.546
+  },
+  {
+   "position": 1680,
+   "wt": "I",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 13 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.117
+  },
+  {
+   "position": 1681,
+   "wt": "T",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 10 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.276
+  },
+  {
+   "position": 1682,
+   "wt": "E",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 22 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.631
+  },
+  {
+   "position": 1703,
+   "wt": "Y",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 18 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1705,
+   "wt": "L",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 79 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.035
+  },
+  {
+   "position": 1707,
+   "wt": "I",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 42 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.005
+  },
+  {
+   "position": 1708,
+   "wt": "A",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 80 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.003
+  },
+  {
+   "position": 1736,
+   "wt": "V",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 55 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1742,
+   "wt": "N",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 20 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.19
+  },
+  {
+   "position": 1748,
+   "wt": "G",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 26 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1751,
+   "wt": "R",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 22 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.269
+  },
+  {
+   "position": 1752,
+   "wt": "A",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 18 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1755,
+   "wt": "S",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 79 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.107
+  },
+  {
+   "position": 1756,
+   "wt": "Q",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 48 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.258
+  },
+  {
+   "position": 1779,
+   "wt": "Q",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 30 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.178
+  },
+  {
+   "position": 1782,
+   "wt": "W",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 88 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.2
+  },
+  {
+   "position": 1783,
+   "wt": "M",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 43 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1786,
+   "wt": "L",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 47 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.242
+  },
+  {
+   "position": 1836,
+   "wt": "E",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 18 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.313
+  },
+  {
+   "position": 1840,
+   "wt": "D",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 28 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.113
+  },
+  {
+   "position": 1842,
+   "wt": "V",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 39 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1843,
+   "wt": "A",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 90 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once. A1843 is the most completely buried interface residue, going from 69.6% exposed alone to 0.0% in the intact module.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1844,
+   "wt": "L",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 65 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.124
+  },
+  {
+   "position": 1845,
+   "wt": "Y",
+   "role": "BRCT1-BRCT2 inter-repeat packing interface",
+   "severity": "high",
+   "why": "Buries 81 A2 across the inter-repeat interface. The two repeats pack head-to-tail into one rigid unit through BRCT-N helix a2, BRCT-C helices a1' and a3', and the linking helix aL, burying about 693 A2 per side. Destabilising missense changes are known structurally to concentrate at this interface, because a substitution here can unfold the whole tandem module rather than merely weaken a single contact, and an unfolded module loses every partner at once.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.034
+  },
+  {
+   "position": 1652,
+   "wt": "M",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1653,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1665,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1668,
+   "wt": "F",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.047 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.047
+  },
+  {
+   "position": 1669,
+   "wt": "A",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.007 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.007
+  },
+  {
+   "position": 1674,
+   "wt": "I",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.054 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.054
+  },
+  {
+   "position": 1684,
+   "wt": "T",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.012 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.012
+  },
+  {
+   "position": 1686,
+   "wt": "H",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.025 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.025
+  },
+  {
+   "position": 1687,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1688,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1689,
+   "wt": "M",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.013 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.013
+  },
+  {
+   "position": 1691,
+   "wt": "T",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.101 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.101
+  },
+  {
+   "position": 1706,
+   "wt": "G",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1713,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1714,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1715,
+   "wt": "S",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.003 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.003
+  },
+  {
+   "position": 1716,
+   "wt": "Y",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.082 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.082
+  },
+  {
+   "position": 1718,
+   "wt": "W",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial. This is one of the two buried tryptophans, one per repeat. They are the BRCT positions that tolerate essentially nothing: a fully buried tryptophan cannot be replaced without either leaving a large cavity or, for a charged replacement, paying a desolvation penalty of several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1719,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1722,
+   "wt": "S",
+   "role": "buried hydrophobic core of BRCT-N",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.023 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.023
+  },
+  {
+   "position": 1761,
+   "wt": "F",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1765,
+   "wt": "E",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.064 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.064
+  },
+  {
+   "position": 1766,
+   "wt": "I",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1767,
+   "wt": "C",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1768,
+   "wt": "C",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.053 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.053
+  },
+  {
+   "position": 1780,
+   "wt": "L",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.002 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.002
+  },
+  {
+   "position": 1784,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1787,
+   "wt": "C",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1789,
+   "wt": "A",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.062 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.062
+  },
+  {
+   "position": 1792,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.103 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.103
+  },
+  {
+   "position": 1807,
+   "wt": "I",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.053 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.053
+  },
+  {
+   "position": 1808,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1809,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1810,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1824,
+   "wt": "I",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.002 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.002
+  },
+  {
+   "position": 1832,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.036 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.036
+  },
+  {
+   "position": 1833,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1837,
+   "wt": "W",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.005 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial. This is one of the two buried tryptophans, one per repeat. They are the BRCT positions that tolerate essentially nothing: a fully buried tryptophan cannot be replaced without either leaving a large cavity or, for a charged replacement, paying a desolvation penalty of several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.005
+  },
+  {
+   "position": 1838,
+   "wt": "V",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1841,
+   "wt": "S",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.000 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.0
+  },
+  {
+   "position": 1853,
+   "wt": "Y",
+   "role": "buried hydrophobic core of BRCT-C",
+   "severity": "high",
+   "why": "Computed relative solvent accessibility 0.107 in the 1.31 A structure, and independently confirmed as buried with the repeat taken in isolation, so this is core burial and not inter-repeat burial.",
+   "citation": "computed_rsa",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.107
+  },
+  {
+   "position": 1391,
+   "wt": "I",
+   "role": "PALB2 coiled-coil interface, hydrophobic core",
+   "severity": "high",
+   "why": "Buries 88.0 A2 at the PALB2 interface, averaged over the NMR ensemble. A hydrophobic knob in knobs-into-holes packing. The six alternating core positions M1400, L1404, L1407, M1411, L1414 and L1418 were identified twice independently, once from coordinate burial and once by testing every possible hydrophobic register against the human sequence alone, which is why we report them with confidence. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1392,
+   "wt": "L",
+   "role": "PALB2 coiled-coil interface, hydrophobic core",
+   "severity": "high",
+   "why": "Buries 51.8 A2 at the PALB2 interface, averaged over the NMR ensemble. A hydrophobic knob in knobs-into-holes packing. The six alternating core positions M1400, L1404, L1407, M1411, L1414 and L1418 were identified twice independently, once from coordinate burial and once by testing every possible hydrophobic register against the human sequence alone, which is why we report them with confidence. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1400,
+   "wt": "M",
+   "role": "PALB2 coiled-coil interface, hydrophobic core",
+   "severity": "high",
+   "why": "Buries 56.6 A2 at the PALB2 interface, averaged over the NMR ensemble. A hydrophobic knob in knobs-into-holes packing. The six alternating core positions M1400, L1404, L1407, M1411, L1414 and L1418 were identified twice independently, once from coordinate burial and once by testing every possible hydrophobic register against the human sequence alone, which is why we report them with confidence. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1404,
+   "wt": "L",
+   "role": "PALB2 coiled-coil interface, hydrophobic core",
+   "severity": "high",
+   "why": "Buries 73.3 A2 at the PALB2 interface, averaged over the NMR ensemble. A hydrophobic knob in knobs-into-holes packing. The six alternating core positions M1400, L1404, L1407, M1411, L1414 and L1418 were identified twice independently, once from coordinate burial and once by testing every possible hydrophobic register against the human sequence alone, which is why we report them with confidence. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1407,
+   "wt": "L",
+   "role": "PALB2 coiled-coil interface, hydrophobic core",
+   "severity": "high",
+   "why": "Buries 76.4 A2 at the PALB2 interface, averaged over the NMR ensemble. A hydrophobic knob in knobs-into-holes packing. The six alternating core positions M1400, L1404, L1407, M1411, L1414 and L1418 were identified twice independently, once from coordinate burial and once by testing every possible hydrophobic register against the human sequence alone, which is why we report them with confidence. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1411,
+   "wt": "M",
+   "role": "PALB2 coiled-coil interface, hydrophobic core",
+   "severity": "high",
+   "why": "Buries 83.3 A2 at the PALB2 interface, averaged over the NMR ensemble. A hydrophobic knob in knobs-into-holes packing. The six alternating core positions M1400, L1404, L1407, M1411, L1414 and L1418 were identified twice independently, once from coordinate burial and once by testing every possible hydrophobic register against the human sequence alone, which is why we report them with confidence. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1414,
+   "wt": "L",
+   "role": "PALB2 coiled-coil interface, hydrophobic core",
+   "severity": "high",
+   "why": "Buries 56.0 A2 at the PALB2 interface, averaged over the NMR ensemble. A hydrophobic knob in knobs-into-holes packing. The six alternating core positions M1400, L1404, L1407, M1411, L1414 and L1418 were identified twice independently, once from coordinate burial and once by testing every possible hydrophobic register against the human sequence alone, which is why we report them with confidence. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1415,
+   "wt": "E",
+   "role": "PALB2 coiled-coil interface, interhelical salt bridge",
+   "severity": "moderate",
+   "why": "Buries 40.8 A2 at the PALB2 interface, averaged over the NMR ensemble. Forms an interhelical salt bridge across the antiparallel coiled coil; losing the charge weakens the register. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1418,
+   "wt": "L",
+   "role": "PALB2 coiled-coil interface, hydrophobic core",
+   "severity": "high",
+   "why": "Buries 84.9 A2 at the PALB2 interface, averaged over the NMR ensemble. A hydrophobic knob in knobs-into-holes packing. The six alternating core positions M1400, L1404, L1407, M1411, L1414 and L1418 were identified twice independently, once from coordinate burial and once by testing every possible hydrophobic register against the human sequence alone, which is why we report them with confidence. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1419,
+   "wt": "E",
+   "role": "PALB2 coiled-coil interface, interhelical salt bridge",
+   "severity": "moderate",
+   "why": "Buries 45.6 A2 at the PALB2 interface, averaged over the NMR ensemble. Forms an interhelical salt bridge across the antiparallel coiled coil; losing the charge weakens the register. NOTE position 1411 is METHIONINE, not leucine: a commonly repeated 'L1411' does not exist. Substitutions at M1400, L1407 and M1411 each attenuate the PALB2 interaction.",
+   "citation": "pdb7k3s",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1662,
+   "wt": "F",
+   "role": "isologous BRCT dimer interface (2+2 heterotetramer with ABRAXAS1) and hydrophobic patch 3",
+   "severity": "moderate",
+   "why": "Centre of the isologous hydrophobic patch, making a self-contact across the two-fold axis at 3.58 A and aromatic stacking with the partner's Y1666 at 3.43 A. Solvent-exposed in the monomer. This position is also part of hydrophobic patch 3 (V1654, F1662, M1663, Y1666), which grips the partner peptide upstream of the pSer-X-X-Phe core; patch 3's interface role is conditional for the same reason as the dimer interface. ENCODE THIS INTERFACE AS CONDITIONAL, NOT CONSTITUTIVE. The same hydrophobic patch forms isologous crystal-packing contacts in most BRCA1 BRCT structures, and the published verdict is that this interface alone is not strong enough to form a stable dimer in solution; the 2+2 heterotetramer requires DOUBLY phosphorylated ABRAXAS1. In the peptide-free structure these positions all compute as solvent-exposed with zero inter-repeat burial. Also note the helix naming: 1659-1672 is helix a1 of BRCT-N, and no source describes 1662-1671 as a coiled coil.",
+   "citation": "wu2016",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.275
+  },
+  {
+   "position": 1663,
+   "wt": "M",
+   "role": "isologous BRCT dimer interface (2+2 heterotetramer with ABRAXAS1) and hydrophobic patch 3",
+   "severity": "moderate",
+   "why": "Isologous patch, contacting the partner's P1659, F1662 and M1663. Exposed in the monomer. This position is also part of hydrophobic patch 3 (V1654, F1662, M1663, Y1666), which grips the partner peptide upstream of the pSer-X-X-Phe core; patch 3's interface role is conditional for the same reason as the dimer interface. ENCODE THIS INTERFACE AS CONDITIONAL, NOT CONSTITUTIVE. The same hydrophobic patch forms isologous crystal-packing contacts in most BRCA1 BRCT structures, and the published verdict is that this interface alone is not strong enough to form a stable dimer in solution; the 2+2 heterotetramer requires DOUBLY phosphorylated ABRAXAS1. In the peptide-free structure these positions all compute as solvent-exposed with zero inter-repeat burial. Also note the helix naming: 1659-1672 is helix a1 of BRCT-N, and no source describes 1662-1671 as a coiled coil.",
+   "citation": "wu2016",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.449
+  },
+  {
+   "position": 1666,
+   "wt": "Y",
+   "role": "isologous BRCT dimer interface (2+2 heterotetramer with ABRAXAS1) and hydrophobic patch 3",
+   "severity": "low",
+   "why": "Isologous patch, stacking with the partner's F1662. Further from the two-fold axis, so it contributes less. This position is also part of hydrophobic patch 3 (V1654, F1662, M1663, Y1666), which grips the partner peptide upstream of the pSer-X-X-Phe core; patch 3's interface role is conditional for the same reason as the dimer interface. ENCODE THIS INTERFACE AS CONDITIONAL, NOT CONSTITUTIVE. The same hydrophobic patch forms isologous crystal-packing contacts in most BRCA1 BRCT structures, and the published verdict is that this interface alone is not strong enough to form a stable dimer in solution; the 2+2 heterotetramer requires DOUBLY phosphorylated ABRAXAS1. In the peptide-free structure these positions all compute as solvent-exposed with zero inter-repeat burial. Also note the helix naming: 1659-1672 is helix a1 of BRCT-N, and no source describes 1662-1671 as a coiled coil.",
+   "citation": "wu2016",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.445
+  },
+  {
+   "position": 1670,
+   "wt": "R",
+   "role": "isologous BRCT dimer interface (2+2 heterotetramer with ABRAXAS1)",
+   "severity": "low",
+   "why": "Cross-interacts with the phosphopeptide bound to the PARTNER BRCT rather than with the partner protein: 2.81 A to its pS406 and 3.22 A to its pS404. ENCODE THIS INTERFACE AS CONDITIONAL, NOT CONSTITUTIVE. The same hydrophobic patch forms isologous crystal-packing contacts in most BRCA1 BRCT structures, and the published verdict is that this interface alone is not strong enough to form a stable dimer in solution; the 2+2 heterotetramer requires DOUBLY phosphorylated ABRAXAS1. In the peptide-free structure these positions all compute as solvent-exposed with zero inter-repeat burial. Also note the helix naming: 1659-1672 is helix a1 of BRCT-N, and no source describes 1662-1671 as a coiled coil.",
+   "citation": "wu2016",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.616
+  },
+  {
+   "position": 1671,
+   "wt": "K",
+   "role": "isologous BRCT dimer interface (2+2 heterotetramer with ABRAXAS1)",
+   "severity": "low",
+   "why": "Cross-interacts with the partner's peptide, 2.81 A to ABRAXAS1 E402. ENCODE THIS INTERFACE AS CONDITIONAL, NOT CONSTITUTIVE. The same hydrophobic patch forms isologous crystal-packing contacts in most BRCA1 BRCT structures, and the published verdict is that this interface alone is not strong enough to form a stable dimer in solution; the 2+2 heterotetramer requires DOUBLY phosphorylated ABRAXAS1. In the peptide-free structure these positions all compute as solvent-exposed with zero inter-repeat burial. Also note the helix naming: 1659-1672 is helix a1 of BRCT-N, and no source describes 1662-1671 as a coiled coil.",
+   "citation": "wu2016",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.605
+  },
+  {
+   "position": 1678,
+   "wt": "N",
+   "role": "isologous BRCT dimer interface (2+2 heterotetramer with ABRAXAS1)",
+   "severity": "low",
+   "why": "Makes the key b2-b2 hydrogen bonds across the two-fold, but disrupting them does not destabilise dimer formation, so the a1-a1 contact matters more. ENCODE THIS INTERFACE AS CONDITIONAL, NOT CONSTITUTIVE. The same hydrophobic patch forms isologous crystal-packing contacts in most BRCA1 BRCT structures, and the published verdict is that this interface alone is not strong enough to form a stable dimer in solution; the 2+2 heterotetramer requires DOUBLY phosphorylated ABRAXAS1. In the peptide-free structure these positions all compute as solvent-exposed with zero inter-repeat burial. Also note the helix naming: 1659-1672 is helix a1 of BRCT-N, and no source describes 1662-1671 as a coiled coil.",
+   "citation": "wu2016",
+   "evidence_type": "structural",
+   "rsa_8RS8": 0.557
+  },
+  {
+   "position": 1387,
+   "wt": "S",
+   "role": "serine-cluster phosphosite",
+   "severity": "low",
+   "why": "Phosphorylated by ATM and ATR. Phosphorylated specifically after ionising radiation, not after UV. Loss of this site abolishes the radiation-induced S-phase checkpoint. These sites sit in the intrinsically disordered central region, so a substitution removes a regulatory input rather than destabilising a fold. In a cell-viability readout that is expected to be much milder than destroying the RING or the BRCT module, which is why severity is low despite the sites being well characterised.",
+   "citation": "gatei2001",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 1423,
+   "wt": "S",
+   "role": "serine-cluster phosphosite",
+   "severity": "low",
+   "why": "Phosphorylated by ATM and ATR. Phosphorylated after both ionising radiation and UV; the rapid radiation response is largely ATM-dependent. Loss inhibits the radiation-induced G2 arrest. These sites sit in the intrinsically disordered central region, so a substitution removes a regulatory input rather than destabilising a fold. In a cell-viability readout that is expected to be much milder than destroying the RING or the BRCT module, which is why severity is low despite the sites being well characterised.",
+   "citation": "gatei2001",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 1457,
+   "wt": "S",
+   "role": "serine-cluster phosphosite",
+   "severity": "low",
+   "why": "Phosphorylated by ATR. Predominantly phosphorylated after UV. These sites sit in the intrinsically disordered central region, so a substitution removes a regulatory input rather than destabilising a fold. In a cell-viability readout that is expected to be much milder than destroying the RING or the BRCT module, which is why severity is low despite the sites being well characterised.",
+   "citation": "gatei2001",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 1524,
+   "wt": "S",
+   "role": "serine-cluster phosphosite",
+   "severity": "low",
+   "why": "Phosphorylated by ATM. Phosphorylated after both ionising radiation and UV, the radiation response largely ATM-dependent. These sites sit in the intrinsically disordered central region, so a substitution removes a regulatory input rather than destabilising a fold. In a cell-viability readout that is expected to be much milder than destroying the RING or the BRCT module, which is why severity is low despite the sites being well characterised.",
+   "citation": "gatei2001",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 988,
+   "wt": "S",
+   "role": "serine-cluster phosphosite",
+   "severity": "low",
+   "why": "Phosphorylated by CHEK2. CHEK2 phosphosite. These sites sit in the intrinsically disordered central region, so a substitution removes a regulatory input rather than destabilising a fold. In a cell-viability readout that is expected to be much milder than destroying the RING or the BRCT module, which is why severity is low despite the sites being well characterised.",
+   "citation": "uniprot",
+   "evidence_type": "mutagenesis_biochem"
+  }
+ ],
+ "motifs": [
+  {
+   "start": 503,
+   "end": 508,
+   "name": "nuclear localisation signal 1 (KRKRRP)",
+   "kind": "NLS",
+   "note": "Functional; mutation abolishes nuclear localisation and importin-alpha binding entirely.",
+   "citation": "chen1996"
+  },
+  {
+   "start": 606,
+   "end": 615,
+   "name": "nuclear localisation signal 2 (PKKNRLRRKS)",
+   "kind": "NLS",
+   "note": "Functional but weaker than NLS1; mutation leaves the protein mostly cytoplasmic.",
+   "citation": "chen1996"
+  },
+  {
+   "start": 651,
+   "end": 656,
+   "name": "basic cluster KKKKYN, NOT a functional NLS",
+   "kind": "negative_result",
+   "note": "A NEGATIVE result worth encoding so a predictor does not over-weight a basic patch: this cluster is NOT a functional nuclear localisation signal. Mutating it leaves the protein always nuclear, and it is not required for importin-alpha binding. A basic cluster in a disordered region is not automatically functional.",
+   "citation": "chen1996"
+  },
+  {
+   "start": 24,
+   "end": 64,
+   "name": "C3HC4 RING finger motif",
+   "kind": "zinc_finger",
+   "note": "The motif proper. NOT independently stable: the minimal stable folded unit is 1-109, including the flanking helices.",
+   "citation": "meza1999"
+  },
+  {
+   "start": 7,
+   "end": 22,
+   "name": "RING helix a1",
+   "kind": "secondary_structure",
+   "note": "N-flanking helix; part of the antiparallel four-helix bundle with BARD1. 1JM7 deposited HELIX records give 7-22; a commonly quoted range is 8-22.",
+   "citation": "brzovic2001ring"
+  },
+  {
+   "start": 45,
+   "end": 54,
+   "name": "RING helix a2 (central)",
+   "kind": "secondary_structure",
+   "note": "Lies inside the C3HC4 motif and forms part of the E2 binding site.",
+   "citation": "brzovic2001ring"
+  },
+  {
+   "start": 80,
+   "end": 97,
+   "name": "RING helix a3",
+   "kind": "secondary_structure",
+   "note": "C-flanking helix; part of the four-helix bundle with BARD1. 1JM7 records give 80-97; a commonly quoted range is 81-96.",
+   "citation": "brzovic2001ring"
+  },
+  {
+   "start": 1393,
+   "end": 1422,
+   "name": "PALB2 coiled-coil helix",
+   "kind": "secondary_structure",
+   "note": "Experimentally helical in 7K3S (mouse, mapped +44). AlphaFold independently gives 1392-1419. Folded only on binding.",
+   "citation": "pdb7k3s"
+  },
+  {
+   "start": 1748,
+   "end": 1754,
+   "name": "BRCT linker helix aL",
+   "kind": "secondary_structure",
+   "note": "Ordered helix within the inter-repeat linker; part of the packing interface.",
+   "citation": "wu2015"
+  },
+  {
+   "start": 1407,
+   "end": 1414,
+   "name": "minimal AD1 transcriptional activation element",
+   "kind": "functional_motif",
+   "note": "Minimal element required for JunB-potentiated AD1 transcriptional activation; overlaps the coiled-coil core exactly.",
+   "citation": "clark2012"
+  },
+  {
+   "start": 1655,
+   "end": 1655,
+   "name": "conserved phosphate-triad position 1655",
+   "kind": "binding_site",
+   "note": "One of the three conserved phosphate-binding positions of the BRCT module.",
+   "citation": "wu2015"
+  },
+  {
+   "start": 1656,
+   "end": 1656,
+   "name": "conserved phosphate-triad position 1656",
+   "kind": "binding_site",
+   "note": "One of the three conserved phosphate-binding positions of the BRCT module.",
+   "citation": "wu2015"
+  },
+  {
+   "start": 1702,
+   "end": 1702,
+   "name": "conserved phosphate-triad position 1702",
+   "kind": "binding_site",
+   "note": "One of the three conserved phosphate-binding positions of the BRCT module.",
+   "citation": "wu2015"
+  }
+ ],
+ "functional_annotations": [
+  {
+   "start": 175,
+   "end": 303,
+   "name": "c-Myc binding site MB2 (no structural evidence, disordered)",
+   "citation": "clark2012"
+  },
+  {
+   "start": 219,
+   "end": 498,
+   "name": "p53-binding segment (no structural evidence, low-micromolar affinity)",
+   "citation": "mark2005"
+  },
+  {
+   "start": 304,
+   "end": 394,
+   "name": "RB-binding site (no structural evidence)",
+   "citation": "clark2012"
+  },
+  {
+   "start": 340,
+   "end": 554,
+   "name": "minimal four-way-junction DNA binding; 230-339 explicitly does NOT bind",
+   "citation": "naseem2006"
+  },
+  {
+   "start": 433,
+   "end": 511,
+   "name": "c-Myc binding site MB1 (no structural evidence)",
+   "citation": "clark2012"
+  },
+  {
+   "start": 341,
+   "end": 748,
+   "name": "RAD50/MRN-binding region (no structural evidence)",
+   "citation": "clark2012"
+  },
+  {
+   "start": 498,
+   "end": 663,
+   "name": "DNA-binding region by electrophoretic mobility shift",
+   "citation": "mark2005"
+  },
+  {
+   "start": 740,
+   "end": 1083,
+   "name": "FANCA-binding region (no structural evidence)",
+   "citation": "clark2012"
+  },
+  {
+   "start": 758,
+   "end": 1064,
+   "name": "RAD51-interaction region (no structural evidence, disordered)",
+   "citation": "clark2012"
+  },
+  {
+   "start": 936,
+   "end": 1057,
+   "name": "DNA-binding region by electrophoretic mobility shift",
+   "citation": "mark2005"
+  },
+  {
+   "start": 1241,
+   "end": 1530,
+   "name": "serine-cluster domain (SCD), ATM/ATR phosphosites; primary source range",
+   "citation": "gatei2001"
+  },
+  {
+   "start": 1343,
+   "end": 1440,
+   "name": "AD1 coiled-coil transcriptional activation region",
+   "citation": "clark2012"
+  },
+  {
+   "start": 1364,
+   "end": 1437,
+   "name": "PALB2-binding region at construct level",
+   "citation": "sy2009"
+  },
+  {
+   "start": 224,
+   "end": 1365,
+   "name": "exon 11 (from UniProt isoform definitions, not variant data)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 1397,
+   "end": 1424,
+   "name": "PALB2-interaction region (UniProt)",
+   "citation": "uniprot"
+  }
+ ],
+ "notes": [
+  "THE SINGLE MOST IMPORTANT FACT FOR PREDICTION: BRCA1 is folded in only two places, the RING (1-109) and the tandem BRCT module (1646-1859), plus one short helix that folds on binding PALB2 (1391-1424). Together those are about 14% of the 1863 residues. The other 86% has no folded globular domain anywhere. AlphaFold confirms this quantitatively: contiguous stretches of 10 or more residues at pLDDT 70 or above are ONLY 7-54, 59-100, 1392-1419, 1649-1799, 1803-1816 and 1819-1859. The central region 170-1640 has a mean pLDDT of 31.8 with 96.5% of residues below 50, and excluding the coiled coil not one residue in 170-1640 reaches 70. DisProt curates 100-1649 as experimentally disordered, with NMR, circular-dichroism and limited-proteolysis evidence. For this protein, where a substitution sits explains far more than what it was changed to.",
+  "There is no folded globular domain anywhere in 170-1640. Established four independent ways: zero PDB coverage across 111-1645 from any species (33 entries, every one mapping to 1-110 or 1646-1863); a method-validated PDB sequence search returning 1 hit for 170-1640 (the mouse coiled-coil deposition) and 0 for 170-1390 and 600-1100, while positive controls return 139 hits for 1-109 and 30 for 1646-1859; no structure-based fold assignment from CATH-Gene3D or SCOP/SUPERFAMILY anywhere in 113-1607; and direct experimental characterisation concluding the central region lacks pre-existing independently folded globular domains.",
+  "TRAP: Pfam PF12820 / InterPro IPR025994, 'Serine-rich domain associated with BRCT', is called at 345-508 and some tools will hand it over as a 'domain'. It has no structural representative, serine content there is about 15%, and AlphaFold gives it a mean pLDDT of 32.3 with not one residue at or above 70. It is a low-complexity segment, not a fold. Do not treat 345-508 as structured.",
+  "The BRCT inter-repeat linker 1737-1755 is ordered and helical, NOT a flexible tether. It has the highest AlphaFold confidence of any stretch in the protein (mean 94.0, 100% at or above 70) and contributes about 30% of the inter-repeat buried interface. Treating it as a linker would wrongly predict tolerance there.",
+  "The +3 phenylalanine specificity pocket spans the interface between the two BRCT repeats; it is not owned by BRCT-C. One source calls it 'a deep hydrophobic pocket in the BRCT2 domain created by L1701, F1704, N1774, M1775 and L1839', which is internally inconsistent because L1701 and F1704 are in BRCT-N helix a2. We follow the description of the pocket as lying at the interface between the repeats, and we add V1741 from the linker.",
+  "R1835 disagreement: our own contact computation, performed twice independently in this run, finds R1835 stacking against the +3 phenylalanine at 3.77-3.97 A in all three peptide complexes, closer than F1704 or L1839, yet R1835 appears in neither published pocket list. We record it with moderate severity and flag the disagreement rather than silently adopting or dropping it.",
+  "The BRCA1 RING does NOT bind DNA. Three independent lines: zero BRCA1-DNA contacts at a 4.5 A cutoff in both nucleosome cryo-EM structures despite about 150 bp of nucleosomal DNA present; a direct report that neither the RING homodimers nor the heterodimer shows affinity for nucleic acids; and the finding that DNA binding in the complex belongs to BARD1. Do not encode any DNA-contacting residue in the BRCA1 RING. The RING does engage the nucleosome, but through the R71 arginine anchor into the histone acidic patch.",
+  "PDB 1T29 and 1T15 are frequently swapped in secondary sources. Correct assignment: 1T29 = Shiozaki et al. 2004 Mol Cell 14:405-412 at 2.30 A; 1T15 = Clapperton et al. 2004 Nat Struct Mol Biol 11:512-518 at 1.85 A; 1T2V = Williams et al. 2004 Nat Struct Mol Biol 11:519-525 at 3.30 A. Also note 8RS8 is BRCT bound to a RIF1-Long phosphopeptide, not another BACH1 complex, which is why it reports on the +2 pocket.",
+  "Position 1411 is METHIONINE. A commonly quoted 'L1411' in the coiled coil does not exist; the correct residue is M1411. Related trap: the phosphosites S404 and S406 in the BRCT-ABRAXAS1 heterotetramer work belong to ABRAXAS1, not to BRCA1. BRCA1 position 404 is glutamate.",
+  "The isologous BRCT dimer interface (F1662, M1663, Y1666) must be encoded as conditional, not constitutive. The same patch forms crystal-packing contacts in most BRCA1 BRCT structures, the interface alone is reported as too weak to form a stable solution dimer, and the 2+2 heterotetramer requires doubly phosphorylated ABRAXAS1.",
+  "The PALB2 coiled coil folds only on binding. NMR data indicate the free BRCA1 coiled-coil peptide is not ordered. Encode 1391-1424 as conditionally folded. The only experimental structure is mouse (7K3S) and is a deposition whose primary citation still reads 'To Be Published'; the human mapping is human = mouse + 44, verified by alignment, and the five species-divergent positions inside the helix all have low interface burial, so the mapping is safe where it matters.",
+  "We do NOT assert the frequently quoted BRCA1 DNA-binding region 452-1079. The primary source's abstract supports only 'a domain in the center of the Brca1 polypeptide'; the 452-1079 endpoints come from a figure we could not retrieve. Three mutually inconsistent alternatives exist in the literature (340-554 minimal four-way-junction binding, 498-663 and 936-1057 by mobility shift) and we record all of them as functional_annotations without picking one.",
+  "Serine-cluster domain boundary disagreement: the primary source defines the Ser-Gln cluster as 1241-1530, while a widely cited review gives 1280-1524. We record the primary range and flag the review's.",
+  "BRCT boundary disagreement: the start of BRCT1 is given as 1642 by UniProt/PROSITE, 1644 by SMART, 1645 by Pfam and 1650 by CDD, while the structurally observed limit is 1646 (and 1649 for ordered density). SCOP/SUPERFAMILY begins its BRCT signature at 1608, well ahead of any observed structure. We use 1646-1859 for the structurally observed module and treat 1608-1645 as disordered.",
+  "Nucleosome-contact disagreement: the two cryo-EM structures give different BRCA1 nucleosome contacts (7JZV gives K38, K55, K70, R71, S72, L73; 7LYB gives K56, G57, T69, R71, S72), with only R71 and S72 common to both. We encode R71 with high confidence, S72 with moderate, and omit the structure-specific ones.",
+  "Tolerance and severity values are coarse ordinal priors (low, medium, high, unknown for tolerance; low, moderate, high for severity) about how badly the average missense substitution at that position or in that element is expected to damage function. They are judgements from structure and architecture, not measurements, and they must not be read as calibrated probabilities.",
+  "Relative solvent accessibility values recorded on critical residues are our own computation. The RING values come from the isolated BRCA1 chain of 1JM7, so BARD1-interface residues correctly read as exposed; the BRCT values come from 8RS8 chain A at 1.31 A. Two positions illustrate why burial alone is not enough: R71, the nucleosome anchor, has 82% relative accessibility, and N1774, the closest +3 pocket contact, is 82% accessible. Functional surface residues need the interface annotations, not the burial numbers."
+ ],
+ "coverage_claim": "domains and regions together tile 1..1863 exactly, with no gaps and no overlaps. motifs and functional_annotations are deliberately overlapping extensions and are excluded from the tiling check."
+}

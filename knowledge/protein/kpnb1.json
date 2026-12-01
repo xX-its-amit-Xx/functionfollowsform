@@ -1,0 +1,2964 @@
+{
+ "schema": "protein_prior/1.0",
+ "gene": "KPNB1",
+ "uniprot": "Q14974",
+ "isoform": "Q14974-1 (canonical, UniProt sequence version 2, CRC64 F3BB8B73E7E51639)",
+ "length": 876,
+ "numbering": "1-based on the canonical isoform above",
+ "built": "2026-12-01",
+ "anti_leakage_statement": "This file encodes prior structural and biochemical knowledge only. It contains no measured variant effect of any kind: no base-editor, saturation-genome-editing, deep-mutational-scanning or other multiplexed assay score, no variant pathogenicity classification, no allele frequency, and no precomputed per-variant predictor output. UniProt's Natural variant section was not read and AlphaFold DB's AlphaMissense tables were not fetched. The only substitution-level evidence here is site-directed mutagenesis reported in structural or biochemical papers to probe a mechanism, at positions 178, 214, 217, 255, 263, 342, 430, 472, 612, 688, 695 and 864, every one tagged evidence_type mutagenesis_biochem so the whole class can be filtered out with one predicate. None of those substitutions was chosen from a variant database.",
+ "tolerance_rule": "tolerance on a tile is derived, not asserted. A structured tile with 25 percent or more of its residues at computed RSA below 0.05, or with three or more computed partner contacts, gets low; any other structured tile gets medium; disordered tiles get high. severity on a critical residue: high if it contacts two or more functionally distinct partners, or is reproduced in four or more independent structures of one partner, or has computed RSA below 0.10; moderate if reproduced in two or more structures or RSA below 0.20; low otherwise. Published single-mutant results override the computed severity where they exist, which is why W342, W430 and W472 are moderate despite contacting five ligands each. These are coarse ordinal priors from structure, not calibrated probabilities, and nothing in them was fitted to any outcome.",
+ "sources": {
+  "uniprot": "UniProt Consortium. UniProtKB Q14974 (IMB1_HUMAN), canonical isoform Q14974-1, sequence version 2, entry version 250, 876 aa, CRC64 F3BB8B73E7E51639. https://rest.uniprot.org/uniprotkb/Q14974.json (fetched 2026-12-01). Used for: Repeat (HEAT 1-19), Domain, Region, Modified residue, Mutagenesis, Sequence conflict, secondary-structure features and the sequence. The Natural variant section was not read.",
+  "interpro": "Blum M et al. InterPro. Matches computed on Q14974 via https://www.ebi.ac.uk/interpro/api/entry/all/protein/uniprot/Q14974/ (fetched 2026-12-01). 14 matches; CATH-Gene3D G3DSA:1.25.10.10 (Leucine-rich Repeat Variant) covers 1-876 and SUPERFAMILY SSF48371 (ARM repeat) covers 1-871 with a single assignment each.",
+  "mobidb": "MobiDB 5. Consensus and curated disorder for Q14974 via https://mobidb.org/api/download?acc=Q14974 (fetched 2026-12-01). Curated disorder (IDEAL) only 1-14, 440-464 and 565-576; nine disorder predictors give 1.0 to 18.0 percent disorder content. No DisProt entry exists for this accession.",
+  "alphafold": "Jumper J et al. (2021) Nature 596:583-589; Varadi M et al. AlphaFold Protein Structure Database. Model AF-Q14974-F1 v6, per-residue pLDDT from https://alphafold.ebi.ac.uk/files/AF-Q14974-F1-confidence_v6.json (fetched 2026-12-01). Model sequence verified identical to Q14974-1 at all 876 positions. Global mean pLDDT 94.8. Shipped per-residue in kpnb1_alphafold_plddt.json. The AlphaMissense tables served from the same API were deliberately not fetched.",
+  "cingolani1999": "Cingolani G, Petosa C, Weis K, Muller CW (1999) Structure of importin-beta bound to the IBB domain of importin-alpha. Nature 399:221-229. doi:10.1038/20367. PMID:10353244. PDB 1QGK (2.50 A, modelled 1-876 with no gaps) and 1QGR (2.30 A, second crystal form at low pH, modelled 1-616 and 621-876). Origin of the 19-HEAT-repeat count and of the A-outer/B-inner convention.",
+  "vetter1999": "Vetter IR, Arndt A, Kutay U, Gorlich D, Wittinghofer A (1999) Structural view of the Ran-Importin beta interaction at 2.3 A resolution. Cell 97:635-646. doi:10.1016/s0092-8674(00)80774-6. PMID:10367892. PDB 1IBR, human Ran-GppNHp with human importin-beta; chain B modelled 2-459, chain D 2-439.",
+  "bayliss2000": "Bayliss R, Littlewood T, Stewart M (2000) Structural basis for the interaction between FxFG nucleoporin repeats and importin-beta in nuclear trafficking. Cell 102:99-108. doi:10.1016/s0092-8674(00)00014-3. PMID:10929717. PDB 1F59, human importin-beta modelled 1-440 with yeast Nsp1p FxFG repeats. Defines a primary FG site between the A helices of HEAT 5 and 6 and a secondary site between HEAT 6 and 7.",
+  "bayliss2002": "Bayliss R, Littlewood T, Strawn LA, Wente SR, Stewart M (2002) GLFG and FxFG nucleoporins bind to overlapping sites on importin-beta. J Biol Chem 277:50597-50606. doi:10.1074/jbc.M209037200. PMID:12372823. PDB 1O6O (five Nsp1p FxFG repeats, beta modelled 2-441) and 1O6P (synthetic GLFG peptide from Nup116, beta modelled 1-441).",
+  "cingolani2002": "Cingolani G, Bednenko J, Gillespie MT, Gerace L (2002) Molecular basis for the recognition of a nonclassical nuclear localization signal by importin beta. Mol Cell 10:1345-1353. doi:10.1016/s1097-2765(02)00727-x. PMID:12504010. PDB 1M5N, importin-beta modelled 1-485 with no gaps, bound to the PTHrP non-classical NLS. A second extended cargo site on the concave face, distinct from the IBB site.",
+  "bednenko2003": "Bednenko J, Cingolani G, Gerace L (2003) Importin beta contains a COOH-terminal nucleoporin binding region important for nuclear transport. J Cell Biol 162:391-401. doi:10.1083/jcb.200303085. PMID:12885761. PMC2172684. Alanine and charge-reversal scan of the convex A-helix surface with measured nucleoporin dissociation constants, and the discovery of a second, weaker nucleoporin site in the C-terminal half.",
+  "koerner2003": "Koerner C, Guan T, Gerace L, Cingolani G (2003) Synergy of silent and hot spot mutations in importin beta reveals a dynamic mechanism for recognition of a nuclear localization signal. J Biol Chem 278:16216-16221. doi:10.1074/jbc.M301137200. PMID:12594203. Alanine scan of the four IBB-interface tryptophans W342, W430, W472 and W864.",
+  "mitrousis2008": "Mitrousis G, Olia AS, Walker-Kopp N, Cingolani G (2008) Molecular basis for the recognition of snurportin 1 by importin beta. J Biol Chem 283:7877-7884. doi:10.1074/jbc.M709093200. PMID:18187419. PDB 2P8Q (2.35 A, beta modelled 1-873) and 2Q5D (3.20 A).",
+  "wohlwend2007": "Wohlwend D, Strasser A, Dickmanns A, Ficner R (2007) Structural basis for RanGTP independent entry of spliceosomal U snRNPs into the nucleus. J Mol Biol 374:1129-1138. doi:10.1016/j.jmb.2007.09.065. PMID:18028944. PDB 2QNA, importin-beta in an open conformation with the snurportin-1 IBB domain.",
+  "bhardwaj2010": "Bhardwaj A, Cingolani G (2010) Conformational selection in the recognition of the snurportin importin beta binding domain by importin beta. Biochemistry 49:5042-5047. doi:10.1021/bi100292y. PMID:20476751. PDB 3LWW, an open and a closed conformer in one asymmetric unit.",
+  "choi2014": "Choi S, Yamashita E, Yasuhara N, Song J, Son SY, Won YH, Hong HR, Shin YS, Sekimoto T, Park IY, Yoneda Y, Lee SJ (2014) Structural basis for the selective nuclear import of the C2H2 zinc-finger protein Snail by importin beta. Acta Crystallogr D Biol Crystallogr 70:1050-1060. doi:10.1107/S1399004714000972. PMID:24699649. PDB 3W5K, beta modelled 15-486 and 490-876 with the SNAI1 zinc fingers.",
+  "otsuka2008": "Otsuka S, Iwasaka S, Yoneda Y, Takeyasu K, Yoshimura SH (2008) Individual binding pockets of importin-beta for FG-nucleoporins have different binding properties and different sensitivities to RanGTP. Proc Natl Acad Sci U S A 105:16101-16106. doi:10.1073/pnas.0802647105. PMID:18845677. PMC2570979. Four FG pockets named Ia, Ib, IIa, IIb.",
+  "ko2025": "Ko YH, Li F, Suinn SS, Li J, Hou CFD, Lokareddy RK, Cingolani G (2025) Ran modulates allosteric crosstalk between importin beta surfaces. Nat Commun 16:11425. doi:10.1038/s41467-025-66255-0. PMID:41381450. PDB 9BAW (3.30 A, beta-RanGTP), 9N86 (3.30 A, beta with the importin-alpha-1 IBB), 9BFC (3.20 A, alpha-1/beta with yeast FG peptides), 9N85, 9N87 and 9YB5. All model human importin-beta 1-876 with no gaps, the only structures that do so while carrying a ligand.",
+  "andrade2001": "Andrade MA, Petosa C, O'Donoghue SI, Muller CW, Bork P (2001) Comparison of ARM and HEAT protein repeats. J Mol Biol 309:1-18. doi:10.1006/jmbi.2001.4624. PMID:11491282. Independent confirmation of 19 HEAT repeats and of the conserved ligand-binding concave B-helix surface.",
+  "lott2011": "Lott K, Cingolani G (2011) The importin beta binding domain as a master regulator of nucleocytoplasmic transport. Biochim Biophys Acta 1813:1578-1592. doi:10.1016/j.bbamcr.2010.10.012. PMID:21029753. PMC3037977. Review.",
+  "ivic2019": "Ivic N, Potocnjak M, Solis-Mezarino V, Herzog F, Bilokapic S, Halic M (2019) Fuzzy interactions form and shape the histone transport complex. Mol Cell 73:1191-1203.e6. doi:10.1016/j.molcel.2019.01.032. PMID:30824373. PMC6436938. PDB 6N88 (6.20 A) and 6N89 (7.50 A); a chaperone role for the acidic loop.",
+  "christie2016": "Christie M, Chang CW, Rona G, Smith KM, Stewart AG, Takeda AAS, Fontes MRM, Stewart M, Vertessy BG, Forwood JK, Kobe B (2016) Structural biology and regulation of protein import into the nucleus. J Mol Biol 428:2060-2090. doi:10.1016/j.jmb.2015.10.023. PMID:26523678. Review.",
+  "computed_rsa": "This work: relative solvent accessibility by Shrake-Rupley (400-point sphere, 1.4 A probe, Tien et al. 2013 Ala-X-Ala maxima) on the isolated importin-beta chain A of PDB 1QGK, so partner-interface residues correctly read as exposed. All 876 residues; shipped per-residue in kpnb1_rsa.json.",
+  "computed_interface": "This work: residue contacts at a 4.0 A heavy-atom cutoff computed from deposited coordinates of fifteen chains. RanGTP from 1IBR (both copies) and 9BAW; importin-alpha IBB from 1QGK, 1QGR, 9N86 and 9BFC; snurportin IBB from 2P8Q and 2QNA; FxFG nucleoporin from 1F59, 1O6O and 9BFC; GLFG nucleoporin from 1O6P; PTHrP NLS from 1M5N; Snail1 from 3W5K.",
+  "computed_partition": "This work: the convex-versus-concave partition was tested rather than assumed. Of the 33 computed FG-nucleoporin contacts, all 26 that fall inside an annotated helix fall inside an A helix and none inside a B helix. Of the 61 IBB contacts, 53 of 53 helix-resident ones are B; of the 52 RanGTP contacts, 34 of 34; of the 58 non-IBB cargo contacts, 48 of 48. The intersection of the FG set with the union of the IBB, RanGTP and cargo sets is empty. The remaining contacts sit in inter-helix loops or the HEAT-8 acidic loop.",
+  "computed_numbering": "This work: every structure's author numbering was checked residue by residue against the Q14974-1 sequence before any contact was recorded. 1QGK, 1QGR, 1IBR, 1F59, 1O6O, 1O6P, 1M5N, 2P8Q, 2QNA, 3W5K, 9BAW, 9N86, 9N85, 9N87 and 9BFC all use human UniProt numbering with no offset."
+ },
+ "domains": [
+  {
+   "name": "HEAT repeat 1",
+   "start": 2,
+   "end": 31,
+   "fold": "structured",
+   "function": "First repeat of the superhelix. Its concave B helix 15-31 and the N-terminal arm are the most N-terminal part of the RanGTP site: T10, V11, S12, P13, R15, L18, E19, Q22 and L25 are computed Ran contacts.",
+   "partner": "RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 1 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 13.3% of residues at RSA below 0.05, mean RSA 0.356 in the isolated chain of 1QGK. 9 residues here were computed to contact a partner: RanGTP (9). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "3-9",
+   "helix_B_inner_concave": "15-31",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 94.1,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 30,
+    "pct_rsa_lt05": 13.3,
+    "mean_rsa": 0.356
+   }
+  },
+  {
+   "name": "HEAT repeat 2",
+   "start": 33,
+   "end": 65,
+   "fold": "structured",
+   "function": "RanGTP repeat (V52, V55, L59, Q60, K62, N63 on helix 2B). Its convex A helix carries the first GLFG contact, T35.",
+   "partner": "non-IBB cargo, FG nucleoporin repeat, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 2 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 27.3% of residues at RSA below 0.05, mean RSA 0.2 in the isolated chain of 1QGK. 9 residues here were computed to contact a partner: non-IBB cargo (1); FG nucleoporin repeat (1); RanGTP (7). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "33-44",
+   "helix_B_inner_concave": "51-65",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 96.3,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 33,
+    "pct_rsa_lt05": 27.3,
+    "mean_rsa": 0.2
+   }
+  },
+  {
+   "name": "HEAT repeat 3",
+   "start": 85,
+   "end": 123,
+   "fold": "structured",
+   "function": "RanGTP repeat (R105, P106, Q111 on helix 3B); the convex A helix contributes to the FG site (N86, E90) and the concave face also binds the PTHrP NLS (Y104, P106).",
+   "partner": "non-IBB cargo, FG nucleoporin repeat, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 3 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 43.6% of residues at RSA below 0.05, mean RSA 0.18 in the isolated chain of 1QGK. 7 residues here were computed to contact a partner: non-IBB cargo (2); FG nucleoporin repeat (2); RanGTP (3). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "85-96",
+   "helix_B_inner_concave": "108-123",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 95.2,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 39,
+    "pct_rsa_lt05": 43.6,
+    "mean_rsa": 0.18
+   }
+  },
+  {
+   "name": "HEAT repeat 4",
+   "start": 129,
+   "end": 160,
+   "fold": "structured",
+   "function": "RanGTP repeat (Y156, Q159, D160 on helix 4B); T138 and P140 on the convex A helix are FG contacts. Y156 and Q159 are shared between the RanGTP site and the non-IBB cargo site.",
+   "partner": "non-IBB cargo, FG nucleoporin repeat, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 4 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 25.0% of residues at RSA below 0.05, mean RSA 0.207 in the isolated chain of 1QGK. 7 residues here were computed to contact a partner: non-IBB cargo (2); FG nucleoporin repeat (2); RanGTP (3). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "129-138",
+   "helix_B_inner_concave": "144-160",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 97.0,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 32,
+    "pct_rsa_lt05": 25.0,
+    "mean_rsa": 0.207
+   }
+  },
+  {
+   "name": "HEAT repeat 5",
+   "start": 170,
+   "end": 202,
+   "fold": "structured",
+   "function": "Carries the principal FG-repeat pocket on the convex A helix (N171, L174, T175, I178, Q179, R182), the surface whose alanine and charge-reversal mutants weaken nucleoporin binding without touching importin-alpha binding. The concave B helix binds the PTHrP NLS.",
+   "partner": "non-IBB cargo, FG nucleoporin repeat",
+   "tolerance": "low",
+   "why": "Repeat 5 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 42.4% of residues at RSA below 0.05, mean RSA 0.166 in the isolated chain of 1QGK. 10 residues here were computed to contact a partner: non-IBB cargo (3); FG nucleoporin repeat (7). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "170-181",
+   "helix_B_inner_concave": "188-204",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 97.2,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 33,
+    "pct_rsa_lt05": 42.4,
+    "mean_rsa": 0.166
+   }
+  },
+  {
+   "name": "HEAT repeat 6",
+   "start": 212,
+   "end": 247,
+   "fold": "structured",
+   "function": "Second FG pocket on the convex A helix (E214, H216, F217, M219, Q220, C223, E224, Q227); RanGTP (V235, Q239) and Snail1 contacts on the concave B helix.",
+   "partner": "non-IBB cargo, FG nucleoporin repeat, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 6 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 33.3% of residues at RSA below 0.05, mean RSA 0.21 in the isolated chain of 1QGK. 18 residues here were computed to contact a partner: non-IBB cargo (5); FG nucleoporin repeat (10); RanGTP (3). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "212-225",
+   "helix_B_inner_concave": "231-247",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 97.9,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 36,
+    "pct_rsa_lt05": 33.3,
+    "mean_rsa": 0.21
+   }
+  },
+  {
+   "name": "HEAT repeat 7",
+   "start": 253,
+   "end": 302,
+   "fold": "structured",
+   "function": "Hinge of the superhelix. Its concave B helix 273-302 is shared between RanGTP, the IBB domain and non-IBB cargo: E281, N285 and D288 contact all three. Y255, M256, A259, F261 and I263 on the convex A helix form the third FG pocket.",
+   "partner": "non-IBB cargo, FG nucleoporin repeat, importin-alpha/snurportin IBB domain, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 7 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 26.0% of residues at RSA below 0.05, mean RSA 0.249 in the isolated chain of 1QGK. 26 residues here were computed to contact a partner: non-IBB cargo (9); FG nucleoporin repeat (5); importin-alpha/snurportin IBB domain (6); RanGTP (6). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "253-268",
+   "helix_B_inner_concave": "273-302",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 96.9,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 50,
+    "pct_rsa_lt05": 26.0,
+    "mean_rsa": 0.249
+   }
+  },
+  {
+   "name": "HEAT repeat 8",
+   "start": 314,
+   "end": 360,
+   "fold": "structured",
+   "function": "The acidic loop 330-343 replaces this repeat's normal A-to-B turn. W342 is the single most connected residue in the protein: it contacts RanGTP, the importin-alpha IBB, the snurportin IBB, the PTHrP NLS and Snail1. F313, Y314, G317 and A318 on the convex side are FG contacts.",
+   "partner": "non-IBB cargo, FG nucleoporin repeat, importin-alpha/snurportin IBB domain, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 8 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 31.9% of residues at RSA below 0.05, mean RSA 0.219 in the isolated chain of 1QGK. 22 residues here were computed to contact a partner: non-IBB cargo (7); FG nucleoporin repeat (3); importin-alpha/snurportin IBB domain (7); RanGTP (5). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "314-332",
+   "helix_B_inner_concave": "344-359",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 94.8,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 47,
+    "pct_rsa_lt05": 31.9,
+    "mean_rsa": 0.219
+   }
+  },
+  {
+   "name": "HEAT repeat 9",
+   "start": 364,
+   "end": 394,
+   "fold": "structured",
+   "function": "Transition repeat between the RanGTP half and the IBB arch; M388 on helix 9B contacts the IBB and non-IBB cargo.",
+   "partner": "non-IBB cargo, importin-alpha/snurportin IBB domain",
+   "tolerance": "low",
+   "why": "Repeat 9 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 35.5% of residues at RSA below 0.05, mean RSA 0.196 in the isolated chain of 1QGK. 2 residues here were computed to contact a partner: non-IBB cargo (1); importin-alpha/snurportin IBB domain (1). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "364-374",
+   "helix_B_inner_concave": "380-392",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 98.0,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 31,
+    "pct_rsa_lt05": 35.5,
+    "mean_rsa": 0.196
+   }
+  },
+  {
+   "name": "HEAT repeat 10",
+   "start": 402,
+   "end": 438,
+   "fold": "structured",
+   "function": "IBB and non-IBB cargo repeat. W430 on helix 10B sandwiches the IBB lysine against an importin-alpha phenylalanine; D426 and T427 complete that contact. Helix 10A is proline-kinked.",
+   "partner": "non-IBB cargo, importin-alpha/snurportin IBB domain",
+   "tolerance": "low",
+   "why": "Repeat 10 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 32.4% of residues at RSA below 0.05, mean RSA 0.18 in the isolated chain of 1QGK. 9 residues here were computed to contact a partner: non-IBB cargo (6); importin-alpha/snurportin IBB domain (3). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "399-418",
+   "helix_B_inner_concave": "422-438",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 97.0,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 37,
+    "pct_rsa_lt05": 32.4,
+    "mean_rsa": 0.18
+   }
+  },
+  {
+   "name": "HEAT repeat 11",
+   "start": 449,
+   "end": 485,
+   "fold": "structured",
+   "function": "IBB arch repeat; N469 and W472 on helix 11B contact the IBB domain in five of the six IBB complexes computed.",
+   "partner": "non-IBB cargo, importin-alpha/snurportin IBB domain",
+   "tolerance": "low",
+   "why": "Repeat 11 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 35.1% of residues at RSA below 0.05, mean RSA 0.166 in the isolated chain of 1QGK. 7 residues here were computed to contact a partner: non-IBB cargo (4); importin-alpha/snurportin IBB domain (3). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "449-459",
+   "helix_B_inner_concave": "464-485",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 96.7,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 37,
+    "pct_rsa_lt05": 35.1,
+    "mean_rsa": 0.166
+   }
+  },
+  {
+   "name": "HEAT repeat 12",
+   "start": 500,
+   "end": 537,
+   "fold": "structured",
+   "function": "IBB arch repeat; E530 on helix 12B is one of the salt-bridge partners of the IBB helix. H520 and N523 are computed RanGTP contacts in 9BAW, beyond the reach of the 1-462 fragment in 1IBR.",
+   "partner": "non-IBB cargo, importin-alpha/snurportin IBB domain, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 12 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 39.5% of residues at RSA below 0.05, mean RSA 0.215 in the isolated chain of 1QGK. 7 residues here were computed to contact a partner: non-IBB cargo (1); importin-alpha/snurportin IBB domain (4); RanGTP (2). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "500-514",
+   "helix_B_inner_concave": "521-537",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 96.1,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 38,
+    "pct_rsa_lt05": 39.5,
+    "mean_rsa": 0.215
+   }
+  },
+  {
+   "name": "HEAT repeat 13",
+   "start": 544,
+   "end": 592,
+   "fold": "structured",
+   "function": "IBB arch repeat; S582 contacts the IBB in five independent IBB complexes. T571, R574, I575 and D579 are computed RanGTP contacts in 9BAW: this repeat is the third RanGTP contact point and is invisible in 1IBR.",
+   "partner": "non-IBB cargo, importin-alpha/snurportin IBB domain, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 13 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 28.6% of residues at RSA below 0.05, mean RSA 0.248 in the isolated chain of 1QGK. 18 residues here were computed to contact a partner: non-IBB cargo (7); importin-alpha/snurportin IBB domain (7); RanGTP (4). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "541-562",
+   "helix_B_inner_concave": "571-592",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 91.2,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 49,
+    "pct_rsa_lt05": 28.6,
+    "mean_rsa": 0.248
+   }
+  },
+  {
+   "name": "HEAT repeat 14",
+   "start": 600,
+   "end": 639,
+   "fold": "structured",
+   "function": "IBB arch repeat; E626 and D627 are part of the acidic ladder that reads the IBB helix's basic residues. V624 is a computed RanGTP contact in 9BAW.",
+   "partner": "non-IBB cargo, importin-alpha/snurportin IBB domain, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 14 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 37.5% of residues at RSA below 0.05, mean RSA 0.182 in the isolated chain of 1QGK. 13 residues here were computed to contact a partner: non-IBB cargo (6); importin-alpha/snurportin IBB domain (6); RanGTP (1). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "600-616",
+   "helix_B_inner_concave": "622-639",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 91.1,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 40,
+    "pct_rsa_lt05": 37.5,
+    "mean_rsa": 0.182
+   }
+  },
+  {
+   "name": "HEAT repeat 15",
+   "start": 644,
+   "end": 681,
+   "fold": "structured",
+   "function": "IBB arch repeat; Q665, G672, D676 and R679 contact the IBB in four or more IBB complexes. A662, E663, Y664, Q665 and V666 are computed RanGTP contacts in 9BAW, and Y664/Q665 also approach the nucleotide.",
+   "partner": "importin-alpha/snurportin IBB domain, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 15 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 34.2% of residues at RSA below 0.05, mean RSA 0.217 in the isolated chain of 1QGK. 9 residues here were computed to contact a partner: importin-alpha/snurportin IBB domain (4); RanGTP (5). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "644-660",
+   "helix_B_inner_concave": "664-681",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 95.5,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 38,
+    "pct_rsa_lt05": 34.2,
+    "mean_rsa": 0.217
+   }
+  },
+  {
+   "name": "HEAT repeat 16",
+   "start": 686,
+   "end": 724,
+   "fold": "structured",
+   "function": "IBB arch repeat; S715 and D719 contact the IBB in four or more complexes. F688 and L695 on the convex A helix belong to the weaker C-terminal nucleoporin site.",
+   "partner": "importin-alpha/snurportin IBB domain",
+   "tolerance": "low",
+   "why": "Repeat 16 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 30.8% of residues at RSA below 0.05, mean RSA 0.215 in the isolated chain of 1QGK. 4 residues here were computed to contact a partner: importin-alpha/snurportin IBB domain (4). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "686-700",
+   "helix_B_inner_concave": "710-724",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 95.8,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 39,
+    "pct_rsa_lt05": 30.8,
+    "mean_rsa": 0.215
+   }
+  },
+  {
+   "name": "HEAT repeat 17",
+   "start": 732,
+   "end": 776,
+   "fold": "structured",
+   "function": "IBB arch repeat; E763, E767, T770 and Q774 contact the IBB in four or more complexes. T770 helps box the IBB's C-terminal arginine.",
+   "partner": "importin-alpha/snurportin IBB domain, RanGTP",
+   "tolerance": "low",
+   "why": "Repeat 17 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 31.1% of residues at RSA below 0.05, mean RSA 0.221 in the isolated chain of 1QGK. 6 residues here were computed to contact a partner: importin-alpha/snurportin IBB domain (5); RanGTP (1). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "732-743",
+   "helix_B_inner_concave": "758-776",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 93.6,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 45,
+    "pct_rsa_lt05": 31.1,
+    "mean_rsa": 0.221
+   }
+  },
+  {
+   "name": "HEAT repeat 18",
+   "start": 786,
+   "end": 829,
+   "fold": "structured",
+   "function": "IBB arch repeat; G820 and D824 contact the IBB in four or more complexes. G820 is size-critical: a larger side chain would not accommodate the IBB arginine it packs against.",
+   "partner": "importin-alpha/snurportin IBB domain",
+   "tolerance": "low",
+   "why": "Repeat 18 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 40.9% of residues at RSA below 0.05, mean RSA 0.162 in the isolated chain of 1QGK. 3 residues here were computed to contact a partner: importin-alpha/snurportin IBB domain (3). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "791-806",
+   "helix_B_inner_concave": "812-829",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 95.2,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 44,
+    "pct_rsa_lt05": 40.9,
+    "mean_rsa": 0.162
+   }
+  },
+  {
+   "name": "HEAT repeat 19",
+   "start": 831,
+   "end": 873,
+   "fold": "structured",
+   "function": "C-terminal repeat. Its A helix is split into two short helices, 19A and 19A'. K857, L861 and W864 on helix 19B cap the IBB arch, and truncating repeats 18-19 abolishes IBB binding.",
+   "partner": "importin-alpha/snurportin IBB domain",
+   "tolerance": "low",
+   "why": "Repeat 19 of a 19-repeat HEAT superhelix that is folded end to end: AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above and a global mean of 94.8, and CATH-Gene3D and SUPERFAMILY each cover the whole chain with one superfamily assignment. Computed burial over this repeat: 23.3% of residues at RSA below 0.05, mean RSA 0.291 in the isolated chain of 1QGK. 4 residues here were computed to contact a partner: importin-alpha/snurportin IBB domain (4). A HEAT repeat is two antiparallel helices with opposite jobs: the outer A helix faces the convex surface that binds FG nucleoporins, and the inner B helix faces the concave surface that binds RanGTP, IBB domains and cargo. Buried positions pack the superhelix core and are intolerant; outer-surface positions away from an FG pocket are usually tolerated. Resolve within the repeat with kpnb1_rsa.json, which carries the computed per-residue accessibility.",
+   "citation": "uniprot",
+   "evidence": "Repeat boundaries from UniProt Q14974 Repeat features (HEAT 1-19), which are Cingolani et al. 1999's assignment with the inter-repeat linkers stripped. Fold confirmed by 1QGK/1QGR (2.50/2.30 A) and by AlphaFold AF-Q14974-F1.",
+   "helix_A_outer_convex": "831-837 and 842-852 (19A and 19A')",
+   "helix_B_inner_concave": "856-873",
+   "helix_assignment_evidence": "Derived, not retrieved: the per-repeat A and B helix boundaries are not published per residue anywhere. These are UniProt's PDB-derived helix features paired within each repeat. Treat the ends as plus or minus about 3 residues. The pairing was validated by the computed functional partition (see sources/computed_partition) and by three facts stated in Cingolani et al. 1999 that it independently reproduces: HEAT 19's A helix is split in two, V350 lies on helix 8B, and K857 lies on helix 19B.",
+   "alphafold": {
+    "mean_plddt": 94.4,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 43,
+    "pct_rsa_lt05": 23.3,
+    "mean_rsa": 0.291
+   }
+  }
+ ],
+ "regions": [
+  {
+   "start": 1,
+   "end": 1,
+   "name": "N-terminal initiator methionine",
+   "fold": "structured",
+   "tolerance": "low",
+   "why": "Residue 1 is the translation-initiation methionine and is N-acetylated. It is resolved in the 2.50 A crystal 1QGK but fully solvent exposed (computed RSA 0.738), so it contributes nothing to the fold. Its intolerance is not structural: a missense substitution here destroys the start codon. Recorded as a tile of its own so that a lookup does not return a HEAT repeat for it.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 57.8,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 1,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.738
+   }
+  },
+  {
+   "start": 32,
+   "end": 32,
+   "name": "inter-repeat linker, HEAT 1 to HEAT 2",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 0.0% of residues at RSA below 0.05, mean RSA 0.296. Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 94.4,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 1,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.296
+   }
+  },
+  {
+   "start": 66,
+   "end": 84,
+   "name": "inter-repeat linker, HEAT 2 to HEAT 3",
+   "fold": "structured",
+   "tolerance": "low",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 5.3% of residues at RSA below 0.05, mean RSA 0.363. 3 residues here contact a partner (RanGTP). Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 92.1,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 19,
+    "pct_rsa_lt05": 5.3,
+    "mean_rsa": 0.363
+   }
+  },
+  {
+   "start": 124,
+   "end": 128,
+   "name": "inter-repeat linker, HEAT 3 to HEAT 4",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 20.0% of residues at RSA below 0.05, mean RSA 0.385. Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 96.1,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 5,
+    "pct_rsa_lt05": 20.0,
+    "mean_rsa": 0.385
+   }
+  },
+  {
+   "start": 161,
+   "end": 169,
+   "name": "inter-repeat linker, HEAT 4 to HEAT 5",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 11.1% of residues at RSA below 0.05, mean RSA 0.336. Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 92.0,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 9,
+    "pct_rsa_lt05": 11.1,
+    "mean_rsa": 0.336
+   }
+  },
+  {
+   "start": 203,
+   "end": 211,
+   "name": "inter-repeat linker, HEAT 5 to HEAT 6",
+   "fold": "structured",
+   "tolerance": "low",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 44.4% of residues at RSA below 0.05, mean RSA 0.256. 2 residues here contact a partner (FG nucleoporin repeat). Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 95.9,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 9,
+    "pct_rsa_lt05": 44.4,
+    "mean_rsa": 0.256
+   }
+  },
+  {
+   "start": 248,
+   "end": 252,
+   "name": "inter-repeat linker, HEAT 6 to HEAT 7",
+   "fold": "structured",
+   "tolerance": "low",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 60.0% of residues at RSA below 0.05, mean RSA 0.139. Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 97.8,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 5,
+    "pct_rsa_lt05": 60.0,
+    "mean_rsa": 0.139
+   }
+  },
+  {
+   "start": 303,
+   "end": 313,
+   "name": "inter-repeat linker, HEAT 7 to HEAT 8",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 0.0% of residues at RSA below 0.05, mean RSA 0.455. 1 residues here contact a partner (FG nucleoporin repeat). Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 93.6,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 11,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.455
+   }
+  },
+  {
+   "start": 361,
+   "end": 363,
+   "name": "inter-repeat linker, HEAT 8 to HEAT 9",
+   "fold": "structured",
+   "tolerance": "low",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 33.3% of residues at RSA below 0.05, mean RSA 0.176. Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 98.1,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 3,
+    "pct_rsa_lt05": 33.3,
+    "mean_rsa": 0.176
+   }
+  },
+  {
+   "start": 395,
+   "end": 401,
+   "name": "inter-repeat linker, HEAT 9 to HEAT 10",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 14.3% of residues at RSA below 0.05, mean RSA 0.335. 1 residues here contact a partner (non-IBB cargo). Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 96.4,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 7,
+    "pct_rsa_lt05": 14.3,
+    "mean_rsa": 0.335
+   }
+  },
+  {
+   "start": 439,
+   "end": 448,
+   "name": "inter-repeat linker, HEAT 10 to HEAT 11",
+   "fold": "structured",
+   "tolerance": "low",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 30.0% of residues at RSA below 0.05, mean RSA 0.28. 2 residues here contact a partner (non-IBB cargo). Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 93.7,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 10,
+    "pct_rsa_lt05": 30.0,
+    "mean_rsa": 0.28
+   }
+  },
+  {
+   "start": 486,
+   "end": 499,
+   "name": "inter-repeat linker, HEAT 11 to HEAT 12",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 14.3% of residues at RSA below 0.05, mean RSA 0.378. 1 residues here contact a partner (non-IBB cargo). Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 84.5,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 14,
+    "pct_rsa_lt05": 14.3,
+    "mean_rsa": 0.378
+   }
+  },
+  {
+   "start": 538,
+   "end": 543,
+   "name": "inter-repeat linker, HEAT 12 to HEAT 13",
+   "fold": "structured",
+   "tolerance": "low",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 50.0% of residues at RSA below 0.05, mean RSA 0.171. Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 95.1,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 6,
+    "pct_rsa_lt05": 50.0,
+    "mean_rsa": 0.171
+   }
+  },
+  {
+   "start": 593,
+   "end": 599,
+   "name": "inter-repeat linker, HEAT 13 to HEAT 14",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 0.0% of residues at RSA below 0.05, mean RSA 0.362. 1 residues here contact a partner (importin-alpha/snurportin IBB domain). Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 92.0,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 7,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.362
+   }
+  },
+  {
+   "start": 640,
+   "end": 643,
+   "name": "inter-repeat linker, HEAT 14 to HEAT 15",
+   "fold": "structured",
+   "tolerance": "low",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 25.0% of residues at RSA below 0.05, mean RSA 0.248. Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 96.7,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 4,
+    "pct_rsa_lt05": 25.0,
+    "mean_rsa": 0.248
+   }
+  },
+  {
+   "start": 682,
+   "end": 685,
+   "name": "inter-repeat linker, HEAT 15 to HEAT 16",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 0.0% of residues at RSA below 0.05, mean RSA 0.334. 1 residues here contact a partner (importin-alpha/snurportin IBB domain). Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 96.3,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 4,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.334
+   }
+  },
+  {
+   "start": 725,
+   "end": 731,
+   "name": "inter-repeat linker, HEAT 16 to HEAT 17",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 14.3% of residues at RSA below 0.05, mean RSA 0.248. Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 95.8,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 7,
+    "pct_rsa_lt05": 14.3,
+    "mean_rsa": 0.248
+   }
+  },
+  {
+   "start": 777,
+   "end": 785,
+   "name": "inter-repeat linker, HEAT 17 to HEAT 18",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 0.0% of residues at RSA below 0.05, mean RSA 0.45. 2 residues here contact a partner (importin-alpha/snurportin IBB domain). Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 86.8,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 9,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.45
+   }
+  },
+  {
+   "start": 830,
+   "end": 830,
+   "name": "inter-repeat linker, HEAT 18 to HEAT 19",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "A linker between two HEAT repeats inside a continuously folded superhelix, not a flexible linker in the disorder sense: AlphaFold holds it above pLDDT 70 like the repeats themselves. Computed burial 0.0% of residues at RSA below 0.05, mean RSA 0.12. Cingolani et al. 1999 report the inter-repeat linkers as 1 to 19 residues long, which the 18 linkers derived from UniProt's repeat boundaries reproduce exactly. Linkers set the pitch of the superhelix, so proline and glycine changes here are the ones to worry about.",
+   "citation": "cingolani1999",
+   "alphafold": {
+    "mean_plddt": 91.9,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 1,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.12
+   }
+  },
+  {
+   "start": 874,
+   "end": 876,
+   "name": "C-terminal tail",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "The last three residues after HEAT repeat 19. Computed mean RSA 0.641 in 1QGK, and apart from 1-14 this is the only part of the chain that MobiDB's curated disorder and several predictors agree on. No partner contact was computed here in any of the fifteen chains analysed.",
+   "citation": "mobidb",
+   "alphafold": {
+    "mean_plddt": 74.9,
+    "pct_plddt_ge70": 66.7,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_1QGK": {
+    "n": 3,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.641
+   }
+  }
+ ],
+ "critical_residues": [
+  {
+   "position": 1,
+   "wt": "M",
+   "role": "translation-initiation codon",
+   "severity": "high",
+   "why": "The initiator methionine, N-acetylated in the mature protein. A missense substitution here removes the start codon rather than perturbing the fold, so the structural signals in this file do not apply: computed RSA is 0.738 and AlphaFold pLDDT is 57.75, both of which would otherwise read as tolerant. Recorded so that a consumer does not mistake an exposed N-terminal residue for a harmless one.",
+   "citation": "uniprot",
+   "evidence_type": "computed_from_sequence",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.738
+  },
+  {
+   "position": 10,
+   "wt": "T",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.24 A, 1IBR chain D at 3.05 A, 9BAW at 3.71 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.19. Sits in HEAT repeat 1, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.19
+  },
+  {
+   "position": 11,
+   "wt": "V",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.43 A, 1IBR chain D at 3.08 A, 9BAW at 3.41 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.532. Sits in HEAT repeat 1, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.532
+  },
+  {
+   "position": 12,
+   "wt": "S",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.4 A, 1IBR chain D at 3.25 A, 9BAW at 3.64 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.206. Sits in HEAT repeat 1, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.206
+  },
+  {
+   "position": 13,
+   "wt": "P",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.61 A, 1IBR chain D at 3.95 A, 9BAW at 3.77 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.877. Sits in HEAT repeat 1, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.877
+  },
+  {
+   "position": 15,
+   "wt": "R",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 2.52 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.633. Sits in HEAT repeat 1, on helix 1B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 1B",
+   "rsa_1QGK_monomer": 0.633
+  },
+  {
+   "position": 18,
+   "wt": "L",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.65 A, 1IBR chain D at 3.76 A, 9BAW at 3.42 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.281. Sits in HEAT repeat 1, on helix 1B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 1B",
+   "rsa_1QGK_monomer": 0.281
+  },
+  {
+   "position": 19,
+   "wt": "E",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.64 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.307. Sits in HEAT repeat 1, on helix 1B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 1B",
+   "rsa_1QGK_monomer": 0.307
+  },
+  {
+   "position": 22,
+   "wt": "Q",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.45 A, 1IBR chain D at 3.39 A, 9BAW at 3.37 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.341. Sits in HEAT repeat 1, on helix 1B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 1B",
+   "rsa_1QGK_monomer": 0.341
+  },
+  {
+   "position": 25,
+   "wt": "L",
+   "role": "RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.96 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.004. Sits in HEAT repeat 1, on helix 1B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 1B",
+   "rsa_1QGK_monomer": 0.004
+  },
+  {
+   "position": 35,
+   "wt": "T",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (1O6P at 3.56 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.351. Sits in HEAT repeat 2, on helix 2A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 2A",
+   "rsa_1QGK_monomer": 0.351
+  },
+  {
+   "position": 52,
+   "wt": "V",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.14 A, 1IBR chain D at 3.94 A, 9BAW at 3.43 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.354. Sits in HEAT repeat 2, on helix 2B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 2B",
+   "rsa_1QGK_monomer": 0.354
+  },
+  {
+   "position": 55,
+   "wt": "V",
+   "role": "non-IBB cargo interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 3.29 A); RanGTP in 2 structure(s) (1IBR chain B at 3.63 A, 9BAW at 3.69 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.224. Sits in HEAT repeat 2, on helix 2B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 2B",
+   "rsa_1QGK_monomer": 0.224
+  },
+  {
+   "position": 56,
+   "wt": "A",
+   "role": "RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 2 structure(s) (1IBR chain B at 3.59 A, 1IBR chain D at 3.89 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.087. Sits in HEAT repeat 2, on helix 2B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 2B",
+   "rsa_1QGK_monomer": 0.087
+  },
+  {
+   "position": 59,
+   "wt": "L",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.5 A, 1IBR chain D at 3.72 A, 9BAW at 3.35 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.417. Sits in HEAT repeat 2, on helix 2B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 2B",
+   "rsa_1QGK_monomer": 0.417
+  },
+  {
+   "position": 60,
+   "wt": "Q",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 2 structure(s) (1IBR chain B at 3.73 A, 1IBR chain D at 3.75 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.142. Sits in HEAT repeat 2, on helix 2B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 2B",
+   "rsa_1QGK_monomer": 0.142
+  },
+  {
+   "position": 62,
+   "wt": "K",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 2.41 A, 1IBR chain D at 2.51 A, 9BAW at 2.38 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.202. Sits in HEAT repeat 2, on helix 2B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 2B",
+   "rsa_1QGK_monomer": 0.202
+  },
+  {
+   "position": 63,
+   "wt": "N",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 2 structure(s) (1IBR chain B at 3.74 A, 1IBR chain D at 3.58 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.42. Sits in HEAT repeat 2, on helix 2B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 2B",
+   "rsa_1QGK_monomer": 0.42
+  },
+  {
+   "position": 67,
+   "wt": "S",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.46 A, 1IBR chain D at 3.39 A, 9BAW at 2.76 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.264. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.264
+  },
+  {
+   "position": 68,
+   "wt": "K",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.03 A, 1IBR chain D at 2.95 A, 9BAW at 2.84 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.828. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.828
+  },
+  {
+   "position": 69,
+   "wt": "D",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.3 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.436. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.436
+  },
+  {
+   "position": 86,
+   "wt": "N",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (1O6P at 3.4 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.516. Sits in HEAT repeat 3, on helix 3A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 3A",
+   "rsa_1QGK_monomer": 0.516
+  },
+  {
+   "position": 90,
+   "wt": "E",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (1O6P at 2.78 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.355. Sits in HEAT repeat 3, on helix 3A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 3A",
+   "rsa_1QGK_monomer": 0.355
+  },
+  {
+   "position": 104,
+   "wt": "Y",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 3.53 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.286. Sits in HEAT repeat 3, on inter-helix loop.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.286
+  },
+  {
+   "position": 105,
+   "wt": "R",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 2.97 A, 1IBR chain D at 3.55 A, 9BAW at 3.38 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.413. Sits in HEAT repeat 3, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.413
+  },
+  {
+   "position": 106,
+   "wt": "P",
+   "role": "non-IBB cargo interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 3.88 A); RanGTP in 3 structure(s) (1IBR chain B at 3.26 A, 1IBR chain D at 3.43 A, 9BAW at 3.91 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.473. Sits in HEAT repeat 3, on inter-helix loop. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.473
+  },
+  {
+   "position": 111,
+   "wt": "Q",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.27 A, 1IBR chain D at 3.37 A, 9BAW at 3.19 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.248. Sits in HEAT repeat 3, on helix 3B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 3B",
+   "rsa_1QGK_monomer": 0.248
+  },
+  {
+   "position": 138,
+   "wt": "T",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (9BFC at 3.74 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.322. Sits in HEAT repeat 4, on helix 4A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 4A",
+   "rsa_1QGK_monomer": 0.322
+  },
+  {
+   "position": 140,
+   "wt": "P",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (1F59 at 3.56 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.732. Sits in HEAT repeat 4, on inter-helix loop.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.732
+  },
+  {
+   "position": 156,
+   "wt": "Y",
+   "role": "non-IBB cargo interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 2.52 A); RanGTP in 3 structure(s) (1IBR chain B at 3.53 A, 1IBR chain D at 3.4 A, 9BAW at 3.3 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.232. Sits in HEAT repeat 4, on helix 4B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 4B",
+   "rsa_1QGK_monomer": 0.232
+  },
+  {
+   "position": 159,
+   "wt": "Q",
+   "role": "non-IBB cargo interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 2.94 A); RanGTP in 3 structure(s) (1IBR chain B at 2.71 A, 1IBR chain D at 3.01 A, 9BAW at 2.51 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.509. Sits in HEAT repeat 4, on helix 4B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 4B",
+   "rsa_1QGK_monomer": 0.509
+  },
+  {
+   "position": 160,
+   "wt": "D",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 2.9 A, 1IBR chain D at 2.7 A, 9BAW at 3.11 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.325. Sits in HEAT repeat 4, on helix 4B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 4B",
+   "rsa_1QGK_monomer": 0.325
+  },
+  {
+   "position": 171,
+   "wt": "N",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 4 structure(s) (1F59 at 2.93 A, 1O6O at 2.59 A, 1O6P at 2.96 A, 9BFC at 2.99 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.382. Sits in HEAT repeat 5, on helix 5A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 5A",
+   "rsa_1QGK_monomer": 0.382
+  },
+  {
+   "position": 174,
+   "wt": "L",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 4 structure(s) (1F59 at 3.65 A, 1O6O at 3.41 A, 1O6P at 3.45 A, 9BFC at 3.6 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.048. Sits in HEAT repeat 5, on helix 5A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 5A",
+   "rsa_1QGK_monomer": 0.048
+  },
+  {
+   "position": 175,
+   "wt": "T",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 4 structure(s) (1F59 at 3.09 A, 1O6O at 3.02 A, 1O6P at 3.87 A, 9BFC at 2.96 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.404. Sits in HEAT repeat 5, on helix 5A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 5A",
+   "rsa_1QGK_monomer": 0.404
+  },
+  {
+   "position": 178,
+   "wt": "I",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 3 structure(s) (1F59 at 3.63 A, 1O6O at 3.95 A, 9BFC at 3.63 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.054. Sits in HEAT repeat 5, on helix 5A. I178D raises the Nup153 dissociation constant from about 1 nM to about 40 nM and makes Nup62 and Nup358 binding non-saturating, while leaving RanGTP and importin-alpha binding unchanged. The same substitution also reduces GLFG binding, so FxFG and GLFG share this pocket.",
+   "citation": "bednenko2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 5A",
+   "rsa_1QGK_monomer": 0.054
+  },
+  {
+   "position": 179,
+   "wt": "Q",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 3 structure(s) (1F59 at 3.16 A, 1O6O at 3.64 A, 9BFC at 3.47 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.283. Sits in HEAT repeat 5, on helix 5A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 5A",
+   "rsa_1QGK_monomer": 0.283
+  },
+  {
+   "position": 182,
+   "wt": "R",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 2 structure(s) (1F59 at 2.8 A, 9BFC at 3.7 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.249. Sits in HEAT repeat 5, on inter-helix loop.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.249
+  },
+  {
+   "position": 184,
+   "wt": "E",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (1F59 at 3.78 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.586. Sits in HEAT repeat 5, on inter-helix loop.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.586
+  },
+  {
+   "position": 196,
+   "wt": "N",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 3.78 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.332. Sits in HEAT repeat 5, on helix 5B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 5B",
+   "rsa_1QGK_monomer": 0.332
+  },
+  {
+   "position": 199,
+   "wt": "L",
+   "role": "non-IBB cargo interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 3.88 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.17. Sits in HEAT repeat 5, on helix 5B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 5B",
+   "rsa_1QGK_monomer": 0.17
+  },
+  {
+   "position": 200,
+   "wt": "N",
+   "role": "non-IBB cargo interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 2 structure(s) (1M5N at 3.26 A, 3W5K at 3.69 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.256. Sits in HEAT repeat 5, on helix 5B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 5B",
+   "rsa_1QGK_monomer": 0.256
+  },
+  {
+   "position": 208,
+   "wt": "N",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 4 structure(s) (1F59 at 3.94 A, 1O6O at 3.74 A, 1O6P at 3.8 A, 9BFC at 3.85 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.044. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.044
+  },
+  {
+   "position": 211,
+   "wt": "K",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 4 structure(s) (1F59 at 3.13 A, 1O6O at 3.2 A, 1O6P at 2.81 A, 9BFC at 3.91 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.475. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.475
+  },
+  {
+   "position": 213,
+   "wt": "S",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (1F59 at 3.05 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.583. Sits in HEAT repeat 6, on helix 6A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6A",
+   "rsa_1QGK_monomer": 0.583
+  },
+  {
+   "position": 214,
+   "wt": "E",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 4 structure(s) (1F59 at 3.21 A, 1O6O at 2.63 A, 1O6P at 3.03 A, 9BFC at 3.31 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.222. Sits in HEAT repeat 6, on helix 6A. E214A weakens Nup62 binding about tenfold and makes Nup358 binding non-saturating, with importin-alpha binding unchanged.",
+   "citation": "bednenko2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 6A",
+   "rsa_1QGK_monomer": 0.222
+  },
+  {
+   "position": 216,
+   "wt": "H",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 2 structure(s) (1F59 at 3.29 A, 9BFC at 3.11 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.44. Sits in HEAT repeat 6, on helix 6A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6A",
+   "rsa_1QGK_monomer": 0.44
+  },
+  {
+   "position": 217,
+   "wt": "F",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 4 structure(s) (1F59 at 3.27 A, 1O6O at 3.27 A, 1O6P at 3.51 A, 9BFC at 3.87 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.459. Sits in HEAT repeat 6, on helix 6A. F217A weakens Nup62 binding about threefold, with importin-alpha binding unchanged.",
+   "citation": "bednenko2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 6A",
+   "rsa_1QGK_monomer": 0.459
+  },
+  {
+   "position": 218,
+   "wt": "I",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 3 structure(s) (1F59 at 3.46 A, 1O6O at 3.62 A, 1O6P at 3.75 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.032. Sits in HEAT repeat 6, on helix 6A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6A",
+   "rsa_1QGK_monomer": 0.032
+  },
+  {
+   "position": 219,
+   "wt": "M",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 2 structure(s) (1F59 at 3.64 A, 9BFC at 3.95 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.012. Sits in HEAT repeat 6, on helix 6A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6A",
+   "rsa_1QGK_monomer": 0.012
+  },
+  {
+   "position": 220,
+   "wt": "Q",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 2 structure(s) (1F59 at 3.54 A, 9BFC at 3.73 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.426. Sits in HEAT repeat 6, on helix 6A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6A",
+   "rsa_1QGK_monomer": 0.426
+  },
+  {
+   "position": 223,
+   "wt": "C",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 2 structure(s) (1F59 at 3.1 A, 9BFC at 3.21 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.138. Sits in HEAT repeat 6, on helix 6A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6A",
+   "rsa_1QGK_monomer": 0.138
+  },
+  {
+   "position": 224,
+   "wt": "E",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (1F59 at 2.52 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.379. Sits in HEAT repeat 6, on helix 6A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6A",
+   "rsa_1QGK_monomer": 0.379
+  },
+  {
+   "position": 227,
+   "wt": "Q",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (9BFC at 3.26 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.586. Sits in HEAT repeat 6, on inter-helix loop.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.586
+  },
+  {
+   "position": 232,
+   "wt": "R",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 2 structure(s) (1IBR chain B at 3.64 A, 1IBR chain D at 3.26 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.4. Sits in HEAT repeat 6, on helix 6B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6B",
+   "rsa_1QGK_monomer": 0.4
+  },
+  {
+   "position": 235,
+   "wt": "V",
+   "role": "RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.85 A, 1IBR chain D at 3.66 A, 9BAW at 3.83 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.08. Sits in HEAT repeat 6, on helix 6B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6B",
+   "rsa_1QGK_monomer": 0.08
+  },
+  {
+   "position": 239,
+   "wt": "Q",
+   "role": "non-IBB cargo interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 2.53 A); RanGTP in 3 structure(s) (1IBR chain B at 2.97 A, 1IBR chain D at 3.01 A, 9BAW at 3.79 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.311. Sits in HEAT repeat 6, on helix 6B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6B",
+   "rsa_1QGK_monomer": 0.311
+  },
+  {
+   "position": 242,
+   "wt": "V",
+   "role": "non-IBB cargo interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.46 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.099. Sits in HEAT repeat 6, on helix 6B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6B",
+   "rsa_1QGK_monomer": 0.099
+  },
+  {
+   "position": 243,
+   "wt": "K",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.19 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.295. Sits in HEAT repeat 6, on helix 6B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6B",
+   "rsa_1QGK_monomer": 0.295
+  },
+  {
+   "position": 246,
+   "wt": "S",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.54 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.252. Sits in HEAT repeat 6, on helix 6B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6B",
+   "rsa_1QGK_monomer": 0.252
+  },
+  {
+   "position": 247,
+   "wt": "L",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.6 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.387. Sits in HEAT repeat 6, on helix 6B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 6B",
+   "rsa_1QGK_monomer": 0.387
+  },
+  {
+   "position": 255,
+   "wt": "Y",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 2 structure(s) (1F59 at 3.59 A, 9BFC at 3.76 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.093. Sits in HEAT repeat 7, on helix 7A. Y255A makes Nup62 and Nup358 binding non-saturating, with importin-alpha binding unchanged.",
+   "citation": "bednenko2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 7A",
+   "rsa_1QGK_monomer": 0.093
+  },
+  {
+   "position": 256,
+   "wt": "M",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (9BFC at 3.78 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.054. Sits in HEAT repeat 7, on helix 7A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7A",
+   "rsa_1QGK_monomer": 0.054
+  },
+  {
+   "position": 259,
+   "wt": "A",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 2 structure(s) (1F59 at 3.67 A, 9BFC at 3.74 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.229. Sits in HEAT repeat 7, on helix 7A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7A",
+   "rsa_1QGK_monomer": 0.229
+  },
+  {
+   "position": 261,
+   "wt": "F",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (9BFC at 3.62 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.258. Sits in HEAT repeat 7, on helix 7A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7A",
+   "rsa_1QGK_monomer": 0.258
+  },
+  {
+   "position": 263,
+   "wt": "I",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 2 structure(s) (1F59 at 3.48 A, 9BFC at 3.99 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.126. Sits in HEAT repeat 7, on helix 7A. I263R makes Nup62 and Nup358 binding non-saturating, with importin-alpha binding unchanged. Combining I178A, F217A, Y255A and I263R weakens Nup153 binding about ninetyfold while leaving importin-alpha binding intact, so damage to the convex surface is additive and specific.",
+   "citation": "bednenko2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 7A",
+   "rsa_1QGK_monomer": 0.126
+  },
+  {
+   "position": 274,
+   "wt": "E",
+   "role": "non-IBB cargo interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 3.79 A); RanGTP in 2 structure(s) (1IBR chain B at 3.24 A, 1IBR chain D at 3.19 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.471. Sits in HEAT repeat 7, on helix 7B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.471
+  },
+  {
+   "position": 277,
+   "wt": "L",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.26 A, 1IBR chain D at 3.36 A, 9BAW at 3.35 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.14. Sits in HEAT repeat 7, on helix 7B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.14
+  },
+  {
+   "position": 278,
+   "wt": "Q",
+   "role": "non-IBB cargo interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 3.45 A); RanGTP in 3 structure(s) (1IBR chain B at 3.17 A, 1IBR chain D at 2.93 A, 9BAW at 2.87 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.141. Sits in HEAT repeat 7, on helix 7B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.141
+  },
+  {
+   "position": 281,
+   "wt": "E",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 2 structure(s) (1M5N at 3.63 A, 3W5K at 2.89 A); importin-alpha/snurportin IBB domain in 3 structure(s) (1QGK at 3.08 A, 2P8Q at 2.72 A, 9BFC at 3.05 A); RanGTP in 3 structure(s) (1IBR chain B at 2.66 A, 1IBR chain D at 2.73 A, 9BAW at 2.83 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.303. Sits in HEAT repeat 7, on helix 7B. Shared between 3 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.303
+  },
+  {
+   "position": 284,
+   "wt": "S",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.67 A); importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.62 A, 2P8Q at 3.88 A, 9BFC at 2.82 A, 9N86 at 3.01 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.048. Sits in HEAT repeat 7, on helix 7B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.048
+  },
+  {
+   "position": 285,
+   "wt": "N",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.67 A); importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.85 A, 2P8Q at 3.89 A, 9BFC at 3.11 A, 9N86 at 3.2 A); RanGTP in 3 structure(s) (1IBR chain B at 3.01 A, 1IBR chain D at 3.08 A, 9BAW at 3.29 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.107. Sits in HEAT repeat 7, on helix 7B. Shared between 3 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.107
+  },
+  {
+   "position": 288,
+   "wt": "D",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 2 structure(s) (1M5N at 3.13 A, 3W5K at 2.8 A); importin-alpha/snurportin IBB domain in 3 structure(s) (1QGK at 2.82 A, 2P8Q at 2.76 A, 9BFC at 2.99 A); RanGTP in 3 structure(s) (1IBR chain B at 2.84 A, 1IBR chain D at 2.71 A, 9BAW at 2.56 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.364. Sits in HEAT repeat 7, on helix 7B. Shared between 3 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.364
+  },
+  {
+   "position": 289,
+   "wt": "E",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 2.66 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.212. Sits in HEAT repeat 7, on helix 7B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.212
+  },
+  {
+   "position": 292,
+   "wt": "D",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 2.87 A); importin-alpha/snurportin IBB domain in 1 structure(s) (9BFC at 2.98 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.476. Sits in HEAT repeat 7, on helix 7B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.476
+  },
+  {
+   "position": 295,
+   "wt": "I",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 3.95 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.449. Sits in HEAT repeat 7, on helix 7B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.449
+  },
+  {
+   "position": 296,
+   "wt": "E",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (9BFC at 3.01 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.225. Sits in HEAT repeat 7, on helix 7B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 7B",
+   "rsa_1QGK_monomer": 0.225
+  },
+  {
+   "position": 313,
+   "wt": "F",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (9BFC at 3.72 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.547. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.547
+  },
+  {
+   "position": 314,
+   "wt": "Y",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (9BFC at 3.46 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.095. Sits in HEAT repeat 8, on helix 8A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 8A",
+   "rsa_1QGK_monomer": 0.095
+  },
+  {
+   "position": 317,
+   "wt": "G",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (9BFC at 3.76 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.448. Sits in HEAT repeat 8, on helix 8A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 8A",
+   "rsa_1QGK_monomer": 0.448
+  },
+  {
+   "position": 318,
+   "wt": "A",
+   "role": "FG nucleoporin repeat interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to FG nucleoporin repeat in 1 structure(s) (9BFC at 3.74 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.016. Sits in HEAT repeat 8, on helix 8A.",
+   "citation": "bayliss2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 8A",
+   "rsa_1QGK_monomer": 0.016
+  },
+  {
+   "position": 336,
+   "wt": "N",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 2 structure(s) (1IBR chain B at 3.61 A, 1IBR chain D at 2.83 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.637. Sits in HEAT repeat 8, on HEAT-8 acidic loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "HEAT-8 acidic loop",
+   "rsa_1QGK_monomer": 0.637
+  },
+  {
+   "position": 338,
+   "wt": "D",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.1 A, 1IBR chain D at 3.47 A, 9BAW at 2.43 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.451. Sits in HEAT repeat 8, on HEAT-8 acidic loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "HEAT-8 acidic loop",
+   "rsa_1QGK_monomer": 0.451
+  },
+  {
+   "position": 339,
+   "wt": "D",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 2.86 A); importin-alpha/snurportin IBB domain in 3 structure(s) (1QGK at 2.89 A, 2P8Q at 3.68 A, 9N86 at 2.92 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.441. Sits in HEAT repeat 8, on HEAT-8 acidic loop. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "HEAT-8 acidic loop",
+   "rsa_1QGK_monomer": 0.441
+  },
+  {
+   "position": 340,
+   "wt": "D",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 2.82 A); importin-alpha/snurportin IBB domain in 3 structure(s) (1QGK at 2.99 A, 2P8Q at 3.62 A, 9BFC at 2.63 A); RanGTP in 3 structure(s) (1IBR chain B at 3.06 A, 1IBR chain D at 2.94 A, 9BAW at 2.83 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.735. Sits in HEAT repeat 8, on HEAT-8 acidic loop. Shared between 3 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "HEAT-8 acidic loop",
+   "rsa_1QGK_monomer": 0.735
+  },
+  {
+   "position": 341,
+   "wt": "D",
+   "role": "RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 3 structure(s) (1IBR chain B at 3.48 A, 1IBR chain D at 2.98 A, 9BAW at 2.91 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.366. Sits in HEAT repeat 8, on HEAT-8 acidic loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "HEAT-8 acidic loop",
+   "rsa_1QGK_monomer": 0.366
+  },
+  {
+   "position": 342,
+   "wt": "W",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface; RanGTP interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 2 structure(s) (1M5N at 3.26 A, 3W5K at 3.45 A); importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.42 A, 2P8Q at 2.53 A, 9BFC at 3.62 A, 9N86 at 3.64 A); RanGTP in 3 structure(s) (1IBR chain B at 2.82 A, 1IBR chain D at 2.76 A, 9BAW at 3.57 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.451. Sits in HEAT repeat 8, on HEAT-8 acidic loop. Shared between 3 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient. W342 is the most connected residue computed in this protein, contacting RanGTP, the importin-alpha IBB domain, the snurportin IBB domain, the PTHrP NLS and Snail1. It is the C-terminal anchor of the HEAT-8 acidic loop, and it is one of only eight tryptophans in the whole protein, four of which are IBB contacts. W342A alone is silent for IBB binding, a negative result worth carrying. It becomes severe only in combination with W864A, where the combined loss reaches about a thousandfold. The silence of the single mutant is why this position is recorded at moderate rather than high severity on the mutagenesis evidence, even though it is the most connected residue in the computed contact maps.",
+   "citation": "koerner2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "HEAT-8 acidic loop",
+   "rsa_1QGK_monomer": 0.451
+  },
+  {
+   "position": 346,
+   "wt": "K",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.53 A, 2P8Q at 3.49 A, 9BFC at 3.65 A, 9N86 at 3.92 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.271. Sits in HEAT repeat 8, on helix 8B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 8B",
+   "rsa_1QGK_monomer": 0.271
+  },
+  {
+   "position": 350,
+   "wt": "V",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.58 A); importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.8 A, 2P8Q at 3.77 A, 9BFC at 3.8 A, 9N86 at 3.62 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.293. Sits in HEAT repeat 8, on helix 8B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 8B",
+   "rsa_1QGK_monomer": 0.293
+  },
+  {
+   "position": 353,
+   "wt": "M",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.51 A); importin-alpha/snurportin IBB domain in 3 structure(s) (1QGK at 3.21 A, 2P8Q at 3.11 A, 9BFC at 3.41 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.252. Sits in HEAT repeat 8, on helix 8B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 8B",
+   "rsa_1QGK_monomer": 0.252
+  },
+  {
+   "position": 354,
+   "wt": "L",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.59 A); importin-alpha/snurportin IBB domain in 3 structure(s) (1QGK at 3.77 A, 2P8Q at 3.8 A, 9BFC at 3.48 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.161. Sits in HEAT repeat 8, on helix 8B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 8B",
+   "rsa_1QGK_monomer": 0.161
+  },
+  {
+   "position": 357,
+   "wt": "T",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 4.0 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.267. Sits in HEAT repeat 8, on helix 8B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 8B",
+   "rsa_1QGK_monomer": 0.267
+  },
+  {
+   "position": 388,
+   "wt": "M",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.41 A); importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.2 A, 2P8Q at 3.8 A, 9BFC at 3.72 A, 9N86 at 3.74 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.219. Sits in HEAT repeat 9, on helix 9B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 9B",
+   "rsa_1QGK_monomer": 0.219
+  },
+  {
+   "position": 395,
+   "wt": "E",
+   "role": "non-IBB cargo interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 2 structure(s) (1M5N at 2.95 A, 3W5K at 2.81 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.385. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.385
+  },
+  {
+   "position": 426,
+   "wt": "D",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 2.27 A); importin-alpha/snurportin IBB domain in 3 structure(s) (1QGK at 2.56 A, 2P8Q at 2.91 A, 9BFC at 3.24 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.148. Sits in HEAT repeat 10, on helix 10B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 10B",
+   "rsa_1QGK_monomer": 0.148
+  },
+  {
+   "position": 427,
+   "wt": "T",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 2.36 A); importin-alpha/snurportin IBB domain in 2 structure(s) (1QGK at 3.31 A, 2P8Q at 3.33 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.034. Sits in HEAT repeat 10, on helix 10B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 10B",
+   "rsa_1QGK_monomer": 0.034
+  },
+  {
+   "position": 430,
+   "wt": "W",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 2 structure(s) (1M5N at 2.85 A, 3W5K at 2.81 A); importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.25 A, 2P8Q at 3.33 A, 9BFC at 3.38 A, 9N86 at 3.45 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.259. Sits in HEAT repeat 10, on helix 10B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient. W430A alone is silent for IBB binding; severe only in combination with W864A.",
+   "citation": "koerner2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 10B",
+   "rsa_1QGK_monomer": 0.259
+  },
+  {
+   "position": 434,
+   "wt": "R",
+   "role": "non-IBB cargo interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (1M5N at 3.24 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.104. Sits in HEAT repeat 10, on helix 10B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 10B",
+   "rsa_1QGK_monomer": 0.104
+  },
+  {
+   "position": 437,
+   "wt": "E",
+   "role": "non-IBB cargo interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 2 structure(s) (1M5N at 3.39 A, 3W5K at 3.34 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.533. Sits in HEAT repeat 10, on helix 10B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 10B",
+   "rsa_1QGK_monomer": 0.533
+  },
+  {
+   "position": 438,
+   "wt": "L",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.49 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.229. Sits in HEAT repeat 10, on helix 10B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 10B",
+   "rsa_1QGK_monomer": 0.229
+  },
+  {
+   "position": 440,
+   "wt": "P",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.43 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.254. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.254
+  },
+  {
+   "position": 441,
+   "wt": "E",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.22 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.53. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.53
+  },
+  {
+   "position": 468,
+   "wt": "S",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (2P8Q at 2.58 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.033. Sits in HEAT repeat 11, on helix 11B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 11B",
+   "rsa_1QGK_monomer": 0.033
+  },
+  {
+   "position": 469,
+   "wt": "N",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 2.98 A, 2P8Q at 3.53 A, 9BFC at 2.8 A, 9N86 at 3.82 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.18. Sits in HEAT repeat 11, on helix 11B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 11B",
+   "rsa_1QGK_monomer": 0.18
+  },
+  {
+   "position": 472,
+   "wt": "W",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 2 structure(s) (1M5N at 3.85 A, 3W5K at 3.65 A); importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.32 A, 2P8Q at 3.33 A, 9BFC at 3.61 A, 9N86 at 3.54 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.407. Sits in HEAT repeat 11, on helix 11B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient. W472A alone is silent for IBB binding; severe only in combination with W864A.",
+   "citation": "koerner2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 11B",
+   "rsa_1QGK_monomer": 0.407
+  },
+  {
+   "position": 479,
+   "wt": "E",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.37 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.31. Sits in HEAT repeat 11, on helix 11B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 11B",
+   "rsa_1QGK_monomer": 0.31
+  },
+  {
+   "position": 480,
+   "wt": "A",
+   "role": "non-IBB cargo interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.57 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.105. Sits in HEAT repeat 11, on helix 11B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 11B",
+   "rsa_1QGK_monomer": 0.105
+  },
+  {
+   "position": 483,
+   "wt": "E",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.27 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.559. Sits in HEAT repeat 11, on helix 11B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 11B",
+   "rsa_1QGK_monomer": 0.559
+  },
+  {
+   "position": 491,
+   "wt": "Q",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.47 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.67. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.67
+  },
+  {
+   "position": 520,
+   "wt": "H",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.98 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.574. Sits in HEAT repeat 12, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.574
+  },
+  {
+   "position": 523,
+   "wt": "N",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.23 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.441. Sits in HEAT repeat 12, on helix 12B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 12B",
+   "rsa_1QGK_monomer": 0.441
+  },
+  {
+   "position": 527,
+   "wt": "S",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (2P8Q at 3.64 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.002. Sits in HEAT repeat 12, on helix 12B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 12B",
+   "rsa_1QGK_monomer": 0.002
+  },
+  {
+   "position": 530,
+   "wt": "E",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.45 A); importin-alpha/snurportin IBB domain in 5 structure(s) (1QGK at 3.27 A, 1QGR at 3.15 A, 2P8Q at 2.32 A, 9BFC at 3.16 A, 9N86 at 3.02 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.324. Sits in HEAT repeat 12, on helix 12B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 12B",
+   "rsa_1QGK_monomer": 0.324
+  },
+  {
+   "position": 533,
+   "wt": "M",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (2P8Q at 3.15 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.047. Sits in HEAT repeat 12, on helix 12B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 12B",
+   "rsa_1QGK_monomer": 0.047
+  },
+  {
+   "position": 534,
+   "wt": "E",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (2P8Q at 3.63 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.235. Sits in HEAT repeat 12, on helix 12B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 12B",
+   "rsa_1QGK_monomer": 0.235
+  },
+  {
+   "position": 571,
+   "wt": "T",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.32 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.627. Sits in HEAT repeat 13, on helix 13B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.627
+  },
+  {
+   "position": 572,
+   "wt": "S",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.4 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.392. Sits in HEAT repeat 13, on helix 13B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.392
+  },
+  {
+   "position": 574,
+   "wt": "R",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.37 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.288. Sits in HEAT repeat 13, on helix 13B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.288
+  },
+  {
+   "position": 575,
+   "wt": "I",
+   "role": "non-IBB cargo interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.37 A); RanGTP in 1 structure(s) (9BAW at 3.23 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.5. Sits in HEAT repeat 13, on helix 13B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.5
+  },
+  {
+   "position": 576,
+   "wt": "Q",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.77 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.291. Sits in HEAT repeat 13, on helix 13B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.291
+  },
+  {
+   "position": 578,
+   "wt": "N",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.54 A); importin-alpha/snurportin IBB domain in 1 structure(s) (2QNA at 2.57 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.078. Sits in HEAT repeat 13, on helix 13B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.078
+  },
+  {
+   "position": 579,
+   "wt": "D",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 2.32 A); importin-alpha/snurportin IBB domain in 1 structure(s) (9N86 at 3.73 A); RanGTP in 1 structure(s) (9BAW at 3.03 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.338. Sits in HEAT repeat 13, on helix 13B. Shared between 3 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.338
+  },
+  {
+   "position": 581,
+   "wt": "Q",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (2QNA at 3.68 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.023. Sits in HEAT repeat 13, on helix 13B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.023
+  },
+  {
+   "position": 582,
+   "wt": "S",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.04 A); importin-alpha/snurportin IBB domain in 5 structure(s) (1QGK at 3.58 A, 1QGR at 3.62 A, 2P8Q at 3.44 A, 2QNA at 3.46 A, 9N86 at 3.34 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.139. Sits in HEAT repeat 13, on helix 13B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.139
+  },
+  {
+   "position": 583,
+   "wt": "L",
+   "role": "non-IBB cargo interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.95 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.072. Sits in HEAT repeat 13, on helix 13B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.072
+  },
+  {
+   "position": 585,
+   "wt": "C",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (2QNA at 3.72 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.0. Sits in HEAT repeat 13, on helix 13B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.0
+  },
+  {
+   "position": 586,
+   "wt": "A",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.36 A, 2P8Q at 3.63 A, 9BFC at 3.44 A, 9N86 at 3.82 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.126. Sits in HEAT repeat 13, on helix 13B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.126
+  },
+  {
+   "position": 589,
+   "wt": "Q",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 3 structure(s) (1QGK at 3.38 A, 1QGR at 2.89 A, 9N86 at 3.12 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.114. Sits in HEAT repeat 13, on helix 13B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 13B",
+   "rsa_1QGK_monomer": 0.114
+  },
+  {
+   "position": 593,
+   "wt": "R",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 5 structure(s) (1QGK at 2.42 A, 1QGR at 3.15 A, 2P8Q at 3.55 A, 9BFC at 2.85 A, 9N86 at 3.78 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.595. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.595
+  },
+  {
+   "position": 612,
+   "wt": "L",
+   "role": "C-terminal nucleoporin-binding site",
+   "severity": "moderate",
+   "why": "On the convex A helix of HEAT repeat 14, in the second and much weaker nucleoporin site that occupies the C-terminal half of the superhelix. Described as the structural analogue of I178. L612D combined with F688A leaves Nup153 binding unchanged but weakens importin-alpha binding about twofold, and combining the C-terminal and N-terminal nucleoporin mutant sets renders importin-beta completely inactive for nuclear import, although each set alone reduces import only about 50 percent. No structure on this accession has a nucleoporin bound at this site, so there is no computed contact for it.",
+   "citation": "bednenko2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 14A",
+   "rsa_1QGK_monomer": 0.252
+  },
+  {
+   "position": 621,
+   "wt": "S",
+   "role": "non-IBB cargo interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.33 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.309. Sits in HEAT repeat 14, on inter-helix loop.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.309
+  },
+  {
+   "position": 622,
+   "wt": "G",
+   "role": "non-IBB cargo interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.16 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.029. Sits in HEAT repeat 14, on helix 14B.",
+   "citation": "cingolani2002",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 14B",
+   "rsa_1QGK_monomer": 0.029
+  },
+  {
+   "position": 623,
+   "wt": "G",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.51 A); importin-alpha/snurportin IBB domain in 2 structure(s) (1QGK at 3.4 A, 1QGR at 3.29 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.308. Sits in HEAT repeat 14, on helix 14B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 14B",
+   "rsa_1QGK_monomer": 0.308
+  },
+  {
+   "position": 624,
+   "wt": "V",
+   "role": "non-IBB cargo interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.8 A); RanGTP in 1 structure(s) (9BAW at 3.43 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.007. Sits in HEAT repeat 14, on helix 14B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 14B",
+   "rsa_1QGK_monomer": 0.007
+  },
+  {
+   "position": 626,
+   "wt": "E",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.69 A); importin-alpha/snurportin IBB domain in 5 structure(s) (1QGK at 3.24 A, 1QGR at 2.68 A, 2P8Q at 3.54 A, 2QNA at 2.78 A, 9BFC at 2.94 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.124. Sits in HEAT repeat 14, on helix 14B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 14B",
+   "rsa_1QGK_monomer": 0.124
+  },
+  {
+   "position": 627,
+   "wt": "D",
+   "role": "non-IBB cargo interface; importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to non-IBB cargo in 1 structure(s) (3W5K at 3.18 A); importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 2.92 A, 1QGR at 3.04 A, 2P8Q at 2.98 A, 2QNA at 3.53 A, 9BFC at 2.96 A, 9N86 at 2.93 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.154. Sits in HEAT repeat 14, on helix 14B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 14B",
+   "rsa_1QGK_monomer": 0.154
+  },
+  {
+   "position": 630,
+   "wt": "M",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.64 A, 1QGR at 3.07 A, 2P8Q at 3.17 A, 2QNA at 3.65 A, 9BFC at 3.63 A, 9N86 at 3.75 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.379. Sits in HEAT repeat 14, on helix 14B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 14B",
+   "rsa_1QGK_monomer": 0.379
+  },
+  {
+   "position": 633,
+   "wt": "S",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 3 structure(s) (1QGR at 3.48 A, 2QNA at 3.96 A, 9N86 at 3.48 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.083. Sits in HEAT repeat 14, on helix 14B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 14B",
+   "rsa_1QGK_monomer": 0.083
+  },
+  {
+   "position": 637,
+   "wt": "E",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 5 structure(s) (1QGR at 2.49 A, 2P8Q at 3.38 A, 2QNA at 3.38 A, 9BFC at 2.74 A, 9N86 at 3.11 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.485. Sits in HEAT repeat 14, on helix 14B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 14B",
+   "rsa_1QGK_monomer": 0.485
+  },
+  {
+   "position": 662,
+   "wt": "A",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.98 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.661. Sits in HEAT repeat 15, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.661
+  },
+  {
+   "position": 663,
+   "wt": "E",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.32 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.334. Sits in HEAT repeat 15, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.334
+  },
+  {
+   "position": 664,
+   "wt": "Y",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 2.7 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.377. Sits in HEAT repeat 15, on helix 15B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 15B",
+   "rsa_1QGK_monomer": 0.377
+  },
+  {
+   "position": 665,
+   "wt": "Q",
+   "role": "importin-alpha/snurportin IBB domain interface; RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.23 A, 1QGR at 2.75 A, 2P8Q at 2.63 A, 2QNA at 3.31 A); RanGTP in 1 structure(s) (9BAW at 2.96 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.414. Sits in HEAT repeat 15, on helix 15B. Shared between 2 functionally distinct surfaces, so a substitution here is not a single-partner defect: the same residue reads RanGTP and cargo, which is how importin-beta couples cargo release to the nuclear RanGTP gradient.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 15B",
+   "rsa_1QGK_monomer": 0.414
+  },
+  {
+   "position": 666,
+   "wt": "V",
+   "role": "RanGTP interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.71 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.003. Sits in HEAT repeat 15, on helix 15B.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 15B",
+   "rsa_1QGK_monomer": 0.003
+  },
+  {
+   "position": 672,
+   "wt": "G",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.37 A, 1QGR at 3.54 A, 2P8Q at 3.77 A, 2QNA at 3.19 A, 9BFC at 3.84 A, 9N86 at 3.71 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.317. Sits in HEAT repeat 15, on helix 15B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 15B",
+   "rsa_1QGK_monomer": 0.317
+  },
+  {
+   "position": 676,
+   "wt": "D",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.24 A, 1QGR at 2.99 A, 2P8Q at 2.81 A, 2QNA at 2.83 A, 9BFC at 2.85 A, 9N86 at 2.9 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.181. Sits in HEAT repeat 15, on helix 15B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 15B",
+   "rsa_1QGK_monomer": 0.181
+  },
+  {
+   "position": 679,
+   "wt": "R",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.17 A, 1QGR at 3.15 A, 2P8Q at 3.39 A, 2QNA at 2.99 A, 9BFC at 3.6 A, 9N86 at 2.9 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.521. Sits in HEAT repeat 15, on helix 15B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 15B",
+   "rsa_1QGK_monomer": 0.521
+  },
+  {
+   "position": 682,
+   "wt": "Q",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (2P8Q at 3.25 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.426. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.426
+  },
+  {
+   "position": 688,
+   "wt": "F",
+   "role": "C-terminal nucleoporin-binding site",
+   "severity": "moderate",
+   "why": "On the convex A helix of HEAT repeat 16, the structural analogue of Y255 in the C-terminal nucleoporin site. F688A weakens nucleoporin binding about twofold. No structure on this accession has a nucleoporin bound here.",
+   "citation": "bednenko2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 16A",
+   "rsa_1QGK_monomer": 0.178
+  },
+  {
+   "position": 695,
+   "wt": "L",
+   "role": "C-terminal nucleoporin-binding site (negative result)",
+   "severity": "low",
+   "why": "On the convex A helix of HEAT repeat 16, the structural analogue of I263. L695R has no reported effect on nucleoporin binding. Recorded because a published negative result at a position that looks equivalent to a damaging one is exactly the information a predictor needs, and omitting it would leave an unexplained gap in the C-terminal site.",
+   "citation": "bednenko2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 16A",
+   "rsa_1QGK_monomer": 0.067
+  },
+  {
+   "position": 712,
+   "wt": "Q",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 2 structure(s) (1QGR at 3.99 A, 2QNA at 3.51 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.33. Sits in HEAT repeat 16, on helix 16B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 16B",
+   "rsa_1QGK_monomer": 0.33
+  },
+  {
+   "position": 715,
+   "wt": "S",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.82 A, 1QGR at 2.88 A, 2P8Q at 3.6 A, 2QNA at 3.41 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.122. Sits in HEAT repeat 16, on helix 16B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 16B",
+   "rsa_1QGK_monomer": 0.122
+  },
+  {
+   "position": 719,
+   "wt": "D",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.14 A, 1QGR at 2.98 A, 2P8Q at 2.75 A, 2QNA at 2.9 A, 9BFC at 3.76 A, 9N86 at 3.04 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.15. Sits in HEAT repeat 16, on helix 16B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 16B",
+   "rsa_1QGK_monomer": 0.15
+  },
+  {
+   "position": 722,
+   "wt": "L",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 5 structure(s) (1QGK at 3.14 A, 1QGR at 3.57 A, 2P8Q at 3.61 A, 9BFC at 3.78 A, 9N86 at 3.42 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.494. Sits in HEAT repeat 16, on helix 16B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 16B",
+   "rsa_1QGK_monomer": 0.494
+  },
+  {
+   "position": 752,
+   "wt": "Y",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (9BFC at 3.41 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.649. Sits in HEAT repeat 17, on inter-helix loop.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.649
+  },
+  {
+   "position": 753,
+   "wt": "D",
+   "role": "RanGTP interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to RanGTP in 1 structure(s) (9BAW at 3.34 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.602. Sits in HEAT repeat 17, on inter-helix loop.",
+   "citation": "vetter1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.602
+  },
+  {
+   "position": 763,
+   "wt": "E",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.45 A, 1QGR at 3.74 A, 2P8Q at 3.14 A, 2QNA at 3.45 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.264. Sits in HEAT repeat 17, on helix 17B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 17B",
+   "rsa_1QGK_monomer": 0.264
+  },
+  {
+   "position": 767,
+   "wt": "E",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 5 structure(s) (1QGK at 2.87 A, 1QGR at 2.76 A, 2P8Q at 3.55 A, 2QNA at 3.39 A, 9BFC at 3.12 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.3. Sits in HEAT repeat 17, on helix 17B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 17B",
+   "rsa_1QGK_monomer": 0.3
+  },
+  {
+   "position": 770,
+   "wt": "T",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 4 structure(s) (1QGK at 3.33 A, 1QGR at 3.37 A, 2P8Q at 3.88 A, 2QNA at 3.16 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.204. Sits in HEAT repeat 17, on helix 17B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 17B",
+   "rsa_1QGK_monomer": 0.204
+  },
+  {
+   "position": 774,
+   "wt": "Q",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.31 A, 1QGR at 2.72 A, 2P8Q at 2.6 A, 2QNA at 3.6 A, 9BFC at 3.16 A, 9N86 at 3.52 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.238. Sits in HEAT repeat 17, on helix 17B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 17B",
+   "rsa_1QGK_monomer": 0.238
+  },
+  {
+   "position": 778,
+   "wt": "G",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 2 structure(s) (1QGR at 3.52 A, 9BFC at 3.27 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.226. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.226
+  },
+  {
+   "position": 779,
+   "wt": "D",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 4 structure(s) (1QGR at 3.71 A, 2QNA at 3.42 A, 9BFC at 3.0 A, 9N86 at 3.43 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.763. Sits in inter-repeat linker, on inter-helix loop.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "inter-helix loop",
+   "rsa_1QGK_monomer": 0.763
+  },
+  {
+   "position": 820,
+   "wt": "G",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.02 A, 1QGR at 3.5 A, 2P8Q at 2.7 A, 2QNA at 3.34 A, 9BFC at 3.76 A, 9N86 at 3.52 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.099. Sits in HEAT repeat 18, on helix 18B. Position 820 is a size-critical glycine: the structural paper states that a larger side chain would not accommodate the IBB arginine that packs against its C-alpha, so any substitution is expected to be damaging regardless of chemistry.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 18B",
+   "rsa_1QGK_monomer": 0.099
+  },
+  {
+   "position": 821,
+   "wt": "L",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (2QNA at 3.98 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.0. Sits in HEAT repeat 18, on helix 18B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 18B",
+   "rsa_1QGK_monomer": 0.0
+  },
+  {
+   "position": 824,
+   "wt": "D",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.06 A, 1QGR at 2.94 A, 2P8Q at 3.15 A, 2QNA at 2.8 A, 9BFC at 2.71 A, 9N86 at 3.01 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.132. Sits in HEAT repeat 18, on helix 18B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 18B",
+   "rsa_1QGK_monomer": 0.132
+  },
+  {
+   "position": 857,
+   "wt": "K",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "moderate",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 3 structure(s) (1QGR at 3.14 A, 9BFC at 3.26 A, 9N86 at 3.17 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.599. Sits in HEAT repeat 19, on helix 19B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 19B",
+   "rsa_1QGK_monomer": 0.599
+  },
+  {
+   "position": 860,
+   "wt": "T",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "low",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 1 structure(s) (1QGK at 3.51 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.424. Sits in HEAT repeat 19, on helix 19B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 19B",
+   "rsa_1QGK_monomer": 0.424
+  },
+  {
+   "position": 861,
+   "wt": "L",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.26 A, 1QGR at 3.26 A, 2P8Q at 3.71 A, 2QNA at 3.44 A, 9BFC at 3.97 A, 9N86 at 3.96 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.282. Sits in HEAT repeat 19, on helix 19B.",
+   "citation": "cingolani1999",
+   "evidence_type": "computed_from_PDB",
+   "helix": "helix 19B",
+   "rsa_1QGK_monomer": 0.282
+  },
+  {
+   "position": 864,
+   "wt": "W",
+   "role": "importin-alpha/snurportin IBB domain interface",
+   "severity": "high",
+   "why": "Computed contact at a 4.0 A heavy-atom cutoff to importin-alpha/snurportin IBB domain in 6 structure(s) (1QGK at 3.26 A, 1QGR at 3.62 A, 2P8Q at 3.38 A, 2QNA at 3.55 A, 9BFC at 3.42 A, 9N86 at 3.35 A). Computed RSA in the isolated importin-beta chain of 1QGK is 0.289. Sits in HEAT repeat 19, on helix 19B. W864A is a mutational hot spot: alone it significantly reduces IBB binding and nuclear import activity. This is the only one of the four IBB tryptophans whose single alanine substitution is damaging.",
+   "citation": "koerner2003",
+   "evidence_type": "mutagenesis_biochem",
+   "helix": "helix 19B",
+   "rsa_1QGK_monomer": 0.289
+  }
+ ],
+ "motifs": [
+  {
+   "start": 1,
+   "end": 25,
+   "name": "N-terminal RanGTP-binding arm",
+   "kind": "binding_site",
+   "note": "Computed to contact RanGTP at T10, V11, S12, P13, R15, L18, E19, Q22 and L25 in 1IBR (both copies) and 9BAW. MobiDB's only curated disorder at the N-terminus is 1-14, which is this arm: it is flexible when free and ordered on Ran binding. Deleting the first 44 residues abolishes RanGTP binding.",
+   "citation": "vetter1999"
+  },
+  {
+   "start": 21,
+   "end": 101,
+   "name": "importin-beta N-terminal domain (Pfam PF03810, PROSITE PS50166)",
+   "kind": "functional_motif",
+   "note": "The HMM-recognisable N-terminal module spanning HEAT repeats 2 and 3. It is not a separate fold: the coordinates of 1QGK show continuous helical solenoid through it. Recorded because tools hand it over as a domain.",
+   "citation": "interpro"
+  },
+  {
+   "start": 330,
+   "end": 343,
+   "name": "HEAT-8 acidic loop (DENDDDDDWN) / IBB autoinhibition element",
+   "kind": "functional_motif",
+   "note": "Sequence LTKQDENDDDDDWN over 330-343; the acidic core is D334-D341 and the strictly conserved tryptophan is W342. The loop replaces HEAT 8's normal A-to-B turn, which is why this repeat has no A-B turn. Boundary taken as 330-343 because helix 8A ends at 329 and helix 8B begins at 344 in 1QGK, 1IBR and 9BAW alike. Computed contacts: N336, D338, D340, D341 and W342 to RanGTP; D339, D340 and W342 to the importin-alpha IBB and the snurportin IBB; W342 also to the PTHrP NLS and Snail1. One short loop therefore touches the RanGTP site, the IBB site and two unrelated cargoes, which is the structural basis of the autoinhibition. It also chaperones the basic tail of histone H1. UniProt's '329-342 IAB-binding' region is this element ('IAB' appears to be a typo for IBB) and carries no evidence tag; it captures only 3 of the IBB contacts, so it must not be used as 'the IBB-binding region'.",
+   "citation": "cingolani1999"
+  },
+  {
+   "start": 170,
+   "end": 182,
+   "name": "FG-repeat pocket 1 (convex A helix of HEAT 5, with HEAT 4/6)",
+   "kind": "binding_site",
+   "note": "N171, L174, T175, I178 and Q179 contact the nucleoporin peptide in all four nucleoporin complexes computed (1F59 FxFG, 1O6O FxFG, 1O6P GLFG, 9BFC FG). T138 and P140 from HEAT 4 and N208, K211, E214 and F217 from the HEAT 5-6 boundary complete it. This is the site FxFG and GLFG repeats share, and the site whose mutants weaken nucleoporin binding without touching importin-alpha binding.",
+   "citation": "bayliss2002"
+  },
+  {
+   "start": 208,
+   "end": 227,
+   "name": "FG-repeat pocket 2 (convex surface, HEAT 6 to HEAT 7)",
+   "kind": "binding_site",
+   "note": "N208, K211, E214, F217 and I218 contact the nucleoporin peptide in all four complexes; H216, M219, Q220, C223, E224 and Q227 only in the complexes with longer peptides (1F59, 9BFC). Note K211 is also an acetylation site.",
+   "citation": "bayliss2002"
+  },
+  {
+   "start": 253,
+   "end": 263,
+   "name": "FG-repeat pocket 3 (convex A helix of HEAT 7)",
+   "kind": "binding_site",
+   "note": "Y255, M256, A259, F261 and I263 contact an FG peptide in 9BFC. Y255A and I263R weaken nucleoporin binding.",
+   "citation": "ko2025"
+  },
+  {
+   "start": 313,
+   "end": 318,
+   "name": "FG-repeat pocket 4 (convex surface, HEAT 8 to HEAT 9)",
+   "kind": "binding_site",
+   "note": "F313, Y314, G317 and A318 contact an FG peptide in 9BFC. Only three short FG peptides are deposited in that structure, so the pocket reported between HEAT 16 and HEAT 17 has no modelled ligand and no computed contact here.",
+   "citation": "ko2025"
+  },
+  {
+   "start": 600,
+   "end": 700,
+   "name": "C-terminal nucleoporin-binding region",
+   "kind": "binding_site",
+   "note": "A second, much weaker nucleoporin site on the convex A helices of the C-terminal half, centred on L612 (HEAT 14), F688 and L695 (HEAT 16), described as structural analogues of I178, Y255 and I263. No structure on this accession has a nucleoporin bound here, so no contact is computed. Mutating the N-terminal or the C-terminal set alone reduces nuclear import by about half; mutating both renders importin-beta completely inactive. The boundary 600-700 is the span of the three named residues plus their repeats, not a published boundary.",
+   "citation": "bednenko2003"
+  },
+  {
+   "start": 273,
+   "end": 302,
+   "name": "convergent cargo patch on helix 7B and the HEAT-8/10/11/12 B helices",
+   "kind": "binding_site",
+   "note": "Computed: D288, D339, D627, E281, E530, M388, N285, S284, S582, V350, W342, W430, W472 each contact four or five of the five unrelated concave-surface ligands analysed (importin-alpha IBB in two structures, snurportin IBB, the PTHrP NLS, Snail1). W342, W430 and W472 contact all five. A substitution in this cluster plausibly breaks the whole cargo repertoire rather than one pathway. The range given is helix 7B; the cluster itself is discontinuous and the residue list above is authoritative.",
+   "citation": "computed_interface"
+  },
+  {
+   "start": 281,
+   "end": 288,
+   "name": "shared RanGTP and IBB residues",
+   "kind": "binding_site",
+   "note": "Computed from Ko et al. 2025's own coordinates (9BAW for RanGTP against 9N86 and 9BFC for the IBB), the residues contacting both are D288, D340, D579, E281, N285, W342. Across all fifteen chains the shared set additionally includes Q665. The paper itself states that E281 and D288 are the only residues bound by either IBB or RanGTP; our computation on its own deposited models does not reproduce that restriction, most likely because the paper counts only salt bridges and hydrogen bonds while a 4.0 A heavy-atom cutoff also counts van der Waals contact. Both are recorded. The range given is E281-D288; the residue list above is authoritative.",
+   "citation": "ko2025"
+  },
+  {
+   "start": 286,
+   "end": 462,
+   "name": "region required for high-affinity RPL23A binding",
+   "kind": "binding_site",
+   "note": "UniProt Region 286-462, 'Essential for high affinity interaction with RPL23A', the only one of UniProt's three functional regions on this entry that carries a literature evidence tag. No structure of the importin-beta/RPL23A complex is cross-referenced on this accession, so no residue-level contact is recorded.",
+   "citation": "uniprot"
+  },
+  {
+   "start": 334,
+   "end": 419,
+   "name": "Ran-GTP binding region as annotated by UniProt (contradicted by the coordinates)",
+   "kind": "negative_result",
+   "note": "UniProt Region 334-419, with no evidence tag. Our computation on 1IBR and 9BAW places RanGTP contacts over 10-342 and then again at 520-753, and finds nothing between 343 and 519. So this window both starts far too late and covers a stretch with no computed contact at all. It looks like a restatement of the deletion result that a 1-343 fragment cannot bind Ran while a 1-364 fragment can, which is evidence about where binding is lost, not about where the interface is. Recorded as a negative result so a consumer does not use it.",
+   "citation": "uniprot"
+  }
+ ],
+ "functional_annotations": [
+  {
+   "start": 1,
+   "end": 876,
+   "name": "ARM/HEAT-repeat superhelix (CATH-Gene3D G3DSA:1.25.10.10 1-876, SUPERFAMILY SSF48371 1-871)",
+   "citation": "interpro"
+  },
+  {
+   "start": 409,
+   "end": 446,
+   "name": "the only HEAT repeat PROSITE PS50077 and InterPro IPR021133 detect in this protein",
+   "citation": "interpro"
+  },
+  {
+   "start": 380,
+   "end": 435,
+   "name": "the only HEAT-like repeat Pfam PF13513 detects",
+   "citation": "interpro"
+  },
+  {
+   "start": 451,
+   "end": 851,
+   "name": "Pfam PF25574, which calls the IBB-binding arch 'TPR repeats' rather than HEAT",
+   "citation": "interpro"
+  },
+  {
+   "start": 1,
+   "end": 165,
+   "name": "MobiDB derived 'disorder-to-order on binding' region, an artefact of the Ran-bound versus free conformational difference rather than evidence of intrinsic disorder",
+   "citation": "mobidb"
+  },
+  {
+   "start": 440,
+   "end": 464,
+   "name": "MobiDB curated flexible region (IDEAL); a conformational hinge, within HEAT 10-11",
+   "citation": "mobidb"
+  },
+  {
+   "start": 565,
+   "end": 576,
+   "name": "MobiDB curated flexible region (IDEAL); a conformational hinge, within HEAT 13",
+   "citation": "mobidb"
+  },
+  {
+   "start": 12,
+   "end": 12,
+   "name": "phosphoserine (UniProt Modified residue)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 211,
+   "end": 211,
+   "name": "N6-acetyllysine (UniProt Modified residue), and an FG-pocket contact in all four nucleoporin complexes",
+   "citation": "uniprot"
+  },
+  {
+   "start": 835,
+   "end": 835,
+   "name": "N6-acetyllysine (UniProt Modified residue)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 867,
+   "end": 867,
+   "name": "N6-acetyllysine (UniProt Modified residue)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 97,
+   "end": 97,
+   "name": "UniProt Sequence conflict: the deposited structures have histidine here, the canonical sequence glutamine",
+   "citation": "uniprot"
+  },
+  {
+   "start": 200,
+   "end": 200,
+   "name": "UniProt Sequence conflict (protein-sequencing reference); canonical is asparagine",
+   "citation": "uniprot"
+  },
+  {
+   "start": 863,
+   "end": 863,
+   "name": "UniProt Sequence conflict: 1QGK and 1QGR have arginine here, the canonical sequence threonine",
+   "citation": "uniprot"
+  }
+ ],
+ "notes": [
+  "THE SINGLE MOST IMPORTANT FACT FOR PREDICTION: KPNB1 is the opposite of BRCA1. It is folded end to end. AlphaFold gives one unbroken run from residue 2 to residue 875 at pLDDT 70 or above, a global mean of 94.8, and zero residues in the very-low band. CATH-Gene3D and SUPERFAMILY each cover the entire chain with one superfamily. MobiDB's nine disorder predictors give 1.0 to 18.0 percent disorder content and the only curated disorder is 1-14, 440-464 and 565-576, which are conformational hinges rather than intrinsic disorder. So for this protein 'where does the residue sit' means 'is it buried in the superhelix core, on the concave ligand surface, or on the convex outer surface', and the answer is a number: kpnb1_rsa.json carries the computed per-residue solvent accessibility for all 876 positions. 29.8 percent of the chain is at RSA below 0.05.",
+  "THE SECOND MOST IMPORTANT FACT, and it is computed rather than quoted: the convex and concave surfaces are functionally disjoint, with no exceptions. Across fifteen chains we computed 33 FG-nucleoporin contacts, 61 IBB contacts, 52 RanGTP contacts and 58 non-IBB cargo contacts. Every FG contact that lies in a helix lies on an outer A helix (26 of 26). Every IBB, RanGTP and cargo contact that lies in a helix lies on an inner B helix (53 of 53, 34 of 34, 48 of 48). The intersection of the FG set with the union of the other three is EMPTY. So a substitution's consequence depends on which helix of a repeat it is in: an A-helix change can impair translocation through the pore while leaving cargo binding intact, and a B-helix change can do the reverse. Each HEAT repeat carries its derived helix_A_outer_convex and helix_B_inner_concave boundaries, and each critical residue carries its helix.",
+  "The per-repeat A and B helix boundaries are DERIVED here, not retrieved. They are not published per residue anywhere: they exist only inside Cingolani et al. 1999's figure 2b, a graphical alignment with no residue numbers, and that paper has no supplementary information. The ladder in this file is UniProt's PDB-derived helix features paired within each repeat, with ends good to about plus or minus 3. Three independent checks support it: it reproduces the paper's statement that HEAT 19's A helix is replaced by two short helices (it yields 831-837 and 842-852), it puts V350 on helix 8B and K857 on helix 19B where the paper puts them, and the functional partition above comes out perfect, which it would not if the pairing were wrong.",
+  "The RanGTP site and the cargo site overlap, and that overlap is the mechanism. E281, N285, D288, D340, W342 and D579 contact both RanGTP and an IBB domain; V55, P106, Y156, Q159, Q239, E274, Q278 and others contact RanGTP and non-IBB cargo. RanGTP binding in the nucleus and cargo binding in the cytoplasm are mutually exclusive partly because they use the same residues and partly because RanGTP constrains the solenoid and closes the FG pockets allosterically. A substitution at one of these positions is not a single-partner defect.",
+  "W342, W430, W472 and W864 are four of only eight tryptophans in the entire protein, and all four are IBB-interface residues on B helices. The published alanine scan is the most useful severity information in this file and it is counter-intuitive: W864A alone is damaging, while W342A, W430A and W472A alone are silent and become severe only together with W864A, reaching about a thousandfold loss. So the computed contact count is a poor guide to single-substitution severity here: W342 touches five different ligands and is still individually tolerated. Those negative results are recorded. Caveat: that paper's MeSH indexing lists Rats and the construct species could not be confirmed, although the residue numbers match human Q14974 exactly.",
+  "The best-characterised surface has the weakest functional validation and the worst-characterised has the best. Apart from the four tryptophans, no point mutagenesis exists for any IBB-contact residue; the IBB interface rests on structure plus truncation experiments (repeats 7-19 bind with wild-type affinity, repeats 8-19 bind much more weakly, and deleting repeats 18-19 abolishes binding). The convex A-helix surface, by contrast, has measured dissociation constants for I178, E214, F217, Y255, I263, L612, F688 and L695.",
+  "NUMBERING TRAP, verified and recorded. The deposited importin-beta coordinates are not identical to the current human canonical sequence. 1QGK, 1QGR, 9BAW and 9BFC have histidine at 97 and arginine at 863 where Q14974-1 has glutamine and threonine; 1F59, 1O6O and 1O6P have histidine at 97. These are exactly the two positions UniProt flags as Sequence conflict 'in Ref. 1; AAA82869', so those structures were solved from the original cDNA. The numbering is otherwise identical at every remaining position in all fifteen chains checked, and neither 97 nor 863 is in any computed interface. Nothing in this file records H97 or R863 as a wild-type residue.",
+  "2QNA is numbered 126-881, five residues past the end of an 876-residue protein. Tested against the canonical sequence at offsets 0, +5 and -5: offset 0 gives 737 matches and 2 mismatches, the other two give fewer than 40 matches each. So 2QNA uses human numbering and its residues from 876 onwards are a C-terminal expression tag rather than KPNB1. Its one internal mismatch is serine at 126 where the canonical sequence has tryptophan.",
+  "1QGR gives a smaller IBB interface than 1QGK (29 residues versus 42) because its IBB peptide is shorter: 1QGK models importin-alpha-2 residues 11-54 and 1QGR models 28-54. The N-terminal arch contacts E281 through W472 appear only in 1QGK. Recorded rather than averaged.",
+  "The 1-462 crystal fragment in 1IBR cannot see half the RanGTP interface. The full-length cryo-EM complex 9BAW adds computed Ran contacts at H520, N523 (HEAT 12), T571, R574, I575, D579 (HEAT 13), V624 (HEAT 14), A662, E663, Y664, Q665, V666 (HEAT 15) and D753 (HEAT 17). That third contact point is invisible in every pre-2025 structure, so any residue-level Ran interface derived only from 1IBR is incomplete by design rather than by error. 9N85 must NOT be used for this: RanBP1 intercalates between Ran and importin-beta there, so a naive chain-versus-chain computation mixes RanBP1 contacts into the Ran set.",
+  "Low-resolution structures were deliberately excluded from every contact computation: 6N88 (6.20 A), 6N89 (7.50 A) and 9QEJ (6.20 A) cannot support residue-level interfaces. Related: do not encode 'the histone H1 globular domain binds importin-beta'. That assignment was made at 6.2-7.5 A and a later refinement against the same map places the globular domain inside importin-7's cavity instead.",
+  "The 19-repeat count is Cingolani et al. 1999's and is independently confirmed. UniProt's 19 ranges are that assignment with the linkers stripped: the 18 inter-repeat gaps derived from them run 1 to 19 residues, exactly the range the paper states, and the linker-inclusive repeat lengths run 31 to 61 against the paper's stated 32 to 61. The Cingolani lab's own later papers quote linker-inclusive boundaries (HEAT 5 as 170-211, HEAT 6 as 212-252, HEAT 7 as 253-313) which are exactly UniProt's core plus the following linker. Same assignment, two conventions. This file stores the cores as domains and the linkers as separate regions so that neither convention is lost.",
+  "InterPro's member databases do not reproduce the repeat architecture at all: PROSITE PS50077 detects exactly one HEAT repeat (409-446), Pfam PF13513 one HEAT-like repeat (380-435), and Pfam PF25574 calls the whole C-terminal half (451-851) TPR repeats rather than HEAT. HEAT repeats are poorly detected by sequence HMMs, so the structure-derived 19 is used and the HMM results are recorded as functional_annotations.",
+  "SPECIES TRAPS in this literature, none of which affected this file. PDB 2BKU is yeast Kap95p with canine Ran, not human importin-beta, so its numbering is not Q14974 numbering. The uncoupling mutations K37D and K152A from that work are Ran residues, not KPNB1 residues. Chook & Blobel 1999 is karyopherin-beta2/transportin, a different protein. The nucleoporin peptides in 1F59, 1O6O, 1O6P and 9BFC are from Saccharomyces cerevisiae Nsp1p and Nup116; only the importin-beta side of those interfaces is recorded here. The importin-7 and XRIP1a partners in 6N88, 9QEJ and 9N87 are Xenopus.",
+  "RESIDUE-IDENTITY ERRORS IN THE PUBLISHED LITERATURE, caught by checking every claim against the sequence. A primary structural paper writes 'Glu627'; position 627 is aspartate in Q14974 and in the 1QGK coordinates, and position 626 is the glutamate, so the correct pair is E626 and D627. The same paper writes 'Val861'; position 861 is leucine. A 2025 paper describes a salt bridge to 'importin beta E46 in HEAT 1'; position 46 is asparagine and lies in HEAT 2, so no such residue is encoded. Two further misquotations surfaced during this work, 'N400' and 'F752'; position 400 is serine and position 752 is tyrosine, and Y752 is a real computed IBB contact in 9BFC.",
+  "DISAGREEMENTS recorded rather than resolved. (1) The number of FG pockets: two (2000), four (2008), five (2025); each later paper adds pockets rather than contradicting, and we compute ligand-occupied pockets at HEAT 4-6, 6-7, 7 and 8-9. (2) Whether I178D impairs nuclear import: the structural paper says it reduces both binding and import, a later quantitative study using the same substitution says it has little or no effect on import. Both agree it weakens nucleoporin binding and leaves importin-alpha binding untouched. (3) Whether E281 and D288 are the only residues shared between the IBB and RanGTP sites, as a 2025 paper states: our computation on that paper's own coordinates also finds N285, D340, W342 and D579. (4) The IBB contact census: 13 salt bridges for the IBB helix in 1999 versus eight salt bridges, ten hydrogen bonds and 112 non-bonded contacts in 2025, which also calls the neutral-pH crystal conformation non-physiological at an RMSD of about 4.7 A. (5) The mechanism of RanGTP-driven cargo release: a helicoidal-pitch model from a yeast crystal structure versus a 2025 allosteric model that calls it unlikely at an RMSD of 7.4 A and blames a crystal dimer. (6) HEAT 13's extent: 542-595 versus UniProt's 544-592. (7) Where 'repeats 8-19' starts: 331-876 in one paper, 304-876 in another from the same lab.",
+  "The acidic-loop position does not transfer across the karyopherin family. The equivalent autoinhibitory loop sits in a different HEAT repeat in transportin, CRM1 and other beta-family members, so repeat indices must not be carried across orthologues or paralogues.",
+  "The 261 deeply buried positions (computed RSA below 0.05) are not enumerated in critical_residues, because burial is a property of a position rather than of a named site and kpnb1_rsa.json already answers the question for every residue. Their composition is strongly aliphatic (58 Leu, 48 Ala, 41 Val, 25 Ile), as a HEAT solenoid core should be: introducing charge or a proline at one of them is the classic destabilising change.",
+  "What this file does NOT contain: any measured variant effect. The AlphaFold API serves AlphaMissense per-variant tables for this accession from the same endpoint as the pLDDT file; those URLs were not fetched. UniProt's Natural variant section was not read. No allele-frequency or pathogenicity resource was consulted."
+ ],
+ "coverage_claim": "domains and regions together tile 1..876 exactly, with no gaps and no overlaps. motifs and functional_annotations are deliberately overlapping extensions and are excluded from the tiling check."
+}

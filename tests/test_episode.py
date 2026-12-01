@@ -24,10 +24,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from mechanismbox import dataset as ds  # noqa: E402
 from mechanismbox import splits  # noqa: E402
 from mechanismbox.oracle import BUDGET, Oracle  # noqa: E402
-from mechanismbox.policies import POLICIES, Engine, PublicView, SealedLeak  # noqa: E402
+from mechanismbox.engine import Engine, PublicView, SealedLeak  # noqa: E402
+from mechanismbox.policies import POLICIES  # noqa: E402
 from mechanismbox.run import CHECKPOINTS, build_view, run_episode  # noqa: E402
 
-TSV = ROOT / "all_genes_mutation_hits.tsv"
+TSV = Path(os.environ.get("MECHANISMBOX_TSV") or ROOT / "all_genes_mutation_hits.tsv")
 FIXTURES = Path(
     os.environ.get(
         "SANDBOX_EVAL",
@@ -212,6 +213,42 @@ raises(
     contains="sealed pairs reached the engine",
 )
 
+# The guard has to cover what was added this round, not only what it covered before:
+# the weight vector is fixed, but every feature, the held-out calibration rows and the
+# protein lookup are all new surface that reads from the view.
+sealed_variant, sealed_arm = sorted(SPLIT.sealed)[0]
+CONTEXT = ENGINE.context(sealed_variant, sealed_arm)
+assert (sealed_variant, sealed_arm) not in ENGINE.std
+assert CONTEXT.neighbourhood_density > 0, "the sealed target has no free evidence at all"
+ok(
+    "a sealed target is predicted from other variants' observations only",
+    f"{CONTEXT.neighbourhood_density:.1f} observation-units of free evidence behind it",
+)
+
+assert ENGINE.cell_support(sealed_variant, sealed_arm) == 0
+ok("a sealed variant has no observation of its own in any arm", "cell_support is 0")
+
+calibrated = {
+    variant_id for variant_id in ENGINE._observed_variants
+}
+assert calibrated.isdisjoint({v for v, _ in SPLIT.sealed})
+ok(
+    "every held-out calibration row is an observed variant",
+    f"{len(calibrated)} rows, none of them sealed",
+)
+
+raises(
+    "the engine still refuses a view whose menu holds a sealed pair",
+    lambda: PublicView(
+        anchors={},
+        menu=frozenset({sorted(SPLIT.sealed)[0]}),
+        sealed_targets=frozenset(SPLIT.sealed),
+        variants=dict(DATA.variants),
+    ),
+    SealedLeak,
+    contains="query menu contains a sealed pair",
+)
+
 # --------------------------------------------------------------- the artifacts
 
 print("\nthe artifacts carry the evaluator's own column names")
@@ -315,6 +352,47 @@ gates = {tuple(p["gates"]) for p in episodes["priors"]["purchases"]}
 assert any("coverage_gap" in g for g in gates), gates
 assert any("class_need" in g for g in gates), gates
 ok("the priors policy ran with its prior-gated terms live", f"{len(gates)} gate sets")
+
+# ------------------------------------------------- what the engine records about itself
+
+print("\nthe episode records the engine's own configuration and coverage")
+report = episodes["priors"]["engine"]
+assert sorted(report["channels"]) == ["chemistry", "class", "neighbourhood", "protein"]
+ok("every channel is live in a default run", str(sorted(report["channels"])))
+
+calibration = report["calibration"]
+assert calibration["anchor_variants"] > 0
+assert set(calibration["weights"]) == set(ENGINE.weights)
+ok(
+    "the weight vector and its held-out correlation are in episode.json",
+    f"{calibration['anchor_variants']} anchor variants, "
+    f"rho {calibration['held_out_correlation']}",
+)
+
+coverage = report["sealed_variants_with_protein_context"]
+assert coverage["sealed_variants"] == len({v for v, _ in SPLIT.sealed})
+assert 0 <= coverage["with_context"] <= coverage["sealed_variants"]
+ok(
+    "protein coverage of the sealed set is recorded, so a null is distinguishable",
+    f"{coverage['with_context']} of {coverage['sealed_variants']} sealed variants covered",
+)
+assert isinstance(report["protein_context"]["problems"], list)
+ok("every protein file the reader could not parse is named in the episode",
+   f"{len(report['protein_context']['problems'])} problem(s)")
+
+# --------------------------------------------- the purchase decision is cross-arm aware
+
+print("\nthe knowledge layer's arm fix reaches the policy")
+cross_arm = [p for p in episodes["priors"]["purchases"] if p["prior_ids"]]
+assert cross_arm, "no purchase recorded its selected priors"
+reached = {pid for p in cross_arm for pid in p["prior_ids"]}
+assert "MA-arm-reliability" in reached, sorted(reached)
+ok(
+    "MA-arm-reliability is now selectable from a purchase context",
+    "it needs cross_arm, which context_for_purchase could not emit before",
+)
+assert any("reliable_arm" in p["gates"] for p in episodes["priors"]["purchases"])
+ok("and its gate is live, so it changes which arm is bought")
 
 shutil.rmtree(TEMP, ignore_errors=True)
 print(f"\n{CHECKS} checks passed.")

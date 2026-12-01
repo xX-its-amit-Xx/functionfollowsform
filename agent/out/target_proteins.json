@@ -1,0 +1,81 @@
+{
+  "schema": "target_proteins/1.0",
+  "built": "2026-12-01",
+  "sources": [
+    "https://rest.uniprot.org/uniprotkb/Q00839.json?fields=accession,id,protein_name,sequence,ft_domain,ft_region,ft_repeat,ft_motif,ft_zn_fing,ft_coiled,ft_var_seq,cc_alternative_products",
+    "https://rest.uniprot.org/uniprotkb/Q00839.txt",
+    "https://rest.uniprot.org/uniprotkb/Q00839-2.fasta",
+    "https://rest.uniprot.org/uniprotkb/Q14974.txt",
+    "https://rest.uniprot.org/uniprotkb/O75533.txt",
+    "https://raw.githubusercontent.com/hart-lab/bagel/master/CEGv2.txt",
+    "https://doi.org/10.1016/j.molcel.2016.08.036",
+    "https://doi.org/10.1002/cncr.33745"
+  ],
+  "proteins": {
+    "HNRNPU": {
+      "uniprot": "Q00839",
+      "isoform_used": "Q00839-2",
+      "length_in_numbering_used": 806,
+      "numbering_note": "UniProt's feature table is annotated on canonical Q00839-1 (825 aa, sequence version 6). Isoform Q00839-2 is that sequence with canonical residues 213-231 deleted: VAR_SEQ VSP_005846, note 'Missing (in isoform 2)', the 19-mer KKKAEGGGGGGRPGAPAAG. Verified by diffing the fetched Q00839-2.fasta (806 aa) against the canonical: canonical[:212]+canonical[231:] == isoform 2 exactly. The difference is internal, so the offset is piecewise: canonical 1-212 -> same number (offset 0); canonical 213-231 -> absent in isoform 2; canonical 232-825 -> canonical minus 19. Every start/end below is ALREADY in Q00839-2 numbering; do not shift again.",
+      "domains": [
+        {"name": "SAP", "start": 8, "end": 42, "what_it_does": "DNA-binding module; binds scaffold/matrix-attachment-region DNA (canon 8-42, offset 0)"},
+        {"name": "Disordered (N-terminal)", "start": 41, "end": 262, "what_it_does": "MobiDB-lite disordered; spans the isoform-2 deletion junction, so 19 aa shorter than canon 41-281"},
+        {"name": "B30.2/SPRY", "start": 248, "end": 445, "what_it_does": "Central globular beta-sandwich, protein-interaction scaffold (canon 267-464); PROSITE rule only, no structure"},
+        {"name": "ATPase region", "start": 469, "end": 653, "what_it_does": "Experimentally mapped ATPase activity, needed for chromatin/RNA remodelling (canon 488-672)"},
+        {"name": "Actin-binding", "start": 592, "end": 607, "what_it_does": "Binds nuclear actin (canon 611-626); sits inside the ATPase region"},
+        {"name": "Disordered (C-terminal 1)", "start": 652, "end": 730, "what_it_does": "MobiDB-lite disordered, RGG-bearing tail (canon 671-749)"},
+        {"name": "RNA-binding RGG-box", "start": 695, "end": 720, "what_it_does": "Arg-Gly-Gly box; the main RNA-binding element, needed for Xist/chromatin RNA association (canon 714-739)"},
+        {"name": "Disordered (C-terminal 2)", "start": 750, "end": 780, "what_it_does": "MobiDB-lite disordered (canon 769-799)"}
+      ],
+      "essentiality": "Core essential: HNRNPU is in the Hart-lab BAGEL CEGv2 684-gene core-essential set (CEGv2.txt, fetched), and heterozygous loss of function causes developmental and epileptic encephalopathy 54 in humans (UniProt Q00839 disease comment), so the gene is dosage sensitive as well as essential in cell lines.",
+      "notes": [
+        "The deleted canonical 213-231 is a Lys-rich plus Gly-rich low-complexity stretch inside the disordered region and overlaps no annotated domain, so isoform choice changes residue numbers but not which modules exist.",
+        "Only SAP (8-42) is unaffected by the offset; every annotation at canonical position >=232 moved down by 19, which is exactly the size of a typical off-by-one-domain error.",
+        "B30.2/SPRY is assigned by PROSITE-ProRule (ECO:0000255) with no experimental or structural evidence in the entry, so its boundaries are the least reliable numbers in this record. UniProt marks no catalytic residue, metal site or zinc finger anywhere in HNRNPU."
+      ]
+    },
+    "KPNB1": {
+      "uniprot": "Q14974",
+      "isoform_used": "Q14974-1",
+      "length_in_numbering_used": 876,
+      "numbering_note": "Canonical Q14974-1, 876 aa, sequence version 2; all coordinates are UniProt feature-table positions with no shift. The only alternative product, Q14974-2, is canonical with 1-145 missing (VAR_SEQ VSP_054612), which would delete the Importin N-terminal domain outright, so it is not a usable frame for domain annotation.",
+      "domains": [
+        {"name": "HEAT repeats 1-19", "start": 2, "end": 873, "what_it_does": "19 UniProt-annotated HEAT repeats tiling nearly the whole chain into one superhelical solenoid; the solenoid IS the protein"},
+        {"name": "Importin N-terminal (IBN_N)", "start": 21, "end": 101, "what_it_does": "N-terminal importin-beta module at the Ran-binding end of the arch; overlaps HEAT 1-3"},
+        {"name": "RPL23A-binding region", "start": 286, "end": 462, "what_it_does": "Required for high-affinity binding of the RPL23A import substrate; a cargo-recognition surface"},
+        {"name": "IAB-binding", "start": 329, "end": 342, "what_it_does": "Short UniProt-labelled 'IAB-binding' segment inside the Ran-GTP-binding stretch"},
+        {"name": "Ran-GTP binding", "start": 334, "end": 419, "what_it_does": "Binds RanGTP to trigger cargo release; the switch that makes import directional"}
+      ],
+      "essentiality": "Core essential: KPNB1 is in the Hart-lab BAGEL CEGv2 684-gene core-essential set (CEGv2.txt, fetched). UniProt Q14974 carries no human disease comment.",
+      "notes": [
+        "Because HEAT 1-19 cover 2-873, essentially any substitution lands in a helix of the solenoid; 'which domain' discriminates far less here than for a multi-module protein, and helix-packing positions matter more than domain identity.",
+        "UniProt does not expand 'IAB' for region 329-342; read as importin-alpha-binding (inferred, not stated in the entry), so treat that label as the weakest annotation in this record.",
+        "Ran-GTP binding (334-419) overlaps HEAT 8-10 and the RPL23A region (286-462) overlaps HEAT 7-11, computed here from the UniProt repeat coordinates (inferred, not an annotation), so the Ran interface and the solenoid fold are not separable targets.",
+        "UniProt annotates no catalytic site, metal site or zinc finger; KPNB1 is a binding protein, so lethality should be expected from fold disruption or lost Ran/cargo contacts, not from losing chemistry."
+      ]
+    },
+    "SF3B1": {
+      "uniprot": "O75533",
+      "isoform_used": "O75533-1",
+      "length_in_numbering_used": 1304,
+      "numbering_note": "Canonical O75533-1, 1304 aa, sequence version 3; all coordinates are UniProt feature-table positions with no shift. This frame is also the one the clinical literature uses (K700 is canonical residue 700). Isoform O75533-2 is a short N-terminal fragment (VAR_SEQ 140-144 altered, 145-1304 missing), so canonical is the only sensible frame.",
+      "domains": [
+        {"name": "Disordered (N-terminal)", "start": 100, "end": 360, "what_it_does": "Largely unstructured N-terminus; MobiDB-lite calls 100-119, 124-148 and 173-360 disordered"},
+        {"name": "U2AF homology region", "start": 190, "end": 342, "what_it_does": "Mediates interaction with RBM39/CAPERalpha; experimentally mapped, sits inside the disordered stretch"},
+        {"name": "PPP1R8-interaction region", "start": 223, "end": 491, "what_it_does": "Binds PPP1R8/NIPP1; broad, experimentally mapped interaction surface"},
+        {"name": "SF3B6/p14-interaction", "start": 529, "end": 568, "what_it_does": "Interaction with SF3B14; coincides with HEAT repeat 1, the start of the solenoid"},
+        {"name": "HEAT repeats 1-11", "start": 529, "end": 1201, "what_it_does": "11 UniProt-annotated HEAT repeats forming the superhelical arch that holds the branch-point duplex"},
+        {"name": "PHF5A contact A", "start": 547, "end": 550, "what_it_does": "Four residues contacting PHF5A, from the SF3b core crystal structure"},
+        {"name": "PHF5A contact B", "start": 1156, "end": 1157, "what_it_does": "Two residues contacting PHF5A, from the SF3b core crystal structure"},
+        {"name": "SF3B3/SF3B5-interaction (C-terminal)", "start": 1248, "end": 1304, "what_it_does": "C-terminal tail that clamps SF3B3 and SF3B5; holds the SF3b complex together"}
+      ],
+      "essentiality": "Core essential: SF3B1 is in the Hart-lab BAGEL CEGv2 684-gene core-essential set (CEGv2.txt, fetched), consistent with SF3b being required for pre-mRNA splicing. UniProt O75533 carries no human disease comment despite the cancer hotspots below.",
+      "notes": [
+        "Recurrent MDS hotspot codons are K700, R625, H662 and K666 (Kanagal-Shamanna et al., Cancer 2021, doi:10.1002/cncr.33745), named here as hotspots only. Mapped onto the UniProt repeat coordinates they fall in HEAT 3 (R625), HEAT 4 (H662, K666) and HEAT 5 (K700); that mapping is arithmetic done here, not a UniProt annotation.",
+        "The SF3b core crystal structure shows the HEAT superhelix forming a composite RNA-binding platform with p14/SF3B6 and U2AF65, with the cancer-mutated residues contributing to the superhelix surface near that platform (Cretu et al., Mol Cell 2016, doi:10.1016/j.molcel.2016.08.036). The same paper is UniProt's evidence for the PHF5A and SF3B3/SF3B5 contacts above.",
+        "UniProt annotates only 11 HEAT repeats, with gaps at 719-762, 802-842, 882-1009 and 1091-1121, while the crystal structure describes a continuous superhelix; those gaps are most likely further non-canonical repeats rather than flexible linkers (inferred, and the two sources disagree in granularity here).",
+        "The hotspot codons are the opposite of the lethality case: they are recurrent viable cancer alleles that shift branch-point selection, so an agent should not read 'known mutated residue' as 'tolerated' or as 'lethal' without separating the two."
+      ]
+    }
+  }
+}

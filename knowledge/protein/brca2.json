@@ -1,0 +1,2008 @@
+{
+ "schema": "protein_prior/1.0",
+ "gene": "BRCA2",
+ "uniprot": "P51587",
+ "isoform": "P51587-1 (canonical, UniProt sequence version 4, CRC64 98A48F16848D2644)",
+ "length": 3418,
+ "numbering": "1-based on the canonical isoform above",
+ "built": "2026-12-01",
+ "anti_leakage_statement": "This file encodes prior structural and biochemical knowledge only. It contains no measured variant effect of any kind: no base-editor, saturation-genome-editing, deep-mutational-scanning or other multiplexed assay score, no variant pathogenicity classification, and no precomputed per-variant predictor output. Hanna et al. 2021 (Cell 184:1064-1080, PMID 33606977) was never opened. UniProt's Natural variant feature section was deliberately excluded because it is a disease-variant list. See README.md.",
+ "sources": {
+  "uniprot": "UniProt Consortium. UniProtKB P51587 (BRCA2_HUMAN), canonical isoform P51587-1, sequence version 4, 3418 aa, CRC64 98A48F16848D2644. https://rest.uniprot.org/uniprotkb/P51587.json (fetched 2026-12-01).",
+  "interpro": "Blum M et al. (2025) InterPro. Matches computed on P51587 via https://www.ebi.ac.uk/interpro/api/entry/all/protein/uniprot/P51587/ (fetched 2026-12-01). Includes Pfam, PROSITE, SMART, CDD, CATH-Gene3D and SUPERFAMILY member-database assignments.",
+  "yang2002": "Yang H, Jeffrey PD, Miller J, Kinnucan E, Sun Y, Thoma NH, Zheng N, Chen PL, Lee WH, Pavletich NP (2002) BRCA2 function in DNA binding and recombination from a BRCA2-DSS1-ssDNA structure. Science 297:1837-1848. doi:10.1126/science.297.5588.1837. PMID:12228710. PDB 1MIU (mouse Brca2 2378-3115 + human DSS1, 3.10 A), 1MJE (mouse, Tower-truncated, + oligo(dT), 3.50 A), 1IYJ (rat Brca2).",
+  "oliver2009": "Oliver AW, Swift S, Lord CJ, Ashworth A, Pearl LH (2009) Structural basis for recruitment of BRCA2 by PALB2. EMBO Reports 10:990-996. doi:10.1038/embor.2009.126. PMID:19609323. PDB 3EU7.",
+  "pellegrini2002": "Pellegrini L, Yu DS, Lo T, Anand S, Lee M, Blundell TL, Venkitaraman AR (2002) Insights into DNA recombination from the structure of a RAD51-BRCA2 complex. Nature 420:287-293. doi:10.1038/nature01230. PMID:12442171. PDB 1N0W (BRC4 repeat 1517-1551 bound to RAD51).",
+  "rajendra2010": "Rajendra E, Venkitaraman AR (2010) Two modules in the BRC repeats of BRCA2 mediate structural and functional interactions with the RAD51 recombinase. Nucleic Acids Res 38:82-96. doi:10.1093/nar/gkp873. PMID:19875419.",
+  "lindenburg2021": "Lindenburg LH, Pantelejevs T, Gielen F, Zuazua-Villar P, Butz M, Rees E, Kaminski CF, Downs JA, Hyvonen M, Hollfelder F (2021) Improved RAD51 binders through motif shuffling based on the modularity of BRC repeats. PNAS 118:e2017708118. doi:10.1073/pnas.2017708118. PMID:34772801.",
+  "appleby2023": "Appleby R, Joudeh L, Cobbett K, Pellegrini L (2023) Structural basis for stabilisation of the RAD51 nucleoprotein filament by BRCA2. Nat Commun 14:7003. doi:10.1038/s41467-023-42830-1. PMID:37919288. PDB 8PBC, 8PBD.",
+  "miron2024": "Miron S, Legrand P, Dupaigne P, et al. (2024) Structural basis for the interaction between BRCA2 and the meiotic recombinase DMC1. Nucleic Acids Res 52:7337. doi:10.1093/nar/gkae452. PMID:38828772. PDB 8QQE.",
+  "dunce2024": "Dunce JM, Davies OR (2024) Molecular basis of BRCA2 PhePP motif binding to DMC1. Nat Commun 15:8292. doi:10.1038/s41467-024-52699-3. PMID:39333100. PDB 8R2G.",
+  "ghouil2021": "Ghouil R, Miron S, Koornneef L, et al. (2021) BRCA2 binding through a cryptic repeated motif to HSF2BP oligomers does not impact meiotic recombination. Nat Commun 12:4605. doi:10.1038/s41467-021-24871-6. PMID:34326328. PDB 7BDX.",
+  "pendlebury2021": "Pendlebury DF, Zhang X, Sankar S, et al. (2021) Structure of a MEILB2-BRCA2 complex. Nat Struct Mol Biol 28:671. doi:10.1038/s41594-021-00635-0. PMID:34373645. PDB 7LDG.",
+  "jeyasekharan2013": "Jeyasekharan AD, Liu Y, Hattori H, et al. (2013) A cancer-cell-specific mechanism for the role of BRCA2 in nuclear localization. Nat Struct Mol Biol 20:1191-1198. doi:10.1038/nsmb.2666. PMID:24013206.",
+  "spain1999": "Spain BH, Larson CJ, Shihabuddin LS, Gage FH, Verma IM (1999) Truncated BRCA2 is cytoplasmic: implications for cancer-linked mutations. PNAS 96:13920-13925. doi:10.1073/pnas.96.24.13920. PMID:10570174.",
+  "ehlen2020": "Ehlen A, Martin C, Miron S, et al. (2020) Proper chromosome alignment depends on BRCA2 phosphorylation by PLK1. Nat Commun 11:1819. doi:10.1038/s41467-020-15689-8. PDB 6GY2.",
+  "mobidb": "Piovesan D, Del Conte A, Clementel D, et al. (2023) MobiDB: 10 years of intrinsically disordered proteins. Nucleic Acids Res 51:D438-D444. doi:10.1093/nar/gkac1065. Consensus for P51587 fetched from https://mobidb.org/api/download?acc=P51587 (2026-12-01).",
+  "disprot": "Aspromonte MC et al. (2024) DisProt in 2024. Nucleic Acids Res 52:D434-D441. doi:10.1093/nar/gkad928. Curated disorder for P51587 as served by MobiDB (fetched 2026-12-01).",
+  "computed_align": "Computed in this work: global Needleman-Wunsch alignment (BLOSUM62, affine gap -11/-1) of mouse Brca2 (UniProt P97929, 3329 aa) against human P51587 over mouse 2250-3329 vs human 2300-3418; 1074 aligned pairs, 68.8% identity over the window and 77.9% over the structurally observed DBD. Mouse-to-human offset is NOT constant (+79 to +82 across the DBD), so arithmetic conversion with a single offset is wrong. Independently reproduced by a second agent in this run using a separate alignment of the observed 1MIU/1MJE chain-A sequences; the two alignments agree at every boundary and at every contact residue reported here.",
+  "computed_contacts": "Computed in this work from the deposited coordinates of PDB 1MIU and 1MJE (Yang et al. 2002): all mouse Brca2 heavy atoms within 4.0 A of the ssDNA (1MJE chain C, oligo-dT) or of DSS1 (chain B), then transferred to human numbering through the alignment above. Contacts are our geometric computation, not a transcription of the paper's own residue list.",
+  "computed_rsa": "Computed in this work: Shrake-Rupley solvent-accessible surface area (1.4 A probe, 256 sphere points) on PDB 1MIU chain A, expressed as relative solvent accessibility against the theoretical maxima of Tien MZ, Meyer AG, Sydykova DK, Spielman SJ, Wilke CO (2013) Maximum allowed solvent accessibilities of residues in proteins. PLoS ONE 8:e80635. doi:10.1371/journal.pone.0080635. Only positions whose residue identity is the same in mouse and human are transferred.",
+  "tien2013": "Tien MZ, Meyer AG, Sydykova DK, Spielman SJ, Wilke CO (2013) Maximum allowed solvent accessibilities of residues in proteins. PLoS ONE 8:e80635. doi:10.1371/journal.pone.0080635."
+ },
+ "domains": [
+  {
+   "name": "PALB2-binding motif",
+   "start": 21,
+   "end": 39,
+   "fold": "disorder_to_order",
+   "function": "N-terminal motif that folds into a short alpha-helix on binding and docks into a non-canonical site on the PALB2 WD40 beta-propeller. This is how BRCA2 is recruited to damage sites; the interaction is required for homologous recombination.",
+   "partner": "PALB2",
+   "tolerance": "low",
+   "why": "A 19-residue module whose entire function is one small hydrophobic interface built from three helix-projecting anchors (W31, F32, L35). There is no fold to buffer a substitution and no redundancy, so loss of an anchor abolishes recruitment. Interface buries about 1100 A2; Kd about 0.66 uM.",
+   "citation": "oliver2009",
+   "evidence": "X-ray 3EU7, residues 21-39 (26-36 ordered)"
+  },
+  {
+   "name": "PLK1-binding phosphopeptide region",
+   "start": 194,
+   "end": 210,
+   "fold": "disorder_to_order",
+   "function": "Extended phosphopeptide that binds the PLK1 Polo-box domain; phosphosite T207. Couples BRCA2 to mitotic chromosome alignment.",
+   "partner": "PLK1",
+   "tolerance": "medium",
+   "why": "A short linear motif, structured only when bound. Substitutions here alter a mitotic regulatory input rather than destroying a fold, so the expected effect on cell viability is milder than for the DBD or the RAD51-binding modules.",
+   "citation": "ehlen2020",
+   "evidence": "X-ray 6GY2, residues 194-210 (199-210 ordered)"
+  },
+  {
+   "name": "BRC repeat 1",
+   "start": 1002,
+   "end": 1036,
+   "fold": "disorder_to_order",
+   "function": "One of eight 35-residue RAD51-binding repeats. Each carries two autonomous modules: an FxxA module (FRTA at 1009-1012) presented on a beta-hairpin, which docks into the RAD51 ATPase-domain pocket and molecularly mimics RAD51's own 86-FTTA-89 self-oligomerisation motif, and an LFDE module (FFKD at 1030-1033) on a C-terminal alpha-helix, which binds a separate distal pocket and supplies most of the affinity.",
+   "partner": "RAD51",
+   "tolerance": "low",
+   "why": "High-affinity group BRC1-4 (median Kd 198 nM; BRC4 itself 38 nM). Both modules are required: disrupting either one alone abolishes RAD51 binding, so the repeat has no internal redundancy. The repeat is unstructured when free, so damage comes from losing an interface anchor, not from unfolding.",
+   "citation": "rajendra2010",
+   "evidence": "repeat boundaries from InterPro IPR002093 / PROSITE PS50138; module register and affinity grouping from Rajendra 2010 and Lindenburg 2021"
+  },
+  {
+   "name": "BRC repeat 2",
+   "start": 1212,
+   "end": 1246,
+   "fold": "disorder_to_order",
+   "function": "One of eight 35-residue RAD51-binding repeats. Each carries two autonomous modules: an FxxA module (FYSA at 1219-1222) presented on a beta-hairpin, which docks into the RAD51 ATPase-domain pocket and molecularly mimics RAD51's own 86-FTTA-89 self-oligomerisation motif, and an LFDE module (LFSD at 1240-1243) on a C-terminal alpha-helix, which binds a separate distal pocket and supplies most of the affinity.",
+   "partner": "RAD51",
+   "tolerance": "low",
+   "why": "High-affinity group BRC1-4 (median Kd 198 nM; BRC4 itself 38 nM). Both modules are required: disrupting either one alone abolishes RAD51 binding, so the repeat has no internal redundancy. The repeat is unstructured when free, so damage comes from losing an interface anchor, not from unfolding.",
+   "citation": "rajendra2010",
+   "evidence": "repeat boundaries from InterPro IPR002093 / PROSITE PS50138; module register and affinity grouping from Rajendra 2010 and Lindenburg 2021"
+  },
+  {
+   "name": "BRC repeat 3",
+   "start": 1421,
+   "end": 1455,
+   "fold": "disorder_to_order",
+   "function": "One of eight 35-residue RAD51-binding repeats. Each carries two autonomous modules: an FxxA module (FQTA at 1428-1431) presented on a beta-hairpin, which docks into the RAD51 ATPase-domain pocket and molecularly mimics RAD51's own 86-FTTA-89 self-oligomerisation motif, and an LFDE module (FFDQ at 1449-1452) on a C-terminal alpha-helix, which binds a separate distal pocket and supplies most of the affinity.",
+   "partner": "RAD51",
+   "tolerance": "low",
+   "why": "High-affinity group BRC1-4 (median Kd 198 nM; BRC4 itself 38 nM). Both modules are required: disrupting either one alone abolishes RAD51 binding, so the repeat has no internal redundancy. The repeat is unstructured when free, so damage comes from losing an interface anchor, not from unfolding.",
+   "citation": "rajendra2010",
+   "evidence": "repeat boundaries from InterPro IPR002093 / PROSITE PS50138; module register and affinity grouping from Rajendra 2010 and Lindenburg 2021"
+  },
+  {
+   "name": "BRC repeat 4",
+   "start": 1517,
+   "end": 1551,
+   "fold": "disorder_to_order",
+   "function": "One of eight 35-residue RAD51-binding repeats. Each carries two autonomous modules: an FxxA module (FHTA at 1524-1527) presented on a beta-hairpin, which docks into the RAD51 ATPase-domain pocket and molecularly mimics RAD51's own 86-FTTA-89 self-oligomerisation motif, and an LFDE module (LFDE at 1545-1548) on a C-terminal alpha-helix, which binds a separate distal pocket and supplies most of the affinity.",
+   "partner": "RAD51",
+   "tolerance": "low",
+   "why": "High-affinity group BRC1-4 (median Kd 198 nM; BRC4 itself 38 nM). Both modules are required: disrupting either one alone abolishes RAD51 binding, so the repeat has no internal redundancy. The repeat is unstructured when free, so damage comes from losing an interface anchor, not from unfolding.",
+   "citation": "pellegrini2002",
+   "evidence": "X-ray 1N0W (BRC4 1517-1551 bound to RAD51); repeat boundaries from InterPro IPR002093 / PROSITE PS50138"
+  },
+  {
+   "name": "BRC repeat 5",
+   "start": 1664,
+   "end": 1698,
+   "fold": "disorder_to_order",
+   "function": "One of eight 35-residue RAD51-binding repeats. Each carries two autonomous modules: an FxxA module (FYTS at 1671-1674) presented on a beta-hairpin, which docks into the RAD51 ATPase-domain pocket and molecularly mimics RAD51's own 86-FTTA-89 self-oligomerisation motif, and an LFDE module (WLRE at 1692-1695) on a C-terminal alpha-helix, which binds a separate distal pocket and supplies most of the affinity.",
+   "partner": "RAD51",
+   "tolerance": "medium",
+   "why": "Weak-affinity group BRC5-8 (median Kd 1394 nM), roughly sevenfold weaker than BRC1-4. With eight repeats present and the weak group contributing little measured affinity, loss of one weak repeat is partly buffered. BRC5 is weak for a known structural reason: the conserved Ala of FxxA is replaced by Ser (FYTS, S1674), and a hydrophilic side chain cannot fill RAD51's small Ala pocket.",
+   "citation": "rajendra2010",
+   "evidence": "repeat boundaries from InterPro IPR002093 / PROSITE PS50138; module register and affinity grouping from Rajendra 2010 and Lindenburg 2021"
+  },
+  {
+   "name": "BRC repeat 6",
+   "start": 1837,
+   "end": 1871,
+   "fold": "disorder_to_order",
+   "function": "One of eight 35-residue RAD51-binding repeats. Each carries two autonomous modules: an FxxA module (FRIA at 1844-1847) presented on a beta-hairpin, which docks into the RAD51 ATPase-domain pocket and molecularly mimics RAD51's own 86-FTTA-89 self-oligomerisation motif, and an LFDE module (IFTD at 1865-1868) on a C-terminal alpha-helix, which binds a separate distal pocket and supplies most of the affinity.",
+   "partner": "RAD51",
+   "tolerance": "medium",
+   "why": "Weak-affinity group BRC5-8 (median Kd 1394 nM), roughly sevenfold weaker than BRC1-4. With eight repeats present and the weak group contributing little measured affinity, loss of one weak repeat is partly buffered. BRC5 is weak for a known structural reason: the conserved Ala of FxxA is replaced by Ser (FYTS, S1674), and a hydrophilic side chain cannot fill RAD51's small Ala pocket.",
+   "citation": "rajendra2010",
+   "evidence": "repeat boundaries from InterPro IPR002093 / PROSITE PS50138; module register and affinity grouping from Rajendra 2010 and Lindenburg 2021"
+  },
+  {
+   "name": "BRC repeat 7",
+   "start": 1971,
+   "end": 2005,
+   "fold": "disorder_to_order",
+   "function": "One of eight 35-residue RAD51-binding repeats. Each carries two autonomous modules: an FxxA module (FSTA at 1978-1981) presented on a beta-hairpin, which docks into the RAD51 ATPase-domain pocket and molecularly mimics RAD51's own 86-FTTA-89 self-oligomerisation motif, and an LFDE module (VFSE at 1999-2002) on a C-terminal alpha-helix, which binds a separate distal pocket and supplies most of the affinity.",
+   "partner": "RAD51",
+   "tolerance": "medium",
+   "why": "Weak-affinity group BRC5-8 (median Kd 1394 nM), roughly sevenfold weaker than BRC1-4. With eight repeats present and the weak group contributing little measured affinity, loss of one weak repeat is partly buffered. BRC5 is weak for a known structural reason: the conserved Ala of FxxA is replaced by Ser (FYTS, S1674), and a hydrophilic side chain cannot fill RAD51's small Ala pocket.",
+   "citation": "rajendra2010",
+   "evidence": "repeat boundaries from InterPro IPR002093 / PROSITE PS50138; module register and affinity grouping from Rajendra 2010 and Lindenburg 2021"
+  },
+  {
+   "name": "BRC repeat 8",
+   "start": 2051,
+   "end": 2085,
+   "fold": "disorder_to_order",
+   "function": "One of eight 35-residue RAD51-binding repeats. Each carries two autonomous modules: an FxxA module (FSTA at 2058-2061) presented on a beta-hairpin, which docks into the RAD51 ATPase-domain pocket and molecularly mimics RAD51's own 86-FTTA-89 self-oligomerisation motif, and an LFDE module (VLEE at 2079-2082) on a C-terminal alpha-helix, which binds a separate distal pocket and supplies most of the affinity.",
+   "partner": "RAD51",
+   "tolerance": "medium",
+   "why": "Weak-affinity group BRC5-8 (median Kd 1394 nM), roughly sevenfold weaker than BRC1-4. With eight repeats present and the weak group contributing little measured affinity, loss of one weak repeat is partly buffered. BRC5 is weak for a known structural reason: the conserved Ala of FxxA is replaced by Ser (FYTS, S1674), and a hydrophilic side chain cannot fill RAD51's small Ala pocket.",
+   "citation": "rajendra2010",
+   "evidence": "repeat boundaries from InterPro IPR002093 / PROSITE PS50138; module register and affinity grouping from Rajendra 2010 and Lindenburg 2021"
+  },
+  {
+   "name": "HSF2BP-binding repeat 1",
+   "start": 2293,
+   "end": 2311,
+   "fold": "disorder_to_order",
+   "function": "First copy of a cryptic repeated 23-residue motif that binds the armadillo domain of HSF2BP (MEILB2). The two copies bind equivalent surfaces on separate HSF2BP subunits, giving a 4:2 HSF2BP:BRCA2 assembly.",
+   "partner": "HSF2BP / MEILB2",
+   "tolerance": "medium",
+   "why": "A short binding motif, disordered when free (DisProt-curated). The interaction is the tightest measured for BRCA2 (nanomolar) but it is meiosis-associated, and the motif is duplicated, so one copy partly backs up the other.",
+   "citation": "ghouil2021",
+   "evidence": "X-ray 7BDX and 7LDG; Pendlebury 2021 independently resolves 2293-2311 and 2316-2334"
+  },
+  {
+   "name": "HSF2BP-binding repeat 2",
+   "start": 2316,
+   "end": 2334,
+   "fold": "disorder_to_order",
+   "function": "Second copy of the 23-residue HSF2BP-binding motif, exactly 23 residues downstream of the first.",
+   "partner": "HSF2BP / MEILB2",
+   "tolerance": "medium",
+   "why": "As repeat 1. Binds the smaller of the two interface surfaces.",
+   "citation": "pendlebury2021",
+   "evidence": "X-ray 7LDG, BRCA2 segment 2316-2334"
+  },
+  {
+   "name": "PhePP motif (exon 14), DMC1-binding",
+   "start": 2398,
+   "end": 2417,
+   "fold": "disorder_to_order",
+   "function": "Short extended peptide that binds the meiotic recombinase DMC1 selectively over RAD51, docking into a shallow groove on the outer surface of the DMC1 octamer and stabilising DMC1 nucleoprotein filaments. Core interaction site 2406-FVPPFK-2411.",
+   "partner": "DMC1",
+   "tolerance": "medium",
+   "why": "A compact interface of about 500 A2, roughly half the size of the BRC4-RAD51 interface, built around F2406 and the P2408-P2409 pair. Losing an anchor abolishes DMC1 binding, but DMC1 is meiosis-specific, so the consequence in a somatic viability setting is expected to be milder than for the RAD51-binding modules or the DBD.",
+   "citation": "miron2024",
+   "evidence": "X-ray 8QQE (2398-2417) and 8R2G; both papers state human numbering explicitly"
+  },
+  {
+   "name": "DBD alpha-helical domain",
+   "start": 2479,
+   "end": 2668,
+   "fold": "structured",
+   "function": "All-helical domain forming the major part of the extensive interface with the obligate partner DSS1/SEM1. With OB1 it clamps DSS1, which is required for BRCA2 stability and for masking the nuclear export signal buried in OB1.",
+   "partner": "DSS1 / SEM1",
+   "tolerance": "low",
+   "why": "A folded globular domain with a deep hydrophobic core (28 deeply buried conserved residues computed here) that simultaneously builds a large obligate-partner interface. Substitutions can destroy the fold, the DSS1 interface, or both. No human structure exists; boundaries and burial are transferred from the mouse orthologue.",
+   "citation": "yang2002",
+   "evidence": "X-ray 1MIU/1IYJ (mouse/rat); human boundary from SUPERFAMILY SSF81872 on P51587 = 2479-2668"
+  },
+  {
+   "name": "DBD OB1",
+   "start": 2669,
+   "end": 2801,
+   "fold": "structured",
+   "function": "First oligonucleotide/oligosaccharide-binding fold. Does NOT bind ssDNA; instead it completes the DSS1 interface. It also contains the leucine-rich nuclear export signal (2682-2698), which DSS1 binding occludes.",
+   "partner": "DSS1 / SEM1",
+   "tolerance": "low",
+   "why": "A folded OB barrel carrying the DSS1 interface hot spot (R2787 contacts six DSS1 residues; W2788 contacts four). A substitution that releases DSS1 both destabilises BRCA2 and unmasks the export signal, mislocalising the protein to the cytoplasm.",
+   "citation": "yang2002",
+   "evidence": "X-ray 1MIU (mouse); human boundary from SUPERFAMILY SSF50249 on P51587 = 2669-2801"
+  },
+  {
+   "name": "DBD OB2, segment a",
+   "start": 2802,
+   "end": 2830,
+   "fold": "structured",
+   "function": "N-terminal part of the second OB fold, which is split in sequence by the inserted Tower domain. OB2 binds single-stranded DNA.",
+   "partner": "single-stranded DNA",
+   "tolerance": "low",
+   "why": "Part of a folded OB barrel; contains buried core positions. Treated as a separate range only because the Tower is inserted between the two halves of OB2 in sequence; in three dimensions the two segments form one barrel.",
+   "citation": "yang2002",
+   "evidence": "X-ray 1MIU (mouse); SUPERFAMILY SSF50249 on P51587 = 2802-2831"
+  },
+  {
+   "name": "Tower domain",
+   "start": 2831,
+   "end": 2967,
+   "fold": "structured",
+   "function": "A roughly 137-residue all-helical domain inserted into OB2: a long pair of antiparallel stem helices (human 2845-2858 and 2860-2871 ascending, 2933-2956 descending) topped by a three-helix bundle whose helix-turn-helix tip (human about 2891-2910) binds double-stranded DNA. The Tower lets the DBD engage a single-strand / double-strand junction.",
+   "partner": "double-stranded DNA",
+   "tolerance": "low",
+   "why": "A folded helical domain that projects a specific dsDNA-binding helix-turn-helix. Helix boundaries here were computed from the depositors' own helix records in 1MIU and mapped to human; the HTH tip is the functional business end.",
+   "citation": "yang2002",
+   "evidence": "X-ray 1MIU (mouse, contains the Tower). Extent from SUPERFAMILY SSF81878 on P51587 = 2831-2967, SCOP 81879 on 1MIU and CATH 6.10.70.10, which agree on about 137 residues. Pfam PF09121 / SMART SM01341 / InterPro IPR015205 give only 2831-2872; see notes/tower_extent_disagreement."
+  },
+  {
+   "name": "DBD OB2, segment b",
+   "start": 2968,
+   "end": 3051,
+   "fold": "structured",
+   "function": "C-terminal part of the second OB fold, resuming after the Tower insertion. Carries most of the OB2 single-stranded DNA contacts, including the aromatic stacking residue W2990.",
+   "partner": "single-stranded DNA",
+   "tolerance": "low",
+   "why": "Folded OB barrel with both a hydrophobic core and a DNA-binding surface.",
+   "citation": "yang2002",
+   "evidence": "X-ray 1MIU/1MJE (mouse); SUPERFAMILY SSF50249 on P51587 = 2968-3051"
+  },
+  {
+   "name": "DBD OB3",
+   "start": 3052,
+   "end": 3185,
+   "fold": "structured",
+   "function": "Third OB fold. Binds single-stranded DNA, contributing the aromatic stacking residues F3139 and F3143 and a basic patch.",
+   "partner": "single-stranded DNA",
+   "tolerance": "low",
+   "why": "Folded OB barrel with 20 deeply buried hydrophobic positions computed here plus a defined ssDNA surface.",
+   "citation": "yang2002",
+   "evidence": "X-ray 1MIU/1MJE (mouse); SUPERFAMILY SSF50249 = 3052-3184, InterPro IPR015188 / Pfam PF09104 = 3052-3185"
+  },
+  {
+   "name": "TR2 / C-terminal RAD51 filament-binding region",
+   "start": 3260,
+   "end": 3334,
+   "fold": "disorder_to_order",
+   "function": "Disordered C-terminal region that binds across the protomer interface of an assembled RAD51 filament, acting as a molecular brace that shields RAD51's self-association residues and protects the filament from disassembly. Core 3296-KAFQPPR-3302 plus a single-turn helix at 3292-PAAQ-3295. Phosphorylation of S3291 by CDK disrupts the interaction.",
+   "partner": "RAD51 filament",
+   "tolerance": "medium",
+   "why": "A short binding module rather than a fold, but it is the only element that stabilises assembled RAD51 filaments, and F3298 alone abolishes binding. This region is also BRCA2's second PhePP motif, the paralogue of the exon-14 DMC1 motif.",
+   "citation": "appleby2023",
+   "evidence": "cryo-EM 8PBC/8PBD, peptide 3260-3308 with 3289-3304 modelled; X-ray 8UVW; Pfam PF22687 / InterPro IPR055077 = 3260-3334"
+  }
+ ],
+ "regions": [
+  {
+   "start": 1,
+   "end": 20,
+   "name": "N-terminal segment",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "Immediately precedes the PALB2-binding motif. No structure in any species. The first 40 residues are annotated by UniProt as a PALB2-interaction region, so this segment may contribute peripheral contacts, which is why it is not called high-tolerance.",
+   "citation": "uniprot"
+  },
+  {
+   "start": 40,
+   "end": 193,
+   "name": "disordered N-terminal region",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "No experimental structure in any species. MobiDB-lite calls 37-68 disordered and MobiDB records 38-198 as never observed in any structure. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 211,
+   "end": 1001,
+   "name": "disordered central region (N-terminal to the BRC repeats)",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Includes DisProt's only experimentally curated disordered region of BRCA2, residues 48-284, which extends into this range, and a long stretch with no structural coverage. UniProt annotates 639-1000 as an NPM1-interaction region, but no structure defines it. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "disprot"
+  },
+  {
+   "start": 2086,
+   "end": 2270,
+   "name": "disordered spacer after BRC8",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "No experimental structure; no assigned motif. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 2271,
+   "end": 2292,
+   "name": "pre-HSF2BP segment",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Within UniProt's 2270-2337 HSF2BP-interaction region but outside both 23-residue binding repeats. Note that the peptide 2276-PLILVGE-2282 seen in PDB 7LDG is a crystal lattice contact only: the authors show that deleting it still gives the 4:2 complex, so it must not be treated as an interface.",
+   "citation": "pendlebury2021"
+  },
+  {
+   "start": 2312,
+   "end": 2315,
+   "name": "HSF2BP inter-repeat linker",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Four residues separating the two 23-residue HSF2BP-binding repeats. Not part of either interface.",
+   "citation": "ghouil2021"
+  },
+  {
+   "start": 2335,
+   "end": 2397,
+   "name": "disordered spacer before the exon-14 PhePP motif",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "No experimental structure; no assigned motif. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 2418,
+   "end": 2478,
+   "name": "disordered linker into the DNA-binding domain",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Between the exon-14 PhePP motif and the start of the folded helical domain. Not observed in 1MIU/1MJE (whose first modelled residue is mouse 2399, mapping to human 2478). Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "computed_align"
+  },
+  {
+   "start": 3186,
+   "end": 3259,
+   "name": "disordered linker between OB3 and TR2",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "No experimental structure. MobiDB records 2415-3288 as never observed in any experimental structure, which covers this range. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 3335,
+   "end": 3418,
+   "name": "disordered C-terminal tail",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "No experimental structure. Contains nuclear localisation signal 2 at 3381-3385 (RLKRR); MobiDB-lite calls 3393-3418 disordered. Outside the NLS, generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "spain1999"
+  },
+  {
+   "start": 1037,
+   "end": 1211,
+   "name": "spacer between BRC repeat 1 and 2",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Inter-repeat spacer. The BRC repeats are short autonomous modules separated by long spacers with no experimental structure in any species. Note honestly that the usual claim that these spacers are intrinsically disordered rests on absence of structure plus disorder predictors that disagree sharply (MobiDB-lite assigns almost no disorder inside exon 11, while DisHL calls 40% of BRCA2 disordered); we found no primary experimental study of inter-repeat linker disorder. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 1247,
+   "end": 1420,
+   "name": "spacer between BRC repeat 2 and 3",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Inter-repeat spacer. The BRC repeats are short autonomous modules separated by long spacers with no experimental structure in any species. Note honestly that the usual claim that these spacers are intrinsically disordered rests on absence of structure plus disorder predictors that disagree sharply (MobiDB-lite assigns almost no disorder inside exon 11, while DisHL calls 40% of BRCA2 disordered); we found no primary experimental study of inter-repeat linker disorder. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 1456,
+   "end": 1516,
+   "name": "spacer between BRC repeat 3 and 4",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Inter-repeat spacer. The BRC repeats are short autonomous modules separated by long spacers with no experimental structure in any species. Note honestly that the usual claim that these spacers are intrinsically disordered rests on absence of structure plus disorder predictors that disagree sharply (MobiDB-lite assigns almost no disorder inside exon 11, while DisHL calls 40% of BRCA2 disordered); we found no primary experimental study of inter-repeat linker disorder. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 1552,
+   "end": 1663,
+   "name": "spacer between BRC repeat 4 and 5",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Inter-repeat spacer. The BRC repeats are short autonomous modules separated by long spacers with no experimental structure in any species. Note honestly that the usual claim that these spacers are intrinsically disordered rests on absence of structure plus disorder predictors that disagree sharply (MobiDB-lite assigns almost no disorder inside exon 11, while DisHL calls 40% of BRCA2 disordered); we found no primary experimental study of inter-repeat linker disorder. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 1699,
+   "end": 1836,
+   "name": "spacer between BRC repeat 5 and 6",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Inter-repeat spacer. The BRC repeats are short autonomous modules separated by long spacers with no experimental structure in any species. Note honestly that the usual claim that these spacers are intrinsically disordered rests on absence of structure plus disorder predictors that disagree sharply (MobiDB-lite assigns almost no disorder inside exon 11, while DisHL calls 40% of BRCA2 disordered); we found no primary experimental study of inter-repeat linker disorder. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 1872,
+   "end": 1970,
+   "name": "spacer between BRC repeat 6 and 7",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Inter-repeat spacer. The BRC repeats are short autonomous modules separated by long spacers with no experimental structure in any species. Note honestly that the usual claim that these spacers are intrinsically disordered rests on absence of structure plus disorder predictors that disagree sharply (MobiDB-lite assigns almost no disorder inside exon 11, while DisHL calls 40% of BRCA2 disordered); we found no primary experimental study of inter-repeat linker disorder. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  },
+  {
+   "start": 2006,
+   "end": 2050,
+   "name": "spacer between BRC repeat 7 and 8",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Inter-repeat spacer. The BRC repeats are short autonomous modules separated by long spacers with no experimental structure in any species. Note honestly that the usual claim that these spacers are intrinsically disordered rests on absence of structure plus disorder predictors that disagree sharply (MobiDB-lite assigns almost no disorder inside exon 11, while DisHL calls 40% of BRCA2 disordered); we found no primary experimental study of inter-repeat linker disorder. Generic prior, not specific to this gene: substitutions in long intrinsically disordered or structurally uncharacterised regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "mobidb"
+  }
+ ],
+ "critical_residues": [
+  {
+   "position": 31,
+   "wt": "W",
+   "role": "PALB2 interface anchor",
+   "severity": "high",
+   "why": "The single core anchor: projects from the short helix deep into the PALB2 hydrophobic pocket, and its indole nitrogen makes a water-bridged hydrogen bond to PALB2 Ser1065. A W31C peptide fails to co-precipitate PALB2 in vitro.",
+   "citation": "oliver2009",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 32,
+   "wt": "F",
+   "role": "PALB2 interface anchor",
+   "severity": "high",
+   "why": "Core anchor; packs against PALB2 Ala1025 at the bottom of the pocket.",
+   "citation": "oliver2009",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 35,
+   "wt": "L",
+   "role": "PALB2 interface anchor",
+   "severity": "high",
+   "why": "Third helix-projecting anchor of the three-residue hydrophobic core of the interface.",
+   "citation": "oliver2009",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 27,
+   "wt": "I",
+   "role": "PALB2 interface anchor",
+   "severity": "moderate",
+   "why": "Hydrophobic contact N-terminal to the helix, packing against PALB2 Met1067/Gly1068/Leu1069.",
+   "citation": "oliver2009",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 29,
+   "wt": "L",
+   "role": "PALB2 interface anchor",
+   "severity": "moderate",
+   "why": "Second residue of the N-terminal hydrophobic patch.",
+   "citation": "oliver2009",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1524,
+   "wt": "F",
+   "role": "BRC4 RAD51-binding module",
+   "severity": "high",
+   "why": "The most buried residue of the BRC4-RAD51 interface, contributing 16.3% of the total buried area. Inserts into the deep conserved hydrophobic pocket of the RAD51 ATPase domain. F1524E abolishes competition for RAD51; the conservative F1524W is tolerated because the pocket accommodates indole.",
+   "citation": "pellegrini2002",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1525,
+   "wt": "H",
+   "role": "BRC4 RAD51-binding module",
+   "severity": "moderate",
+   "why": "Second residue of the 1524-FHTA-1527 FxxA module carried on the BRC4 beta-hairpin.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1526,
+   "wt": "T",
+   "role": "BRC4 RAD51-binding module",
+   "severity": "moderate",
+   "why": "Third residue of FxxA; hydrogen bonds to RAD51 D187 in the acidic patch.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1527,
+   "wt": "A",
+   "role": "BRC4 RAD51-binding module",
+   "severity": "high",
+   "why": "The conserved Ala of FxxA. It fills a small hydrophobic pocket on RAD51 that cannot accept a larger or polar side chain; the natural substitution of this Ala by Ser in BRC5 (FYTS) is the structural reason BRC5 binds RAD51 weakly.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1545,
+   "wt": "L",
+   "role": "BRC4 RAD51-binding module",
+   "severity": "moderate",
+   "why": "First residue of the 1545-LFDE-1548 module on the BRC4 C-terminal alpha-helix.",
+   "citation": "rajendra2010",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 1546,
+   "wt": "F",
+   "role": "BRC4 RAD51-binding module",
+   "severity": "high",
+   "why": "Second hotspot of the interface, 11.4% of total buried area, occupying a hydrophobic pocket distant from the oligomerisation interface. F1546W is tolerated only when the FxxA module is intact.",
+   "citation": "pellegrini2002",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1547,
+   "wt": "D",
+   "role": "BRC4 RAD51-binding module",
+   "severity": "moderate",
+   "why": "Third residue of LFDE.",
+   "citation": "rajendra2010",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 1548,
+   "wt": "E",
+   "role": "BRC4 RAD51-binding module",
+   "severity": "moderate",
+   "why": "Forms a salt bridge to RAD51 R250. Combined L1545E/F1546E/E1548A abolishes RAD51 binding.",
+   "citation": "rajendra2010",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 1009,
+   "wt": "F",
+   "role": "BRC1 FxxA module, invariant position-1 Phe",
+   "severity": "high",
+   "why": "Position 1 of the FRTA FxxA module of BRC repeat 1. The position-1 Phe is conserved in all eight BRC repeats and is the residue that inserts into the deep RAD51 ATPase-domain pocket, by analogy with F1524 of BRC4. In the high-affinity group BRC1-4.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1219,
+   "wt": "F",
+   "role": "BRC2 FxxA module, invariant position-1 Phe",
+   "severity": "high",
+   "why": "Position 1 of the FYSA FxxA module of BRC repeat 2. The position-1 Phe is conserved in all eight BRC repeats and is the residue that inserts into the deep RAD51 ATPase-domain pocket, by analogy with F1524 of BRC4. In the high-affinity group BRC1-4.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1428,
+   "wt": "F",
+   "role": "BRC3 FxxA module, invariant position-1 Phe",
+   "severity": "high",
+   "why": "Position 1 of the FQTA FxxA module of BRC repeat 3. The position-1 Phe is conserved in all eight BRC repeats and is the residue that inserts into the deep RAD51 ATPase-domain pocket, by analogy with F1524 of BRC4. In the high-affinity group BRC1-4.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1671,
+   "wt": "F",
+   "role": "BRC5 FxxA module, invariant position-1 Phe",
+   "severity": "moderate",
+   "why": "Position 1 of the FYTS FxxA module of BRC repeat 5. The position-1 Phe is conserved in all eight BRC repeats and is the residue that inserts into the deep RAD51 ATPase-domain pocket, by analogy with F1524 of BRC4. In the weak-affinity group BRC5-8, so loss is partly buffered by the other repeats.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1844,
+   "wt": "F",
+   "role": "BRC6 FxxA module, invariant position-1 Phe",
+   "severity": "moderate",
+   "why": "Position 1 of the FRIA FxxA module of BRC repeat 6. The position-1 Phe is conserved in all eight BRC repeats and is the residue that inserts into the deep RAD51 ATPase-domain pocket, by analogy with F1524 of BRC4. In the weak-affinity group BRC5-8, so loss is partly buffered by the other repeats.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 1978,
+   "wt": "F",
+   "role": "BRC7 FxxA module, invariant position-1 Phe",
+   "severity": "moderate",
+   "why": "Position 1 of the FSTA FxxA module of BRC repeat 7. The position-1 Phe is conserved in all eight BRC repeats and is the residue that inserts into the deep RAD51 ATPase-domain pocket, by analogy with F1524 of BRC4. In the weak-affinity group BRC5-8, so loss is partly buffered by the other repeats.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2058,
+   "wt": "F",
+   "role": "BRC8 FxxA module, invariant position-1 Phe",
+   "severity": "moderate",
+   "why": "Position 1 of the FSTA FxxA module of BRC repeat 8. The position-1 Phe is conserved in all eight BRC repeats and is the residue that inserts into the deep RAD51 ATPase-domain pocket, by analogy with F1524 of BRC4. In the weak-affinity group BRC5-8, so loss is partly buffered by the other repeats.",
+   "citation": "rajendra2010",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2406,
+   "wt": "F",
+   "role": "DMC1 interface (exon-14 PhePP motif)",
+   "severity": "high",
+   "why": "The defining Phe of the exon-14 PhePP motif: over 80% buried, sitting in a hydrophobic groove on the outer surface of the DMC1 octamer near DMC1 G153/G154. This pocket is about 15 A away from the deep pocket used by BRC4's F1524, so the two motifs use non-overlapping sites. F2406A abolishes co-precipitation.",
+   "citation": "miron2024",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2408,
+   "wt": "P",
+   "role": "DMC1 interface (exon-14 PhePP motif)",
+   "severity": "moderate",
+   "why": "First of two consecutive prolines that impose the motif's unusual backbone conformation; over 30% buried.",
+   "citation": "miron2024",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2409,
+   "wt": "P",
+   "role": "DMC1 interface (exon-14 PhePP motif)",
+   "severity": "high",
+   "why": "Essentially fully buried and, with F2406, contributes the largest per-residue buried area of the interface (over 100 A2). P2409A abolishes co-precipitation. Proline here is a backbone-conformation requirement, not just a side-chain contact.",
+   "citation": "miron2024",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2410,
+   "wt": "F",
+   "role": "DMC1 interface (exon-14 PhePP motif)",
+   "severity": "low",
+   "why": "Strictly conserved yet alanine substitution has no measurable effect on DMC1 binding. The authors call its conservation the most puzzling property of the PhePP motif. Recorded with low severity precisely because conservation and measured requirement disagree here.",
+   "citation": "miron2024",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 2404,
+   "wt": "K",
+   "role": "DMC1 interface (exon-14 PhePP motif)",
+   "severity": "moderate",
+   "why": "Over 30% buried (more than 70 A2), near DMC1 E213 and the N-terminal domain of the adjacent protomer.",
+   "citation": "miron2024",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2411,
+   "wt": "K",
+   "role": "DMC1 interface (exon-14 PhePP motif)",
+   "severity": "moderate",
+   "why": "Conserved basic residue; the double K2411A/K2413A nearly abolishes binding while single K2411A is mild.",
+   "citation": "miron2024",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 2413,
+   "wt": "K",
+   "role": "DMC1 interface (exon-14 PhePP motif)",
+   "severity": "moderate",
+   "why": "Makes a cation-pi interaction with DMC1 F89 on the adjacent protomer, stabilising the filament. Single K2413A affects filament binding but not octamer pull-down.",
+   "citation": "miron2024",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2401,
+   "wt": "R",
+   "role": "DMC1 interface (exon-14 PhePP motif)",
+   "severity": "low",
+   "why": "Conserved basic residue flanking the FVPP core.",
+   "citation": "miron2024",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 3298,
+   "wt": "F",
+   "role": "RAD51 filament interface (TR2 / exon-27 PhePP motif)",
+   "severity": "high",
+   "why": "The dominant hydrophobic contact of the TR2-RAD51 interface. F3298A abolishes TR2 binding to the RAD51 filament completely, and the authors recommend it over S3291A as a clean separation-of-function reagent.",
+   "citation": "appleby2023",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 3300,
+   "wt": "P",
+   "role": "RAD51 filament interface (TR2 / exon-27 PhePP motif)",
+   "severity": "moderate",
+   "why": "Proline of the 3296-KAFQPPR-3302 core, setting the extended backbone conformation that lets TR2 lie in the RAD51 surface groove.",
+   "citation": "appleby2023",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 3301,
+   "wt": "P",
+   "role": "RAD51 filament interface (TR2 / exon-27 PhePP motif)",
+   "severity": "moderate",
+   "why": "Second hydrophobic contact of the core motif.",
+   "citation": "appleby2023",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 3291,
+   "wt": "S",
+   "role": "RAD51 filament interface (TR2 / exon-27 PhePP motif)",
+   "severity": "moderate",
+   "why": "The CDK1/CDK2 phosphosite. It becomes partially buried at the RAD51 interface and hydrogen bonds to RAD51 E91; phosphorylation breaks that bond and releases the filament. S3291A drastically reduces but does not abolish binding. A substitution here removes a regulatory switch rather than a fold, so the expected viability effect is moderate.",
+   "citation": "appleby2023",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 3296,
+   "wt": "K",
+   "role": "RAD51 filament interface (TR2 / exon-27 PhePP motif)",
+   "severity": "low",
+   "why": "Basic residue neutralised by RAD51's acidic patch (D184/D187); single K3296A gives only a modest decrease.",
+   "citation": "appleby2023",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 3299,
+   "wt": "Q",
+   "role": "RAD51 filament interface (TR2 / exon-27 PhePP motif)",
+   "severity": "low",
+   "why": "Polar residue at the interface; notably, Q3299A increases association rather than decreasing it.",
+   "citation": "appleby2023",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 3302,
+   "wt": "R",
+   "role": "RAD51 filament interface (TR2 / exon-27 PhePP motif)",
+   "severity": "low",
+   "why": "Basic residue at the acidic patch; single R3302A gives a modest decrease. Proposed, with F2410 of the exon-14 motif, as a specificity determinant distinguishing the RAD51-binding and DMC1-binding PhePP motifs.",
+   "citation": "appleby2023",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 3304,
+   "wt": "C",
+   "role": "RAD51 filament interface (TR2 / exon-27 PhePP motif)",
+   "severity": "low",
+   "why": "Spatially adjacent to RAD51 S181, validated by an engineered disulfide cross-link to RAD51 S181C.",
+   "citation": "appleby2023",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2294,
+   "wt": "D",
+   "role": "HSF2BP interface, 23-residue repeat 1",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP R200 on helix alpha5. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2295,
+   "wt": "R",
+   "role": "HSF2BP interface, 23-residue repeat 1",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP S281 on helix alpha10. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2303,
+   "wt": "S",
+   "role": "HSF2BP interface, 23-residue repeat 1",
+   "severity": "low",
+   "why": "Interface position contacting conserved interface position. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2304,
+   "wt": "L",
+   "role": "HSF2BP interface, 23-residue repeat 1",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP I242 on helix alpha7. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2309,
+   "wt": "S",
+   "role": "HSF2BP interface, 23-residue repeat 1",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP W132 on helix alpha1. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2311,
+   "wt": "P",
+   "role": "HSF2BP interface, 23-residue repeat 1",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP W132 on helix alpha1. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2317,
+   "wt": "D",
+   "role": "HSF2BP interface, 23-residue repeat 2",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP R200 on helix alpha5. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2318,
+   "wt": "R",
+   "role": "HSF2BP interface, 23-residue repeat 2",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP S281 on helix alpha10. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2326,
+   "wt": "S",
+   "role": "HSF2BP interface, 23-residue repeat 2",
+   "severity": "low",
+   "why": "Interface position contacting conserved interface position. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2327,
+   "wt": "L",
+   "role": "HSF2BP interface, 23-residue repeat 2",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP I242 on helix alpha7. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2332,
+   "wt": "C",
+   "role": "HSF2BP interface, 23-residue repeat 2",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP W132 on helix alpha1. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2334,
+   "wt": "P",
+   "role": "HSF2BP interface, 23-residue repeat 2",
+   "severity": "low",
+   "why": "Interface position contacting HSF2BP W132 on helix alpha1. The motif is duplicated, so the two copies partly back each other up, and the partner is meiosis-associated, which is why severity is low for a somatic viability readout.",
+   "citation": "ghouil2021",
+   "evidence_type": "structural"
+  },
+  {
+   "position": 2839,
+   "wt": "Y",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "high",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (aromatic stacking on dT1-3). Aromatic stacking against a DNA base is the main ssDNA-recognition mechanism of an OB fold; losing the ring removes a direct base contact. Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2841,
+   "wt": "F",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "high",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (aromatic stacking on dT2-3). Aromatic stacking against a DNA base is the main ssDNA-recognition mechanism of an OB fold; losing the ring removes a direct base contact. Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2971,
+   "wt": "K",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT2-3). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2988,
+   "wt": "S",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT2). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2990,
+   "wt": "W",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "high",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (aromatic stacking on dT1-2). Aromatic stacking against a DNA base is the main ssDNA-recognition mechanism of an OB fold; losing the ring removes a direct base contact. Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2991,
+   "wt": "R",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT1). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3017,
+   "wt": "K",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT3). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3018,
+   "wt": "S",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT4). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3019,
+   "wt": "K",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT5). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3026,
+   "wt": "Q",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT2). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3086,
+   "wt": "G",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT6). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3087,
+   "wt": "L",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT6). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3088,
+   "wt": "A",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT5-6). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3104,
+   "wt": "K",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "moderate",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (contacts dT5). Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3139,
+   "wt": "F",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "high",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (aromatic stacking on dT4-5). Aromatic stacking against a DNA base is the main ssDNA-recognition mechanism of an OB fold; losing the ring removes a direct base contact. Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3143,
+   "wt": "F",
+   "role": "single-stranded DNA binding surface (OB2/OB3)",
+   "severity": "high",
+   "why": "Within 4.0 A of the oligo-dT in the BRCA2-DSS1-ssDNA structure (aromatic stacking on dT3). Aromatic stacking against a DNA base is the main ssDNA-recognition mechanism of an OB fold; losing the ring removes a direct base contact. Position transferred from the mouse structure to human numbering by alignment, and only where the residue identity is the same in mouse and human.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2787,
+   "wt": "R",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "The DSS1 interface hot spot: contacts six DSS1 residues (H37, V38, E40, D51, F52, Q55). DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2788,
+   "wt": "W",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Contacts four DSS1 residues; large buried aromatic at the centre of the interface. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2725,
+   "wt": "W",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Buried tryptophan at the DSS1 interface. Independently corroborated: UniProt annotates human position 2725 as disrupting the SEM1/DSS1 interaction, from a separate human study, and our alignment places the mouse structure's DSS1-contacting tryptophan exactly here. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2629,
+   "wt": "W",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Conserved buried tryptophan at the helical-domain DSS1 interface. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2794,
+   "wt": "F",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Conserved interface phenylalanine. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2795,
+   "wt": "F",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Conserved interface phenylalanine. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2801,
+   "wt": "F",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Conserved interface phenylalanine at the OB1 boundary. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2752,
+   "wt": "I",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Conserved buried isoleucine at the OB1 DSS1 interface. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2784,
+   "wt": "R",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Conserved arginine at the OB1 DSS1 interface. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2668,
+   "wt": "R",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Conserved arginine at the helical-domain/OB1 junction contacting DSS1. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2669,
+   "wt": "R",
+   "role": "DSS1/SEM1 obligate-partner interface",
+   "severity": "high",
+   "why": "Conserved arginine at the OB1 DSS1 interface. DSS1 is an obligate partner: losing it destabilises BRCA2 and unmasks the nuclear export signal buried in OB1, mislocalising the protein. Computed as within 4.0 A of DSS1 in the mouse structure and transferred by alignment at a position where mouse and human agree.",
+   "citation": "computed_contacts",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2723,
+   "wt": "D",
+   "role": "OB1, within the DSS1-contacting stretch",
+   "severity": "high",
+   "why": "Lies in OB1 immediately within the DSS1-contacting stretch and is the site at which a substitution has been shown to disrupt BRCA2-DSS1 binding and thereby unmask the OB1-embedded nuclear export signal at 2682-2698.",
+   "citation": "jeyasekharan2013",
+   "evidence_type": "mutagenesis_biochem"
+  },
+  {
+   "position": 2891,
+   "wt": "T",
+   "role": "Tower helix-turn-helix tip, helix 1 start",
+   "severity": "high",
+   "why": "Start of the first helix of the helix-turn-helix at the tip of the Tower domain (human about 2891-2910), the element that binds double-stranded DNA and lets the DBD engage a single-strand/double-strand junction. Helix boundaries computed from the depositors' helix records in 1MIU and mapped to human.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2487,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2495,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.026 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2549,
+   "wt": "C",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.030 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2557,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.007 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2562,
+   "wt": "F",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.024 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2581,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.031 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2585,
+   "wt": "G",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.029 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2587,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.014 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2588,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.037 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2595,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.015 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2596,
+   "wt": "G",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2600,
+   "wt": "F",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2603,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2604,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2605,
+   "wt": "C",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2610,
+   "wt": "V",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.028 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2615,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.030 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2619,
+   "wt": "W",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.043 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2620,
+   "wt": "V",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.005 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2624,
+   "wt": "Y",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2626,
+   "wt": "W",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.035 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2627,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2631,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.026 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2647,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.049 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2652,
+   "wt": "V",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2653,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.007 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2656,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2686,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.019 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2687,
+   "wt": "V",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.030 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2688,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.004 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2689,
+   "wt": "C",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.042 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2719,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.017 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2721,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.014 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2726,
+   "wt": "Y",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.005 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2730,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.007 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2751,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.031 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2778,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.014 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2805,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.022 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2815,
+   "wt": "V",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.015 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2817,
+   "wt": "C",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.003 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2818,
+   "wt": "V",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.008 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2821,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2826,
+   "wt": "Y",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.047 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2898,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.038 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2904,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2921,
+   "wt": "F",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.029 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2929,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2955,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.037 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2969,
+   "wt": "V",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.002 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2972,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.002 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2987,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.005 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 2989,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.026 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3000,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.030 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3006,
+   "wt": "Y",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.004 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3008,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.021 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3011,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.009 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3012,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.015 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3027,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.005 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3055,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.044 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3057,
+   "wt": "F",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.046 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3076,
+   "wt": "G",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3078,
+   "wt": "V",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.005 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3091,
+   "wt": "V",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.027 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3093,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.021 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3101,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.014 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3120,
+   "wt": "I",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.034 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3121,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.035 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3122,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.018 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3125,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.005 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3138,
+   "wt": "L",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.014 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3140,
+   "wt": "A",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.000 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  },
+  {
+   "position": 3155,
+   "wt": "F",
+   "role": "buried hydrophobic core of the DNA-binding domain",
+   "severity": "high",
+   "why": "Relative solvent accessibility 0.008 (essentially fully buried) in the mouse DBD structure, at a position where the mouse and human residues are identical. Buried hydrophobic positions carry most of the destabilising tail of the mutational stability distribution: both loss of packing volume and over-packing destabilise, and burying a charge costs several kcal/mol.",
+   "citation": "computed_rsa",
+   "evidence_type": "computed_from_PDB"
+  }
+ ],
+ "motifs": [
+  {
+   "start": 2682,
+   "end": 2698,
+   "name": "nuclear export signal",
+   "kind": "NES",
+   "note": "Leucine-rich CRM1-dependent export signal embedded inside the OB1 beta-barrel and occluded by DSS1 binding. MobiDB's curated interacting-peptide record gives the narrower core 2685-2697. This is a motif nested inside a folded domain, not a motif in a linker.",
+   "citation": "jeyasekharan2013"
+  },
+  {
+   "start": 3263,
+   "end": 3269,
+   "name": "nuclear localisation signal 1 (KNCKKRR)",
+   "kind": "NLS",
+   "note": "Spain et al. localise nuclear import to two signals within the final 156 residues; 3418-156+1 = 3263, exactly the first K of KNCKKRR, which corroborates both the motif position and the 3418-residue isoform.",
+   "citation": "spain1999"
+  },
+  {
+   "start": 3381,
+   "end": 3385,
+   "name": "nuclear localisation signal 2 (RLKRR)",
+   "kind": "NLS",
+   "note": "Second basic nuclear localisation signal, in the disordered C-terminal tail.",
+   "citation": "spain1999"
+  },
+  {
+   "start": 207,
+   "end": 207,
+   "name": "PLK1 phosphosite T207",
+   "kind": "phosphosite",
+   "note": "Phosphorylated by PLK1; creates the Polo-box docking site.",
+   "citation": "ehlen2020"
+  },
+  {
+   "start": 3291,
+   "end": 3291,
+   "name": "CDK phosphosite S3291",
+   "kind": "phosphosite",
+   "note": "Phosphorylated by CDK1/CDK2; phosphorylation releases TR2 from the RAD51 filament.",
+   "citation": "appleby2023"
+  },
+  {
+   "start": 1009,
+   "end": 1012,
+   "name": "BRC1 FxxA module (FRTA)",
+   "kind": "RAD51-binding module",
+   "note": "Beta-hairpin module; position-1 Phe inserts into the RAD51 ATPase pocket, position-4 Ala fills a small adjacent pocket. Mimics RAD51's own 86-FTTA-89 self-oligomerisation motif.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1030,
+   "end": 1033,
+   "name": "BRC1 LFDE module (FFKD)",
+   "kind": "RAD51-binding module",
+   "note": "Alpha-helical module binding a separate distal RAD51 pocket; supplies most of the affinity.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1219,
+   "end": 1222,
+   "name": "BRC2 FxxA module (FYSA)",
+   "kind": "RAD51-binding module",
+   "note": "Beta-hairpin module; position-1 Phe inserts into the RAD51 ATPase pocket, position-4 Ala fills a small adjacent pocket. Mimics RAD51's own 86-FTTA-89 self-oligomerisation motif.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1240,
+   "end": 1243,
+   "name": "BRC2 LFDE module (LFSD)",
+   "kind": "RAD51-binding module",
+   "note": "Alpha-helical module binding a separate distal RAD51 pocket; supplies most of the affinity.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1428,
+   "end": 1431,
+   "name": "BRC3 FxxA module (FQTA)",
+   "kind": "RAD51-binding module",
+   "note": "Beta-hairpin module; position-1 Phe inserts into the RAD51 ATPase pocket, position-4 Ala fills a small adjacent pocket. Mimics RAD51's own 86-FTTA-89 self-oligomerisation motif.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1449,
+   "end": 1452,
+   "name": "BRC3 LFDE module (FFDQ)",
+   "kind": "RAD51-binding module",
+   "note": "Alpha-helical module binding a separate distal RAD51 pocket; supplies most of the affinity.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1524,
+   "end": 1527,
+   "name": "BRC4 FxxA module (FHTA)",
+   "kind": "RAD51-binding module",
+   "note": "Beta-hairpin module; position-1 Phe inserts into the RAD51 ATPase pocket, position-4 Ala fills a small adjacent pocket. Mimics RAD51's own 86-FTTA-89 self-oligomerisation motif.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1545,
+   "end": 1548,
+   "name": "BRC4 LFDE module (LFDE)",
+   "kind": "RAD51-binding module",
+   "note": "Alpha-helical module binding a separate distal RAD51 pocket; supplies most of the affinity.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1671,
+   "end": 1674,
+   "name": "BRC5 FxxA module (FYTS)",
+   "kind": "RAD51-binding module",
+   "note": "Beta-hairpin module; position-1 Phe inserts into the RAD51 ATPase pocket, position-4 Ala fills a small adjacent pocket. Mimics RAD51's own 86-FTTA-89 self-oligomerisation motif.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1692,
+   "end": 1695,
+   "name": "BRC5 LFDE module (WLRE)",
+   "kind": "RAD51-binding module",
+   "note": "Alpha-helical module binding a separate distal RAD51 pocket; supplies most of the affinity.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1844,
+   "end": 1847,
+   "name": "BRC6 FxxA module (FRIA)",
+   "kind": "RAD51-binding module",
+   "note": "Beta-hairpin module; position-1 Phe inserts into the RAD51 ATPase pocket, position-4 Ala fills a small adjacent pocket. Mimics RAD51's own 86-FTTA-89 self-oligomerisation motif.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1865,
+   "end": 1868,
+   "name": "BRC6 LFDE module (IFTD)",
+   "kind": "RAD51-binding module",
+   "note": "Alpha-helical module binding a separate distal RAD51 pocket; supplies most of the affinity.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1978,
+   "end": 1981,
+   "name": "BRC7 FxxA module (FSTA)",
+   "kind": "RAD51-binding module",
+   "note": "Beta-hairpin module; position-1 Phe inserts into the RAD51 ATPase pocket, position-4 Ala fills a small adjacent pocket. Mimics RAD51's own 86-FTTA-89 self-oligomerisation motif.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 1999,
+   "end": 2002,
+   "name": "BRC7 LFDE module (VFSE)",
+   "kind": "RAD51-binding module",
+   "note": "Alpha-helical module binding a separate distal RAD51 pocket; supplies most of the affinity.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 2058,
+   "end": 2061,
+   "name": "BRC8 FxxA module (FSTA)",
+   "kind": "RAD51-binding module",
+   "note": "Beta-hairpin module; position-1 Phe inserts into the RAD51 ATPase pocket, position-4 Ala fills a small adjacent pocket. Mimics RAD51's own 86-FTTA-89 self-oligomerisation motif.",
+   "citation": "rajendra2010"
+  },
+  {
+   "start": 2079,
+   "end": 2082,
+   "name": "BRC8 LFDE module (VLEE)",
+   "kind": "RAD51-binding module",
+   "note": "Alpha-helical module binding a separate distal RAD51 pocket; supplies most of the affinity.",
+   "citation": "rajendra2010"
+  }
+ ],
+ "functional_annotations": [
+  {
+   "start": 1,
+   "end": 40,
+   "name": "PALB2-interaction region (UniProt)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 639,
+   "end": 1000,
+   "name": "NPM1-interaction region (UniProt)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 1003,
+   "end": 2082,
+   "name": "RAD51-interaction region spanning all eight BRC repeats (UniProt)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 1338,
+   "end": 1781,
+   "name": "POLH-interaction region (UniProt)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 2350,
+   "end": 2545,
+   "name": "FANCD2-interaction region (UniProt)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 2481,
+   "end": 2832,
+   "name": "SEM1/DSS1-interaction region (UniProt)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 2479,
+   "end": 3185,
+   "name": "DNA-binding domain as a whole (helical + OB1 + OB2 + Tower + OB3)",
+   "citation": "interpro"
+  },
+  {
+   "start": 760,
+   "end": 2100,
+   "name": "exon 11 region",
+   "citation": "mobidb"
+  }
+ ],
+ "notes": [
+  "THE SINGLE MOST IMPORTANT FACT FOR PREDICTION: there is no experimental structure of the human BRCA2 DNA-binding domain, and no AlphaFold DB model of human BRCA2 at all. AlphaFold DB excludes sequences longer than 2700 residues and BRCA2 is 3418, so any pLDDT value quoted for BRCA2 is quoting something that does not exist. Every DBD residue number in this file is therefore inferred from the mouse or rat orthologue, never observed in human.",
+  "Mouse-to-human numbering is the main trap in the BRCA2 literature. The landmark DBD structure (Yang et al. 2002, PDB 1MIU/1MJE/1IYJ) is mouse and rat, and its residue numbers are roughly 79 to 82 lower than the human equivalents. The offset is NOT constant across the domain, so arithmetic conversion with a single offset is wrong by up to two residues. All transfers here were made through an explicit alignment, done twice independently in this run with agreeing results, and cross-checked against human-numbered SUPERFAMILY/Pfam assignments.",
+  "PDB 1MIZ is frequently miscited as a BRCA2 DBD structure, including in review articles. It is not: it is an integrin beta3-talin chimera. Nothing in this file comes from 1MIZ.",
+  "PDB 1MJE, the ssDNA complex, was solved on a Tower-truncated construct: mouse residues 2793-2879 were deleted, which maps to human 2872-2959. That is why 1MJE still shows ssDNA binding through OB2 and OB3: the ssDNA site does not need the Tower tip. The Tower-containing structure is 1MIU.",
+  "tower_extent_disagreement: Pfam PF09121, SMART SM01341 and InterPro IPR015205 give the Tower as human 2831-2872 (42 residues), while SUPERFAMILY SSF81878 (2831-2967), SCOP 81879 and CATH 6.10.70.10 give about 137 residues. We record 2831-2967 because three independent structure-based classifications agree on it and because the depositors' own helix records in 1MIU place helices across the whole span, including the helix-turn-helix tip at human 2891-2910, well beyond 2872. The 42-residue Pfam range is an HMM core, not the domain.",
+  "BRC repeat boundary disagreement: InterPro IPR002093 / PROSITE PS50138 give eight 35-residue repeats, while Pfam PF00634 gives only seven narrower ones and misses BRC6 (1837-1871) entirely. We use the PROSITE/InterPro set of eight.",
+  "DSS1 interface extent disagreement: a review states DSS1 contacts the helical domain, OB1 and OB2. Our own 4.0 A contact computation on both 1MIU and 1MJE finds contacts only in the helical domain and OB1, with the most C-terminal contact at about human 2807, just inside OB2's first segment. We record the structure-derived answer and flag the discrepancy.",
+  "Dunce & Davies 2024 contains an internal numbering inconsistency: their Results give the exon-27 PhePP motif as F3298/P3300/P3301 while their Methods name F3308A/P3310A/P3311A, a consistent +10 offset. Only the Results numbering matches P51587 (3298 is F, 3300 and 3301 are P; 3308 is Y, 3310 is T). Appleby et al. 2023 independently confirm F3298. We encode the Results numbering.",
+  "Is exon 11 intrinsically disordered? The honest answer is that the common strong claim is not well supported. In favour: no experimental structure covers any of exon 11 except the eight short BRC motifs, and those are curated as disorder-to-order elements. Against: disorder predictors disagree sharply, from 1.1% to 39.9% disorder content, and MobiDB-lite, the consensus predictor, assigns almost no disorder inside exon 11, while DisProt's only curated disordered region (48-284) lies outside it. We therefore mark these regions 'disordered' with high tolerance on the basis of absence of any structure plus the motif-in-spacer architecture, and record here that positive experimental evidence for linker disorder was not found.",
+  "Several widely cited BRC-repeat structures are not native BRCA2 and were deliberately not used for residue ranges: 8C3N, 8C3J and 8BR9 are stapled synthetic peptides bound to an engineered 'humanised' Pyrococcus furiosus RadA rather than human RAD51, and 6HQU is an artificial BRC8-2 chimera. They were used only for affinity and modularity context.",
+  "Tolerance values are coarse ordinal priors (low, medium, high, unknown) about how badly the average missense substitution at a position in that element is expected to damage function. They are judgements from structure and architecture, not measurements, and they must not be read as calibrated probabilities.",
+  "Burial and interface assignments inside the DBD are transferred from the mouse structure and are only as good as the alignment. Mouse and human BRCA2 are 77.9% identical over the structurally observed DBD, so roughly one position in five differs. We transferred only positions where the mouse and human residues are the same; positions where they differ were dropped rather than guessed."
+ ],
+ "coverage_claim": "domains and regions together tile 1..3418 exactly, with no gaps and no overlaps. motifs and functional_annotations are deliberately overlapping extensions and are excluded from the tiling check."
+}
