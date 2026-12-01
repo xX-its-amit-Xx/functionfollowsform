@@ -1,0 +1,20 @@
+{
+  "function": {
+    "description": "Cellular function from depletion of edited HAP1 cells",
+    "direction": "higher = more of this phenotype",
+    "scale": "Deposited normalized log2 functional score",
+    "synonymous_median": -0.0110290991647158,
+    "model_center": -0.0110290991647158,
+    "model_scale": 1.0,
+    "model_baseline": 0.0
+  },
+  "rna": {
+    "description": "RNA abundance relative to genomic DNA after editing",
+    "direction": "higher = more of this phenotype",
+    "scale": "Deposited RNA log2 score",
+    "synonymous_median": 0.0,
+    "model_center": 0.0,
+    "model_scale": 1.0,
+    "model_baseline": 0.0
+  }
+}

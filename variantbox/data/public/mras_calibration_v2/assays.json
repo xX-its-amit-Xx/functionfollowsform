@@ -1,0 +1,14 @@
+{
+  "abundance": {
+    "description": "Protein abundance, baseline, human cells",
+    "direction": "higher = more of this phenotype",
+    "scale": "deposited standardized score",
+    "synonymous_median": 0.2083579872656826
+  },
+  "activity": {
+    "description": "MAPK/ERK pathway activity, baseline, human cells",
+    "direction": "higher = more of this phenotype",
+    "scale": "deposited standardized score",
+    "synonymous_median": 1.8376502203454828
+  }
+}

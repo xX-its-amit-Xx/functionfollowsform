@@ -1,0 +1,11 @@
+{
+  "function": {
+    "description": "Cellular function from depletion of edited HAP1 cells",
+    "direction": "higher = more of this phenotype",
+    "scale": "Deposited VarCall-adjusted mean functional score; not clinical pathogenicity probability",
+    "synonymous_median": 0.225772865,
+    "model_center": 0.225772865,
+    "model_scale": 1.0,
+    "model_baseline": 0.0
+  }
+}

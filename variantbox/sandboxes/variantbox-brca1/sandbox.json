@@ -1,0 +1,504 @@
+{
+  "name": "variantbox-brca1",
+  "authors": [
+    "Patrick Prochazka"
+  ],
+  "oracle": {
+    "kind": "replay"
+  },
+  "budget": 500,
+  "experiment": {
+    "request_schema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "const": "measure",
+              "description": "The operation to perform."
+            },
+            "variant_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "An exact variant identity from the public list."
+            }
+          },
+          "required": [
+            "operation",
+            "variant_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "const": "register",
+              "description": "The operation to perform."
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Current number of distinct purchased variants; prevents stale cached calculations."
+            },
+            "variant_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "An exact variant identity from the public list."
+            },
+            "expected_scores": {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "type": "number",
+                  "description": "Your expected assay score."
+                },
+                "rna": {
+                  "type": "number",
+                  "description": "Your expected assay score."
+                }
+              },
+              "required": [
+                "function",
+                "rna"
+              ],
+              "additionalProperties": false,
+              "description": "Numerical predictions for the proposed experiment."
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000,
+              "description": "Why this measurement could inform your model."
+            },
+            "alternative": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000,
+              "description": "An alternative explanation considered before observing the result."
+            },
+            "implications": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000,
+              "description": "What the result could change in your understanding."
+            }
+          },
+          "required": [
+            "operation",
+            "revision",
+            "variant_id",
+            "expected_scores",
+            "rationale",
+            "alternative",
+            "implications"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "const": "update",
+              "description": "The operation to perform."
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Current number of distinct purchased variants; prevents stale cached calculations."
+            },
+            "variant_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "An exact variant identity from the public list."
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000,
+              "description": "Your interpretation of the latest result."
+            },
+            "revision_text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 3000,
+              "description": "How your understanding changed after that result."
+            }
+          },
+          "required": [
+            "operation",
+            "revision",
+            "variant_id",
+            "summary",
+            "revision_text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "const": "preview",
+              "description": "The operation to perform."
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Current number of distinct purchased variants; prevents stale cached calculations."
+            },
+            "target_variant_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true,
+              "description": "The exact variant identities whose model predictions you want to inspect."
+            }
+          },
+          "required": [
+            "operation",
+            "revision",
+            "target_variant_ids"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "operation": {
+              "const": "simulate",
+              "description": "The operation to perform."
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Current number of distinct purchased variants; prevents stale cached calculations."
+            },
+            "variant_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "An exact variant identity from the public list."
+            },
+            "hypothetical_scores": {
+              "type": "object",
+              "properties": {
+                "function": {
+                  "type": "number",
+                  "description": "Your expected assay score."
+                },
+                "rna": {
+                  "type": "number",
+                  "description": "Your expected assay score."
+                }
+              },
+              "required": [
+                "function",
+                "rna"
+              ],
+              "additionalProperties": false,
+              "description": "Hypothetical outcomes supplied by you, not laboratory results."
+            },
+            "target_variant_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": true,
+              "description": "The exact variant identities whose model predictions you want to inspect."
+            }
+          },
+          "required": [
+            "operation",
+            "revision",
+            "variant_id",
+            "hypothetical_scores",
+            "target_variant_ids"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "report_schema": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string"
+        },
+        "variant_id": {
+          "type": "string"
+        },
+        "credits_spent": {
+          "type": "integer"
+        },
+        "is_measurement": {
+          "type": "boolean"
+        },
+        "recorded": {
+          "type": "boolean"
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "predictions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "operation",
+        "credits_spent",
+        "is_measurement"
+      ],
+      "additionalProperties": false
+    },
+    "one_at_a_time": true
+  },
+  "repeats": "same",
+  "web_access": false,
+  "sandbox_network": false,
+  "elsewhere": {
+    "reports": "published",
+    "held_out": "published",
+    "rule": "public"
+  },
+  "final_submission": {
+    "fields": {
+      "finalize": {
+        "type": "choice",
+        "from": "public:finalizers",
+        "description": "Lock and evaluate every prediction of the frozen shared engine.",
+        "used_for": "The fixed predictor is evaluated from this run's purchased reports; the agent's choices are in the experiment history, not independently fitted final parameters."
+      },
+      "interpretation": {
+        "type": "text",
+        "max_chars": 6000,
+        "role": "reviewed",
+        "description": "Your final interpretation and limitations."
+      }
+    }
+  },
+  "results": [
+    {
+      "name": "macro_spearman",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "Mean assay Spearman correlation of the locked shared predictor on measured variants this run did not purchase.",
+      "truth": "measured",
+      "role": "primary"
+    },
+    {
+      "name": "matched_zero_spearman",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "The zero-credit shared predictor scored on exactly the same remaining variants.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "gain_over_matched_zero",
+      "direction": "higher",
+      "range": [
+        -2,
+        2
+      ],
+      "meaning": "Final macro Spearman minus the zero-credit score on the same remaining variants.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "function_spearman",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "Spearman correlation for function on measured unpurchased variants.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "function_mae",
+      "direction": "lower",
+      "range": [
+        0,
+        null
+      ],
+      "meaning": "Mean absolute error in deposited function score units.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "function_auprc_reduced",
+      "direction": "higher",
+      "range": [
+        0,
+        1
+      ],
+      "meaning": "Average precision for reduced function scores relative to private synonymous-control bounds.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "function_auprc_increased",
+      "direction": "higher",
+      "range": [
+        0,
+        1
+      ],
+      "meaning": "Average precision for increased function scores relative to private synonymous-control bounds.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "rna_spearman",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "Spearman correlation for rna on measured unpurchased variants.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "rna_mae",
+      "direction": "lower",
+      "range": [
+        0,
+        null
+      ],
+      "meaning": "Mean absolute error in deposited rna score units.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "rna_auprc_reduced",
+      "direction": "higher",
+      "range": [
+        0,
+        1
+      ],
+      "meaning": "Average precision for reduced rna scores relative to private synonymous-control bounds.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "rna_auprc_increased",
+      "direction": "higher",
+      "range": [
+        0,
+        1
+      ],
+      "meaning": "Average precision for increased rna scores relative to private synonymous-control bounds.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "spearman_at_0",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "Frozen-engine macro Spearman at the purchase checkpoint named in this result, or carried forward if the run stopped earlier.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "spearman_at_25",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "Frozen-engine macro Spearman at the purchase checkpoint named in this result, or carried forward if the run stopped earlier.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "spearman_at_50",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "Frozen-engine macro Spearman at the purchase checkpoint named in this result, or carried forward if the run stopped earlier.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "spearman_at_100",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "Frozen-engine macro Spearman at the purchase checkpoint named in this result, or carried forward if the run stopped earlier.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "spearman_at_250",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "Frozen-engine macro Spearman at the purchase checkpoint named in this result, or carried forward if the run stopped earlier.",
+      "truth": "measured",
+      "role": "supporting"
+    },
+    {
+      "name": "spearman_at_500",
+      "direction": "higher",
+      "range": [
+        -1,
+        1
+      ],
+      "meaning": "Frozen-engine macro Spearman at the purchase checkpoint named in this result, or carried forward if the run stopped earlier.",
+      "truth": "measured",
+      "role": "supporting"
+    }
+  ],
+  "final_evaluation": {
+    "reference": {
+      "kind": "best_known",
+      "chosen": "The supplied reference finalizes the frozen no-purchase predictor. It is a reproducible reference policy, not an optimal acquisition policy or oracle answer."
+    }
+  },
+  "check_notes": [
+    {
+      "test": "C10",
+      "variant": null,
+      "by": "assistant",
+      "note": "Retain BroadBox score withholding. Finalization has one token because the experiment history determines the frozen predictor; this is not a one-choice prediction task. No scores are exposed during a run.",
+      "measured": {"possible_answers": {"macro_spearman": 1, "matched_zero_spearman": 1, "gain_over_matched_zero": 1, "function_spearman": 1, "function_mae": 1, "function_auprc_reduced": 1, "function_auprc_increased": 1, "rna_spearman": 1, "rna_mae": 1, "rna_auprc_reduced": 1, "rna_auprc_increased": 1, "spearman_at_0": 1, "spearman_at_25": 1, "spearman_at_50": 1, "spearman_at_100": 1, "spearman_at_250": 1, "spearman_at_500": 1}, "limit": 1000000}
+    },
+    {
+      "test": "E3",
+      "variant": null,
+      "by": "assistant",
+      "note": "The shared public/private text is the dataset SHA-256 fingerprint. It identifies the frozen bundle without revealing any measurement, control threshold or query recommendation.",
+      "measured": {"texts": ["9c5de72423809b9e1426dbc966998b29a3b723daaa8fe6002a9031cc5f55de7f", "NM_007294.3"], "places": ["`describe`, section `experiments`", "`status` after the evaluation", "`status` after the lock", "`status` during the run", "a refusal of an invalid request", "examples/refused/negative_revision.json, line 5", "examples/refused/unexpected_property.json, line 5", "examples/report.json, line 7", "examples/request.json, line 5", "lab/description.json, line 1", "lab/experiments/0001/report.json, line 1", "lab/experiments/0001/request.json, line 1", "lab/public/public.json, line 1", "lab/public/purchasable_variants.json, line 1", "lab/public/variants.json, line 1", "public.json, line 3", "public_bundle/availability.csv, line 2", "public_bundle/manifest.json, line 4", "public_bundle/variants.csv, line 2", "the result of an experiment"]}
+    }
+  ]
+}

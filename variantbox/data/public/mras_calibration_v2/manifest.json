@@ -1,0 +1,43 @@
+{
+  "schema": "landscape-v1",
+  "dataset_id": "mras_calibration_v2",
+  "dataset_hash": "0de36162519e7554cbd6f60b9bc4a23521f3072085e9b9c29c0340ed244b6b8a",
+  "protein_id": "MRAS",
+  "fixture": false,
+  "role": "calibration",
+  "assays": [
+    "abundance",
+    "activity"
+  ],
+  "n_variants": 3952,
+  "purchase_unit": "one_variant_all_available_assays",
+  "budget": {
+    "credits": 500,
+    "checkpoints": [
+      0,
+      25,
+      50,
+      100,
+      250,
+      500
+    ]
+  },
+  "engine": {
+    "prior_precision": 1.0,
+    "noise": 0.25,
+    "position_width": 8.0,
+    "prior_blosum_weight": 0.035
+  },
+  "calibration": null,
+  "config_hash": "a31d809eb937bdf7",
+  "public_control_fields": [
+    "synonymous_median"
+  ],
+  "files": {
+    "AGENT.md": "ef4fbc4b4096b3107eb61a5182f03bb1dc7fec2f5482862c19c97543d3a068fd",
+    "assays.json": "3fecc7489bd0a58be486d32a9e19ba5b1a9b65f9cdaff5ea5a029cd6c4dd501a",
+    "availability.csv": "49f2a9be2204c68046d45e409700ca5fef3c567b4a553577861bff94200a8a72",
+    "reference.fasta": "8ea95bab4fd9a6416aab91e64bc0c6f111bbd66a226583751b34d5e632a6f4b4",
+    "variants.csv": "57bc55eb02359bcb6b9c761203981385c2e7c2bfe2ec9e6d9b72c442ed6ba5b1"
+  }
+}

@@ -1,0 +1,38 @@
+"""Small shared utilities; no private-data imports."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+VERSION = "landscape-v1"
+AMINO_ACIDS = "ACDEFGHIKLMNPQRSTVWY"
+
+
+def canonical(value) -> str:
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def digest(value) -> str:
+    return hashlib.sha256(canonical(value).encode()).hexdigest()
+
+
+def file_hash(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_json(path: Path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+    tmp.replace(path)
+
+
+def manifest(public: Path) -> dict:
+    data = json.loads((public / "manifest.json").read_text())
+    if data.get("schema") != VERSION:
+        raise ValueError("unsupported landscape bundle")
+    for name, expected in data["files"].items():
+        if Path(name).name != name or file_hash(public / name) != expected:
+            raise ValueError("public bundle checksum mismatch")
+    return data
