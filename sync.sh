@@ -4,6 +4,14 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python -P groundtruth/validate.py
+# Never publish or commit while any box leaks its answers. The audit prints what it cannot prove
+# as well as what it can; read that section, do not just trust the exit status.
+for box in ffff-proto ffff-proto2 ffff-proto3; do
+  if [ -d "starter/sandboxes/$box/private" ]; then
+    python -P harness/leak_audit.py --box "$box" | tail -3
+    python -P harness/leak_audit.py --box "$box" > /dev/null || { echo "LEAK in $box: stopping"; exit 1; }
+  fi
+done
 python -P - <<'PY'
 import shutil,os
 skip={"private","local",".broadbox","__pycache__","runs"}
