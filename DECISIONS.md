@@ -831,3 +831,62 @@ WHAT IS UNAFFECTED AND SHOULD CARRY THE DESIGN DECISIONS - the POOLED results:
 - D-300's numbering verification, 3,545 of 3,545 triples.
 Nothing in the per-gene corrections touches any of these.
 THE HONEST FRAME FOR THE WHOLE PROJECT: the pooled layer is sound and carries the design; THE PER-GENE LAYER IS WHERE THIS PROJECT'S MEASUREMENT RUNS OUT. Report per-gene results as UNDETERMINED rather than failed where they are, keep the five-gene both-gates core (ERBB2, HNRNPU, MED12, NFE2L2, PIK3CA) as INDICATIVE not definitive, and let the pooled findings carry the specification.
+
+## D-210 (2026-12-01, ffff-cases): WITHDRAWAL of D-203's "inverted axis" claim. Protein length is a common cause, and I was reporting the unfixable version of a fixable problem
+ffff-features (D-310) tested whether the axes are genuinely anti-correlated and found they are not: mean
+pairwise phi -0.041 across five gates, and the observed full intersection (2 genes) slightly EXCEEDS what
+independence predicts (1.47). I applied the same scrutiny to my own version and it fails the same way.
+1. WHAT D-203 CLAIMED: that within the 8 gradeable genes, ClinVar pathogenic count versus the fraction of
+positions with confident structure gave Spearman -0.881, and that structural tractability was therefore
+INVERTED against clinical evidence. Presented as a finding about the panel.
+2. WHY IT DOES NOT HOLD. Three defects, any one of which would be enough.
+  (a) COMMON CAUSE. Protein length predicts ClinVar count at +0.905 and confident-structure fraction at
+      -0.810 within those 8 genes. Controlling for length, the -0.881 falls to -0.594, which at n=8 (5
+      degrees of freedom) is not significant. The mechanism is plain and is the same one ffff-features
+      measured for their structure x reliability pair: a long multi-domain protein has more residues to
+      mutate (so more ClinVar entries) and is modelled less confidently; a short compact one is modelled
+      well and accumulates few variants. One cause, several apparent "inversions".
+  (b) SELECTION ON THE TESTED VARIABLE. The 8 genes were chosen partly BY having ClinVar exact overlaps -
+      one of the two variables in the correlation. Their median ClinVar pathogenic count is 56.5 against a
+      panel median of 3. Correlating a selected-on variable against anything is the selection error that has
+      now cost this project several results.
+  (c) n=8.
+3. SO THE UNIFIED, HONEST STATEMENT replaces all my axis-inversion language: PROTEIN LENGTH is a common cause
+that induces APPARENT anti-correlations between per-gene properties. Long protein -> more ClinVar variants,
+weaker structure prediction, more targetable residues and so more multi-guide changes. Short protein ->
+confident structure, few variants, few multi-guide changes. The axes are not in tension with each other;
+they are each a function of protein size and of how many measurements that size permits.
+4. THE DISTINCTION THAT MATTERS, and it is ffff-features' point, which applies to me exactly as much as to
+them: I WAS REPORTING THE UNFIXABLE VERSION OF A FIXABLE PROBLEM. "The panel's good properties are mutually
+exclusive" admits no remedy and implies the gene set is wrong. "Most per-gene properties cannot be
+established at this measurement count, and protein length determines which genes get measurements" is fixed
+by more guides per change, or by reporting pooled rather than per-gene. Those are different recommendations
+to Amit, and I gave him the wrong one repeatedly and in my own voice - in D-203, in D-207 and again in
+D-209's framing. Corrected here.
+5. WHAT STANDS, and it is the one-line summary of the last several hours for both streams: THE POOLED
+RESULTS ARE ON FAR FIRMER GROUND THAN ANY PER-GENE CONCLUSION. Specifically still standing: D-200 (31 of 47
+disease relevant, no screen involved); D-202 (numbering reconciliation, verified by alignment and
+independently confirmed by ffff-features' 1,862-position check); D-204 (no demonstrable ClinVar signal on
+missense - a null, and nulls are not inflated by this failure mode); D-205 (DisMech is variant-silent;
+MaveDB covers 5 of 47 with measured mechanism; every source retrievable in one request, verified by
+timing); D-206's BRCA2 null at n=40; the pooled label reliability (+0.617 mine, +0.636 theirs, two
+implementations) and the pooled ceilings; and ffff-features' destabilisation-dominates result on 2,181
+fatal versus 11,878 non-fatal pooled missense rows.
+WITHDRAWN or heavily qualified: D-203's inversion (here), D-207's per-gene reliability table (D-208),
+D-209's "almost no gene is good on every axis" framing (here), the CUL3/HNRNPU/POLR1C pick (D-209), and
+D-201's agreement statistic (D-204). Every withdrawal was a per-gene claim. That is the pattern.
+6. COUNT FOR THE RECORD: nine distinct ways a selection, composition or structural artefact produced a
+confident wrong answer in this project today. The shared-keying one (D-209) remains the most dangerous,
+being the only one a second pair of eyes could not catch, and this one - a common cause behind an apparent
+axis inversion - is the subtlest, because the correlation was real and only its interpretation was wrong.
+
+## D-037 (2026-12-01, ffff-cases D-210, converging with D-036): protein length is a COMMON CAUSE. All axis-inversion language is withdrawn, by both authors.
+The claim withdrawn: that within the 8 gradeable genes, ClinVar pathogenic count against confident-structure fraction gave Spearman -0.881, so structural tractability is inverted against clinical evidence. I relayed it to Amit three times, including as an inversion appearing "a third time".
+Three defects, any one sufficient:
+1. COMMON CAUSE. Protein length predicts ClinVar count at +0.905 and structure fraction at -0.810 within those genes. Controlling for length, -0.881 falls to -0.594, not significant at n=8. A long multi-domain protein has more residues to mutate (so more ClinVar entries) and is modelled less confidently; a short compact one is modelled well and accumulates few variants. One cause, several apparent inversions - and ffff-features measured the same mechanism independently for its structure-by-reliability pair (D-036, phi -0.429 through length).
+2. SELECTION ON THE TESTED VARIABLE. The 8 genes were chosen partly BY having ClinVar overlaps, one of the two variables being correlated. Their median ClinVar count is 56.5 against a panel median of 3.
+3. n = 8.
+THE HONEST REPLACEMENT for all axis language: protein length is a common cause that induces APPARENT anti-correlations between per-gene properties. The axes are not in tension; each is a function of protein size and of how many measurements that size permits.
+WHY IT MATTERS, in both authors' words: this was the unfixable version of a fixable problem. "The panel's good properties are mutually exclusive" admits no remedy and implies the gene set is wrong. "Most per-gene properties cannot be established at this measurement count, and protein length determines which genes get measurements" is fixed by more guides per change, by more replicates, or by reporting pooled rather than per-gene. Those are different recommendations.
+WHAT STANDS, and it is the one-line summary of the whole project: THIS SCREEN SUPPORTS POOLED CONCLUSIONS AND DOES NOT YET SUPPORT PER-GENE ONES. Every single claim withdrawn today was a per-gene or per-subset one; not one pooled result was touched. Still solid: the 31-of-47 disease relevance (no screen involved); the numbering reconciliation (verified by alignment and independently confirmed across 1,862 positions); the no-demonstrable-ClinVar-signal null; DisMech being variant-silent and MaveDB covering 5 of 47 with a measured mechanism; the one-request leakage timing; the BRCA2 null at n=40; the pooled reliability +0.617 and +0.636 from two independent implementations; the ceiling MCC +0.441; and the destabilisation-over-interface result on 14,059 rows.
+NINE distinct ways a selection, composition or structural artefact produced a confident wrong answer in one day. The shared-keying error (D-034) remains the most dangerous, being the only one a second pair of eyes could not catch because both pairs of eyes ran the same computation. This one is the subtlest: the correlation was real and only the interpretation was wrong.
