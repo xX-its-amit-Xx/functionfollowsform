@@ -1,0 +1,42 @@
+[
+  {
+    "id": "MONDO:0007254",
+    "name": "hereditary breast ovarian cancer syndrome",
+    "source_file": "Hereditary_Breast_Ovarian_Cancer.yaml",
+    "inheritance": ["autosomal dominant"],
+    "pathophysiology": [
+      {
+        "name": "BRCA1 loss of function impairs homologous recombination repair",
+        "genes": ["BRCA1"],
+        "biological_processes": [{"label": "double-strand break repair via homologous recombination"}],
+        "evidence": [{"reference": "PMID:30209399"}]
+      },
+      {
+        "name": "BRCA1-BARD1 heterodimer binding is required for E3 ligase activity",
+        "genes": ["BRCA1"],
+        "biological_processes": [{"label": "protein ubiquitination"}],
+        "evidence": [{"reference": "PMID:25823446"}]
+      },
+      {
+        "name": "BRCA2 loss of function disrupts RAD51 loading at double-strand breaks",
+        "genes": ["BRCA2"],
+        "biological_processes": [{"label": "homologous recombination"}],
+        "evidence": [{"reference": "PMID:38168194"}]
+      }
+    ]
+  },
+  {
+    "id": "MONDO:0010785",
+    "name": "maturity-onset diabetes of the young type 2",
+    "source_file": "MODY2.yaml",
+    "inheritance": ["autosomal dominant"],
+    "pathophysiology": [
+      {
+        "name": "GCK protein instability reduces glucokinase abundance in beta cells",
+        "genes": ["GCK"],
+        "biological_processes": [{"label": "glucose homeostasis"}],
+        "evidence": [{"reference": "PMID:38627865"}]
+      }
+    ]
+  }
+]
