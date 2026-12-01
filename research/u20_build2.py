@@ -80,7 +80,14 @@ def sample_holdout(gg, n, seed):
     """Proportional stratified sample: keep the protein's own stop-gain:missense ratio and spread the
     picks along the sequence (one draw per equal-sized block of ordered positions)."""
     rng = np.random.RandomState(seed)
-    gg = gg.sort_values("position").reset_index(drop=True)
+    # kind="stable" is load-bearing, not tidiness. pandas defaults to quicksort, which is not
+    # stable, so residues carrying more than one amino-acid change are ordered arbitrarily and
+    # differently across pandas builds. Those ties decide which alt_aa the stratified draw takes,
+    # so without this the hold-out set is not reproducible and RUNNING.md's promise is false.
+    # Measured on pandas 3.1.2 / numpy 2.5.5: quicksort draws HNRNPU_G56E and HNRNPU_G185K where
+    # stable draws HNRNPU_G56R and HNRNPU_G185E. HNRNPU has 5 such tied positions of 87, KPNB1 2
+    # of 80 and SF3B1 none, which is why only HNRNPU moved.
+    gg = gg.sort_values("position", kind="stable").reset_index(drop=True)
     stop, mis = gg[gg.alt_aa == "*"], gg[gg.alt_aa != "*"]
     frac = n / len(gg)
     n_stop = min(len(stop) - 2, max(2, int(round(len(stop) * frac))))
