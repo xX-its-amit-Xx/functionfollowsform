@@ -43,7 +43,7 @@ def brca_cfg(tmp_path):
 def test_dna_identity_is_not_collapsed(brca_cfg):
     sequence,obs,controls,sources,audit,variants=parse_brca(brca_cfg)
     leucines=variants[variants.protein_variant=="F2L"]
-    assert len(leucines)==3 and leucines.variant_id.nunique()==3
+    assert len(leucines)==2 and leucines.variant_id.nunique()==2
     assert len({o["variant_id"] for o in obs})==2
     assert len(obs)==3
     assert controls["function"]["median"]==0

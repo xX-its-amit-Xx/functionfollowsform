@@ -16,3 +16,4 @@ broadbox/
 *.sqlite*
 *.tar.gz
 *.zip
+*.egg-info/
