@@ -1,0 +1,279 @@
+{
+  "group": "experiment_selection",
+  "schema_version": "1",
+  "priors": [
+    {
+      "id": "ES-buy-the-intermediate-band",
+      "claim": "A primary screen's reliability scales with effect size, so the intermediate band is where a credit buys the most.",
+      "action": "Spend credits on intermediate effects, not on confirming strong ones or re-reading nulls; a strong hit is already reliable and a null is already uninformative.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "interpret_observation"
+        ],
+        "applies_when": "Choosing which of several candidate pairs to buy, or deciding whether to re-measure something already seen.",
+        "tags": [
+          "budget_spend",
+          "intermediate_effect",
+          "strong_effect",
+          "null_result",
+          "low_budget"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "primary-to-validation agreement rose 0.53 to 0.70 to 0.98 with effect size",
+          "finding": "Primary z-score against validation log-fold change correlated at Spearman 0.53 for the BRCA guides (a set deliberately including intermediate hits), 0.70 for BCL2L1 and 0.98 for PARP1, where the selected effects were strongest.",
+          "provenance": "Hanna et al. 2021, p.1068, p.1072 and Figure S5E",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "5 of 13 validated BRCA guides were primary false positives",
+          "finding": "Individual validation of 13 BRCA1/BRCA2 guides found 8/13 replicated and 5/13 were false positives of the primary screen; the authors note the set was non-random and included several intermediate hits, which is exactly where the failures fell.",
+          "provenance": "Hanna et al. 2021, p.1068",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "pathogenic fraction rises from 13% to 42-44% only above |z| > 4",
+          "finding": "Among cleanly editing guides, 13% (2,626/20,353) were predicted to introduce pathogenic SNPs, rising to 42% (28/66) in HT29 and 44% (25/57) in MELJUSO above |z| > 4, so the informative population above the threshold is tiny and the band below it is where the uncertainty lives.",
+          "provenance": "Hanna et al. 2021, Figure S6E",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1068, p.1072, Figures S5E and S6E",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Measurement error is roughly constant while effect size varies, so the signal-to-noise ordering holds for any noisy primary assay."
+      },
+      "always": true
+    },
+    {
+      "id": "ES-prefer-positive-selection",
+      "claim": "Enrichment is detected about twice as often as depletion, because a resistance allele can score while heterozygous.",
+      "action": "Frame the question as what survives wherever the data allow it, and buy in an enrichment readout in preference to a depletion readout at equal relevance.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "predict_label",
+          "interpret_observation"
+        ],
+        "applies_when": "The question can be posed as either depletion or enrichment, or an enrichment arm exists alongside a dropout arm.",
+        "tags": [
+          "enrichment",
+          "depletion",
+          "budget_spend",
+          "drug_arm",
+          "gain_of_function"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "79% detection for enrichment vs 34-41% for depletion",
+          "finding": "19 of 24 (79%) guides introducing high-impact TP53 variants enriched at FDR < 5% under cisplatin in MELJUSO, against 34-41% detection for high-impact guides in essential genes in the same screens, which the authors attribute to the stronger signal available in positive selection.",
+          "provenance": "Hanna et al. 2021, p.1075",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "A227V scored while heterozygous in 18% of treated clones",
+          "finding": "Clonal genotyping showed 18% of drug-treated clones carried an A227V allele together with a wild-type or silent allele, so the resistance allele is dominant and does not need both copies edited; depletion by contrast needed biallelic loss, which is why it requires higher editing efficiency.",
+          "provenance": "Hanna et al. 2021, p.1071 and Figures S4A-S4D",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "and the harness's own class rates match the asymmetry's cost",
+          "finding": "In the base-editor arm, enrichment is rare (180 of 20,849 guides, 0.86%) against depletion (1,097, 5.26%), so enrichment is easier to detect per edited cell and harder to find by chance, which is what makes an enrichment hit worth more.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.fate_by_arm, BE3/HT29/Dropout",
+          "kind": "measured_by_us"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1071 and p.1075, Figures S4A-S4D; knowledge/evidence/hanna2021_measured_qc.json : qc.fate_by_arm",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Positive selection amplifies rare events while negative selection must overcome the unperturbed majority, in any competitive assay."
+      }
+    },
+    {
+      "id": "ES-vary-the-editor-not-the-condition",
+      "claim": "Cross-arm correlation tells you in advance how much a purchase can add, and the editor axis adds the most.",
+      "action": "Before buying, rank the available axes by how poorly they correlate: change the editor first, the cell line second, and the condition last, because the condition is nearly a repeat purchase.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "report_conclusion"
+        ],
+        "applies_when": "The same variant is purchasable in more than one arm and only one purchase is affordable.",
+        "tags": [
+          "cross_arm",
+          "budget_spend",
+          "knockout_arm",
+          "drug_arm",
+          "cross_cell_line",
+          "aggregation"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "same variant across arms: condition r = 0.89-0.96, cell line r = 0.86-0.91, editor r = 0.55-0.58",
+          "finding": "Dropout against cisplatin within one line correlates at 0.894 (HT29) and 0.961 (MELJUSO); the same arm across lines at 0.906 (dropout) and 0.859 (cisplatin); the same arm across editors at only 0.549-0.577, so the editor axis carries by far the most new information per credit.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.cross_arm_correlations",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "highly correlated arms should be averaged, not bought twice",
+          "finding": "The authors averaged their talazoparib and cisplatin arms precisely because they agreed (r > 0.94), which is free noise reduction over free observations and strictly better than spending a credit to repeat one of them.",
+          "provenance": "Hanna et al. 2021, p.1065",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "knowledge/evidence/hanna2021_measured_qc.json : qc.cross_arm_correlations; Hanna et al. 2021, p.1065",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Expected information gain falls with correlation to what you already hold, whatever the axes happen to be called."
+      }
+    },
+    {
+      "id": "ES-second-guide-is-redundant",
+      "claim": "A second guide for the same variant agrees with the first about nine times in ten, so it mostly buys a repeat.",
+      "action": "Do not buy a second guide for a variant unless the first disagrees with its class prior or with another guide; buy the second guide precisely when there is a discordance to resolve.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "interpret_observation"
+        ],
+        "applies_when": "More than one guide is available for the same variant and one has already been read.",
+        "tags": [
+          "budget_spend",
+          "replicate_noise",
+          "attribution",
+          "low_budget"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "92.6-93.4% of multi-guide variants give a unanimous fate",
+          "finding": "Across the 3,213 variants with more than one attributable guide, guides agreed on the three-way fate for 92.6-93.4% of variants in the base-editor arms and 88.8-89.2% in the knockout arms, so a second guide adds new information roughly 7% of the time.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.multi_guide_fate_agreement",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "only 19% of variants have a second guide at all",
+          "finding": "13,703 of 16,916 attributable variants (81%) are covered by a single guide, so for most variants the choice does not exist and the single reading is all there will ever be.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.guides_per_variant",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "convergence of independent guides is the real replication",
+          "finding": "Four of the ten PARP1 guides with differential inhibitor response targeted the same residue, G646, and the authors treated that convergence as the signal; the paper also stresses that base-editor screens lack the multiple-guides-per-gene redundancy that protects knockout screens.",
+          "provenance": "Hanna et al. 2021, p.1073 and p.1077",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "knowledge/evidence/hanna2021_measured_qc.json : qc.multi_guide_fate_agreement, qc.guides_per_variant; Hanna et al. 2021, p.1073 and p.1077",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "partly",
+        "why": "The 93% figure is library-specific, but the rule to buy a replicate only to resolve a discordance holds generally."
+      }
+    },
+    {
+      "id": "ES-saturation-check",
+      "claim": "Credits buy a few percent of the eligible space, so a credit spent where free evidence already decides the answer changes nothing.",
+      "action": "Check how many free observations already back this category before buying; spend to test a transferable rule in a category the free data leaves open, never to cover the target set.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "report_conclusion"
+        ],
+        "applies_when": "Free anchor observations exist for the category the candidate purchase falls into.",
+        "tags": [
+          "saturation",
+          "budget_spend",
+          "low_budget",
+          "aggregation",
+          "transfer"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "all three policies scored identically to six decimals at 0 and at 10 credits",
+          "finding": "With free anchors covering every category at 10-28 examples, the no-oracle, random and diversity policies all finished at accuracy 0.833819 and macro-F1 0.687316; purchases moved class probabilities by at most 0.05 and flipped no labels.",
+          "provenance": "our harness runs, read from runs/{no_oracle,random,diversity}_s42_c10/evaluation.json during this work; those run directories are gitignored and have since been removed from the tree, and the runs used the labelled synthetic fixture, so the result speaks to decision geometry and carries no biological claim",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "with sparse anchors, buying was worth +0.05 to +0.08 accuracy",
+          "finding": "The same harness with sparse anchors showed acquisition beating no acquisition by 0.05-0.08 accuracy, so the saturation is a property of anchor coverage and not an argument against spending.",
+          "provenance": "our harness runs on the sparse-anchor configuration; not retained as a committed artifact",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "10 credits reveal 2.35% of the 426-pair query pool",
+          "finding": "Our frozen split recorded fraction_revealable_at_10_credits = 0.0235 against 426 eligible query pairs and 343 sealed targets, so covering the target set is arithmetically impossible and the spec designs for that ('ten credits should reveal at most 20% of eligible pairs ... a budget that buys nearly all the query pool fails the design').",
+          "provenance": "our harness run no_oracle_s42_c10, evaluation.json : split_audit, read during this work; synthetic fixture, artifact no longer in the tree; docs/MechanismBox_MVP_Spec_v3.md section 2",
+          "kind": "measured_by_us"
+        }
+      ],
+      "citation": "our harness runs no_oracle/random/diversity_s42_c10, synthetic fixture; artifacts no longer in the tree",
+      "confidence": "medium",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Marginal value falling to zero once a category is determined is a property of the decision, not of the dataset."
+      }
+    },
+    {
+      "id": "ES-knockout-counterscreen",
+      "claim": "A knockout counterscreen separates losing the gene from carrying this variant, but a third of its apparent variant-specific hits are a geometric artefact.",
+      "action": "Read a variant-only effect as a gain-of-function candidate only after excluding the splice-acceptor geometry, and treat an effect equal in both arms as a statement about the gene.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "interpret_observation",
+          "report_conclusion"
+        ],
+        "applies_when": "Both a base-editor and a knockout arm are available for the same target.",
+        "tags": [
+          "knockout_arm",
+          "gain_of_function",
+          "attribution",
+          "splice",
+          "cross_arm"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "pathogenic-vs-benign odds ratio 1.69-1.86 in base-editor arms, 1.12-1.17 in knockout arms",
+          "finding": "Pathogenic guides died more often than benign ones in every base-editor arm (OR 1.691-1.856, p from 1.25e-08 to 3.15e-12) but not significantly in the knockout arms (OR 1.116-1.171, p 0.02-0.105), so the label's signal lives at the variant level and not at the gene level.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.pathogenic_vs_benign_died",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "34.6% (17/49) of base-editor-only dropout hits are a splice-acceptor artefact",
+          "finding": "Among guides scoring only in the base-editor arm, 34.6% (17/49) in dropout and 14.2% (11/77) in cisplatin are positioned so the editor hits a splice acceptor while the wtCas9 cut site falls more than 10 nt into the intron, making them pseudo-false-negatives of the knockout arm rather than gain-of-function candidates.",
+          "provenance": "Hanna et al. 2021, p.1076 and Figures S7E-S7F",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the authors' own gain-of-function filter kept 6 and 21 guides",
+          "finding": "Requiring base-editor-only scoring, VEP moderate impact, and no intron-exon boundary left 6 candidate gain-of-function guides in dropout and 21 in cisplatin out of 68,526, one of which (TUBB4A G244S) is independently supported as dominant-negative.",
+          "provenance": "Hanna et al. 2021, p.1077",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the counterscreen also ran six days shorter",
+          "finding": "The wtCas9 arm was terminated after the second drug pulse, 17 days post-transduction, because of a COVID-19 lab shutdown, while the base-editor arms ran their full course, so part of any base-editor-only effect is the counterscreen having had less time to deplete.",
+          "provenance": "Hanna et al. 2021, STAR Methods, 'Pooled screens'",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "knowledge/evidence/hanna2021_measured_qc.json : qc.pathogenic_vs_benign_died; Hanna et al. 2021, p.1076-1077, Figures S7B-S7F",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Any pair of perturbations with different effective target windows produces the same class of false counterscreen negative."
+      }
+    }
+  ]
+}

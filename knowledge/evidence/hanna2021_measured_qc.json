@@ -1,0 +1,2031 @@
+{
+  "bystander_rule": "editable C = C at sgRNA positions 4-8 not preceded by G; a ClinVar allele is introduced when its SNP position maps onto an editable C of the same chromosome; bystander_count = editable C positions that are not an edited ClinVar position; attributable = exactly one edited ClinVar position and zero bystanders. A guide with no VEP record carries zero ClinVar edits, since the window's genomic coordinates are only available from that record",
+  "control_rule": "negative controls = Library annotation 'Type' in ['Intergenic control', 'Non-targeting control']; z = (lfc - mean(controls)) / sd(controls) computed within each (editor, cell line, condition) arm",
+  "generated_on": "2026-12-01",
+  "outputs": {
+    "variant_fates.parquet": {
+      "bytes": 83386654,
+      "sha256": "4a0dbc76ccf9d32b6e841e91873f99fc124ee45767518368b924f9834cbdfde7"
+    },
+    "variant_fates_sample.csv": {
+      "bytes": 125741,
+      "sha256": "3cec13bfdd4529097986e90e527f1e45a9480bc511b73599e55dc4518576c97a"
+    }
+  },
+  "qc": {
+    "bystander_rule_ground_truth": [
+      {
+        "bystander_count_match": 6,
+        "clinvar_edit_count_match": 6,
+        "n": 6,
+        "sheet": "Dropout BE missense sgRNAs"
+      },
+      {
+        "bystander_count_match": 21,
+        "clinvar_edit_count_match": 21,
+        "n": 21,
+        "sheet": "Cisplatin BE missense sgRNAs"
+      }
+    ],
+    "clinvar_edits_by_bystanders": [
+      {
+        "bystander_count": 0,
+        "clinvar_edit_count": 0,
+        "n": 11651
+      },
+      {
+        "bystander_count": 1,
+        "clinvar_edit_count": 0,
+        "n": 4908
+      },
+      {
+        "bystander_count": 2,
+        "clinvar_edit_count": 0,
+        "n": 2230
+      },
+      {
+        "bystander_count": 3,
+        "clinvar_edit_count": 0,
+        "n": 572
+      },
+      {
+        "bystander_count": 4,
+        "clinvar_edit_count": 0,
+        "n": 42
+      },
+      {
+        "bystander_count": 0,
+        "clinvar_edit_count": 1,
+        "n": 20849
+      },
+      {
+        "bystander_count": 1,
+        "clinvar_edit_count": 1,
+        "n": 17233
+      },
+      {
+        "bystander_count": 2,
+        "clinvar_edit_count": 1,
+        "n": 7405
+      },
+      {
+        "bystander_count": 3,
+        "clinvar_edit_count": 1,
+        "n": 1871
+      },
+      {
+        "bystander_count": 4,
+        "clinvar_edit_count": 1,
+        "n": 168
+      },
+      {
+        "bystander_count": 0,
+        "clinvar_edit_count": 2,
+        "n": 797
+      },
+      {
+        "bystander_count": 1,
+        "clinvar_edit_count": 2,
+        "n": 516
+      },
+      {
+        "bystander_count": 2,
+        "clinvar_edit_count": 2,
+        "n": 175
+      },
+      {
+        "bystander_count": 3,
+        "clinvar_edit_count": 2,
+        "n": 24
+      },
+      {
+        "bystander_count": 4,
+        "clinvar_edit_count": 2,
+        "n": 0
+      },
+      {
+        "bystander_count": 0,
+        "clinvar_edit_count": 3,
+        "n": 53
+      },
+      {
+        "bystander_count": 1,
+        "clinvar_edit_count": 3,
+        "n": 24
+      },
+      {
+        "bystander_count": 2,
+        "clinvar_edit_count": 3,
+        "n": 3
+      },
+      {
+        "bystander_count": 3,
+        "clinvar_edit_count": 3,
+        "n": 0
+      },
+      {
+        "bystander_count": 4,
+        "clinvar_edit_count": 3,
+        "n": 0
+      },
+      {
+        "bystander_count": 0,
+        "clinvar_edit_count": 4,
+        "n": 3
+      },
+      {
+        "bystander_count": 1,
+        "clinvar_edit_count": 4,
+        "n": 2
+      },
+      {
+        "bystander_count": 2,
+        "clinvar_edit_count": 4,
+        "n": 0
+      },
+      {
+        "bystander_count": 3,
+        "clinvar_edit_count": 4,
+        "n": 0
+      },
+      {
+        "bystander_count": 4,
+        "clinvar_edit_count": 4,
+        "n": 0
+      }
+    ],
+    "control_stats": [
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "mean": -0.11999,
+        "size": 982,
+        "std": 0.437006
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "mean": -0.099857,
+        "size": 982,
+        "std": 0.403218
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "mean": -0.101866,
+        "size": 982,
+        "std": 0.420418
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "mean": -0.129581,
+        "size": 982,
+        "std": 0.41464
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "mean": -0.129637,
+        "size": 982,
+        "std": 0.416279
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "mean": -0.123697,
+        "size": 982,
+        "std": 0.424986
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "mean": 0.113976,
+        "size": 982,
+        "std": 0.525488
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "mean": 0.114656,
+        "size": 982,
+        "std": 0.506546
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "mean": 0.134053,
+        "size": 982,
+        "std": 0.516471
+      }
+    ],
+    "counts": {
+      "attributable_guides": 20849,
+      "attributable_guides_passing_paper_qc": 20338,
+      "distinct_attributable_clinvar_variants": 16916,
+      "distinct_attributable_genes": 2692,
+      "guides_joined_to_counts": 68526,
+      "guides_with_clinvar_allele": 66564,
+      "negative_control_guides": 982,
+      "paper_negative_control_guides": 1471,
+      "positive_control_guides": 491,
+      "table_attributable_rows": 187641,
+      "table_rows": 616734,
+      "total_guides_in_library": 68526
+    },
+    "cross_arm_correlations": [
+      {
+        "comparison": "BE3 HT29 vs BE3 MELJUSO, Dropout",
+        "n": 68526,
+        "paper": 0.9,
+        "r": 0.9058
+      },
+      {
+        "comparison": "BE3 HT29 vs BE3 MELJUSO, Cisplatin",
+        "n": 68526,
+        "paper": 0.07,
+        "r": 0.8593
+      },
+      {
+        "comparison": "BE3 HT29 vs BE3 MELJUSO, Hygromycin",
+        "n": 68526,
+        "paper": NaN,
+        "r": 0.8909
+      },
+      {
+        "comparison": "BE3 HT29 vs wtCas9 HT29, Dropout",
+        "n": 68526,
+        "paper": NaN,
+        "r": 0.5773
+      },
+      {
+        "comparison": "BE3 HT29 vs wtCas9 HT29, Cisplatin",
+        "n": 68526,
+        "paper": NaN,
+        "r": 0.5486
+      },
+      {
+        "comparison": "BE3 HT29 vs wtCas9 HT29, Hygromycin",
+        "n": 68526,
+        "paper": NaN,
+        "r": 0.5513
+      },
+      {
+        "comparison": "BE3 HT29, Dropout vs Cisplatin",
+        "n": 68526,
+        "paper": NaN,
+        "r": 0.8944
+      },
+      {
+        "comparison": "BE3 MELJUSO, Dropout vs Cisplatin",
+        "n": 68526,
+        "paper": NaN,
+        "r": 0.9614
+      },
+      {
+        "comparison": "BE3 HT29 vs BE3 MELJUSO, Cisplatin minus Dropout",
+        "n": 68526,
+        "paper": 0.07,
+        "r": 0.0744
+      },
+      {
+        "comparison": "BE3 HT29 vs BE3 MELJUSO, Hygromycin minus Dropout",
+        "n": 68526,
+        "paper": NaN,
+        "r": 0.0122
+      }
+    ],
+    "distinct_variants_by_significance": [
+      {
+        "all_attributable_guides": 5974,
+        "clinical_significance_class": "benign",
+        "guides_passing_paper_qc": 5826
+      },
+      {
+        "all_attributable_guides": 1143,
+        "clinical_significance_class": "conflicting",
+        "guides_passing_paper_qc": 1128
+      },
+      {
+        "all_attributable_guides": 311,
+        "clinical_significance_class": "other",
+        "guides_passing_paper_qc": 301
+      },
+      {
+        "all_attributable_guides": 2277,
+        "clinical_significance_class": "pathogenic",
+        "guides_passing_paper_qc": 2224
+      },
+      {
+        "all_attributable_guides": 7131,
+        "clinical_significance_class": "vus",
+        "guides_passing_paper_qc": 6970
+      },
+      {
+        "all_attributable_guides": 16916,
+        "clinical_significance_class": "TOTAL",
+        "guides_passing_paper_qc": 16528
+      }
+    ],
+    "fate_by_arm": [
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 1059
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 181
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 19609
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 1097
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 180
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 19572
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 1043
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 185
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 19621
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 1038
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 242
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 19569
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 981
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 231
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 19637
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 997
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 201
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 19651
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 2358
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 26
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 18465
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 2254
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 14
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 18581
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 2378
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 12
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 18459
+      }
+    ],
+    "fate_by_significance": [
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 330
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 64
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 6966
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 64
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 11
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 1346
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 22
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 5
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 365
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 221
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 24
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 2512
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 417
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 76
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 8326
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 355
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 63
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 6942
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 63
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 15
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 1343
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 22
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 3
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 367
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 219
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 18
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 2520
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 435
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 81
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 8303
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 340
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 65
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 6955
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 63
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 15
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 1343
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 17
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 5
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 370
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 220
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 21
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 2516
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 399
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 78
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 8342
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "benign",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 332
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "benign",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 72
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "benign",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 6956
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "conflicting",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 57
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "conflicting",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 24
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "conflicting",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 1340
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "other",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 25
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "other",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 4
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "other",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 363
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 219
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 37
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 2501
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "vus",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 403
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "vus",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 105
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "vus",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 8311
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "benign",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 322
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "benign",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 85
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "benign",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 6953
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "conflicting",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 60
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "conflicting",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 18
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "conflicting",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 1343
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "other",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 21
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "other",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 2
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "other",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 369
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 198
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 27
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 2532
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "vus",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 377
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "vus",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 99
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "vus",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 8343
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "benign",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 332
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "benign",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 63
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "benign",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 6965
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "conflicting",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 57
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "conflicting",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 19
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "conflicting",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 1345
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "other",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 19
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "other",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 2
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "other",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 371
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 210
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 26
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 2521
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "vus",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "died",
+        "n": 376
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "vus",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "grew_better",
+        "n": 91
+      },
+      {
+        "cell_line": "MELJUSO",
+        "clinical_significance_class": "vus",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "fate": "unchanged",
+        "n": 8352
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 825
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 9
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 6526
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 152
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 1269
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 50
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 2
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 340
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 355
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 4
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 2398
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 966
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 11
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 7842
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 795
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 4
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 6561
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 133
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 1288
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 43
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 349
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 330
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 2
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 2425
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 943
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 8
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 7868
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 856
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 5
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "benign",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 6499
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 143
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "conflicting",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 1278
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 47
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "other",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 345
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 353
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 2
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "pathogenic",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 2402
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "died",
+        "n": 965
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "grew_better",
+        "n": 5
+      },
+      {
+        "cell_line": "HT29",
+        "clinical_significance_class": "vus",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "fate": "unchanged",
+        "n": 7849
+      }
+    ],
+    "guides_per_variant": {
+      "1": 13703,
+      "2": 2576,
+      "3": 558,
+      "4": 75,
+      "5": 4
+    },
+    "multi_guide_fate_agreement": [
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "unanimous": 2976,
+        "unanimous_pct": 92.62,
+        "variants": 3213
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "unanimous": 2976,
+        "unanimous_pct": 92.62,
+        "variants": 3213
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "unanimous": 2984,
+        "unanimous_pct": 92.87,
+        "variants": 3213
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Cisplatin",
+        "editor": "BE3",
+        "unanimous": 2998,
+        "unanimous_pct": 93.31,
+        "variants": 3213
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Dropout",
+        "editor": "BE3",
+        "unanimous": 2993,
+        "unanimous_pct": 93.15,
+        "variants": 3213
+      },
+      {
+        "cell_line": "MELJUSO",
+        "condition": "Hygromycin",
+        "editor": "BE3",
+        "unanimous": 3000,
+        "unanimous_pct": 93.37,
+        "variants": 3213
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Cisplatin",
+        "editor": "wtCas9",
+        "unanimous": 2855,
+        "unanimous_pct": 88.86,
+        "variants": 3213
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Dropout",
+        "editor": "wtCas9",
+        "unanimous": 2866,
+        "unanimous_pct": 89.2,
+        "variants": 3213
+      },
+      {
+        "cell_line": "HT29",
+        "condition": "Hygromycin",
+        "editor": "wtCas9",
+        "unanimous": 2852,
+        "unanimous_pct": 88.76,
+        "variants": 3213
+      }
+    ],
+    "null_counts": {
+      "clinical_significance": 35685,
+      "clinvar_allele_id": 34371,
+      "consequence": 120771,
+      "fate": 0,
+      "lfc": 0,
+      "variant_id": 34371,
+      "z": 0
+    },
+    "pathogenic_fraction": {
+      "observed_denominator": 20338,
+      "observed_numerator": 2696,
+      "paper_denominator": 20353,
+      "paper_numerator": 2626
+    },
+    "pathogenic_vs_benign_died": [
+      {
+        "arm": "BE3 HT29 Cisplatin",
+        "benign_died": 330,
+        "benign_died_pct": 4.48,
+        "benign_n": 7360,
+        "chi2": 48.59,
+        "odds_ratio": 1.856,
+        "p": "3.15e-12",
+        "patho_died": 221,
+        "patho_died_pct": 8.02,
+        "patho_n": 2757
+      },
+      {
+        "arm": "BE3 HT29 Dropout",
+        "benign_died": 355,
+        "benign_died_pct": 4.82,
+        "benign_n": 7360,
+        "chi2": 36.48,
+        "odds_ratio": 1.703,
+        "p": "1.54e-09",
+        "patho_died": 219,
+        "patho_died_pct": 7.94,
+        "patho_n": 2757
+      },
+      {
+        "arm": "BE3 HT29 Hygromycin",
+        "benign_died": 340,
+        "benign_died_pct": 4.62,
+        "benign_n": 7360,
+        "chi2": 43.31,
+        "odds_ratio": 1.79,
+        "p": "4.68e-11",
+        "patho_died": 220,
+        "patho_died_pct": 7.98,
+        "patho_n": 2757
+      },
+      {
+        "arm": "BE3 MELJUSO Cisplatin",
+        "benign_died": 332,
+        "benign_died_pct": 4.51,
+        "benign_n": 7360,
+        "chi2": 45.89,
+        "odds_ratio": 1.827,
+        "p": "1.25e-11",
+        "patho_died": 219,
+        "patho_died_pct": 7.94,
+        "patho_n": 2757
+      },
+      {
+        "arm": "BE3 MELJUSO Dropout",
+        "benign_died": 322,
+        "benign_died_pct": 4.38,
+        "benign_n": 7360,
+        "chi2": 32.41,
+        "odds_ratio": 1.691,
+        "p": "1.25e-08",
+        "patho_died": 198,
+        "patho_died_pct": 7.18,
+        "patho_n": 2757
+      },
+      {
+        "arm": "BE3 MELJUSO Hygromycin",
+        "benign_died": 332,
+        "benign_died_pct": 4.51,
+        "benign_n": 7360,
+        "chi2": 38.16,
+        "odds_ratio": 1.745,
+        "p": "6.5e-10",
+        "patho_died": 210,
+        "patho_died_pct": 7.62,
+        "patho_n": 2757
+      },
+      {
+        "arm": "wtCas9 HT29 Cisplatin",
+        "benign_died": 825,
+        "benign_died_pct": 11.21,
+        "benign_n": 7360,
+        "chi2": 5.41,
+        "odds_ratio": 1.171,
+        "p": "0.02",
+        "patho_died": 355,
+        "patho_died_pct": 12.88,
+        "patho_n": 2757
+      },
+      {
+        "arm": "wtCas9 HT29 Dropout",
+        "benign_died": 795,
+        "benign_died_pct": 10.8,
+        "benign_n": 7360,
+        "chi2": 2.77,
+        "odds_ratio": 1.123,
+        "p": "0.0962",
+        "patho_died": 330,
+        "patho_died_pct": 11.97,
+        "patho_n": 2757
+      },
+      {
+        "arm": "wtCas9 HT29 Hygromycin",
+        "benign_died": 856,
+        "benign_died_pct": 11.63,
+        "benign_n": 7360,
+        "chi2": 2.62,
+        "odds_ratio": 1.116,
+        "p": "0.105",
+        "patho_died": 353,
+        "patho_died_pct": 12.8,
+        "patho_n": 2757
+      }
+    ],
+    "replicate_correlations_lfc": [
+      {
+        "A-B": 0.7237,
+        "A-C": 0.67,
+        "B-C": 0.6874,
+        "arm": "BE3 HT29 Cisplatin",
+        "n": 68526
+      },
+      {
+        "A-B": 0.8448,
+        "A-C": 0.8467,
+        "B-C": 0.8606,
+        "arm": "BE3 HT29 Dropout",
+        "n": 68526
+      },
+      {
+        "A-B": 0.7839,
+        "A-C": 0.7986,
+        "B-C": 0.8096,
+        "arm": "BE3 HT29 Hygromycin",
+        "n": 68526
+      },
+      {
+        "A-B": 0.8633,
+        "A-C": 0.8792,
+        "B-C": 0.8681,
+        "arm": "BE3 MELJUSO Cisplatin",
+        "n": 68526
+      },
+      {
+        "A-B": 0.8772,
+        "A-C": 0.8845,
+        "B-C": 0.873,
+        "arm": "BE3 MELJUSO Dropout",
+        "n": 68526
+      },
+      {
+        "A-B": 0.8593,
+        "A-C": 0.8526,
+        "B-C": 0.8613,
+        "arm": "BE3 MELJUSO Hygromycin",
+        "n": 68526
+      },
+      {
+        "A-B": 0.925,
+        "A-C": 0.8794,
+        "B-C": 0.8726,
+        "arm": "wtCas9 HT29 Cisplatin",
+        "n": 68526
+      },
+      {
+        "A-B": 0.9321,
+        "A-C": 0.9297,
+        "B-C": 0.9411,
+        "arm": "wtCas9 HT29 Dropout",
+        "n": 68526
+      },
+      {
+        "A-B": 0.9271,
+        "A-C": 0.9161,
+        "B-C": 0.9233,
+        "arm": "wtCas9 HT29 Hygromycin",
+        "n": 68526
+      }
+    ],
+    "replicate_correlations_lfc_qc": [
+      {
+        "A-B": 0.702,
+        "A-C": 0.6464,
+        "B-C": 0.6656,
+        "arm": "BE3 HT29 Cisplatin",
+        "n": 66789
+      },
+      {
+        "A-B": 0.8274,
+        "A-C": 0.8292,
+        "B-C": 0.845,
+        "arm": "BE3 HT29 Dropout",
+        "n": 66789
+      },
+      {
+        "A-B": 0.7622,
+        "A-C": 0.7773,
+        "B-C": 0.7901,
+        "arm": "BE3 HT29 Hygromycin",
+        "n": 66789
+      },
+      {
+        "A-B": 0.8508,
+        "A-C": 0.8676,
+        "B-C": 0.8559,
+        "arm": "BE3 MELJUSO Cisplatin",
+        "n": 66789
+      },
+      {
+        "A-B": 0.8637,
+        "A-C": 0.8732,
+        "B-C": 0.8601,
+        "arm": "BE3 MELJUSO Dropout",
+        "n": 66789
+      },
+      {
+        "A-B": 0.8431,
+        "A-C": 0.8367,
+        "B-C": 0.8466,
+        "arm": "BE3 MELJUSO Hygromycin",
+        "n": 66789
+      },
+      {
+        "A-B": 0.9142,
+        "A-C": 0.8631,
+        "B-C": 0.8556,
+        "arm": "wtCas9 HT29 Cisplatin",
+        "n": 66695
+      },
+      {
+        "A-B": 0.921,
+        "A-C": 0.9189,
+        "B-C": 0.9317,
+        "arm": "wtCas9 HT29 Dropout",
+        "n": 66695
+      },
+      {
+        "A-B": 0.916,
+        "A-C": 0.9031,
+        "B-C": 0.912,
+        "arm": "wtCas9 HT29 Hygromycin",
+        "n": 66695
+      }
+    ],
+    "replicate_correlations_lognorm_qc": [
+      {
+        "A-B": 0.8522,
+        "A-C": 0.8158,
+        "B-C": 0.8248,
+        "arm": "BE3 HT29 Cisplatin",
+        "n": 66789
+      },
+      {
+        "A-B": 0.9221,
+        "A-C": 0.9226,
+        "B-C": 0.9286,
+        "arm": "BE3 HT29 Dropout",
+        "n": 66789
+      },
+      {
+        "A-B": 0.8866,
+        "A-C": 0.8942,
+        "B-C": 0.8981,
+        "arm": "BE3 HT29 Hygromycin",
+        "n": 66789
+      },
+      {
+        "A-B": 0.9322,
+        "A-C": 0.942,
+        "B-C": 0.9343,
+        "arm": "BE3 MELJUSO Cisplatin",
+        "n": 66789
+      },
+      {
+        "A-B": 0.9408,
+        "A-C": 0.943,
+        "B-C": 0.9375,
+        "arm": "BE3 MELJUSO Dropout",
+        "n": 66789
+      },
+      {
+        "A-B": 0.9301,
+        "A-C": 0.9257,
+        "B-C": 0.9302,
+        "arm": "BE3 MELJUSO Hygromycin",
+        "n": 66789
+      },
+      {
+        "A-B": 0.9488,
+        "A-C": 0.915,
+        "B-C": 0.9101,
+        "arm": "wtCas9 HT29 Cisplatin",
+        "n": 66695
+      },
+      {
+        "A-B": 0.9546,
+        "A-C": 0.9533,
+        "B-C": 0.9605,
+        "arm": "wtCas9 HT29 Dropout",
+        "n": 66695
+      },
+      {
+        "A-B": 0.9493,
+        "A-C": 0.9418,
+        "B-C": 0.9469,
+        "arm": "wtCas9 HT29 Hygromycin",
+        "n": 66695
+      }
+    ],
+    "substitution_consistency": {
+      "agree_with_vep_substitution": 5990,
+      "agree_with_vep_synonymous": 3592,
+      "attributable_guides_with_codons": 16727,
+      "resolved_to_one_residue": 16725,
+      "resolved_with_protein_position": 16725,
+      "vep_one_residue_substitutions": 5990,
+      "vep_one_residue_synonymous": 3592
+    }
+  },
+  "qc_flags": {
+    "offtarget_bin1_max": 5,
+    "pdna_lognorm_mean_sd": {
+      "BE3_HT29": [
+        3.8504760068083725,
+        0.5908119685235771
+      ],
+      "BE3_Meljuso": [
+        3.8504760068083725,
+        0.5908119685235771
+      ],
+      "wtCas9_HT29": [
+        3.827018565364274,
+        0.6496338737136853
+      ]
+    },
+    "pdna_lognorm_sd_cutoff": 3.0
+  },
+  "rows_in": {
+    "BE3_HT29": 68526,
+    "BE3_Meljuso": 68526,
+    "annotation_sheet": 68526,
+    "wtCas9_HT29": 68526
+  },
+  "rows_out": {
+    "attributable_rows": 187641,
+    "sample_csv": 200,
+    "variant_fates_parquet": 616734
+  },
+  "script_version": "1.0.0",
+  "source": {
+    "accessed_date": "2026-12-01",
+    "local_path": "/Users/hoangdang/Documents/ai-coscientist/data/raw/hanna2021/mmc6_TableS6_clinvar.xlsx",
+    "paper_citation": "Hanna et al. 2021, Cell 184:1064-1080",
+    "paper_doi": "10.1016/j.cell.2021.01.012",
+    "paper_pmid": "33606977",
+    "sha256": "c03dfb472e308baa275db01c38d4a8ae00b1fd9958ed2d7643eeffd011e875f5",
+    "sheets_read": [
+      "Library annotation",
+      "BE3_HT29",
+      "BE3_Meljuso",
+      "wtCas9_HT29",
+      "Dropout BE missense sgRNAs",
+      "Cisplatin BE missense sgRNAs"
+    ],
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S009286742100012X-mmc6.xlsx"
+  },
+  "threshold_T": 2.0
+}

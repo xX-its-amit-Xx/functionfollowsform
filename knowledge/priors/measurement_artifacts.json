@@ -1,0 +1,300 @@
+{
+  "group": "measurement_artifacts",
+  "schema_version": "1",
+  "priors": [
+    {
+      "id": "MA-null-is-weak",
+      "claim": "Most no-effect readings in a base-editor arm are failed edits rather than tolerant variants.",
+      "action": "Treat evidence asymmetrically: act on a strong depletion, discount a null to near zero, and never spend a credit to confirm a null.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "interpret_observation",
+          "predict_label",
+          "report_conclusion"
+        ],
+        "applies_when": "Any time a measurement comes back unchanged, or a purchase is considered whose likely outcome is unchanged.",
+        "tags": [
+          "null_result",
+          "editing_efficiency",
+          "base_editor_arm",
+          "budget_spend"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "41% (HT29) / 34% (MELJUSO) of guides that should have scored did",
+          "finding": "Of 447 high-impact guides targeting known essential genes, only 182 (41%) and 152 (34%) depleted past a 5% empirical FDR threshold; the authors offer this as their estimate of base-editing efficiency in negative selection.",
+          "provenance": "Hanna et al. 2021, p.1075, 'Functional screens of 52,034 variants in ClinVar'",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "median 46.6% C>T conversion in the target window",
+          "finding": "Deep sequencing of 13 validated guides gave a median 46.6% C>T conversion at protospacer positions 4-8, so every screen well is a mixture of edited and unedited cells and the unedited fraction dilutes any real effect.",
+          "provenance": "Hanna et al. 2021, p.1068, 'Validation of BRCA1 and BRCA2 loss-of-function alleles'",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the authors' own caution",
+          "finding": "'Non-scoring sgRNAs should not be conflated with benign mutations, as the primary screen is unable to rule out ineffective editing for any non-scoring sgRNA.'",
+          "provenance": "Hanna et al. 2021, p.1065-1066",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the editor alone moves detection threefold",
+          "finding": "In one library and cell line, BE3.9max depleted 30.5% of nonsense and 35.1% of splice-site guides in pan-lethal genes against 9.4% and 22.2% for BE4max (ROC-AUC 0.69 vs 0.62), so how little a null means depends on which editor produced it.",
+          "provenance": "Hanna et al. 2021, p.1065 and Figures S1B-S1D",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "8 of 51 guides scored only in the higher-efficiency assay, 2 only in base editing",
+          "finding": "Comparing the same 51 guides across base editing and saturation genome editing, four times as many scored only in SGE as only in base editing, and five of those eight introduced nonsense or splice-site mutations; the authors read the asymmetry as false negatives of the base-editor screen.",
+          "provenance": "Hanna et al. 2021, p.1066-1068 and Figure 2H",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, doi:10.1016/j.cell.2021.01.012, PMID 33606977",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Any perturbation whose reagent fires with probability well below one produces the same asymmetry between a hit and a null."
+      },
+      "always": true
+    },
+    {
+      "id": "MA-bystander-attribution",
+      "claim": "Fewer than a third of guides carry exactly one intended edit and no bystander, so a phenotype usually cannot be attributed to the named variant.",
+      "action": "Check the edit window is clean before attributing a phenotype to a variant; if it is not, discount the observation and report that the guide scored, and state the aggregation rule whenever you collapse guides into a variant.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "interpret_observation",
+          "report_conclusion"
+        ],
+        "applies_when": "Attributing any scoring guide to a specific variant, or choosing between candidate pairs to buy.",
+        "tags": [
+          "bystander",
+          "attribution",
+          "base_editor_arm",
+          "missense",
+          "aggregation",
+          "published_number"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "20,849 of 68,526 guides (30.4%) are cleanly attributable",
+          "finding": "An editable cytosine is one at protospacer positions 4-8 not preceded by G; only 20,849 of the library's 68,526 guides carry exactly one edited ClinVar position and zero bystanders.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.counts.attributable_guides, qc.counts.total_guides_in_library, qc.clinvar_edits_by_bystanders",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "17,233 guides carry one intended edit plus exactly one bystander",
+          "finding": "The largest contaminated class is one intended edit with a single bystander, so the usual failure is a two-variant allele rather than a wildly multiplexed one, and the bystander is often the stronger of the pair.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.clinvar_edits_by_bystanders",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "the ClinVar library deliberately kept GC-motif edits",
+          "finding": "Unlike the tiling libraries, the ClinVar library included guides whose SNP-generating edit sits in a GC motif, a context strongly disfavoured by the APOBEC1 domain, so part of the menu cannot produce its intended edit at all.",
+          "provenance": "Hanna et al. 2021, STAR Methods, 'ClinVar library design' and 'Tiling library annotation'",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the paper's own guide-to-variant rule is the minimum over predicted edits",
+          "finding": "To compare against saturation genome editing the authors took the minimum score over all mutations a guide was predicted to make, 'reasoning that, in most cases, the mutation with the most deleterious effect should drive the behavior of the sgRNA' - an explicit aggregation assumption that any guide-to-variant transfer has to state.",
+          "provenance": "Hanna et al. 2021, STAR Methods, 'External datasets'",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080; our QC artifact knowledge/evidence/hanna2021_measured_qc.json (Table S6, mmc6, sha256 c03dfb47...)",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Any reagent that perturbs a window rather than a point carries the same gap between the intended and the delivered genotype."
+      }
+    },
+    {
+      "id": "MA-causal-allele-unknown",
+      "claim": "The allele driving a guide's phenotype is frequently not the edit that guide was predicted to make.",
+      "action": "State a conclusion about a scoring guide as a claim about the guide, and name the predicted variant as the leading candidate rather than the finding.",
+      "scope": {
+        "decisions": [
+          "interpret_observation",
+          "predict_label",
+          "report_conclusion"
+        ],
+        "applies_when": "Reading any guide that scored, and especially any guide that enriched.",
+        "tags": [
+          "attribution",
+          "enrichment",
+          "synonymous",
+          "base_editor_arm"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "sg1: predicted D369N/V370I, causal allele W372 nonsense",
+          "finding": "Deep sequencing showed the depleting alleles of sg1 carried a nonsense mutation at W372 from a C>T edit at protospacer position 2, not either predicted missense change.",
+          "provenance": "Hanna et al. 2021, p.1068 and Figures 3F-3G",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "causal edits 50-52 nt outside the protospacer",
+          "finding": "sg24-sg27 edited two cytosines 50-52 nt outside the protospacer in 6.2-26.1% of reads, and those alleles enriched only when they also carried S145F, a residue in the BCL2L1 drug-binding pocket.",
+          "provenance": "Hanna et al. 2021, p.1073 and Figures 5H-5J",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "top 5 enriched guides were predicted silent or no-edit",
+          "finding": "In the BCL2L1 co-treatment arm the five most enriched guides were all predicted to make no edits or silent mutations, which the authors attribute to out-of-window or C>R editing; a predicted-silent guide scoring in an enrichment arm is expected, not a QC failure.",
+          "provenance": "Hanna et al. 2021, p.1071",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, Figures 3, 5 and S5",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Wherever the perturbation is predicted rather than sequenced, the predicted and the causal genotype can diverge."
+      }
+    },
+    {
+      "id": "MA-arm-reliability",
+      "claim": "Screen arms differ by a third in replicate agreement, so the same effect size carries different weight in different arms.",
+      "action": "Weight an observation by its arm's replicate correlation, and when a question can be asked in either of two arms, buy it in the more reliable one.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "interpret_observation",
+          "predict_label"
+        ],
+        "applies_when": "Choosing between arms for the same question, or comparing effect sizes measured in different arms.",
+        "tags": [
+          "replicate_noise",
+          "drug_arm",
+          "cross_arm",
+          "budget_spend"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "replicate r 0.65 (BE3/HT29/cisplatin) to 0.93 (wtCas9/HT29/dropout)",
+          "finding": "Pairwise replicate log-fold-change correlations after the paper's own QC filters run from 0.646-0.702 in BE3/HT29/cisplatin to 0.919-0.932 in wtCas9/HT29/dropout; drug arms are the least reproducible in both cell lines.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.replicate_correlations_lfc_qc",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "log-normalized counts agree better than the log-fold changes built from them",
+          "finding": "The same replicates correlate at 0.82-0.96 on log-normalized counts but only 0.65-0.93 on the derived log-fold changes, so every differencing step costs reliability and a differenced quantity needs a larger effect to clear the same bar.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.replicate_correlations_lognorm_qc vs qc.replicate_correlations_lfc_qc",
+          "kind": "measured_by_us"
+        }
+      ],
+      "citation": "knowledge/evidence/hanna2021_measured_qc.json, our analysis of Hanna et al. 2021 Table S6",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Replicate agreement is computable for any multi-replicate assay and always bounds what one measurement can settle."
+      }
+    },
+    {
+      "id": "MA-controls-define-zero",
+      "claim": "The negative-control set decides where zero sits, and its mean is neither zero nor the same across arms.",
+      "action": "Read the arm's own control distributions before reading any score or spending any credit; re-derive a z rather than trusting one computed against a different control set, and if the positive controls barely separate from the negative ones, buy in a different arm.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "interpret_observation",
+          "predict_label",
+          "report_conclusion"
+        ],
+        "applies_when": "Any time a z-score or a threshold is used, and always before comparing scores across arms or sources.",
+        "tags": [
+          "controls",
+          "normalization",
+          "threshold",
+          "cross_arm",
+          "budget_spend"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "0.47 z of swing between editors at lfc = 0",
+          "finding": "Negative controls average -0.100 (sd 0.403) in BE3/HT29/dropout and +0.115 (sd 0.507) in wtCas9/HT29/dropout, so a guide at lfc exactly 0 reads z = +0.25 in the base-editor arm and z = -0.23 in the knockout arm, and the knockout arm's control sd is 1.26x wider.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.control_stats, with the z values computed from the retained means and sds",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "about 0.22 sd per z-score from the control set alone",
+          "finding": "Swapping our 982-guide control set (intergenic plus non-targeting) for the paper's 1,471-guide set, which also includes splice-site guides in nonessential genes, shifted every z-score by roughly 0.22 sd.",
+          "provenance": "our screen-preparation run over Hanna et al. Table S6; the retained QC artifact records only the 982-guide statistics (qc.counts.negative_control_guides vs qc.counts.paper_negative_control_guides), so this particular shift cannot be recomputed from it",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "threshold taken from a consequence-matched control class",
+          "finding": "The authors set their 5% empirical FDR cutoff at the 5th percentile of guides targeting splice sites in nonessential genes, giving z = -1.2 in HT29 and -1.3 in MELJUSO, far looser than an arbitrary |z| > 2 and different per cell line.",
+          "provenance": "Hanna et al. 2021, p.1075",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "982 negative and 491 positive control guides, free in every arm",
+          "finding": "The library carries 982 intergenic and non-targeting negative controls and 491 essential-splice-site positive controls in every arm, so each arm's full dynamic range is measurable before any credit is spent.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.counts.negative_control_guides, qc.counts.positive_control_guides",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "every threshold in the paper came from a control experiment",
+          "finding": "Both the FDR cutoff (5th percentile of nonessential-splice-site guides) and the allele-level 10% cutoff (from 155 empty-vector clones, in which no non-wild-type allele exceeded 10%) were set by controls rather than by the measurements being judged.",
+          "provenance": "Hanna et al. 2021, p.1075 and STAR Methods, 'Single cell cloning and analysis'",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "knowledge/evidence/hanna2021_measured_qc.json : qc.control_stats, control_rule; Hanna et al. 2021, p.1075 and STAR Methods 'Analysis of ClinVar screens'",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Every normalized score inherits its zero and its scale from a control set that the reader has to name."
+      }
+    },
+    {
+      "id": "MA-zero-can-mean-unannotated",
+      "claim": "A zero in an annotation column can mean the feature was never measured rather than measured absent.",
+      "action": "Separate measured-absent from not-annotated before using a zero or a missing label as evidence, and abstain rather than scoring the difference.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "interpret_observation",
+          "predict_label",
+          "report_conclusion"
+        ],
+        "applies_when": "Reading any annotation count, consequence class or clinical label that could be absent.",
+        "tags": [
+          "missing_data",
+          "attribution",
+          "clinvar_label"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "11,651 guides sit at zero edits and zero bystanders",
+          "finding": "The bystander rule reads a window's genomic coordinates only from a VEP record, so a guide with no VEP record is recorded as carrying zero ClinVar edits; 11,651 guides occupy that cell and cannot be told apart from genuinely clean, genuinely unedited guides without the record.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : bystander_rule and qc.clinvar_edits_by_bystanders",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "consequence missing in 120,771 of 616,734 rows (19.6%)",
+          "finding": "Consequence is null in 19.6% of the joined table's rows and variant_id in 34,371, so missingness is a large structured class rather than a rounding detail, while fate, lfc and z are never null.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.null_counts, qc.rows_out",
+          "kind": "measured_by_us"
+        }
+      ],
+      "citation": "knowledge/evidence/hanna2021_measured_qc.json : qc.null_counts, bystander_rule; docs/MechanismBox_MVP_Spec_v3.md section 9 ('Missing is null, never zero')",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Any join of measurements onto annotations produces rows where the annotation, not the measurement, is what is missing."
+      }
+    }
+  ]
+}

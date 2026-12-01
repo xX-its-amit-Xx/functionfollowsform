@@ -19,3 +19,12 @@ dashboard/public/status.json
 
 # working backups made by agents mid-task
 _backup/
+
+# from the knowledge-layer workstream (hoang/knowledge-harness)
+.env
+.venv/
+data.md
+data/
+runs/
+docs/*.pdf
+all_genes_mutation_hits.tsv

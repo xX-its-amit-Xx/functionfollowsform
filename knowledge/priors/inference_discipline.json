@@ -1,0 +1,276 @@
+{
+  "group": "inference_discipline",
+  "schema_version": "1",
+  "priors": [
+    {
+      "id": "ID-label-is-posterior-not-prior",
+      "claim": "A clinical pathogenicity label is weak for predicting a cellular phenotype and strong for interpreting one.",
+      "action": "Do not raise a death prediction because a variant is labelled pathogenic; do raise your confidence that a strong hit is real when it also carries the label, and read how the label classes were built before comparing their rates.",
+      "scope": {
+        "decisions": [
+          "predict_label",
+          "interpret_observation",
+          "report_conclusion"
+        ],
+        "applies_when": "A ClinVar or other clinical significance label is available for the variant.",
+        "tags": [
+          "clinvar_label",
+          "missense",
+          "strong_effect",
+          "transfer",
+          "label_construction"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "forward: 7.94% of pathogenic vs 4.82% of benign guides died (OR 1.70)",
+          "finding": "In BE3/HT29/dropout, 219 of 2,757 pathogenic guides died against 355 of 7,360 benign (OR 1.703, p = 1.54e-09); the label shifts the death rate by three percentage points off a base rate of five, which is significant and nearly useless as a prediction.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.pathogenic_vs_benign_died",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "reverse: 13% of clean guides are pathogenic, rising to 42-44% above |z| > 4",
+          "finding": "Among guides making a single clean ClinVar edit, 13% (2,626/20,353) were pathogenic, but among those at |z| > 4 the fraction rose to 42% (28/66) in HT29 and 44% (25/57) in MELJUSO, a threefold enrichment in the interpretive direction.",
+          "provenance": "Hanna et al. 2021, Figure S6E",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "restricted to missense, the forward direction nearly vanishes",
+          "finding": "Within missense variants alone the gap narrowed to 53/1,170 (4.5%) pathogenic against 40/1,142 (3.5%) benign, so most of the label's apparent power is carried by consequence class rather than by the label itself.",
+          "provenance": "our screen-preparation run over Hanna et al. Table S6; the retained QC artifact aggregates significance across consequence classes, so this missense-only split is not recomputable from it",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "benign requires no unlisted mutations; pathogenic tolerates any company",
+          "finding": "The clinical significance bin took the most severe interpretation across every ClinVar SNP a guide introduced, ranking 'variant not listed in ClinVar' above likely benign, so a guide was binned benign only if it introduced nothing unlisted while a pathogenic bin tolerates unknown bystanders; part of the rate gap is this asymmetry rather than biology.",
+          "provenance": "Hanna et al. 2021, STAR Methods, 'Tiling library annotation'",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "7,131 VUS and 5,974 benign against 2,277 pathogenic variants",
+          "finding": "The classes being compared are unequal as well as differently constructed, with variants of uncertain significance the largest group of all 16,916 attributable variants.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.distinct_variants_by_significance",
+          "kind": "measured_by_us"
+        }
+      ],
+      "citation": "knowledge/evidence/hanna2021_measured_qc.json : qc.pathogenic_vs_benign_died; Hanna et al. 2021, Figure S6E",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "A label built from clinical ascertainment predicts clinical consequence, not survival of a cancer cell line, wherever the two are joined."
+      }
+    },
+    {
+      "id": "ID-curated-set-does-not-transfer",
+      "claim": "The same label discriminates superbly in a curated handful of genes and barely at all across a library.",
+      "action": "Never carry a reported AUC or accuracy across scopes; restate which population it was measured on and re-derive it for the population you are predicting.",
+      "scope": {
+        "decisions": [
+          "predict_label",
+          "report_conclusion",
+          "interpret_observation"
+        ],
+        "applies_when": "A published performance figure is being used as a prior for a different and usually broader population.",
+        "tags": [
+          "clinvar_label",
+          "published_number",
+          "transfer",
+          "strong_effect"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "AUC 0.85 (BRCA1) and 0.96 (BRCA2) on a curated 55- and 52-variant set",
+          "finding": "Against ClinVar variants with at least a one-gold-star review status in two deeply tiled, heavily studied genes, the screens separated pathogenic from benign at AUC 0.85 and 0.96, with sensitivity 0.70-0.84 and specificity 0.84-0.86 at |z| = 2.",
+          "provenance": "Hanna et al. 2021, p.1066 and Figures 2F-2G",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the same label across 3,584 genes gives an odds ratio of 1.70-1.86",
+          "finding": "Library-wide, with no gold-star filter and no gene curation, the pathogenic-vs-benign death odds ratio is 1.70-1.86; the gap between the two measurements is label quality and gene selection, not biology.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.pathogenic_vs_benign_died, with qc.counts.distinct_attributable_genes = 2,692",
+          "kind": "measured_by_us"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1066, Figures 2F-2G; knowledge/evidence/hanna2021_measured_qc.json",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Performance measured on a curated subset is an upper bound on the same method applied at scale, in every benchmark."
+      },
+      "always": true
+    },
+    {
+      "id": "ID-subtract-the-baseline",
+      "claim": "A drug arm read on its own is dominated by general viability, and the condition-specific signal is only in the differential.",
+      "action": "Read a condition arm only as a difference from its matched baseline, say which baseline you used, and demand a larger effect from the differential because differencing costs reliability.",
+      "scope": {
+        "decisions": [
+          "interpret_observation",
+          "predict_label",
+          "report_conclusion",
+          "choose_experiment"
+        ],
+        "applies_when": "Any observation from a treated arm where an untreated arm is also available.",
+        "tags": [
+          "drug_arm",
+          "normalization",
+          "cross_cell_line",
+          "cross_arm",
+          "untreated_arm",
+          "published_number"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "cross-line r falls from 0.86 to 0.074 once the baseline is subtracted",
+          "finding": "Raw cisplatin log-fold changes correlate at 0.859 between HT29 and MELJUSO while cisplatin-minus-untreated correlates at 0.074, matching the 0.07 the paper reports; the shared 0.86 is general viability, and the drug-specific signal is what is left.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.cross_arm_correlations",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "the residual is also the noisiest thing in the screen",
+          "finding": "The drug arms have the worst replicate agreement (0.646-0.702 for BE3/HT29/cisplatin against 0.919-0.932 for wtCas9/HT29/dropout), so the differential is simultaneously the only valid signal and the least reliable quantity.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.replicate_correlations_lfc_qc",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "the paper's cisplatin LFC and its table's cisplatin column are different quantities",
+          "finding": "The methods state dropout arms were compared to plasmid DNA and drug arms to the time-matched dropout sample, except the MELJUSO BRCA screens, which used plasmid DNA because BRCA loss cost viability even untreated; so an identically named column can carry either baseline.",
+          "provenance": "Hanna et al. 2021, STAR Methods, 'Screen analysis'",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "knowledge/evidence/hanna2021_measured_qc.json : qc.cross_arm_correlations, qc.replicate_correlations_lfc_qc; Hanna et al. 2021, p.1075",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "A treated arm always contains the untreated arm's signal, so the contrast is the quantity of interest in any perturbation-plus-condition design."
+      }
+    },
+    {
+      "id": "ID-depletion-is-not-death",
+      "claim": "A pooled readout measures relative fitness, so a depleted guide need not mean a dead cell.",
+      "action": "Report depletion as a competitive disadvantage and reserve lethality for evidence from a non-competitive assay.",
+      "scope": {
+        "decisions": [
+          "interpret_observation",
+          "predict_label",
+          "report_conclusion"
+        ],
+        "applies_when": "Reading any depletion from a pooled, competitive readout.",
+        "tags": [
+          "depletion",
+          "causality",
+          "null_result"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "biallelic PEST-domain clones survived the same drug that depleted them in the pool",
+          "finding": "Clones with biallelic MCL1 PEST-domain editing were abundant after BCL2L1 inhibition in a clonal assay while the same edits depleted in the pool; the authors conclude the mutations confer a fitness disadvantage rather than lethality, because pooled assays measure competition and clonal assays do not.",
+          "provenance": "Hanna et al. 2021, p.1071 and Figures S4A-S4E",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the spec forbids the slide",
+          "finding": "'Fitness depletion is not necessarily death; use the actual measured endpoint.'",
+          "provenance": "docs/MechanismBox_MVP_Spec_v3.md, section 6",
+          "kind": "reasoned"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1071, Figures S4A-S4E; docs/MechanismBox_MVP_Spec_v3.md section 6",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Competition and survival are different measurements in every pooled assay, however the classes are named."
+      }
+    },
+    {
+      "id": "ID-defect-is-not-causality",
+      "claim": "A measured molecular defect is not proof that the defect is why fitness fell.",
+      "action": "Keep the molecular claim and the causal claim in separate sentences, mark the causal link as hypothesised unless independent rescue or separation-of-function evidence exists, and abstain instead of upgrading it.",
+      "scope": {
+        "decisions": [
+          "report_conclusion",
+          "interpret_observation",
+          "predict_label"
+        ],
+        "applies_when": "Reporting why a variant is deleterious, having measured one or more molecular endpoints.",
+        "tags": [
+          "causality",
+          "aggregation",
+          "transfer",
+          "missense"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "the spec says it three times",
+          "finding": "'The measured molecular endpoint is objective feedback, not automatically a causal proof of fitness loss'; 'Separate a measured molecular defect from its proposed causal contribution to fitness'; 'Do not claim a validated causal mechanism without independent causal evidence.'",
+          "provenance": "docs/MechanismBox_MVP_Spec_v3.md, sections 2, 8 and 3",
+          "kind": "reasoned"
+        },
+        {
+          "value": "the paper draws the same line even after validation",
+          "finding": "Having validated the MCL1 PEST mutations, the authors still offer two mechanisms (disrupted caspase cleavage or disrupted Tom70-dependent mitochondrial targeting) and say the point mutations 'may' act through either; and for the BRCA2 splice-donor+5 allele they state they cannot conclusively determine the consequence without further validation.",
+          "provenance": "Hanna et al. 2021, p.1069-1070",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "docs/MechanismBox_MVP_Spec_v3.md sections 2, 3 and 8; Hanna et al. 2021, p.1069-1070",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Correlation between a molecular readout and a fitness readout is not causation in any experimental design."
+      },
+      "always": true
+    },
+    {
+      "id": "ID-majority-class-baseline",
+      "claim": "Ninety-four percent of measurements are unchanged, so any accuracy claim has to be read against predicting nothing happens.",
+      "action": "State the majority-class rate beside any accuracy figure, and judge a purchase by whether it can move a class probability off that default rather than by whether it is interesting.",
+      "scope": {
+        "decisions": [
+          "predict_label",
+          "report_conclusion",
+          "choose_experiment"
+        ],
+        "applies_when": "Reporting or comparing predictive performance, or judging whether a purchase could change a prediction.",
+        "tags": [
+          "published_number",
+          "null_result",
+          "budget_spend",
+          "saturation",
+          "aggregation"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "BE3/HT29/dropout: 93.88% unchanged, 5.26% died, 0.86% grew better",
+          "finding": "Of 20,849 attributable guides, 19,572 were unchanged, 1,097 died and 180 grew better, so a predictor that always says unchanged scores 93.9% accuracy while learning nothing.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.fate_by_arm",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "the knockout arm doubles the hit rate and nearly abolishes enrichment",
+          "finding": "The same guides in wtCas9/HT29/dropout gave 10.81% died and 0.07% grew better, so the base rate itself is a property of the arm: enrichment is 13 times rarer under knockout, where a gain-of-function allele cannot be made.",
+          "provenance": "knowledge/evidence/hanna2021_measured_qc.json : qc.fate_by_arm",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "the evaluator will not flatter the imbalance either",
+          "finding": "Missing values are not zero, the denominator is the fixed sealed target list, and macro-F1 is reported alongside accuracy, so a majority-class predictor is visibly penalised only in the macro metric.",
+          "provenance": "docs/MechanismBox_MVP_Spec_v3.md, section 3",
+          "kind": "reasoned"
+        }
+      ],
+      "citation": "knowledge/evidence/hanna2021_measured_qc.json : qc.fate_by_arm; docs/MechanismBox_MVP_Spec_v3.md section 3",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Class imbalance sets the floor for any accuracy claim, in every classification task."
+      }
+    }
+  ]
+}
