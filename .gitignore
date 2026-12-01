@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+data.md
+data/
+runs/
+*.pyc
+
+# Inputs, not our work product. Keep them local.
+docs/*.pdf
+all_genes_mutation_hits.tsv

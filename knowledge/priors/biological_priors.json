@@ -1,0 +1,318 @@
+{
+  "group": "biological_priors",
+  "schema_version": "1",
+  "priors": [
+    {
+      "id": "BP-consequence-class-first",
+      "claim": "Predicted consequence class separates depletion rates by sevenfold and costs nothing to look up.",
+      "action": "Read the consequence class before anything else and predict truncating and splice-disrupting variants from it for free; spend credits only on missense, where the class carries almost no signal.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "predict_label",
+          "interpret_observation"
+        ],
+        "applies_when": "Predicting or buying any variant whose predicted consequence is known, in a depletion readout.",
+        "tags": [
+          "truncating",
+          "splice",
+          "missense",
+          "synonymous",
+          "budget_spend"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "died rates 23.6% splice-acceptor, 9.8% stop-gained, 4.2% missense, 3.3% synonymous",
+          "finding": "Guide-level death rates by most-severe predicted consequence in BE3/HT29/dropout were splice-acceptor 23.6%, stop-gained 9.8%, 3'UTR 12.1%, missense 4.2%, synonymous 3.3%.",
+          "provenance": "our screen-preparation run over Hanna et al. Table S6; the retained QC artifact keeps fate by arm and by clinical significance but not by consequence, so these five rates are not recomputable from it",
+          "kind": "measured_by_us"
+        },
+        {
+          "value": "72% and 77% of nonsense and splice guides scored vs 21% of silent",
+          "finding": "In the BRCA1/BRCA2 tiling screens, 44/61 nonsense (72%) and 17/22 splice-site (77%) guides scored strong or intermediate against 23/111 silent guides (21%), corroborating the ordering independently of our own join.",
+          "provenance": "Hanna et al. 2021, p.1065",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the ordering is a depletion property only",
+          "finding": "In the BCL2L1 enrichment arm the five most enriched guides were all predicted silent or no-edit, so consequence class ranks depletion but not enrichment.",
+          "provenance": "Hanna et al. 2021, p.1071",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1065 and p.1071; our analysis of Table S6",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Truncation hurting more than substitution is protein biology, not a property of base editors."
+      }
+    },
+    {
+      "id": "BP-pathway-membership",
+      "claim": "Pathway membership is a free annotation that concentrates the strongest conditional hits by more than tenfold.",
+      "action": "Score the target's pathway membership against the stressor's mechanism before spending anything, and let a member of the matching pathway outrank a non-member at equal evidence.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "predict_label",
+          "report_conclusion"
+        ],
+        "applies_when": "The readout includes a condition with a known mechanism, such as a DNA-damaging agent or a targeted inhibitor.",
+        "tags": [
+          "pathway",
+          "drug_arm",
+          "budget_spend",
+          "domain_annotation"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "5.8% of the library, 74-90% of the |z| > 6 hits",
+          "finding": "Guides targeting Reactome DNA-repair genes were 5.8% of the library but 74% of guides scoring |z| > 6 in HT29 and 90% in MELJUSO under cisplatin.",
+          "provenance": "Hanna et al. 2021, p.1075",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "28% of 75 hit genes vs a 3.9% baseline, p = 2.2e-9",
+          "finding": "At the gene level, 28% of the 75 cisplatin hit genes were in the Reactome DNA-repair pathway against a 3.9% baseline (Fisher's exact), and chromatin organization was similarly enriched at 43% vs 8.4% (p = 3.6e-10), which the authors tie to damage-induced chromatin reorganization.",
+          "provenance": "Hanna et al. 2021, p.1075-1076",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1075-1076, Figures 7B and 7E",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Conditional essentiality tracking the pathway the stressor attacks is the mechanism, so it holds for any stressor with a known target."
+      }
+    },
+    {
+      "id": "BP-background-genotype",
+      "claim": "Whether a gene matters is decided by the cell line's own genotype, and a conditional hit transfers across lines less than a quarter of the time.",
+      "action": "Check whether the pathway is already broken or already absent in this background before predicting any effect, prefer evidence from a matched background, and do not carry a conditional hit to another line without re-testing it.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "predict_label",
+          "interpret_observation",
+          "report_conclusion"
+        ],
+        "applies_when": "Predicting in a named cell line, or carrying a result from one background to another.",
+        "tags": [
+          "background_genotype",
+          "cross_cell_line",
+          "transfer",
+          "drug_arm",
+          "pathway"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "TP53: 19/24 high-impact guides enriched in TP53-wild-type MELJUSO, not in TP53-mutant HT29",
+          "finding": "Under cisplatin, 19 of 24 (79%) guides predicted to introduce high-impact TP53 variants enriched at FDR < 5% in MELJUSO, which is TP53 wild type, and TP53 was the most extreme outlier of the cross-line comparison because HT29 is already TP53 mutant.",
+          "provenance": "Hanna et al. 2021, p.1075 and Figure 7D",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "17 of 75 cisplatin hit genes shared across the two lines; gene-level r = 0.32",
+          "finding": "Of 75 cisplatin hit genes at FDR < 10%, 45 were HT29-only, 13 MELJUSO-only and only 17 shared, and the gene-level t-statistic correlated at r = 0.32 between lines.",
+          "provenance": "Hanna et al. 2021, p.1075 and Figure 7D",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the dose also differed eightfold",
+          "finding": "Part of the cross-line disagreement is protocol, not genotype: cisplatin was dosed at 8 uM in HT29 and 1 uM in MELJUSO, so the transfer rate above is an upper bound on how much of the gap is biology.",
+          "provenance": "Hanna et al. 2021, STAR Methods, 'Small molecule doses in pooled screens'",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "cross-assay agreement rose from r = 0.44 to 0.55 on a matched background",
+          "finding": "Base-editor and saturation-genome-editing scores for the same 51 guides correlated at 0.44 overall and 0.55 against only the HAP1 arm, the cell line SGE was performed in, so matching the background buys real agreement for free.",
+          "provenance": "Hanna et al. 2021, p.1066 and Figure 2H",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1075, Figure 7D, STAR Methods",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Genetic context deciding whether a perturbation has anything left to break is general to cellular genetics."
+      }
+    },
+    {
+      "id": "BP-target-expression",
+      "claim": "An unexpressed gene cannot produce a phenotype, and expression is a free lookup that explains a null outright.",
+      "action": "Look up the target's expression in this cell line before predicting an effect or buying a measurement; an unexpressed target makes the null certain and the credit wasted.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "predict_label",
+          "interpret_observation"
+        ],
+        "applies_when": "Any prediction or purchase in a named cell line, and especially when explaining why a line disagrees with another.",
+        "tags": [
+          "expression",
+          "background_genotype",
+          "null_result",
+          "cross_cell_line",
+          "budget_spend"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "GJB2 scored in HT29 only; log2(TPM+1) = 0.01 in MELJUSO",
+          "finding": "GJB2 was the lone strong hygromycin hit in HT29 (t = 9.0) and showed nothing in MELJUSO, which the authors explain by GJB2 not being expressed in MELJUSO at log2(TPM+1) = 0.01 in CCLE; loss of gap junctions is independently known to confer hygromycin resistance.",
+          "provenance": "Hanna et al. 2021, p.1076 and Figure S7A",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the arm it sat in carried no transferable signal at all",
+          "finding": "The hygromycin arms correlated at r = 0.01 across lines, so a single expression lookup explained the only hit in an arm that otherwise produced none.",
+          "provenance": "Hanna et al. 2021, p.1076; corroborated by our measured hygromycin-minus-dropout cross-line r = 0.012 in knowledge/evidence/hanna2021_measured_qc.json : qc.cross_arm_correlations",
+          "kind": "measured_by_us"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1076, Figure S7A; knowledge/evidence/hanna2021_measured_qc.json : qc.cross_arm_correlations",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "No perturbation of an unexpressed gene can have a phenotype, in any assay or organism."
+      }
+    },
+    {
+      "id": "BP-missense-is-not-a-weak-null",
+      "claim": "A missense variant in a catalytic domain can have the opposite sign to losing the gene entirely.",
+      "action": "Never treat a missense variant as a diluted knockout; predict its sign from the mechanism of the domain it hits, and if the knockout and the variant disagree in sign, report a separation-of-function allele rather than an error.",
+      "scope": {
+        "decisions": [
+          "predict_label",
+          "interpret_observation",
+          "report_conclusion",
+          "choose_experiment"
+        ],
+        "applies_when": "Predicting a missense variant in a gene whose null phenotype is known, especially in a drug arm.",
+        "tags": [
+          "missense",
+          "knockout_arm",
+          "drug_arm",
+          "gain_of_function",
+          "domain_annotation",
+          "drug_resistance"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "PARP1 nonsense confers resistance; catalytic-domain missense confers sensitivity",
+          "finding": "In PARP1, guides predicted to introduce nonsense or splice-site mutations conferred resistance to all five clinical PARP inhibitors, while 82% (9/11) of the guides that sensitized to all five targeted the catalytic domains, so loss of the protein and crippling of the protein point in opposite directions.",
+          "provenance": "Hanna et al. 2021, p.1073-1074 and Figures 6B, S5B-S5C",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "TUBB4A G244S: z = -0.5 with knockout, -6.4 with base editing",
+          "finding": "A guide introducing the pathogenic TUBB4A G244S variant scored z = -6.4 in the base-editor arm and -0.5 in the wtCas9 arm, consistent with a dominant-negative mechanism rather than loss of the gene.",
+          "provenance": "Hanna et al. 2021, p.1077",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "the counterscreen agrees on sign but not on magnitude",
+          "finding": "For the 132 nonsense and splice-site guides in pan-lethal genes, base-editor and wtCas9 z-scores correlated at only r = 0.22 (A375) and 0.28 (MELJUSO) even though nearly all depleted in the knockout arm, so the counterscreen tells you whether the gene matters, not how strong this variant is.",
+          "provenance": "Hanna et al. 2021, Figures S1F-S1G",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1073-1074 and p.1077, Figures 6B, S1F-S1G, S5B-S5C",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Separation-of-function and dominant-negative alleles exist wherever a protein has more than one function, which is the general case."
+      }
+    },
+    {
+      "id": "BP-interface-sign-unpredictable",
+      "claim": "At an allosteric or interdomain interface, neither the neighbouring residue nor the substitution identity predicts the sign of the effect.",
+      "action": "Treat a regulatory-interface variant as sign-unknown however well its neighbours are characterised, buy the measurement rather than propagate, and never transfer a sign from one substitution to another at the same residue.",
+      "scope": {
+        "decisions": [
+          "predict_label",
+          "choose_experiment",
+          "report_conclusion"
+        ],
+        "applies_when": "The variant sits at an interdomain, allosteric or regulatory interface rather than in a catalytic or binding site.",
+        "tags": [
+          "structure",
+          "domain_annotation",
+          "missense",
+          "transfer",
+          "drug_resistance"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "PARP1 G871K resistant, G871E sensitising, same residue",
+          "finding": "At PARP1 G871, mutation to a basic residue (G871K) gave slight resistance to niraparib only, while mutation to an acidic residue (G871E) sensitised to all five inhibitors; A774 and G871 form the alphaF/alphaJ interface between the HD and ART domains.",
+          "provenance": "Hanna et al. 2021, p.1073 and Figures 6D-6E, 6H",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "E642K enriched while D644N/G646N depleted, 2-4 residues apart",
+          "finding": "Alleles carrying E642K enriched slightly under talazoparib and niraparib while double mutants D644N plus G646N/S depleted strongly under rucaparib and veliparib, and the clinically observed R591C at the same WGR-HD interface causes olaparib resistance by disrupting PARP trapping; the authors conclude that nearby point mutations can have the opposite effect.",
+          "provenance": "Hanna et al. 2021, p.1073 and Figures S5H-S5I",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "bulk matters within one residue: D107H/Y > D107N",
+          "finding": "In BCL2L1, substituting the pocket residue D107 with a bulkier amino acid (H, Y) conferred stronger resistance than the more compact N, so substitution identity is not interchangeable even inside a binding site.",
+          "provenance": "Hanna et al. 2021, p.1072-1073",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1072-1073, Figures 6D-6E, 6H, S5H-S5I",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "Autoinhibitory interfaces turn a perturbation into either activation or inactivation depending on which contact it breaks."
+      }
+    },
+    {
+      "id": "BP-resistance-sits-in-the-pocket",
+      "claim": "Resistance alleles cluster on the drug contact surface while sensitising alleles cluster in the catalytic machinery, so the right structural prior depends on the direction of selection.",
+      "action": "Pick the structural prior from the direction of the question: drug-contact residues for resistance, catalytic and interface residues for sensitisation, and say which you used.",
+      "scope": {
+        "decisions": [
+          "choose_experiment",
+          "predict_label",
+          "report_conclusion"
+        ],
+        "applies_when": "A drug arm is in play and a structure or binding-site annotation is available.",
+        "tags": [
+          "structure",
+          "drug_resistance",
+          "enrichment",
+          "drug_arm",
+          "gain_of_function"
+        ]
+      },
+      "evidence": [
+        {
+          "value": "MCL1 A227V enriched 33.6% to 89.7% of reads; A227 contacts the inhibitor",
+          "finding": "The top enriching guide in the MCL1 co-treatment arm produced A227V, which rose from 33.6% to 89.7% of reads over 14 days of combination treatment and not at all under the single inhibitor; A227 directly contacts S63845 in PDB 5LOF, and overexpression of the A227V ORF reproduced the resistance.",
+          "provenance": "Hanna et al. 2021, p.1071 and Figures 4H-4L",
+          "kind": "reported_by_authors"
+        },
+        {
+          "value": "BCL2L1 D107 and S145 both lie in the drug-binding pocket",
+          "finding": "Both validated BCL2L1 resistance residues sit in the inhibitor pocket seen in PDB 4QVX, and the S145F ORF reproduced the dose-response shift, while the sensitising MCL1 alleles instead hit the PEST domain at the caspase-cleavage and mitochondrial-targeting motif.",
+          "provenance": "Hanna et al. 2021, p.1070-1073 and Figures 4E-4G, 5F-5L",
+          "kind": "reported_by_authors"
+        }
+      ],
+      "citation": "Hanna et al. 2021, Cell 184:1064-1080, p.1070-1073, Figures 4 and 5; PDB 5LOF, 4QVX",
+      "confidence": "high",
+      "transferable": {
+        "verdict": "yes",
+        "why": "A resistance allele has to break the drug's grip while keeping the protein working, which localises it to the contact surface in any target."
+      }
+    }
+  ]
+}
