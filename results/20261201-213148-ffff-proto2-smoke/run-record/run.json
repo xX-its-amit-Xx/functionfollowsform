@@ -1,0 +1,100 @@
+{
+ "record_version": 1,
+ "run_id": "r_e19dd1404a58",
+ "purpose": "creator_local",
+ "sandbox": {
+  "id": "ffff-proto2",
+  "version": null,
+  "scoring_version": 1,
+  "contract_version": "3.0",
+  "task": "default",
+  "variant": "default",
+  "config_digest": "sha256:66f2be982e231659d8ba0b7af1dd8ef6069aec63ac4b40a2dd3e501f7e7c9eee"
+ },
+ "agent_facing": {
+  "instructions_digest": "sha256:78a03adc0bb6a3df1ad9cbc7054f06b70acc308ab190d4c3277e1dc9630cce8e",
+  "opening_message_digest": "sha256:0940195ef78ccbc01201a99da339e5c26cc8559cbfb4aab96a78a3b46a03da69",
+  "run_rules_version": 5,
+  "tools_digest": "sha256:65c1172005b4c82e7dfca8cd37bc3d0edca566debf2458e07428a194b74984b1",
+  "public_description_digest": "sha256:d9fc962a12e53910cadb1208667cb45080c657315e39fa420f88cc81eef433b1",
+  "stages": {
+   "values": {
+    "stage": 2,
+    "text_digest": "sha256:f076a2cd5abd3f24cd4afaadea9e36d288fde3c39fa3977a08b6ded3a24c292a"
+   },
+   "claims": {
+    "stage": 3,
+    "text_digest": "sha256:c991cc6403a4f6d027665061958cde358b52ce9ef83172778f47ad2020745a5d"
+   }
+  }
+ },
+ "world": {
+  "world_id": "w_da7dfaa92e9b",
+  "world_set": "ws_fixed_v1",
+  "source": "local",
+  "fingerprint": "fp:3353025e2040619b84fe45cc4edfdc8aab470cdedf03ae1238ac42f04af8eafc",
+  "public_digest": "sha256:5bb958d5869aab2c344ec23f5a1161c26077d110d5721aee9eff74bc12777e89",
+  "held_out": {
+   "held_out_HNRNPU": {
+    "mode": "listed",
+    "version": 1,
+    "count": 32,
+    "fingerprint": "fp:27207f61e87ea821e7273e561de6213c0830ea28c5ea7364b6d53bd625cf05cb"
+   },
+   "held_out_KPNB1": {
+    "mode": "listed",
+    "version": 1,
+    "count": 30,
+    "fingerprint": "fp:08642944016fafe2311724125821eca72a848fd2dfdfdd545bfb4d24904dadd5"
+   },
+   "held_out_SF3B1": {
+    "mode": "listed",
+    "version": 1,
+    "count": 34,
+    "fingerprint": "fp:dbd8c6231567e547c36a2435719316d1d41e5850ee787e8896d905e3f36224a2"
+   }
+  },
+  "key": {
+   "status": "active",
+   "disclosure": "private"
+  },
+  "entrant_view": "creator"
+ },
+ "environment": {
+  "box_server_version": "0.1.0",
+  "platform_numbers_digest": "sha256:cad3a2d7af0e6723edceb4e405ec1d321a428464d28a51f2663b27438e7f3bf4",
+  "limits": {
+   "wall_clock_s": 10800,
+   "cpus": 32,
+   "memory": "the machine's",
+   "disk": "6 GB",
+   "gpu": "no GPU",
+   "spend_cap_usd": "none"
+  },
+  "web_access": false,
+  "sandbox_network": false,
+  "evaluation_secret": "generated_for_this_run",
+  "sandbox_gpus": null
+ },
+ "agent_identity_source": "self_reported",
+ "launch": {
+  "by": "broadbox serve",
+  "transport": "mcp_http",
+  "agent_isolated": false,
+  "agent_dir": "D:\\Users\\ashenoy00000\\broadbox-trials\\r_e19dd1404a58"
+ },
+ "started_at": "2026-12-01T21:31:50Z",
+ "experiments": {
+  "charged": 0,
+  "repeats": 0,
+  "refused": {},
+  "faults": {},
+  "undelivered": 0,
+  "slow": 0,
+  "stopped_running": 0,
+  "late_reports": 0,
+  "credits_spent": "0",
+  "credits_left": "60",
+  "notebook_entries": 0
+ }
+}

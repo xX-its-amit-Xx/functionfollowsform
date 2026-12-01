@@ -1,0 +1,1641 @@
+{
+ "_meta": {
+  "why": "the pooled reliability of 0.636 averages over a per-gene range wide enough to invert the conclusion; on a gene with no reliability there is no achievable to take a percentage of",
+  "strict_pairing": "two distinct guide ids within one editor, cell line, screen and library",
+  "reliability_floor": 0.2,
+  "min_pairs_reported": 25,
+  "seed": 20261201
+ },
+ "per_gene": {
+  "ARNT": {
+   "n_pairs": 138,
+   "reliability_pearson": 0.7563,
+   "continuous_ceiling_sqrt_r": 0.8696,
+   "binary_ceiling_mcc": 0.808,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.2874,
+   "n_fatal_by_guide_a": 14
+  },
+  "BAK1": {
+   "n_pairs": 12,
+   "too_few_pairs": true
+  },
+  "BAX": {
+   "n_pairs": 54,
+   "reliability_pearson": 0.463,
+   "continuous_ceiling_sqrt_r": 0.6805,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.3271,
+   "n_fatal_by_guide_a": 2
+  },
+  "BCL2L1": {
+   "n_pairs": 42,
+   "reliability_pearson": 0.7682,
+   "continuous_ceiling_sqrt_r": 0.8765,
+   "binary_ceiling_mcc": 0.5,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.247,
+   "n_fatal_by_guide_a": 7
+  },
+  "BCL2L2": {
+   "n_pairs": 42,
+   "reliability_pearson": 0.8394,
+   "continuous_ceiling_sqrt_r": 0.9162,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.1825,
+   "n_fatal_by_guide_a": 2
+  },
+  "BRCA1": {
+   "n_pairs": 162,
+   "reliability_pearson": 0.5156,
+   "continuous_ceiling_sqrt_r": 0.718,
+   "binary_ceiling_mcc": 0.2611,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.4645,
+   "n_fatal_by_guide_a": 47
+  },
+  "BRCA2": {
+   "n_pairs": 138,
+   "reliability_pearson": 0.507,
+   "continuous_ceiling_sqrt_r": 0.712,
+   "binary_ceiling_mcc": 0.1099,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.4608,
+   "n_fatal_by_guide_a": 46
+  },
+  "CD33": {
+   "n_pairs": 78,
+   "reliability_pearson": 0.7038,
+   "continuous_ceiling_sqrt_r": 0.8389,
+   "binary_ceiling_mcc": 0.4398,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.2796,
+   "n_fatal_by_guide_a": 12
+  },
+  "CD81": {
+   "n_pairs": 30,
+   "reliability_pearson": 0.1703,
+   "continuous_ceiling_sqrt_r": 0.4126,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.3315,
+   "n_fatal_by_guide_a": 0
+  },
+  "CUL3": {
+   "n_pairs": 30,
+   "reliability_pearson": 0.8117,
+   "continuous_ceiling_sqrt_r": 0.9009,
+   "binary_ceiling_mcc": 1.0,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.2821,
+   "n_fatal_by_guide_a": 5
+  },
+  "EEF2": {
+   "n_pairs": 180,
+   "reliability_pearson": 0.4732,
+   "continuous_ceiling_sqrt_r": 0.6879,
+   "binary_ceiling_mcc": 0.3338,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.5802,
+   "n_fatal_by_guide_a": 33
+  },
+  "ELOF1": {
+   "n_pairs": 18,
+   "too_few_pairs": true
+  },
+  "ERBB2": {
+   "n_pairs": 348,
+   "reliability_pearson": 0.5427,
+   "continuous_ceiling_sqrt_r": 0.7366,
+   "binary_ceiling_mcc": 0.2976,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.3143,
+   "n_fatal_by_guide_a": 17
+  },
+  "FAS": {
+   "n_pairs": 24,
+   "too_few_pairs": true
+  },
+  "FBXO42": {
+   "n_pairs": 132,
+   "reliability_pearson": 0.537,
+   "continuous_ceiling_sqrt_r": 0.7328,
+   "binary_ceiling_mcc": 0.3816,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.3266,
+   "n_fatal_by_guide_a": 13
+  },
+  "FOXA2": {
+   "n_pairs": 132,
+   "reliability_pearson": 0.4078,
+   "continuous_ceiling_sqrt_r": 0.6386,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.3099,
+   "n_fatal_by_guide_a": 4
+  },
+  "HNRNPU": {
+   "n_pairs": 77,
+   "reliability_pearson": 0.7033,
+   "continuous_ceiling_sqrt_r": 0.8386,
+   "binary_ceiling_mcc": 0.3726,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.3956,
+   "n_fatal_by_guide_a": 20
+  },
+  "HPRT1": {
+   "n_pairs": 6,
+   "too_few_pairs": true
+  },
+  "HRAS": {
+   "n_pairs": 18,
+   "too_few_pairs": true
+  },
+  "ICAM1": {
+   "n_pairs": 163,
+   "reliability_pearson": 0.3545,
+   "continuous_ceiling_sqrt_r": 0.5954,
+   "binary_ceiling_mcc": 0.0697,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.3578,
+   "n_fatal_by_guide_a": 12
+  },
+  "KPNB1": {
+   "n_pairs": 84,
+   "reliability_pearson": 0.7266,
+   "continuous_ceiling_sqrt_r": 0.8524,
+   "binary_ceiling_mcc": 0.6142,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.4148,
+   "n_fatal_by_guide_a": 30
+  },
+  "MCL1": {
+   "n_pairs": 90,
+   "reliability_pearson": 0.7741,
+   "continuous_ceiling_sqrt_r": 0.8798,
+   "binary_ceiling_mcc": 1.0,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.2371,
+   "n_fatal_by_guide_a": 6
+  },
+  "MED12": {
+   "n_pairs": 312,
+   "reliability_pearson": 0.6512,
+   "continuous_ceiling_sqrt_r": 0.8069,
+   "binary_ceiling_mcc": 0.3561,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.31,
+   "n_fatal_by_guide_a": 33
+  },
+  "NF1": {
+   "n_pairs": 156,
+   "reliability_pearson": 0.4077,
+   "continuous_ceiling_sqrt_r": 0.6385,
+   "binary_ceiling_mcc": 0.2351,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.4497,
+   "n_fatal_by_guide_a": 17
+  },
+  "NF2": {
+   "n_pairs": 60,
+   "reliability_pearson": 0.6769,
+   "continuous_ceiling_sqrt_r": 0.8228,
+   "binary_ceiling_mcc": 0.1336,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.4003,
+   "n_fatal_by_guide_a": 6
+  },
+  "NFE2L2": {
+   "n_pairs": 84,
+   "reliability_pearson": 0.8228,
+   "continuous_ceiling_sqrt_r": 0.9071,
+   "binary_ceiling_mcc": 0.3974,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.2852,
+   "n_fatal_by_guide_a": 23
+  },
+  "NRAS": {
+   "n_pairs": 6,
+   "too_few_pairs": true
+  },
+  "NUDT5": {
+   "n_pairs": 24,
+   "too_few_pairs": true
+  },
+  "PAX8": {
+   "n_pairs": 96,
+   "reliability_pearson": 0.557,
+   "continuous_ceiling_sqrt_r": 0.7463,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.284,
+   "n_fatal_by_guide_a": 2
+  },
+  "PELP1": {
+   "n_pairs": 342,
+   "reliability_pearson": 0.4395,
+   "continuous_ceiling_sqrt_r": 0.663,
+   "binary_ceiling_mcc": 0.3322,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.3276,
+   "n_fatal_by_guide_a": 16
+  },
+  "PEX10": {
+   "n_pairs": 54,
+   "reliability_pearson": 0.1984,
+   "continuous_ceiling_sqrt_r": 0.4455,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.3242,
+   "n_fatal_by_guide_a": 0
+  },
+  "PEX6": {
+   "n_pairs": 288,
+   "reliability_pearson": 0.6071,
+   "continuous_ceiling_sqrt_r": 0.7792,
+   "binary_ceiling_mcc": 0.5327,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.2757,
+   "n_fatal_by_guide_a": 9
+  },
+  "PIK3CA": {
+   "n_pairs": 90,
+   "reliability_pearson": 0.6649,
+   "continuous_ceiling_sqrt_r": 0.8154,
+   "binary_ceiling_mcc": 0.5431,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.3498,
+   "n_fatal_by_guide_a": 28
+  },
+  "PMAIP1": {
+   "n_pairs": 6,
+   "too_few_pairs": true
+  },
+  "POLR1C": {
+   "n_pairs": 42,
+   "reliability_pearson": 0.8721,
+   "continuous_ceiling_sqrt_r": 0.9339,
+   "binary_ceiling_mcc": 1.0,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.2399,
+   "n_fatal_by_guide_a": 6
+  },
+  "PSMA6": {
+   "n_pairs": 6,
+   "too_few_pairs": true
+  },
+  "RNH1": {
+   "n_pairs": 72,
+   "reliability_pearson": 0.605,
+   "continuous_ceiling_sqrt_r": 0.7778,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.3249,
+   "n_fatal_by_guide_a": 4
+  },
+  "SF3B1": {
+   "n_pairs": 102,
+   "reliability_pearson": 0.3824,
+   "continuous_ceiling_sqrt_r": 0.6183,
+   "binary_ceiling_mcc": 0.2251,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.4895,
+   "n_fatal_by_guide_a": 39
+  },
+  "SLC25A28": {
+   "n_pairs": 77,
+   "reliability_pearson": 0.4471,
+   "continuous_ceiling_sqrt_r": 0.6687,
+   "binary_ceiling_mcc": 0.0766,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.3281,
+   "n_fatal_by_guide_a": 6
+  },
+  "SOX10": {
+   "n_pairs": 120,
+   "reliability_pearson": 0.7162,
+   "continuous_ceiling_sqrt_r": 0.8463,
+   "binary_ceiling_mcc": 0.9089,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.2775,
+   "n_fatal_by_guide_a": 5
+  },
+  "STEAP3": {
+   "n_pairs": 96,
+   "reliability_pearson": 0.1823,
+   "continuous_ceiling_sqrt_r": 0.427,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.3308,
+   "n_fatal_by_guide_a": 0
+  },
+  "TFRC": {
+   "n_pairs": 55,
+   "reliability_pearson": 0.8144,
+   "continuous_ceiling_sqrt_r": 0.9024,
+   "binary_ceiling_mcc": 0.5794,
+   "binary_ceiling_withheld_too_few_fatal": false,
+   "mean_abs_diff": 0.4526,
+   "n_fatal_by_guide_a": 14
+  },
+  "TNFSF10": {
+   "n_pairs": 30,
+   "reliability_pearson": 0.072,
+   "continuous_ceiling_sqrt_r": 0.2683,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.3843,
+   "n_fatal_by_guide_a": 0
+  },
+  "YAP1": {
+   "n_pairs": 150,
+   "reliability_pearson": 0.2646,
+   "continuous_ceiling_sqrt_r": 0.5144,
+   "binary_ceiling_mcc": null,
+   "binary_ceiling_withheld_too_few_fatal": true,
+   "mean_abs_diff": 0.3392,
+   "n_fatal_by_guide_a": 3
+  }
+ },
+ "per_gene_cell_line": {
+  "ARNT|be3|A375": {
+   "baseline_physics_mcc": 0.1886,
+   "gene_reliability": 0.7563,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "ARNT|be3|HA1E": {
+   "baseline_physics_mcc": -0.0541,
+   "gene_reliability": 0.7563,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "ARNT|be3|HAP1": {
+   "baseline_physics_mcc": 0.037,
+   "gene_reliability": 0.7563,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "ARNT|be3|MELJUSO": {
+   "baseline_physics_mcc": -0.0636,
+   "gene_reliability": 0.7563,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "ARNT|be3|OVCAR8": {
+   "baseline_physics_mcc": -0.0636,
+   "gene_reliability": 0.7563,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "ARNT|be4|A375": {
+   "baseline_physics_mcc": 0.0969,
+   "gene_reliability": 0.7563,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BAX|be3|HA1E": {
+   "baseline_physics_mcc": -0.1786,
+   "gene_reliability": 0.463,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 9,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BCL2L1|be3|HAP1": {
+   "baseline_physics_mcc": 0.7009,
+   "gene_reliability": 0.7682,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 7,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BCL2L1|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.0667,
+   "gene_reliability": 0.7682,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 7,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BCL2L1|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.72,
+   "gene_reliability": 0.7682,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 7,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA1|be3|A375": {
+   "baseline_physics_mcc": 0.1125,
+   "gene_reliability": 0.5156,
+   "pair_binary_ceiling_mcc": 0.2039,
+   "n_pairs": 27,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.552,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA1|be3|HA1E": {
+   "baseline_physics_mcc": 0.1879,
+   "gene_reliability": 0.5156,
+   "pair_binary_ceiling_mcc": 0.4969,
+   "n_pairs": 27,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.378,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA1|be3|HAP1": {
+   "baseline_physics_mcc": 0.2132,
+   "gene_reliability": 0.5156,
+   "pair_binary_ceiling_mcc": 0.4183,
+   "n_pairs": 27,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.51,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA1|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.2037,
+   "gene_reliability": 0.5156,
+   "pair_binary_ceiling_mcc": 0.1435,
+   "n_pairs": 27,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 1.42,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA1|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.2192,
+   "gene_reliability": 0.5156,
+   "pair_binary_ceiling_mcc": 0.3162,
+   "n_pairs": 27,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.693,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA1|be4|A375": {
+   "baseline_physics_mcc": 0.2186,
+   "gene_reliability": 0.5156,
+   "pair_binary_ceiling_mcc": 0.0357,
+   "n_pairs": 27,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 6.123,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA2|be3|A375": {
+   "baseline_physics_mcc": 0.0231,
+   "gene_reliability": 0.507,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA2|be3|HA1E": {
+   "baseline_physics_mcc": 0.0831,
+   "gene_reliability": 0.507,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA2|be3|HAP1": {
+   "baseline_physics_mcc": 0.187,
+   "gene_reliability": 0.507,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA2|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.1506,
+   "gene_reliability": 0.507,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA2|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.1355,
+   "gene_reliability": 0.507,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "BRCA2|be4|A375": {
+   "baseline_physics_mcc": -0.0134,
+   "gene_reliability": 0.507,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 23,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "CD33|be4|A375": {
+   "baseline_physics_mcc": -0.0943,
+   "gene_reliability": 0.7038,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "CUL3|be3|A375": {
+   "baseline_physics_mcc": 0.1087,
+   "gene_reliability": 0.8117,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 5,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "CUL3|be3|HA1E": {
+   "baseline_physics_mcc": 0.287,
+   "gene_reliability": 0.8117,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 5,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "CUL3|be3|HAP1": {
+   "baseline_physics_mcc": 0.2611,
+   "gene_reliability": 0.8117,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 5,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "CUL3|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.2695,
+   "gene_reliability": 0.8117,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 5,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "CUL3|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.3432,
+   "gene_reliability": 0.8117,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 5,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "CUL3|be4|A375": {
+   "baseline_physics_mcc": 0.2723,
+   "gene_reliability": 0.8117,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 5,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "EEF2|be3|A375": {
+   "baseline_physics_mcc": -0.0565,
+   "gene_reliability": 0.4732,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 30,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "EEF2|be3|HA1E": {
+   "baseline_physics_mcc": 0.2348,
+   "gene_reliability": 0.4732,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 30,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "EEF2|be3|HAP1": {
+   "baseline_physics_mcc": 0.148,
+   "gene_reliability": 0.4732,
+   "pair_binary_ceiling_mcc": 0.3731,
+   "n_pairs": 30,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.397,
+   "ceiling_estimate_unstable": true
+  },
+  "EEF2|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.2069,
+   "gene_reliability": 0.4732,
+   "pair_binary_ceiling_mcc": 0.2638,
+   "n_pairs": 30,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.784,
+   "ceiling_estimate_unstable": true
+  },
+  "EEF2|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.2091,
+   "gene_reliability": 0.4732,
+   "pair_binary_ceiling_mcc": 0.4987,
+   "n_pairs": 30,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.419,
+   "ceiling_estimate_unstable": true
+  },
+  "ERBB2|be3|A375": {
+   "baseline_physics_mcc": -0.0276,
+   "gene_reliability": 0.5427,
+   "pair_binary_ceiling_mcc": 0.4013,
+   "n_pairs": 58,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": -0.069,
+   "ceiling_estimate_unstable": false
+  },
+  "ERBB2|be3|HA1E": {
+   "baseline_physics_mcc": -0.0569,
+   "gene_reliability": 0.5427,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 58,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "ERBB2|be3|HAP1": {
+   "baseline_physics_mcc": -0.0276,
+   "gene_reliability": 0.5427,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 58,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "ERBB2|be3|OVCAR8": {
+   "baseline_physics_mcc": -0.0276,
+   "gene_reliability": 0.5427,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 58,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "FAS|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.0,
+   "gene_reliability": null,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 4,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "FBXO42|be3|A375": {
+   "baseline_physics_mcc": -0.1026,
+   "gene_reliability": 0.537,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 22,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "FBXO42|be3|HA1E": {
+   "baseline_physics_mcc": -0.0163,
+   "gene_reliability": 0.537,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 22,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "FBXO42|be3|HAP1": {
+   "baseline_physics_mcc": -0.1026,
+   "gene_reliability": 0.537,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 22,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "FBXO42|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.0011,
+   "gene_reliability": 0.537,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 22,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "FBXO42|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.0315,
+   "gene_reliability": 0.537,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 22,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "FBXO42|be4|A375": {
+   "baseline_physics_mcc": -0.0661,
+   "gene_reliability": 0.537,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 22,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HNRNPU|be3|A375": {
+   "baseline_physics_mcc": 0.1335,
+   "gene_reliability": 0.7033,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HNRNPU|be3|HA1E": {
+   "baseline_physics_mcc": 0.1665,
+   "gene_reliability": 0.7033,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HNRNPU|be3|HAP1": {
+   "baseline_physics_mcc": 0.306,
+   "gene_reliability": 0.7033,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HNRNPU|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.2526,
+   "gene_reliability": 0.7033,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HNRNPU|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.0356,
+   "gene_reliability": 0.7033,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HNRNPU|be4|A375": {
+   "baseline_physics_mcc": -0.1481,
+   "gene_reliability": 0.7033,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 12,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HPRT1|be3|A375": {
+   "baseline_physics_mcc": 0.0667,
+   "gene_reliability": null,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 1,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HPRT1|be3|HA1E": {
+   "baseline_physics_mcc": 0.0667,
+   "gene_reliability": null,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 1,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HPRT1|be3|HAP1": {
+   "baseline_physics_mcc": 0.0667,
+   "gene_reliability": null,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 1,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HPRT1|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.1429,
+   "gene_reliability": null,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 1,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HPRT1|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.2125,
+   "gene_reliability": null,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 1,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "HPRT1|be4|A375": {
+   "baseline_physics_mcc": 0.0476,
+   "gene_reliability": null,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 1,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "KPNB1|be3|A375": {
+   "baseline_physics_mcc": -0.0607,
+   "gene_reliability": 0.7266,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "KPNB1|be3|HA1E": {
+   "baseline_physics_mcc": 0.2749,
+   "gene_reliability": 0.7266,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "KPNB1|be3|HAP1": {
+   "baseline_physics_mcc": 0.1379,
+   "gene_reliability": 0.7266,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "KPNB1|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.2739,
+   "gene_reliability": 0.7266,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "KPNB1|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.2407,
+   "gene_reliability": 0.7266,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "KPNB1|be4|A375": {
+   "baseline_physics_mcc": -0.1423,
+   "gene_reliability": 0.7266,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "MED12|be3|A375": {
+   "baseline_physics_mcc": 0.0379,
+   "gene_reliability": 0.6512,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 52,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "MED12|be3|HA1E": {
+   "baseline_physics_mcc": 0.394,
+   "gene_reliability": 0.6512,
+   "pair_binary_ceiling_mcc": 0.2614,
+   "n_pairs": 52,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 1.507,
+   "ceiling_estimate_unstable": false
+  },
+  "MED12|be3|HAP1": {
+   "baseline_physics_mcc": 0.4968,
+   "gene_reliability": 0.6512,
+   "pair_binary_ceiling_mcc": 0.4347,
+   "n_pairs": 52,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 1.143,
+   "ceiling_estimate_unstable": false
+  },
+  "MED12|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.1787,
+   "gene_reliability": 0.6512,
+   "pair_binary_ceiling_mcc": 0.5029,
+   "n_pairs": 52,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.355,
+   "ceiling_estimate_unstable": false
+  },
+  "MED12|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.0405,
+   "gene_reliability": 0.6512,
+   "pair_binary_ceiling_mcc": 0.1149,
+   "n_pairs": 52,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.352,
+   "ceiling_estimate_unstable": true
+  },
+  "MED12|be4|A375": {
+   "baseline_physics_mcc": -0.0729,
+   "gene_reliability": 0.6512,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 52,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF1|be3|A375": {
+   "baseline_physics_mcc": 0.0465,
+   "gene_reliability": 0.4077,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 26,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF1|be3|HA1E": {
+   "baseline_physics_mcc": 0.0419,
+   "gene_reliability": 0.4077,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 26,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF1|be3|HAP1": {
+   "baseline_physics_mcc": 0.0465,
+   "gene_reliability": 0.4077,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 26,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF1|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.0583,
+   "gene_reliability": 0.4077,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 26,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF1|be3|OVCAR8": {
+   "baseline_physics_mcc": -0.0131,
+   "gene_reliability": 0.4077,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 26,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF1|be4|A375": {
+   "baseline_physics_mcc": 0.028,
+   "gene_reliability": 0.4077,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 26,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF2|be3|HA1E": {
+   "baseline_physics_mcc": -0.1321,
+   "gene_reliability": 0.6769,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 10,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF2|be3|HAP1": {
+   "baseline_physics_mcc": -0.1111,
+   "gene_reliability": 0.6769,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 10,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF2|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.0296,
+   "gene_reliability": 0.6769,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 10,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NF2|be3|OVCAR8": {
+   "baseline_physics_mcc": -0.1111,
+   "gene_reliability": 0.6769,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 10,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NFE2L2|be3|A375": {
+   "baseline_physics_mcc": 0.0709,
+   "gene_reliability": 0.8228,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NFE2L2|be3|HA1E": {
+   "baseline_physics_mcc": 0.1741,
+   "gene_reliability": 0.8228,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NFE2L2|be3|HAP1": {
+   "baseline_physics_mcc": 0.15,
+   "gene_reliability": 0.8228,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NFE2L2|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.0893,
+   "gene_reliability": 0.8228,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NFE2L2|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.1139,
+   "gene_reliability": 0.8228,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "NFE2L2|be4|A375": {
+   "baseline_physics_mcc": 0.1139,
+   "gene_reliability": 0.8228,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 14,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PAX8|be3|HA1E": {
+   "baseline_physics_mcc": -0.0625,
+   "gene_reliability": 0.557,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 16,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PELP1|be3|A375": {
+   "baseline_physics_mcc": 0.0765,
+   "gene_reliability": 0.4395,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 57,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PELP1|be3|HA1E": {
+   "baseline_physics_mcc": 0.2192,
+   "gene_reliability": 0.4395,
+   "pair_binary_ceiling_mcc": 0.3896,
+   "n_pairs": 57,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.563,
+   "ceiling_estimate_unstable": false
+  },
+  "PELP1|be3|HAP1": {
+   "baseline_physics_mcc": 0.1963,
+   "gene_reliability": 0.4395,
+   "pair_binary_ceiling_mcc": 0.4312,
+   "n_pairs": 57,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.455,
+   "ceiling_estimate_unstable": false
+  },
+  "PELP1|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.3739,
+   "gene_reliability": 0.4395,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 57,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PELP1|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.1652,
+   "gene_reliability": 0.4395,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 57,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PELP1|be4|A375": {
+   "baseline_physics_mcc": 0.1171,
+   "gene_reliability": 0.4395,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 57,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PEX10|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.3348,
+   "gene_reliability": 0.1984,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 9,
+   "gene_below_reliability_floor": true,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PEX6|be3|A375": {
+   "baseline_physics_mcc": 0.1082,
+   "gene_reliability": 0.6071,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 48,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PEX6|be3|HA1E": {
+   "baseline_physics_mcc": 0.1771,
+   "gene_reliability": 0.6071,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 48,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PEX6|be3|HAP1": {
+   "baseline_physics_mcc": 0.1379,
+   "gene_reliability": 0.6071,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 48,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PEX6|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.5025,
+   "gene_reliability": 0.6071,
+   "pair_binary_ceiling_mcc": 0.8842,
+   "n_pairs": 48,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": 0.568,
+   "ceiling_estimate_unstable": false
+  },
+  "PEX6|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.1379,
+   "gene_reliability": 0.6071,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 48,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PEX6|be4|A375": {
+   "baseline_physics_mcc": 0.1774,
+   "gene_reliability": 0.6071,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 48,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PIK3CA|be3|A375": {
+   "baseline_physics_mcc": -0.0071,
+   "gene_reliability": 0.6649,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 15,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PIK3CA|be3|HA1E": {
+   "baseline_physics_mcc": 0.0214,
+   "gene_reliability": 0.6649,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 15,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PIK3CA|be3|HAP1": {
+   "baseline_physics_mcc": -0.0472,
+   "gene_reliability": 0.6649,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 15,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PIK3CA|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.0214,
+   "gene_reliability": 0.6649,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 15,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PIK3CA|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.0505,
+   "gene_reliability": 0.6649,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 15,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "PIK3CA|be4|A375": {
+   "baseline_physics_mcc": -0.0354,
+   "gene_reliability": 0.6649,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 15,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "POLR1C|be3|A375": {
+   "baseline_physics_mcc": -0.094,
+   "gene_reliability": 0.8721,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 7,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "POLR1C|be3|HA1E": {
+   "baseline_physics_mcc": 0.2421,
+   "gene_reliability": 0.8721,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 7,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "POLR1C|be3|HAP1": {
+   "baseline_physics_mcc": 0.1933,
+   "gene_reliability": 0.8721,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 7,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "POLR1C|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.2421,
+   "gene_reliability": 0.8721,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 7,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "POLR1C|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.1111,
+   "gene_reliability": 0.8721,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 7,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "POLR1C|be4|A375": {
+   "baseline_physics_mcc": -0.1429,
+   "gene_reliability": 0.8721,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 7,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "RNH1|be3|HA1E": {
+   "baseline_physics_mcc": 0.1852,
+   "gene_reliability": 0.605,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 12,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "RNH1|be3|HAP1": {
+   "baseline_physics_mcc": 0.0491,
+   "gene_reliability": 0.605,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 12,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SF3B1|be3|A375": {
+   "baseline_physics_mcc": 0.1477,
+   "gene_reliability": 0.3824,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 17,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SF3B1|be3|HA1E": {
+   "baseline_physics_mcc": 0.0866,
+   "gene_reliability": 0.3824,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 17,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SF3B1|be3|HAP1": {
+   "baseline_physics_mcc": 0.2674,
+   "gene_reliability": 0.3824,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 17,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SF3B1|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.1913,
+   "gene_reliability": 0.3824,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 17,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SF3B1|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.1643,
+   "gene_reliability": 0.3824,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 17,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SF3B1|be4|A375": {
+   "baseline_physics_mcc": 0.1377,
+   "gene_reliability": 0.3824,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 17,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SLC25A28|be3|A375": {
+   "baseline_physics_mcc": -0.1,
+   "gene_reliability": 0.4471,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SLC25A28|be3|HA1E": {
+   "baseline_physics_mcc": 0.1376,
+   "gene_reliability": 0.4471,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SLC25A28|be3|HAP1": {
+   "baseline_physics_mcc": 0.4892,
+   "gene_reliability": 0.4471,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SLC25A28|be3|OVCAR8": {
+   "baseline_physics_mcc": -0.1,
+   "gene_reliability": 0.4471,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 13,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "SOX10|be3|A375": {
+   "baseline_physics_mcc": 0.2873,
+   "gene_reliability": 0.7162,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 20,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "STEAP3|be3|HAP1": {
+   "baseline_physics_mcc": 0.1385,
+   "gene_reliability": 0.1823,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 16,
+   "gene_below_reliability_floor": true,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "TFRC|be3|A375": {
+   "baseline_physics_mcc": 0.0882,
+   "gene_reliability": 0.8144,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 9,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "TFRC|be3|HA1E": {
+   "baseline_physics_mcc": 0.0867,
+   "gene_reliability": 0.8144,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 9,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "TFRC|be3|HAP1": {
+   "baseline_physics_mcc": 0.2853,
+   "gene_reliability": 0.8144,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 9,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "TFRC|be3|MELJUSO": {
+   "baseline_physics_mcc": 0.3783,
+   "gene_reliability": 0.8144,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 9,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "TFRC|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.25,
+   "gene_reliability": 0.8144,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 9,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "TFRC|be4|A375": {
+   "baseline_physics_mcc": 0.0867,
+   "gene_reliability": 0.8144,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 10,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "TNFSF10|be3|A375": {
+   "baseline_physics_mcc": -0.0222,
+   "gene_reliability": 0.072,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 5,
+   "gene_below_reliability_floor": true,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "TNFSF10|be3|HAP1": {
+   "baseline_physics_mcc": -0.0222,
+   "gene_reliability": 0.072,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 5,
+   "gene_below_reliability_floor": true,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "YAP1|be3|HA1E": {
+   "baseline_physics_mcc": 0.5864,
+   "gene_reliability": 0.2646,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 25,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  },
+  "YAP1|be3|OVCAR8": {
+   "baseline_physics_mcc": 0.4518,
+   "gene_reliability": 0.2646,
+   "pair_binary_ceiling_mcc": null,
+   "n_pairs": 25,
+   "gene_below_reliability_floor": false,
+   "frac_of_ceiling_UNSTABLE_DO_NOT_QUOTE": null,
+   "ceiling_estimate_unstable": true
+  }
+ },
+ "between_vs_within_gene": {
+  "pooled_reliability": 0.6389,
+  "within_gene_cell_line_reliability": 0.553,
+  "frac_of_variance_between_gene_cell_line": 0.2345,
+  "reading": "the pooled figure is inflated by between-gene variance, but only modestly; the within-gene reliability is the one relevant to a per-protein task and it remains respectable"
+ },
+ "_summary": {
+  "genes_with_enough_pairs": 35,
+  "genes_at_or_above_floor": [
+   "ARNT",
+   "BAX",
+   "BCL2L1",
+   "BCL2L2",
+   "BRCA1",
+   "BRCA2",
+   "CD33",
+   "CUL3",
+   "EEF2",
+   "ERBB2",
+   "FBXO42",
+   "FOXA2",
+   "HNRNPU",
+   "ICAM1",
+   "KPNB1",
+   "MCL1",
+   "MED12",
+   "NF1",
+   "NF2",
+   "NFE2L2",
+   "PAX8",
+   "PELP1",
+   "PEX6",
+   "PIK3CA",
+   "POLR1C",
+   "RNH1",
+   "SF3B1",
+   "SLC25A28",
+   "SOX10",
+   "TFRC",
+   "YAP1"
+  ],
+  "genes_below_floor_EXCLUDE_FROM_SCORING": [
+   "CD81",
+   "PEX10",
+   "STEAP3",
+   "TNFSF10"
+  ],
+  "median_reliability_of_good_genes": 0.6071,
+  "per_pair_fraction_of_ceiling": "NOT ESTIMABLE - too few replicate pairs per gene x cell line; see note in the report",
+  "genes_with_too_few_fatal_replicate_pairs_for_a_binary_ceiling": [
+   "BAX",
+   "BCL2L2",
+   "CD81",
+   "FOXA2",
+   "PAX8",
+   "PEX10",
+   "RNH1",
+   "STEAP3",
+   "TNFSF10",
+   "YAP1"
+  ]
+ }
+}

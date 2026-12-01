@@ -1,0 +1,7 @@
+# command (credential redacted)
+python -P harness/smoke_agent.py --url http://127.0.0.1:65078/mcp --credential <credential>
+
+  File "D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\harness\smoke_agent.py", line 40
+    blocks = re.split(r"
+                      ^
+SyntaxError: unterminated string literal (detected at line 40)

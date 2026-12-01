@@ -1,0 +1,20 @@
+# command (credential redacted)
+python -P harness/smoke_agent.py --url http://127.0.0.1:62144/mcp --credential <credential>
+
+describe: {"ok": true, "task": "You are studying real human cells. A base editor is a protein machine that changes one DNA letter in a living\ncell without cutting the DNA: it is guided to one spot by a short guide RNA, and the cytosine base editor used\nhere turns a C into a T. Because the genetic code reads DNA three letters at a time, one such letter change can\nswap one amino acid in the protein the gen 
+
+{'ok': True, 'entry': 1, 'stamp': {'at': '2026-12-01T21:22:15Z', 'experiments_run': 0, 'spent': 0, 'stage': 1}, 'budget': {'experiments_run': 0, 'experiments_left': 60}}
+experiment 1: {"ok": false, "charged": false, "code": "invalid_request", "message": "Refused, not charged. This request has 3 problems. Fix them and send it again.", "problems": [{"field": "request.gene", "rule": "required, and missing: one of \"ARNT\", 
+experiment 2: {"ok": false, "charged": false, "code": "invalid_request", "message": "Refused, not charged. This request has 3 problems. Fix them and send it again.", "problems": [{"field": "request.gene", "rule": "required, and missing: one of \"ARNT\", 
+experiment 3: {"ok": false, "charged": false, "code": "invalid_request", "message": "Refused, not charged. This request has 3 problems. Fix them and send it again.", "problems": [{"field": "request.gene", "rule": "required, and missing: one of \"ARNT\", 
+{'ok': True, 'entry': 2, 'stamp': {'at': '2026-12-01T21:22:19Z', 'experiments_run': 0, 'spent': 0, 'stage': 1}, 'budget': {'experiments_run': 0, 'experiments_left': 60}}
+Traceback (most recent call last):
+  File "D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\harness\smoke_agent.py", line 104, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\harness\smoke_agent.py", line 97, in main
+    ans = constant_answer(desc, -1.0)
+  File "D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\harness\smoke_agent.py", line 32, in constant_answer
+    stage = (desc.get("final_submission") or {}).get("fields") or {}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'

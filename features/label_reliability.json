@@ -1,0 +1,91 @@
+{
+ "_meta": {
+  "idea": "two different guides making the SAME amino-acid change should report the same biology; their disagreement is measurement noise, so correlating one against the other estimates label reliability",
+  "ceiling": "a measurement cannot correlate with truth better than it correlates with itself: observable correlation is capped at about sqrt(reliability), even for a perfect predictor (attenuation)",
+  "independence_check": "every change counted has >=2 DISTINCT guide ids within a SINGLE editor, cell line, screen and library, so the cross-library same-sgRNA artefact ffff-cases hit cannot apply",
+  "changes_with_repeated_guide_id_excluded": 0,
+  "seed": 20261201
+ },
+ "overall": {
+  "n_changes_with_2plus_distinct_guides": 4266,
+  "single_guide_reliability_pearson": 0.6359,
+  "single_guide_reliability_spearman": 0.569,
+  "implied_ceiling_on_any_correlation_sqrt_r": 0.7974,
+  "reliability_of_mean_of_2_guides_spearman_brown": 0.7774,
+  "ceiling_if_2_guides_averaged": 0.8817,
+  "mean_abs_inter_guide_difference_lfc": 0.3486,
+  "median_abs_inter_guide_difference_lfc": 0.2599,
+  "control_sd_per_editor_cell_line": {
+   "be3/A375": 0.4338,
+   "be3/HA1E": 0.3403,
+   "be3/HAP1": 0.436,
+   "be3/MELJUSO": 0.4122,
+   "be3/OVCAR8": 0.4399,
+   "be4/A375": 0.4519
+  }
+ },
+ "per_editor_cell_line": {
+  "be3/A375": {
+   "n": 711,
+   "reliability_pearson": 0.6064,
+   "ceiling_sqrt_r": 0.7787,
+   "mean_abs_diff": 0.3571,
+   "control_sd": 0.4338
+  },
+  "be3/HA1E": {
+   "n": 711,
+   "reliability_pearson": 0.5696,
+   "ceiling_sqrt_r": 0.7547,
+   "mean_abs_diff": 0.2976,
+   "control_sd": 0.3403
+  },
+  "be3/HAP1": {
+   "n": 711,
+   "reliability_pearson": 0.671,
+   "ceiling_sqrt_r": 0.8192,
+   "mean_abs_diff": 0.3968,
+   "control_sd": 0.436
+  },
+  "be3/MELJUSO": {
+   "n": 711,
+   "reliability_pearson": 0.6508,
+   "ceiling_sqrt_r": 0.8067,
+   "mean_abs_diff": 0.3507,
+   "control_sd": 0.4122
+  },
+  "be3/OVCAR8": {
+   "n": 711,
+   "reliability_pearson": 0.6576,
+   "ceiling_sqrt_r": 0.8109,
+   "mean_abs_diff": 0.3428,
+   "control_sd": 0.4399
+  },
+  "be4/A375": {
+   "n": 711,
+   "reliability_pearson": 0.6039,
+   "ceiling_sqrt_r": 0.7771,
+   "mean_abs_diff": 0.3538,
+   "control_sd": 0.4519
+  }
+ },
+ "binary_task_empirical_ceiling": {
+  "method": "guide A's fatal/not call used to predict guide B's, on the same change. Guide A is a perfect measurement of the same biology, so no predictor can beat this. This IS the ceiling, measured.",
+  "n": 4266,
+  "tp": 246,
+  "tn": 3536,
+  "fp": 264,
+  "fn": 220,
+  "ceiling_mcc": 0.4408,
+  "baseline_physics_missense_mcc": 0.0906,
+  "fraction_of_ceiling_reached_by_baseline": 0.2056
+ },
+ "binary_label_agreement": {
+  "n_changes": 4266,
+  "two_guides_agree": 3774,
+  "agreement_rate": 0.8847,
+  "two_guides_disagree": 492,
+  "disagreement_rate": 0.1153,
+  "both_called_fatal": 244,
+  "note": "the threshold is the 5th percentile of that line's non-targeting controls, as in features/baseline.py"
+ }
+}

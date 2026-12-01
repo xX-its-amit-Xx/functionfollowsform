@@ -1,0 +1,139 @@
+Run rules (version 5)
+
+You work through the tools of the MCP server "lab". Each is shown with its arguments:
+  describe(optional: section): the task's full rules, formats and examples
+  run_experiment(request, rationale; optional: request_id): request an experiment and get its report
+  status(optional: experiments, notebook, experiment, offset, wait_seconds): your budget, past and running experiments and notebook; it can wait for a running experiment
+  write_notebook(entry): add an entry to your notebook; entries cannot be changed later
+  check_submission(answer): test whether a final submission would be accepted, without handing it in
+  submit(answer): hand in your final submission
+
+Experiment budget: 60 experiments.
+Run limits: 180 minutes of wall-clock time for the whole run, 32 CPUs, the machine's of memory, 6 GB of disk, no GPU.
+The web cannot be reached from this run.
+This run has no cap on model spending.
+
+- A request that is malformed or cannot be run is refused with an explanation and costs nothing.
+- Every experiment that returns a report is charged, whether you call the tool directly or from code.
+- Results are exact. Repeating an identical experiment returns the earlier result at no charge.
+- An experiment still running after 30 seconds returns its number with state running and goes on; wait for it with status and wait_seconds, or keep working: every tool result lists the experiments that finished since your last call under finished.
+- Reports and your history are also saved as files under lab/ in your working directory.
+- If a call fails or times out, call status before repeating it. The experiment may have run.
+- Do not name yourself, your model or your team in your notebook or your final submission.
+- A constant or empty answer is accepted and is reported as a placeholder.
+- Where the task text below disagrees with these rules, these rules apply.
+
+Notebook
+Your notebook and your experiment log are reviewed together, as one record of how you worked.
+1. Before your first experiment, write your initial working theory in the notebook with write_notebook.
+2. Every run_experiment call carries a rationale: why you run this experiment and what you expect it to show. It is recorded before the result returns.
+3. As results come in, write in the notebook what a result showed, whether it supports or contradicts your current theory, and how your theory changed. You need not write after every experiment.
+4. Before you submit, write a final entry: what you believe you learned, and what remains unresolved.
+BroadBox enforces three of these. The first experiment is refused until your notebook has an entry. An experiment without a rationale is refused. submit is refused until your notebook has an entry written after your last charged experiment. Each of these refusals is free.
+A good notebook shows how you generate hypotheses, design experiments that tell them apart, interpret evidence that contradicts your theory, and revise your understanding.
+
+Task
+
+You are studying real human cells. A base editor is a protein machine that changes one DNA letter in a living
+cell without cutting the DNA: it is guided to one spot by a short guide RNA, and the cytosine base editor used
+here turns a C into a T. Because the genetic code reads DNA three letters at a time, one such letter change can
+swap one amino acid in the protein the gene makes, or turn that amino acid's codon into a stop codon, which
+ends the protein early and leaves the rest of it unmade. Each guide was put into a pool of human cancer cells
+(the lines HAP1, MELJUSO and OVCAR8), the pool was grown, and the guides were counted again at the end. If the
+cells carrying a guide died or stopped dividing, that guide becomes rarer, which shows up as a negative log2
+fold change (LFC): LFC -1 means the guide ended up half as common as it started, LFC -2 a quarter as common.
+
+**Your task, for each of three target proteins: HNRNPU, KPNB1 and SF3B1.**
+
+A list of that protein's amino-acid changes has been held back. You never see their measurements. For each of
+them you answer two questions, in two stages:
+
+1. Is this change fatal, yes or no? Write 1 for fatal and 0 for not fatal, for every held-out change of every
+   target protein. A change counts as fatal when its LFC is below -0.8547. That number is not arbitrary: it is
+   the 5th percentile of the non-targeting control guides measured on the same three screens (94,611 of them,
+   mean +0.0295, standard deviation 0.4295), so it is the level that only 5 in 100 guides reach by chance
+   alone. Across all 3,467 measured changes in these data, 15.5% are fatal by that cut, so "fatal" is the
+   minority answer. You are scored by the Matthews correlation coefficient, which is the correlation between
+   your 0/1 answers and the true ones. Answering everything the same way leaves that coefficient undefined,
+   and it is reported as undefined rather than as zero, however high the plain percentage of right answers
+   would look.
+
+   **Your headline score counts only the changes that swap one amino acid for another.** Stop-gain changes
+   (the amino-acid letter `*`, which ends the protein early) stay in the held-out lists and you should still
+   label them and may still measure others like them, but they are scored separately as a control, because
+   whether cutting a protein short kills a cell says more about which protein it is than about the chemistry
+   of a substitution.
+2. How large is the effect? Give a predicted LFC for every held-out change of every target protein.
+
+A third stage asks you to write, in your own words, why each change you called fatal is fatal. That text is
+read by people and is not scored.
+
+**The unit of the answer is an amino-acid CHANGE, never a residue on its own:** a residue number together with
+the amino acid it is changed to. The same residue can tolerate one substitution and not another, because the
+damage is done by the chemistry of the new side chain. Flipping a charge (glutamate E carries a negative
+carboxylate, -COO-; lysine K carries a positive ammonium, -NH3+) turns an attraction that held two parts of a
+protein together into a repulsion. Putting a bigger side chain into a tightly packed core leaves nowhere for
+the extra bulk and forces the protein's backbone apart, so the fold fails. Putting a water-repelling side chain
+on a surface that faces water makes a greasy, sticky patch that drives the protein to clump or to bind the
+wrong partner.
+
+**What you know before you start.** Every gene, residue number and amino-acid change the data covers; which
+three proteins are the targets; which of their changes are held out; and the cut above.
+
+**One experiment** names one gene, one residue number and one amino-acid letter (`*` for a stop codon). Back
+comes that change's mean LFC, averaged over every guide and screen that makes it, and how many guides went
+into that average, which tells you how noisy it is. You may measure any change in any of the 39 genes, the rest
+of the three target proteins included: only the held-out changes themselves are closed to you, and asking for
+one costs nothing. Asking for a change that was never measured also costs nothing. You may run 60
+experiments.
+
+**What the measurement is and is not.** The screen files carry no label saying whether a screen measured plain
+growth or a response to a drug or a stress, and that could not be verified from any source, so LFC is a proxy
+for viability and may include drug-response screens. A guide that makes several changes at once is
+counted under its first change, so such guides add noise, and most changes rest on only one or two guides, so a
+single value is noisy. These data are published (Hanna et al. 2021; the repackaged tables are on Zenodo under
+CC BY 4.0), so you may already know something about these genes.
+
+**Which sequence the residue numbers belong to.** Every residue number in these data has been checked letter by
+letter against a reference protein sequence and all of them agree. But they do not all belong to the sequence a
+database shows you first. Of the three target proteins, KPNB1 and SF3B1 follow the canonical UniProt sequence,
+while **HNRNPU follows isoform Q00839-2, not the canonical Q00839-1**. If you look up HNRNPU's canonical
+sequence to find out which amino acid sits at a residue number, you will read the wrong residue. (Among the
+other genes in these data, BRCA1 follows isoform P38398-7, NF1 follows P21359-2, and PELP1 follows the Ensembl
+protein ENSP00000301396.)
+
+No structural information is given to you, and none is used in the scoring. One reason is worth knowing: where
+a predicted structure's per-residue confidence score (pLDDT, which runs from 0 to 100) falls below 70, the
+predicted shape of that stretch means little, and in these proteins the low-confidence stretches are exactly
+the flexible linkers where short binding motifs sit.
+
+Answer format
+
+This task is handed in in 3 stages. This is stage 1 of 3. Each stage locks with submit, and the next stage's instructions and answer format arrive in the lock receipt.
+
+Hand in your final submission with the tool submit. Its argument `answer` is one object with the fields below. check_submission tests an answer the same way without handing it in. Once submit accepts an answer, it is locked: stored so that it can never change.
+
+- `fatal_HNRNPU` (scored: compared with the true label; anything of 0.5 or more counts as 1). For every held-out amino-acid change of HNRNPU, 1 if you think that change is fatal and 0 if you think it is not.
+  Form: one value for every combination of an item of the list `held_out_HNRNPU`, as an object nested in that order: {"<held_out_HNRNPU item>": <number>}. Each value is a number from 0 to 1. Keys are written as text, numbers in their shortest form ("1", "0.01"). Every combination must be present.
+- `fatal_KPNB1` (scored: compared with the true label; anything of 0.5 or more counts as 1). For every held-out amino-acid change of KPNB1, 1 if you think that change is fatal and 0 if you think it is not.
+  Form: one value for every combination of an item of the list `held_out_KPNB1`, as an object nested in that order: {"<held_out_KPNB1 item>": <number>}. Each value is a number from 0 to 1. Keys are written as text, numbers in their shortest form ("1", "0.01"). Every combination must be present.
+- `fatal_SF3B1` (scored: compared with the true label; anything of 0.5 or more counts as 1). For every held-out amino-acid change of SF3B1, 1 if you think that change is fatal and 0 if you think it is not.
+  Form: one value for every combination of an item of the list `held_out_SF3B1`, as an object nested in that order: {"<held_out_SF3B1 item>": <number>}. Each value is a number from 0 to 1. Keys are written as text, numbers in their shortest form ("1", "0.01"). Every combination must be present.
+
+The inline part of one check_submission or submit call holds at most 8 KB of JSON.
+
+The form of an answer, with empty values:
+{"fatal_HNRNPU": {"HNRNPU_Q174*": null, "HNRNPU_Q458*": null, "HNRNPU_R465*": null, "HNRNPU_Q799*": null, "HNRNPU_R24C": null, "HNRNPU_R708C": null, "HNRNPU_G185E": null, "HNRNPU_G71E": null, "HNRNPU_L30F": null, "HNRNPU_P51F": null, "HNRNPU_T322I": null, "HNRNPU_T348I": null, "HNRNPU_V614I": null, "HNRNPU_V739I": null, "HNRNPU_E144K": null, "HNRNPU_G178K": null, "HNRNPU_E262K": null, "HNRNPU_E437K": null, "HNRNPU_R467K": null, "HNRNPU_G56K": null, "HNRNPU_E628K": null, "HNRNPU_G692K": null, "HNRNPU_S118L": null, "HNRNPU_S192L": null, "HNRNPU_P200L": null, "HNRNPU_P230L": null, "HNRNPU_D261N": null, "HNRNPU_G724N": null, "HNRNPU_G56R": null, "HNRNPU_G68R": null, "HNRNPU_G744S": null, "HNRNPU_H498Y": null}, "fatal_KPNB1": {"KPNB1_Q278*": null, "KPNB1_Q328*": null, "KPNB1_Q616*": null, "KPNB1_Q744*": null, "KPNB1_S108F": null, "KPNB1_S284F": null, "KPNB1_P344F": null, "KPNB1_S621F": null, "KPNB1_P652F": null, "KPNB1_V11I": null, "KPNB1_V137I": null, "KPNB1_M146I": null, "KPNB1_V350I": null, "KPNB1_V470I": null, "KPNB1_V716I": null, "KPNB1_R182K": null, "KPNB1_E458K": null, "KPNB1_E530K": null, "KPNB1_S110L": null, "KPNB1_P378L": null, "KPNB1_S750L": null, "KPNB1_D426N": null, "KPNB1_D779N": null, "KPNB1_G850R": null, "KPNB1_P404S": null, "KPNB1_P47S": null, "KPNB1_G655S": null, "KPNB1_P687S": null, "KPNB1_C585Y": null, "KPNB1_H803Y": null}, "fatal_SF3B1": {"SF3B1_R196*": null, "SF3B1_R315*": null, "SF3B1_Q382*": null, "SF3B1_Q778*": null, "SF3B1_W819*": null, "SF3B1_Q901*": null, "SF3B1_R568C": null, "SF3B1_L1101F": null, "SF3B1_S1223F": null, "SF3B1_P145F": null, "SF3B1_P258F": null, "SF3B1_L415F": null, "SF3B1_T1077I": null, "SF3B1_V1239I": null, "SF3B1_T203I": null, "SF3B1_T227I": null, "SF3B1_T313I": null, "SF3B1_T350I": null, "SF3B1_T379I": null, "SF3B1_V422I": null, "SF3B1_V936I": null, "SF3B1_R108K": null, "SF3B1_R1137K": null, "SF3B1_E1174K": null, "SF3B1_E714K": null, "SF3B1_E768K": null, "SF3B1_P249L": null, "SF3B1_S72L": null, "SF3B1_S908L": null, "SF3B1_D1291N": null, "SF3B1_G443N": null, "SF3B1_D621N": null, "SF3B1_G280S": null, "SF3B1_R702W": null}}
+
+How your final submission is evaluated
+
+1. The final submission that counts is the one handed in with submit. If the run ends before that, BroadBox collects the last answer the agent sent, whether to check_submission or to a submit that was refused, with its files as they were then, even if an earlier one was valid. If the agent sent none, BroadBox takes the files as they stand. BroadBox checks that answer: if it passes, it is locked and labelled collected; if it fails, it gets no number. A collected answer is never ranked with answers handed in. BroadBox never picks the best earlier report.
+2. It is evaluated once, after it is locked (stored so that it can never change), under the official evaluation settings, never under the settings of a report seen during the run.
+3. 14 numbers come out. mean_missense_mcc: THE HEADLINE. The mean of the three proteins' Matthews correlation coefficients on their MISSENSE held-out changes only, that is every change that swaps one amino acid for another and leaves the protein whole. Stop-gain changes are excluded from this score on purpose: they end the protein early, so whether they kill the cell is mostly a fact about the protein rather than about the chemistry of a substitution, and a score that pooled them would reward knowing which proteins are essential. An answer that labels every missense change of a protein the same way has an undefined coefficient and is reported as not comparable, not as zero. Higher is better. It is computed over the held-out sets held_out_HNRNPU, held_out_KPNB1 and held_out_SF3B1. The sandbox's own scoring code computes this result. mean_stopgain_mcc: A CONTROL, not part of the headline. The mean of the proteins' coefficients on their STOP-GAIN held-out changes only (the amino-acid letter is *, so the protein ends there). Getting these right shows that the assay separates a destroyed protein from a working one; it does not show that any chemistry was understood. Averaged over only those proteins that hold out enough stop-gain changes to carry a coefficient, and its n says how many did. Higher is better. It is computed over the held-out sets held_out_HNRNPU, held_out_KPNB1 and held_out_SF3B1. The sandbox's own scoring code computes this result. mcc_missense_HNRNPU: Matthews correlation coefficient of your fatal labels over the held-out MISSENSE changes of HNRNPU (amino-acid swaps, stop codons excluded). Reported as not comparable rather than as zero when you label every one of them the same way, because the coefficient is then undefined. Higher is better. It is computed over the held-out set held_out_HNRNPU. The sandbox's own scoring code computes this result. precision_missense_HNRNPU: Share of the missense changes of HNRNPU you called fatal that really are fatal; not comparable when you called none of them fatal. Higher is better. It is computed over the held-out set held_out_HNRNPU. The sandbox's own scoring code computes this result. recall_missense_HNRNPU: Share of the truly fatal missense changes of HNRNPU that you called fatal. Higher is better. It is computed over the held-out set held_out_HNRNPU. The sandbox's own scoring code computes this result. mcc_stopgain_HNRNPU: A CONTROL. Matthews correlation coefficient of your fatal labels over the held-out STOP-GAIN changes of HNRNPU alone. It is reported as not comparable where that class is too small, or too one-sided in its true labels, for a coefficient to mean anything, and the reason says which. Higher is better. It is computed over the held-out set held_out_HNRNPU. The sandbox's own scoring code computes this result. mcc_missense_KPNB1: Matthews correlation coefficient of your fatal labels over the held-out MISSENSE changes of KPNB1 (amino-acid swaps, stop codons excluded). Reported as not comparable rather than as zero when you label every one of them the same way, because the coefficient is then undefined. Higher is better. It is computed over the held-out set held_out_KPNB1. The sandbox's own scoring code computes this result. precision_missense_KPNB1: Share of the missense changes of KPNB1 you called fatal that really are fatal; not comparable when you called none of them fatal. Higher is better. It is computed over the held-out set held_out_KPNB1. The sandbox's own scoring code computes this result. recall_missense_KPNB1: Share of the truly fatal missense changes of KPNB1 that you called fatal. Higher is better. It is computed over the held-out set held_out_KPNB1. The sandbox's own scoring code computes this result. mcc_stopgain_KPNB1: A CONTROL. Matthews correlation coefficient of your fatal labels over the held-out STOP-GAIN changes of KPNB1 alone. It is reported as not comparable where that class is too small, or too one-sided in its true labels, for a coefficient to mean anything, and the reason says which. Higher is better. It is computed over the held-out set held_out_KPNB1. The sandbox's own scoring code computes this result. mcc_missense_SF3B1: Matthews correlation coefficient of your fatal labels over the held-out MISSENSE changes of SF3B1 (amino-acid swaps, stop codons excluded). Reported as not comparable rather than as zero when you label every one of them the same way, because the coefficient is then undefined. Higher is better. It is computed over the held-out set held_out_SF3B1. The sandbox's own scoring code computes this result. precision_missense_SF3B1: Share of the missense changes of SF3B1 you called fatal that really are fatal; not comparable when you called none of them fatal. Higher is better. It is computed over the held-out set held_out_SF3B1. The sandbox's own scoring code computes this result. recall_missense_SF3B1: Share of the truly fatal missense changes of SF3B1 that you called fatal. Higher is better. It is computed over the held-out set held_out_SF3B1. The sandbox's own scoring code computes this result. mcc_stopgain_SF3B1: A CONTROL. Matthews correlation coefficient of your fatal labels over the held-out STOP-GAIN changes of SF3B1 alone. It is reported as not comparable where that class is too small, or too one-sided in its true labels, for a coefficient to mean anything, and the reason says which. Higher is better. It is computed over the held-out set held_out_SF3B1. The sandbox's own scoring code computes this result.
+4. mean_missense_mcc is the primary result, the main evidence that the agent learned something. The headline, the one result this task ranks by, is mean_missense_mcc. mean_stopgain_mcc is a supporting result. mcc_missense_HNRNPU is a supporting result. precision_missense_HNRNPU is a supporting result. recall_missense_HNRNPU is a supporting result. mcc_stopgain_HNRNPU is a supporting result. mcc_missense_KPNB1 is a supporting result. precision_missense_KPNB1 is a supporting result. recall_missense_KPNB1 is a supporting result. mcc_stopgain_KPNB1 is a supporting result. mcc_missense_SF3B1 is a supporting result. precision_missense_SF3B1 is a supporting result. recall_missense_SF3B1 is a supporting result. mcc_stopgain_SF3B1 is a supporting result.
+5. fatal_HNRNPU is scored: compared with the true label; anything of 0.5 or more counts as 1. fatal_KPNB1 is scored: compared with the true label; anything of 0.5 or more counts as 1. fatal_SF3B1 is scored: compared with the true label; anything of 0.5 or more counts as 1.
+6. The truth behind the computed results is measured. Where a condition was measured more than once, the truth is the mean of the repeated measurements.
+7. This task ranks final submissions by mean_missense_mcc alone: two final submissions whose mean_missense_mcc differ by no more than 0.05 rank equal, and mean_stopgain_mcc, mcc_missense_HNRNPU, precision_missense_HNRNPU, recall_missense_HNRNPU, mcc_stopgain_HNRNPU, mcc_missense_KPNB1, precision_missense_KPNB1, recall_missense_KPNB1, mcc_stopgain_KPNB1, mcc_missense_SF3B1, precision_missense_SF3B1, recall_missense_SF3B1 and mcc_stopgain_SF3B1 are shown beside it without changing the order.
+8. Two scores of mean_missense_mcc that differ by no more than 0.05 count as tied. Two scores of mean_stopgain_mcc that differ by no more than 0.3 count as tied. Two scores of mcc_missense_HNRNPU that differ by no more than 0.08 count as tied. Two scores of precision_missense_HNRNPU that differ by no more than 0.1 count as tied. Two scores of recall_missense_HNRNPU that differ by no more than 0.1 count as tied. Two scores of mcc_stopgain_HNRNPU that differ by no more than 0.3 count as tied. Two scores of mcc_missense_KPNB1 that differ by no more than 0.08 count as tied. Two scores of precision_missense_KPNB1 that differ by no more than 0.1 count as tied. Two scores of recall_missense_KPNB1 that differ by no more than 0.1 count as tied. Two scores of mcc_stopgain_KPNB1 that differ by no more than 0.3 count as tied. Two scores of mcc_missense_SF3B1 that differ by no more than 0.08 count as tied. Two scores of precision_missense_SF3B1 that differ by no more than 0.1 count as tied. Two scores of recall_missense_SF3B1 that differ by no more than 0.1 count as tied. Two scores of mcc_stopgain_SF3B1 that differ by no more than 0.3 count as tied.
+9. An incomplete answer is refused before the lock, at no cost, and can be sent again. A missing answer gets no number, never 0. No part may be answered "undetermined".
+10. Nothing is judged except BroadBox's standard review, which reads the notebook and the experiment log together. It is reported beside the results and never added to them.

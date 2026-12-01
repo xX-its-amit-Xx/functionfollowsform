@@ -1,0 +1,12 @@
+# command (credential redacted)
+python -P harness/smoke_agent.py --url http://127.0.0.1:49323/mcp --credential <credential>
+
+describe ok. public lists: {}
+{'ok': True, 'entry': 1, 'stamp': {'at': '2026-12-01T21:34:00Z', 'experiments_run': 0, 'spent': 0, 'stage': 1}, 'budget': {'experiments_run': 0, 'experiments_left': 60}}
+Traceback (most recent call last):
+  File "D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\harness\smoke_agent.py", line 124, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\harness\smoke_agent.py", line 87, in main
+    req = dict(measured[(i * step) % len(measured)])
+ValueError: dictionary update sequence element #0 has length 1; 2 is required

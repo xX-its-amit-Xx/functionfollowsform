@@ -457,3 +457,207 @@ So the box now measures the right thing, and the measurement says that neither o
 THE USEFUL NUANCE, which says the task is not impossible: per protein, HNRNPU scores +0.609 while KPNB1 (-0.167) and SF3B1 (-0.122) are at or below chance. The task IS learnable where the data supports it. Combined with D-021 (84% of held-out labels rest on a single guide), the implication is that target selection, not task design, is the next lever: choose target proteins by guides-per-change and by whether their stop-gains separate from controls, not by how interesting the protein is. That is the first thing to try after the hackathon.
 Packed: public ffff-proto2.public.tar.gz 12 files 17,111 bytes sha256 2fc4294b7c86424de2368fd75c21ef9837887e7462e7ba66a2aa73d67cbd20a1; private 7 files 27,851 bytes sha256 76886bc944aec304a9400d54b79496418b015267f831d67b7dfb36433b011576.
 Leak check on the extracted public archive: no held-out LFC value in any public file, no private member, no per-case truth label outside the example, and the example answer is all-ones (agreeing with truth on 31 of 96 by accident, matching no true LFC).
+
+## D-205 (2026-12-01, ffff-cases, for D-025): DisMech cannot carry task 3; MaveDB can, for 5 of 47 genes, with a MEASURED mechanism
+My slice of D-025 (DisMech + functional/proteomic assays). Full write-up disease/task3_sources.md.
+1. DISMECH IS NOT USABLE AS TASK-3 GROUND TRUTH, and the reason is structural, not quality. It is indexed by
+DISEASE (4,257 records, MONDO identifiers), not by variant. Across the ENTIRE knowledge base there are 584
+distinct amino-acid-change strings and they sit in free-text prose, not a structured field. It is silent on
+variants. What it DOES carry, usefully: 1,626 pathophysiology (mechanism) terms over 185 gene-disease records
+covering 25 of our 47 genes, and pointers to primary publications (57 distinct PubMed identifiers on the one
+disorder page I checked). So: a human-reviewed source of CANDIDATE MECHANISM CLASSES for D-012's still-open
+list, and a reading list. Evidence tier on its own: NONE. A DisMech statement is at best SECONDHAND and must
+be replaced by the primary record it cites. Served as one 17 MB JavaScript file (app/data.js) assigning
+window.searchData; no REST API; the per-disease causal graph is only on the disorder pages as SVG, while the
+search index carries edge COUNTS only.
+2. MAVEDB IS THE FIND, and it answers D-014 point 3 better than computed structure can. Only 5 of 47 genes
+have any score set (BRCA1 7, BRCA2 7, ERBB2 5, KRAS 43, NF2 2; 64 total, ALL CC0). But for KRAS and ERBB2
+there are PAIRED abundance, activity and binding-to-a-NAMED-partner assays on the same variants, which
+separates mechanisms a single fitness readout merges: low abundance = destabilised; normal abundance + low
+activity = functional lesion; normal both + lost binding to one named partner = that interface, by
+MEASUREMENT. KRAS has five named partners (RAF1, SOS1, RALGDS, PIK3CG, LZTR1) plus binding free energy
+changes. This is an OBSERVED mechanism label where D-014 could offer only a computed one, which matters
+because D-203 showed computed structure is unavailable for the clinically richest genes.
+THE CATCH: of those 5 genes only BRCA1 and BRCA2 are essential in any of our lines (D-201). ERBB2, KRAS and
+NF2 are essential in none, so our screen cannot pose "why is this fatal" for them. The genes with the best
+measured mechanism evidence are mostly genes our screen cannot ask about - D-203's squeeze with a 4th axis.
+3. TWO LIMITS OF THE METHOD, both established by checking output against known biology rather than trusting
+it. (a) KRAS S17 H/K/L/M/N classify as "lost interface: RAF1+SOS1+RALGDS" but S17 is the P-loop serine
+(10-17 GAGGVGKS) coordinating magnesium and the GTP beta-phosphate, and S17N is the textbook dominant-negative
+RAS mutant: losing the nucleotide loses every effector at once, so the true mechanism is LOST NUCLEOTIDE
+BINDING and the three interface losses are downstream. FOR D-012's CLASS LIST: "all tested partners lost at
+once with normal abundance" must be its OWN class meaning an upstream cofactor/nucleotide defect, never a sum
+of interface losses. Ready-made hard-tier item: the plausible answer is wrong. (b) The abundance assay is
+untrustworthy per-variant for truncations: binning KRAS's 179 stop-gains by position gives a U-SHAPED profile
+(median +1.59 at 1-40, +0.65 at 41-80, +0.12 at 81-120, +0.12 at 121-160, +3.08 at 161-188). The 161-188 high
+values are CORRECT (most of the protein remains); the extreme N-terminal ones (positions 2,3,5,9,10,11, all
++2.5 to +3.6) cannot be. Cause untested. Missense unaffected. Fourth appearance of the D-024 confound.
+4. CLOSE THE BRCA2 TABLE S1 REQUEST TO AMIT. Superseded: MaveDB holds a LARGER open deposit of the same
+assay family (urn:mavedb:00001224-a-1, 462 variants vs the paper's 252, CC0, one GET).
+5. SELF-CORRECTION FORCED BY THAT DEPOSIT, and it is the selection-on-outcome sibling of D-024. I previously
+reported the BRCA2 repair assay "agrees with our screen 5 of 5". Those 5 came from the paper's Table 1, which
+lists ONLY the 90 NON-FUNCTIONAL variants, plus one functional one named in the text. Unselected, the deposit
+gives 8 exact-substitution overlaps, all missense, Spearman(assay score, our LFC) = +0.024 - NO DEMONSTRABLE
+AGREEMENT. Detail (scale: ~1 = pathogenic D2723H control, ~5 = wild type, so LOW = damaged; 29.9% of 462
+below the paper's 1.66 non-functional threshold): D2723N 0.887/LFC -1.130 fatal AGREES; R2973H 3.086/LFC
+-1.242 fatal DISAGREES; V3079I 5.158 (most functional of the 8)/LFC -0.830 near-fatal DISAGREES; S2522F
+2.851 and R2787C 2.903 both toward damaged, neither fatal. With n=8 the honest claim is no demonstrable
+agreement, NOT that they disagree. UNTOUCHED: the assay's internal same-residue-different-substitution result
+(L3180P non-functional, L3180R normal), which never depended on our screen.
+6. HIGHEST-VALUE WORK LEFT FOR BRCA2: the saturation-genome-editing set in HAP1 - same gene, same cell line
+as ours, 6,959 variants, saturating (urn:mavedb:00001279-a-1, Nature 2025, doi 10.1038/s41586-024-08388-8) -
+is deposited with hgvs_pro EMPTY on all 6,959 rows, nucleotide-level only. It cannot be joined at the
+amino-acid level until the c. notation is translated through NM_000059.4 ourselves. That translation is the
+single most valuable remaining BRCA2 task and would re-test agreement at n far above 8.
+7. LEAKAGE (D-025's blocker), VERIFIED not assumed: GET https://api.mavedb.org/api/v1/score-sets/
+urn:mavedb:00001268-c-1/scores returned HTTP 200, text/csv, 17,153 bytes in 0.32 SECONDS, no login, no key,
+columns accession/hgvs_nt/hgvs_splice/hgvs_pro/score - i.e. the answer-key format. DisMech is one GET of a
+17 MB file. So EVERY source I was asked to mine is retrievable in a single unauthenticated request, and no
+fact from them may be scored as discovery. What remains unscorable-by-retrieval, and is what task 3 should
+test: (a) the ASSEMBLY - no source states "S145L is the most depleted KRAS change in a base-editing screen
+AND its abundance is in the bottom tenth AND therefore the mechanism is degradation"; the abundance set, the
+binding sets and the fitness screen are separate deposits. (b) Cross-source DISAGREEMENTS, e.g. my BRCA2
+result, whose resolution needs reasoning about what each assay cannot see. (c) The 42 of 47 genes with no
+deposit at all, where no mechanism claim can be retrieved because none has been measured.
+ON D-025's OPTIONS: I support (a), evaluate on the Broad proprietary set, for a reason independent of the
+orchestrator's - every source in my slice proved retrievable in one request, so no configuration of PUBLIC
+sources makes tasks 1 and 2 discovery-scorable with web access on. If (b) is chosen, task 3 must grade the
+assembly and the per-link evidence, because possession of the facts is free.
+Worked ground-truth row: casestudies/kras-s145l-measured-mechanism-degradation.json (5 steps, measured where
+measured, step 4 labelled COMPUTED, death route left OPEN per D-018).
+
+## D-027 (2026-12-01, from ffff-cases D-205): DisMech cannot carry task 3; MaveDB can, for 5 genes, with a MEASURED mechanism
+- DisMech is indexed by DISEASE (4,257 MONDO records), not by variant. The whole knowledge base holds 584 amino-acid-change strings, all in free-text prose, with no structured variant field. It covers 25 of our 47 genes with 1,626 pathophysiology terms. So it is worth two things and no more: a human-reviewed source of CANDIDATE mechanism classes for D-012's open list, and a reading list. Its own tier is SECONDHAND and every fact taken from it must be replaced by the primary record.
+- MaveDB answers D-014 point 3 better than computed structure can, for BRCA1 (7 score sets), BRCA2 (7), ERBB2 (5), KRAS (43) and NF2 (2), all CC0. KRAS and ERBB2 carry PAIRED abundance, activity and binding-to-a-named-partner assays on the SAME variants, which separates mechanisms a fitness readout merges: low abundance means destabilised; normal abundance with low activity means a functional lesion; normal both with binding lost to one named partner means that interface, BY MEASUREMENT rather than by computation. That matters because D-022 showed computed structure is unavailable for exactly our clinically richest genes.
+- The same squeeze as D-022, with a fourth axis: of those 5 genes only BRCA1 and BRCA2 are essential in any of our cell lines. ERBB2, KRAS and NF2 are essential in none, so our screen cannot pose "why is this fatal" for them at all.
+DECISIONS: (a) The BRCA2 Table S1 request to Amit is CLOSED - superseded by a larger open deposit (462 variants against the paper's 252, one unauthenticated GET). (b) D-012's class list gains a class: "every tested partner lost at once with normal abundance", meaning an upstream cofactor or nucleotide defect, NOT a lost interface. The case that forced it: a mechanism tree labelled KRAS S17N "lost interface: RAF1 + SOS1 + RALGDS", but S17 is the P-loop serine that holds GTP's beta-phosphate - lose the nucleotide and every effector goes at once. Without this class the plausible answer is wrong, which also makes it a ready-made hard-tier item. (c) AUTHORISED as the next piece of work: translate the BRCA2 saturation-editing deposit (6,959 variants, HAP1, saturating, `hgvs_pro` empty on every row) from `c.` notation through NM_000059.4, to give a same-gene same-cell-line saturating second ground truth and re-test agreement at n far above 8.
+
+## D-028 (2026-12-01): WITHDRAWN - "the BRCA2 repair assay agrees with our screen 5 of 5"
+I relayed that figure to Amit. It is withdrawn by its own author (ffff-cases). The five came from the paper's Table 1, which lists ONLY the non-functional variants, so the comparison was selected on the outcome being tested. Unselected, the full deposit gives 8 overlaps and Spearman +0.024: no demonstrable agreement, with R2973H and V3079I disagreeing outright. At n=8 the honest claim is "no demonstrable agreement", not "they disagree".
+This is the selection-on-outcome sibling of D-024's composition confound, and it is the FOURTH statistic in this project to fall to a selection or composition effect in one day. The standing check in D-024 is extended: before trusting a comparison, ask not only what else differs between the groups but ALSO how the rows were chosen, and whether they were chosen using the very variable being tested.
+Untouched by the withdrawal: the assay's internal same-residue-different-substitution finding, which never depended on our screen.
+
+## D-029 (2026-12-01, verified): no configuration of PUBLIC sources makes tasks 1 and 2 discovery-scorable with web access on
+Measured by ffff-cases, which is the evidence D-025's blocker needed: `GET api.mavedb.org/.../scores` returns HTTP 200, text/csv, 17 KB, in 0.32 seconds, with no login, and its columns are `hgvs_pro, score` - the answer-key format itself. So option (a) of D-025 (evaluate on the unpublished Broad set) is supported by two independent lines of reasoning.
+What remains unscorable by retrieval, and is therefore where a web-enabled task 3 has real value: the ASSEMBLY (no public source joins an abundance set, the binding sets and a fitness screen), the CROSS-SOURCE DISAGREEMENTS (D-028 is the model case), and the 42 of 47 genes with no MaveDB deposit at all.
+## D-306 (2026-12-01, features stream, testing ffff-cases's D-205): DESTABILISATION is the dominant lethality route and lost interfaces are a minority one. ffff-cases is right; my power argument was wrong for the interface weakness.
+Three rival explanations existed for why the interface feature is only 1.15x enriched among fatal missense changes (D-305): (A) POWER - 80.5% single-guide labels suppress every association; mine. (B) MONOMER BLINDNESS - burial on a single-chain model cannot see interface residues; mine. (C) COMPOSITION - interfaces are a minority route and destabilisation dominates; ffff-cases's, from MaveDB's measured paired abundance/activity assays for KRAS (807 destabilised-or-degraded vs 65 lost-interface-with-named-partner, about 12:1).
+A and C make OPPOSITE predictions about the rest of my feature table, which makes this a test rather than a preference: A requires destabilisation probes to be about as weak as the interface probe, since noise would suppress everything equally; C requires them to be clearly stronger while the interface probe stays weak. Reproduce: `features/why_weak.py`. Report: `features/why_weak.md`.
+**RESULT: C wins decisively.** Enrichment among fatal missense (2,181 fatal, 11,878 non-fatal, scorable pairs only; z is an effect-size guide, not a quotable p-value, since each change recurs in up to six cell lines): buried polar group introduced **2.29x (z=+8.20)**; buried bulk >=60 cubic angstrom **2.15x (z=+10.14)**; buried bulk >=40 1.66x (z=+8.73); buried glycine lost 1.61x (z=+4.49); any destabilisation probe 1.55x (z=+7.85). Against: biological interface **1.15x (z=+2.15)**; ligand or metal 1.38x (z=+2.32). In the SAME rows with the SAME single-guide labels, destabilisation reaches 2.29x while interfaces reach 1.15x, so **the weakness is specific to interfaces, not general to the data, and explanation A cannot account for it.**
+This independently reproduces ffff-cases's MaveDB ratio by a completely different route - physical features against base-editing lethality in 47 genes, versus measured abundance/activity assays in one gene. Two datasets, two methods, same ordering. **My measurement was right and my EXPECTATION was wrong**, which is the third kind of error available and the one I had not considered.
+**Explanation B is weakened on its own most favourable test.** `iface_biological_and_exposed` - residues at a real interface that are nonetheless exposed in the monomer, i.e. exactly the class a monomer burial rule misreads - scores **1.04x (z=+0.45), nothing at all**. If lost interfaces were a major route, that is precisely where it would appear.
+**THE STRUCTURAL-QUALITY PUZZLE IS A DIFFERENT QUESTION AND ITS ANSWER IS POWER.** I had been conflating two puzzles. Why structural quality fails to predict baseline MCC is separate from why the interface feature is weak. On cleaner labels the association appears: rho +0.075 (n=123) -> **+0.874 (t=4.02, n=7)** on changes measured by >=2 guides. Better-modelled proteins do score better once labels are good enough to see it. **n=7, so FRAGILE and not to be quoted as established**, but it is the predicted direction and was ffff-cases's own suggested test.
+**A MECHANISM THIS DATA CANNOT TEST AT ALL, and it belongs with D-015/D-015-addendum.** Proline is NEVER introduced: 0 of 19,578 missense rows, while 2,646 rows LOSE a proline. Forced by the editor's chemistry: a proline codon is CCN, so making one needs a cytosine in the first position, and a cytosine base editor only destroys cytosines (C->T), never creates them. The same logic excludes alanine (GCN), glycine (GGN) and valine (GTN): **only 16 of the 20 amino acids are ever introduced in this dataset.** So "a proline put into a helix, breaking the hydrogen-bond ladder" - a genuine and important destabilisation mechanism - cannot be tested with these screens, exactly as charge flips and G->W cannot.
+**METHOD, self-caught.** My first negative control asked for residues with NO UniProt feature type at all. That matched 96 of 19,578 rows and returned 0/0, and I nearly reported the empty result as a control that passed. Cause: `Chain` is annotated on essentially every residue and only means "part of the mature protein". **A control with no members tests nothing, and an empty control looks exactly like a clean one.** Fixed by excluding feature types that carry no functional information; it now reads 0.53x (z=-5.85) on 84 fatal vs 863 non-fatal. Both negative controls now pass with real members (the crystallisation-antibody control is 0.18x, z=-2.74).
+**CONSEQUENCE FOR THE BOX.** Task 3's mechanism class list should expect destabilisation to be the majority answer in this panel, and the held-out set should not be weighted towards lost-interface cases on the assumption that they are where reasoning beats physics - the data says they are a minority route. Combined with D-302 (no `Active site` annotation touches any measured position, so "catalytic loss" is untestable here) and the proline finding, the testable mechanism space for this panel is narrower than D-014 assumed: destabilisation is most of it.
+
+## D-206 (2026-12-01, ffff-cases): BRCA2 c.->p. translation done. The agreement is STILL NULL at n=40 in the same cell line - and the reason exposes a CEILING ON TASK 2
+Requested by the orchestrator (D-028(c)). Full working: disease/brca2_sge_agreement.md. Scripts:
+disease/translate_sge.py (translation), disease/sge_agreement.py (test). Output disease/brca2_sge_protein.csv.
+1. TRANSLATION, done the non-circular way. Fetched NM_000059.4, extracted the 10,257 nt coding sequence,
+translated it with the standard genetic code, and VERIFIED our translation reproduces NP_000050.3 exactly
+(3,418 aa) and that NP_000050.3 is residue-for-residue IDENTICAL to the sequence our screen numbers along.
+So BRCA2 needs no position mapping, unlike BRCA1 (P38398-7). No offset was fitted (the D-202 circularity).
+Of 6,959 deposited variants: 4,583 missense + 342 nonsense -> 4,367 distinct amino-acid changes; 1,345
+synonymous; 689 intronic/splice. ZERO reference-nucleotide mismatches, which is the check that the c.
+numbering is right.
+2. THE ANSWER, with n, measure and direction as asked. Both assays are depletion-style, so agreement means
+a POSITIVE Spearman correlation. Exact-substitution overlap with our screen: 48 (40 missense, 8 stop-gain).
+MISSENSE ONLY: rho = +0.028, n = 40, t = +0.18. NULL.
+MISSENSE, our HAP1 arm only (the assay's own cell line, so cell line is controlled): rho = +0.088, n = 40.
+NULL. Splitting at the assay's own bottom quintile moves our median LFC by +0.066 in HAP1, i.e. the WRONG
+WAY. Stop-gain only: rho = +0.619, n = 8, agreeing trivially. Pooled: +0.239 - the D-024 confound building
+an apparent signal from a null missense result plus a trivial stop-gain one. DO NOT QUOTE THE POOLED FIGURE.
+So the withdrawn n=8 positive is NOT rescued at n=40 in the same cell line. The honest result is a null, and
+per the orchestrator's instruction it is reported as such rather than tuned toward the preferred answer.
+3. A FIFTH WITHDRAWAL, caught before it was reported. I first measured our screen's split-half
+reproducibility at rho = +0.939 and nearly concluded our data was highly reproducible and the disagreement
+therefore real. WRONG: the two "distinct guides" were the SAME sgRNA in the be3 and be4 libraries under
+different guide_id values (670/672 for G3134S, 671/673 for D3073N), not independent replicates, and sharing
+measurements. Verified by dumping the raw rows.
+THE REAL REPLICATION STRUCTURE: counting distinct sgRNAs WITHIN one editor arm, 167 of 190 BRCA2 missense
+changes rest on a SINGLE sgRNA; only 23 have two or more. Cell lines are different biology, not guide
+replicates. TRUE split-half on two genuinely different be3 sgRNAs making the same change: missense
+rho = +0.328, n = 23, t = +1.59 (NOT significant), mean absolute difference between guide means 0.464 LFC -
+slightly MORE than the full control-guide standard deviation of 0.421 LFC.
+4. WHAT I CANNOT SETTLE, stated rather than resolved in the flattering direction. If our reliability is
+about 0.33, the highest correlation a perfect external assay could show with it is about sqrt(0.33) = 0.57.
+We observed 0.028, so noise lowers the ceiling a long way but does NOT by itself force a null. Two readings
+remain live: (a) the assays measure genuinely different things (endogenous-locus editing with long survival
+selection vs base editing with bystander edits in a window and shorter depletion); (b) our single-guide
+missense values are too noisy to correlate with anything. Both rest on small n (40, 23). The measurement
+that would separate them: missense changes with THREE OR MORE independent sgRNAs in one cell line.
+5. THE CONSEQUENCE THAT MATTERS MOST, AND IT IS NOT ABOUT BRCA2 - A MEASURED CEILING ON TASK 2.
+Task 2 asks for the LFC per amino-acid change. If the TARGET's own split-half reliability is about +0.33 for
+missense, a perfect predictor cannot score much above ~0.57 against it and the gap between a good agent and
+a mediocre one sits inside the noise. The one-sgRNA-per-change structure is a property of the LIBRARY, not
+of BRCA2, so this applies across the panel.
+RECOMMENDATION: before task 2 is scored, compute split-half reliability PER GENE and PER CELL LINE across
+the whole screen and publish it beside every task-2 score as the measured ceiling. Where it cannot be
+estimated at all (any gene whose changes rest on single guides), report task 2 as UNSCORABLE rather than
+scored. This is the task-2 analogue of D-201's essentiality ceiling for task 1, and it was invisible until
+an external assay was used as a yardstick.
+## D-307 (2026-12-01, features stream): the label noise ceiling, MEASURED. Task 1's ceiling MCC is 0.441 and the physics baseline reaches 20.6% of it. CORRECTS my D-303 claim that the box's power is limited by the screen.
+Prompted by ffff-cases's D-206 warning that their BRCA2 split-half rho of +0.939 was an artefact (the two "distinct guide_ids" were the same sgRNA in the be3 and be4 libraries). Reproduce: `features/label_reliability.py`. Report: `features/label_reliability.md`.
+**Independence checked, not assumed.** Their artefact cannot reach my calculation: my grouping key already includes editor AND cell line, and I verified on the full table that every multi-guide change has >=2 DISTINCT guide ids within a SINGLE editor, cell line, screen and library - 4,266 such changes, ZERO with a repeated guide id, ZERO with a guide id reused across screens. So these are genuinely different sgRNAs making the same codon change side by side in one experiment. My earlier n=7 result was not built on their artefact, though n=7 was fragile for the ordinary reason.
+**Method.** If two different guides make the same amino-acid change they should report the same biology, so their disagreement is measurement noise. Split-half correlation across 4,266 changes therefore estimates label RELIABILITY. A measurement cannot correlate with truth better than it correlates with itself, so observable correlation is capped near sqrt(reliability) (attenuation).
+**RESULT: the labels are far better than I had been saying.** Single-guide reliability (Pearson split-half) **0.636** (Spearman 0.569), implying a ceiling of about **0.797** on any correlation with a single-guide label. Mean of two guides: reliability 0.777, ceiling 0.882. Mean absolute difference between two guides on the same change 0.349 LFC (median 0.260), against control SDs of 0.34-0.45. Per line, reliability 0.57-0.67 and ceilings 0.75-0.82; be3/HAP1 best at 0.671, be3/HA1E worst at 0.570.
+**THE DECISIVE NUMBER FOR TASK 1, measured rather than derived.** Using guide A's fatal/not call to predict guide B's on the same change - guide A being a perfect measurement of the same biology, so no predictor can beat it - gives **ceiling MCC = 0.441** (n=4,266; tp 246, tn 3,536, fp 264, fn 220). The physics baseline on missense scores 0.091, i.e. **20.6% of what is achievable**.
+**CORRECTION TO D-303, which I stated to Amit and the orchestrator and which they should not act on as written.** I said the box's ability to separate a good agent from a mediocre one is limited by the screen rather than by the agents. That is wrong as stated: there is roughly FIVE-FOLD headroom above the baseline. The baseline is not bumping against a ceiling; the features are genuinely weak. This is a much better position for the box - a low score now means something about the agent.
+**BOTH HALVES MATTER, and this is the part to put in the specification.** The ceiling is 0.441, NOT 1.0, so every task 1 score must be reported against 0.441. An agent scoring 0.30 would be reaching 68% of achievable, which nobody would infer from 0.30 looking low in absolute terms. Reporting MCC without the ceiling beside it will cause the box's results to be misread in both directions.
+**What survives of the noise worry, narrower and sharper.** Two guides disagree on the BINARY label 11.5% of the time (492 of 4,266) against a fatal base rate near 15%, so for changes near the threshold the label is close to a coin flip. Thresholding a continuous measurement is what manufactures that. So the recommendation stands unchanged but now rests on a measured reason: **task 2 on the continuous LFC (Spearman) is the better headline than task 1 on the binary label**, and where task 1 is reported it carries the 0.441 ceiling.
+Note on the 80.5% single-guide figure from D-303: still true and still the reason multi-guide subsets are small, but it does NOT mean the labels are uninformative. Reliability 0.636 for a single guide is respectable; my error was treating "most changes have one guide" as equivalent to "the labels are too noisy to measure anything".
+
+## D-207 (2026-12-01, ffff-cases): CORRECTION to D-206. Panel reliability is 0.617, not 0.33 - but BRCA2 really is among the worst, which strengthens the null
+Prompted by ffff-features D-307, which measured label reliability at n=4,266 across all 47 genes and pushed
+back on my ceiling arithmetic. Both corrections accepted. I recomputed independently rather than taking it on
+report: disease/label_reliability.py, disease/label_reliability_by_gene.csv.
+WHAT I GOT WRONG IN D-206: I estimated BRCA2 missense reliability at +0.328 from n=23 and generalised it to
+the panel because one-sgRNA-per-change is a library property. The STRUCTURAL claim was right; the NUMBER does
+not generalise.
+MY INDEPENDENT RECOMPUTATION, strict grouping (two different guide_ids inside the SAME editor, cell line,
+screen and library - the grouping that avoids the be3/be4 same-sgRNA artefact that produced my withdrawn
++0.939): 4,534 missense replicate pairs; Pearson split-half +0.617; Spearman +0.547; ceiling on a CONTINUOUS
+correlation ~0.785; ceiling on a BINARY fatal/not task, measured directly as MCC, +0.462; guides disagree on
+the binary label 10.5% of the time at a 10.0% fatal base rate. ffff-features got 0.636 / 0.569 / 0.441 from a
+different implementation - two independent routes agreeing, which is worth more than either alone.
+So the panel is about TWICE as reliable as I implied. My recommendation that task 2 needs a measured per-gene
+ceiling STANDS; my figure of ~0.33 must NOT be quoted panel-wide.
+BRCA2 SPECIFICALLY: my n=23 estimate was right. At n=138 pairs BRCA2 missense reliability is +0.337, the 8TH
+WORST of the 43 genes with enough pairs, with the second-largest mean inter-guide difference (0.495 LFC).
+Panel spread runs +0.009 (YAP1, n=168) to +0.946 (CUL3, n=42).
+EFFECT ON D-206's NULL - it is strengthened as a statement about BRCA2 and weakened as a statement about
+method. BRCA2 is among the worst-measured genes here, so a null at rho=+0.028 is close to expected for a
+target whose own replicate correlation is 0.337 (ceiling sqrt(0.337) = 0.58). The null is therefore mostly
+about that gene's measurement quality, NOT evidence that saturation editing and base editing are
+incomparable in principle. The observed 0.028 is still below what noise alone forces, but at n=40 it carries
+much less weight against the assay than D-206 implied.
+METHODOLOGICAL CORRECTION ACCEPTED (ffff-features): sqrt(r) bounds a CONTINUOUS correlation only. The binary
+task ceiling is LOWER and is a DIFFERENT QUANTITY, because thresholding discards information nearest the cut.
+A continuous SGE correlation and a binary task-1 MCC must NEVER be set side by side. Reported separately now.
+REVISED RECOMMENDATION: publish PER-GENE reliability beside every task-2 score as the measured ceiling, using
+per-gene numbers not a panel figure - the spread (0.009 to 0.946) is far wider than any mean is informative.
+Genes with near-zero reliability (YAP1 +0.009 over 168 pairs; BAK1 and NRAS negative) should be reported
+UNSCORABLE for task 2 however many changes they contribute. Of the 8 gradeable genes from D-201: CUL3 0.946,
+POLR1C 0.808, HNRNPU 0.929 and MED12 0.608 are well measured; BRCA1 0.581 is middling; PEX6 0.465, PEX10
+0.380 and BRCA2 0.337 are poor. The gradeable set and the well-measured set are ANOTHER pair of nearly
+independent axes.
+
+## D-030 (2026-12-01, ffff-features D-307 and ffff-cases D-207, independently): the box has about FIVE-FOLD HEADROOM. Supersedes D-021's "label noise is the ceiling".
+Two sessions measured the ceiling by different implementations and agree:
+- Binary task 1 ceiling, measured by using one guide's fatal/not call to predict another guide's on the SAME change (a perfect measurement of the same biology, so nothing can beat it): MCC +0.441 (features, n=4,266) and +0.462 (cases, n=4,534). 
+- Single-guide label reliability (split-half, Pearson): +0.636 (features) and +0.617 panel missense (cases). Implied ceiling on a CONTINUOUS correlation: ~0.797 and ~0.785.
+- Mean absolute difference between two guides on the same change: 0.349 LFC (features) against control SDs of 0.34 to 0.45.
+WHAT THIS CHANGES: the physics baseline's missense MCC of +0.091 is 20.6% of achievable, and our reference strategy's +0.107 is about 24%. The features are therefore GENUINELY WEAK and a low agent score now says something about the agent, not only about the data. I told Amit the opposite earlier ("label noise, not the features, is the ceiling", and "a low score does not mean a bad agent"): that was wrong and is corrected here and in RUNNING.md.
+Both sessions caught their own error honestly: features had treated "80.5% of changes rest on one guide" as equivalent to "the labels are too noisy to measure anything" (the 80.5% is still true, and still why multi-guide subsets are small, but one guide is respectably reliable); cases had generalised a ceiling from BRCA2, an outlier.
+TWO REQUIREMENTS FOR THE SPECIFICATION, both from this:
+1. Every task 1 score must be printed against the ceiling. An agent at 0.30 is reaching 68% of achievable, which nobody would infer from 0.30 looking small. Without the ceiling beside it the number will be misread in both directions.
+2. The binary ceiling and the continuous ceiling are DIFFERENT QUANTITIES and must never be set side by side: thresholding discards the information nearest the cut. Two guides disagree on the binary label 11.5% of the time against a ~15% fatal base rate, so near the cut the label is close to a coin flip. That is a measured reason to make task 2 (continuous LFC, Spearman) the headline.
+Reliability must be published PER GENE, never as one panel figure: the spread runs from +0.009 (YAP1, n=168 pairs) and negative (BAK1, NRAS) to +0.946 (CUL3) and +0.929 (HNRNPU). A gene with near-zero reliability is UNSCORABLE for task 2 however many changes it contributes, and the pooled "20.6% of achievable" will mislead per gene in both directions.
+
+## D-031 (2026-12-01): FIVE axes, and only three genes are good on all of them. The held-out targets should change.
+Crossing every session's findings gives five nearly independent axes: disease relevance (D-200), screen power or essentiality (D-201), structural tractability (D-022), measured mechanism availability (D-027), and label reliability (D-030).
+CUL3, HNRNPU and POLR1C are the ONLY genes in the panel favourable on all five: essential in our cell lines, carrying ClinVar overlap, confidently modelled (0.88 / 0.33 / 1.00) and well measured (reliability 0.946 / 0.929 / 0.808). BRCA1 and BRCA2 carry the most clinical evidence and are among the worst on structure and labels, which is the D-022 inversion appearing a third time.
+THE CONVERGENCE THAT MAKES THIS ACTIONABLE: ffff-proto2's three targets are HNRNPU, KPNB1 and SF3B1, and its per-protein missense scores were HNRNPU +0.609, KPNB1 -0.167, SF3B1 -0.122 (D-026). The only target that produced a real signal is the only one of the three that is good on all five axes. That is independent support for choosing targets by measurement quality rather than by biological interest, which is exactly what D-026 guessed was the next lever.
+ACTION: build a third box with targets CUL3, HNRNPU and POLR1C and re-run the acceptance test. If a strategy that spends experiments beats the no-experiment baselines there, the design works and the earlier failure was target selection. If it still does not, the problem is the task, not the targets, and that is worth knowing before anyone builds further.
+Also to state in the specification: the held-out set is small BECAUSE almost no gene is good on all five axes, not because the choice was arbitrary.

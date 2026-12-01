@@ -34,10 +34,14 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
    which is gene essentiality leaking back in — the D-013 failure returning. Removing stop-gains collapses
    that association to −0.067, which is what makes the missense number trustworthy. Physics still beats
    curated annotation ~3× on missense, supporting D-014 — but the reverse holds at disordered motifs.
-3. **80.5% of labels rest on one guide, and that is the binding constraint**, not the features: ≥2 guides
-   raises physics to +0.298 on identical features. The box's power to separate agents is limited by the
-   screen. Recommendation to Amit: headline task 2 (continuous LFC, Spearman), always print per-protein
-   fatal counts and variance.
+3. **The noise ceiling is MEASURED (D-307), and it corrects my earlier claim.** Single-guide reliability is
+   **0.636** (split-half on 4,266 changes with genuinely distinct guides), and **task 1's ceiling MCC is
+   0.441** — measured by using one guide's fatal call to predict another's, which no predictor can beat.
+   The physics baseline reaches **20.6% of that**, so there is ~5× headroom and the features, not the
+   labels, are the binding constraint. My D-303 statement that the box's power is limited by the screen
+   was wrong as written. **But the ceiling is 0.441, not 1.0, so every task 1 score must be reported
+   against it** — an agent at 0.30 is reaching 68% of achievable. Two guides still disagree on the binary
+   label 11.5% of the time, so task 2 (continuous LFC, Spearman) remains the better headline.
 4. **Structure is missing or untrustworthy where it is most needed.** Only 51.1% of rows have pLDDT ≥ 70.
    BRCA2 has no AlphaFold model at all. The genes richest in disease annotation are large disordered
    scaffolds, which is exactly where structure prediction fails.
@@ -46,13 +50,17 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
 
 - **Interface column is DONE** (D-305), from PDBe's aggregation of experimentally observed contacts — 406 of
   3,552 measured positions (11.4%) at a biological interface, partner named per residue. Six genes have no
-  PDB partner data: HNRNPU, PAX8, PEX10, PEX6, SLC25A28, SOX10. **But it does not rescue the baseline**:
-  enrichment among fatal missense is only 1.15x (z=+2.15) and missense MCC moves +0.0906 → +0.0921. So
-  D-304's monomer-blindness argument stays a *mechanism-level* explanation, not a measured one — do not
-  cite it as validated. ffff-cases's rival explanation (80.5% single-guide noise swamps any effect) gained
-  ground. Their cheap next test, not yet run: restrict to multi-guide labels and see whether structural
-  quality starts to predict anything; if it stays flat where labels are cleaner, power is less of an
-  explanation and the monomer argument gains.
+  PDB partner data: HNRNPU, PAX8, PEX10, PEX6, SLC25A28, SOX10.
+- **RESOLVED (D-306): destabilisation is the dominant lethality route; lost interfaces are a minority one.**
+  In the same rows with the same noisy labels, destabilisation probes reach **2.29x** (buried polar group,
+  z=+8.20) and **2.15x** (buried bulk ≥60 Å³, z=+10.14) while the interface probe sits at 1.15x. So the
+  weakness is specific to interfaces, not general to the data — my power argument was wrong for this, and
+  ffff-cases's composition argument was right. It independently reproduces their 12:1 MaveDB ratio by a
+  different route. The monomer argument is weakened on its own best test: interface-and-exposed residues
+  score 1.04x (z=+0.45), nothing.
+- **Separately, the structural-quality puzzle IS power** — a different question I had been conflating with
+  the above. On ≥2-guide labels, structural quality vs MCC goes rho +0.075 (n=123) → **+0.874 (n=7)**.
+  Fragile at n=7; do not quote as established.
 - **InterPro/Pfam not pulled.** UniProt `Domain` is being used, which is a narrower set.
 - **The three numeric scales are UNVERIFIED** against their papers (`SOURCES.md`). Fine for relative
   comparison; must be checked before any absolute figure is published.

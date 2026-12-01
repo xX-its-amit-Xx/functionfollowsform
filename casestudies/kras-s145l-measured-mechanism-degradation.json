@@ -1,0 +1,64 @@
+{
+ "id": "kras-s145l-measured-mechanism-degradation",
+ "gene": "KRAS",
+ "variant": "S145L (UniProt P01116 numbering, confirmed against the screen's reference sequence)",
+ "title": "KRAS S145L: the most lethal KRAS change in our own screen, with its mechanism MEASURED rather than guessed - the protein is degraded (task-3 ground-truth row)",
+ "system": "Our base-editing screen (HAP1, MELJUSO, OVCAR8, A375, HA1E) joined to multiplexed abundance and activity assays deposited in MaveDB (urn:mavedb:00001302-d-1 abundance, -e-1 activity), plus partner-binding assays against RAF1, SOS1 and RALGDS (urn:mavedb:00000115-*)",
+ "observation": "Of the 8 KRAS amino-acid changes our screen covers, S145L is by far the most depleted (mean log fold change -1.525 across five cell lines, against a non-targeting control mean of about +0.01). Independently, the MaveDB abundance assay scores S145L at 0.188, below the 10th percentile of all measured changes (0.381), while its activity score is 0.727, near the 25th percentile (0.733). Low abundance with comparatively preserved per-molecule activity is the signature of a protein that is made and then destroyed, not one that is present but broken.",
+ "expected": "Our screen alone reports only that cells carrying this edit disappear. It cannot say why. The abundance assay supplies the why, and it is not the mechanism a structural rule would have proposed for a surface serine.",
+ "explanation_status": "partly",
+ "evidence_tier": "T2",
+ "mechanism_class": "destabilisation / degradation (measured, not computed)",
+ "difficulty_proposed": "medium",
+ "overlap": 2,
+ "overlap_lines": [
+  "T1 our own base-editing screen: mean LFC -1.525 over 6 guide-rows, five cell lines",
+  "T2 multiplexed abundance and activity assays on 3,540 missense changes of KRAS (MaveDB urn:mavedb:00001302-d-1 and -e-1, CC0)"
+ ],
+ "source": {
+  "id": "mavedb-00001302",
+  "title": "KRAS abundance and activity multiplexed assays, MaveDB score sets urn:mavedb:00001302-d-1 (abundance, n=4,117) and urn:mavedb:00001302-e-1 (activity, n=4,138); deposit cites Crossref 10.64898/2026.10.04.756099",
+  "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001302-d-1/scores",
+  "read": "FULL"
+ },
+ "chain": [
+  {
+   "step": "1. Our screen says cells carrying KRAS S145L disappear, and says nothing more.",
+   "what_happens": "A base editor installs the single DNA change that turns serine 145 into leucine in the native KRAS gene. Each guide carries a DNA barcode; the barcode is counted at the start and end of the experiment. S145L's barcode falls by a mean log fold change of -1.525, i.e. roughly a threefold depletion, consistently across all five cell lines. Depletion means fewer cells carrying the edit, which could arise from death, from slower division, from arrest or from differentiation - the readout cannot distinguish them (D-018).",
+   "evidence": "My own computation from C:\\Temp\\ffff\\curated\\guide_lfc.csv: KRAS S145L, 6 rows, mean LFC -1.525, the most depleted of the 8 KRAS changes in our data (the others: Q99* -0.959, P110F -0.406, G75K -0.362, E76K -0.362, H94Y -0.352, Q70* +0.026, S106F +0.211). Non-targeting control mean about +0.01.",
+   "tier": "T1"
+  },
+  {
+   "step": "2. An abundance assay answers a question our screen cannot ask: is the protein still there?",
+   "what_happens": "An abundance assay reads out how much of the protein exists per cell for each variant, rather than whether the cell survives. A low score means the variant protein is not accumulating - it is either not folded well enough to escape the cell's quality control, or it is actively ubiquitinated and fed to the proteasome. S145L scores 0.188, below the 10th percentile (0.381) of the 3,540 missense changes measured. So the protein is largely absent.",
+   "evidence": "MaveDB urn:mavedb:00001302-d-1, abundance score 0.188 for KRAS p.Ser145Leu. Distribution over missense changes: 10th percentile 0.381, 25th 0.764, median 0.936.",
+   "tier": "T2"
+  },
+  {
+   "step": "3. The activity assay separates 'absent' from 'present but broken', and points to absent.",
+   "what_happens": "The activity assay reads whether KRAS is doing its signalling job. S145L scores 0.727, essentially at the 25th percentile (0.733) - reduced, but far less reduced than its abundance. The pattern matters: if the change had wrecked the protein's function directly, activity would be low while abundance stayed normal. Here abundance is in the bottom tenth and activity is near the quartile, so the simplest account is that there is little protein, and what little exists works reasonably. The lesion is upstream of function: it is stability.",
+   "evidence": "MaveDB urn:mavedb:00001302-e-1, activity score 0.727. Distribution: 10th percentile 0.377, 25th 0.733, median 0.928.",
+   "tier": "T2",
+   "note": "This is the whole value of having two assays. Either one alone is ambiguous; the PAIR distinguishes a stability mechanism from a functional one. That distinction is invisible to any single fitness readout, including ours."
+  },
+  {
+   "step": "4. Why a serine at 145 would destabilise, and the honest limit of this step.",
+   "what_happens": "Serine has a small side chain with a hydroxyl (-OH) that can donate and accept a hydrogen bond; leucine has a larger, purely greasy branched side chain and can do neither. Swapping them both removes a hydrogen bond and adds bulk (side-chain volume rises from roughly 89 to 167 cubic angstrom). In a tightly packed region, either change alone can be enough to make the fold marginal, and a marginal fold is what the cell's quality control destroys. Residue 145 sits in the C-terminal part of the G domain, near the SAK motif involved in guanine-nucleotide contact.",
+   "evidence": "Side-chain chemistry is standard biochemistry, not from a source specific to this variant. The structural context is my own inference from the residue's position, NOT a measurement, and is therefore labelled computed per D-014.",
+   "tier": "T3",
+   "note": "LABELLED COMPUTED, NOT OBSERVED. This step is the weakest link in the chain and is the one an agent could get right or wrong by reasoning. Steps 1-3 are measured; this one is interpretation. It is also exactly the kind of step D-203 warns about, since structural confidence is what we do not have here."
+  },
+  {
+   "step": "5. What the chain does NOT establish, which is the death route.",
+   "what_happens": "We now have: the edit depletes cells, the protein is largely absent, its per-molecule activity is comparatively preserved. We do NOT have how the cell then stopped growing. KRAS loss could arrest a cell, starve it of growth signalling, or kill it outright, and none of our three measurements distinguishes those. Per D-018, the depletion readout carries no information about the death route, and no assay in this panel supplies it.",
+   "evidence": "Absence of evidence, stated rather than filled in. No apoptosis, arrest or transcriptional readout exists for this variant in any source found.",
+   "tier": "T1",
+   "note": "Carried deliberately as an open link. A chain with an honest gap is more useful as ground truth than a chain completed by assumption, because an agent's answer at this step can then be graded as 'correctly identified as unknown'."
+  }
+ ],
+ "overlap_screen": "All 8 KRAS changes in our screen have abundance and activity data in MaveDB, which is an unusually complete join. Measured by me: S145L abundance 0.188 / activity 0.727 / our LFC -1.525 -> destabilised; Q99* abundance 0.086 / activity 0.388 / LFC -0.959 -> low abundance BUT a stop-gain, so excluded from mechanism calling (see caveat b); E76K abundance 0.617 / activity 0.795 / LFC -0.362 -> modestly destabilised; G75K, H94Y, S106F and P110F are normal on both assays and not depleted in our screen, which is a consistent set of four true negatives; Q70* abundance 0.918 (a stop-gain reading as abundant, see caveat b) / LFC +0.026. Our KRAS coverage is only 8 changes at 8 positions, and it includes neither position 12 nor 13, so the famous oncogenic KRAS variants are absent from our data entirely. Note also that KRAS is essential in NONE of our five cell lines by the stop-gain test (D-201), so the per-gene score for KRAS has no floor to stand on even though this individual change is clearly depleted.",
+ "caveats": "(a) THE ASSAYS ARE IN A DIFFERENT SYSTEM from our screen. The MaveDB abundance and activity assays are multiplexed reporter assays, not endogenous edits in HAP1/MELJUSO/OVCAR8/A375/HA1E. Per D-016 the comparison is a hypothesis, not interchangeable truth, and the deposit's own publication was NOT-OPENED by us (Crossref 10.64898/2026.10.04.756099, 2026). (b) THE ABUNDANCE ASSAY CANNOT BE TRUSTED PER-VARIANT FOR STOP-GAINS, which I established rather than assumed: binning the 179 KRAS truncations by position gives a U-SHAPED profile - median abundance +1.59 at residues 1-40, +0.65 at 41-80, +0.12 at 81-120, +0.12 at 121-160, +3.08 at 161-188. The high values at 161-188 are CORRECT, since most of the protein remains. The high values at the extreme N-terminus (positions 2, 3, 5, 9, 10, 11 all between +2.5 and +3.6) cannot be, since almost no protein can be made; the cause is not established and both reinitiation at a downstream start codon and a normalisation artefact are plausible and untested. Missense values show no such anomaly, which is why this entry is a missense case. (c) The mechanism label is a crude percentile call (abundance below the 25th percentile = destabilised), not a calibrated classifier; the thresholds are mine and arbitrary. (d) Step 4 is computed, not observed. (e) Step 5 is open. (f) LEAKAGE, per D-025: every number in steps 1-3 that comes from MaveDB is retrievable by an agent with a browser in a single unauthenticated GET - I verified a comparable request returning the full per-variant table in 0.32 seconds. So NONE of the individual facts here may be scored as discovery. What is not retrievable is the JOIN: no source states 'S145L is the most depleted KRAS change in a base-editing screen AND its abundance is in the bottom tenth AND therefore the mechanism is degradation'. The assembly is the answerable part.",
+ "next_experiment": "The decision tree needs one more assay to be sound, and KRAS shows why. The five changes at S17 (H/K/L/M/N) come out of my classifier as 'lost interface: RAF1+SOS1+RALGDS' - normal abundance, activity near zero, all three partner bindings lost. But S17 is the serine of the P-loop (residues 10-17, GAGGVGKS) that coordinates the magnesium ion and the beta-phosphate of GTP, and S17N is the textbook dominant-negative RAS mutant. Losing the nucleotide means losing every effector interaction at once, so the true mechanism is LOST NUCLEOTIDE BINDING and the three interface losses are its downstream consequence, not three separate lesions. My tree mislabels it because the panel contains no nucleotide-binding assay. CONSEQUENCE FOR THE MECHANISM CLASS LIST (D-012, still open): 'all tested partners lost at once, with normal abundance' must be a distinct class meaning an upstream cofactor or nucleotide defect, never a sum of interface losses. Finding a per-variant GTP-binding or nucleotide-exchange assay for KRAS is the way to confirm it. This is also a ready-made HARD-tier item: the plausible answer (lost effector interfaces) is wrong, and the right answer requires knowing what the P-loop does.",
+ "logged_by": "ffff-cases",
+ "date": "2026-12-01"
+}

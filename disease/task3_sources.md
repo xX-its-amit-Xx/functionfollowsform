@@ -220,3 +220,73 @@ facts, because possession is free.
 - No fetched page, record or data file asked me to do anything. The DisMech JavaScript file and the MaveDB
   CSV files are downloaded data and were read as data, in their own directory, with `python -P`, with the
   path passed as an argument.
+
+## 4. Task-3 ground-truth rows: the format, and a worked one from measured data
+
+### The method: a mechanism class assigned by measurement, not by structure
+
+`disease/mechanism_from_assays.py` demonstrates the decision tree on KRAS, the gene with the most complete
+assay panel, and writes `disease/kras_measured_mechanism.csv` (3,540 missense changes). The tree:
+
+| abundance | activity | named-partner binding | mechanism assigned |
+|---|---|---|---|
+| low | — | — | **destabilised or degraded** — the protein is not there, so any downstream loss follows from that |
+| normal | low | one or more lost, others kept | **lost interface**, and the partner is named |
+| normal | low | none lost | **functional lesion** not explained by abundance or by the tested interfaces |
+| normal | normal | one or more lost | **selective interface loss** without measurable activity loss |
+| normal | normal | none lost | no measured defect |
+
+Yield over 3,540 KRAS missense changes: 2,376 no measured defect, 807 destabilised, 254 functional lesion,
+65 lost interface with a named partner, 9 selective interface loss, 29 insufficient assays. 1,169 changes
+have all five assays.
+
+**A limit of the tree, found by checking its output against known biology rather than trusting it.** The
+five changes at S17 (H/K/L/M/N) are classified "lost interface: RAF1+SOS1+RALGDS" — normal abundance,
+activity near zero, all three partner bindings lost. But S17 is the serine of the P-loop (residues 10–17,
+GAGGVGKS) that coordinates the magnesium ion and the β-phosphate of GTP, and S17N is the textbook
+dominant-negative RAS mutant. Lose the nucleotide and you lose every effector interaction at once, so the
+real mechanism is **lost nucleotide binding** and the three interface losses are its consequence. The tree
+mislabels it because the panel has no nucleotide-binding assay.
+
+**Consequence for D-012's still-open mechanism class list:** "all tested partners lost simultaneously, with
+normal abundance" must be its own class, meaning an upstream cofactor or nucleotide defect — never recorded
+as a sum of separate interface losses. This is also a ready-made hard-tier item, since the plausible answer
+is wrong and the right one requires knowing what the P-loop does.
+
+**And a second limit, established not assumed:** the abundance assay cannot be trusted per-variant for
+truncations. Binning KRAS's 179 stop-gains by position gives a **U-shaped** profile — median abundance
++1.59 at residues 1–40, +0.65 at 41–80, +0.12 at 81–120, +0.12 at 121–160, +3.08 at 161–188. The high
+values at 161–188 are correct, since most of the protein remains. The high values at the extreme
+N-terminus (positions 2, 3, 5, 9, 10, 11, all +2.5 to +3.6) cannot be. The cause is untested; reinitiation
+at a downstream start codon and a normalisation artefact are both plausible. Missense values show no such
+anomaly. Stop-gains are therefore excluded from per-variant mechanism calling — the fourth time D-024's
+confound has surfaced in this project.
+
+### The row format
+
+Already in use for case studies, and it is the right answer format per D-025 point 3. Per fatal change, per
+named cell line, a list of steps, each carrying: `step` (what happens, in plain words), `evidence` (what was
+measured), `tier` (D-001: T1 screen, T2 cell follow-up, T3 single-protein assay), `source` with `read` tag,
+and optionally `note`. A row is usable only if **each link has its own evidence**. Two conventions matter:
+
+- **A computed link is labelled computed**, never observed (D-014). In the worked row below, step 4 is
+  explicitly my inference from residue chemistry, not a measurement.
+- **An open link is left open.** A chain with an honest gap is better ground truth than one completed by
+  assumption, because an agent's answer at that step can then be graded as "correctly identified as
+  unknown". The worked row leaves the death route open, per D-018.
+
+### The worked row
+
+`casestudies/kras-s145l-measured-mechanism-degradation.json` — KRAS S145L, the most depleted KRAS change in
+our own screen (mean LFC −1.525 across five cell lines), with its mechanism measured: abundance 0.188
+(below the 10th percentile of 0.381) against activity 0.727 (at the 25th percentile of 0.733). Low abundance
+with comparatively preserved per-molecule activity is the signature of a protein made and then destroyed.
+Five steps: our screen's observation; the abundance assay; the activity assay that separates "absent" from
+"present but broken"; a **computed** structural rationale; and the death route left **open**.
+
+All 8 of our KRAS changes have abundance and activity data, which is an unusually complete join: S145L
+destabilised, E76K modestly destabilised, G75K/H94Y/S106F/P110F normal on both assays and not depleted —
+four consistent true negatives — and the two stop-gains excluded. Our KRAS coverage includes neither
+position 12 nor 13, so the famous oncogenic variants are absent from our data; and KRAS is essential in none
+of our five lines (D-201), so its per-gene score has no floor even where an individual change is clearly
+depleted.

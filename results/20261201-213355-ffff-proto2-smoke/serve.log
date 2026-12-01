@@ -1,0 +1,47 @@
+BroadBox is serving run r_120ae8ce39dc of the sandbox ffff-proto2 (task default, variant default).
+
+To start the trial (the one step the scientist does by hand):
+  1. Open a new terminal window.
+  2. Paste: cd 'D:\Users\ashenoy00000\broadbox-trials\r_120ae8ce39dc'
+  3. Start your agent program there with its settings below: for Claude Code or Codex CLI, paste its lines one at a time; for OpenCode, first save its settings in that folder as opencode.jsonc.
+  4. When the program is ready, give it the whole text of D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto2\runs\r_120ae8ce39dc\opening-message.txt as its first message.
+  5. Keep BroadBox running. The run ends when the agent hands in its final answer, when its 180 minutes have passed, or when BroadBox is stopped with Ctrl-C.
+
+This agent is not walled off. It runs on your computer and can open any of your files, this sandbox's hidden answers included. So this trial is only your own rough look, never an official score; when BroadBox runs agents itself, they will not see your files.
+
+The agent gets 6 tools from the MCP server named lab: describe, run_experiment, status, write_notebook, check_submission, submit.
+
+Address:     http://127.0.0.1:49323/mcp
+Credential:  bbx_sjbd7QKkgBlICr-DsQ7FoMyC4RlFzPbS
+The credential is a one-time password for this run; it stops working when the run ends. Do not share it.
+
+Agent's folder: D:\Users\ashenoy00000\broadbox-trials\r_120ae8ce39dc
+It holds only lab/, where every report and the notebook are saved as files.
+It is apart from your sandbox so the agent does not start among your sandbox's files.
+
+Claude Code. Add the server for that folder only, then start Claude Code there:
+  claude mcp add-json lab '{"type":"http","url":"http://127.0.0.1:49323/mcp","headers":{"Authorization":"Bearer bbx_sjbd7QKkgBlICr-DsQ7FoMyC4RlFzPbS"},"timeout":300000}'
+  ENABLE_TOOL_SEARCH=false claude --disallowedTools WebSearch WebFetch
+  Remove the server afterwards with: claude mcp remove lab
+
+Codex CLI. Start it with the server given on the command line (your config files stay as they are):
+  codex -c 'mcp_servers.lab.url="http://127.0.0.1:49323/mcp"' -c 'mcp_servers.lab.http_headers={"Authorization"="Bearer bbx_sjbd7QKkgBlICr-DsQ7FoMyC4RlFzPbS"}' -c mcp_servers.lab.tool_timeout_sec=300 -c 'web_search="disabled"'
+
+OpenCode. Put this in opencode.jsonc in that folder (the OpenCode V2 form; OpenCode V1 takes the server directly under "mcp", with "timeout": 300000):
+  {"$schema":"https://opencode.ai/config.json","mcp":{"servers":{"lab":{"type":"remote","url":"http://127.0.0.1:49323/mcp","oauth":false,"headers":{"Authorization":"Bearer bbx_sjbd7QKkgBlICr-DsQ7FoMyC4RlFzPbS"},"timeout":{"execution":300000}}}}}
+
+An agent program that can only start a local server process can use the stdio bridge instead. Command:
+  uv run --project D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter broadbox call --bridge
+  with the environment BROADBOX_URL=http://127.0.0.1:49323/mcp and BROADBOX_CREDENTIAL=bbx_sjbd7QKkgBlICr-DsQ7FoMyC4RlFzPbS
+Each of these settings sends the credential as the header "Authorization: Bearer <credential>".
+
+Opening message: D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto2\runs\r_120ae8ce39dc\opening-message.txt
+Give the whole file to the agent as its first prompt. It is kept out of the agent's folder.
+To read what the agent reads without starting a run, see D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto2\.broadbox\agent-view, which broadbox check writes.
+Run folder: D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto2\runs\r_120ae8ce39dc
+It holds the records and the hidden world under host/. The agent never needs it.
+
+This sandbox does not allow the web, and the opening message says so. Nothing here enforces it. The settings above turn off each program's own web tools, but the agent's shell can still reach the web.
+
+The run ends when the agent hands in its final answer, when its time limit of 180 minutes passes, or when you press Ctrl-C.
+For the coding assistant's trial helper, the address and credential are also in D:\Users\ashenoy00000\broadbox-trials\serving.json, readable only by you, until the run ends.

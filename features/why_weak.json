@@ -1,0 +1,169 @@
+{
+ "_meta": {
+  "question": "why is the interface feature only 1.15x enriched among fatal missense?",
+  "explanations": {
+   "A_power": "80.5% single-guide labels suppress every association equally",
+   "B_monomer": "monomer burial is blind by construction to interface residues",
+   "C_composition": "interfaces are a minority route; destabilisation dominates (ffff-cases, MaveDB KRAS: 807 destabilised vs 65 lost-interface)"
+  },
+  "discriminating_logic": "A predicts destabilisation proxies are ALSO ~1.15x (noise suppresses everything); C predicts they are CLEARLY STRONGER while interface stays weak",
+  "measure": "fraction carrying the feature among fatal vs non-fatal missense changes, scorable gene x cell-line pairs only",
+  "z_caveat": "rows are not independent (each change recurs in up to six cell lines); z is an effect-size guide, not a quotable p-value"
+ },
+ "enrichment_missense": {
+  "destab_buried_bulk_ge_40A3": {
+   "mechanism_class": "destabilisation",
+   "fatal_with": 340,
+   "n_fatal": 2181,
+   "fatal_frac": 0.1559,
+   "nonfatal_with": 1116,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.094,
+   "enrichment": 1.659,
+   "z": 8.73
+  },
+  "destab_buried_bulk_ge_60A3": {
+   "mechanism_class": "destabilisation",
+   "fatal_with": 220,
+   "n_fatal": 2181,
+   "fatal_frac": 0.1009,
+   "nonfatal_with": 557,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.0469,
+   "enrichment": 2.151,
+   "z": 10.14
+  },
+  "destab_buried_polar_introduced": {
+   "mechanism_class": "destabilisation",
+   "fatal_with": 128,
+   "n_fatal": 2181,
+   "fatal_frac": 0.0587,
+   "nonfatal_with": 305,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.0257,
+   "enrichment": 2.286,
+   "z": 8.2
+  },
+  "destab_proline_into_helix_or_strand": {
+   "mechanism_class": "destabilisation",
+   "fatal_with": 0,
+   "n_fatal": 2181,
+   "fatal_frac": 0.0,
+   "nonfatal_with": 0,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.0,
+   "enrichment": null,
+   "z": null
+  },
+  "destab_buried_glycine_lost": {
+   "mechanism_class": "destabilisation",
+   "fatal_with": 110,
+   "n_fatal": 2181,
+   "fatal_frac": 0.0504,
+   "nonfatal_with": 373,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.0314,
+   "enrichment": 1.606,
+   "z": 4.49
+  },
+  "destab_any_of_the_above": {
+   "mechanism_class": "destabilisation",
+   "fatal_with": 363,
+   "n_fatal": 2181,
+   "fatal_frac": 0.1664,
+   "nonfatal_with": 1279,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.1077,
+   "enrichment": 1.546,
+   "z": 7.85
+  },
+  "iface_biological": {
+   "mechanism_class": "lost interface",
+   "fatal_with": 257,
+   "n_fatal": 2181,
+   "fatal_frac": 0.1178,
+   "nonfatal_with": 1217,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.1025,
+   "enrichment": 1.15,
+   "z": 2.15
+  },
+  "iface_biological_and_exposed": {
+   "mechanism_class": "lost interface",
+   "fatal_with": 125,
+   "n_fatal": 2181,
+   "fatal_frac": 0.0573,
+   "nonfatal_with": 652,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.0549,
+   "enrichment": 1.044,
+   "z": 0.45
+  },
+  "iface_ligand_or_metal": {
+   "mechanism_class": "lost cofactor",
+   "fatal_with": 62,
+   "n_fatal": 2181,
+   "fatal_frac": 0.0284,
+   "nonfatal_with": 244,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.0205,
+   "enrichment": 1.384,
+   "z": 2.32
+  },
+  "control_tool_contact_only": {
+   "mechanism_class": "NEGATIVE CONTROL (should be <1)",
+   "fatal_with": 2,
+   "n_fatal": 2181,
+   "fatal_frac": 0.0009,
+   "nonfatal_with": 62,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.0052,
+   "enrichment": 0.176,
+   "z": -2.74
+  },
+  "control_exposed_unannotated": {
+   "mechanism_class": "NEGATIVE CONTROL (should be <=1)",
+   "fatal_with": 84,
+   "n_fatal": 2181,
+   "fatal_frac": 0.0385,
+   "nonfatal_with": 863,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.0727,
+   "enrichment": 0.53,
+   "z": -5.85
+  },
+  "destab_proline_introduced_any": {
+   "mechanism_class": "destabilisation (UNREACHABLE: see note)",
+   "fatal_with": 0,
+   "n_fatal": 2181,
+   "fatal_frac": 0.0,
+   "nonfatal_with": 0,
+   "n_nonfatal": 11878,
+   "nonfatal_frac": 0.0,
+   "enrichment": null,
+   "z": null
+  }
+ },
+ "struct_quality_on_cleaner_labels": [
+  {
+   "label": "missense, all labels",
+   "n_pairs": 123,
+   "mean_mcc": 0.0906,
+   "struct_quality_vs_mcc": {
+    "rho": 0.0751,
+    "n": 123,
+    "t": 0.829
+   }
+  },
+  {
+   "label": "missense, >=2 guides (cleaner labels)",
+   "n_pairs": 7,
+   "mean_mcc": 0.1983,
+   "struct_quality_vs_mcc": {
+    "rho": 0.8739,
+    "n": 7,
+    "t": 4.019
+   }
+  }
+ ]
+}

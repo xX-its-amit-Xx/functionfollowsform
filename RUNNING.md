@@ -71,10 +71,38 @@ correlation coefficient (MCC) as the headline. Measured bars, one run each:
 | the zero-experiment stop-gain rule | undefined: it is constant on missense, so it cannot score |
 | per protein, best case (HNRNPU) | +0.609 |
 
-**Nothing we have written yet beats guessing on the mean.** If your agent clears +0.184 on missense,
-that is the first real signal anyone has got out of this box, and we would like to see the notebook.
-Read `DECISIONS.md` D-026 before interpreting a score, and D-021 before trusting one: 84% of
-held-out labels rest on a single guide, so label noise, not the features, is the ceiling.
+**Always read a score against the measured ceiling, never on its own.** The ceiling was measured by
+using one guide's fatal/not call to predict a different guide's call on the same change: a perfect
+measurement of the same biology, so no predictor can beat it. Two independent implementations put it
+at **MCC +0.441** and **+0.462**, so take **+0.45**.
+
+That makes the numbers above mean something quite different from how they look:
+
+| | raw missense MCC | share of the ceiling |
+|---|---|---|
+| our reference strategy, 60 experiments | +0.107 | 24% |
+| physics baseline (chemistry and burial) | +0.091 | 20% |
+| a perfect predictor | +0.45 | 100% |
+
+So **the features are genuinely weak and there is roughly five-fold headroom.** A low score here says
+something about the agent, not only about the data. An agent reaching +0.30 would be at 68% of
+achievable, which nobody would guess from +0.30 looking small.
+
+**Nothing we have written yet beats guessing on the mean**, so if your agent clears +0.184 on missense
+(the 95th percentile of random draws) that is the first real signal anyone has got out of this box,
+and we would like to see the notebook.
+
+Two things to read before trusting a score, both measured:
+- `DECISIONS.md` **D-030**: label reliability varies enormously **by gene**, from +0.009 (YAP1) and
+  negative (BAK1, NRAS) up to +0.946 (CUL3). A pooled "share of ceiling" misleads per gene in both
+  directions, and a gene with near-zero reliability is unscorable for task 2 however many changes it
+  contributes.
+- `DECISIONS.md` **D-026**: task 1 is scored on missense **separately** from stop-gain changes. A
+  pooled score rewards recognising which proteins are essential, which no experiment in the box can
+  inform. An earlier version of this box was beaten by a model that ran zero experiments.
+
+An earlier version of this file said label noise was the ceiling and that a low score did not mean a
+bad agent. That was wrong, and the measurement above is the correction.
 
 ## Adding a ground truth instead
 

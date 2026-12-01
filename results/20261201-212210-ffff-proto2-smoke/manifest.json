@@ -1,0 +1,14 @@
+{
+ "when": "20261201-212210",
+ "box": "ffff-proto2",
+ "agent": "custom",
+ "label": "smoke",
+ "run_url": "http://127.0.0.1:62144/mcp",
+ "experiments_used": null,
+ "scores": {},
+ "saved": [
+  "run-record",
+  "lab"
+ ],
+ "note": "Scores from a run you started yourself are your own rough look, never an official score: an agent started this way can read files on this computer."
+}

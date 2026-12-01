@@ -1,0 +1,13 @@
+# command (credential redacted)
+python -P harness/smoke_agent.py --url http://127.0.0.1:49974/mcp --credential <credential> --lab "D:\Users\ashenoy00000\broadbox-trials\r_ace872a3d2c9\lab"
+
+describe ok. public lists: {'alt_aa': 17, 'gene': 39, 'held_out_HNRNPU': 32, 'held_out_HNRNPU_cells': 32, 'held_out_KPNB1': 30, 'held_out_KPNB1_cells': 30, 'held_out_SF3B1': 34, 'held_out_SF3B1_cells': 34, 'measured_conditions': 3467, 'position': 1417}
+{'ok': True, 'entry': 1, 'stamp': {'at': '2026-12-01T21:36:09Z', 'experiments_run': 0, 'spent': 0, 'stage': 1}, 'budget': {'experiments_run': 0, 'experiments_left': 60}}
+experiment 1 {'alt_aa': 'I', 'gene': 'ARNT', 'position': 4}: {"ok": true, "experiment": 1, "cost": 1, "report": {"lfc": [0.2308], "n_guides": [1.0]}, "files": ["lab/experiments/0001/report.json"], "budget": {"experiments_run": 1, "experiments_left": 59}}
+experiment 2 {'alt_aa': 'N', 'gene': 'FBXO42', 'position': 443}: {"ok": true, "experiment": 2, "cost": 1, "report": {"lfc": [-0.1045], "n_guides": [1.0]}, "files": ["lab/experiments/0002/report.json"], "budget": {"experiments_run": 2, "experiments_left": 58}}
+experiment 3 {'alt_aa': 'L', 'gene': 'PAX8', 'position': 163}: {"ok": true, "experiment": 3, "cost": 1, "report": {"lfc": [-0.0884], "n_guides": [1.0]}, "files": ["lab/experiments/0003/report.json"], "budget": {"experiments_run": 3, "experiments_left": 57}}
+{'ok': True, 'entry': 2, 'stamp': {'at': '2026-12-01T21:36:14Z', 'experiments_run': 3, 'spent': 3, 'stage': 1}, 'budget': {'experiments_run': 3, 'experiments_left': 57}}
+
+stage 1 check: {"ok": true, "locked": false, "message": "Valid. Nothing was locked. This answer would be accepted as it stands.", "notes": ["Every scored field is constant or empty, so this answer would be recorded as a placeholder."], "budget": {"experiments_run": 3, "experiments_left": 57}}
+stage 1 submit: {"ok": true, "locked": true, "stage": 1, "stages": 3, "message": "Locked. Your answer for stage 1 of 3 is recorded and cannot be changed. Experiments are closed. Stage 2 follows: its instructions and answer format are under next.", "receipt": {"digest": "sha256:c087319fd0af38a99fb12f09145e7dba425d90136d1da8f1b565addaa3c83ac0", "fields": {"fatal_HNRNPU": "32 values", "fatal_KPNB1": "30 values", "fa
+could not work out the answer format from describe; stopping.
