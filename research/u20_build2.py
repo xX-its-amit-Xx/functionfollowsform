@@ -107,7 +107,11 @@ def sample_holdout(gg, n, seed):
 meta, ref_labels, ref_lfc = {}, {}, {}
 for gene, n_hold in TARGETS.items():
     gg = rows[rows.gene == gene]
-    hold = sample_holdout(gg, n_hold, SEED).sort_values("position")
+    # stable here too. This sort runs after the draw, so it cannot change which changes are held
+    # out, only the order they are written in. That still matters: `broadbox pack` reports a
+    # sha256 of the public and private archives, so an unstable tie-break would give the same
+    # sandbox two different checksums on two machines.
+    hold = sample_holdout(gg, n_hold, SEED).sort_values("position", kind="stable")
     cases = []
     for _, r in hold.iterrows():
         cid = f"{gene}_{r.ref_aa}{int(r.position)}{r.alt_aa}"
