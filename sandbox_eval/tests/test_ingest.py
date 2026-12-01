@@ -341,3 +341,90 @@ class TestLeakageAudit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+sys.path.insert(0, str(ROOT / "ingest"))
+import variant_hits_table as hits  # noqa: E402
+
+HITS_HEADER = (
+    "Gene\tmutation\tref\tposition\talt\tmutation_type\t"
+    "LFC_HAP1_BE3\tz_HAP1_BE3\thit_HAP1_BE3\tn_hits\tn_screens"
+)
+
+
+def write_hits(directory: Path, rows: list[str]) -> Path:
+    path = directory / "hits.tsv"
+    path.write_text("\n".join([HITS_HEADER, *rows]) + "\n", encoding="utf-8")
+    return path
+
+
+class TestVariantHitsTable(unittest.TestCase):
+    def test_wide_table_becomes_one_row_per_screen(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = write_hits(root, ["BRCA1\tC61G\tC\t61\tG\tMissense\t-2.4\t-5.1\t1\t1\t1"])
+            manifest = hits.ingest(path, root / "out", "cell_fitness_lfc")
+            self.assertEqual(manifest["observation_rows"], 1)
+            self.assertEqual(manifest["unique_variants"], 1)
+
+    def test_mutation_must_agree_with_ref_position_alt(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            # mutation says C61G but the columns say D61G
+            path = write_hits(root, ["BRCA1\tC61G\tD\t61\tG\tMissense\t-2.4\t-5.1\t1\t1\t1"])
+            with self.assertRaises(hits.IngestError):
+                hits.ingest(path, root / "out", "cell_fitness_lfc")
+
+    def test_duplicate_variants_are_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            row = "BRCA1\tC61G\tC\t61\tG\tMissense\t-2.4\t-5.1\t1\t1\t1"
+            path = write_hits(root, [row, row])
+            with self.assertRaises(hits.IngestError):
+                hits.ingest(path, root / "out", "cell_fitness_lfc")
+
+    def test_blank_lfc_cells_are_skipped_not_zeroed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = write_hits(root, ["BRCA1\tC61G\tC\t61\tG\tMissense\t\t\t\t0\t0"])
+            manifest = hits.ingest(path, root / "out", "cell_fitness_lfc")
+            self.assertEqual(manifest["observation_rows"], 0)
+            self.assertEqual(manifest["skipped_missing_lfc_cells"], 1)
+
+    def test_label_dependency_is_detected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = write_hits(root, [
+                "BRCA1\tC61G\tC\t61\tG\tMissense\t-2.4\t-5.1\t1\t1\t1",
+                "BRCA1\tD67N\tD\t67\tN\tMissense\t-0.1\t-0.3\t0\t0\t1",
+            ])
+            manifest = hits.ingest(path, root / "out", "cell_fitness_lfc")
+            self.assertIn("separable", manifest["label_dependency"]["finding"])
+
+    def test_labels_and_scores_are_written_to_separate_files(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = write_hits(root, ["BRCA1\tC61G\tC\t61\tG\tMissense\t-2.4\t-5.1\t1\t1\t1"])
+            hits.ingest(path, root / "out", "cell_fitness_lfc")
+            self.assertEqual(hits.assert_label_independence(root / "out" / "variants.csv"), [])
+            self.assertEqual(hits.assert_label_independence(root / "out" / "labels.csv"), [])
+
+    def test_combining_label_and_score_is_caught(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "combined.csv"
+            path.write_text(
+                "variant_id,lfc,depleted\nBRCA1:p.C61G,-2.4,1\n", encoding="utf-8"
+            )
+            problems = hits.assert_label_independence(path)
+            self.assertTrue(problems)
+            self.assertIn("without biology", problems[0])
+
+    def test_table_without_score_columns_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad.tsv"
+            path.write_text(
+                "Gene\tmutation\tref\tposition\talt\tmutation_type\nBRCA1\tC61G\tC\t61\tG\tMissense\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(hits.IngestError):
+                hits.ingest(path, Path(directory) / "out", "cell_fitness_lfc")

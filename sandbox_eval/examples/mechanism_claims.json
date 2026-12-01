@@ -1,0 +1,16 @@
+[
+  {
+    "variant_id": "GENE1:p.A10V",
+    "claim": "A10V disrupts the GENE1-PARTNER1 interface, abolishing heterodimer formation; the residue contacts PARTNER1 directly in the published structure.",
+    "alternatives": ["reduced abundance from misfolding", "impaired catalytic activity"],
+    "evidence": [
+      {"id": "anchor_3", "type": "analogy", "text": "Nearby substitution A12P abolishes PARTNER1 binding in a characterised anchor."},
+      {"id": "event_1", "type": "observation", "text": "Purchased partner-binding assay returned low binding."}
+    ],
+    "revealed_observations": [
+      {"event_id": "event_1", "assay": "partner_binding", "value": -2.3},
+      {"event_id": "event_2", "assay": "catalytic_activity", "value": -0.1}
+    ],
+    "confidence": "moderate; binding loss measured, causal link to fitness inferred"
+  }
+]

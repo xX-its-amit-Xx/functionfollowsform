@@ -78,6 +78,23 @@ def main() -> None:
         ],
     )
     run(
+        "cell_context.py",
+        [
+            "--truth", str(EXAMPLES / "cell_context_truth.csv"),
+            "--predictions", str(EXAMPLES / "cell_context_predictions.csv"),
+            "--expression", str(EXAMPLES / "expression.csv"),
+            "--output", str(OUTPUT / "cell-context.json"),
+        ],
+    )
+    run(
+        "mechanism_judge.py",
+        [
+            "--claims", str(EXAMPLES / "mechanism_claims.json"),
+            "--dry-run",
+            "--output", str(OUTPUT / "mechanism-judge-prompts.json"),
+        ],
+    )
+    run(
         "score_notebook.py",
         [
             "--judgment", str(EXAMPLES / "notebook_judgment.json"),
