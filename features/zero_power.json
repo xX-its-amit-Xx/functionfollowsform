@@ -1,0 +1,2002 @@
+{
+ "_meta": {
+  "per_pair_fatal_rate": 0.173,
+  "pairs_needed_for_a_zero_to_be_significant": 16,
+  "alpha": 0.05,
+  "rule": "a gene can support task 1 if ANY cell line shows fatal replicate pairs; it is excludable only if EVERY line shows zero AND at least one line has enough pairs for a zero to be significant",
+  "aggregation_note": "taking the best-SAMPLED line is wrong for a lethality question - a gene essential in one line is tolerated in another (D-016). MED12 has 52 pairs and 3 fatal in its best-sampled line but 10 fatal in another.",
+  "seed": 20261201
+ },
+ "per_gene": {
+  "ARNT": {
+   "max_fatal_pairs_any_line": 5,
+   "max_pairs_any_line": 23,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 23,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 23,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 23,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 23,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 23,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 23,
+     "fatal": 5,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "BAK1": {
+   "max_fatal_pairs_any_line": 0,
+   "max_pairs_any_line": 2,
+   "p_zero_if_all_zero": 0.6839,
+   "verdict": "undetermined - not measured enough for a zero to mean anything",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 2,
+     "fatal": 0,
+     "p_zero_given_n": 0.6839
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 2,
+     "fatal": 0,
+     "p_zero_given_n": 0.6839
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 2,
+     "fatal": 0,
+     "p_zero_given_n": 0.6839
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 2,
+     "fatal": 0,
+     "p_zero_given_n": 0.6839
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 2,
+     "fatal": 0,
+     "p_zero_given_n": 0.6839
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 2,
+     "fatal": 0,
+     "p_zero_given_n": 0.6839
+    }
+   ]
+  },
+  "BAX": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 9,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 9,
+     "fatal": 0,
+     "p_zero_given_n": 0.181
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 9,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 9,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 9,
+     "fatal": 0,
+     "p_zero_given_n": 0.181
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 9,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 9,
+     "fatal": 0,
+     "p_zero_given_n": 0.181
+    }
+   ]
+  },
+  "BCL2L1": {
+   "max_fatal_pairs_any_line": 2,
+   "max_pairs_any_line": 7,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 7,
+     "fatal": 0,
+     "p_zero_given_n": 0.2646
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 7,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 7,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "BCL2L2": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 7,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 7,
+     "fatal": 0,
+     "p_zero_given_n": 0.2646
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 7,
+     "fatal": 0,
+     "p_zero_given_n": 0.2646
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 7,
+     "fatal": 0,
+     "p_zero_given_n": 0.2646
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 7,
+     "fatal": 0,
+     "p_zero_given_n": 0.2646
+    }
+   ]
+  },
+  "BRCA1": {
+   "max_fatal_pairs_any_line": 15,
+   "max_pairs_any_line": 27,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 27,
+     "fatal": 9,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 27,
+     "fatal": 9,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 27,
+     "fatal": 13,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 27,
+     "fatal": 13,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 27,
+     "fatal": 15,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 27,
+     "fatal": 12,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "BRCA2": {
+   "max_fatal_pairs_any_line": 16,
+   "max_pairs_any_line": 23,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 23,
+     "fatal": 10,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 23,
+     "fatal": 12,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 23,
+     "fatal": 16,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 23,
+     "fatal": 12,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 23,
+     "fatal": 10,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 23,
+     "fatal": 12,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "CD33": {
+   "max_fatal_pairs_any_line": 5,
+   "max_pairs_any_line": 13,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 13,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 13,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 13,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 13,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 13,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 13,
+     "fatal": 2,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "CD81": {
+   "max_fatal_pairs_any_line": 0,
+   "max_pairs_any_line": 5,
+   "p_zero_if_all_zero": 0.3868,
+   "verdict": "undetermined - not measured enough for a zero to mean anything",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    }
+   ]
+  },
+  "CUL3": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 5,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 5,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 5,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 5,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 5,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 5,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "EEF2": {
+   "max_fatal_pairs_any_line": 13,
+   "max_pairs_any_line": 30,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 30,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 30,
+     "fatal": 12,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 30,
+     "fatal": 13,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 30,
+     "fatal": 11,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 30,
+     "fatal": 11,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 30,
+     "fatal": 3,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "ELOF1": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 3,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 3,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 3,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 3,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 3,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 3,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 3,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "ERBB2": {
+   "max_fatal_pairs_any_line": 8,
+   "max_pairs_any_line": 58,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 58,
+     "fatal": 7,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 58,
+     "fatal": 8,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 58,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 58,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 58,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 58,
+     "fatal": 2,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "FAS": {
+   "max_fatal_pairs_any_line": 2,
+   "max_pairs_any_line": 4,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 4,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 4,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 4,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 4,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 4,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 4,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "FBXO42": {
+   "max_fatal_pairs_any_line": 4,
+   "max_pairs_any_line": 22,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 22,
+     "fatal": 4,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 22,
+     "fatal": 4,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 22,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 22,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 22,
+     "fatal": 4,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 22,
+     "fatal": 3,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "FOXA2": {
+   "max_fatal_pairs_any_line": 2,
+   "max_pairs_any_line": 22,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 22,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 22,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 22,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 22,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 22,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 22,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "HNRNPU": {
+   "max_fatal_pairs_any_line": 6,
+   "max_pairs_any_line": 13,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 13,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 13,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 13,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 13,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 13,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 12,
+     "fatal": 2,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "HPRT1": {
+   "max_fatal_pairs_any_line": 0,
+   "max_pairs_any_line": 1,
+   "p_zero_if_all_zero": 0.827,
+   "verdict": "undetermined - not measured enough for a zero to mean anything",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    }
+   ]
+  },
+  "HRAS": {
+   "max_fatal_pairs_any_line": 0,
+   "max_pairs_any_line": 3,
+   "p_zero_if_all_zero": 0.5656,
+   "verdict": "undetermined - not measured enough for a zero to mean anything",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 3,
+     "fatal": 0,
+     "p_zero_given_n": 0.5656
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 3,
+     "fatal": 0,
+     "p_zero_given_n": 0.5656
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 3,
+     "fatal": 0,
+     "p_zero_given_n": 0.5656
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 3,
+     "fatal": 0,
+     "p_zero_given_n": 0.5656
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 3,
+     "fatal": 0,
+     "p_zero_given_n": 0.5656
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 3,
+     "fatal": 0,
+     "p_zero_given_n": 0.5656
+    }
+   ]
+  },
+  "ICAM1": {
+   "max_fatal_pairs_any_line": 4,
+   "max_pairs_any_line": 28,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be4/A375",
+     "pairs": 28,
+     "fatal": 4,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/A375",
+     "pairs": 27,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 27,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 27,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 27,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 27,
+     "fatal": 4,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "KPNB1": {
+   "max_fatal_pairs_any_line": 9,
+   "max_pairs_any_line": 14,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 14,
+     "fatal": 4,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 14,
+     "fatal": 8,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 14,
+     "fatal": 7,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 14,
+     "fatal": 7,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 14,
+     "fatal": 9,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 14,
+     "fatal": 3,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "MCL1": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 15,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 15,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 15,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 15,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 15,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 15,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 15,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "MED12": {
+   "max_fatal_pairs_any_line": 13,
+   "max_pairs_any_line": 52,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 52,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 52,
+     "fatal": 13,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 52,
+     "fatal": 12,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 52,
+     "fatal": 11,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 52,
+     "fatal": 9,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 52,
+     "fatal": 4,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "NF1": {
+   "max_fatal_pairs_any_line": 7,
+   "max_pairs_any_line": 26,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 26,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 26,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 26,
+     "fatal": 7,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 26,
+     "fatal": 4,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 26,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 26,
+     "fatal": 6,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "NF2": {
+   "max_fatal_pairs_any_line": 2,
+   "max_pairs_any_line": 10,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 10,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 10,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 10,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 10,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 10,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 10,
+     "fatal": 2,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "NFE2L2": {
+   "max_fatal_pairs_any_line": 7,
+   "max_pairs_any_line": 14,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 14,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 14,
+     "fatal": 7,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 14,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 14,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 14,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 14,
+     "fatal": 4,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "NRAS": {
+   "max_fatal_pairs_any_line": 0,
+   "max_pairs_any_line": 1,
+   "p_zero_if_all_zero": 0.827,
+   "verdict": "undetermined - not measured enough for a zero to mean anything",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    }
+   ]
+  },
+  "NUDT5": {
+   "max_fatal_pairs_any_line": 2,
+   "max_pairs_any_line": 4,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 4,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 4,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 4,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 4,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 4,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 4,
+     "fatal": 2,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "PAX8": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 16,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 16,
+     "fatal": 0,
+     "p_zero_given_n": 0.0479
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 16,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 16,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 16,
+     "fatal": 0,
+     "p_zero_given_n": 0.0479
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 16,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 16,
+     "fatal": 0,
+     "p_zero_given_n": 0.0479
+    }
+   ]
+  },
+  "PELP1": {
+   "max_fatal_pairs_any_line": 7,
+   "max_pairs_any_line": 57,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 57,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 57,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 57,
+     "fatal": 7,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 57,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 57,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 57,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "PEX10": {
+   "max_fatal_pairs_any_line": 0,
+   "max_pairs_any_line": 9,
+   "p_zero_if_all_zero": 0.181,
+   "verdict": "undetermined - not measured enough for a zero to mean anything",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 9,
+     "fatal": 0,
+     "p_zero_given_n": 0.181
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 9,
+     "fatal": 0,
+     "p_zero_given_n": 0.181
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 9,
+     "fatal": 0,
+     "p_zero_given_n": 0.181
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 9,
+     "fatal": 0,
+     "p_zero_given_n": 0.181
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 9,
+     "fatal": 0,
+     "p_zero_given_n": 0.181
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 9,
+     "fatal": 0,
+     "p_zero_given_n": 0.181
+    }
+   ]
+  },
+  "PEX6": {
+   "max_fatal_pairs_any_line": 5,
+   "max_pairs_any_line": 48,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 48,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 48,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 48,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 48,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 48,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 48,
+     "fatal": 0,
+     "p_zero_given_n": 0.0001
+    }
+   ]
+  },
+  "PIK3CA": {
+   "max_fatal_pairs_any_line": 7,
+   "max_pairs_any_line": 15,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 15,
+     "fatal": 7,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 15,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 15,
+     "fatal": 7,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 15,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 15,
+     "fatal": 6,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 15,
+     "fatal": 6,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "PMAIP1": {
+   "max_fatal_pairs_any_line": 0,
+   "max_pairs_any_line": 1,
+   "p_zero_if_all_zero": 0.827,
+   "verdict": "undetermined - not measured enough for a zero to mean anything",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 1,
+     "fatal": 0,
+     "p_zero_given_n": 0.827
+    }
+   ]
+  },
+  "POLR1C": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 7,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 7,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "PSMA6": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 1,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 1,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 1,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 1,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 1,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 1,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 1,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "RNH1": {
+   "max_fatal_pairs_any_line": 3,
+   "max_pairs_any_line": 12,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 12,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 12,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 12,
+     "fatal": 3,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 12,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 12,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 12,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "SF3B1": {
+   "max_fatal_pairs_any_line": 10,
+   "max_pairs_any_line": 17,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 17,
+     "fatal": 7,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 17,
+     "fatal": 8,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 17,
+     "fatal": 9,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 17,
+     "fatal": 9,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 17,
+     "fatal": 10,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 17,
+     "fatal": 5,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "SLC25A28": {
+   "max_fatal_pairs_any_line": 4,
+   "max_pairs_any_line": 13,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 13,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 13,
+     "fatal": 4,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 13,
+     "fatal": 4,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 13,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 13,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 12,
+     "fatal": 1,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "SOX10": {
+   "max_fatal_pairs_any_line": 2,
+   "max_pairs_any_line": 20,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 20,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 20,
+     "fatal": 0,
+     "p_zero_given_n": 0.0224
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 20,
+     "fatal": 0,
+     "p_zero_given_n": 0.0224
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 20,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 20,
+     "fatal": 0,
+     "p_zero_given_n": 0.0224
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 20,
+     "fatal": 2,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "STEAP3": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 16,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 16,
+     "fatal": 0,
+     "p_zero_given_n": 0.0479
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 16,
+     "fatal": 0,
+     "p_zero_given_n": 0.0479
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 16,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 16,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 16,
+     "fatal": 0,
+     "p_zero_given_n": 0.0479
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 16,
+     "fatal": 0,
+     "p_zero_given_n": 0.0479
+    }
+   ]
+  },
+  "TFRC": {
+   "max_fatal_pairs_any_line": 5,
+   "max_pairs_any_line": 10,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be4/A375",
+     "pairs": 10,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/A375",
+     "pairs": 9,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 9,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 9,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 9,
+     "fatal": 5,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 9,
+     "fatal": 4,
+     "p_zero_given_n": null
+    }
+   ]
+  },
+  "TNFSF10": {
+   "max_fatal_pairs_any_line": 1,
+   "max_pairs_any_line": 5,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 5,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 5,
+     "fatal": 0,
+     "p_zero_given_n": 0.3868
+    }
+   ]
+  },
+  "YAP1": {
+   "max_fatal_pairs_any_line": 4,
+   "max_pairs_any_line": 25,
+   "p_zero_if_all_zero": null,
+   "verdict": "task-1-capable in at least one line",
+   "lines": [
+    {
+     "line": "be3/A375",
+     "pairs": 25,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HA1E",
+     "pairs": 25,
+     "fatal": 4,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/HAP1",
+     "pairs": 25,
+     "fatal": 0,
+     "p_zero_given_n": 0.0087
+    },
+    {
+     "line": "be3/MELJUSO",
+     "pairs": 25,
+     "fatal": 1,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be3/OVCAR8",
+     "pairs": 25,
+     "fatal": 2,
+     "p_zero_given_n": null
+    },
+    {
+     "line": "be4/A375",
+     "pairs": 25,
+     "fatal": 0,
+     "p_zero_given_n": 0.0087
+    }
+   ]
+  }
+ },
+ "_summary": {
+  "task_1_capable_any_line": [
+   "ARNT",
+   "BAX",
+   "BCL2L1",
+   "BCL2L2",
+   "BRCA1",
+   "BRCA2",
+   "CD33",
+   "CUL3",
+   "EEF2",
+   "ELOF1",
+   "ERBB2",
+   "FAS",
+   "FBXO42",
+   "FOXA2",
+   "HNRNPU",
+   "ICAM1",
+   "KPNB1",
+   "MCL1",
+   "MED12",
+   "NF1",
+   "NF2",
+   "NFE2L2",
+   "NUDT5",
+   "PAX8",
+   "PELP1",
+   "PEX6",
+   "PIK3CA",
+   "POLR1C",
+   "PSMA6",
+   "RNH1",
+   "SF3B1",
+   "SLC25A28",
+   "SOX10",
+   "STEAP3",
+   "TFRC",
+   "TNFSF10",
+   "YAP1"
+  ],
+  "defensibly_excludable": [],
+  "undetermined": [
+   "BAK1",
+   "CD81",
+   "HPRT1",
+   "HRAS",
+   "NRAS",
+   "PEX10",
+   "PMAIP1"
+  ],
+  "n_capable": 37,
+  "n_excludable": 0,
+  "n_undetermined": 7
+ }
+}

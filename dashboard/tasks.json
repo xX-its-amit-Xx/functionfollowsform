@@ -1,11 +1,68 @@
 [
- {"name":"Save meeting brief","track":"Eval","status":"done","due":"2026-12-01 18:00"},
- {"name":"Draft six-question spec (SANDBOX_SPEC.md)","track":"Eval","status":"done","due":"2026-12-01 18:00"},
- {"name":"Clone BroadBox starter repo","track":"Eval","status":"done","due":"2026-12-01 18:00"},
- {"name":"Build sandbox from starter (sandbox.json/py, oracle)","track":"Eval","status":"todo","due":"2026-12-01 18:00"},
- {"name":"broadbox check passes (must-fix)","track":"Eval","status":"todo","due":"2026-12-01 18:00"},
- {"name":"Google Doc write-up shared with organizers","track":"Eval","status":"todo","due":"2026-12-01 18:00"},
- {"name":"ClinVar overlap with the 283 genes","track":"Data","status":"todo","due":""},
- {"name":"Post framing to team Slack","track":"Team","status":"todo","due":""},
- {"name":"AI scientist agent design","track":"Agent","status":"todo","due":"2026-12-02 13:30"}
+ {
+  "name": "Submit ffff-proto2 (packed, 0 hard failures, leak-verified)",
+  "track": "Eval",
+  "status": "wip",
+  "due": "2026-12-01 18:00 ET"
+ },
+ {
+  "name": "Google Doc shared with organizers as editors (Amit only)",
+  "track": "Eval",
+  "status": "todo",
+  "due": "2026-12-01 18:00 ET"
+ },
+ {
+  "name": "Box built on real public data, per-protein residue hold-out",
+  "track": "Eval",
+  "status": "done",
+  "due": ""
+ },
+ {
+  "name": "Task 1 scored on missense separately from stop-gains",
+  "track": "Eval",
+  "status": "done",
+  "due": ""
+ },
+ {
+  "name": "Measured ceiling: task 1 MCC +0.441, ~5x headroom",
+  "track": "Eval",
+  "status": "done",
+  "due": ""
+ },
+ {
+  "name": "Harness: run any agent at the box, save notebook and traces",
+  "track": "Agent",
+  "status": "done",
+  "due": ""
+ },
+ {
+  "name": "Smoke agent completes a run (describe abbreviates public lists)",
+  "track": "Agent",
+  "status": "todo",
+  "due": ""
+ },
+ {
+  "name": "proto3 on HNRNPU/MED12/NFE2L2: task 2 shows experiments helping",
+  "track": "Eval",
+  "status": "wip",
+  "due": ""
+ },
+ {
+  "name": "Measurement-adequacy map replacing all gene pass/fail lists",
+  "track": "Data",
+  "status": "todo",
+  "due": ""
+ },
+ {
+  "name": "Screen conditions (growth vs drug) still unverified",
+  "track": "Data",
+  "status": "todo",
+  "due": ""
+ },
+ {
+  "name": "Task 3 oracle: needs an orthogonal readout, not LFC",
+  "track": "Data",
+  "status": "todo",
+  "due": ""
+ }
 ]

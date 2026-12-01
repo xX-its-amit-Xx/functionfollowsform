@@ -23,7 +23,7 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
 `noise_ceiling.py`. `chemistry.py --selftest` checks the scales against D-014's own figures.
 `annotate.py` caches per gene in `features/cache/`, so an interrupted run resumes.
 
-## The four things that matter most
+## The five things that matter most
 
 1. **Numbering is verified: 3,545/3,545 pairs exact** (D-300). Four genes are NOT UniProt canonical —
    BRCA1 `P38398-7` (1884 aa), HNRNPU `Q00839-2` (806), NF1 `P21359-2` (2818), PELP1 `ENSP00000301396`
@@ -46,22 +46,27 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
    BRCA2 has no AlphaFold model at all. The genes richest in disease annotation are large disordered
    scaffolds, which is exactly where structure prediction fails.
 
-4. **Only 13 of 44 genes clear the task-1 gate — but that gate is a PROTEIN-LENGTH gate (D-313).** The
-   fatal-replicate-pair count correlates **+0.844** with protein length, so the list is substantially "the
-   13 longest adequately-sampled genes", not the genes where lethality is measurable. Genes it excludes are
-   **UNDETERMINED, not incapable**: CUL3 and POLR1C pass at a gate of 1 and fail at 2, so their exclusion
-   rested on an arbitrary constant. The asymmetric rule applies to counts as well as correlations — a count
-   is decidable in the sense that you know its value, *not* in the sense of establishing absence of signal.
-   Task-1-capable at the chosen gate: BRCA1 12, BRCA2 10, MED12 10, SF3B1 10, EEF2 9, KPNB1 7, HNRNPU 6,
-   PELP1 6, PIK3CA 6, ERBB2 5, NFE2L2 5, PEX6 5, TFRC 5.
-   - **Zero genes are confidently below the 0.2 reliability floor** (D-309). D-308's exclusion of CD81/
-     PEX10/STEAP3/TNFSF10 is withdrawn.
-   - My **YAP1/HA1E +0.586 stays withdrawn** (2 fatal replicate pairs).
-   - My D-308 per-gene table was inflated **6×** (one pair per change *per cell line*, same two sgRNAs).
-     Median gene has **13** distinct replicated changes.
-   - **CUL3/POLR1C retracted as "best picks"** (5 and 7 changes). ffff-cases and I recommended them from the
-     same inflated counts — shared error, so agreement was not corroboration.
-   - D-307's **pooled** numbers are unaffected: per-line n is 711 distinct changes computed separately.
+4. **NO gene exclusion survives — not one, from either stream (D-314).** Every exclusion list in this
+   project's history is withdrawn, including my own 13-gene task-1 list.
+   - **A zero needs power.** Panel per-pair fatal rate is **0.173**, so a zero needs **n ≥ 16** replicate
+     pairs to be significant at 0.05. Seven genes have zero fatal pairs in every line and none has enough
+     pairs: PEX10's best line has 9 (P(zero) = 0.181), CD81 5, HRAS 3, BAK1 2, HPRT1/NRAS/PMAIP1 1 each.
+     "Measured, no signal" and "not measured" are different, and all of ours are the second.
+   - **Asking the right question gives 37 of 44 genes, not 13.** Is there ANY fatal signal in ANY cell line?
+     My restrictive list was my ≥5 gate, not the data. The gate itself is a **protein-length gate**
+     (fatal-pair count correlates **+0.844** with length).
+   - **Aggregation error worth avoiding:** do not take a gene's best-*sampled* line. A gene essential in one
+     line is tolerated in another (D-016), so the line with most measurements is not where lethality shows.
+     MED12 has 52 pairs / 3 fatal in its best-sampled line and 10 fatal in another.
+   - **Publish a measurement-adequacy map, not a gene list**: per gene × line, replicated changes, fatal
+     calls, and whether that is enough to conclude anything. Genes are *capable*, *undetermined*, or
+     (currently empty) *excludable*.
+   - **Declare the bias:** a held-out set chosen by any of these gates is chosen largely by protein length
+     and over-represents long multi-domain genes. Draw within length strata if balance matters, and state
+     that short genes cannot currently be assessed.
+   - Also still standing from earlier: zero genes are confidently below the 0.2 reliability floor; my
+     YAP1/HA1E +0.586 is withdrawn; my D-308 per-gene table was inflated 6×; CUL3/POLR1C are retracted as
+     "best picks" but are **undetermined, not excluded**.
 
 5. **The quality axes are NOT anti-correlated (D-310) — my repeated claim is withdrawn.** Full intersection
    of five gates: observed 2 (ERBB2, PIK3CA) against **1.47 expected if independent**, ratio 1.36 — slightly

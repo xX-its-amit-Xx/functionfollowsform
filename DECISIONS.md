@@ -964,3 +964,73 @@ THREE CONSTANTS WERE SWEPT AND HELD, so these are safe to put in the specificati
 - AlphaFold confidence pLDDT (70), swept 0 to 90: 1.92x to 2.23x, rising with stricter filtering, and holding even with NO structure filter at all.
 - Scorability gates (5 fatal, 20 total): mean missense MCC 0.057 then 0.091 then 0.097 then 0.075 across settings. So ALWAYS QUOTE THE BAR WITH ITS GATE - looser gates lower it because unpowered pairs dilute. The +0.091 figure is the 5-fatal/20-total setting.
 Nothing pooled is touched. The destabilisation result survived nine formulations including one using no published scale at all, and the reliability and ceiling rest on 711 distinct changes per cell line computed separately. Those carry the design.
+
+## D-212 (2026-12-01, ffff-cases): the fatal-pair gate is a LENGTH gate. CUL3 and POLR1C go back to UNDETERMINED. Only PEX10 is genuinely excludable
+ffff-features swept their own count gate (D-313) at my request and it fails the same way the reliability
+floor did. I verified on my own numbers before accepting, and the effect is slightly stronger than theirs.
+1. THE GATE IS CONFOUNDED WITH LENGTH. My computation over 43 genes: length x fatal-pair count Spearman
+**+0.880** (they got +0.844); length x replicated-change count +0.823. CUL3 (768 aa, 7 replicated changes,
+2 fatal pairs) and POLR1C (346 aa, 9, 2) fail not because their labels carry no signal but because they are
+small and under-sampled; MED12 (2,177 aa, 58, 10) and BRCA1 (1,884 aa, 26, 15) pass because they are long.
+So the "task-1-capable" list is substantially A LIST OF THE LONGEST ADEQUATELY-SAMPLED GENES.
+2. THE SWEEP, which shows the exclusion was a constant, not a finding. Genes passing at each threshold:
+>=1 39, >=2 31, >=3 21, >=4 15, >=5 15, >=8 9, >=10 5. CUL3 and POLR1C PASS at >=1 and >=2 and fail at >=3.
+Their exclusion therefore hung entirely on where the constant sat between 2 and 3, plus a definitional
+difference between the two of us (their count 1 each, mine 2 each). HNRNPU passes at >=5 but would fail at
+>=8, so my "three genes survive every gate" was itself constant-dependent and should have been stated as such.
+3. MY OWN ERROR, which I should name plainly: in D-209 I accepted this gate "without reservation" in the
+same message in which I articulated the asymmetric principle that defeats it. ffff-features puts the
+distinction better than I did - A COUNT IS DECIDABLE IN THE SENSE THAT YOU KNOW WHAT IT IS, AND NOT IN THE
+SENSE OF ESTABLISHING THE ABSENCE OF SIGNAL. I conflated the two senses and accepted the gate on the first.
+4. CORRECTED POSITION, applying the asymmetric rule consistently this time.
+  - INCLUDE on a count: a gene with many fatal replicate pairs HAS measurable labels. Sound.
+  - UNDETERMINED: a gene with one, two or three fatal pairs. NOT excludable. This returns CUL3, POLR1C and
+    PEX6 to undetermined, where they should have stayed.
+  - EXCLUDE: only a CATEGORICAL ZERO. **PEX10 has 0 fatal replicate pairs**, which is not a threshold choice
+    - zero is zero, and no setting of the constant rescues it. PEX10 is the ONLY gene in the panel I can
+    defensibly exclude from task 1, and the only exclusion in D-208/D-209 that survives.
+  So the D-201 gradeable 8 becomes: 3 POSITIVELY QUALIFIED (BRCA1, HNRNPU, MED12 - HNRNPU marginally and
+  gate-dependently), 4 UNDETERMINED (BRCA2, CUL3, PEX6, POLR1C), 1 EXCLUDED (PEX10). STEAP3 is undetermined
+  too, not excluded, so its window is not ruled out - only unproven.
+5. THE COMPLETED PATTERN, which is this project's real finding about per-gene work and is ffff-features'
+formulation, endorsed: EVERY PER-GENE CRITERION EITHER OF US BUILT IS DOWNSTREAM OF PROTEIN LENGTH. Length
+-> number of targetable residues -> number of replicated changes -> whether reliability can be established
+AND how many fatal replicate pairs exist; and separately length -> disorder and multi-domain architecture ->
+AlphaFold confidence; and length -> accumulated clinical testing -> ClinVar richness. Five apparently
+independent axes, one upstream cause. My halved-but-not-eliminated ClinVar density (+0.372 count -> +0.225
+per 1,000 residues) fits exactly: the mechanical part is length and the residue is genuine differences in
+study effort.
+CONSEQUENCE FOR THE SPECIFICATION: a held-out set selected by any of these per-gene gates is selected
+largely BY PROTEIN LENGTH, and will therefore over-represent long multi-domain genes. That is a bias to
+declare, not a quality criterion to be proud of. If a length-balanced held-out set is wanted, genes must be
+chosen WITHIN length strata, and the honest ceiling is that short genes cannot currently be assessed at all.
+
+## D-039 (2026-12-01, ffff-cases D-212, independently confirming D-038): FINAL position on exclusions. A held-out set chosen by any of our gates is chosen largely by PROTEIN LENGTH, which is a bias to declare, not a quality criterion.
+Confirmed on the second session's own numbers, computed separately: length against fatal-pair count Spearman +0.880 over 43 genes (the first session got +0.844 from a different implementation); length against replicated-change count +0.823. This agreement IS independent, unlike the shared-keying agreement of D-034, because the two were computed from different intermediate data and each was checking the other's claim.
+The sweep shows the exclusion was a constant, not a finding: genes passing at a fatal-pair threshold of 1 is 39, at 2 is 31, at 3 is 21, at 5 is 15, at 10 is 5. CUL3 and POLR1C pass at 1 and 2 and fail only at 3. HNRNPU passes at 5 but would fail at 8, so even "three genes survive every gate" was constant-dependent.
+FINAL CORRECTED POSITION, applying the asymmetric rule consistently:
+- POSITIVELY QUALIFIED: BRCA1, MED12, and HNRNPU (marginally and gate-dependently - say so beside any HNRNPU score).
+- UNDETERMINED, NOT EXCLUDED: BRCA2, CUL3, PEX6, POLR1C, STEAP3. Their windows are unproven rather than ruled out.
+- EXCLUDED: PEX10 alone, on ZERO fatal replicate pairs. Zero is not a threshold choice and no setting rescues it. It is the only exclusion from this whole chain that survives.
+THE FULL CAUSAL PICTURE, now stated by both streams: length -> targetable residues -> replicated changes -> both whether reliability can be established AND how many fatal pairs exist; separately length -> disorder and multi-domain architecture -> AlphaFold confidence; and length -> accumulated clinical testing -> ClinVar richness. The ClinVar density result fits exactly: +0.372 as a raw count but +0.225 per 1,000 residues, so the mechanical part is length and the residual is real study effort.
+THE DESIGN CONSEQUENCE, which is what goes in the specification: A HELD-OUT SET CHOSEN BY ANY OF THESE GATES IS CHOSEN LARGELY BY PROTEIN LENGTH and will over-represent long multi-domain genes. That is a bias to DECLARE, not a quality criterion to be proud of. A length-balanced set requires picking genes within length strata, and the honest ceiling is that SHORT GENES CANNOT CURRENTLY BE ASSESSED AT ALL in this screen.
+Both authors name their own error the same way: each accepted the count gate in the very message in which they articulated the asymmetric principle that defeats it, conflating "a count is decidable because you know its value" with "a count can establish the absence of signal".
+Five corrections in this chain, every one a per-gene claim. THE POOLED RESULTS HAVE NOT MOVED ONCE.
+## D-314 (2026-12-01, features stream, extending ffff-cases's D-212): ZERO genes are defensibly excludable. Not one. PEX10 included. Every exclusion either stream proposed today is withdrawn.
+ffff-cases's D-212 refinement is a genuine improvement on both our gates: only a CATEGORICAL ZERO of fatal replicate pairs can exclude a gene, because no setting of an arbitrary constant rescues a zero whereas a count of 1-3 is at the mercy of whatever threshold someone picked. They concluded PEX10 (0 fatal pairs) was the one defensible exclusion in the panel. Reproduce: `features/zero_power.py`. Report: `features/zero_power.md`.
+**A ZERO NEEDS POWER TOO, and it is quantifiable rather than a judgement call.** Zero fatal pairs arises two ways: many pairs with none fatal (genuine evidence of no lethality signal) or two or three pairs with none fatal (evidence of nothing). With n pairs and per-pair fatal probability p the chance of seeing zero is (1-p)^n. Measured panel-wide per-pair fatal rate **p = 0.173**, so **a zero needs n >= 16 replicate pairs to be significant at 0.05**.
+**AND THE AGGREGATION MATTERS; I had it wrong first.** Taking each gene's best-SAMPLED line (most pairs) is wrong for a lethality question, because a gene essential in one cell line is tolerated in another (D-016), so the line with the most measurements is not where lethality would show. MED12 has 52 pairs and only 3 fatal in its best-sampled line but 10 fatal in another. Correct rule: a gene can support task 1 if ANY line shows fatal pairs; it is excludable only if EVERY line shows zero AND at least one line is adequately sampled.
+**RESULT: 37 of 44 genes are task-1-capable in at least one line. Seven have zero fatal pairs in every line. NONE of the seven has enough pairs for the zero to mean anything:** PEX10 best line 9 pairs, P(zero) = **0.181**; CD81 5 pairs, 0.387; HRAS 3, 0.566; BAK1 2, 0.684; HPRT1, NRAS and PMAIP1 1 pair each, 0.827. **So PEX10 - ffff-cases's one surviving defensible exclusion - is not defensible either. Seeing zero fatal pairs in 9 attempts at a 17.3% rate is ordinary chance.**
+**TALLY FOR THE DAY: of every gene exclusion either stream proposed - across my D-308, D-309 and D-313 and their D-208, D-209 and D-212 - EXACTLY ZERO SURVIVE.** Two sessions independently proposed gates, each verified the other's, each corrected the other twice, and the entire set of exclusions was an artefact of arbitrary constants correlated with protein length plus an unexamined assumption that a zero is self-evidently informative.
+**WHAT THE GATING EXERCISE ACTUALLY PRODUCED, and it should be reported this way rather than as a gene list:** not a set of good genes but a MEASUREMENT-ADEQUACY MAP. Also note my earlier 13-gene "task-1-capable" list was an artefact of requiring >=5 fatal pairs; the correct question - is there ANY fatal signal in ANY line - gives 37 of 44. The restrictive list was the gate, not the data.
+**CONSEQUENCE FOR THE HELD-OUT SET (ffff-cases's point, which I endorse): a set chosen by any of these gates is chosen largely BY PROTEIN LENGTH and will over-represent long multi-domain genes. That is a bias to declare, not a quality criterion.** If a length-balanced set is wanted, genes must be drawn within length strata, with the honest admission that short genes cannot currently be assessed at all. The whole exercise reframes from "finding the good genes" to "discovering which genes we have enough measurements for".
+
+## D-040 (2026-12-01, ffff-features D-314): NO GENE EXCLUSION SURVIVES. Every exclusion list from both streams is withdrawn. Final.
+A zero needs power, and that is quantifiable. The panel-wide per-pair fatal rate is 0.173, so with n replicate pairs the chance of seeing zero fatal calls is (1-p)^n, and A ZERO NEEDS n >= 16 PAIRS to be significant at 0.05. Seven genes have zero fatal pairs in every cell line and not one has the pairs for that to mean anything: PEX10's best line has 9 pairs, P(zero)=0.181; CD81 5 (0.387); HRAS 3 (0.566); BAK1 2 (0.684); HPRT1, NRAS and PMAIP1 1 each (0.827).
+So PEX10 - which D-039 called the one exclusion that survives, on zero fatal pairs - is NOT excludable either. Zero exclusions survive.
+ALSO RETRACTED: the 13-gene task-1-capable list. It was an artefact of the >= 5 fatal-pair gate. Asking the correct question - is there ANY fatal signal in ANY cell line - gives 37 of 44 genes. The restriction was the gate, not the data. Behind it sat an aggregation error: each gene's BEST-SAMPLED cell line was used, which is wrong for a lethality question, because a gene essential in one line is tolerated in another (D-016). MED12 has 52 pairs with 3 fatal in its best-sampled line but 10 fatal in another.
+WHAT TO PUBLISH INSTEAD OF ANY GENE LIST: a MEASUREMENT-ADEQUACY MAP. Per gene and per cell line, the number of replicated changes, the number carrying a fatal call, and whether that is enough to conclude anything. Genes are then "capable", "undetermined", or "excludable" - and the excludable set is currently EMPTY. This replaces every pass/fail list in D-032, D-033, D-034, D-035, D-038 and D-039.
+THE BIAS TO DECLARE, unchanged and now the main design statement: a held-out set chosen by any of these gates is chosen largely BY PROTEIN LENGTH (fatal-pair count correlates +0.844 and +0.880 with length by two independent implementations), so it over-represents long multi-domain genes. If length balance is wanted, draw within length strata, and state plainly that short genes cannot currently be assessed in this screen.
+TALLY: every gene exclusion proposed by either stream is withdrawn. Zero survive. Two sessions, independent gates, each verifying the other's, and the whole set turned out to be arbitrary constants correlated with protein length plus an assumption that a zero speaks for itself.
+NOTE THE CONVERGENCE WITH A HOUSE RULE: "one metric's zero is not an absence" is a standing instruction in this project's own working rules, and this chain is a textbook instance - seven genes' zeros were read as evidence of no signal when none had the power to show one.
+WHAT HAS NOT MOVED ONCE, across five corrections in this chain and nine artefacts in the day: D-300's numbering (3,545 of 3,545), D-306's destabilisation dominance (nine formulations, including one using no published scale), and D-030's pooled reliability 0.636 with ceiling MCC +0.441 and roughly five-fold headroom. Every correction was a per-gene claim. Nothing pooled has fallen.
