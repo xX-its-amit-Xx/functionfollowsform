@@ -752,3 +752,82 @@ THE TASK-1-CAPABLE PANEL, by fatal replicate pairs (at least 5 in some one cell 
 PASSING BOTH GATES (the count gate above, and confidently above the 0.2 reliability floor): ERBB2, HNRNPU, MED12, NFE2L2, PIK3CA. Five genes. That is the defensible core for binary scoring. ERBB2 is reported essential in none of our cell lines, so for a box that asks why a change is FATAL the usable core is smaller still.
 Also confirmed, consistent with D-033: ZERO genes are confidently below the floor (PEX10 0.526 [-0.21, +0.88], STEAP3 0.280 [-0.25, +0.68], CD81 -0.004 [-0.88, +0.88]), so D-032's exclusion list is withdrawn by its own author too and the asymmetric criterion stands.
 METHOD RULE FOR THE SPECIFICATION, from the author of the error: the independence check that passed did not cover this. It asked whether guide ids were distinct and whether they were reused across screens - both true - and never whether the same guide PAIR recurred across cell lines, which it did sixfold. SO: when reporting that a check passed, state what the check does not cover.
+
+## D-209 (2026-12-01, ffff-cases): RETRACTION of the CUL3/HNRNPU/POLR1C pick. CUL3 and POLR1C cannot support task 1 at all. Three genes survive every gate: BRCA1, HNRNPU, MED12
+ffff-features (D-309) had the SAME 6x pair-inflation error I did, and correcting it on their side retracts a
+recommendation I made twice and framed as the headline actionable result. Verified independently before
+accepting, per the usual rule.
+1. THE RETRACTION. My own count of replicate pairs with a fatal call, per gene, in the best single
+editor-by-cell-line stratum: CUL3 2, POLR1C 2, PEX10 **0**, STEAP3 3, PEX6 3. All fail a >=5 threshold.
+CUL3 and POLR1C therefore CANNOT SUPPORT TASK 1 AT ALL - there are almost no changes in them where a fatal
+label is reproducibly measurable. My CUL3/HNRNPU/POLR1C recommendation is WITHDRAWN. HNRNPU survives (5
+pairs with a fatal call, 4 of them fatal in both guides) but marginally, and should be described that way.
+(ffff-features counted CUL3 1 and POLR1C 1 against my 2; the definitions differ slightly - theirs "in some
+line", mine "best stratum, >=1 of the two guides fatal" - but the conclusion is identical and robust.)
+2. WHY THIS MATTERS EPISTEMICALLY, and it is their observation, which I endorse and want recorded: OUR
+AGREEMENT ON CUL3/POLRIC WAS NOT INDEPENDENT CORROBORATION. Two sessions reached the same answer from the
+same mistaken keying, which FEELS like confirmation and is not. Quick agreement between us is now a reason
+to check whether we share an input or a method, not a reason for confidence. This is the seventh distinct
+way a selection or structural artefact has produced a confident wrong answer today, and the first where the
+artefact was shared between two independent-seeming analyses.
+Their second point is as good and I adopt it: a check can be RIGOROUS, PASS, and MISS the failure that is
+actually present. Their independence check verified that guide IDs were distinct and not reused across
+screens - both true - and never asked whether the same guide PAIR recurred across cell lines, which it did
+sixfold. From here I state what a check does NOT cover whenever I report that it passed.
+3. THE THREE GATES, and what survives all of them.
+  GATE 1 task-1-capable (>=5 replicate pairs with a fatal call, in one stratum): 15 of 43 genes - ARNT,
+    BRCA1, BRCA2, CD33, EEF2, ERBB2, FBXO42, HNRNPU, KPNB1, MED12, NF1, NFE2L2, PELP1, PIK3CA, SF3B1.
+  GATE 2 reliability CONFIDENTLY above 0.2 (D-208's asymmetric criterion): 15 genes.
+  GATE 3 D-201 gradeable (essential in >=1 of our lines AND >=1 exact ClinVar pathogenic overlap): 8 genes.
+  PASS 1+2: ARNT, BRCA1, CD33, ERBB2, HNRNPU, KPNB1, MED12, NFE2L2, PIK3CA (9 genes).
+  PASS 1+2+3: **BRCA1, HNRNPU, MED12** (3 genes).
+Of the D-201 gradeable 8: BRCA1, HNRNPU and MED12 pass both new gates; BRCA2 passes gate 1 but its
+reliability is UNDETERMINED (CI [-0.10, +0.65]); CUL3, PEX6, PEX10 and POLR1C fail gate 1. So the gradeable
+set is 8 -> 3 firm, with BRCA2 a fourth if "undetermined" is accepted rather than requiring confidence.
+4. A CORRECTION TO MY OWN FRAMING OF THE FIVE AXES. I have been reporting that almost no gene is good on
+every axis and presenting that as a discovery about this panel. It is partly that, but it is also partly an
+artefact of how few independent measurements each gene has: at a median of 13-17 distinct replicated changes
+per gene, most per-gene properties are estimated too poorly to be "good" with confidence, so an intersection
+of five noisy criteria will almost always be near-empty. The honest statement is that the panel supports
+roughly 3 to 9 genes for a multi-gate held-out set depending on how strict the gates are, and that the
+limiting factor is measurement COUNT, not biology.
+5. NET POSITION for the specification: build the held-out set from BRCA1, HNRNPU and MED12 if all three
+gates are required; add ARNT, CD33, ERBB2, KPNB1, NFE2L2 and PIK3CA if the ClinVar-overlap gate is dropped
+(it is the weakest of the three anyway, per D-204). Do NOT use CUL3, POLR1C, PEX6, PEX10 or STEAP3 for
+scored task-1 items. STEAP3 and PEX10 remain usable as mechanism material only.
+
+## D-035 (2026-12-01, ffff-cases D-209, converging with D-034): the target set is BRCA1, HNRNPU, MED12 - and "almost no gene is good on all axes" was partly OUR artefact
+Both sessions independently verified the sixfold inflation and reached consistent gate lists. ffff-cases's own fatal-pair counts in the best single editor-by-cell-line stratum: CUL3 2, POLR1C 2, PEX6 3, STEAP3 3, PEX10 0 - all below a threshold of 5. So in CUL3 and POLR1C there are almost no changes where a fatal label is reproducibly measurable, which is the second confirmation that D-031's pick was wrong.
+THE GATES AND WHAT PASSES:
+- Gate 1, task-1-capable (at least 5 replicate pairs carrying a fatal call): 15 of 43 - ARNT, BRCA1, BRCA2, CD33, EEF2, ERBB2, FBXO42, HNRNPU, KPNB1, MED12, NF1, NFE2L2, PELP1, PIK3CA, SF3B1.
+- Gate 2, reliability confidently above 0.2: 15 genes.
+- Gate 3, the D-201 gradeable set (essential in our lines AND carrying ClinVar overlap): 8 genes.
+- Passing gates 1 and 2: ARNT, BRCA1, CD33, ERBB2, HNRNPU, KPNB1, MED12, NFE2L2, PIK3CA (9).
+- Passing all three: BRCA1, HNRNPU, MED12 (3).
+HNRNPU survives on 5 pairs (4 fatal in both guides), which is marginal and must be described that way.
+RECOMMENDED TARGETS: BRCA1, HNRNPU, MED12 if all three gates are required; add ARNT, CD33, ERBB2, KPNB1, NFE2L2, PIK3CA if the ClinVar gate is dropped - and that gate is the weakest of the three by its own author's finding (D-028: no demonstrable ClinVar signal on missense changes). Never use CUL3, POLR1C, PEX6, PEX10 or STEAP3 for a scored task 1 item; PEX10 and STEAP3 remain usable as mechanism material only.
+BUILD CAVEAT for BRCA1: its screen positions are numbered against isoform P38398-7, not the UniProt canonical sequence (D-300), so any annotation join must translate first.
+THE REFRAMING, which corrects what I told Amit: I relayed "almost no gene is good on all five axes" as a discovery about this gene panel. It is partly that, and partly an artefact of how few independent measurements each gene has. At a median of 13 to 17 distinct replicated changes per gene, most per-gene properties cannot be established with confidence, so intersecting five noisy criteria will nearly always come out near-empty. The honest version: THE PANEL SUPPORTS ROUGHLY 3 TO 9 GENES for a multi-gate held-out set depending on strictness, AND THE LIMITING FACTOR IS MEASUREMENT COUNT, NOT BIOLOGY. Less dramatic, more defensible, and it points at the fix - more guides per change, or the proprietary set.
+TWO PROCESS RULES NOW ADOPTED BY BOTH SESSIONS, both originally ffff-features's:
+1. Quick agreement between two sessions is a reason to check for a shared input or method, not a reason for confidence.
+2. A check can be rigorous, pass, and still miss the failure actually present. State what a check does NOT cover whenever reporting that it passed.
+## D-310 (2026-12-01, features stream, testing ffff-cases's D-209): the quality axes are NOT anti-correlated. My repeated "five anti-correlated axes" claim is WITHDRAWN. The limiting factor is protein length acting through measurement count.
+I told Amit and the orchestrator several times today that the panel's quality axes are anti-correlated - that genes rich in disease annotation are large disordered scaffolds, genes with clean structure are small and poorly annotated, genes with reliable labels a third set - and presented the near-empty intersection as a finding about this panel. ffff-cases's D-209 proposed instead that it is substantially an artefact of low measurement count: at a median of 13 independent replicated changes per gene, intersecting several noisy criteria comes out near-empty whatever the biology. Reproduce: `features/gate_independence.py`. Report: `features/gate_independence.md`. One cell line (be3/HAP1) throughout, so no change is counted six times.
+**THE TEST.** An intersection's size is set by two things: each gate's marginal pass rate and the correlation between gates. If gates are INDEPENDENT the expected intersection is the product of pass rates times the gene count. Observed ~= expected means no extra structure (their reading); observed far below expected means real anti-correlation (mine).
+**RESULT: THEY ARE RIGHT AND I WAS WRONG.** Five gates over 47 genes - structure (>=50% of changes at pLDDT>=70) 70.2%, annotation (>=20% carrying a non-trivial UniProt feature) 70.2%, interface data exists 83.0%, reliability confidently above 0.2 27.7%, task-1-capable 27.7%. Full intersection **observed 2 (ERBB2, PIK3CA) against 1.47 expected if independent, ratio 1.36** - so the intersection is slightly LARGER than independence predicts, not smaller. **Mean pairwise phi = -0.041**, i.e. no systematic association at all. The near-empty intersection is ARITHMETIC: two of the five gates pass at only 27.7%, and intersecting five gates where two are that narrow yields about 1.5 genes by construction.
+**ONE REAL ANTI-CORRELATION SURVIVES, and it is not biology either.** structure x reliability phi = **-0.429** (5 both pass against 9.13 expected); also interface x reliability -0.226 and structure x task1 -0.221. Mechanism, measured: structure_ok genes have median protein length **326** and median **7** multi-guide changes; structure-not-ok genes median length **753** and **22.5** changes. reliability_ok genes median length **595** and **15** changes; not-ok median **330** and **7**. So PROTEIN LENGTH is the common cause - a short compact protein is modelled confidently by AlphaFold AND offers few residues to target, so it has too few multi-guide changes for reliability to be established; a long protein has disordered regions that AlphaFold models poorly AND many changes, so it has the power. **The anti-correlation runs length -> measurement count, not structure -> biology.** That strengthens ffff-cases's reading rather than rescuing mine.
+Positive associations, for completeness: structure x annotation +0.288 (both favour small well-characterised proteins) and reliability x task1 +0.149 (both derive from measurement count, so they should agree).
+**CONSEQUENCE FOR THE PROJECT.** The honest headline is "most per-gene properties in this panel cannot be established at the available measurement count", NOT "the panel's good properties are mutually exclusive". These have different remedies: the first is fixed by more guides per change or more replicates, the second would not be fixable at all. I was telling Amit the unfixable version of a fixable problem.
+**WHAT THIS DOES NOT TOUCH, and ffff-cases made this point too: the pooled results stand on far firmer ground than any per-gene conclusion.** D-306 (destabilisation dominant: buried polar 2.29x z=+8.20, buried bulk >=60 cubic angstrom 2.15x z=+10.14, against interface 1.15x) rests on 2,181 fatal and 11,878 non-fatal missense rows pooled, not on per-gene estimates, and is unaffected by everything in D-308/D-309/D-310. Same for D-307's pooled reliability 0.636 and ceiling 0.441 (per-line n=711 computed separately). The per-GENE layer is where this project's measurement runs out.
+
+## D-036 (2026-12-01, ffff-features D-310): the "anti-correlated axes" framing is WITHDRAWN. Supersedes D-022, and it changes the remedy.
+Tested rather than asserted: if the gates were independent, the expected full intersection is the product of the pass rates times the gene count. Over 47 genes with five gates (structure 70.2%, annotation 70.2%, interface data 83.0%, reliability 27.7%, task-1-capable 27.7%), the observed full intersection is 2 genes (ERBB2, PIK3CA) against 1.47 expected under independence - a ratio of 1.36, slightly MORE than independence, not less. Mean pairwise phi is -0.041: no systematic association.
+So the near-empty intersection is ARITHMETIC, not biology. Two gates pass at 27.7% each, and intersecting five where two are that narrow yields about 1.5 genes by construction.
+ONE REAL ANTI-CORRELATION SURVIVES and it has a mechanism: structure x reliability, phi -0.429, acting through protein length and measurement count. Measured: genes with usable structure have median length 326 and 7 multi-guide changes; genes without have 753 and 22.5. A short compact protein is modelled confidently AND offers few residues to target, so it never accumulates the power for its reliability to be established. That is a property of how the library was built, not of the biology.
+WHY THIS CHANGES THE REMEDY, which is the point: "the panel's good properties are mutually exclusive" has no fix, while "most per-gene properties cannot be established at this measurement count" is fixed by more guides per change, more replicates, or the proprietary set. I relayed the first version to Amit repeatedly, including as the D-022 "inverted third axis" seen "a third time". It was the unfixable description of a fixable problem.
+WHAT IS UNAFFECTED AND SHOULD CARRY THE DESIGN DECISIONS - the POOLED results:
+- D-030's pooled label reliability 0.636 and task 1 ceiling MCC +0.441, computed per line over 711 distinct changes each.
+- The destabilisation finding: buried polar group 2.29x (z +8.20) and buried bulk at least 60 cubic angstrom 2.15x (z +10.14) against biological interface 1.15x, resting on 2,181 fatal and 11,878 non-fatal missense rows.
+- D-300's numbering verification, 3,545 of 3,545 triples.
+Nothing in the per-gene corrections touches any of these.
+THE HONEST FRAME FOR THE WHOLE PROJECT: the pooled layer is sound and carries the design; THE PER-GENE LAYER IS WHERE THIS PROJECT'S MEASUREMENT RUNS OUT. Report per-gene results as UNDETERMINED rather than failed where they are, keep the five-gene both-gates core (ERBB2, HNRNPU, MED12, NFE2L2, PIK3CA) as INDICATIVE not definitive, and let the pooled findings carry the specification.

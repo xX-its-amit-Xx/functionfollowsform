@@ -63,6 +63,27 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
    - D-307's **pooled** numbers are unaffected: per-line n is 711 distinct changes computed separately, so
      reliability 0.57–0.67 per line and the 0.441 ceiling stand.
 
+5. **The quality axes are NOT anti-correlated (D-310) — my repeated claim is withdrawn.** Full intersection
+   of five gates: observed 2 (ERBB2, PIK3CA) against **1.47 expected if independent**, ratio 1.36 — slightly
+   *more* than independence, not less. Mean pairwise φ = **−0.041**. The near-empty intersection is
+   arithmetic: two gates pass at only 27.7%. One real anti-correlation survives (structure × reliability
+   φ = −0.429) and it is **protein length acting through measurement count**: structure-ok genes have median
+   length 326 and 7 multi-guide changes, structure-not-ok 753 and 22.5. Short proteins are modelled well and
+   offer few residues to target. **The honest headline is "most per-gene properties cannot be established at
+   this measurement count", not "the panel's good properties are mutually exclusive"** — the first is fixable
+   with more guides per change, the second would not be.
+
+## What stands on the firmest ground
+
+The **pooled** results are unaffected by the per-gene problems in D-308/309/310, because they rest on
+thousands of rows rather than per-gene estimates:
+- **D-306**: destabilisation dominates — buried polar group 2.29× (z=+8.20), buried bulk ≥60 Å³ 2.15×
+  (z=+10.14), against biological interface 1.15×. On 2,181 fatal / 11,878 non-fatal missense rows.
+  Independently reproduced by ffff-cases from MaveDB abundance assays (~12:1).
+- **D-307**: pooled label reliability 0.636, task-1 ceiling MCC 0.441 (per-line n=711, computed separately).
+- **D-300**: the numbering verification, 3,545/3,545 exact.
+The **per-gene** layer is where this project's measurement runs out.
+
 ## Open, and what I would do next
 
 - **Interface column is DONE** (D-305), from PDBe's aggregation of experimentally observed contacts — 406 of

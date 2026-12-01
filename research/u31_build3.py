@@ -1,5 +1,5 @@
 """Build the ffff-proto3 box: the ffff-proto2 design with its three target proteins changed to
-CUL3, HNRNPU and POLR1C (decision D-031).
+HNRNPU, MED12 and NFE2L2 (decision D-031, as corrected mid-build; see research/u31-proto3.md section 2).
 
 Run from the repository root (the folder that holds `starter/`):
     cd starter && uv run --with pandas python -P ../research/u31_build3.py [CURATED_CSV]
@@ -9,12 +9,31 @@ Source: the curated table from data/curate_zenodo.py, passed as the first argume
 Zenodo dataset 4 "4_HannaClinVarGenes2021", CC BY 4.0 -- public data only.
 
 WHAT DIFFERS FROM u20_build2.py, and nothing else does:
-  1. TARGETS: CUL3, HNRNPU, POLR1C instead of HNRNPU, KPNB1, SF3B1. D-031 crossed five measured axes
+  1. TARGETS: HNRNPU, MED12, NFE2L2 instead of HNRNPU, KPNB1, SF3B1. D-031 crossed five measured axes
      (disease relevance, screen power, structural tractability, measured-mechanism availability, label
-     reliability) and these three are the only genes in the panel favourable on all five.
-  2. Hold-out sizes follow from how much data each gene has: CUL3 holds 50 measured changes and POLR1C 48,
-     against KPNB1's 82 and SF3B1's 120, so a 32-change hold-out would take two thirds of those proteins
-     and leave almost nothing measurable. 20 / 32 / 20 keeps the hold-out near 40% of each protein.
+     reliability) and first named CUL3, HNRNPU and POLR1C. The reliability axis was then RETRACTED: the two
+     sessions that measured it had keyed replicate pairs on (change, editor, cell line), so one change
+     measured by two guides contributed six pairs from the SAME two guide RNAs, inflating every count about
+     sixfold. On the distinct-amino-acid-change unit, measured again here, CUL3 has 5 replicate pairs with
+     1 carrying a fatal call and POLR1C has 7 with 1, so neither can support a binary task at all.
+     The three kept, with (distinct multi-guide changes / pairs carrying a fatal call / split-half r
+     [95% interval]) and the stop-gain-versus-control AUC that stands for essentiality in these lines:
+       HNRNPU  13 / 4 / +0.730 [+0.30, +0.91]   AUC 0.878   - MARGINAL on replicate count, say so
+       MED12   52 / 5 / +0.679 [+0.50, +0.80]   AUC 0.757   - best measured of the panel
+       NFE2L2  14 / 4 / +0.892 [+0.69, +0.97]   AUC 0.961   - most clearly essential of the panel
+     PIK3CA (15 / 5 / +0.772 [+0.43, +0.92], AUC 0.734) was the other candidate and was not taken: its
+     stop-gain guides never reach the fatal cut in any of the three lines (mean LFC -0.67, -0.34, -0.36),
+     so it is the weakest of the candidates on the requirement that the protein be essential somewhere.
+     BRCA1 was not taken either: 140 changes over 1,884 residues is one measured change every 13 residues,
+     so a held-out change usually has no measured neighbour inside the window, and its positions follow
+     isoform P38398-7 rather than the canonical sequence.
+  2. Hold-out sizes follow from what each gene supports, not from a fixed fraction.
+     HNRNPU 32 of 93, as in ffff-proto2. NFE2L2 20 of 51, because 51 is all it has.
+     MED12 60 of 310, which looks large and is forced: only 8.7% of MED12's missense changes reach the
+     fatal cut, so a 32-change hold-out carries 2 fatal missense cases and a 44-change one carries 3,
+     and a coefficient on 2 positives is noise. 60 buys 5, which is the most the gene supports, and still
+     leaves 250 of its changes measurable. Reliability and label balance are different axes and MED12
+     trades one for the other: it is the best-measured gene in the panel and the worst balanced.
   3. PREFER_GUIDES: within each block of ordered positions the sample now takes the change measured by the
      MOST guides instead of a random one. A change measured by two guides has a less noisy label, and
      D-030 measured that two guides on the same change disagree on the binary label 11.5% of the time.
@@ -44,8 +63,8 @@ OUT = os.path.join(HERE, "..", "starter", "sandboxes", "ffff-proto3", "private")
 SCREENS = ["HAP1", "MELJUSO", "OVCAR8"]
 EDITOR = "be3"
 
-# Targets (D-031): the only three genes in the panel favourable on all five measured axes.
-TARGETS = {"CUL3": 20, "HNRNPU": 32, "POLR1C": 20}
+# Targets: see the module docstring. Sizes are what each gene's own data supports.
+TARGETS = {"HNRNPU": 32, "MED12": 60, "NFE2L2": 20}
 SEED = 31
 PREFER_GUIDES = True     # within a block of ordered positions, take the best-measured change
 
@@ -180,9 +199,12 @@ with open(OUT + "HIDDEN.md", "w") as f:
         "the measured spread of the controls, so it carries a 5%% empirical false-positive rate.\n\n"
         "Target proteins and their held-out changes: " +
         ", ".join(f"{g} ({TARGETS[g]})" for g in TARGETS) + ".\n"
-        "They were chosen (decision D-031) as the only three genes in the panel favourable on all five\n"
-        "measured axes: essential in these cell lines, carrying ClinVar overlap, confidently modelled, and\n"
-        "well measured (split-half label reliability 0.946 / 0.929 / 0.808 against a panel figure of 0.617).\n"
+        "They were chosen on measurement quality rather than on biological interest: of the panel's 39\n"
+        "usable genes these are the ones that are both essential in these cell lines (stop-gain versus\n"
+        "control AUC 0.878 / 0.757 / 0.961) and reliably measured on the distinct-change unit (split-half\n"
+        "r 0.730 / 0.679 / 0.892 over 13 / 52 / 14 replicated changes). HNRNPU is MARGINAL on replicate\n"
+        "count and MED12 is poorly balanced (8.7% of its missense changes reach the cut); both are stated\n"
+        "in the specification rather than hidden.\n"
         "Within each block of ordered positions the sample took the change measured by the most guides.\n\n"
         "Every other change of those same proteins stays in the replay table and can be measured, which is\n"
         "the point of the design (D-013): an experiment on a neighbouring change can inform the answer.\n\n"

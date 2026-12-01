@@ -1,0 +1,120 @@
+{
+ "_meta": {
+  "question": "are the panel's quality axes anti-correlated (a finding about the panel), or does intersecting several narrow noisy gates just give a small answer by arithmetic (a finding about measurement count)?",
+  "logic": "if gates were independent, expected intersection = product of pass rates x number of genes. Observed ~= expected means no extra structure; observed << expected means real anti-correlation.",
+  "n_genes": 47,
+  "one_cell_line_used": "be3/HAP1, so a change is not counted six times",
+  "gate_definitions": {
+   "structure_ok": ">=50% of the gene's changes at pLDDT >=70",
+   "annotation_ok": ">=20% carry a NON-TRIVIAL UniProt feature (Chain/Region/etc excluded)",
+   "interface_data_ok": "PDBe lists >=1 biological partner",
+   "reliability_ok": "reliability interval confidently above 0.2 (D-309)",
+   "task1_ok": ">=5 fatal replicate pairs in some cell line (D-309)"
+  }
+ },
+ "marginals": {
+  "structure_ok": {
+   "n_pass": 33,
+   "rate": 0.7021
+  },
+  "annotation_ok": {
+   "n_pass": 33,
+   "rate": 0.7021
+  },
+  "interface_data_ok": {
+   "n_pass": 39,
+   "rate": 0.8298
+  },
+  "reliability_ok": {
+   "n_pass": 13,
+   "rate": 0.2766
+  },
+  "task1_ok": {
+   "n_pass": 13,
+   "rate": 0.2766
+  }
+ },
+ "full_intersection": {
+  "observed": 2,
+  "genes": [
+   "ERBB2",
+   "PIK3CA"
+  ],
+  "expected_if_independent": 1.47,
+  "ratio_observed_over_expected": 1.36
+ },
+ "pairwise_phi": {
+  "structure_ok x annotation_ok": {
+   "phi": 0.2879,
+   "both_pass": 26,
+   "expected_if_independent": 23.17,
+   "ratio": 1.122
+  },
+  "structure_ok x interface_data_ok": {
+   "phi": 0.0764,
+   "both_pass": 28,
+   "expected_if_independent": 27.38,
+   "ratio": 1.023
+  },
+  "structure_ok x reliability_ok": {
+   "phi": -0.4293,
+   "both_pass": 5,
+   "expected_if_independent": 9.13,
+   "ratio": 0.548
+  },
+  "structure_ok x task1_ok": {
+   "phi": -0.2213,
+   "both_pass": 7,
+   "expected_if_independent": 9.13,
+   "ratio": 0.767
+  },
+  "annotation_ok x interface_data_ok": {
+   "phi": -0.0474,
+   "both_pass": 27,
+   "expected_if_independent": 27.38,
+   "ratio": 0.986
+  },
+  "annotation_ok x reliability_ok": {
+   "phi": -0.0133,
+   "both_pass": 9,
+   "expected_if_independent": 9.13,
+   "ratio": 0.986
+  },
+  "annotation_ok x task1_ok": {
+   "phi": -0.0133,
+   "both_pass": 9,
+   "expected_if_independent": 9.13,
+   "ratio": 0.986
+  },
+  "interface_data_ok x reliability_ok": {
+   "phi": -0.2262,
+   "both_pass": 9,
+   "expected_if_independent": 10.79,
+   "ratio": 0.834
+  },
+  "interface_data_ok x task1_ok": {
+   "phi": 0.0269,
+   "both_pass": 11,
+   "expected_if_independent": 10.79,
+   "ratio": 1.02
+  },
+  "reliability_ok x task1_ok": {
+   "phi": 0.1493,
+   "both_pass": 5,
+   "expected_if_independent": 3.6,
+   "ratio": 1.391
+  }
+ },
+ "_summary": {
+  "pairs_negatively_associated_phi_lt_minus_0.1": [
+   "structure_ok x reliability_ok",
+   "structure_ok x task1_ok",
+   "interface_data_ok x reliability_ok"
+  ],
+  "pairs_positively_associated_phi_gt_plus_0.1": [
+   "structure_ok x annotation_ok",
+   "reliability_ok x task1_ok"
+  ],
+  "mean_pairwise_phi": -0.041
+ }
+}
