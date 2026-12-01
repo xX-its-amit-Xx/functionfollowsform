@@ -1,0 +1,44 @@
+{
+ "source_id": "urn_mavedb_00000057-c-1",
+ "gene": "HRAS",
+ "readout_types": [
+  "activity"
+ ],
+ "title": "Regulated-Ras",
+ "authors": [
+  "Bandaru, Pradeep",
+  "Shah, Neel H",
+  "Bhattacharyya, Moitrayee",
+  "Barton, John P",
+  "Kondo, Yasushi",
+  "Cofsky, Joshua C",
+  "Gee, Christine L",
+  "Chakraborty, Arup K",
+  "Kortemme, Tanja",
+  "Ranganathan, Rama",
+  "Kuriyan, John"
+ ],
+ "year": 2017,
+ "doi_or_accession": "10.7554/eLife.27810",
+ "url": "https://mavedb.org/score-sets/urn:mavedb:00000057-c-1",
+ "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000057-c-1/scores",
+ "licence": "CC0",
+ "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
+ "n_rows": null,
+ "n_changes": null,
+ "cell_line": "",
+ "assay_description": "bacterial two-hybrid in Escherichia coli; GTP-loaded HRAS binding to the C-RAF (RAF1) RAS-binding domain drives an antibiotic-resistance gene. Context: both GAP and GEF present (closest to the regulated cycle)",
+ "readout_evidence": {
+  "field": "scoreSet.shortDescription",
+  "quote": "In the presence of a GAP and a GEF, selection result on the mutated H-Ras."
+ },
+ "direction": "lower_is_worse",
+ "calibrated": false,
+ "agent_findable_in_one_query": null,
+ "caveats": "The signal needs BOTH nucleotide loading and RAF1 binding, so it reports effector-competent activity rather than a pure interface; it is not separable into abundance and binding. ProteinGym files it as coarse_selection_type=Activity, selection_assay 'C-Raf binding and GEF'. Residues 2-166 in three sub-libraries.",
+ "why_priority": "HRAS activity, and HRAS has nothing in our box at all. GAP and GEF both present is the arm closest to the regulated switching cycle. 3,300 rows over residues 2-166, and HRAS is KRAS's paralogue, so the same residues can be compared across two genes - a generalisation test tasks 1 and 2 can use.",
+ "expected_bytes": 216796,
+ "unauth_get": true,
+ "retrieved": "2026-12-01",
+ "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+}

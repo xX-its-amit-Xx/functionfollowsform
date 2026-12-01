@@ -1,0 +1,40 @@
+{
+ "source_id": "urn_mavedb_00000003-a-2",
+ "gene": "BRCA1",
+ "readout_types": [
+  "activity"
+ ],
+ "title": "Enrich2 amino acid variant scores for BRCA1 E3",
+ "authors": [
+  "Rubin, Alan F",
+  "Gelman, Hannah",
+  "Lucas, Nathan",
+  "Bajjalieh, Sandra M",
+  "Papenfuss, Anthony T",
+  "Speed, Terence P",
+  "Fowler, Douglas M"
+ ],
+ "year": 2017,
+ "doi_or_accession": "10.1186/s13059-017-1272-5",
+ "url": "https://mavedb.org/score-sets/urn:mavedb:00000003-a-2",
+ "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000003-a-2/scores",
+ "licence": "CC0",
+ "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
+ "n_rows": null,
+ "n_changes": null,
+ "cell_line": "",
+ "assay_description": "phage-display autoubiquitination assay of the BRCA1 RING domain (E3 ubiquitin ligase activity)",
+ "readout_evidence": {
+  "field": "experiment.abstractText",
+  "quote": "This entry describes the phage autoubiquitination assay, which tested the E3 ubiquitin ligase activity of BRCA1 variants."
+ },
+ "direction": "lower_is_worse",
+ "calibrated": false,
+ "agent_findable_in_one_query": null,
+ "caveats": "RING domain only (residues ~2-103). Amino acid-level scores.",
+ "why_priority": "The activity half of the same BRCA1 RING study: E3 ubiquitin ligase autoubiquitination. Buying it with 00000003-b-2 gives a real two-step chain (does it still dimerise / does it still work) on one gene from one paper, which is the cleanest test of whether the box's stepwise pricing changes behaviour.",
+ "expected_bytes": 3193620,
+ "unauth_get": true,
+ "retrieved": "2026-12-01",
+ "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+}

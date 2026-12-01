@@ -83,5 +83,13 @@
  "caveats": "(a) Y20H is recessive and hypomorphic: both copies must be changed, and it weakens rather than abolishes the receptor. Our screen's base edits are made in one go in a cell line, so dosage is not comparable. (b) The STEAP3 rescue is the paper's own 'suggest': partial, measured in fibroblasts not erythroblasts, mouse Steap3 against human TfR1. (c) The 13-fold surface increase mixes two causes (failed internalisation plus iron-regulatory-protein-driven messenger RNA stabilisation) and the paper does not separate their contributions. (d) The AP-2 pocket chemistry in step 2 and step 3 is my explanation of standard motif biology; this paper cites rather than measures it, and we did not open refs 4, 6 or 15. (e) The claim 'absent from multiple variant databases and 731 genotyped controls' is from 2016; we did not re-check current gnomAD, and a 2016 absence is not a present-day absence. (f) All screen numbers in this entry are my own computation, not the paper's.",
  "next_experiment": "ANSWERED (ffff-features, features/priority_windows.md, D-302), and the answer is stronger than the question. UniProt does annotate TFRC 20-23 as 'Motif: Endocytosis signal'. A physics-only baseline (D-014) cannot compete here for a reason worth generalising: the cytoplasmic tail is DISORDERED, with AlphaFold pLDDT of only 30-36 across the motif, so the relative solvent accessibility of 0.69-0.79 is arithmetic performed on a guess, not a measurement. Structure prediction is blind exactly where short linear motifs live, because a short linear motif has to be in a flexible stretch for an adaptor to reach it - so the annotation carries 100% of the signal at this site. That makes T21I and R22Q/R22W the cleanest DISCRIMINATING item found so far for the box: annotation-aware reasoning succeeds, structure-based reasoning has no usable input at all. STEAP3: Y288 (unscreened) is exposed at 0.579, while the screened 285 and 286 are buried core (0.012, 0.076) at high confidence (pLDDT 88-96), and K287 carries a UniProt Mutagenesis annotation 'Loss of ferric-chelate reductase activity'. ClinVar: TFRC has 0 pathogenic/likely-pathogenic changes overlapping our screen at all (disease/overlap_by_gene.csv), so ClinVar adds nothing here and this case rests on the paper plus the screen.",
  "logged_by": "ffff-cases",
- "date": "2026-12-01"
+ "date": "2026-12-01",
+ "corroboration": [
+  {
+   "source": "DisMech mechanism-linked variants (curated table, 2026-12-01)",
+   "what_it_says": "Lists TFRC Y20H and R22W together under the linked mechanism 'TFRC Internalization Motif Variant', reached independently of the primary literature this case was built from.",
+   "read": "FULL (the supplied table itself)",
+   "note": "Independent agreement on the mechanism class, not on any measurement. DisMech is AI-drafted with human review and its own tier is SECONDHAND (D-027), so this strengthens confidence in the class label and adds no measured evidence."
+  }
+ ]
 }

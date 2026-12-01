@@ -1,0 +1,40 @@
+{
+ "source_id": "urn_mavedb_00000003-b-2",
+ "gene": "BRCA1",
+ "readout_types": [
+  "binding:BARD1"
+ ],
+ "title": "Enrich2 amino acid variant scores for BRCA1 Y2H",
+ "authors": [
+  "Rubin, Alan F",
+  "Gelman, Hannah",
+  "Lucas, Nathan",
+  "Bajjalieh, Sandra M",
+  "Papenfuss, Anthony T",
+  "Speed, Terence P",
+  "Fowler, Douglas M"
+ ],
+ "year": 2017,
+ "doi_or_accession": "10.1186/s13059-017-1272-5",
+ "url": "https://mavedb.org/score-sets/urn:mavedb:00000003-b-2",
+ "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000003-b-2/scores",
+ "licence": "CC0",
+ "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
+ "n_rows": null,
+ "n_changes": null,
+ "cell_line": "",
+ "assay_description": "yeast two-hybrid for BRCA1-BARD1 heterodimer formation",
+ "readout_evidence": {
+  "field": "experiment.abstractText",
+  "quote": "This entry contains scores from the yeast two-hybrid assay, which tested the BRCA1-BARD1 heterodimer formation in BRCA1 variants."
+ },
+ "direction": "lower_is_worse",
+ "calibrated": false,
+ "agent_findable_in_one_query": null,
+ "caveats": "RING domain only. Amino acid-level scores.",
+ "why_priority": "A named-partner binding assay for a second gene. Binding to a named partner currently exists only for KRAS; BARD1 is BRCA1's obligate RING partner, so this makes 'which contact is lost' answerable for BRCA1, where we hold only viability and HDR activity. Amino-acid level, 12,316 rows.",
+ "expected_bytes": 3892816,
+ "unauth_get": true,
+ "retrieved": "2026-12-01",
+ "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+}

@@ -1,0 +1,52 @@
+{
+ "source_id": "urn_mavedb_00001309-a-1",
+ "gene": "ERBB2",
+ "readout_types": [
+  "abundance"
+ ],
+ "title": "ERBB2 abundance \u2014 baseline",
+ "authors": [
+  "Jessica J. Simon",
+  "Sriram Pendyala",
+  "A. Felicia Adebanjo",
+  "Daniel L. Holmes",
+  "Madeline Walsh",
+  "Allyssa J. Vandi",
+  "Ziyu R. Wang",
+  "Melinda K. Wheelock",
+  "Jordan L. Opsahl",
+  "Aman Shihora",
+  "Abbye E. McEwen",
+  "Nahum T. Smith",
+  "Siobhan O\u2019Brien",
+  "Melissa Hopkins",
+  "Alan F. Rubin",
+  "Alice H. Berger",
+  "Lea M. Starita",
+  "Dustin J. Maly",
+  "Douglas M. Fowler"
+ ],
+ "year": 2026,
+ "doi_or_accession": "10.64898/2026.10.04.756099",
+ "url": "https://mavedb.org/score-sets/urn:mavedb:00001309-a-1",
+ "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001309-a-1/scores",
+ "licence": "CC0",
+ "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
+ "n_rows": null,
+ "n_changes": null,
+ "cell_line": "",
+ "assay_description": "LABEL-seq in human cells: protein abundance read as the ratio of circular-RNA barcode enrichment by a tdMCP-tagged variant to a stably expressed tdMCP-tagged competitor protein; condition: baseline",
+ "readout_evidence": {
+  "field": "experiment.abstractText",
+  "quote": "a barcode-sequencing assay that converts protein abundance into a sequencing-based readout in human cells"
+ },
+ "direction": "lower_is_worse",
+ "calibrated": false,
+ "agent_findable_in_one_query": null,
+ "caveats": "The record says 'in human cells' and never names the line, so cell_line is left empty rather than guessed. 3 biological replicates (2 for the interaction assay); every library carries spiked BRAF standard-curve variants, and empty_vector_std appears as BRAF:p.Met1_His766del - drop those control rows. This is the raw WT-relative version; the paired -0-* set is the standardized rescaling of the same data.",
+ "why_priority": "ERBB2 abundance is the missing first step of the chain. We hold ERBB2 activity (00001309-b-1) but not its abundance, so no ERBB2 variant can currently be called destabilised versus functionally broken - the whole point of D-044 step 1->2. Same assay, same cells, 10,699 variants, pairs row-for-row with what we already have.",
+ "expected_bytes": 1661134,
+ "unauth_get": true,
+ "retrieved": "2026-12-01",
+ "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+}

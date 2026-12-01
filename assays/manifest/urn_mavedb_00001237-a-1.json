@@ -1,0 +1,32 @@
+{
+ "source_id": "urn_mavedb_00001237-a-1",
+ "gene": "BRCA1",
+ "readout_types": [
+  "localisation"
+ ],
+ "title": "VarChAMP_Imaging_Localization_May_2025",
+ "authors": "not stated in the MaveDB record",
+ "year": null,
+ "doi_or_accession": "urn:mavedb:00001237-a-1",
+ "url": "https://mavedb.org/score-sets/urn:mavedb:00001237-a-1",
+ "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001237-a-1/scores",
+ "licence": "CC0",
+ "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
+ "n_rows": null,
+ "n_changes": null,
+ "cell_line": "U2OS",
+ "assay_description": "mNeonGreen-tagged variant expressed from a lentiviral construct in U2OS cells, imaged by fluorescence microscopy, CellProfiler morphological profiles of the protein channel",
+ "readout_evidence": {
+  "field": "experiment.abstractText",
+  "quote": "This study measured protein subcellular localization and abundance, and cell morphological changes using fluorescence microscopy."
+ },
+ "direction": "higher_is_worse",
+ "calibrated": false,
+ "agent_findable_in_one_query": null,
+ "caveats": "THE ONLY localisation readout in MaveDB for any of the 47 genes. The record declares 28 target genes including KRAS and NF2, but the scores file (430 rows, read by header-only probe on 2026-12-01) contains rows for 24 genes and NONE for KRAS or NF2; of our 47 only BRCA1 is present, with 42 rows. hgvs_pro is 'NA' on every row and variants are given as gene-prefixed nucleotide HGVS (e.g. BRCA1:n.346G>A), so the amino-acid change must come from the mapped variants endpoint or from translating against the stated transcript - an unverified join otherwise. The score column is a mislocalisation distance with a boolean Mislocalization_hit, so higher means more abnormal.",
+ "why_priority": "The only localisation readout that exists for any of the 47 genes, and localisation is a readout type the box has zero of. Buy it with eyes open: only BRCA1 is actually present in the file (42 rows), KRAS and NF2 are declared targets with no rows, and the amino-acid change has to be recovered from nucleotide HGVS.",
+ "expected_bytes": 33217,
+ "unauth_get": true,
+ "retrieved": "2026-12-01",
+ "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+}

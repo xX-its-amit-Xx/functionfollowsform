@@ -1,0 +1,37 @@
+{
+ "source_id": "urn_mavedb_00000852-a-1",
+ "gene": "HNRNPU",
+ "readout_types": [
+  "abundance"
+ ],
+ "title": "HNRNPU SAP domain domainome 1.0",
+ "authors": [
+  "Beltran, T.",
+  "Jiang, X.",
+  "Shen, Y.",
+  "Lehner, B."
+ ],
+ "year": 2024,
+ "doi_or_accession": "10.1101/2024.04.26.591310",
+ "url": "https://mavedb.org/score-sets/urn:mavedb:00000852-a-1",
+ "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000852-a-1/scores",
+ "licence": "CC0",
+ "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
+ "n_rows": null,
+ "n_changes": null,
+ "cell_line": "",
+ "assay_description": "aPCA: domain fused to a DHFR fragment in Saccharomyces cerevisiae; unstable domains are degraded and the yeast grows slower (HNRNPU SAP domain)",
+ "readout_evidence": {
+  "field": "experiment.abstractText",
+  "quote": "This study measured the stability of the SAP domain in HNRNPU using a DHFR protein-fragment complementation assay that couples the cellular abundance of the target protein expressed in yeast to yeast growth."
+ },
+ "direction": "lower_is_worse",
+ "calibrated": false,
+ "agent_findable_in_one_query": null,
+ "caveats": "Isolated domain in yeast, not the full-length protein in human cells: a change outside the domain cannot be measured and a destabilising change may behave differently in context. Study identifier Q00839_PF02037_6 is built on UniProt Q00839 (canonical); our screen numbers HNRNPU against Q00839-2, so the offset MUST be checked before joining.",
+ "why_priority": "HNRNPU has no functional data in our box. The SAP domain abundance set is small (821 rows) and domain-only, but it is the only measurement that exists. Numbering must be checked: the study is built on canonical Q00839 and our screen numbers HNRNPU against Q00839-2.",
+ "expected_bytes": 82877,
+ "unauth_get": true,
+ "retrieved": "2026-12-01",
+ "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+}

@@ -16,8 +16,15 @@ stands alone and can be run alone, and this file says what each one is for and w
 
 - **Box to scorer.** A box run writes a reasoning record (the notebook and every experiment with the
   rationale given before the result was seen) and a submission. `sandbox_eval/` scores stages 1 to 3
-  from those. They are not wired together yet: the box's `evaluate()` produces its own numbers, and
-  `sandbox_eval/` is a second, richer scorer that can be pointed at the same run.
+  from those. The box's `evaluate()` produces its own numbers, and `sandbox_eval/` is a second, richer
+  scorer that can be pointed at the same run. **One wire now exists**, built by u33: the sandbox
+  `starter/sandboxes/ffff-proto4` asks for the mechanism stage as a structured answer, and
+  `harness/judge_run.py` takes a results folder from `harness/run_agent.py`, imports
+  `sandbox_eval/evaluation/mechanism_judge.py` as it is, calls the model it deliberately leaves out, and
+  writes `judge.json` beside the run. The reasoning score is never merged into a molecular number, and an
+  LLM judge still cannot run inside `evaluate()`: it is deterministic code and a judged result stays
+  `pending` in this version of BroadBox. What was adapted, and why, is `research/u33-task3-wired.md`
+  section 8. The other stages are still not wired.
 - **Scorer to the task-3 problem.** This workstream concluded that guide depletion carries no
   information about which death route a cell took, so our oracle cannot grade a mechanism
   (`DECISIONS.md` D-018). `sandbox_eval/evaluation/mechanism_judge.py` answers that from the other

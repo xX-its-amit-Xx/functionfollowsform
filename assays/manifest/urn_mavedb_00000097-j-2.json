@@ -1,0 +1,43 @@
+{
+ "source_id": "urn_mavedb_00000097-j-2",
+ "gene": "BRCA1",
+ "readout_types": [
+  "viability"
+ ],
+ "title": "BRCA1 SGE Exon 15 Replicate 2",
+ "authors": [
+  "Findlay, Gregory M",
+  "Daza, Riza M",
+  "Martin, Beth",
+  "Zhang, Melissa D",
+  "Leith, Anh P",
+  "Gasperini, Molly",
+  "Janizek, Joseph D",
+  "Huang, Xingfan",
+  "Starita, Lea M",
+  "Shendure, Jay"
+ ],
+ "year": 2018,
+ "doi_or_accession": "10.1038/s41586-018-0461-z",
+ "url": "https://mavedb.org/score-sets/urn:mavedb:00000097-j-2",
+ "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000097-j-2/scores",
+ "licence": "CC0",
+ "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
+ "n_rows": null,
+ "n_changes": null,
+ "cell_line": "HAP1",
+ "assay_description": "saturation genome editing (SGE) at the endogenous locus in LIG4-knockout HAP1 cells; day 5 vs day 11 survival",
+ "readout_evidence": {
+  "field": "experiment.methodText",
+  "quote": "A cell survival assay was used to measure BRCA1 essentiality. LIG4-KO HAP1 cells were transfected with a Cas9/gRNA construct was transfected and a library of plasmids containing all SNVs across the target sequence."
+ },
+ "direction": "lower_is_worse",
+ "calibrated": false,
+ "agent_findable_in_one_query": null,
+ "caveats": "Nucleotide-level library: only the amino-acid changes reachable by one nucleotide substitution are present (149 of 380 ref->alt pairs, per our u22 unit). Positions follow NM_007294.3 / BRCA1 canonical, NOT the P38398-7 isoform our screen numbers BRCA1 against. This is one exon in one replicate, not the combined set: useful precisely because it makes replicate-to-replicate spread purchasable.",
+ "why_priority": "BRCA1 SGE exon 15, replicate 2, the pair to 00000097-i-2. The two together are the cheapest honest measurement of replicate spread in a saturation assay in HAP1, and the same 26 per-exon sets exist for 13 exons if the pattern works.",
+ "expected_bytes": 40041,
+ "unauth_get": true,
+ "retrieved": "2026-12-01",
+ "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+}

@@ -1,0 +1,40 @@
+{
+ "source_id": "urn_mavedb_00000002-a-2",
+ "gene": "YAP1",
+ "readout_types": [
+  "other:peptide_binding"
+ ],
+ "title": "Enrich2 amino acid variant scores for YAP65 WW domain",
+ "authors": [
+  "Rubin, Alan F",
+  "Gelman, Hannah",
+  "Lucas, Nathan",
+  "Bajjalieh, Sandra M",
+  "Papenfuss, Anthony T",
+  "Speed, Terence P",
+  "Fowler, Douglas M"
+ ],
+ "year": 2017,
+ "doi_or_accession": "10.1186/s13059-017-1272-5",
+ "url": "https://mavedb.org/score-sets/urn:mavedb:00000002-a-2",
+ "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000002-a-2/scores",
+ "licence": "CC0",
+ "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
+ "n_rows": null,
+ "n_changes": null,
+ "cell_line": "",
+ "assay_description": "T7 phage display of the YAP1 (YAP65) WW domain selected on a biotinylated GTPPPPYTVG peptide",
+ "readout_evidence": {
+  "field": "experiment.abstractText",
+  "quote": "quantified binding affinity between the human YAP65 (YAP1) WW domain and a peptide binding partner using phage display"
+ },
+ "direction": "lower_is_worse",
+ "calibrated": false,
+ "agent_findable_in_one_query": null,
+ "caveats": "Partner is a synthetic PPxY peptide (GTPPPPYTVG), not a named gene product, so this cannot be written as binding:<GENE>; recorded as other:peptide_binding. Scores are at the amino acid level; the library is doped (0.7% per base) so most rows are multi-mutants.",
+ "why_priority": "YAP1 has no functional data in our box, and this is a binding-class readout rather than another abundance one. Amino-acid level, 30,487 rows, though the doped library means most rows are multi-mutants and the partner is a peptide rather than a named gene.",
+ "expected_bytes": 6154418,
+ "unauth_get": true,
+ "retrieved": "2026-12-01",
+ "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+}

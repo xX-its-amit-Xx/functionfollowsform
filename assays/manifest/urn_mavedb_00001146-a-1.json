@@ -1,0 +1,37 @@
+{
+ "source_id": "urn_mavedb_00001146-a-1",
+ "gene": "YAP1",
+ "readout_types": [
+  "abundance"
+ ],
+ "title": "YAP1 WW domain domainome 1.0",
+ "authors": [
+  "Beltran, T.",
+  "Jiang, X.",
+  "Shen, Y.",
+  "Lehner, B."
+ ],
+ "year": 2024,
+ "doi_or_accession": "10.1101/2024.04.26.591310",
+ "url": "https://mavedb.org/score-sets/urn:mavedb:00001146-a-1",
+ "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001146-a-1/scores",
+ "licence": "CC0",
+ "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
+ "n_rows": null,
+ "n_changes": null,
+ "cell_line": "",
+ "assay_description": "aPCA: domain fused to a DHFR fragment in Saccharomyces cerevisiae; unstable domains are degraded and the yeast grows slower (YAP1 WW domain)",
+ "readout_evidence": {
+  "field": "experiment.abstractText",
+  "quote": "This study measured the stability of the WW domain in YAP1 using a DHFR protein-fragment complementation assay that couples the cellular abundance of the target protein expressed in yeast to yeast growth."
+ },
+ "direction": "lower_is_worse",
+ "calibrated": false,
+ "agent_findable_in_one_query": null,
+ "caveats": "Isolated domain in yeast, not the full-length protein in human cells: a change outside the domain cannot be measured and a destabilising change may behave differently in context. Study identifier P46937_PF00397_226: the three YAP1 entries are three different WW-domain boundary definitions, not three replicates, so their position offsets differ from each other.",
+ "why_priority": "The other YAP1 readout: WW-domain stability, 941 rows. Buying it with 00000002-a-2 gives YAP1 an abundance-plus-binding pair, the same shape as KRAS and ERBB2, on a gene we currently know nothing about.",
+ "expected_bytes": 98397,
+ "unauth_get": true,
+ "retrieved": "2026-12-01",
+ "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+}
