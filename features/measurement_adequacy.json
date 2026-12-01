@@ -1,0 +1,915 @@
+{
+ "_meta": {
+  "deliverable": "a measurement-adequacy map, not a gene list",
+  "why": "every gene exclusion either stream proposed was withdrawn; the exercise was never 'finding the good genes' but 'discovering which genes we have enough measurements for'",
+  "unit": "one DISTINCT REPLICATED CHANGE (>=2 distinct guides within one editor, cell line, screen and library), counted once, scored fatal if fatal in AT LEAST ONE cell line",
+  "units_rejected": {
+   "best_sampled_line": "a gene essential in one line is tolerated in another (D-016); worse, it can INVENT a categorical zero - CUL3's best-sampled line has 0 fatal while its HA1E line has 2",
+   "all_lines_pooled": "treats one change measured in 6 lines as 6 independent trials, inflating n sixfold (D-309's error in a new place)"
+  },
+  "scope_used_for_labels": "MISSENSE ONLY (D-304: the all-changes baseline is largely a stop-gain detector; task 1 is scored on missense separately)",
+  "all_changes_scope": {
+   "n_changes": 713,
+   "n_fatal": 206,
+   "p": 0.2889,
+   "n_needed": 9
+  },
+  "missense_scope": {
+   "n_changes": 622,
+   "n_fatal": 155,
+   "p": 0.2492,
+   "n_needed": 11
+  },
+  "scope_dissolved_the_borderline_case": "PEX10 P(zero) = 0.0441-0.0509 under all-changes (a knife-edge) but 0.0758 under missense - comfortably undetermined. Including stop-gains raises p (0.2889 vs 0.2492) and so lowers the n a zero needs.",
+  "panel_replicated_changes": 622,
+  "panel_fatal_somewhere": 155,
+  "panel_probability_a_replicated_change_is_fatal_somewhere": 0.2492,
+  "changes_needed_for_a_zero_to_be_informative": 11,
+  "alpha": 0.05,
+  "labels": {
+   "shown capable": "a fatal signal was observed",
+   "not yet measured enough to say": "none observed, and none would have been expected either"
+  },
+  "no_gene_is_labelled_unable": true,
+  "seed": 20261201
+ },
+ "per_gene": {
+  "ARNT": {
+   "gene": "ARNT",
+   "protein_length": 789,
+   "replicated_changes_missense": 20,
+   "fatal_in_at_least_one_line_missense": 4,
+   "replicated_changes_all": 23,
+   "fatal_in_at_least_one_line_all": 6,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.7613,
+   "reliability_ci95": [
+    0.5087,
+    0.8932
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "BAK1": {
+   "gene": "BAK1",
+   "protein_length": 211,
+   "replicated_changes_missense": 2,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 2,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": 0.5637,
+   "task1_capability": "not yet measured enough to say",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": null,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "BAX": {
+   "gene": "BAX",
+   "protein_length": 192,
+   "replicated_changes_missense": 6,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 9,
+   "fatal_in_at_least_one_line_all": 1,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.5543,
+   "reliability_ci95": [
+    -0.1739,
+    0.8906
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "BCL2L1": {
+   "gene": "BCL2L1",
+   "protein_length": 233,
+   "replicated_changes_missense": 5,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 7,
+   "fatal_in_at_least_one_line_all": 3,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": 0.6255,
+   "reliability_ci95": [
+    -0.2412,
+    0.9371
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "BCL2L2": {
+   "gene": "BCL2L2",
+   "protein_length": 193,
+   "replicated_changes_missense": 7,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 7,
+   "fatal_in_at_least_one_line_all": 1,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": 0.9605,
+   "reliability_ci95": [
+    0.75,
+    0.9943
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "BRCA1": {
+   "gene": "BRCA1",
+   "protein_length": 1884,
+   "replicated_changes_missense": 22,
+   "fatal_in_at_least_one_line_missense": 12,
+   "replicated_changes_all": 27,
+   "fatal_in_at_least_one_line_all": 15,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.3353,
+   "reliability_ci95": [
+    -0.0513,
+    0.6345
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "BRCA2": {
+   "gene": "BRCA2",
+   "protein_length": 3418,
+   "replicated_changes_missense": 19,
+   "fatal_in_at_least_one_line_missense": 14,
+   "replicated_changes_all": 23,
+   "fatal_in_at_least_one_line_all": 18,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.4728,
+   "reliability_ci95": [
+    0.0753,
+    0.7407
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "CD33": {
+   "gene": "CD33",
+   "protein_length": 364,
+   "replicated_changes_missense": 10,
+   "fatal_in_at_least_one_line_missense": 3,
+   "replicated_changes_all": 13,
+   "fatal_in_at_least_one_line_all": 5,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.7864,
+   "reliability_ci95": [
+    0.4154,
+    0.9331
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "CD81": {
+   "gene": "CD81",
+   "protein_length": 236,
+   "replicated_changes_missense": 5,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 5,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": 0.2386,
+   "task1_capability": "not yet measured enough to say",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": -0.0042,
+   "reliability_ci95": [
+    -0.8832,
+    0.8813
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "CUL3": {
+   "gene": "CUL3",
+   "protein_length": 768,
+   "replicated_changes_missense": 4,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 5,
+   "fatal_in_at_least_one_line_all": 1,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": 0.9135,
+   "reliability_ci95": [
+    0.1607,
+    0.9944
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "EEF2": {
+   "gene": "EEF2",
+   "protein_length": 858,
+   "replicated_changes_missense": 27,
+   "fatal_in_at_least_one_line_missense": 14,
+   "replicated_changes_all": 30,
+   "fatal_in_at_least_one_line_all": 16,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.4799,
+   "reliability_ci95": [
+    0.1447,
+    0.7163
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "ELOF1": {
+   "gene": "ELOF1",
+   "protein_length": 83,
+   "replicated_changes_missense": 3,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 3,
+   "fatal_in_at_least_one_line_all": 1,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": 0.701,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "ERBB2": {
+   "gene": "ERBB2",
+   "protein_length": 1255,
+   "replicated_changes_missense": 51,
+   "fatal_in_at_least_one_line_missense": 9,
+   "replicated_changes_all": 58,
+   "fatal_in_at_least_one_line_all": 11,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.5701,
+   "reliability_ci95": [
+    0.3657,
+    0.7221
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "FAS": {
+   "gene": "FAS",
+   "protein_length": 335,
+   "replicated_changes_missense": 4,
+   "fatal_in_at_least_one_line_missense": 2,
+   "replicated_changes_all": 4,
+   "fatal_in_at_least_one_line_all": 2,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": 0.993,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "FBXO42": {
+   "gene": "FBXO42",
+   "protein_length": 717,
+   "replicated_changes_missense": 21,
+   "fatal_in_at_least_one_line_missense": 5,
+   "replicated_changes_all": 22,
+   "fatal_in_at_least_one_line_all": 6,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.3031,
+   "reliability_ci95": [
+    -0.1358,
+    0.6426
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "FOXA2": {
+   "gene": "FOXA2",
+   "protein_length": 457,
+   "replicated_changes_missense": 19,
+   "fatal_in_at_least_one_line_missense": 2,
+   "replicated_changes_all": 22,
+   "fatal_in_at_least_one_line_all": 2,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.584,
+   "reliability_ci95": [
+    0.2154,
+    0.8069
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "HNRNPU": {
+   "gene": "HNRNPU",
+   "protein_length": 806,
+   "replicated_changes_missense": 9,
+   "fatal_in_at_least_one_line_missense": 2,
+   "replicated_changes_all": 13,
+   "fatal_in_at_least_one_line_all": 6,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.7582,
+   "reliability_ci95": [
+    0.3559,
+    0.9234
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "HPRT1": {
+   "gene": "HPRT1",
+   "protein_length": 218,
+   "replicated_changes_missense": 1,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 1,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": 0.7508,
+   "task1_capability": "not yet measured enough to say",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": null,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "HRAS": {
+   "gene": "HRAS",
+   "protein_length": 189,
+   "replicated_changes_missense": 2,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 3,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": 0.5637,
+   "task1_capability": "not yet measured enough to say",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": 0.2741,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "ICAM1": {
+   "gene": "ICAM1",
+   "protein_length": 532,
+   "replicated_changes_missense": 23,
+   "fatal_in_at_least_one_line_missense": 4,
+   "replicated_changes_all": 28,
+   "fatal_in_at_least_one_line_all": 5,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.4411,
+   "reliability_ci95": [
+    0.0815,
+    0.6992
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "KPNB1": {
+   "gene": "KPNB1",
+   "protein_length": 876,
+   "replicated_changes_missense": 11,
+   "fatal_in_at_least_one_line_missense": 7,
+   "replicated_changes_all": 14,
+   "fatal_in_at_least_one_line_all": 9,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.655,
+   "reliability_ci95": [
+    0.1907,
+    0.8798
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "KRAS": {
+   "gene": "KRAS",
+   "protein_length": 189,
+   "replicated_changes_missense": 0,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 0,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "NEVER MEASURED - no replicated MISSENSE change exists in this screen (a gene may still carry a replicated stop-gain, as PMAIP1 does: Q11Ter)",
+   "reliability_verdict": "not rated",
+   "reliability_point_estimate": null,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "MCL1": {
+   "gene": "MCL1",
+   "protein_length": 350,
+   "replicated_changes_missense": 15,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 15,
+   "fatal_in_at_least_one_line_all": 1,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.7204,
+   "reliability_ci95": [
+    0.3299,
+    0.9004
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "MED12": {
+   "gene": "MED12",
+   "protein_length": 2177,
+   "replicated_changes_missense": 44,
+   "fatal_in_at_least_one_line_missense": 8,
+   "replicated_changes_all": 52,
+   "fatal_in_at_least_one_line_all": 14,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.5709,
+   "reliability_ci95": [
+    0.353,
+    0.7301
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "NF1": {
+   "gene": "NF1",
+   "protein_length": 2818,
+   "replicated_changes_missense": 24,
+   "fatal_in_at_least_one_line_missense": 8,
+   "replicated_changes_all": 26,
+   "fatal_in_at_least_one_line_all": 10,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.4077,
+   "reliability_ci95": [
+    0.0242,
+    0.6866
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "NF2": {
+   "gene": "NF2",
+   "protein_length": 595,
+   "replicated_changes_missense": 7,
+   "fatal_in_at_least_one_line_missense": 2,
+   "replicated_changes_all": 10,
+   "fatal_in_at_least_one_line_all": 2,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.8317,
+   "reliability_ci95": [
+    0.4242,
+    0.9591
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "NFE2L2": {
+   "gene": "NFE2L2",
+   "protein_length": 605,
+   "replicated_changes_missense": 13,
+   "fatal_in_at_least_one_line_missense": 6,
+   "replicated_changes_all": 14,
+   "fatal_in_at_least_one_line_all": 7,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.7485,
+   "reliability_ci95": [
+    0.3614,
+    0.9155
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "NRAS": {
+   "gene": "NRAS",
+   "protein_length": 189,
+   "replicated_changes_missense": 1,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 1,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": 0.7508,
+   "task1_capability": "not yet measured enough to say",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": null,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "NUDT5": {
+   "gene": "NUDT5",
+   "protein_length": 219,
+   "replicated_changes_missense": 2,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 4,
+   "fatal_in_at_least_one_line_all": 2,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": 0.7241,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "PAX8": {
+   "gene": "PAX8",
+   "protein_length": 450,
+   "replicated_changes_missense": 13,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 16,
+   "fatal_in_at_least_one_line_all": 1,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.759,
+   "reliability_ci95": [
+    0.422,
+    0.9117
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "PELP1": {
+   "gene": "PELP1",
+   "protein_length": 1180,
+   "replicated_changes_missense": 55,
+   "fatal_in_at_least_one_line_missense": 7,
+   "replicated_changes_all": 57,
+   "fatal_in_at_least_one_line_all": 8,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.2617,
+   "reliability_ci95": [
+    0.0013,
+    0.489
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "PEX10": {
+   "gene": "PEX10",
+   "protein_length": 326,
+   "replicated_changes_missense": 9,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 9,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": 0.0758,
+   "task1_capability": "not yet measured enough to say",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.5264,
+   "reliability_ci95": [
+    -0.2117,
+    0.8821
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "PEX6": {
+   "gene": "PEX6",
+   "protein_length": 980,
+   "replicated_changes_missense": 43,
+   "fatal_in_at_least_one_line_missense": 5,
+   "replicated_changes_all": 48,
+   "fatal_in_at_least_one_line_all": 9,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.3655,
+   "reliability_ci95": [
+    0.0908,
+    0.5885
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "PIK3CA": {
+   "gene": "PIK3CA",
+   "protein_length": 1068,
+   "replicated_changes_missense": 15,
+   "fatal_in_at_least_one_line_missense": 7,
+   "replicated_changes_all": 15,
+   "fatal_in_at_least_one_line_all": 7,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.6698,
+   "reliability_ci95": [
+    0.2397,
+    0.8801
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "PMAIP1": {
+   "gene": "PMAIP1",
+   "protein_length": 54,
+   "replicated_changes_missense": 0,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 1,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "NEVER MEASURED - no replicated MISSENSE change exists in this screen (a gene may still carry a replicated stop-gain, as PMAIP1 does: Q11Ter)",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": null,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "POLR1C": {
+   "gene": "POLR1C",
+   "protein_length": 346,
+   "replicated_changes_missense": 7,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 7,
+   "fatal_in_at_least_one_line_all": 1,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": 0.8983,
+   "reliability_ci95": [
+    0.449,
+    0.985
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "PSMA6": {
+   "gene": "PSMA6",
+   "protein_length": 246,
+   "replicated_changes_missense": 1,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 1,
+   "fatal_in_at_least_one_line_all": 1,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": null,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "RNH1": {
+   "gene": "RNH1",
+   "protein_length": 461,
+   "replicated_changes_missense": 11,
+   "fatal_in_at_least_one_line_missense": 2,
+   "replicated_changes_all": 12,
+   "fatal_in_at_least_one_line_all": 3,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.7201,
+   "reliability_ci95": [
+    0.2491,
+    0.9156
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "RPS20": {
+   "gene": "RPS20",
+   "protein_length": 119,
+   "replicated_changes_missense": 0,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 0,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "NEVER MEASURED - no replicated MISSENSE change exists in this screen (a gene may still carry a replicated stop-gain, as PMAIP1 does: Q11Ter)",
+   "reliability_verdict": "not rated",
+   "reliability_point_estimate": null,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "SF3B1": {
+   "gene": "SF3B1",
+   "protein_length": 1304,
+   "replicated_changes_missense": 15,
+   "fatal_in_at_least_one_line_missense": 10,
+   "replicated_changes_all": 17,
+   "fatal_in_at_least_one_line_all": 12,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.3173,
+   "reliability_ci95": [
+    -0.1928,
+    0.6924
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "SLC25A28": {
+   "gene": "SLC25A28",
+   "protein_length": 364,
+   "replicated_changes_missense": 12,
+   "fatal_in_at_least_one_line_missense": 4,
+   "replicated_changes_all": 13,
+   "fatal_in_at_least_one_line_all": 5,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.6105,
+   "reliability_ci95": [
+    0.0896,
+    0.8691
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "SNRPD1": {
+   "gene": "SNRPD1",
+   "protein_length": 119,
+   "replicated_changes_missense": 0,
+   "fatal_in_at_least_one_line_missense": 0,
+   "replicated_changes_all": 0,
+   "fatal_in_at_least_one_line_all": 0,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "NEVER MEASURED - no replicated MISSENSE change exists in this screen (a gene may still carry a replicated stop-gain, as PMAIP1 does: Q11Ter)",
+   "reliability_verdict": "not rated",
+   "reliability_point_estimate": null,
+   "reliability_ci95": [
+    null,
+    null
+   ],
+   "what_this_permits": "task 2 only; task 1 undetermined"
+  },
+  "SOX10": {
+   "gene": "SOX10",
+   "protein_length": 466,
+   "replicated_changes_missense": 20,
+   "fatal_in_at_least_one_line_missense": 2,
+   "replicated_changes_all": 20,
+   "fatal_in_at_least_one_line_all": 2,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "confidently above floor",
+   "reliability_point_estimate": 0.7634,
+   "reliability_ci95": [
+    0.4846,
+    0.9014
+   ],
+   "what_this_permits": "task 1 (binary) and task 2 (continuous) scoring"
+  },
+  "STEAP3": {
+   "gene": "STEAP3",
+   "protein_length": 488,
+   "replicated_changes_missense": 14,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 16,
+   "fatal_in_at_least_one_line_all": 2,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.2801,
+   "reliability_ci95": [
+    -0.2504,
+    0.6812
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "TFRC": {
+   "gene": "TFRC",
+   "protein_length": 760,
+   "replicated_changes_missense": 5,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 10,
+   "fatal_in_at_least_one_line_all": 5,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.5176,
+   "reliability_ci95": [
+    -0.1662,
+    0.8652
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "TNFSF10": {
+   "gene": "TNFSF10",
+   "protein_length": 281,
+   "replicated_changes_missense": 3,
+   "fatal_in_at_least_one_line_missense": 1,
+   "replicated_changes_all": 5,
+   "fatal_in_at_least_one_line_all": 1,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "too few changes to rate",
+   "reliability_point_estimate": 0.3901,
+   "reliability_ci95": [
+    -0.7505,
+    0.9466
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  },
+  "YAP1": {
+   "gene": "YAP1",
+   "protein_length": 504,
+   "replicated_changes_missense": 22,
+   "fatal_in_at_least_one_line_missense": 3,
+   "replicated_changes_all": 25,
+   "fatal_in_at_least_one_line_all": 5,
+   "p_zero_if_none_fatal": null,
+   "task1_capability": "shown capable",
+   "reliability_verdict": "undetermined",
+   "reliability_point_estimate": 0.1642,
+   "reliability_ci95": [
+    -0.247,
+    0.5253
+   ],
+   "what_this_permits": "task 1 and task 2, with reliability undetermined"
+  }
+ },
+ "_summary": {
+  "shown_capable": [
+   "ARNT",
+   "BAX",
+   "BCL2L1",
+   "BCL2L2",
+   "BRCA1",
+   "BRCA2",
+   "CD33",
+   "CUL3",
+   "EEF2",
+   "ELOF1",
+   "ERBB2",
+   "FAS",
+   "FBXO42",
+   "FOXA2",
+   "HNRNPU",
+   "ICAM1",
+   "KPNB1",
+   "MCL1",
+   "MED12",
+   "NF1",
+   "NF2",
+   "NFE2L2",
+   "NUDT5",
+   "PAX8",
+   "PELP1",
+   "PEX6",
+   "PIK3CA",
+   "POLR1C",
+   "PSMA6",
+   "RNH1",
+   "SF3B1",
+   "SLC25A28",
+   "SOX10",
+   "STEAP3",
+   "TFRC",
+   "TNFSF10",
+   "YAP1"
+  ],
+  "n_shown_capable": 37,
+  "not_yet_measured_enough": [
+   "BAK1",
+   "CD81",
+   "HPRT1",
+   "HRAS",
+   "NRAS",
+   "PEX10"
+  ],
+  "n_not_yet_measured_enough": 6,
+  "no_signal_with_adequate_measurement": [],
+  "n_with_adequate_null": 0,
+  "borderline_verdict_flips_on_implementation": [],
+  "never_measured_no_replicated_change_exists": [
+   "KRAS",
+   "PMAIP1",
+   "RPS20",
+   "SNRPD1"
+  ],
+  "n_never_measured": 4,
+  "positively_qualified_on_both_capability_and_reliability": [
+   "ARNT",
+   "CD33",
+   "ERBB2",
+   "FOXA2",
+   "HNRNPU",
+   "MCL1",
+   "MED12",
+   "NF2",
+   "NFE2L2",
+   "PAX8",
+   "PIK3CA",
+   "RNH1",
+   "SOX10"
+  ],
+  "genes_excluded": [],
+  "note": "the excluded list is empty and that is the result, not an omission"
+ }
+}

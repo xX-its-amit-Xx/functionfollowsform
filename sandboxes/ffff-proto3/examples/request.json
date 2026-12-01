@@ -1,0 +1,27 @@
+[
+ {
+  "gene": "HNRNPU",
+  "position": 6,
+  "alt_aa": "I"
+ },
+ {
+  "gene": "MED12",
+  "position": 11,
+  "alt_aa": "Y"
+ },
+ {
+  "gene": "NFE2L2",
+  "position": 11,
+  "alt_aa": "F"
+ },
+ {
+  "gene": "ARNT",
+  "position": 4,
+  "alt_aa": "I"
+ },
+ {
+  "gene": "PIK3CA",
+  "position": 2,
+  "alt_aa": "L"
+ }
+]

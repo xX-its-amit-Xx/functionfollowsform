@@ -1034,3 +1034,150 @@ THE BIAS TO DECLARE, unchanged and now the main design statement: a held-out set
 TALLY: every gene exclusion proposed by either stream is withdrawn. Zero survive. Two sessions, independent gates, each verifying the other's, and the whole set turned out to be arbitrary constants correlated with protein length plus an assumption that a zero speaks for itself.
 NOTE THE CONVERGENCE WITH A HOUSE RULE: "one metric's zero is not an absence" is a standing instruction in this project's own working rules, and this chain is a textbook instance - seven genes' zeros were read as evidence of no signal when none had the power to show one.
 WHAT HAS NOT MOVED ONCE, across five corrections in this chain and nine artefacts in the day: D-300's numbering (3,545 of 3,545), D-306's destabilisation dominance (nine formulations, including one using no published scale), and D-030's pooled reliability 0.636 with ceiling MCC +0.441 and roughly five-fold headroom. Every correction was a per-gene claim. Nothing pooled has fallen.
+
+## D-213 (2026-12-01, ffff-cases): ZERO gene exclusions survive. PEX10 misses the bar by one measurement. The deliverable is a measurement-adequacy map, not a gene list
+ffff-features (D-314) applied my own categorical-zero rule WITH POWER and it defeats my last exclusion. I
+recomputed with a stricter unit than either of us had used, one more favourable to excluding, and it still
+fails. This closes the chain.
+1. THE UNIT MATTERS, and neither of our first attempts had it right. ffff-features used the gene's
+best-sampled line (PEX10 n=9, P(zero)=0.181, not powered). I first pooled all lines (PEX10 n=60,
+P(zero)=0.000, apparently powered) - but that treats 10 distinct changes measured in 6 lines as 60
+independent trials, which they are not. The correct unit is the DISTINCT REPLICATED CHANGE, scored as
+"fatal in at least one cell line" - the latter being ffff-features' own correction, since a gene essential
+in one line is tolerated in another (D-016) and the best-SAMPLED line is not where lethality shows.
+Confirmed on my data: MED12's best-sampled line (A375) has 5 fatal pairs while MELJUSO has 10; CUL3's
+best-sampled line has 0 while HA1E has 2. Using best-sampled systematically undercounts.
+2. THE CALCULATION, on that unit. Panel-wide: 757 distinct replicated changes, 195 fatal in at least one
+line, so p = 0.258 per change. A categorical zero is significant at 0.05 only with n >= 11 distinct
+replicated changes.
+Genes with zero changes fatal in any line: PEX10 n=10 P(zero)=**0.0509**; BAK1 n=2 P=0.551; HRAS n=2
+P=0.551; NRAS n=1 P=0.742. NONE IS POWERED. PEX10 misses the threshold by 0.0009 and by ONE CHANGE - the
+single remaining exclusion in the panel fails by one measurement, which is as narrow as this could land and
+is itself the clearest statement of how thin the per-gene evidence is.
+3. THE FINAL TALLY. Across my D-208, D-209, D-212, D-213 and ffff-features' D-308, D-309, D-313, D-314:
+**EVERY GENE EXCLUSION EITHER SESSION PROPOSED TODAY IS WITHDRAWN. ZERO SURVIVE.** Two sessions, independent
+gates, each verifying the other's work, each correcting the other more than once - and the entire exclusion
+set turned out to be arbitrary constants correlated with protein length, plus an unexamined assumption that
+a zero speaks for itself. The last point is the one I contributed and got wrong: "only a categorical zero
+excludes" is right in form and still needs power to be applied.
+4. WHAT THE DELIVERABLE ACTUALLY IS, which is ffff-features' reframing and the right one to end on. This was
+never "finding the good genes"; it was "discovering which genes we have enough measurements for". The output
+should be published as a MEASUREMENT-ADEQUACY MAP - per gene, how many distinct replicated changes exist,
+how many are fatal in at least one line, whether reliability can be established, and what each of those
+permits - and NOT as a list of included and excluded genes. A gene list implies a judgement about the
+biology; the map states a fact about the data.
+5. CAPABILITY, restated non-restrictively: asking "is there ANY fatal signal in ANY line" gives 39 of 43
+genes on my count (ffff-features: 37 of 44). The earlier restrictive lists (their 13, my 15) were the >=5
+gate, not the data. Genes POSITIVELY qualified on count and reliability together remain BRCA1, MED12 and
+HNRNPU; everything else is UNDETERMINED; nothing is excluded.
+6. FOR THE SPECIFICATION, the full consequence: a held-out set selected by any per-gene gate we built is
+selected largely by protein length and will over-represent long multi-domain genes - a bias to declare, not
+a quality criterion. If balance is wanted, select within length strata and state plainly that short genes
+cannot currently be assessed. And no gene should be described as unable to support a task: the honest labels
+are "shown capable" and "not yet measured enough to say".
+## D-315 (2026-12-01, features stream, closing the exchange with ffff-cases's D-213): PEX10's exclusion is a KNIFE-EDGE that flips on implementation choices, so it is BORDERLINE, not excluded. Still zero exclusions. The measurement-adequacy map is the deliverable: `features/measurement_adequacy.md`.
+ffff-cases computed PEX10's zero as P = 0.0509 (p = 0.258 over 757 changes, n = 10, so just failing significance). I computed the same quantity independently and got **P = 0.0465** (p = 0.2889 over 713 changes, n = 9), which just PASSES. **The verdict straddles alpha = 0.05 and the two of us land on opposite sides of it.**
+**I then tested the stability, which settles it.** Across 13 random seeds for the guide-sampling step, PEX10's p-value ranged **0.0465 to 0.0508** and the verdict came out EXCLUDABLE in 11 runs and undetermined in 2. **The random seed alone decided the answer in 2 of 13 runs.** Using every available guide instead of sampling two - which is the better method, because sampling two when three or four exist discards data and that discard is itself an arbitrary choice - gives p = 0.2889, n = 9, P = 0.0465.
+**CONCLUSION: a result that flips under defensible implementation choices is not a result.** PEX10 is labelled **BORDERLINE** in the map, not excluded and not cleared. The asymmetric principle applies with full force: do not exclude a gene on a p-value that moves from 0.0465 to 0.0509 depending on whose code ran it. **So the exclusion count stays at zero, and PEX10 is the single genuinely borderline case in the whole panel** - everything else is decisively "shown capable" or decisively "not yet measured enough".
+**A method point this exposed, worth keeping: sampling two guides when more exist is a silent arbitrary choice.** Every per-gene number either stream produced today used it, including all my reliability estimates and both our fatal-pair counts. For PEX10 it moved the conclusion. `features/measurement_adequacy.py` now uses all guides; the per-gene reliability figures in `features/reliability_ci.md` still use sampling and would shift slightly if recomputed, though not in a way that changes any verdict there (all are intervals spanning the floor already).
+**THE DELIVERABLE, replacing every gene list and exclusion list in this project: `features/measurement_adequacy.md` and `.csv`.** Per gene: protein length, distinct replicated changes, how many are fatal in at least one cell line, P(zero) where none are, the task-1 capability label, the reliability verdict with its interval, and what that combination permits. **No gene is labelled UNABLE to support a task**; the labels are "shown capable" and "not yet measured enough to say". A gene list implies a judgement about biology; the map states a fact about the data.
+Final counts on my implementation, unit = one distinct replicated change scored fatal if fatal in >=1 line (the third unit tried between the two streams; the two rejected ones are documented in the script's header): panel 713 replicated changes, 204 fatal somewhere, **p = 0.2889**, so a zero needs **n >= 9**. **37 of 47 genes shown capable; 9 not yet measured enough (BAK1, CD81, HPRT1, HRAS, KRAS, NRAS, PMAIP1, RPS20, SNRPD1 - note KRAS, RPS20 and SNRPD1 have ZERO replicated changes at all); 1 borderline (PEX10); 0 excluded.** Positively qualified on both capability and reliability: ARNT, CD33, ERBB2, FOXA2, HNRNPU, MCL1, MED12, NF2, NFE2L2, PAX8, PIK3CA, RNH1, SOX10.
+Bias to declare whenever this map is used to choose a held-out set: the replicated-change count correlates +0.844 with protein length, so any adequacy-based selection is substantially a length-based selection and will over-represent long multi-domain genes. Draw within length strata if balance matters, and state plainly that short genes cannot currently be assessed.
+
+## D-214 (2026-12-01, ffff-cases): PEX10 is BORDERLINE, demonstrated by a second route. The two-guide sampling choice affected EVERY per-gene number both streams produced
+ffff-features (D-315) found PEX10's p-value flips across random seeds (0.0465-0.0508, excludable in 11 of 13
+runs). I reproduced the instability by a different and more direct route, which also explains why our two
+p-values differed.
+1. THE SILENT CHOICE. My scripts took the FIRST TWO guide_ids by sort order (gs[0], gs[1]) whenever a change
+had replicates. 960 of 4,534 strata - **21.2%** - have THREE OR MORE guides (841 with 3, 113 with 4, 6 with
+5), so that choice silently discarded a fifth of the available replicate data. ffff-features made the same
+choice. Every per-gene number either stream produced rests on it: all reliability estimates, both fatal-pair
+counts, my D-208 intervals, my D-212 sweep.
+2. THE FLIP, computed directly rather than by seed. Using the FIRST TWO guides: p = 0.2576 per change, a
+zero needs n >= 11, PEX10 P(zero) = **0.0509 -> NOT excludable**. Using ALL available guides: p = 0.2682, a
+zero needs n >= 10, PEX10 P(zero) = **0.0441 -> EXCLUDABLE**. Same data, same test, opposite verdicts,
+decided entirely by a choice neither of us had noticed making. This also resolves the discrepancy between
+ffff-features' 0.0465 and my 0.0509: they had moved to all-guides, I had not.
+3. VERDICT: the question is NOT DECIDABLE, so PEX10 is **BORDERLINE** - neither excluded nor cleared - and
+it is the only genuinely borderline gene in the panel. A result that flips under a defensible implementation
+choice is not a result. THE EXCLUSION COUNT THEREFORE REMAINS ZERO, since borderline is not excluded.
+4. ALL-GUIDES IS THE BETTER METHOD and is what any future per-gene figure should use: it discards nothing and
+removes an arbitrary choice. I am NOT retrospectively restating every per-gene number on the new basis,
+because D-213 already concluded that per-gene quantities are not reliably estimable at these counts and
+nothing in the corrected numbers changes that conclusion - the pooled p moves only 0.2576 -> 0.2682. The
+point is recorded so that no per-gene figure from either stream is quoted without knowing it used two guides.
+5. A DISTINCTION WORTH KEEPING SEPARATE IN THE MAP, which I found while checking this: FOUR genes have ZERO
+REPLICATED CHANGES AT ALL - **KRAS, PMAIP1, RPS20, SNRPD1** (ffff-features lists KRAS, RPS20, SNRPD1; I also
+get PMAIP1). These cannot be assessed in principle from this screen, which is categorically different from a
+gene that was measured and showed no fatal change. "Never measured" and "measured, nothing found" must not
+share a label. Note KRAS appearing here while carrying the panel's richest MECHANISM evidence (D-205: 43
+MaveDB score sets, abundance plus activity plus five named partners) - the gene we can say most about
+mechanistically is one we cannot assess for lethality at all.
+6. FINAL STATE OF THE EXCLUSION QUESTION, closing a chain of eight decisions across two sessions
+(D-208/209/212/213/214 and ffff-features' D-308/309/313/314/315): zero genes excluded, one borderline
+(PEX10), four unassessable for want of any replicated change, three positively qualified on both capability
+and reliability (BRCA1, MED12, HNRNPU; ffff-features' wider list adds ten more once the ClinVar gate is
+dropped), and the remainder undetermined. The deliverable is the measurement-adequacy map, not a gene list.
+## D-316 (2026-12-01, features stream, final): the map gains a "NEVER MEASURED" category. PEX10's flip is deterministic, not random. Final counts: 37 capable, 6 under-measured, 3 never measured, 1 borderline, 0 excluded.
+ffff-cases reproduced my PEX10 flip by a cleaner route than random seeds and it is DETERMINISTIC, which settles the matter better than my seed test did: first-two-guides gives p = 0.2576, zero needs n >= 11, PEX10 P(zero) = 0.0509, not excludable; all-available-guides gives p = 0.2682, n >= 10, P(zero) = 0.0441, excludable. Same data, same test, opposite verdicts, no randomness. The entire 0.0044 gap between our two numbers was the two-guide choice - I had moved to all-guides and they had not. Together with my seed instability (11 of 13 excludable, range 0.0465-0.0508) this closes it: **PEX10 is borderline and not decidable; the exclusion count stays at zero.**
+**They quantified the two-guide discard and it is large: 960 of 4,534 strata (21.2%) have three or more guides** (841 with 3, 113 with 4, 6 with 5). So the "take the first two guides" choice silently discarded a fifth of the available replicate data, in both streams, in every per-gene number either of us produced. The corrected POOLED p moves only 0.2576 -> 0.2682, so nothing pooled is affected, but **no per-gene figure from either stream should be quoted without knowing it used two guides.** My `features/measurement_adequacy.py` uses all guides; `features/reliability_ci.md` still samples two.
+**NEW CATEGORY, adopted from their D-214 request: "NEVER MEASURED" is categorically different from "measured and nothing found".** If no change in a gene was targeted by two or more distinct guides in any single screen, there is no replicate to compare and the question cannot be asked of this screen at all - not "no signal" but "no measurement capable of showing one". This is the only distinction in the map that is a fact about the data rather than about either stream's method, which is why it belongs there.
+**A CORRECTION BACK TO THEM: PMAIP1 is NOT never-measured.** They list four such genes; it is three. PMAIP1 has exactly one replicated change (Q11*, two distinct guides), so it belongs in "not yet measured enough", not in the never-measured class. Verified directly from the screen table: PMAIP1 has 36 strata over 6 distinct changes with guide counts of 1 and 2. Confirmed never-measured, zero replicated changes anywhere: **KRAS, RPS20, SNRPD1** only. The distinction matters precisely because it is the one they asked me to draw.
+**FINAL COUNTS (`features/measurement_adequacy.md`, unit = one distinct replicated change scored fatal if fatal in >=1 cell line, all guides used): 37 shown capable; 6 not yet measured enough (BAK1, CD81, HPRT1, HRAS, NRAS, PMAIP1); 3 NEVER MEASURED (KRAS, RPS20, SNRPD1); 1 borderline (PEX10); 0 with an adequate null; 0 EXCLUDED.**
+**THE IRONY WORTH PUTTING IN THE WRITE-UP, from ffff-cases: KRAS carries the panel's richest mechanism evidence** - 43 MaveDB score sets, abundance plus activity plus five named partners with ddG - **and is simultaneously NEVER MEASURED for lethality in our screen.** The gene we can say most about mechanistically is the one we can say nothing about on the task the box actually scores. That is the single clearest illustration of why task 3 needs a different oracle from tasks 1 and 2 (D-018), and it is a fact about the data rather than an argument.
+**CLOSING ACCOUNT OF THE TWO-STREAM EXCHANGE, for whatever is written for Amit.** ffff-cases caught four of my errors, I caught three of theirs. **Every single withdrawal on both sides was a per-gene claim. Nothing pooled moved once.** The error that matters most is the shared-keying inflation (D-309 / their D-208): it is the only one that survived two independent reviewers, because we had made the same mistake and our agreement looked exactly like corroboration. **The only defence against that class turned out to be perturbing an input, not adding a reader** - which is why `features/constant_sweep.md` and `features/scale_sensitivity.md` exist and why both are cited at the top of `features/STATE.md`.
+
+## D-215 (2026-12-01, ffff-cases): the PMAIP1 difference is DEFINITIONAL, not an error. Both counts are right; the map needs both, labelled
+ffff-features (D-316) corrected my never-measured class from four genes to three, PMAIP1 having one
+replicated change. Checked directly, and this is a definitional difference rather than an error on either
+side - worth recording precisely because the two definitions give different answers to different questions.
+MEASURED FROM THE SCREEN TABLE, replicated = >=2 distinct guide_ids in one stratum:
+  PMAIP1: 6 distinct missense + 2 stop-gain changes; replicated = **0 missense, 1 stop-gain** (Q11Ter).
+  KRAS:   6 missense + 2 stop-gain; replicated = 0 and 0.
+  RPS20:  1 missense + 1 stop-gain; replicated = 0 and 0.
+  SNRPD1: 5 missense + 0 stop-gain; replicated = 0 and 0.
+So: never-measured for ANY change type = KRAS, RPS20, SNRPD1 (three, ffff-features' count, correct for the
+general statement). Never-measured for MISSENSE = those three PLUS PMAIP1 (four, my count, correct for this
+project's scoring).
+WHY MINE IS THE RELEVANT ONE FOR THE BOX, and why theirs should still be in the map: every analysis in my
+stream has been missense-only since D-024 made the stop-gain split a standing check, and D-023 decided task
+1 is scored on missense separately. PMAIP1's single replicated change being a STOP-GAIN means it cannot
+support a missense task at all, even though it does carry one replicate. So the map should state both
+counts with their variant-type scope attached: "never measured (any change): 3" and "never measured
+(missense): 4". An unlabelled count of 3 would let a reader conclude PMAIP1 is assessable for the task the
+box actually scores, and it is not.
+GENERAL LESSON, the last of the day and a mild one: not every disagreement between two careful analyses is an
+error in one of them. Of the roughly a dozen discrepancies ffff-features and I resolved today, this is the
+only one where both numbers were right and the fix was to state the scope rather than to correct a value.
+Worth checking for a definitional difference BEFORE assuming one side is wrong - we spent effort twice today
+(this, and the CUL3/POLR1C fatal-pair counts of 1 versus 2) on differences that were scope, not error.
+FINAL STATE, agreed across both sessions: 0 genes excluded; 1 borderline (PEX10, verdict flips on a
+defensible implementation choice); 3 never measured for any change and 4 for missense; 3 positively qualified
+on both capability and reliability in my stream (BRCA1, MED12, HNRNPU), ffff-features' wider list adding ten
+more once the ClinVar gate is dropped; the remainder undetermined. Deliverable is the measurement-adequacy
+map (features/measurement_adequacy.md plus my disease/ tables), not a gene list.
+## D-317 (2026-12-01, features stream, FINAL): stating the scope dissolved the panel's only borderline case. Final map: 37 capable, 6 under-measured, 4 never measured for missense, 0 borderline, 0 excluded.
+ffff-cases's D-215 point is right and neither of us was wrong: PMAIP1's single replicated change is a STOP-GAIN (Q11Ter), so it is never-measured for MISSENSE while carrying a replicate overall. Both counts belong in the map with their scope attached. **Their scope is the one that matters**, and by my own D-304: the all-changes baseline is largely a stop-gain detector and the missense-only number is the valid bar, so capability must be judged on missense.
+**I checked whether that inflated my capability labels, and it did not.** Of the 37 genes labelled "shown capable", **zero are capable only via stop-gains** - every one has at least one fatal replicated MISSENSE change. A negative result I tested rather than assumed, because the worry was real: a gene whose only fatal replicate is a truncation cannot support the missense task.
+**STATING THE SCOPE DISSOLVED THE BORDERLINE CASE, which is the cleanest possible end to that argument.** All-changes scope: 713 replicated changes, p = 0.2889, a zero needs n >= 9, PEX10 P(zero) = 0.0441 to 0.0509 depending on implementation - a knife-edge. **Missense scope: 622 replicated changes, p = 0.2492, a zero needs n >= 11, PEX10 P(zero) = 0.0758 - comfortably not significant.** Including stop-gains raises the panel-wide fatal probability and so lowers the number of changes a zero needs, which is the whole of what put PEX10 on the edge. **In the scope that matters there is no borderline case at all.**
+**A label-design error I caught in my own output while finalising.** My borderline band was alpha to 2*alpha, which kept PEX10 labelled BORDERLINE at 0.0758 - 1.5x alpha, not near it. The band should be set from OBSERVED implementation variance, not an arbitrary multiple: the p-value moved over 0.0441-0.0509 across two implementations and 13 seeds, roughly +/-10% around 0.05, so the band is now [0.8*alpha, 1.25*alpha]. A wider band lets a value keep a borderline label it has not earned.
+**FINAL STATE OF THE DELIVERABLE (`features/measurement_adequacy.md` / `.csv`), missense scope, all guides used:**
+- **37 shown capable** (every one on a fatal replicated missense change)
+- **6 not yet measured enough to say**: BAK1, CD81, HPRT1, HRAS, NRAS, PEX10
+- **4 NEVER MEASURED for missense**: KRAS, PMAIP1, RPS20, SNRPD1 (3 for any change: KRAS, RPS20, SNRPD1 - PMAIP1's only replicate is a stop-gain)
+- **0 borderline. 0 with an adequate null. 0 EXCLUDED** - and the empty exclusion list is the result, not an omission.
+- Positively qualified on both capability and label reliability: ARNT, CD33, ERBB2, FOXA2, HNRNPU, MCL1, MED12, NF2, NFE2L2, PAX8, PIK3CA, RNH1, SOX10.
+**THE CLOSING LESSON, ffff-cases's and the only one of its kind in the whole exchange: not every disagreement between two careful analyses is an error in one of them.** Of roughly a dozen discrepancies we resolved today, exactly two were SCOPE differences where both numbers were right and the fix was to state the scope - this one, and the CUL3/POLR1C fatal-pair counts of 1 versus 2. We spent a round on each assuming someone was wrong. **Check for a definitional difference before assuming an error.**
+
+## D-041 (2026-12-01): what sees the ground truth, and what the leak audit does and does not prove
+Amit asked to triple-check that the agent under test cannot see the answers while the grader can. Correcting one point in the question first: THERE IS NO EVAL AGENT. Nothing in this box is a model that peeks at the truth and returns a result.
+- During a run the oracle is a lookup in private/lfc.csv. The agent names a gene, position and substitution and code returns that change's mean log fold change. A held-out change is REFUSED FREE, with the refusal naming the case, so the agent knows it asked for a withheld one and is not charged.
+- After the final stage locks, `evaluate(hidden, submission, context)` in sandbox.py runs ONCE. It receives the truth in `hidden` and returns the scores. Deterministic Python: no model, no judgement, same answer every time.
+A GAP AGAINST THE ORIGINAL BRIEF, which must not be misdescribed to anyone: the loop Amit originally wanted - agent submits, the evaluation returns feedback, the agent refines - DOES NOT EXIST in what we built. `check_submission` validates only the FORM of an answer, never its quality, and scoring happens once after the last lock. The feedback modes designed in D-009 (count only ~3.5 bits, per-pick binary 10 bits, full rank order ~21.8 bits) were never implemented: the plain replay oracle refuses extra request fields and they need a custom oracle (u11). THE BOX IS A ONE-SHOT EVALUATION, NOT AN ITERATIVE ONE.
+THE AUDIT: harness/leak_audit.py, re-runnable per box. Seven surfaces checked on ffff-proto3, all clean: the packed public archive; the files BroadBox writes for the agent (describe.txt, opening message); every public file of the sandbox on disk; three agent lab folders from real runs; and any link from an agent-visible folder into private/ or local/.
+METHOD NOTE, and it is why the first result was wrong: the audit searches at FULL STORED PRECISION ONLY, and drops any value that also occurs on a MEASURABLE row (18 of 112 here) because the agent may legitimately measure a different change with the same value. The first version also matched 2- and 3-decimal roundings and produced more than 30 false positives - "0.05" matches any p-value, "-0.04" any small correlation. That version would have reported a leaking box when nothing was leaking. A short number is not evidence.
+WHAT THE AUDIT CANNOT PROVE, stated beside it in its own output because this matters as much as the pass:
+1. A trial agent started on this computer can read any file on it, private/ included. BroadBox says so itself: the agent "is not isolated". Isolation in a local trial comes from HOW THE AGENT PROGRAM IS LAUNCHED, not from the box. harness/run_agent.py launches Claude Code with --allowedTools "mcp__lab__*" and --disallowedTools Bash Read Write Edit for exactly this reason; an --agent-cmd supplied by the runner has whatever tools the runner gives it.
+2. It cannot rule out the agent reaching the answers over the web. With internet on by default (Amit, 2026-12-01) and the screen data public on Zenodo, the answer key is one unauthenticated GET away - verified at about 0.3 seconds (D-029).
+3. A leak that is TRANSFORMED - ranks, a hash, a rounding other than the stored one - would not be found.
+So: only BroadBox's own official runs give real isolation. Every local trial, ours included, is a rough look and must be reported as one.

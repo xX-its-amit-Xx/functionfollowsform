@@ -16,6 +16,8 @@ Stream brief: `sessions/features.md`. Decisions: `DECISIONS.md` D-300..D-303. I 
 | `interface_residues.csv` / `.json` | Interface residues from **experimental complexes** (PDBe), per residue, with the partner named. The brief's one "may be unfillable" column — it was fillable. |
 | `interfaces.md` | The interface report plus the enrichment test. |
 | `baseline_drivers.md` | What actually drives the baseline's score. Read this before quoting any baseline number. |
+| **`measurement_adequacy.md` / `.csv`** | **THE DELIVERABLE.** Per gene: replicated changes, how many fatal in ≥1 line, P(zero), capability label, reliability verdict + interval, and what that permits. Replaces every gene list and exclusion list. |
+| `zero_power.md`, `constant_sweep.md`, `scale_sensitivity.md`, `confound_check.md` | The four robustness checks. Read `constant_sweep.md` and `confound_check.md` before any per-gene claim. |
 | `SOURCES.md` | Every source with endpoint, read tag and date; the three numeric scales and their UNVERIFIED status. |
 
 Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `resolve_isoforms.py` →
@@ -23,7 +25,7 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
 `noise_ceiling.py`. `chemistry.py --selftest` checks the scales against D-014's own figures.
 `annotate.py` caches per gene in `features/cache/`, so an interrupted run resumes.
 
-## The five things that matter most
+## The six things that matter most
 
 1. **Numbering is verified: 3,545/3,545 pairs exact** (D-300). Four genes are NOT UniProt canonical —
    BRCA1 `P38398-7` (1884 aa), HNRNPU `Q00839-2` (806), NF1 `P21359-2` (2818), PELP1 `ENSP00000301396`
@@ -46,7 +48,27 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
    BRCA2 has no AlphaFold model at all. The genes richest in disease annotation are large disordered
    scaffolds, which is exactly where structure prediction fails.
 
-4. **NO gene exclusion survives — not one, from either stream (D-314).** Every exclusion list in this
+5. **NO gene exclusion survives — not one, from either stream (D-314 → D-317).** The deliverable is
+   `features/measurement_adequacy.md`, **missense scope, all guides**: **37 shown capable** (every one on a
+   fatal replicated *missense* change — checked, none is capable only via stop-gains), **6 not yet measured
+   enough** (BAK1, CD81, HPRT1, HRAS, NRAS, PEX10), **4 NEVER MEASURED for missense** (KRAS, PMAIP1, RPS20,
+   SNRPD1; three for *any* change — PMAIP1's only replicate is the stop-gain Q11Ter), **0 borderline,
+   0 excluded.** The empty exclusion list is the result, not an omission.
+   **Stating the scope dissolved the one borderline case.** PEX10's P(zero) is 0.0441–0.0509 under the
+   all-changes scope — a knife-edge that flipped deterministically on the two-guide choice — but **0.0758
+   under the missense scope**, comfortably not significant. Including stop-gains raises panel p (0.2889 vs
+   0.2492) and so lowers the n a zero needs, which was the whole of the edge. Missense is the scope that
+   matters, by D-304.
+   **Method warning that touches every per-gene number either stream produced:** `960 of 4,534 strata
+   (21.2%)` have three or more guides, so "take the first two" silently discarded a fifth of the replicate
+   data — and for PEX10 it moved the conclusion. Pooled p shifts only 0.2576 → 0.2682, so nothing pooled is
+   affected. `measurement_adequacy.py` uses all guides; `reliability_ci.md` still samples two.
+
+   **The sharpest single fact in the map:** KRAS carries the panel's richest mechanism evidence (43 MaveDB
+   score sets — abundance, activity, five named partners with ΔΔG) and is **never measured** for lethality
+   here. The gene we can say most about mechanistically is the one we can say nothing about on the task the
+   box scores. That is why task 3 needs a different oracle from tasks 1 and 2 (D-018) — a fact, not an
+   argument. Every exclusion list in this
    project's history is withdrawn, including my own 13-gene task-1 list.
    - **A zero needs power.** Panel per-pair fatal rate is **0.173**, so a zero needs **n ≥ 16** replicate
      pairs to be significant at 0.05. Seven genes have zero fatal pairs in every line and none has enough
@@ -68,7 +90,7 @@ Scripts, in dependency order: `map_uniprot.py` → `check_positions.py` → `res
      YAP1/HA1E +0.586 is withdrawn; my D-308 per-gene table was inflated 6×; CUL3/POLR1C are retracted as
      "best picks" but are **undetermined, not excluded**.
 
-5. **The quality axes are NOT anti-correlated (D-310) — my repeated claim is withdrawn.** Full intersection
+6. **The quality axes are NOT anti-correlated (D-310) — my repeated claim is withdrawn.** Full intersection
    of five gates: observed 2 (ERBB2, PIK3CA) against **1.47 expected if independent**, ratio 1.36 — slightly
    *more* than independence, not less. Mean pairwise φ = **−0.041**. The near-empty intersection is
    arithmetic: two gates pass at only 27.7%. One real anti-correlation survives (structure × reliability
@@ -86,9 +108,16 @@ pairs exist*, AlphaFold confidence (via disorder), and ClinVar richness (via acc
 independent axes, one upstream cause. Nine confident wrong answers were produced across two streams today
 and **every withdrawal was a per-gene claim — nothing pooled has fallen.**
 
-Two guards, both cheap, that would have caught almost all of them:
+**But not every disagreement is an error.** Of ~a dozen discrepancies the two streams resolved, exactly two
+were *scope* differences where both numbers were right and the fix was to state the scope: PMAIP1's
+never-measured status (any change vs missense) and the CUL3/POLR1C fatal-pair counts (1 vs 2). A round was
+spent on each assuming someone was wrong. **Check for a definitional difference before assuming an error.**
+
+Three guards, all cheap, that would have caught almost all of them:
 1. **Control for protein length** before reporting any per-gene comparison (below).
-2. **Sweep every constant you chose.** Perturbing an input is the only check for a structural artefact that
+2. **State the scope on every count** — missense vs all changes, which cell line, which unit. Two of the
+   day's disagreements were scope, not error, and one of them (missense scope) dissolved a borderline case.
+3. **Sweep every constant you chose.** Perturbing an input is the only check for a structural artefact that
    needs no second reader — and the only one that would have caught the shared-keying failure, which two
    readers could not. See `features/constant_sweep.md` and `features/scale_sensitivity.md`.
 

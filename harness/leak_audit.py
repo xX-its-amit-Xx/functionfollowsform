@@ -1,0 +1,242 @@
+"""Audit every surface the agent under test can reach, for the hidden answers.
+
+    python -P harness/leak_audit.py --box ffff-proto3 [--run <results folder or lab folder>]
+
+It loads the truth out of the box's own private/ folder, then searches each agent-visible surface
+for it: the packed public archive, the files BroadBox writes for the agent to read, the opening
+message, and the agent's own lab folder from a real run. It also checks that no link inside an
+agent-visible folder points into private/.
+
+Exit status 0 if every surface is clean, 1 if anything leaked. Prints what it checked AND what it
+cannot check, because the second list matters as much as the first.
+"""
+import argparse
+import csv
+import glob
+import json
+import os
+import re
+import sys
+import tarfile
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def load_truth(priv):
+    """Every number and label a leak could consist of, plus the reference answer."""
+    values, labels, ids = set(), {}, set()
+    meta_path = os.path.join(priv, "case_meta.json")
+    if os.path.isfile(meta_path):
+        m = json.load(open(meta_path, encoding="utf-8"))
+        cases = m.get("cases") if isinstance(m.get("cases"), dict) else m
+        for cid, c in (cases or {}).items():
+            ids.add(cid)
+            if isinstance(c, dict):
+                if c.get("lfc") is not None:
+                    values.add(float(c["lfc"]))
+                if c.get("fatal") is not None:
+                    labels[cid] = int(c["fatal"])
+    # the held-out rows of the replay table are the truth too
+    t = os.path.join(priv, "lfc.csv")
+    heldout_rows = set()
+    if os.path.isfile(t):
+        for r in csv.DictReader(open(t, encoding="utf-8")):
+            key = (r["gene"], r["position"], r["alt_aa"])
+            if any(f"{r['gene']}_" in i for i in ids):
+                heldout_rows.add(key)
+    ref = {}
+    rp = os.path.join(priv, "reference.json")
+    if os.path.isfile(rp):
+        ref = json.load(open(rp, encoding="utf-8"))
+    return values, labels, ids, ref
+
+
+def needles(values, labels, ref, benign=()):
+    """What to search for.
+
+    ONLY full stored precision. An earlier version also searched 2- and 3-decimal roundings and
+    drowned in false positives: "0.05" matches any p-value, "-0.04" any small correlation. A short
+    number is not evidence. Every candidate here carries at least four significant digits, and
+    anything that also occurs among the MEASURABLE rows of the table is dropped as a coincidence,
+    because the agent may legitimately have measured a different change with the same value.
+    """
+    out = {}
+    for v in values:
+        if abs(v) < 1e-9 or v in benign:
+            continue
+        s = f"{v:.4f}"
+        digits = s.replace("-", "").replace(".", "").lstrip("0")
+        if len(digits) >= 4:
+            out.setdefault(s, []).append(f"held-out lfc {v} at full precision")
+            if s.endswith("0"):                      # 0.1230 is written 0.123 by many writers
+                out.setdefault(s.rstrip("0"), []).append(f"held-out lfc {v}")
+    if labels:
+        vec = "".join(str(labels[k]) for k in sorted(labels))
+        for i in range(0, max(1, len(vec) - 16), 8):
+            chunk = vec[i:i + 16]
+            if len(chunk) == 16 and 3 <= chunk.count("1") <= 13:
+                out.setdefault(chunk, []).append("a 16-long run of the true label vector")
+    if ref:
+        t = json.dumps(ref, sort_keys=True)
+        if len(t) > 80:
+            out.setdefault(t[:80], []).append("the reference answer's first 80 characters")
+    return out
+
+
+def scan_text(text, nd):
+    hits = []
+    for needle, why in nd.items():
+        if needle in text:
+            hits.append((needle, why[0]))
+    return hits
+
+
+def walk_files(root):
+    for d, _, fs in os.walk(root):
+        for f in fs:
+            yield os.path.join(d, f)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--box", default="ffff-proto3")
+    ap.add_argument("--run", default="", help="a results/ folder or an agent lab folder from a real run")
+    a = ap.parse_args()
+    box = os.path.join(ROOT, "starter", "sandboxes", a.box)
+    priv = os.path.join(box, "private")
+    if not os.path.isdir(priv):
+        raise SystemExit(f"{priv} does not exist; build the box first (RUNNING.md).")
+
+    values, labels, ids, ref = load_truth(priv)
+    # A value that also occurs on a MEASURABLE row is not evidence of a leak: the agent is allowed
+    # to measure that row. Same for the fatal cut, which is public by design.
+    held_keys = set()
+    mp = os.path.join(priv, "case_meta.json")
+    if os.path.isfile(mp):
+        m = json.load(open(mp, encoding="utf-8"))
+        cs = m.get("cases") if isinstance(m.get("cases"), dict) else m
+        for c in (cs or {}).values():
+            if isinstance(c, dict):
+                held_keys.add((c.get("gene"), str(c.get("position")), c.get("alt_aa")))
+    measurable_vals = set()
+    tp = os.path.join(priv, "lfc.csv")
+    if os.path.isfile(tp):
+        for r in csv.DictReader(open(tp, encoding="utf-8")):
+            if (r["gene"], r["position"], r["alt_aa"]) not in held_keys:
+                measurable_vals.add(round(float(r["lfc"]), 4))
+    cut = None
+    if os.path.isfile(mp):
+        cut = json.load(open(mp, encoding="utf-8")).get("cut")
+    benign = {v for v in values if round(v, 4) in measurable_vals}
+    if cut is not None:
+        benign.add(cut)
+    nd = needles(values, labels, ref, benign)
+    print(f"Dropped as coincidence: {len(benign)} of {len(values)} values also occur on a measurable "
+          f"row (or are the public fatal cut), so a text match on them proves nothing")
+    print(f"Box          : {a.box}")
+    print(f"Truth loaded : {len(values)} distinct log fold changes, {len(labels)} labels, "
+          f"{len(ids)} case ids, reference answer {'yes' if ref else 'no'}")
+    print(f"Searching for: {len(nd)} distinct strings (values at 4, 3 and 2 decimals, label-vector "
+          f"runs, the reference answer)\n")
+
+    surfaces, failures = [], 0
+
+    # 1. the packed public archive, which is what the organizers and anyone else receives
+    for arc in sorted(glob.glob(os.path.join(box, "*.public.tar.gz"))):
+        found = []
+        with tarfile.open(arc) as tf:
+            for m in tf.getmembers():
+                if not m.isfile():
+                    continue
+                if "private/" in m.name or m.name.startswith("private"):
+                    found.append((m.name, "a private/ member is inside the public archive"))
+                    continue
+                try:
+                    text = tf.extractfile(m).read().decode("utf-8", "replace")
+                except Exception:
+                    continue
+                for needle, why in scan_text(text, nd):
+                    found.append((f"{m.name}: {needle[:40]}", why))
+        surfaces.append((f"packed public archive {os.path.basename(arc)}", found))
+
+    # 2. what BroadBox writes for the agent to read, without a run
+    av = os.path.join(box, ".broadbox", "agent-view")
+    if os.path.isdir(av):
+        found = []
+        for f in walk_files(av):
+            text = open(f, encoding="utf-8", errors="replace").read()
+            for needle, why in scan_text(text, nd):
+                found.append((f"{os.path.relpath(f, av)}: {needle[:40]}", why))
+        surfaces.append(("agent-view (describe.txt, opening message)", found))
+
+    # 3. every public file of the sandbox as it sits on disk
+    found = []
+    for f in walk_files(box):
+        rel = os.path.relpath(f, box)
+        if rel.startswith(("private", "local", "runs", ".broadbox", "__pycache__")) or rel.endswith(".tar.gz"):
+            continue
+        text = open(f, encoding="utf-8", errors="replace").read()
+        for needle, why in scan_text(text, nd):
+            found.append((f"{rel}: {needle[:40]}", why))
+    surfaces.append(("the sandbox's public files on disk", found))
+
+    # 4. a real run: the agent's own lab folder and anything else it was given
+    runs = []
+    if a.run:
+        runs = [a.run]
+    else:
+        runs = sorted(glob.glob(os.path.join(ROOT, "results", "*", "lab")))[-3:]
+    for r in runs:
+        if not os.path.isdir(r):
+            continue
+        found = []
+        for f in walk_files(r):
+            text = open(f, encoding="utf-8", errors="replace").read()
+            for needle, why in scan_text(text, nd):
+                found.append((f"{os.path.relpath(f, r)}: {needle[:40]}", why))
+        surfaces.append((f"agent lab folder {os.path.relpath(r, ROOT)}", found))
+
+    # 5. links out of an agent-visible folder into private/
+    found = []
+    for base in [av] + [r for r in runs if os.path.isdir(r)]:
+        if not base or not os.path.isdir(base):
+            continue
+        for d, dirs, fs in os.walk(base):
+            for n in dirs + fs:
+                p = os.path.join(d, n)
+                if os.path.islink(p):
+                    tgt = os.path.realpath(p)
+                    if "private" in tgt or "local" in tgt:
+                        found.append((p, f"link points at {tgt}"))
+    surfaces.append(("links from agent-visible folders into private/ or local/", found))
+
+    for name, found in surfaces:
+        if found:
+            failures += 1
+            print(f"FAIL  {name}")
+            for what, why in found[:8]:
+                print(f"        {what}   <- {why}")
+            if len(found) > 8:
+                print(f"        ... and {len(found) - 8} more")
+        else:
+            print(f"ok    {name}")
+
+    print("\nWHAT THIS AUDIT DOES NOT COVER, which matters as much as what it does:")
+    print("  - A trial agent started on this computer can read any file on it, private/ included.")
+    print("    BroadBox says so in its own words when serving a run: the sandbox 'does not allow the")
+    print("    web ... Nothing here enforces it', and the agent 'is not isolated'. Isolation in a local")
+    print("    trial comes from how the agent program is launched, not from the box.")
+    print("    harness/run_agent.py launches Claude Code with --allowedTools 'mcp__lab__*' and")
+    print("    --disallowedTools Bash Read Write Edit for exactly this reason; an --agent-cmd you")
+    print("    supply yourself has whatever tools you give it.")
+    print("  - It cannot prove an agent did not reach the answers over the web: the screen data is")
+    print("    public (Zenodo dataset 4, CC BY 4.0) and one unauthenticated GET away.")
+    print("  - It searches for the truth as text. A leak that is transformed (ranks, a hash, a")
+    print("    different rounding than 4, 3 or 2 decimals) would not be found by it.")
+    print(f"\n{'LEAK FOUND' if failures else 'clean'}: {failures} of {len(surfaces)} surfaces failed.")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

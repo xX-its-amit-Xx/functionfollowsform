@@ -96,10 +96,40 @@ correction:
 | SF3B1 (proto2) | 120 | 17 | 8 | +0.310 [-0.20, +0.69] | 0.840 |
 
 A binary coefficient needs at least two true-fatal and two true-not-fatal cases to exist at all. **CUL3 and
-POLR1C each have exactly ONE replicated change carrying a fatal call**, so their reliability cannot be
-established for the binary task however high the point estimate looks, and both point estimates carry
-intervals that reach below zero or nearly so. They were dropped. Their high AUC and high apparent reliability
-were real; what was missing was the count behind them.
+POLR1C each have exactly ONE replicated change carrying a fatal call**, so their label reliability cannot be
+ESTABLISHED for the binary task however high the point estimate looks, and both point estimates carry
+intervals that reach below zero or nearly so. They were dropped from this build on that ground.
+
+**But they are UNDETERMINED, not incapable, and the stronger claim must not be made** (decisions D-038, D-039,
+D-040, which landed while this unit was being scored). Both measuring sessions swept the fatal-pair threshold
+they had used as a gate: the number of genes passing is 37 at a threshold of 1, 27 at 2, 16 at 5 and 5 at 10,
+and CUL3 and POLR1C pass at 1 and 2 and fail only above. So their exclusion rested on an arbitrary constant,
+not on a measurement. The asymmetric principle that applies is the one this project already wrote down for
+reliability floors and then broke for counts: **a count may INCLUDE a gene (you know its value), but it cannot
+establish the ABSENCE of signal.** Seeing one fatal pair in five attempts at a panel-wide per-pair fatal rate
+of 0.173 is ordinary chance. The practical choice stands on different grounds - HNRNPU, MED12 and NFE2L2 are
+better sampled, so a score on them is interpretable - but the right label for CUL3 and POLR1C is *not yet
+assessable*, and the three most recent decisions withdraw **every** gene exclusion either stream proposed.
+
+### The bias this target set carries, declared rather than defended
+
+**A held-out set chosen by any of these gates is chosen largely by PROTEIN LENGTH.** Measured independently by
+two sessions from different intermediate data: protein length against fatal-replicate-pair count has Spearman
++0.844 and +0.880 over 43 genes; length against replicated-change count +0.823. The causal chain is
+mechanical - length determines how many residues a base editor can target, which determines how many changes
+get replicated, which determines whether reliability can be established at all and how many fatal pairs exist -
+and the same upstream cause also drives AlphaFold confidence (long multi-domain proteins carry more disorder)
+and ClinVar richness (accumulated clinical testing). **Five apparently independent axes, one upstream cause.**
+
+So **MED12 (2,177 residues) is in this box substantially because it is long**, and CUL3 (768) and POLR1C (346)
+are out substantially because they are short. That is a bias to declare, not a quality criterion to be proud
+of. Two qualifications keep it from being the whole story: **NFE2L2 is only 605 residues and still carries 14
+replicated changes**, so it partly escapes the pattern; and HNRNPU at 806 residues passes marginally and
+gate-dependently. The honest statement of the limit is that **short genes cannot currently be assessed at all
+in this screen**, and a length-balanced held-out set would have to draw genes within length strata. Relatedly,
+when quoting the standing missense bar of +0.091, always quote the gate with it: that figure is the
+5-fatal/20-total scorability setting, and looser gates lower it because unpowered pairs dilute the mean
+(+0.057 to +0.097 across settings).
 
 **The generalisable principle, and it is the most transferable thing in this unit.** A reliability estimate's
 unit must be the thing being predicted. Here the thing predicted is a distinct amino-acid change, so the
@@ -190,9 +220,19 @@ its end - each block now gives up its **best-measured** change (the most guides)
 broken at random. The number of blocks is unchanged, so **the preference costs nothing in set size**.
 
 **What it bought.** 60 of the 112 held-out changes (53.6%) rest on two or more guides and 52 on one, against
-**15 of 96 (15.6%) in ffff-proto2**: a 3.4-fold enrichment in better-measured scored labels. Measured against
-the same sampler with the preference switched off, the same 112-case design would have held 17 multi-guide
-changes (15%), so essentially all of the gain is the preference and not the gene change.
+**15 of 96 (15.6%) in ffff-proto2**: a 3.4-fold enrichment in better-measured scored labels. The comparison was
+made properly, by running the same sampler on the same three genes at the same sizes with the preference
+switched off: that gives **15 of 112 (13%)**, so essentially all of the gain is the preference and not the
+gene change.
+
+**A second effect of the preference, measured and not anticipated: it roughly doubled the positive class.**
+With the preference off, the same 112-case design holds **10** fatal missense changes (HNRNPU 6, MED12 2,
+NFE2L2 2); with it on, **16** (6, 4, 6). MED12 and NFE2L2 would both have sat exactly on the two-per-label
+floor and the box would have been one flipped label from unscorable. The likely mechanism is the one the
+preference was chosen for: a change resting on a single noisy guide near the cut falls on either side of it
+about equally, so averaging two guides moves genuinely lethal changes onto the fatal side more often than it
+moves tolerated ones. It is reported as an observed composition difference rather than as a demonstrated
+de-biasing, because one draw cannot separate those.
 
 **What it cost, stated plainly because it is a real cost and not a rounding error.** Preferring the
 better-measured changes for the hold-out **takes them out of what an agent can measure.** 60 of the 79
@@ -201,7 +241,8 @@ multi-guide changes of these three proteins are now held out, leaving the measur
 **scored** label is unbeatable noise, because no strategy can correlate with a label that is itself a coin
 flip, whereas a noisy **measured** neighbour is only a weaker witness and an agent can buy several of them.
 Reliability was spent where it cannot be replaced. A reader who disagrees with that trade can flip
-`PREFER_GUIDES` in `u31_build3.py` and rebuild; the alternative set is 17 multi-guide of 112.
+`PREFER_GUIDES` in `u31_build3.py` and rebuild; the alternative set is 15 multi-guide of 112, with 10 fatal
+missense changes instead of 16.
 
 **It was deliberately not a filter to multi-guide changes only.** The three proteins hold 79 multi-guide
 changes between them and only 13 of those carry a fatal call, so a multi-guide-only hold-out would be badly
@@ -383,7 +424,7 @@ cheaper than another target swap:
 
 | archive | files | bytes | sha256 |
 |---|---|---|---|
-| `ffff-proto3.public.tar.gz` | 12 | 23,933 | `b504d9f0186f881601fd13cdd6adcf3c8711a96e12a96795691fc9dadbe15109` |
+| `ffff-proto3.public.tar.gz` | 12 | 24,789 | `aabcfa21c3e86c063907cf2832f210fa5873474eafc8bb1d39563e8ddb7eed31` |
 | `ffff-proto3.private.tar.gz` | 7 | 28,928 | `afc51f0e4d6dbb0e4fa4c4fab5acd84f772d33e4ac9a3f3c29c6d7a087c18cc1` |
 
 Both digests were recomputed from the files on disk with `Get-FileHash -Algorithm SHA256` and agree with what
@@ -404,17 +445,21 @@ Six tests:
 2. **No held-out LFC value at usable precision: 0 hits.** Each of the 112 held-out changes' true LFC was
    searched for in every public file, with and without its sign, as a whole-number token. At the precision the
    truths are stored at (4 decimals) and at full `repr`: **0 hits**.
-3. **Two 3-decimal coincidences, named here rather than left for a reviewer to find.** Searching at 3 decimals
-   finds `-0.041` in `sandbox.py` and `SPECIFICATION.md` and `+0.195` in `SPECIFICATION.md`. Neither is a leak
-   and both are explained: `-0.041` is the Spearman rho from D-023 quoted in a comment about why task 1 is
-   split (the matching case, `MED12_R483*`, has LFC **+0.041**, the opposite sign), and `+0.195` is BroadBox's
-   own 95th-percentile guessing bar quoted in section 5 of the specification (the matching case,
-   `HNRNPU_E437K`, happens to round to 0.195). Both cases are **not fatal**, with LFC near zero and far above
-   the cut of -0.8547, so even a reader who guessed the association would learn a label they would have
-   guessed anyway. The numbers were left as measured: altering a quoted statistic's precision to dodge a
-   false-positive test is worse practice than documenting the coincidence. The general point is that a
-   3-significant-figure number carries about 10 bits and will collide with something in any document of this
-   length.
+3. **Four 3-decimal coincidences, named here rather than left for a reviewer to find.** Searching at 3
+   decimals finds `-0.041` (in `sandbox.py` and `SPECIFICATION.md`) and `0.173`, `0.097` and `0.195` (in
+   `SPECIFICATION.md`). None is a leak and each is an unrelated statistic the specification quotes:
+   `-0.041` is D-023's Spearman rho for structural quality against per-pair score; `0.173` is the panel-wide
+   per-replicate-pair fatal rate from D-040; `0.097` is the standing missense bar at a looser scorability
+   gate; `0.195` is BroadBox's own 95th-percentile guessing bar from section 5. The four held-out changes they
+   collide with are `MED12_R483*` (+0.0410), `HNRNPU_D65N` (+0.1727), `HNRNPU_V196I` (-0.0974) and
+   `HNRNPU_E437K` (-0.1952), and **all four are NOT FATAL**, with LFC within 0.2 of zero against a cut of
+   -0.8547. That is not luck: **no fatal case in this box has an LFC within 0.25 of zero** (0 of 23), so a
+   small number appearing in prose can only ever collide with a tolerated change, and a reader who guessed the
+   association would learn a label they would have guessed anyway. The numbers were left as measured, because
+   altering a quoted statistic's precision to dodge a false-positive test is worse practice than documenting
+   the coincidence. The general point: a 3-significant-figure number carries about 10 bits, so it will collide
+   with something in any document of this length, and a leak test at that precision measures document length
+   rather than leakage.
 4. **No per-case truth label outside the example answer.** Every public JSON file was walked for any number
    keyed by a held-out case identifier. Only `examples/submission.json` has them - 224 entries, which is the
    112 labels and the 112 predicted values - and their only distinct values are `0.5` and `-1.5`, BroadBox's
@@ -473,7 +518,12 @@ A `null` means **not comparable**, never zero: a constant answer's coefficient h
 - The stop-gain control is reportable on **one** of three proteins (MED12), worse than ffff-proto2's one of
   three only in that two of the three here cannot ever qualify: NFE2L2 has 4 measured stop-gains in total.
 - The multi-guide preference removes most well-measured changes from the measurable pool (section 3). That
-  trade is argued, not proven, and a run with `PREFER_GUIDES = False` would test it directly. It was not run.
+  trade is argued, not proven. The alternative hold-out was measured (15 multi-guide of 112, and only 10 fatal
+  missense changes against 16), but no strategy was scored against it, so whether the reference strategy would
+  do better with better witnesses and worse labels is untested.
+- **The target set is length-biased and that bias is declared, not removed** (section 2). MED12 is in the box
+  substantially because it is 2,177 residues long. A length-balanced set would need genes drawn within length
+  strata, and short genes cannot currently be assessed in this screen at all.
 - The screen condition is still unverified (u15): LFC may include drug-response screens, so "fatal" may in
   places mean "sensitive to whatever that screen applied". This matters more for NFE2L2 than for any previous
   target, because NFE2L2/NRF2 is **the** antioxidant-stress transcription factor: if any of these three screens
