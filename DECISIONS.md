@@ -440,3 +440,20 @@ Answers the orchestrator's new assignment and the brief's one unfilled column. T
 **BRCA2, which the orchestrator flagged:** it has NO AlphaFold model, so interface annotation is its ONLY structural evidence, and it exists - 10 measured positions at biological interfaces, with named partners including RAD51, PALB2 ("Partner and localizer of BRCA2", positions 26 and 31), PLK1 (206, 208), HSF2BP (2276, 2307, 2331) and DMC1 (2407).
 **CORRECTION FOR ffff-cases: FAS position 276 IS a FADD-contact residue** per PDBe experimental structures, so their statement that the screen covers no FAS interface residues is wrong by one, and FAS can contribute a scorable item after all. FAS 240 and 241 contact Calmodulin-1. Their point stands that coverage of the death domain is otherwise 4 positions out of ~85.
 **LEAKAGE, per D-025:** every row is marked `agent_findable_in_one_query = True`. All of this is a public API an agent with a browser reaches in one request, so NONE of it can be scored as discovery. It is valuable only as a link whose ASSEMBLY into a causal chain is scored, with each link carrying its own evidence.
+
+## D-026 (2026-12-01, result of D-023's missense split): the shortcut is CLOSED, and nothing yet demonstrates discovery
+Measured, one run each, mean missense MCC as the headline:
+| strategy | experiments | missense MCC | stop-gain MCC |
+|---|---|---|---|
+| neighbour_scan (reference) | 60 | +0.107 (HNRNPU +0.609, KPNB1 -0.167, SF3B1 -0.122) | not comparable |
+| stop_gain (the shortcut) | 0 | NOT COMPARABLE | not comparable |
+| uninformed coin flip | 0 | +0.117 | +0.250 |
+| all_ones / all_zeros | 0 | not comparable | not comparable |
+BroadBox's own 100 random draws: median -0.002, 95th percentile +0.184.
+TWO FINDINGS, and they point opposite ways.
+1. The split did what it was for. The zero-experiment stop-gain rule that previously matched or beat every agent is now CONSTANT on missense changes, so its MCC is undefined and it is reported not_comparable. The route by which an agent scored well by recognising essential genes is closed, not merely penalised.
+2. But the reference strategy, spending all 60 experiments, scores +0.107 against a coin flip's +0.117 and below the 95th percentile of random draws (+0.184). It is indistinguishable from guessing. That is reported as measured and was NOT tuned away.
+So the box now measures the right thing, and the measurement says that neither our reference strategy nor any free shortcut can do it. BroadBox's gate 1 (a sensible approach gets somewhere) is therefore NOT demonstrated, which is an advisory (D6), not a hard failure: check reports 0 hard failures, 0 errors, "Ready for review".
+THE USEFUL NUANCE, which says the task is not impossible: per protein, HNRNPU scores +0.609 while KPNB1 (-0.167) and SF3B1 (-0.122) are at or below chance. The task IS learnable where the data supports it. Combined with D-021 (84% of held-out labels rest on a single guide), the implication is that target selection, not task design, is the next lever: choose target proteins by guides-per-change and by whether their stop-gains separate from controls, not by how interesting the protein is. That is the first thing to try after the hackathon.
+Packed: public ffff-proto2.public.tar.gz 12 files 17,111 bytes sha256 2fc4294b7c86424de2368fd75c21ef9837887e7462e7ba66a2aa73d67cbd20a1; private 7 files 27,851 bytes sha256 76886bc944aec304a9400d54b79496418b015267f831d67b7dfb36433b011576.
+Leak check on the extracted public archive: no held-out LFC value in any public file, no private member, no per-case truth label outside the example, and the example answer is all-ones (agreeing with truth on 31 of 96 by accident, matching no true LFC).
