@@ -1,0 +1,7 @@
+protein_id,variant_id,predicted_lfc
+GENE1,p.A10V,-1.8
+GENE1,p.G11D,-0.3
+GENE1,p.C12Y,-1.1
+GENE2,p.R20W,0.0
+GENE2,p.L21P,-1.5
+GENE2,p.S22A,-0.6
