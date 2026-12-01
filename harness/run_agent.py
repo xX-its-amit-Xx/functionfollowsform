@@ -1,6 +1,7 @@
 """Run one AI scientist against a FunctionFollowsForm sandbox and save everything the run produced.
 
     python -P harness/run_agent.py --box ffff-proto2 --agent claude
+    python -P harness/run_agent.py --box ffff-proto2 --agent claude --model claude-sonnet-5-5
 
 The API key is read from the environment, never from a file and never from the command line, so it
 cannot end up in a log or in git. Set ANTHROPIC_API_KEY (Claude Code) or OPENAI_API_KEY (Codex CLI)
@@ -24,15 +25,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STARTER = os.path.join(ROOT, "starter")
 
 AGENTS = {
-    # {URL}, {CREDENTIAL} and {PROMPT_FILE} are filled in before the command runs.
+    # {URL}, {CREDENTIAL}, {PROMPT_FILE} and {MODEL} are filled in before the command runs.
+    # {MODEL} becomes the program's own model option when --model is given, and nothing when it is
+    # not, so leaving --model off runs exactly the command this script ran before it had the option.
     "claude": (
-        'claude --print --permission-mode bypassPermissions '
+        'claude --print {MODEL}--permission-mode bypassPermissions '
         '--mcp-config \'{"mcpServers":{"lab":{"type":"http","url":"{URL}",'
         '"headers":{"Authorization":"Bearer {CREDENTIAL}"}}}}\' '
         '--allowedTools "mcp__lab__*" --disallowedTools WebSearch WebFetch Bash Read Write Edit '
         '< "{PROMPT_FILE}"'),
     "codex": (
-        'codex exec -c \'mcp_servers.lab.url="{URL}"\' '
+        'codex exec {MODEL}-c \'mcp_servers.lab.url="{URL}"\' '
         '-c \'mcp_servers.lab.http_headers={"Authorization"="Bearer {CREDENTIAL}"}\' '
         '-c mcp_servers.lab.tool_timeout_sec=300 -c \'web_search="disabled"\' '
         '- < "{PROMPT_FILE}"'),
@@ -71,8 +74,13 @@ def main():
     ap.add_argument("--agent", default="claude", choices=sorted(AGENTS) + ["custom"],
                     help="which agent program to run; use 'custom' with --agent-cmd")
     ap.add_argument("--agent-cmd", help="command template for any agent program. {URL}, {CREDENTIAL}, "
-                                        "{PROMPT_FILE} and {LAB} (the agent's own lab folder) are "
-                                        "substituted.")
+                                        "{PROMPT_FILE}, {MODEL} and {LAB} (the agent's own lab folder) "
+                                        "are substituted.")
+    ap.add_argument("--model", help="which model the agent program should run, for example "
+                                    "claude-sonnet-5-5. Left off, the agent program picks its own "
+                                    "default and the command is unchanged. Worth setting: some models "
+                                    "decline this box's framing (base editing and cell death) before "
+                                    "the agent acts at all, which ends the run with no experiments.")
     ap.add_argument("--label", default="", help="a short name for this run, used in the results folder")
     ap.add_argument("--timeout-minutes", type=int, default=190,
                     help="give up on the agent after this long (the run's own limit is 180 minutes)")
@@ -92,6 +100,9 @@ def main():
     cmd_tpl = a.agent_cmd or AGENTS.get(a.agent)
     if not cmd_tpl:
         die("--agent custom needs --agent-cmd.")
+    if a.model and "{MODEL}" not in cmd_tpl:
+        die("--agent-cmd has no {MODEL} in it, so --model would be silently ignored and the run would\n"
+            "use the agent program's default model. Put {MODEL} in the template, or drop --model.")
     key_env = KEY_ENV.get(a.agent)
     if key_env and not os.environ.get(key_env) and not a.agent_cmd:
         die(f"{key_env} is not set. Export your API key first; this script never reads it from a file\n"
@@ -113,6 +124,7 @@ def main():
         cmd = (cmd_tpl.replace("{URL}", info["url"])
                       .replace("{CREDENTIAL}", info["credential"])
                       .replace("{LAB}", lab_dir)
+                      .replace("{MODEL}", f"--model {a.model} " if a.model else "")
                       .replace("{PROMPT_FILE}", info["prompt"]))
         agent_log = os.path.join(out, "agent-stdout.txt")
         with open(agent_log, "w", encoding="utf-8") as al:
@@ -165,7 +177,7 @@ def main():
                 print(f"warning: could not fully copy {name}: {e}")
     scores = dict(re.findall(r"^\s{2}([a-z][\w .@]*?):\s+([-\d.]+)\s*$", text, re.M))
     used = m.group(1) if (m := re.search(r"Experiments used:\s+(\d+ of \d+)", text)) else None
-    manifest = {"when": stamp, "box": a.box, "agent": a.agent, "label": a.label,
+    manifest = {"when": stamp, "box": a.box, "agent": a.agent, "model": a.model, "label": a.label,
                 "run_url": info.get("url") if "info" in dir() else None,
                 "experiments_used": used, "scores": scores, "saved": saved,
                 "copy_errors": copy_errors,
