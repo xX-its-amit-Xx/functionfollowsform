@@ -1,0 +1,105 @@
+{
+  "route_id": "R13",
+  "route_name": "Anoikis",
+  "nccd2018_term": "Anoikis",
+  "nccd2018_definition_verbatim": "Anoikis. Specific variant of intrinsic apoptosis initiated by the loss of integrin-dependent anchorage.",
+  "is_death": true,
+  "definition_only": false,
+  "summary": "An epithelial cell that loses its grip on the extracellular matrix kills itself. The signal is the absence of an integrin signal. It is a variant of R01 - BCL-2 overexpression protects - and it is listed separately because its TRIGGER is a mechanical and adhesive state rather than an internal defect.",
+  "steps": [
+    {
+      "step_id": "R13.S1",
+      "from_molecule": "disruption of epithelial cell-matrix interaction",
+      "to_molecule": "apoptosis (anoikis)",
+      "relation": "induces",
+      "source": "Frisch SM, Francis H. Disruption of epithelial cell-matrix interactions induces apoptosis. J Cell Biol. 1994;124:619-626.",
+      "source_key": "frisch1994",
+      "source_type": "primary_research",
+      "source_pmid": "8106557",
+      "source_doi": "10.1083/jcb.124.4.619",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Names anoikis; bcl-2 overexpression protects; normal fibroblasts do not undergo it and ras/src transformation abrogates it.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "anchorage-dependence: death in suspension that does not occur on matrix",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "The record's controls are the interesting part: normal fibroblasts do NOT do it, and v-Ha-ras or v-src transformation ABOLISHES it. So a transformed line may well be anoikis-resistant by construction."
+    },
+    {
+      "step_id": "R13.S2",
+      "from_molecule": "anoikis signal",
+      "to_molecule": "BAX/BAK-dependent intrinsic apoptosis (route R01)",
+      "relation": "is a variant of",
+      "source": "Galluzzi L, Vitale I, Aaronson SA, et al. Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death Differ. 2018;25(3):486-541.",
+      "source_key": "nccd2018",
+      "source_type": "consensus_nomenclature",
+      "source_pmid": "29362479",
+      "source_doi": "10.1038/s41418-017-0012-4",
+      "source_url": null,
+      "read_method": "PART",
+      "read_note": "PubMed Central full text retrieved; 'Box 1 Operational definitions' read in full and quoted verbatim, plus the opening of the 'Intrinsic apoptosis' section and the 'Parthanatos' and 'Entotic cell death' sections located by string search. The other ~130 kB of the article was not read.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "see R01's observables; bcl-2 overexpression protects (frisch1994)",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "probably_vetoed_in_an_attached_screen",
+      "basis": "Anoikis is triggered by LOSS OF ANCHORAGE. Cells in an attached pooled screen have anchorage, and frisch1994 reports that ras/src transformation abolishes anoikis in any case. MY OWN JUDGEMENT, not a measurement: this route is not expected to be the one a missense change takes in our instrument.",
+      "source_key": "frisch1994"
+    },
+    "OVCAR8": {
+      "verdict": "probably_vetoed_in_an_attached_screen",
+      "basis": "Anoikis is triggered by LOSS OF ANCHORAGE. Cells in an attached pooled screen have anchorage, and frisch1994 reports that ras/src transformation abolishes anoikis in any case. MY OWN JUDGEMENT, not a measurement: this route is not expected to be the one a missense change takes in our instrument.",
+      "source_key": "frisch1994"
+    },
+    "MELJUSO": {
+      "verdict": "probably_vetoed_in_an_attached_screen",
+      "basis": "Anoikis is triggered by LOSS OF ANCHORAGE. Cells in an attached pooled screen have anchorage, and frisch1994 reports that ras/src transformation abolishes anoikis in any case. MY OWN JUDGEMENT, not a measurement: this route is not expected to be the one a missense change takes in our instrument.",
+      "source_key": "frisch1994"
+    },
+    "A375": {
+      "verdict": "probably_vetoed_in_an_attached_screen",
+      "basis": "Anoikis is triggered by LOSS OF ANCHORAGE. Cells in an attached pooled screen have anchorage, and frisch1994 reports that ras/src transformation abolishes anoikis in any case. MY OWN JUDGEMENT, not a measurement: this route is not expected to be the one a missense change takes in our instrument.",
+      "source_key": "frisch1994"
+    },
+    "HA1E": {
+      "verdict": "probably_vetoed_in_an_attached_screen",
+      "basis": "Anoikis is triggered by LOSS OF ANCHORAGE. Cells in an attached pooled screen have anchorage, and frisch1994 reports that ras/src transformation abolishes anoikis in any case. MY OWN JUDGEMENT, not a measurement: this route is not expected to be the one a missense change takes in our instrument.",
+      "source_key": "frisch1994"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Compare the same change in attached culture and in suspension. If death needs detachment, it is anoikis.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "0 of 47 panel genes are ECM-integrin adhesion genes. ICAM1 is in the panel and IS an adhesion molecule, but it is an immunoglobulin-family cell-cell adhesion receptor, not an integrin binding extracellular matrix. Counting ICAM1 as an anoikis node would be a word-match, not a mechanism. (My own call, stated so it can be contested.)",
+    "No record read here tests anoikis in any of our five lines."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 2,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 1
+}

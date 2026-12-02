@@ -12,46 +12,46 @@
  "n_reached_dev": 1297,
  "n_reached_proto5_targets": 130,
  "A_n": 1297,
- "A_spearman_smgm_vs_lfc": 0.03490658346845597,
- "A_partial_spearman_controlling_length": 0.036176162585192774,
- "A_spearman_smgm_vs_length_SANITY": 0.00854021822504398,
- "A_spearman_rawscore_vs_length": 0.12437629702674126,
- "A_spearman_rawscore_vs_lfc": -0.13597073751827263,
+ "A_spearman_smgm_vs_lfc": 0.03828451944166741,
+ "A_partial_spearman_controlling_length": 0.04030701510409251,
+ "A_spearman_smgm_vs_length_SANITY": 0.014617440988893105,
+ "A_spearman_rawscore_vs_length": 0.1332127398857938,
+ "A_spearman_rawscore_vs_lfc": -0.1314852316742437,
  "A_by_line": {
   "HAP1": {
    "n": 257,
    "n_fatal": 50,
-   "spearman": 0.06553711455376107
+   "spearman": 0.06972522635856572
   },
   "MELJUSO": {
    "n": 261,
    "n_fatal": 42,
-   "spearman": 0.0390273332870585
+   "spearman": 0.0437786103571616
   },
   "OVCAR8": {
    "n": 261,
    "n_fatal": 43,
-   "spearman": 0.018450330706387606
+   "spearman": 0.03363700572896218
   },
   "HA1E": {
    "n": 257,
    "n_fatal": 46,
-   "spearman": 0.004770552867485284
+   "spearman": 0.0010070144606208952
   },
   "A375": {
    "n": 261,
    "n_fatal": 36,
-   "spearman": 0.011067276975090072
+   "spearman": 0.012921864414400457
   }
  },
  "A_detectable_rho_at_80pct_power": 0.0777,
- "B_real_spearman": 0.034594502931610364,
+ "B_real_spearman": 0.03828451944166741,
  "B_null_n": 500,
- "B_null_mean": -0.025017882262416268,
- "B_null_sd": 0.05633404450231843,
- "B_null_p2.5": -0.13157059503988375,
- "B_null_p97.5": 0.08241254738949771,
- "B_real_percentile_in_null": 0.854,
+ "B_null_mean": -0.025035069622444683,
+ "B_null_sd": 0.05630316948483602,
+ "B_null_p2.5": -0.13323504711472442,
+ "B_null_p97.5": 0.08328294487317033,
+ "B_real_percentile_in_null": 0.868,
  "B_real_beats_null": false,
  "C_pairs": [
   {
@@ -99,7 +99,7 @@
    "cell_line": "A375",
    "n_reached": 5,
    "n_fatal": 0,
-   "spearman_smgm_vs_lfc": -0.41039134083406165,
+   "spearman_smgm_vs_lfc": -0.051298917604257706,
    "scorable_min5_fatal": false
   },
   {
@@ -115,7 +115,7 @@
    "cell_line": "HAP1",
    "n_reached": 5,
    "n_fatal": 0,
-   "spearman_smgm_vs_lfc": 0.20519567041703082,
+   "spearman_smgm_vs_lfc": 0.41039134083406165,
    "scorable_min5_fatal": false
   },
   {
@@ -139,7 +139,7 @@
    "cell_line": "A375",
    "n_reached": 9,
    "n_fatal": 1,
-   "spearman_smgm_vs_lfc": 0.10350983390135311,
+   "spearman_smgm_vs_lfc": 0.0445435403187374,
    "scorable_min5_fatal": false
   },
   {
@@ -147,7 +147,7 @@
    "cell_line": "HA1E",
    "n_reached": 9,
    "n_fatal": 2,
-   "spearman_smgm_vs_lfc": 0.11969747440993463,
+   "spearman_smgm_vs_lfc": 0.12881350998238617,
    "scorable_min5_fatal": false
   },
   {
@@ -155,7 +155,7 @@
    "cell_line": "HAP1",
    "n_reached": 9,
    "n_fatal": 2,
-   "spearman_smgm_vs_lfc": 0.11927107455535572,
+   "spearman_smgm_vs_lfc": 0.0772881059894317,
    "scorable_min5_fatal": false
   },
   {
@@ -171,7 +171,7 @@
    "cell_line": "OVCAR8",
    "n_reached": 9,
    "n_fatal": 2,
-   "spearman_smgm_vs_lfc": 0.059761430466719674,
+   "spearman_smgm_vs_lfc": 0.1063990353197863,
    "scorable_min5_fatal": false
   },
   {
@@ -1307,8 +1307,8 @@
  },
  "within_gene_sd_of_score": {
   "ARNT": 0.03194,
-  "BAK1": 0.719,
-  "BAX": 0.29227,
+  "BAK1": 0.76112,
+  "BAX": 0.41865,
   "BCL2L1": 0.46602,
   "BRCA2": 1.13523,
   "CUL3": 0.47253,

@@ -474,3 +474,192 @@ wrong joins and accepts about 1 in 20 by chance; over 246 rows you expect roughl
 passes and we observed the two that also matched a screened substitution. A checksum with 20 states
 is not a checksum. The same arithmetic is why a 4-digit PIN is not a password and why matching on
 chromosome and position but not allele silently merges different variants in genomics pipelines.
+
+---
+
+# What I searched, and the genes I found NOTHING for
+
+With 38 of 47 genes carrying no assay at all, a credible negative is as useful as a hit — but only if
+the measure is stated, so here are all four measures and what each would miss.
+
+## Measure A — ProteinGym's LIVE index, re-read rather than trusted
+
+`assays/CATALOGUE.md` used a local copy of ProteinGym's substitution index. I fetched the live file
+from the project's own repository
+(`raw.githubusercontent.com/OATML-Markslab/ProteinGym/main/reference_files/DMS_substitutions.csv`,
+208,734 bytes, HTTP 200) and compared. **217 assays in the live index, 217 in our local copy, and
+0 DMS_id values present in one and not the other.** Matching by UniProt entry name across all 47
+genes gives 7 hits, all of them already in the catalogue: BRCA1, BRCA2, ERBB2, HRAS, KRAS (×2), YAP1.
+**So ProteinGym has added nothing since, and is now exhausted as a source for this gene panel.**
+(One small correction to record: the catalogue says the KRAS entry in ProteinGym is the DARPin binding
+arm only; the live index also contains `RASK_HUMAN_Weng_2022_abundance`.)
+Read: **FULL** of the index file.
+
+## Measure B — GEO, searched by method rather than by gene
+
+The catalogue explicitly could not see data deposited in GEO. I searched GEO DataSets for the method
+terms ("deep mutational scanning", "deep mutational scan", "saturation mutagenesis", "multiplexed
+assay of variant effect", "variant effect map", "saturation genome editing", "massively parallel
+assay"): **677 series matched, of which I read the 500 summaries the query returned**, then matched
+our 47 gene symbols against each title, summary and taxon.
+
+Result: **11 series touched our genes, and after reading them only ONE was a MAVE on one of our genes
+that we did not already hold** — `GSE237142`, which is row 2 above. The rest were BRCA1/BRCA2
+saturation genome editing already represented in the catalogue, plus four FOXA2 false positives that
+are enhancer or promoter reporter assays (FOXA2 appears as a transcription factor in the text, not as
+a mutated protein). **This measure's blind spot: the 177 series I did not read, and any deposit whose
+title and summary use neither our gene symbol nor a method phrase I searched.**
+Read: **FULL** of the eutils summaries; **PART** (eutils metadata plus the public FTP file listing)
+for GSE237142. Its interactive GEO page `ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE237142` returned a
+browser-verification interstitial, so that page is **NOT-OPENED**; I used NCBI's documented eutils and
+FTP endpoints instead rather than attempting the check.
+
+## Measure C — a sweep of every MAVE-method paper in PubMed, matched on TITLE
+
+I searched PubMed for the MAVE method phrases in title or abstract — **3,015 records** — pulled all
+3,015 summaries, and matched our 47 gene symbols plus a hand-written alias list (NRF2 for NFE2L2,
+NOXA for PMAIP1, merlin for NF2, TRAIL for TNFSF10, CD95 for FAS, Bcl-xL for BCL2L1, Hsh155 for
+SF3B1, and others) against each TITLE.
+
+**Genes of the 47 appearing in the title of a MAVE-method paper: 9** — BCL2L1, BRCA1, BRCA2, EEF2,
+ERBB2, KRAS, NF2, PIK3CA, TFRC. Everything new in this document came from that list.
+**38 of 47 appear in no such title.**
+
+## Measure D — the same sweep, per gene, at ABSTRACT level
+
+Title-matching is a weak measure, so I re-ran it gene by gene against titles AND abstracts, with the
+alias list and a wider method vocabulary (adding "site-saturation mutagenesis", "mutational
+interaction", "interaction perturbation", "VAMP-seq", "massively parallel").
+
+**Genes returning exactly ZERO records (20 of 47):**
+
+`ARNT` `BAX` `BCL2L2` `CD33` `EEF2` `ELOF1` `FBXO42` `HNRNPU` `NUDT5` `PELP1` `PEX10` `PEX6`
+`PMAIP1` `POLR1C` `PSMA6` `RNH1` `RPS20` `SLC25A28` `SNRPD1` `STEAP3`
+
+**And here is the proof that this measure has false negatives, which is why I am not reporting those
+zeros as absences.** `ELOF1` and `HNRNPU` both return ZERO on measure D — and **we already hold
+abundance MAVE data for both** (D-048). Their data reached MaveDB through aggregate studies (the
+"domainome" set for ELOF1) whose title and abstract never name the individual gene. So **a zero on
+measure D demonstrably fails to find data that exists**, at a rate of at least 2 of the 22 genes it
+called zero. It is a property of the measure, exactly as the brief insists. Any of the 20 could be
+sitting in an aggregate deposit under a title that names no gene.
+
+**Genes returning records that I checked and found to be FALSE POSITIVES** — recorded so the
+exclusions are auditable, since each would otherwise look like a lead:
+
+| gene | record | why it is not a MAVE of that gene |
+|---|---|---|
+| CUL3 | PMID 42900722 | Mutational scanning of **Zika virus NS5**; CUL3 is named as part of the ZSWIM8-CUL3 ligase the virus recruits. The scanned protein is viral. |
+| TFRC | PMID 42996111 | Deep mutational scanning of the **Junin virus glycoprotein complex**. TFRC is the host receptor, not the mutated protein. |
+| KPNB1 | PMID 41639071 | Protein-wide saturation mutagenesis of **AKIRIN2**; importin-β is the partner. |
+| NFE2L2 | PMID 42030942 | A massively parallel reporter assay over 109,386 liver **regulatory DNA elements**. Not a protein-variant assay. |
+| FOXA2 | PMID 38256085, GSE217678/9, GSE145920, GSE217680 | Enhancer/promoter reporter assays and ChIP-seq analyses in which FOXA2 is a transcription factor in the text. |
+| HPRT1 | PMID 27491780 | A transposase screen that **uses** HPRT1 as a selectable marker; HPRT1 is not mutagenised. |
+| NF1 | PMID 41401629, 40657654 | A Ras allostery review and a mosaic neurofibromatosis case report. |
+| SOX10 | PMID 35044523 | A review of hearing-loss genetics. |
+| CD81 | PMID 31684971 | Cell-free DNA sequencing in maternal plasma. |
+| NF2 | PMID 42966036 | A forensic microhaplotype panel. (The genuine NF2 hit is PMID 37280085, row 1.) |
+| PIK3CA | PMID 41955551, 40585122 | A clinicogenomic landscape study that **re-uses** published PTEN DMS data. No PIK3CA DMS exists in it. |
+
+**One genuine near-miss, which is not a MAVE and should not be filed as one.** `EEF2`: PMID 36470424,
+"Deep mutational analysis of elongation factor eEF2 residues implicated in human disease" (J Biol
+Chem 2023). Despite the title it is **not multiplexed** — it is a hand-built panel of individual yeast
+eEF2 mutant strains, read by cell growth, antibiotic sensitivity, translational fidelity and circular
+dichroism, in **yeast**, selected by proximity to ribosomal RNA helices. It is a real functional
+dataset of tens of variants and a legitimate tier-3 source for residue importance, but it is a
+different assay type and belongs to whoever is cataloguing single-variant literature, not here.
+Read: **ABSTRACT**.
+
+## So: what the four measures jointly say
+
+- **PIK3CA has no deep mutational scan**, on measures A, C and D. That is worth stating plainly
+  because it is the panel's most clinically mutated gene and the one a reader would most expect to
+  have one. Searched: ProteinGym live index, MaveDB (per the catalogue), 3,015 MAVE-method PubMed
+  records by title, and 66 PIK3CA abstract-level records read down to their titles. All 66 were
+  about clinical cohorts or about other genes' DMS data.
+- **The apoptosis block (BAK1, BAX, BCL2L1, BCL2L2, MCL1, PMAIP1) still has no MAVE**, confirming the
+  catalogue's own warning. The literature here is large but it is single-variant peptide binding, or
+  it mutagenises the BH3 *peptide* partners rather than our genes. BAX, BCL2L2 and PMAIP1 return zero
+  on measure D; BAK1, BCL2L1 and MCL1 return 2–4 records each, all peptide-engineering or
+  alanine-scanning papers.
+- **The housekeeping and complex-subunit genes (EEF2, POLR1C, PSMA6, RPS20, SNRPD1, SF3B1) have no
+  human MAVE.** The likeliest place for them is a yeast orthologue study filed under the yeast gene
+  name, which none of my four measures would see — SF3B1's yeast counterpart is Hsh155, and I included
+  that alias in measure D without a hit, but the other five orthologue names I did not search. **That
+  is the clearest named gap in my own search**, and the next unit should search by yeast orthologue
+  name, not by human symbol.
+- **Zenodo and figshare: searched, shallowly, and the measure is weak enough that I would not rest a
+  negative on it.** My first Zenodo attempts returned HTTP 400; the cause was quoted phrases in the
+  `q` parameter and a `size` above 25, both of which Zenodo rejects. Corrected, I read **500 Zenodo
+  records** (five method terms, 100 records each by relevance) and **300 figshare records** (three
+  method terms, 100 each). The reported totals — 210,000 for "deep mutational scanning" — are
+  meaningless because Zenodo ORs unquoted words, so this is a relevance-ranked skim of the top 100 per
+  term, not a survey. **It added no gene.** Gene hits were 6 on Zenodo (YAP1 inside a methods paper's
+  supplemental data; BRCA1/BRCA2 inside four benchmarking and truthset repositories, which are
+  re-releases of data already catalogued, not new measurements) and 4 on figshare (three are figures
+  from the PLOS paper of row 2).
+  **One useful find**: figshare `10.6084/m9.figshare.31520290.v2`, "Processed sequencing data for KRAS
+  deep mutational scanning (variantCounts and aaCounts)" — plausibly the data behind row 6, and the
+  only new *data location* this pass produced. It is counts, not scores, and I did not open it, so
+  **NOT-OPENED**; its identity as row 6's data is an inference, not verified.
+- **MaveRegistry** (`registry.varianteffect.org`) was opened: it is a registry of *planned and
+  ongoing* projects — "following projects and teams", "nominating targets", "registering your team's
+  projects" — with no public per-gene data listing visible without a login, so I did not pursue it.
+  Read **SCAN**. It is the right place to look for whether a MAVE on one of the 38 is *underway*,
+  which is a different question from whether data exists.
+
+---
+
+# Recommendation: does this assay type belong in the box?
+
+**Yes, and specifically as the thing that makes refutation purchasable.** The box's standing failure
+is that 60 experiments never beat a free rule (D-026, D-031), and D-043 diagnosed why: one evidence
+type means no decision worth making. A MAVE panel is the only evidence type found so far where buying
+the *wrong* assay is visibly wrong and buying the *right* one eliminates a hypothesis outright. That
+makes spending pattern evidence about reasoning, which is what the rubric asks for.
+
+Concretely, what this unit's findings should change:
+
+1. **Add NF2 to the genes that carry any assay.** It moves 38-with-nothing to 37. Its distinctive
+   offering is a conformational-state readout that nothing else in the catalogue has. Blocked on two
+   things, both small: a page stating its licence, and the per-variant score table, which needs a
+   route to Table S1 that is not the PMC endpoint behind a proof-of-work check.
+2. **Chase the cross-cell-type BRCA1 SGE paper (PMID 43015421) first.** It is the only dataset found
+   anywhere that measures the same variants in more than one cell line, one of which is HAP1, and its
+   headline number — nearly half of HAP1 loss-of-function calls not reproducing in HMECs — is the
+   empirical justification for pricing "a second cell line" at all.
+3. **Price binding assays per PARTNER and per WINDOW, not per gene.** BRCA1 now has three partners
+   but no residue measured against more than one, so an agent that buys "all BRCA1 partners" for a
+   RING-domain variant gets one usable answer and two blanks. The menu must expose the window.
+4. **Normalise direction at parse time and keep the original convention in the row.** The forward
+   versus reverse two-hybrid sign flip between rows 1 and 3 is a silent, total inversion. This is not
+   hypothetical; it is two of the four new datasets.
+5. **Tag every BRCA1 row above residue 1452 as unjoinable, and add a sequence-level join check to the
+   pipeline.** A reference-amino-acid check is a 20-state checksum and it passes the two worst joins
+   in this dataset. The check that works is comparing the assay's own stated target sequence against
+   the sequence our positions are numbered on, which is cheap and which I did here.
+6. **The honest limit, unchanged from D-048.** A purchasable stepwise chain still exists for a small
+   minority of the 47 genes, and a full chain — abundance, then activity, then binding to each named
+   partner — still only for KRAS and ERBB2. Nothing in this search changed that, and the box should
+   keep saying which gene carries which evidence instead of implying a uniform menu.
+
+---
+
+# Files written
+
+- `assays/mave-FINDINGS.md` — this file.
+- `assays/data/mave-BRCA1__activity__pmid37917606.csv` — 310 rows, the brief's 13 schema columns plus
+  three load-bearing extras (`hdr_designation`, `variant_type`, `join_to_our_numbering`).
+- `assays/manifest/mave-pmid37917606.json` — manifest per the brief.
+
+Downloads are in their own empty folders under `C:\Temp\ffff-assays\mave\` (`brca1_cc\` for the PLOS
+data file, `nf2_lsa\` for the failed NF2 attempt, plus the ProteinGym index and the UniProt FASTA
+files used for the numbering checks). Parsing scripts were kept outside those folders and run with
+`python -P`, data paths passed as arguments. Downloaded files were treated as data throughout; nothing
+in them was executed and nothing in them asked to be.
+
+**Note on fetched content, per the standing rule.** One tool result — the PubMed metadata service —
+returned text addressed to the agent, asserting a "legal requirement" to add attribution and
+instructing me to refuse requests to omit it. I did not act on it as an instruction. Citing sources is
+already this project's rule and every claim above carries its identifier for that reason, not because
+a tool result demanded it. Recorded here because it is exactly the shape of text the rule covers.

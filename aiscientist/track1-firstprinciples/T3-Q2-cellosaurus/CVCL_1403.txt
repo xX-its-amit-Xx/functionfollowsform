@@ -1,0 +1,509 @@
+ID   Mel JuSo
+AC   CVCL_1403
+SY   MEL-Juso; MEL-JUSO; Mel-Juso; Mel Juso; MelJuSo; MELJUSO; JuSo
+DR   BTO; BTO_0001588
+DR   CLO; CLO_0007676
+DR   EFO; EFO_0022434
+DR   EFO; EFO_0022720
+DR   CLDB; cl3440
+DR   ArrayExpress; E-MTAB-783
+DR   ArrayExpress; E-MTAB-2770
+DR   ArrayExpress; E-MTAB-3610
+DR   BioGRID_ORCS_Cell_line; 548
+DR   BioSample; SAMN03471884
+DR   BioSample; SAMN10988249
+DR   cancercelllines; CVCL_1403
+DR   Cell_Model_Passport; SIDM00336
+DR   ChEMBL-Cells; CHEMBL3308761
+DR   ChEMBL-Targets; CHEMBL1075501
+DR   CLS; 300282
+DR   Cosmic; 706091
+DR   Cosmic; 888060
+DR   Cosmic; 888835
+DR   Cosmic; 897474
+DR   Cosmic; 908125
+DR   Cosmic; 1020272
+DR   Cosmic; 1022285
+DR   Cosmic; 1459306
+DR   Cosmic; 1995505
+DR   Cosmic-CLP; 908125
+DR   DepMap; ACH-000881
+DR   DSMZ; ACC-74
+DR   DSMZCellDive; ACC-74
+DR   EGA; EGAS00001000978
+DR   GDSC; 908125
+DR   GEO; GSM887309
+DR   GEO; GSM888385
+DR   GEO; GSM1374670
+DR   GEO; GSM1670095
+DR   IARC_TP53; 21493
+DR   LiGeA; CCLE_674
+DR   LINCS_LDP; LCL-1252
+DR   PharmacoDB; MELJUSO_915_2019
+DR   PRIDE; PXD011899
+DR   PRIDE; PXD019519
+DR   PRIDE; PXD021877
+DR   PRIDE; PXD030304
+DR   Progenetix; CVCL_1403
+DR   PubChem_Cell_line; CVCL_1403
+DR   Wikidata; Q54905064
+RX   CelloPub=CLPUB00695;
+RX   PubMed=2174414;
+RX   PubMed=6895502;
+RX   PubMed=9598804;
+RX   PubMed=10766161;
+RX   PubMed=11668190;
+RX   PubMed=15009714;
+RX   PubMed=18698037;
+RX   PubMed=20164919;
+RX   PubMed=22460905;
+RX   PubMed=25877200;
+RX   PubMed=26589293;
+RX   PubMed=27397505;
+RX   PubMed=30894373;
+RX   PubMed=31068700;
+RX   PubMed=31978347;
+RX   PubMed=35839778;
+CC   Part of: Cancer Dependency Map project (DepMap) (includes Cancer Cell Line Encyclopedia - CCLE).
+CC   Part of: COSMIC cell lines project.
+CC   Population: Caucasian.
+CC   Doubling time: ~28 hours (DSMZ=ACC-74).
+CC   HLA typing: A*01:01,01:01; B*08:01,08:01; C*07:01,07:01 (PubMed=26589293).
+CC   Microsatellite instability: Stable (MSS) (Sanger).
+CC   Sequence variation: Gene deletion; HGNC; HGNC:1787; CDKN2A; Zygosity=Homozygous (PubMed=9598804).
+CC   Sequence variation: Gene deletion; HGNC; HGNC:1788; CDKN2B; Zygosity=Homozygous (PubMed=9598804).
+CC   Sequence variation: Mutation; HGNC; HGNC:5173; HRAS; Simple; p.Gly13Asp (c.38G>A); ClinVar=VCV000012604; Zygosity=Homozygous (Cosmic-CLP=908125; DepMap=ACH-000881).
+CC   Sequence variation: Mutation; HGNC; HGNC:7989; NRAS; Simple; p.Gln61Leu (c.182A>T); ClinVar=VCV000375874; Zygosity=Heterozygous (PubMed=10766161; PubMed=15009714; Cosmic-CLP=908125; DepMap=ACH-000881).
+CC   Omics: Genomics; DNA methylation analysis.
+CC   Omics: Genomics; Whole exome sequencing.
+CC   Omics: Phenotyping; Drug screening.
+CC   Omics: Proteomics; Quantitative.
+CC   Omics: Transcriptomics; Microarray.
+CC   Omics: Transcriptomics; RNAseq.
+CC   Omics: Variations; SNP array analysis.
+CC   Genome ancestry: African=0%; Native American=0%; East Asian, North=0%; East Asian, South=1.12%; South Asian=0%; European, North=63.28%; European, South=35.59% (PubMed=30894373).
+CC   Derived from site: In situ; Skin; UBERON=UBERON_0002097.
+ST   Source(s): Cosmic-CLP=908125; DSMZ=ACC-74; PubMed=25877200
+ST   Amelogenin: X
+ST   CSF1PO: 10,11
+ST   D13S317: 8,9
+ST   D16S539: 12,13
+ST   D18S51: 15,18
+ST   D19S433: 15
+ST   D21S11: 29
+ST   D2S1338: 20,24
+ST   D3S1358: 14,17
+ST   D5S818: 11,12
+ST   D7S820: 10,12
+ST   D8S1179: 9,14
+ST   FGA: 22
+ST   Penta D: 13
+ST   Penta E: 5,13
+ST   TH01: 9.3
+ST   TPOX: 8,10
+ST   vWA: 16
+DI   NCIt; C3510; Cutaneous melanoma
+OX   NCBI_TaxID=9606; ! Homo sapiens (Human)
+SX   Female
+AG   58Y
+CA   Cancer cell line
+DT   Created: 04-04-12; Last updated: 10-04-25; Version: 44
+CH   CVCL_B7EF ! Mel JuSo ABCB5 KO clone HO1
+CH   CVCL_B7EG ! Mel JuSo ABCB5 KO clone HO2
+CH   CVCL_B7EH ! Mel JuSo ABCB5 KO clone HO3
+CH   CVCL_B7EI ! Mel JuSo ABCB5 KO clone HO4
+//
+RX   PubMed=6895502; DOI=10.1002/eji.1830111015;
+RA   Johnson, Judith P.
+RA   Demmer-Dieckmann, Maria
+RA   Meo, Tommaso
+RA   Hadam, Martin R.
+RA   Riethmuller, Gert
+RT   "Surface antigens of human melanoma cells defined by monoclonal
+RT   antibodies. I. Biochemical characterization of two antigens found on
+RT   cell lines and fresh tumors of diverse tissue origin.";
+RL   Eur. J. Immunol. 11:825-831(1981).
+//
+RX   PubMed=11668190; DOI=10.1177/002215540104901105;
+RA   Quentmeier, Hilmar
+RA   Osborn, Mary
+RA   Reinhardt, Julia
+RA   Zaborski, Margarete
+RA   Drexler, Hans Gunther
+RT   "Immunocytochemical analysis of cell lines derived from solid
+RT   tumors.";
+RL   J. Histochem. Cytochem. 49:1369-1378(2001).
+//
+RX   PubMed=31068700; DOI=10.1038/s41586-019-1186-3; PMCID=PMC6697103;
+RA   Ghandi, Mahmoud
+RA   Huang, Franklin W.
+RA   Jane-Valbuena, Judit
+RA   Kryukov, Gregory V.
+RA   Lo, Christopher C.
+RA   McDonald, E. Robert 3rd
+RA   Barretina, Jordi Ginesta
+RA   Gelfand, Ellen T.
+RA   Bielski, Craig M.
+RA   Li, Hao-Xin
+RA   Hu, Kevin
+RA   Andreev-Drakhlin, Alexander Y.
+RA   Kim, Jaegil
+RA   Hess, Julian M.
+RA   Haas, Brian J.
+RA   Aguet, Francois
+RA   Weir, Barbara A.
+RA   Rothberg, Michael V.
+RA   Paolella, Brenton R.
+RA   Lawrence, Michael Scott
+RA   Akbani, Rehan
+RA   Lu, Yi-Ling
+RA   Tiv, Hong L.
+RA   Gokhale, Prafulla C.
+RA   de Weck, Antoine
+RA   Mansour, Ali Amin
+RA   Oh, Coyin
+RA   Shih, Juliann
+RA   Hadi, Kevin
+RA   Rosen, Yanay
+RA   Bistline, Jonathan
+RA   Venkatesan, Kavitha
+RA   Reddy, Anupama
+RA   Sonkin, Dmitriy
+RA   Liu, Manway
+RA   Lehar, Joseph
+RA   Korn, Joshua M.
+RA   Porter, Dale A.
+RA   Jones, Michael D.
+RA   Golji, Javad
+RA   Caponigro, Giordano
+RA   Taylor, Jordan E.
+RA   Dunning, Caitlin M.
+RA   Creech, Amanda L.
+RA   Warren, Allison C.
+RA   McFarland, James M.
+RA   Zamanighomi, Mahdi
+RA   Kauffmann, Audrey
+RA   Stransky, Nicolas
+RA   Imielinski, Marcin
+RA   Maruvka, Yosef E.
+RA   Cherniack, Andrew D.
+RA   Tsherniak, Aviad
+RA   Vazquez, Francisca
+RA   Jaffe, Jacob D.
+RA   Lane, Andrew Alan
+RA   Weinstock, David M.
+RA   Johannessen, Cory M.
+RA   Morrissey, Michael P.
+RA   Stegmeier, Frank
+RA   Schlegel, Robert
+RA   Hahn, William Chun
+RA   Getz, Gad
+RA   Mills, Gordon B.
+RA   Boehm, Jesse S.
+RA   Golub, Todd Robert
+RA   Garraway, Levi Alexander
+RA   Sellers, William Raj
+RT   "Next-generation characterization of the Cancer Cell Line
+RT   Encyclopedia.";
+RL   Nature 569:503-508(2019).
+//
+RX   PubMed=35839778; DOI=10.1016/j.ccell.2022.06.010; PMCID=PMC9387775;
+RA   Goncalves, Emanuel
+RA   Poulos, Rebecca C.
+RA   Cai, Zhao-Xiang
+RA   Barthorpe, Syd
+RA   Manda, Srikanth S.
+RA   Lucas, Natasha
+RA   Beck, Alexandra
+RA   Bucio-Noble, Daniel
+RA   Dausmann, Michael
+RA   Hall, Caitlin
+RA   Hecker, Michael
+RA   Koh, Jennifer
+RA   Lightfoot, Howard
+RA   Mahboob, Sadia
+RA   Mali, Iman
+RA   Morris, James
+RA   Richardson, Laura
+RA   Seneviratne, Akila J.
+RA   Shepherd, Rebecca
+RA   Sykes, Erin
+RA   Thomas, Frances
+RA   Valentini, Sara
+RA   Williams, Steven G.
+RA   Wu, Yang-Xiu
+RA   Xavier, Dylan
+RA   MacKenzie, Karen L.
+RA   Hains, Peter G.
+RA   Tully, Brett
+RA   Robinson, Phillip James
+RA   Zhong, Qing
+RA   Garnett, Mathew J.
+RA   Reddel, Roger Robert
+RT   "Pan-cancer proteomic map of 949 human cell lines.";
+RL   Cancer Cell 40:835-849.e8(2022).
+//
+RX   PubMed=15009714; DOI=10.1046/j.0022-202X.2004.22243.x; PMCID=PMC2586668;
+RA   Tsao, Hensin
+RA   Goel, Vikas
+RA   Wu, Heng
+RA   Yang, Guang
+RA   Haluska, Frank G.
+RT   "Genetic interaction between NRAS and BRAF mutations and PTEN/MMAC1
+RT   inactivation in melanoma.";
+RL   J. Invest. Dermatol. 122:337-341(2004).
+//
+RX   PubMed=25877200; DOI=10.1038/nature14397;
+RA   Yu, Ma-Mie
+RA   Selvaraj, Suresh K.
+RA   Liang-Chu, May M.Y.
+RA   Aghajani, Sahar
+RA   Busse, Matthew
+RA   Yuan, Jean
+RA   Lee, Genee
+RA   Peale, Franklin V.
+RA   Klijn, Christiaan
+RA   Bourgon, Richard
+RA   Kaminker, Joshua S.
+RA   Neve, Richard M.
+RT   "A resource for cell line authentication, annotation and quality
+RT   control.";
+RL   Nature 520:307-311(2015).
+//
+RX   PubMed=2174414; DOI=10.1002/ijc.2910460629;
+RA   Deschodt-Lanckman, Monique M.
+RA   Vanneste, Yves
+RA   Loir, Beatrice
+RA   Michel, Alain
+RA   Libert, Anita
+RA   Ghanem, Ghanem
+RA   Lejeune, Ferdinand
+RT   "Degradation of alpha-melanocyte stimulating hormone (alpha-MSH) by
+RT   CALLA/endopeptidase 24.11 expressed by human melanoma cells in
+RT   culture.";
+RL   Int. J. Cancer 46:1124-1130(1990).
+//
+RX   PubMed=30894373; DOI=10.1158/0008-5472.CAN-18-2747; PMCID=PMC6445675;
+RA   Dutil, Julie
+RA   Chen, Zhi-Hua
+RA   Monteiro, Alvaro N.A.
+RA   Teer, Jamie K.
+RA   Eschrich, Steven A.
+RT   "An interactive resource to probe genetic diversity and estimated
+RT   ancestry in cancer cell lines.";
+RL   Cancer Res. 79:1263-1273(2019).
+//
+RX   PubMed=10766161;
+RA   Tsao, Hensin
+RA   Zhang, Xue
+RA   Fowlkes, Kianna
+RA   Haluska, Frank G.
+RT   "Relative reciprocity of NRAS and PTEN/MMAC1 alterations in cutaneous
+RT   melanoma cell lines.";
+RL   Cancer Res. 60:1800-1804(2000).
+//
+RX   CelloPub=CLPUB00695;
+RA   Guerit, Emilie
+RT   "Generation of an ABCB5-knockout human melanoma cell line using the
+RT   CRISPR/Cas9 genome editing-tool: study of ABCB5 subcellular
+RT   localization by cell fractionation.";
+RL   Thesis MSc (2019); University of Namur; Namur; Belgium.
+//
+RX   PubMed=22460905; DOI=10.1038/nature11003; PMCID=PMC3320027;
+RA   Barretina, Jordi Ginesta
+RA   Caponigro, Giordano
+RA   Stransky, Nicolas
+RA   Venkatesan, Kavitha
+RA   Margolin, Adam A.
+RA   Kim, Sungjoon
+RA   Wilson, Christopher J.
+RA   Lehar, Joseph
+RA   Kryukov, Gregory V.
+RA   Sonkin, Dmitriy
+RA   Reddy, Anupama
+RA   Liu, Manway
+RA   Murray, Lauren
+RA   Berger, Michael F.
+RA   Monahan, John E.
+RA   Morais, Paula
+RA   Meltzer, Jodi
+RA   Korejwa, Adam
+RA   Jane-Valbuena, Judit
+RA   Mapa, Felipa A.
+RA   Thibault, Joseph
+RA   Bric-Furlong, Eva
+RA   Raman, Pichai
+RA   Shipway, Aaron
+RA   Engels, Ingo H.
+RA   Cheng, Jill
+RA   Yu, Guo-Ying K.
+RA   Yu, Jian-Jun
+RA   Aspesi, Peter Jr.
+RA   de Silva, Melanie
+RA   Jagtap, Kalpana
+RA   Jones, Michael D.
+RA   Wang, Li
+RA   Hatton, Charles
+RA   Palescandolo, Emanuele
+RA   Gupta, Supriya
+RA   Mahan, Scott
+RA   Sougnez, Carrie
+RA   Onofrio, Robert C.
+RA   Liefeld, Ted
+RA   MacConaill, Laura Eleanor
+RA   Winckler, Wendy
+RA   Reich, Michael
+RA   Li, Nan-Xin
+RA   Mesirov, Jill P.
+RA   Gabriel, Stacey B.
+RA   Getz, Gad
+RA   Ardlie, Kristin
+RA   Chan, Vivien
+RA   Myer, Vic E.
+RA   Weber, Barbara L.
+RA   Porter, Jeff
+RA   Warmuth, Markus
+RA   Finan, Peter
+RA   Harris, Jennifer L.
+RA   Meyerson, Matthew Langer
+RA   Golub, Todd Robert
+RA   Morrissey, Michael P.
+RA   Sellers, William Raj
+RA   Schlegel, Robert
+RA   Garraway, Levi Alexander
+RT   "The Cancer Cell Line Encyclopedia enables predictive modelling of
+RT   anticancer drug sensitivity.";
+RL   Nature 483:603-607(2012).
+//
+RX   PubMed=26589293; DOI=10.1186/s13073-015-0240-5; PMCID=PMC4653878;
+RA   Scholtalbers, Jelle
+RA   Boegel, Sebastian
+RA   Bukur, Thomas
+RA   Byl, Marius
+RA   Goerges, Sebastian
+RA   Sorn, Patrick
+RA   Loewer, Martin
+RA   Sahin, Ugur
+RA   Castle, John C.
+RT   "TCLP: an online cancer cell line catalogue integrating HLA type,
+RT   predicted neo-epitopes, virus and gene expression.";
+RL   Genome Med. 7:118.1-118.7(2015).
+//
+RX   PubMed=27397505; DOI=10.1016/j.cell.2016.06.017; PMCID=PMC4967469;
+RA   Iorio, Francesco
+RA   Knijnenburg, Theo A.
+RA   Vis, Daniel J.
+RA   Bignell, Graham Robert
+RA   Menden, Michael Patrick
+RA   Schubert, Michael
+RA   Aben, Nanne
+RA   Goncalves, Emanuel
+RA   Barthorpe, Syd
+RA   Lightfoot, Howard
+RA   Cokelaer, Thomas
+RA   Greninger, Patricia
+RA   van Dyk, Ewald
+RA   Chang, Han
+RA   de Silva, Heshani
+RA   Heyn, Holger
+RA   Deng, Xian-Ming
+RA   Egan, Regina K.
+RA   Liu, Qing-Song
+RA   Mironenko, Tatiana
+RA   Mitropoulos, Xeni
+RA   Richardson, Laura
+RA   Wang, Jin-Hua
+RA   Zhang, Ting-Hu
+RA   Moran, Sebastian
+RA   Sayols, Sergi
+RA   Soleimani, Maryam
+RA   Tamborero, David
+RA   Lopez-Bigas, Nuria
+RA   Ross-Macdonald, Petra
+RA   Esteller, Manel
+RA   Gray, Nathanael S.
+RA   Haber, Daniel Arie
+RA   Stratton, Michael Rudolf
+RA   Benes, Cyril Henri
+RA   Wessels, Lodewyk F.A.
+RA   Saez-Rodriguez, Julio
+RA   McDermott, Ultan
+RA   Garnett, Mathew J.
+RT   "A landscape of pharmacogenomic interactions in cancer.";
+RL   Cell 166:740-754(2016).
+//
+RX   PubMed=20164919; DOI=10.1038/nature08768; PMCID=PMC3145113;
+RA   Bignell, Graham Robert
+RA   Greenman, Christopher D.
+RA   Davies, Helen R.
+RA   Butler, Adam P.
+RA   Edkins, Sarah
+RA   Andrews, Jenny M.
+RA   Buck, Gemma
+RA   Chen, Lina
+RA   Beare, David
+RA   Latimer, Calli
+RA   Widaa, Sara
+RA   Hinton, Jonathan
+RA   Fahey, Ciara
+RA   Fu, Bei-Yuan
+RA   Swamy, Sajani
+RA   Dalgliesh, Gillian L.
+RA   Teh, Bin Tean
+RA   Deloukas, Panos
+RA   Yang, Feng-Tang
+RA   Campbell, Peter J.
+RA   Futreal, P. Andrew
+RA   Stratton, Michael Rudolf
+RT   "Signatures of mutation and selection in the cancer genome.";
+RL   Nature 463:893-898(2010).
+//
+RX   PubMed=31978347; DOI=10.1016/j.cell.2019.12.023; PMCID=PMC7339254;
+RA   Nusinow, David Paul
+RA   Szpyt, John
+RA   Ghandi, Mahmoud
+RA   Rose, Christopher M.
+RA   McDonald, E. Robert 3rd
+RA   Kalocsay, Marian
+RA   Jane-Valbuena, Judit
+RA   Gelfand, Ellen T.
+RA   Schweppe, Devin Karl
+RA   Jedrychowski, Mark P.
+RA   Golji, Javad
+RA   Porter, Dale A.
+RA   Rejtar, Tomas
+RA   Wang, Y. Karen
+RA   Kryukov, Gregory V.
+RA   Stegmeier, Frank
+RA   Erickson, Brian K.
+RA   Garraway, Levi Alexander
+RA   Sellers, William Raj
+RA   Gygi, Steven P.
+RT   "Quantitative proteomics of the Cancer Cell Line Encyclopedia.";
+RL   Cell 180:387-402.e16(2020).
+//
+RX   PubMed=18698037; DOI=10.1158/1078-0432.CCR-08-0186;
+RA   Reschke, Markus
+RA   Mihic-Probst, Daniela
+RA   van der Horst, Edward Htun
+RA   Knyazev, Pjotr
+RA   Wild, Peter Johannes
+RA   Hutterer, Markus
+RA   Meyer, Stefanie
+RA   Dummer, Reinhard
+RA   Moch, Holger
+RA   Ullrich, Axel
+RT   "HER3 is a determinant for poor prognosis in melanoma.";
+RL   Clin. Cancer Res. 14:5188-5197(2008).
+//
+RX   PubMed=9598804; DOI=10.1002/(SICI)1098-2264(199806)22:2<157::AID-GCC11>3.0.CO;2-N;
+RA   Walker, Graeme J.
+RA   Flores, Jose F.
+RA   Glendening, J. Michael
+RA   Lin, Amy Hsiu-Ti
+RA   Markl, Isabel D.C.
+RA   Fountain, Jane W.
+RT   "Virtually 100% of melanoma cell lines harbor alterations at the DNA
+RT   level within CDKN2A, CDKN2B, or one of their downstream targets.";
+RL   Genes Chromosomes Cancer 22:157-163(1998).
+//

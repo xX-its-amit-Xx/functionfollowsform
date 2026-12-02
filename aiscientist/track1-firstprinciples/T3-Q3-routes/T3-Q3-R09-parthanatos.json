@@ -1,0 +1,124 @@
+{
+  "route_id": "R09",
+  "route_name": "Parthanatos",
+  "nccd2018_term": "Parthanatos",
+  "nccd2018_definition_verbatim": "Parthanatos. A modality of RCD initiated by PARP1 hyperactivation and precipitated by the consequent bioenergetic catastrophe coupled to AIF-dependent and MIF-dependent DNA degradation.",
+  "is_death": true,
+  "definition_only": false,
+  "summary": "PARP1's job is to mark DNA damage by building chains of ADP-ribose. Overwhelming damage makes it build so many chains that it drains the cell's NAD+ and therefore its ATP, and the chains themselves act as a signal: they reach the mitochondrion and send apoptosis-inducing factor to the nucleus, where DNA is degraded without any caspase involved. The relevance here is that this is the death route of DNA-damage overload, and our panel is full of DNA-repair genes.",
+  "steps": [
+    {
+      "step_id": "R09.S1",
+      "from_molecule": "severe alkylating DNA damage, oxidative stress, hypoxia or hypoglycaemia",
+      "to_molecule": "PARP1 hyperactivation",
+      "relation": "triggers",
+      "source": "Galluzzi L, Vitale I, Aaronson SA, et al. Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death Differ. 2018;25(3):486-541.",
+      "source_key": "nccd2018",
+      "source_type": "consensus_nomenclature",
+      "source_pmid": "29362479",
+      "source_doi": "10.1038/s41418-017-0012-4",
+      "source_url": null,
+      "read_method": "PART",
+      "read_note": "PubMed Central full text retrieved; 'Box 1 Operational definitions' read in full and quoted verbatim, plus the opening of the 'Intrinsic apoptosis' section and the 'Parthanatos' and 'Entotic cell death' sections located by string search. The other ~130 kB of the article was not read.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "poly(ADP-ribose) accumulation",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    },
+    {
+      "step_id": "R09.S2",
+      "from_molecule": "PARP1 activation",
+      "to_molecule": "AIFM1 (AIF) translocated from mitochondria to the nucleus",
+      "relation": "is required for the translocation of",
+      "source": "Yu SW, Wang H, Poitras MF, et al. Mediation of poly(ADP-ribose) polymerase-1-dependent cell death by apoptosis-inducing factor. Science. 2002;297:259-263.",
+      "source_key": "yu2002",
+      "source_type": "primary_research",
+      "source_pmid": "12114629",
+      "source_doi": "10.1126/science.1072221",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. PARP-1 activation is required for AIF translocation from mitochondria to nucleus and the death is caspase-independent. Mouse neurons.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "nuclear AIF by immunofluorescence, and rescue by a PARP inhibitor or PARP1 knockout",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "The record's own control: the death is prevented by PARP inhibitors or PARP1 knockout and is CASPASE-INDEPENDENT, which separates it from R01."
+    },
+    {
+      "step_id": "R09.S3",
+      "from_molecule": "nuclear AIF (with MIF)",
+      "to_molecule": "large-scale DNA degradation and bioenergetic collapse",
+      "relation": "precipitates",
+      "source": "Galluzzi L, Vitale I, Aaronson SA, et al. Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death Differ. 2018;25(3):486-541.",
+      "source_key": "nccd2018",
+      "source_type": "consensus_nomenclature",
+      "source_pmid": "29362479",
+      "source_doi": "10.1038/s41418-017-0012-4",
+      "source_url": null,
+      "read_method": "PART",
+      "read_note": "PubMed Central full text retrieved; 'Box 1 Operational definitions' read in full and quoted verbatim, plus the opening of the 'Intrinsic apoptosis' section and the 'Parthanatos' and 'Entotic cell death' sections located by string search. The other ~130 kB of the article was not read.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "caspase-independent DNA fragmentation with NAD+/ATP depletion",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "PARP1 and AIFM1 are ubiquitous; yu2002 is mouse neurons. No record read here addresses our lines.",
+      "source_key": "yu2002"
+    },
+    "OVCAR8": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "PARP1 and AIFM1 are ubiquitous; yu2002 is mouse neurons. No record read here addresses our lines.",
+      "source_key": "yu2002"
+    },
+    "MELJUSO": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "PARP1 and AIFM1 are ubiquitous; yu2002 is mouse neurons. No record read here addresses our lines.",
+      "source_key": "yu2002"
+    },
+    "A375": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "PARP1 and AIFM1 are ubiquitous; yu2002 is mouse neurons. No record read here addresses our lines.",
+      "source_key": "yu2002"
+    },
+    "HA1E": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "PARP1 and AIFM1 are ubiquitous; yu2002 is mouse neurons. No record read here addresses our lines.",
+      "source_key": "yu2002"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Nuclear AIF plus rescue by a PARP inhibitor, with caspase inhibition failing to rescue.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None directly. But note BRCA1 and BRCA2 are in the panel and PARP inhibition is their synthetic-lethal partner; hanna2021 itself screened against PARP inhibitors. That is a DRUG-SENSITIVITY relationship, not evidence that parthanatos is the route by which a BRCA1 change kills an unperturbed cell, and it must not be reported as such.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "0 of 47 panel genes are parthanatos machinery (no PARP1, AIFM1, MIF).",
+    "The temptation this route creates is specific and worth naming: our panel's DNA-repair genes make 'DNA damage overload' a plausible-sounding story for almost any change, and nothing in our instrument can distinguish it from any other route. A plausible story that no measurement can separate from its rivals is exactly what this project keeps retracting."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 3,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 2
+}

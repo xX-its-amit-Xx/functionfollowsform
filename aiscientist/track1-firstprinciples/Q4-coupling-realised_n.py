@@ -2,7 +2,7 @@
 """Q4 (Track 2, Queen 4): the REALISED sample size, which is the number that decides whether the
 coupling deliverable can be anything but a documented negative.
 
-Q4-power.py counted the positions that carry a lethality label. Q4-fetch_pfam.py counted the
+Q4-coupling-power.py counted the positions that carry a lethality label. Q4-coupling-fetch_pfam.py counted the
 positions that sit inside a Pfam domain window. Neither alone is the sample size. A position
 contributes to a coupling-degree-versus-lethality test only if it has BOTH:
   (a) a usable label from the screen - a measured missense row with a control threshold, and
@@ -21,8 +21,8 @@ once near-duplicate sequences are down-weighted. The bands are therefore labelle
 and a window that fails even the upper-bound test certainly fails the real one. That asymmetry is
 the only direction in which an upper bound is safe to use.
 
-Inputs:  features/residue_features.csv, Q4-pfam_domains.csv, C:\\Temp\\ffff\\curated\\guide_lfc.csv
-Outputs: Q4-realised_n.csv (per gene), Q4-realised_n.json (pooled + power), printed summary
+Inputs:  features/residue_features.csv, Q4-coupling-pfam_domains.csv, C:\\Temp\\ffff\\curated\\guide_lfc.csv
+Outputs: Q4-coupling-realised_n.csv (per gene), Q4-coupling-realised_n.json (pooled + power), printed summary
 """
 
 import csv
@@ -35,7 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 FEATURES = os.path.join(REPO, "features", "residue_features.csv")
 SCREEN = r"C:\Temp\ffff\curated\guide_lfc.csv"
-DOMAINS = os.path.join(HERE, "Q4-pfam_domains.csv")
+DOMAINS = os.path.join(HERE, "Q4-coupling-pfam_domains.csv")
 CONTROL_PERCENTILE = 5.0
 ZSUM = 1.959964 + 0.841621
 
@@ -157,7 +157,7 @@ def main():
                                                            default=0.0), 1)),
         })
 
-    with open(os.path.join(HERE, "Q4-realised_n.csv"), "w", newline="") as fh:
+    with open(os.path.join(HERE, "Q4-coupling-realised_n.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
@@ -228,7 +228,7 @@ def main():
             "No coupling has been computed. Nothing here says whether the signal exists.",
         ],
     }
-    json.dump(out, open(os.path.join(HERE, "Q4-realised_n.json"), "w"), indent=2)
+    json.dump(out, open(os.path.join(HERE, "Q4-coupling-realised_n.json"), "w"), indent=2)
     print(json.dumps(out, indent=2))
 
 

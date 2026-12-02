@@ -1,0 +1,166 @@
+{
+  "route_id": "R03",
+  "route_name": "p53-dependent apoptosis, and the p53-dependent arrest that is not death",
+  "nccd2018_term": "(not a separate NCCD modality; p53 is an initiator of intrinsic apoptosis and of arrest)",
+  "nccd2018_definition_verbatim": null,
+  "is_death": "both",
+  "definition_only": false,
+  "summary": "Damage-sensing kinases phosphorylate p53, which stops p53 being destroyed and lets it act as a transcription factor. p53 then has two exits. One raises PUMA and NOXA, two small BH3-only proteins that occupy the groove on BCL-xL and MCL1 where those brakes hold the activators, so BAX and BAK come free and the cell takes route R01. The other raises p21, which blocks the cyclin-dependent kinases and the cell simply STOPS. The two exits are indistinguishable in a barcode count: both lose barcode share.",
+  "steps": [
+    {
+      "step_id": "R03.S1",
+      "from_molecule": "ionizing radiation / DNA damage",
+      "to_molecule": "ATM kinase, then p53 phosphorylated on serine-15",
+      "relation": "activates, then phosphorylates",
+      "source": "Canman CE, Lim DS, Cimprich KA, et al. Activation of the ATM kinase by ionizing radiation and phosphorylation of p53. Science. 1998;281:1677-1679.",
+      "source_key": "canman1998",
+      "source_type": "primary_research",
+      "source_pmid": "9733515",
+      "source_doi": "10.1126/science.281.5383.1677",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Immunoprecipitated ATM phosphorylates p53 on serine-15; ionizing radiation enhances this activity.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "phospho-Ser15 p53 by immunoblot or immunofluorescence",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    },
+    {
+      "step_id": "R03.S2",
+      "from_molecule": "p53",
+      "to_molecule": "PUMA (BBC3)",
+      "relation": "transcriptionally induces",
+      "source": "Nakano K, Vousden KH. PUMA, a novel proapoptotic gene, is induced by p53. Mol Cell. 2001;7:683-694.",
+      "source_key": "nakano2001",
+      "source_type": "primary_research",
+      "source_pmid": "11463392",
+      "source_doi": "10.1016/s1097-2765(01)00214-3",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. PUMA is a p53 target encoding BH3-domain proteins that bind Bcl-2, localise to mitochondria and induce cytochrome c release.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "PUMA messenger RNA or protein induction",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    },
+    {
+      "step_id": "R03.S3",
+      "from_molecule": "p53",
+      "to_molecule": "NOXA (PMAIP1)",
+      "relation": "transcriptionally induces",
+      "source": "Oda E, Ohki R, Murasawa H, et al. Noxa, a BH3-only member of the Bcl-2 family and candidate mediator of p53-induced apoptosis. Science. 2000;288:1053-1058.",
+      "source_key": "oda2000",
+      "source_type": "primary_research",
+      "source_pmid": "10807576",
+      "source_doi": "10.1126/science.288.5468.1053",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Noxa (gene PMAIP1) induction after X-rays is p53-dependent; it localises to mitochondria, binds antiapoptotic Bcl-2 members and activates caspase-9. Mouse primary cells.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "NOXA induction, p53-dependent after X-rays",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    },
+    {
+      "step_id": "R03.S4",
+      "from_molecule": "PUMA / NOXA",
+      "to_molecule": "BCL2L1, MCL1 and other antiapoptotic BCL2 members occupied",
+      "relation": "binds through its BH3 helix, freeing BAX and BAK",
+      "source": "Certo M, Del Gaizo Moore V, Nishino M, et al. Mitochondria primed by death signals determine cellular addiction to antiapoptotic BCL-2 family members. Cancer Cell. 2006;9:351-365.",
+      "source_key": "certo2006",
+      "source_type": "primary_research",
+      "source_pmid": "16697956",
+      "source_doi": "10.1016/j.ccr.2006.03.027",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Defines BH3 profiling and the state 'primed for death', which correlates with dependence on an antiapoptotic family member.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "BH3 profiling, which reads exactly this occupancy as a sensitivity pattern",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "nakano2001 and oda2000 each report binding to antiapoptotic BCL2 members and mitochondrial localisation; certo2006 is what turns that into a per-cell-line dependency measurement. Note these are not independent witnesses of the SAME fact: they are three records of one mechanism, built the same way."
+    },
+    {
+      "step_id": "R03.S5",
+      "from_molecule": "p53",
+      "to_molecule": "CDKN1A (p21/WAF1)",
+      "relation": "transcriptionally induces through a p53-binding site 2.4 kb upstream",
+      "source": "el-Deiry WS, Tokino T, Velculescu VE, et al. WAF1, a potential mediator of p53 tumor suppression. Cell. 1993;75:817-825.",
+      "source_key": "eldeiry1993",
+      "source_type": "primary_research",
+      "source_pmid": "8242752",
+      "source_doi": "10.1016/0092-8674(93)90500-p",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. WAF1 (CDKN1A, p21) is directly induced by p53 through a p53-binding site 2.4 kb upstream; its introduction suppresses tumour cell growth in culture.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "p21 induction plus a DNA-content cell-cycle profile showing G1 arrest",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "THIS ARROW IS THE LOOK-ALIKE INSIDE THE ROUTE. el-Deiry's own result is that introducing WAF1 SUPPRESSES GROWTH of tumour cells in culture. Growth suppression and death are the same barcode loss."
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "uncertain",
+      "basis": "TP53 p.Ser215Gly, hemizygous, from parent KBM-7. A missense allele in the DNA-binding core is a reason to doubt p53 output, not a measurement of it.",
+      "source_key": "cellosaurus_hap1"
+    },
+    "OVCAR8": {
+      "verdict": "probably_vetoed",
+      "basis": "TP53 c.376-1G>A, HOMOZYGOUS splice acceptor mutation deleting p.Tyr126_Lys132. The strongest p53 evidence we have for any line.",
+      "source_key": "cellosaurus_ovcar8"
+    },
+    "MELJUSO": {
+      "verdict": "unknown",
+      "basis": "The Cellosaurus record has NO TP53 field. Silence is not evidence of an intact gene.",
+      "source_key": "cellosaurus_meljuso"
+    },
+    "A375": {
+      "verdict": "unknown",
+      "basis": "The Cellosaurus record lists BRAF, CDKN2A and TERT variations and NO TP53 variation. A record that lists other genes' variants and not this one is weak evidence of absence, and this unit did not open a record that states A375's p53 status.",
+      "source_key": "cellosaurus_a375"
+    },
+    "HA1E": {
+      "verdict": "probably_vetoed_by_inference",
+      "basis": "SV40 large T antigen is an integrated gene in HA1E (Cellosaurus, FULL). Large T binds p53 (lane1979) and inhibits its transactivation (mietz1992) - but BOTH of those records are NOT-OPENED here, so this veto is an inference over two unread papers.",
+      "source_key": "cellosaurus_ha1e"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "A DNA-content cell-cycle profile (or a cycle reporter) taken at the same time as a live/dead marker. Arrest shows an accumulation at one phase with cells still alive; apoptosis shows caspase-3/7 activity and sub-G1 DNA. Without the cycle readout, the p53 arrest exit and the p53 death exit are the same number.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "be_screen:<CELL LINE> comparing OVCAR8 (homozygous TP53 splice mutant) against lines with no reported TP53 lesion is the only p53 test the box affords, and it is confounded by everything else that differs between those lines.",
+  "panel_nodes": [
+    "PMAIP1"
+  ],
+  "cannot_say": [
+    "TP53 itself is NOT in the 47-gene panel, and neither is CDKN1A, BBC3, ATM or CHEK2. The only node of this route our instrument measures is PMAIP1 (NOXA): 1 of 47.",
+    "STEAP3 is in the panel and the track's KING-PLAN describes it as 'a p53-induced gene'. NO record read in this unit states that. ohgami2005 characterises Steap3 as an endosomal ferrireductase and says nothing about p53. Treat STEAP3's p53 link as UNSOURCED until somebody opens a record for it.",
+    "Three of the five lines have NO p53 statement in the record read. Two of those three silences come from a record that does carry a variations field and used it for other genes, which is suggestive and still not a statement.",
+    "Whether the arrest exit or the death exit is taken is decided downstream of everything measured here, and the barcode count cannot see which."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 5,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 0
+}

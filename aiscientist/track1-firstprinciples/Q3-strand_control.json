@@ -1,0 +1,73 @@
+{
+ "measure": "fatal = lfc_mean < -0.8547; elements are UniProt features with evidence ECO:0007829 source PDB, i.e. observed, not predicted; interior = end distance >= 2, element length >= 6 for helices and >= 4 for strands",
+ "helix": [
+  {
+   "name": "all missense, observed helix interior",
+   "rows": 2166,
+   "fatal_rows": 346,
+   "fatal_rate": 0.1597,
+   "distinct_changes": 361,
+   "distinct_changes_with_any_fatal_row": 93,
+   "genes": 32
+  },
+  {
+   "name": "  branch introduced",
+   "rows": 72,
+   "fatal_rows": 18,
+   "fatal_rate": 0.25,
+   "distinct_changes": 12,
+   "distinct_changes_with_any_fatal_row": 6,
+   "genes": 10
+  },
+  {
+   "name": "  not branch introduced",
+   "rows": 2094,
+   "fatal_rows": 328,
+   "fatal_rate": 0.1566,
+   "distinct_changes": 349,
+   "distinct_changes_with_any_fatal_row": 87,
+   "genes": 30
+  }
+ ],
+ "strand": [
+  {
+   "name": "all missense, observed strand interior",
+   "rows": 648,
+   "fatal_rows": 98,
+   "fatal_rate": 0.1512,
+   "distinct_changes": 108,
+   "distinct_changes_with_any_fatal_row": 26,
+   "genes": 22
+  },
+  {
+   "name": "  branch introduced",
+   "rows": 24,
+   "fatal_rows": 9,
+   "fatal_rate": 0.375,
+   "distinct_changes": 4,
+   "distinct_changes_with_any_fatal_row": 2,
+   "genes": 3
+  },
+  {
+   "name": "  not branch introduced",
+   "rows": 624,
+   "fatal_rows": 89,
+   "fatal_rate": 0.1426,
+   "distinct_changes": 104,
+   "distinct_changes_with_any_fatal_row": 24,
+   "genes": 22
+  },
+  {
+   "name": "alt=I anywhere in an observed strand",
+   "rows": 504,
+   "fatal_rows": 58,
+   "fatal_rate": 0.1151,
+   "distinct_changes": 84,
+   "distinct_changes_with_any_fatal_row": 18,
+   "genes": 31
+  }
+ ],
+ "helix_ratio_introduced_over_other": 1.596,
+ "strand_ratio_introduced_over_other": 2.63,
+ "reading": "The ratio in strands is at least as large as in helices. The mechanism cannot operate in an extended strand, and Kim & Berg's experimental sheet scale makes isoleucine the most sheet-favouring of the twenty amino acids (-0.56 kcal/mol, Gly = 0.00). So the gate is measuring observed, ordered, buried structure rather than conformational propensity. Both strand cells rest on <= 4 distinct protein changes, which is below this project's reportability bar (D-308) twice over."
+}

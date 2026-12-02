@@ -1,0 +1,2021 @@
+{
+ "n_rows": 2646,
+ "n_distinct_changes": 443,
+ "n_genes": 46,
+ "substitutions": {
+  "P>L": 1363,
+  "P>F": 857,
+  "P>S": 426
+ },
+ "hb_cutoff_kcal": -0.5,
+ "plddt_floor": 70.0,
+ "cis_omega_max_deg": 90.0,
+ "class_counts": {
+  "low_confidence_or_disordered": 1465,
+  "helix_interior_kink": 108,
+  "strand_or_ppii": 509,
+  "helix_N_cap": 174,
+  "no_structure": 198,
+  "coil_turn_other": 186,
+  "cis_proline": 6
+ },
+ "structure_usable": {
+  "True": 2448,
+  "False": 198
+ },
+ "structure_notes": {
+  "": 2448,
+  "no AlphaFold DB model for this accession": 90,
+  "canonical_position 869 absent from model": 6,
+  "canonical_position 890 absent from model": 6,
+  "canonical_position 1084 absent from model": 6,
+  "canonical_position 1087 absent from model": 6,
+  "canonical_position 1328 absent from model": 6,
+  "canonical_position 1398 absent from model": 6,
+  "canonical_position 1431 absent from model": 6,
+  "canonical_position 1432 absent from model": 6,
+  "canonical_position 1553 absent from model": 6,
+  "canonical_position 1638 absent from model": 6,
+  "canonical_position 1727 absent from model": 6,
+  "canonical_position 1847 absent from model": 6,
+  "canonical_position 2221 absent from model": 6,
+  "canonical_position 2356 absent from model": 6,
+  "canonical_position 2493 absent from model": 6,
+  "canonical_position 2554 absent from model": 6,
+  "model residue is VAL, screen says P -- numbering does not authenticate": 6,
+  "model residue is SER, screen says P -- numbering does not authenticate": 6
+ },
+ "dssp_ss_counts": {
+  "-": 1722,
+  "H": 258,
+  "T": 342,
+  "G": 42,
+  "": 198,
+  "E": 78,
+  "B": 6
+ },
+ "pipeline_approx_ss_counts": {
+  "approx_strand": 1811,
+  "approx_helix": 547,
+  "": 198,
+  "approx_other": 90
+ },
+ "cf_donor_satisfied": {
+  "False": 2101,
+  "True": 347,
+  "": 198
+ },
+ "has_uniprot_exp_ss": {
+  "False": 2196,
+  "True": 450
+ },
+ "uniprot_exp_ss_counts": {
+  "": 2196,
+  "Helix": 246,
+  "Beta strand": 168,
+  "Turn": 36
+ },
+ "is_cis": {
+  "False": 2142,
+  "True": 306,
+  "": 198
+ },
+ "fatal_overall": [
+  0.0877,
+  2646
+ ],
+ "fatal_by_class": {
+  "cis_proline": {
+   "n_rows": 6,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "n_genes": 1,
+   "n_distinct_changes": 1
+  },
+  "coil_turn_other": {
+   "n_rows": 186,
+   "n_labelled": 186,
+   "fatal_rate": 0.1882,
+   "n_genes": 17,
+   "n_distinct_changes": 31
+  },
+  "helix_N_cap": {
+   "n_rows": 174,
+   "n_labelled": 174,
+   "fatal_rate": 0.1609,
+   "n_genes": 16,
+   "n_distinct_changes": 29
+  },
+  "helix_interior_kink": {
+   "n_rows": 108,
+   "n_labelled": 108,
+   "fatal_rate": 0.0926,
+   "n_genes": 12,
+   "n_distinct_changes": 18
+  },
+  "low_confidence_or_disordered": {
+   "n_rows": 1465,
+   "n_labelled": 1465,
+   "fatal_rate": 0.0553,
+   "n_genes": 29,
+   "n_distinct_changes": 246
+  },
+  "no_structure": {
+   "n_rows": 198,
+   "n_labelled": 198,
+   "fatal_rate": 0.2576,
+   "n_genes": 3,
+   "n_distinct_changes": 33
+  },
+  "strand_or_ppii": {
+   "n_rows": 509,
+   "n_labelled": 509,
+   "fatal_rate": 0.053,
+   "n_genes": 31,
+   "n_distinct_changes": 85
+  }
+ },
+ "fatal_by_hbond_axis": {
+  "": {
+   "n_rows": 198,
+   "n_labelled": 198,
+   "fatal_rate": 0.2576
+  },
+  "donor_restored_and_satisfied": {
+   "n_rows": 347,
+   "n_labelled": 347,
+   "fatal_rate": 0.0807
+  },
+  "donor_restored_unsatisfied": {
+   "n_rows": 2101,
+   "n_labelled": 2101,
+   "fatal_rate": 0.0728
+  }
+ },
+ "fatal_by_substitution": {
+  "P>F": {
+   "n_rows": 857,
+   "n_labelled": 857,
+   "fatal_rate": 0.1389
+  },
+  "P>L": {
+   "n_rows": 1363,
+   "n_labelled": 1363,
+   "fatal_rate": 0.0704
+  },
+  "P>S": {
+   "n_rows": 426,
+   "n_labelled": 426,
+   "fatal_rate": 0.0399
+  }
+ },
+ "genes_without_model": [
+  "BRCA2"
+ ],
+ "dssp_vs_uniprot_experimental": {
+  "helix": {
+   "agree": 192,
+   "n": 216,
+   "frac": 0.8889
+  },
+  "strand": {
+   "agree": 48,
+   "n": 162,
+   "frac": 0.2963
+  },
+  "turn": {
+   "agree": 6,
+   "n": 36,
+   "frac": 0.1667
+  }
+ },
+ "approxss_vs_uniprot_experimental": {
+  "helix": {
+   "agree": 198,
+   "n": 216,
+   "frac": 0.9167
+  },
+  "strand": {
+   "agree": 78,
+   "n": 162,
+   "frac": 0.4815
+  }
+ },
+ "phi_vs_pipeline": {
+  "n": 2448,
+  "max_abs_deg": 0.1,
+  "n_over_1_deg": 0
+ },
+ "cf_donor_sweep": [
+  {
+   "hb_cutoff_kcal": -0.1,
+   "n_usable": 2448,
+   "n_cf_donor_satisfied": 1877,
+   "frac": 0.7667
+  },
+  {
+   "hb_cutoff_kcal": -0.3,
+   "n_usable": 2448,
+   "n_cf_donor_satisfied": 929,
+   "frac": 0.3795
+  },
+  {
+   "hb_cutoff_kcal": -0.5,
+   "n_usable": 2448,
+   "n_cf_donor_satisfied": 347,
+   "frac": 0.1417
+  },
+  {
+   "hb_cutoff_kcal": -1.0,
+   "n_usable": 2448,
+   "n_cf_donor_satisfied": 6,
+   "frac": 0.0025
+  },
+  {
+   "hb_cutoff_kcal": -1.5,
+   "n_usable": 2448,
+   "n_cf_donor_satisfied": 0,
+   "frac": 0.0
+  },
+  {
+   "hb_cutoff_kcal": -2.0,
+   "n_usable": 2448,
+   "n_cf_donor_satisfied": 0,
+   "frac": 0.0
+  },
+  {
+   "hb_cutoff_kcal": -3.0,
+   "n_usable": 2448,
+   "n_cf_donor_satisfied": 0,
+   "frac": 0.0
+  }
+ ],
+ "plddt_sweep": [
+  {
+   "plddt_floor": 0.0,
+   "n_rows": 2448,
+   "n_labelled": 2448,
+   "fatal_rate": 0.0739,
+   "n_genes": 45
+  },
+  {
+   "plddt_floor": 50.0,
+   "n_rows": 1345,
+   "n_labelled": 1345,
+   "fatal_rate": 0.0818,
+   "n_genes": 43
+  },
+  {
+   "plddt_floor": 70.0,
+   "n_rows": 983,
+   "n_labelled": 983,
+   "fatal_rate": 0.1017,
+   "n_genes": 40
+  },
+  {
+   "plddt_floor": 90.0,
+   "n_rows": 581,
+   "n_labelled": 581,
+   "fatal_rate": 0.1394,
+   "n_genes": 32
+  }
+ ],
+ "fatal_by_class_plddt70": {
+  "cis_proline": {
+   "n_rows": 6,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "n_genes": 1
+  },
+  "coil_turn_other": {
+   "n_rows": 186,
+   "n_labelled": 186,
+   "fatal_rate": 0.1882,
+   "n_genes": 17
+  },
+  "helix_N_cap": {
+   "n_rows": 174,
+   "n_labelled": 174,
+   "fatal_rate": 0.1609,
+   "n_genes": 16
+  },
+  "helix_interior_kink": {
+   "n_rows": 108,
+   "n_labelled": 108,
+   "fatal_rate": 0.0926,
+   "n_genes": 12
+  },
+  "low_confidence_or_disordered": {
+   "n_rows": 0,
+   "n_labelled": 0,
+   "fatal_rate": null,
+   "n_genes": 0
+  },
+  "no_structure": {
+   "n_rows": 0,
+   "n_labelled": 0,
+   "fatal_rate": null,
+   "n_genes": 0
+  },
+  "strand_or_ppii": {
+   "n_rows": 509,
+   "n_labelled": 509,
+   "fatal_rate": 0.053,
+   "n_genes": 31
+  }
+ },
+ "per_gene": {
+  "ARNT": {
+   "n_rows": 96,
+   "n_labelled": 96,
+   "fatal_rate": 0.0729,
+   "n_fatal": 7,
+   "classes": {
+    "low_confidence_or_disordered": 90,
+    "helix_interior_kink": 6
+   }
+  },
+  "BAK1": {
+   "n_rows": 18,
+   "n_labelled": 18,
+   "fatal_rate": 0.0556,
+   "n_fatal": 1,
+   "classes": {
+    "low_confidence_or_disordered": 6,
+    "strand_or_ppii": 12
+   }
+  },
+  "BAX": {
+   "n_rows": 6,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "BCL2L1": {
+   "n_rows": 18,
+   "n_labelled": 18,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "low_confidence_or_disordered": 12,
+    "helix_N_cap": 6
+   }
+  },
+  "BCL2L2": {
+   "n_rows": 12,
+   "n_labelled": 12,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "low_confidence_or_disordered": 6,
+    "helix_N_cap": 6
+   }
+  },
+  "BRCA1": {
+   "n_rows": 84,
+   "n_labelled": 84,
+   "fatal_rate": 0.0952,
+   "n_fatal": 8,
+   "classes": {
+    "low_confidence_or_disordered": 72,
+    "helix_N_cap": 6,
+    "strand_or_ppii": 6
+   }
+  },
+  "BRCA2": {
+   "n_rows": 90,
+   "n_labelled": 90,
+   "fatal_rate": 0.3333,
+   "n_fatal": 30,
+   "classes": {
+    "no_structure": 90
+   }
+  },
+  "CD33": {
+   "n_rows": 24,
+   "n_labelled": 24,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "strand_or_ppii": 12,
+    "low_confidence_or_disordered": 12
+   }
+  },
+  "CD81": {
+   "n_rows": 6,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "CUL3": {
+   "n_rows": 12,
+   "n_labelled": 12,
+   "fatal_rate": 0.25,
+   "n_fatal": 3,
+   "classes": {
+    "helix_N_cap": 12
+   }
+  },
+  "EEF2": {
+   "n_rows": 96,
+   "n_labelled": 96,
+   "fatal_rate": 0.0729,
+   "n_fatal": 7,
+   "classes": {
+    "coil_turn_other": 30,
+    "helix_N_cap": 18,
+    "helix_interior_kink": 6,
+    "strand_or_ppii": 42
+   }
+  },
+  "ELOF1": {
+   "n_rows": 6,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "strand_or_ppii": 6
+   }
+  },
+  "ERBB2": {
+   "n_rows": 180,
+   "n_labelled": 180,
+   "fatal_rate": 0.0278,
+   "n_fatal": 5,
+   "classes": {
+    "helix_N_cap": 30,
+    "coil_turn_other": 12,
+    "strand_or_ppii": 24,
+    "low_confidence_or_disordered": 114
+   }
+  },
+  "FAS": {
+   "n_rows": 24,
+   "n_labelled": 24,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "strand_or_ppii": 6,
+    "helix_interior_kink": 18
+   }
+  },
+  "FBXO42": {
+   "n_rows": 96,
+   "n_labelled": 96,
+   "fatal_rate": 0.0833,
+   "n_fatal": 8,
+   "classes": {
+    "low_confidence_or_disordered": 72,
+    "strand_or_ppii": 24
+   }
+  },
+  "FOXA2": {
+   "n_rows": 102,
+   "n_labelled": 102,
+   "fatal_rate": 0.0098,
+   "n_fatal": 1,
+   "classes": {
+    "low_confidence_or_disordered": 90,
+    "coil_turn_other": 6,
+    "strand_or_ppii": 6
+   }
+  },
+  "HNRNPU": {
+   "n_rows": 36,
+   "n_labelled": 36,
+   "fatal_rate": 0.0833,
+   "n_fatal": 3,
+   "classes": {
+    "low_confidence_or_disordered": 36
+   }
+  },
+  "HPRT1": {
+   "n_rows": 23,
+   "n_labelled": 23,
+   "fatal_rate": 0.3043,
+   "n_fatal": 7,
+   "classes": {
+    "strand_or_ppii": 23
+   }
+  },
+  "HRAS": {
+   "n_rows": 24,
+   "n_labelled": 24,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "strand_or_ppii": 18,
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "ICAM1": {
+   "n_rows": 84,
+   "n_labelled": 84,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "low_confidence_or_disordered": 6,
+    "strand_or_ppii": 66,
+    "cis_proline": 6,
+    "coil_turn_other": 6
+   }
+  },
+  "KPNB1": {
+   "n_rows": 36,
+   "n_labelled": 36,
+   "fatal_rate": 0.1667,
+   "n_fatal": 6,
+   "classes": {
+    "coil_turn_other": 12,
+    "helix_N_cap": 12,
+    "helix_interior_kink": 12
+   }
+  },
+  "KRAS": {
+   "n_rows": 6,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "strand_or_ppii": 6
+   }
+  },
+  "MCL1": {
+   "n_rows": 54,
+   "n_labelled": 54,
+   "fatal_rate": 0.0185,
+   "n_fatal": 1,
+   "classes": {
+    "low_confidence_or_disordered": 48,
+    "strand_or_ppii": 6
+   }
+  },
+  "MED12": {
+   "n_rows": 192,
+   "n_labelled": 192,
+   "fatal_rate": 0.0677,
+   "n_fatal": 13,
+   "classes": {
+    "low_confidence_or_disordered": 156,
+    "strand_or_ppii": 18,
+    "helix_N_cap": 12,
+    "coil_turn_other": 6
+   }
+  },
+  "NF1": {
+   "n_rows": 120,
+   "n_labelled": 120,
+   "fatal_rate": 0.25,
+   "n_fatal": 30,
+   "classes": {
+    "helix_N_cap": 18,
+    "strand_or_ppii": 6,
+    "no_structure": 96
+   }
+  },
+  "NF2": {
+   "n_rows": 30,
+   "n_labelled": 30,
+   "fatal_rate": 0.1,
+   "n_fatal": 3,
+   "classes": {
+    "strand_or_ppii": 18,
+    "coil_turn_other": 6,
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "NFE2L2": {
+   "n_rows": 30,
+   "n_labelled": 30,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "low_confidence_or_disordered": 30
+   }
+  },
+  "NRAS": {
+   "n_rows": 18,
+   "n_labelled": 18,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "strand_or_ppii": 18
+   }
+  },
+  "NUDT5": {
+   "n_rows": 18,
+   "n_labelled": 18,
+   "fatal_rate": 0.5556,
+   "n_fatal": 10,
+   "classes": {
+    "coil_turn_other": 6,
+    "helix_N_cap": 6,
+    "strand_or_ppii": 6
+   }
+  },
+  "PAX8": {
+   "n_rows": 78,
+   "n_labelled": 78,
+   "fatal_rate": 0.1282,
+   "n_fatal": 10,
+   "classes": {
+    "strand_or_ppii": 6,
+    "coil_turn_other": 6,
+    "low_confidence_or_disordered": 66
+   }
+  },
+  "PELP1": {
+   "n_rows": 312,
+   "n_labelled": 312,
+   "fatal_rate": 0.016,
+   "n_fatal": 5,
+   "classes": {
+    "no_structure": 12,
+    "low_confidence_or_disordered": 258,
+    "strand_or_ppii": 12,
+    "helix_N_cap": 12,
+    "helix_interior_kink": 12,
+    "coil_turn_other": 6
+   }
+  },
+  "PEX10": {
+   "n_rows": 41,
+   "n_labelled": 41,
+   "fatal_rate": 0.0244,
+   "n_fatal": 1,
+   "classes": {
+    "helix_N_cap": 6,
+    "strand_or_ppii": 12,
+    "helix_interior_kink": 6,
+    "low_confidence_or_disordered": 17
+   }
+  },
+  "PEX6": {
+   "n_rows": 140,
+   "n_labelled": 140,
+   "fatal_rate": 0.0143,
+   "n_fatal": 2,
+   "classes": {
+    "low_confidence_or_disordered": 80,
+    "strand_or_ppii": 42,
+    "helix_interior_kink": 6,
+    "coil_turn_other": 6,
+    "helix_N_cap": 6
+   }
+  },
+  "PIK3CA": {
+   "n_rows": 66,
+   "n_labelled": 66,
+   "fatal_rate": 0.1818,
+   "n_fatal": 12,
+   "classes": {
+    "strand_or_ppii": 36,
+    "coil_turn_other": 24,
+    "helix_N_cap": 6
+   }
+  },
+  "PMAIP1": {
+   "n_rows": 6,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "POLR1C": {
+   "n_rows": 12,
+   "n_labelled": 12,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "strand_or_ppii": 12
+   }
+  },
+  "PSMA6": {
+   "n_rows": 12,
+   "n_labelled": 12,
+   "fatal_rate": 0.25,
+   "n_fatal": 3,
+   "classes": {
+    "coil_turn_other": 12
+   }
+  },
+  "RNH1": {
+   "n_rows": 24,
+   "n_labelled": 24,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "coil_turn_other": 18,
+    "helix_interior_kink": 6
+   }
+  },
+  "SF3B1": {
+   "n_rows": 84,
+   "n_labelled": 84,
+   "fatal_rate": 0.3095,
+   "n_fatal": 26,
+   "classes": {
+    "low_confidence_or_disordered": 66,
+    "strand_or_ppii": 6,
+    "helix_N_cap": 12
+   }
+  },
+  "SLC25A28": {
+   "n_rows": 36,
+   "n_labelled": 36,
+   "fatal_rate": 0.1944,
+   "n_fatal": 7,
+   "classes": {
+    "low_confidence_or_disordered": 24,
+    "helix_interior_kink": 12
+   }
+  },
+  "SNRPD1": {
+   "n_rows": 6,
+   "n_labelled": 6,
+   "fatal_rate": 0.3333,
+   "n_fatal": 2,
+   "classes": {
+    "strand_or_ppii": 6
+   }
+  },
+  "SOX10": {
+   "n_rows": 78,
+   "n_labelled": 78,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "low_confidence_or_disordered": 66,
+    "helix_interior_kink": 6,
+    "strand_or_ppii": 6
+   }
+  },
+  "STEAP3": {
+   "n_rows": 54,
+   "n_labelled": 54,
+   "fatal_rate": 0.1667,
+   "n_fatal": 9,
+   "classes": {
+    "strand_or_ppii": 24,
+    "helix_interior_kink": 12,
+    "coil_turn_other": 6,
+    "helix_N_cap": 6,
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "TFRC": {
+   "n_rows": 48,
+   "n_labelled": 48,
+   "fatal_rate": 0.125,
+   "n_fatal": 6,
+   "classes": {
+    "low_confidence_or_disordered": 18,
+    "strand_or_ppii": 6,
+    "coil_turn_other": 18,
+    "helix_interior_kink": 6
+   }
+  },
+  "TNFSF10": {
+   "n_rows": 6,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "n_fatal": 0,
+   "classes": {
+    "coil_turn_other": 6
+   }
+  },
+  "YAP1": {
+   "n_rows": 102,
+   "n_labelled": 102,
+   "fatal_rate": 0.0588,
+   "n_fatal": 6,
+   "classes": {
+    "low_confidence_or_disordered": 84,
+    "strand_or_ppii": 18
+   }
+  }
+ },
+ "preproline_psi": {
+  "measure": "psi of residue i-1, degrees, from the 46 predicted models",
+  "n_measured_proline_rows": 2448,
+  "rows_in_zeta_basin_40_100": 203,
+  "frac_rows_in_zeta": 0.0829,
+  "n_all_residues_with_psi": 25413,
+  "all_residues_in_zeta": 1545,
+  "frac_all_in_zeta": 0.0608,
+  "n_preproline_positions_in_models": 1651,
+  "preproline_in_zeta": 115,
+  "frac_preproline_in_zeta": 0.0697
+ },
+ "cis_proline_whole_models": {
+  "n_prolines_with_omega": 1651,
+  "n_cis": 232,
+  "frac": 0.140521,
+  "measure": "|omega| < 90 deg, omega = CA(i-1)-C(i-1)-N(i)-CA(i), over every proline in the 46 AlphaFold predicted models"
+ },
+ "class_stratified": {
+  "cis_proline": {
+   "n_rows": 6,
+   "n_positions": 1,
+   "n_changes": 1,
+   "n_genes": 1,
+   "n_labelled": 6,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "by_substitution": {
+    "P>L": {
+     "n_rows": 6,
+     "n_positions": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 2,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "HA1E": {
+     "n_rows": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "HAP1": {
+     "n_rows": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "MELJUSO": {
+     "n_rows": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "OVCAR8": {
+     "n_rows": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 1.0
+  },
+  "coil_turn_other": {
+   "n_rows": 186,
+   "n_positions": 29,
+   "n_changes": 31,
+   "n_genes": 17,
+   "n_labelled": 186,
+   "n_fatal": 35,
+   "fatal_rate": 0.1882,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 72,
+     "n_positions": 12,
+     "n_fatal": 22,
+     "fatal_rate": 0.3056
+    },
+    "P>L": {
+     "n_rows": 72,
+     "n_positions": 12,
+     "n_fatal": 1,
+     "fatal_rate": 0.0139
+    },
+    "P>S": {
+     "n_rows": 42,
+     "n_positions": 7,
+     "n_fatal": 12,
+     "fatal_rate": 0.2857
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 62,
+     "n_fatal": 10,
+     "fatal_rate": 0.1613
+    },
+    "HA1E": {
+     "n_rows": 31,
+     "n_fatal": 7,
+     "fatal_rate": 0.2258
+    },
+    "HAP1": {
+     "n_rows": 31,
+     "n_fatal": 6,
+     "fatal_rate": 0.1935
+    },
+    "MELJUSO": {
+     "n_rows": 31,
+     "n_fatal": 6,
+     "fatal_rate": 0.1935
+    },
+    "OVCAR8": {
+     "n_rows": 31,
+     "n_fatal": 6,
+     "fatal_rate": 0.1935
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.7742
+  },
+  "helix_N_cap": {
+   "n_rows": 174,
+   "n_positions": 28,
+   "n_changes": 29,
+   "n_genes": 16,
+   "n_labelled": 174,
+   "n_fatal": 28,
+   "fatal_rate": 0.1609,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 60,
+     "n_positions": 10,
+     "n_fatal": 25,
+     "fatal_rate": 0.4167
+    },
+    "P>L": {
+     "n_rows": 72,
+     "n_positions": 12,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "P>S": {
+     "n_rows": 42,
+     "n_positions": 7,
+     "n_fatal": 3,
+     "fatal_rate": 0.0714
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 58,
+     "n_fatal": 7,
+     "fatal_rate": 0.1207
+    },
+    "HA1E": {
+     "n_rows": 29,
+     "n_fatal": 4,
+     "fatal_rate": 0.1379
+    },
+    "HAP1": {
+     "n_rows": 29,
+     "n_fatal": 6,
+     "fatal_rate": 0.2069
+    },
+    "MELJUSO": {
+     "n_rows": 29,
+     "n_fatal": 5,
+     "fatal_rate": 0.1724
+    },
+    "OVCAR8": {
+     "n_rows": 29,
+     "n_fatal": 6,
+     "fatal_rate": 0.2069
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.7931
+  },
+  "helix_interior_kink": {
+   "n_rows": 108,
+   "n_positions": 17,
+   "n_changes": 18,
+   "n_genes": 12,
+   "n_labelled": 108,
+   "n_fatal": 10,
+   "fatal_rate": 0.0926,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 36,
+     "n_positions": 6,
+     "n_fatal": 8,
+     "fatal_rate": 0.2222
+    },
+    "P>L": {
+     "n_rows": 48,
+     "n_positions": 8,
+     "n_fatal": 2,
+     "fatal_rate": 0.0417
+    },
+    "P>S": {
+     "n_rows": 24,
+     "n_positions": 4,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 36,
+     "n_fatal": 2,
+     "fatal_rate": 0.0556
+    },
+    "HA1E": {
+     "n_rows": 18,
+     "n_fatal": 3,
+     "fatal_rate": 0.1667
+    },
+    "HAP1": {
+     "n_rows": 18,
+     "n_fatal": 3,
+     "fatal_rate": 0.1667
+    },
+    "MELJUSO": {
+     "n_rows": 18,
+     "n_fatal": 1,
+     "fatal_rate": 0.0556
+    },
+    "OVCAR8": {
+     "n_rows": 18,
+     "n_fatal": 1,
+     "fatal_rate": 0.0556
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.9444
+  },
+  "low_confidence_or_disordered": {
+   "n_rows": 1465,
+   "n_positions": 223,
+   "n_changes": 246,
+   "n_genes": 29,
+   "n_labelled": 1465,
+   "n_fatal": 81,
+   "fatal_rate": 0.0553,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 455,
+     "n_positions": 76,
+     "n_fatal": 32,
+     "fatal_rate": 0.0703
+    },
+    "P>L": {
+     "n_rows": 793,
+     "n_positions": 133,
+     "n_fatal": 47,
+     "fatal_rate": 0.0593
+    },
+    "P>S": {
+     "n_rows": 217,
+     "n_positions": 37,
+     "n_fatal": 2,
+     "fatal_rate": 0.0092
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 489,
+     "n_fatal": 24,
+     "fatal_rate": 0.0491
+    },
+    "HA1E": {
+     "n_rows": 244,
+     "n_fatal": 16,
+     "fatal_rate": 0.0656
+    },
+    "HAP1": {
+     "n_rows": 244,
+     "n_fatal": 18,
+     "fatal_rate": 0.0738
+    },
+    "MELJUSO": {
+     "n_rows": 244,
+     "n_fatal": 11,
+     "fatal_rate": 0.0451
+    },
+    "OVCAR8": {
+     "n_rows": 244,
+     "n_fatal": 12,
+     "fatal_rate": 0.0492
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.841
+  },
+  "no_structure": {
+   "n_rows": 198,
+   "n_positions": 33,
+   "n_changes": 33,
+   "n_genes": 3,
+   "n_labelled": 198,
+   "n_fatal": 51,
+   "fatal_rate": 0.2576,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 60,
+     "n_positions": 10,
+     "n_fatal": 19,
+     "fatal_rate": 0.3167
+    },
+    "P>L": {
+     "n_rows": 120,
+     "n_positions": 20,
+     "n_fatal": 32,
+     "fatal_rate": 0.2667
+    },
+    "P>S": {
+     "n_rows": 18,
+     "n_positions": 3,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 66,
+     "n_fatal": 17,
+     "fatal_rate": 0.2576
+    },
+    "HA1E": {
+     "n_rows": 33,
+     "n_fatal": 9,
+     "fatal_rate": 0.2727
+    },
+    "HAP1": {
+     "n_rows": 33,
+     "n_fatal": 7,
+     "fatal_rate": 0.2121
+    },
+    "MELJUSO": {
+     "n_rows": 33,
+     "n_fatal": 10,
+     "fatal_rate": 0.303
+    },
+    "OVCAR8": {
+     "n_rows": 33,
+     "n_fatal": 8,
+     "fatal_rate": 0.2424
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.9394
+  },
+  "strand_or_ppii": {
+   "n_rows": 509,
+   "n_positions": 82,
+   "n_changes": 85,
+   "n_genes": 31,
+   "n_labelled": 509,
+   "n_fatal": 27,
+   "fatal_rate": 0.053,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 174,
+     "n_positions": 29,
+     "n_fatal": 13,
+     "fatal_rate": 0.0747
+    },
+    "P>L": {
+     "n_rows": 252,
+     "n_positions": 42,
+     "n_fatal": 14,
+     "fatal_rate": 0.0556
+    },
+    "P>S": {
+     "n_rows": 83,
+     "n_positions": 14,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 169,
+     "n_fatal": 6,
+     "fatal_rate": 0.0355
+    },
+    "HA1E": {
+     "n_rows": 85,
+     "n_fatal": 6,
+     "fatal_rate": 0.0706
+    },
+    "HAP1": {
+     "n_rows": 85,
+     "n_fatal": 5,
+     "fatal_rate": 0.0588
+    },
+    "MELJUSO": {
+     "n_rows": 85,
+     "n_fatal": 6,
+     "fatal_rate": 0.0706
+    },
+    "OVCAR8": {
+     "n_rows": 85,
+     "n_fatal": 4,
+     "fatal_rate": 0.0471
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.835
+  }
+ },
+ "hbond_axis_stratified": {
+  "": {
+   "n_rows": 198,
+   "n_positions": 33,
+   "n_changes": 33,
+   "n_genes": 3,
+   "n_labelled": 198,
+   "n_fatal": 51,
+   "fatal_rate": 0.2576,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 60,
+     "n_positions": 10,
+     "n_fatal": 19,
+     "fatal_rate": 0.3167
+    },
+    "P>L": {
+     "n_rows": 120,
+     "n_positions": 20,
+     "n_fatal": 32,
+     "fatal_rate": 0.2667
+    },
+    "P>S": {
+     "n_rows": 18,
+     "n_positions": 3,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 66,
+     "n_fatal": 17,
+     "fatal_rate": 0.2576
+    },
+    "HA1E": {
+     "n_rows": 33,
+     "n_fatal": 9,
+     "fatal_rate": 0.2727
+    },
+    "HAP1": {
+     "n_rows": 33,
+     "n_fatal": 7,
+     "fatal_rate": 0.2121
+    },
+    "MELJUSO": {
+     "n_rows": 33,
+     "n_fatal": 10,
+     "fatal_rate": 0.303
+    },
+    "OVCAR8": {
+     "n_rows": 33,
+     "n_fatal": 8,
+     "fatal_rate": 0.2424
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.9394
+  },
+  "donor_restored_and_satisfied": {
+   "n_rows": 347,
+   "n_positions": 51,
+   "n_changes": 58,
+   "n_genes": 25,
+   "n_labelled": 347,
+   "n_fatal": 28,
+   "fatal_rate": 0.0807,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 89,
+     "n_positions": 15,
+     "n_fatal": 6,
+     "fatal_rate": 0.0674
+    },
+    "P>L": {
+     "n_rows": 162,
+     "n_positions": 27,
+     "n_fatal": 16,
+     "fatal_rate": 0.0988
+    },
+    "P>S": {
+     "n_rows": 96,
+     "n_positions": 16,
+     "n_fatal": 6,
+     "fatal_rate": 0.0625
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 115,
+     "n_fatal": 7,
+     "fatal_rate": 0.0609
+    },
+    "HA1E": {
+     "n_rows": 58,
+     "n_fatal": 5,
+     "fatal_rate": 0.0862
+    },
+    "HAP1": {
+     "n_rows": 58,
+     "n_fatal": 7,
+     "fatal_rate": 0.1207
+    },
+    "MELJUSO": {
+     "n_rows": 58,
+     "n_fatal": 4,
+     "fatal_rate": 0.069
+    },
+    "OVCAR8": {
+     "n_rows": 58,
+     "n_fatal": 5,
+     "fatal_rate": 0.0862
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.8617
+  },
+  "donor_restored_unsatisfied": {
+   "n_rows": 2101,
+   "n_positions": 329,
+   "n_changes": 352,
+   "n_genes": 43,
+   "n_labelled": 2101,
+   "n_fatal": 153,
+   "fatal_rate": 0.0728,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 708,
+     "n_positions": 118,
+     "n_fatal": 94,
+     "fatal_rate": 0.1328
+    },
+    "P>L": {
+     "n_rows": 1081,
+     "n_positions": 181,
+     "n_fatal": 48,
+     "fatal_rate": 0.0444
+    },
+    "P>S": {
+     "n_rows": 312,
+     "n_positions": 53,
+     "n_fatal": 11,
+     "fatal_rate": 0.0353
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 701,
+     "n_fatal": 42,
+     "fatal_rate": 0.0599
+    },
+    "HA1E": {
+     "n_rows": 350,
+     "n_fatal": 31,
+     "fatal_rate": 0.0886
+    },
+    "HAP1": {
+     "n_rows": 350,
+     "n_fatal": 31,
+     "fatal_rate": 0.0886
+    },
+    "MELJUSO": {
+     "n_rows": 350,
+     "n_fatal": 25,
+     "fatal_rate": 0.0714
+    },
+    "OVCAR8": {
+     "n_rows": 350,
+     "n_fatal": 24,
+     "fatal_rate": 0.0686
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.832
+  }
+ },
+ "dssp_ss_stratified": {
+  "": {
+   "n_rows": 198,
+   "n_positions": 33,
+   "n_changes": 33,
+   "n_genes": 3,
+   "n_labelled": 198,
+   "n_fatal": 51,
+   "fatal_rate": 0.2576,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 60,
+     "n_positions": 10,
+     "n_fatal": 19,
+     "fatal_rate": 0.3167
+    },
+    "P>L": {
+     "n_rows": 120,
+     "n_positions": 20,
+     "n_fatal": 32,
+     "fatal_rate": 0.2667
+    },
+    "P>S": {
+     "n_rows": 18,
+     "n_positions": 3,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 66,
+     "n_fatal": 17,
+     "fatal_rate": 0.2576
+    },
+    "HA1E": {
+     "n_rows": 33,
+     "n_fatal": 9,
+     "fatal_rate": 0.2727
+    },
+    "HAP1": {
+     "n_rows": 33,
+     "n_fatal": 7,
+     "fatal_rate": 0.2121
+    },
+    "MELJUSO": {
+     "n_rows": 33,
+     "n_fatal": 10,
+     "fatal_rate": 0.303
+    },
+    "OVCAR8": {
+     "n_rows": 33,
+     "n_fatal": 8,
+     "fatal_rate": 0.2424
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.9394
+  },
+  "-": {
+   "n_rows": 1722,
+   "n_positions": 263,
+   "n_changes": 289,
+   "n_genes": 37,
+   "n_labelled": 1722,
+   "n_fatal": 93,
+   "fatal_rate": 0.054,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 563,
+     "n_positions": 94,
+     "n_fatal": 36,
+     "fatal_rate": 0.0639
+    },
+    "P>L": {
+     "n_rows": 907,
+     "n_positions": 152,
+     "n_fatal": 55,
+     "fatal_rate": 0.0606
+    },
+    "P>S": {
+     "n_rows": 252,
+     "n_positions": 43,
+     "n_fatal": 2,
+     "fatal_rate": 0.0079
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 574,
+     "n_fatal": 25,
+     "fatal_rate": 0.0436
+    },
+    "HA1E": {
+     "n_rows": 287,
+     "n_fatal": 17,
+     "fatal_rate": 0.0592
+    },
+    "HAP1": {
+     "n_rows": 287,
+     "n_fatal": 19,
+     "fatal_rate": 0.0662
+    },
+    "MELJUSO": {
+     "n_rows": 287,
+     "n_fatal": 16,
+     "fatal_rate": 0.0557
+    },
+    "OVCAR8": {
+     "n_rows": 287,
+     "n_fatal": 16,
+     "fatal_rate": 0.0557
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.8298
+  },
+  "B": {
+   "n_rows": 6,
+   "n_positions": 1,
+   "n_changes": 1,
+   "n_genes": 1,
+   "n_labelled": 6,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "by_substitution": {
+    "P>L": {
+     "n_rows": 6,
+     "n_positions": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 2,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "HA1E": {
+     "n_rows": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "HAP1": {
+     "n_rows": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "MELJUSO": {
+     "n_rows": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "OVCAR8": {
+     "n_rows": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 1.0
+  },
+  "E": {
+   "n_rows": 78,
+   "n_positions": 12,
+   "n_changes": 13,
+   "n_genes": 7,
+   "n_labelled": 78,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "by_substitution": {
+    "P>L": {
+     "n_rows": 66,
+     "n_positions": 11,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "P>S": {
+     "n_rows": 12,
+     "n_positions": 2,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 26,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "HA1E": {
+     "n_rows": 13,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "HAP1": {
+     "n_rows": 13,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "MELJUSO": {
+     "n_rows": 13,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "OVCAR8": {
+     "n_rows": 13,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.7692
+  },
+  "G": {
+   "n_rows": 42,
+   "n_positions": 7,
+   "n_changes": 7,
+   "n_genes": 7,
+   "n_labelled": 42,
+   "n_fatal": 10,
+   "fatal_rate": 0.2381,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 24,
+     "n_positions": 4,
+     "n_fatal": 10,
+     "fatal_rate": 0.4167
+    },
+    "P>L": {
+     "n_rows": 12,
+     "n_positions": 2,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "P>S": {
+     "n_rows": 6,
+     "n_positions": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 14,
+     "n_fatal": 2,
+     "fatal_rate": 0.1429
+    },
+    "HA1E": {
+     "n_rows": 7,
+     "n_fatal": 2,
+     "fatal_rate": 0.2857
+    },
+    "HAP1": {
+     "n_rows": 7,
+     "n_fatal": 2,
+     "fatal_rate": 0.2857
+    },
+    "MELJUSO": {
+     "n_rows": 7,
+     "n_fatal": 2,
+     "fatal_rate": 0.2857
+    },
+    "OVCAR8": {
+     "n_rows": 7,
+     "n_fatal": 2,
+     "fatal_rate": 0.2857
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.8571
+  },
+  "H": {
+   "n_rows": 258,
+   "n_positions": 41,
+   "n_changes": 43,
+   "n_genes": 21,
+   "n_labelled": 258,
+   "n_fatal": 29,
+   "fatal_rate": 0.1124,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 78,
+     "n_positions": 13,
+     "n_fatal": 24,
+     "fatal_rate": 0.3077
+    },
+    "P>L": {
+     "n_rows": 114,
+     "n_positions": 19,
+     "n_fatal": 2,
+     "fatal_rate": 0.0175
+    },
+    "P>S": {
+     "n_rows": 66,
+     "n_positions": 11,
+     "n_fatal": 3,
+     "fatal_rate": 0.0455
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 86,
+     "n_fatal": 7,
+     "fatal_rate": 0.0814
+    },
+    "HA1E": {
+     "n_rows": 43,
+     "n_fatal": 6,
+     "fatal_rate": 0.1395
+    },
+    "HAP1": {
+     "n_rows": 43,
+     "n_fatal": 7,
+     "fatal_rate": 0.1628
+    },
+    "MELJUSO": {
+     "n_rows": 43,
+     "n_fatal": 4,
+     "fatal_rate": 0.093
+    },
+    "OVCAR8": {
+     "n_rows": 43,
+     "n_fatal": 5,
+     "fatal_rate": 0.1163
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.8372
+  },
+  "T": {
+   "n_rows": 342,
+   "n_positions": 56,
+   "n_changes": 57,
+   "n_genes": 28,
+   "n_labelled": 342,
+   "n_fatal": 49,
+   "fatal_rate": 0.1433,
+   "by_substitution": {
+    "P>F": {
+     "n_rows": 132,
+     "n_positions": 22,
+     "n_fatal": 30,
+     "fatal_rate": 0.2273
+    },
+    "P>L": {
+     "n_rows": 138,
+     "n_positions": 23,
+     "n_fatal": 7,
+     "fatal_rate": 0.0507
+    },
+    "P>S": {
+     "n_rows": 72,
+     "n_positions": 12,
+     "n_fatal": 12,
+     "fatal_rate": 0.1667
+    }
+   },
+   "by_cell_line": {
+    "A375": {
+     "n_rows": 114,
+     "n_fatal": 15,
+     "fatal_rate": 0.1316
+    },
+    "HA1E": {
+     "n_rows": 57,
+     "n_fatal": 11,
+     "fatal_rate": 0.193
+    },
+    "HAP1": {
+     "n_rows": 57,
+     "n_fatal": 10,
+     "fatal_rate": 0.1754
+    },
+    "MELJUSO": {
+     "n_rows": 57,
+     "n_fatal": 7,
+     "fatal_rate": 0.1228
+    },
+    "OVCAR8": {
+     "n_rows": 57,
+     "n_fatal": 6,
+     "fatal_rate": 0.1053
+    }
+   },
+   "median_n_guides": 1,
+   "frac_single_guide": 0.8772
+  }
+ },
+ "cis_by_plddt_band": {
+  "plddt_lt_50": {
+   "pro_n": 676,
+   "pro_cis": 180,
+   "all_n": 6850,
+   "all_cis": 1130,
+   "pro_frac": 0.26627,
+   "all_frac": 0.16496
+  },
+  "plddt_50_70": {
+   "pro_n": 251,
+   "pro_cis": 30,
+   "all_n": 2130,
+   "all_cis": 49,
+   "pro_frac": 0.11952,
+   "all_frac": 0.023
+  },
+  "plddt_70_90": {
+   "pro_n": 295,
+   "pro_cis": 8,
+   "all_n": 5075,
+   "all_cis": 8,
+   "pro_frac": 0.02712,
+   "all_frac": 0.00158
+  },
+  "plddt_ge_90": {
+   "pro_n": 429,
+   "pro_cis": 14,
+   "all_n": 11358,
+   "all_cis": 15,
+   "pro_frac": 0.03263,
+   "all_frac": 0.00132
+  }
+ },
+ "peptide_bond_length_A": {
+  "n": 25413,
+  "min": 1.311,
+  "max": 1.39,
+  "median": 1.337,
+  "n_above_1.5": 0,
+  "why": "a cis omega could be a parsing artefact; a peptide bond of the right length everywhere says the backbone was read correctly"
+ },
+ "proline_ss_enrichment_plddt70": {
+  "measure": "DSSP code of every residue at pLDDT >= 70 in the 46 predicted models; proline positions against all positions",
+  "n_proline": 724,
+  "n_all": 16436,
+  "codes": {
+   "-": {
+    "pro": 273,
+    "all": 2039,
+    "pro_frac": 0.3771,
+    "all_frac": 0.1241,
+    "enrichment": 3.04
+   },
+   "B": {
+    "pro": 3,
+    "all": 173,
+    "pro_frac": 0.0041,
+    "all_frac": 0.0105,
+    "enrichment": 0.394
+   },
+   "E": {
+    "pro": 50,
+    "all": 2360,
+    "pro_frac": 0.0691,
+    "all_frac": 0.1436,
+    "enrichment": 0.481
+   },
+   "G": {
+    "pro": 44,
+    "all": 800,
+    "pro_frac": 0.0608,
+    "all_frac": 0.0487,
+    "enrichment": 1.249
+   },
+   "H": {
+    "pro": 143,
+    "all": 8147,
+    "pro_frac": 0.1975,
+    "all_frac": 0.4957,
+    "enrichment": 0.398
+   },
+   "I": {
+    "pro": 2,
+    "all": 29,
+    "pro_frac": 0.0028,
+    "all_frac": 0.0018,
+    "enrichment": 1.566
+   },
+   "T": {
+    "pro": 209,
+    "all": 2888,
+    "pro_frac": 0.2887,
+    "all_frac": 0.1757,
+    "enrichment": 1.643
+   }
+  }
+ },
+ "cf_donor_by_dssp_class": {
+  "-": {
+   "n_rows": 1722,
+   "n_positions": 263,
+   "n_satisfied_at_-0.5": 197,
+   "frac_satisfied": 0.1144,
+   "median_energy": -0.193,
+   "best_energy": -0.874
+  },
+  "B": {
+   "n_rows": 6,
+   "n_positions": 1,
+   "n_satisfied_at_-0.5": 0,
+   "frac_satisfied": 0.0,
+   "median_energy": -0.284,
+   "best_energy": -0.284
+  },
+  "E": {
+   "n_rows": 78,
+   "n_positions": 12,
+   "n_satisfied_at_-0.5": 12,
+   "frac_satisfied": 0.1538,
+   "median_energy": -0.346,
+   "best_energy": -0.581
+  },
+  "G": {
+   "n_rows": 42,
+   "n_positions": 7,
+   "n_satisfied_at_-0.5": 6,
+   "frac_satisfied": 0.1429,
+   "median_energy": -0.356,
+   "best_energy": -1.05
+  },
+  "H": {
+   "n_rows": 258,
+   "n_positions": 41,
+   "n_satisfied_at_-0.5": 90,
+   "frac_satisfied": 0.3488,
+   "median_energy": -0.421,
+   "best_energy": -0.782
+  },
+  "T": {
+   "n_rows": 342,
+   "n_positions": 56,
+   "n_satisfied_at_-0.5": 42,
+   "frac_satisfied": 0.1228,
+   "median_energy": -0.287,
+   "best_energy": -0.758
+  }
+ },
+ "cf_donor_by_distance_from_helix_nterm": {
+  "0": {
+   "n_rows": 138,
+   "n_positions": 23,
+   "frac_cf_satisfied": 0.2174,
+   "n_fatal": 20,
+   "fatal_rate": 0.1449
+  },
+  "1": {
+   "n_rows": 54,
+   "n_positions": 8,
+   "frac_cf_satisfied": 0.0,
+   "n_fatal": 6,
+   "fatal_rate": 0.1111
+  },
+  "2": {
+   "n_rows": 48,
+   "n_positions": 7,
+   "frac_cf_satisfied": 0.625,
+   "n_fatal": 6,
+   "fatal_rate": 0.125
+  },
+  "3": {
+   "n_rows": 6,
+   "n_positions": 1,
+   "frac_cf_satisfied": 0.0,
+   "n_fatal": 0,
+   "fatal_rate": 0.0
+  },
+  "5": {
+   "n_rows": 18,
+   "n_positions": 3,
+   "frac_cf_satisfied": 0.6667,
+   "n_fatal": 0,
+   "fatal_rate": 0.0
+  }
+ },
+ "agreement_two_directions": {
+  "dssp_helix_vs_uniprot_Helix": {
+   "n_rows_called": 300,
+   "n_positions_called": 48,
+   "n_rows_experimental": 216,
+   "n_positions_experimental": 34,
+   "n_rows_both": 192,
+   "n_positions_both": 30,
+   "recall_of_experimental": 0.8889,
+   "precision_against_experimental_subset": 0.9143,
+   "base_rate_of_the_call_over_all_usable_rows": 0.1225,
+   "n_rows_with_any_experimental_ss": 414
+  },
+  "approx_helix_vs_uniprot_Helix": {
+   "n_rows_called": 547,
+   "n_positions_called": 88,
+   "n_rows_experimental": 216,
+   "n_positions_experimental": 34,
+   "n_rows_both": 198,
+   "n_positions_both": 31,
+   "recall_of_experimental": 0.9167,
+   "precision_against_experimental_subset": 0.6735,
+   "base_rate_of_the_call_over_all_usable_rows": 0.2234,
+   "n_rows_with_any_experimental_ss": 414
+  },
+  "dssp_strand_vs_uniprot_Beta_strand": {
+   "n_rows_called": 84,
+   "n_positions_called": 13,
+   "n_rows_experimental": 162,
+   "n_positions_experimental": 24,
+   "n_rows_both": 48,
+   "n_positions_both": 7,
+   "recall_of_experimental": 0.2963,
+   "precision_against_experimental_subset": 1.0,
+   "base_rate_of_the_call_over_all_usable_rows": 0.0343,
+   "n_rows_with_any_experimental_ss": 414
+  },
+  "approx_strand_vs_uniprot_Beta_strand": {
+   "n_rows_called": 1811,
+   "n_positions_called": 278,
+   "n_rows_experimental": 162,
+   "n_positions_experimental": 24,
+   "n_rows_both": 78,
+   "n_positions_both": 12,
+   "recall_of_experimental": 0.4815,
+   "precision_against_experimental_subset": 0.7222,
+   "base_rate_of_the_call_over_all_usable_rows": 0.7398,
+   "n_rows_with_any_experimental_ss": 414
+  }
+ }
+}

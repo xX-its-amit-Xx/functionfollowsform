@@ -1,0 +1,30 @@
+{
+ "what_this_is": "median effective depth and detection floor of alignment A as the sequence-reweighting identity threshold moves. The headline uses 0.80.",
+ "neff_min_threshold": 28.433,
+ "sweep": {
+  "0.62": {
+   "median_n_eff_covered": 2.4932,
+   "median_detection_floor_covered": 0.6993,
+   "frac_neff_ge_28.43": 0.0113,
+   "n_covered_positions": 31182
+  },
+  "0.7": {
+   "median_n_eff_covered": 4.161,
+   "median_detection_floor_covered": 0.5132,
+   "frac_neff_ge_28.43": 0.1136,
+   "n_covered_positions": 31182
+  },
+  "0.8": {
+   "median_n_eff_covered": 6.7029,
+   "median_detection_floor_covered": 0.3604,
+   "frac_neff_ge_28.43": 0.2637,
+   "n_covered_positions": 31182
+  },
+  "0.9": {
+   "median_n_eff_covered": 19.3534,
+   "median_detection_floor_covered": 0.1434,
+   "frac_neff_ge_28.43": 0.4286,
+   "n_covered_positions": 31182
+  }
+ }
+}

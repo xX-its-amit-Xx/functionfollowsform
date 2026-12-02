@@ -1,0 +1,720 @@
+{
+ "unmatched": [
+  {
+   "name": "all missense",
+   "n_rows": 19578,
+   "n_fatal_rows": 2348,
+   "fatal_rate_rows": 0.1199,
+   "n_distinct_changes": 3266,
+   "n_distinct_changes_with_any_fatal_row": 627,
+   "n_genes": 47,
+   "gene_counts": [
+    [
+     "MED12",
+     1655
+    ],
+    [
+     "PELP1",
+     1398
+    ],
+    [
+     "NF1",
+     1248
+    ],
+    [
+     "ERBB2",
+     1212
+    ],
+    [
+     "PEX6",
+     1011
+    ],
+    [
+     "BRCA2",
+     954
+    ]
+   ]
+  },
+  {
+   "name": "RULE FIRES: branch intro + exp helix interior (len>=6, d>=2)",
+   "n_rows": 72,
+   "n_fatal_rows": 18,
+   "fatal_rate_rows": 0.25,
+   "n_distinct_changes": 12,
+   "n_distinct_changes_with_any_fatal_row": 6,
+   "n_genes": 10,
+   "gene_counts": [
+    [
+     "KPNB1",
+     12
+    ],
+    [
+     "NF1",
+     12
+    ],
+    [
+     "BAX",
+     6
+    ],
+    [
+     "EEF2",
+     6
+    ],
+    [
+     "ERBB2",
+     6
+    ],
+    [
+     "FAS",
+     6
+    ]
+   ]
+  }
+ ],
+ "matched_on_helix_interior": [
+  {
+   "name": "all missense in exp helix interior",
+   "n_rows": 2166,
+   "n_fatal_rows": 346,
+   "fatal_rate_rows": 0.1597,
+   "n_distinct_changes": 361,
+   "n_distinct_changes_with_any_fatal_row": 93,
+   "n_genes": 32,
+   "gene_counts": [
+    [
+     "NF1",
+     396
+    ],
+    [
+     "KPNB1",
+     216
+    ],
+    [
+     "PELP1",
+     204
+    ],
+    [
+     "SF3B1",
+     180
+    ],
+    [
+     "EEF2",
+     126
+    ],
+    [
+     "ERBB2",
+     102
+    ]
+   ]
+  },
+  {
+   "name": "  of which branch introduced",
+   "n_rows": 72,
+   "n_fatal_rows": 18,
+   "fatal_rate_rows": 0.25,
+   "n_distinct_changes": 12,
+   "n_distinct_changes_with_any_fatal_row": 6,
+   "n_genes": 10,
+   "gene_counts": [
+    [
+     "KPNB1",
+     12
+    ],
+    [
+     "NF1",
+     12
+    ],
+    [
+     "BAX",
+     6
+    ],
+    [
+     "EEF2",
+     6
+    ],
+    [
+     "ERBB2",
+     6
+    ],
+    [
+     "FAS",
+     6
+    ]
+   ]
+  },
+  {
+   "name": "  of which NOT branch introduced",
+   "n_rows": 2094,
+   "n_fatal_rows": 328,
+   "fatal_rate_rows": 0.1566,
+   "n_distinct_changes": 349,
+   "n_distinct_changes_with_any_fatal_row": 87,
+   "n_genes": 30,
+   "gene_counts": [
+    [
+     "NF1",
+     384
+    ],
+    [
+     "KPNB1",
+     204
+    ],
+    [
+     "PELP1",
+     204
+    ],
+    [
+     "SF3B1",
+     180
+    ],
+    [
+     "EEF2",
+     120
+    ],
+    [
+     "ERBB2",
+     96
+    ]
+   ]
+  }
+ ],
+ "matched_on_helix_interior_and_confident": [
+  {
+   "name": "exp helix interior AND plddt>=90",
+   "n_rows": 1518,
+   "n_fatal_rows": 242,
+   "fatal_rate_rows": 0.1594,
+   "n_distinct_changes": 253,
+   "n_distinct_changes_with_any_fatal_row": 66,
+   "n_genes": 30,
+   "gene_counts": [
+    [
+     "KPNB1",
+     216
+    ],
+    [
+     "PELP1",
+     156
+    ],
+    [
+     "SF3B1",
+     102
+    ],
+    [
+     "EEF2",
+     96
+    ],
+    [
+     "PIK3CA",
+     96
+    ],
+    [
+     "NF1",
+     90
+    ]
+   ]
+  },
+  {
+   "name": "  of which branch introduced",
+   "n_rows": 54,
+   "n_fatal_rows": 14,
+   "fatal_rate_rows": 0.2593,
+   "n_distinct_changes": 9,
+   "n_distinct_changes_with_any_fatal_row": 5,
+   "n_genes": 8,
+   "gene_counts": [
+    [
+     "KPNB1",
+     12
+    ],
+    [
+     "BAX",
+     6
+    ],
+    [
+     "EEF2",
+     6
+    ],
+    [
+     "ERBB2",
+     6
+    ],
+    [
+     "NRAS",
+     6
+    ],
+    [
+     "NUDT5",
+     6
+    ]
+   ]
+  },
+  {
+   "name": "  of which NOT branch introduced",
+   "n_rows": 1464,
+   "n_fatal_rows": 228,
+   "fatal_rate_rows": 0.1557,
+   "n_distinct_changes": 244,
+   "n_distinct_changes_with_any_fatal_row": 61,
+   "n_genes": 29,
+   "gene_counts": [
+    [
+     "KPNB1",
+     204
+    ],
+    [
+     "PELP1",
+     156
+    ],
+    [
+     "SF3B1",
+     102
+    ],
+    [
+     "EEF2",
+     90
+    ],
+    [
+     "NF1",
+     90
+    ],
+    [
+     "PIK3CA",
+     90
+    ]
+   ]
+  }
+ ],
+ "matched_on_helix_interior_confident_buried": [
+  {
+   "name": "exp helix interior AND plddt>=90 AND rsa<0.25",
+   "n_rows": 1002,
+   "n_fatal_rows": 165,
+   "fatal_rate_rows": 0.1647,
+   "n_distinct_changes": 167,
+   "n_distinct_changes_with_any_fatal_row": 47,
+   "n_genes": 24,
+   "gene_counts": [
+    [
+     "KPNB1",
+     150
+    ],
+    [
+     "PELP1",
+     96
+    ],
+    [
+     "PIK3CA",
+     84
+    ],
+    [
+     "EEF2",
+     72
+    ],
+    [
+     "SF3B1",
+     72
+    ],
+    [
+     "NF1",
+     66
+    ]
+   ]
+  },
+  {
+   "name": "  of which branch introduced",
+   "n_rows": 42,
+   "n_fatal_rows": 13,
+   "fatal_rate_rows": 0.3095,
+   "n_distinct_changes": 7,
+   "n_distinct_changes_with_any_fatal_row": 4,
+   "n_genes": 6,
+   "gene_counts": [
+    [
+     "KPNB1",
+     12
+    ],
+    [
+     "BAX",
+     6
+    ],
+    [
+     "EEF2",
+     6
+    ],
+    [
+     "NRAS",
+     6
+    ],
+    [
+     "PIK3CA",
+     6
+    ],
+    [
+     "TFRC",
+     6
+    ]
+   ]
+  },
+  {
+   "name": "  of which NOT branch introduced",
+   "n_rows": 960,
+   "n_fatal_rows": 152,
+   "fatal_rate_rows": 0.1583,
+   "n_distinct_changes": 160,
+   "n_distinct_changes_with_any_fatal_row": 43,
+   "n_genes": 23,
+   "gene_counts": [
+    [
+     "KPNB1",
+     138
+    ],
+    [
+     "PELP1",
+     96
+    ],
+    [
+     "PIK3CA",
+     78
+    ],
+    [
+     "SF3B1",
+     72
+    ],
+    [
+     "EEF2",
+     66
+    ],
+    [
+     "NF1",
+     66
+    ]
+   ]
+  }
+ ],
+ "matched_on_small_volume_change": [
+  {
+   "name": "helix interior, confident, buried, |dvol|<30",
+   "n_rows": 540,
+   "n_fatal_rows": 71,
+   "fatal_rate_rows": 0.1315,
+   "n_distinct_changes": 90,
+   "n_distinct_changes_with_any_fatal_row": 21,
+   "n_genes": 24,
+   "gene_counts": [
+    [
+     "KPNB1",
+     78
+    ],
+    [
+     "PELP1",
+     48
+    ],
+    [
+     "EEF2",
+     42
+    ],
+    [
+     "NF1",
+     42
+    ],
+    [
+     "BCL2L2",
+     36
+    ],
+    [
+     "PIK3CA",
+     36
+    ]
+   ]
+  },
+  {
+   "name": "  of which branch introduced",
+   "n_rows": 42,
+   "n_fatal_rows": 13,
+   "fatal_rate_rows": 0.3095,
+   "n_distinct_changes": 7,
+   "n_distinct_changes_with_any_fatal_row": 4,
+   "n_genes": 6,
+   "gene_counts": [
+    [
+     "KPNB1",
+     12
+    ],
+    [
+     "BAX",
+     6
+    ],
+    [
+     "EEF2",
+     6
+    ],
+    [
+     "NRAS",
+     6
+    ],
+    [
+     "PIK3CA",
+     6
+    ],
+    [
+     "TFRC",
+     6
+    ]
+   ]
+  },
+  {
+   "name": "  of which NOT branch introduced",
+   "n_rows": 498,
+   "n_fatal_rows": 58,
+   "fatal_rate_rows": 0.1165,
+   "n_distinct_changes": 83,
+   "n_distinct_changes_with_any_fatal_row": 17,
+   "n_genes": 23,
+   "gene_counts": [
+    [
+     "KPNB1",
+     66
+    ],
+    [
+     "PELP1",
+     48
+    ],
+    [
+     "NF1",
+     42
+    ],
+    [
+     "BCL2L2",
+     36
+    ],
+    [
+     "EEF2",
+     36
+    ],
+    [
+     "SF3B1",
+     36
+    ]
+   ]
+  }
+ ],
+ "volume_blind_set": [
+  {
+   "name": "V>I and M>I (both below the 40 A^3 bulk threshold)",
+   "n_rows": 1842,
+   "n_fatal_rows": 165,
+   "fatal_rate_rows": 0.0896,
+   "n_distinct_changes": 306,
+   "n_distinct_changes_with_any_fatal_row": 48,
+   "n_genes": 41,
+   "gene_counts": [
+    [
+     "MED12",
+     174
+    ],
+    [
+     "NF1",
+     162
+    ],
+    [
+     "ERBB2",
+     120
+    ],
+    [
+     "PELP1",
+     120
+    ],
+    [
+     "BRCA2",
+     84
+    ],
+    [
+     "KPNB1",
+     72
+    ]
+   ]
+  },
+  {
+   "name": "T>I (+50.6 A^3, visible to bulk)",
+   "n_rows": 1817,
+   "n_fatal_rows": 290,
+   "fatal_rate_rows": 0.1596,
+   "n_distinct_changes": 302,
+   "n_distinct_changes_with_any_fatal_row": 74,
+   "n_genes": 43,
+   "gene_counts": [
+    [
+     "NF1",
+     174
+    ],
+    [
+     "MED12",
+     132
+    ],
+    [
+     "PEX6",
+     120
+    ],
+    [
+     "SF3B1",
+     113
+    ],
+    [
+     "BRCA2",
+     108
+    ],
+    [
+     "BRCA1",
+     90
+    ]
+   ]
+  }
+ ],
+ "fired_per_gene": {
+  "BAX": {
+   "rows": 6,
+   "fatal_rows": 5,
+   "distinct_changes": 1,
+   "changes": [
+    "M20I"
+   ]
+  },
+  "EEF2": {
+   "rows": 6,
+   "fatal_rows": 0,
+   "distinct_changes": 1,
+   "changes": [
+    "M256I"
+   ]
+  },
+  "ERBB2": {
+   "rows": 6,
+   "fatal_rows": 0,
+   "distinct_changes": 1,
+   "changes": [
+    "M953I"
+   ]
+  },
+  "FAS": {
+   "rows": 6,
+   "fatal_rows": 0,
+   "distinct_changes": 1,
+   "changes": [
+    "M240I"
+   ]
+  },
+  "KPNB1": {
+   "rows": 12,
+   "fatal_rows": 1,
+   "distinct_changes": 2,
+   "changes": [
+    "M146I",
+    "M388I"
+   ]
+  },
+  "NF1": {
+   "rows": 12,
+   "fatal_rows": 4,
+   "distinct_changes": 2,
+   "changes": [
+    "M2361I",
+    "M739I"
+   ]
+  },
+  "NRAS": {
+   "rows": 6,
+   "fatal_rows": 0,
+   "distinct_changes": 1,
+   "changes": [
+    "M72I"
+   ]
+  },
+  "NUDT5": {
+   "rows": 6,
+   "fatal_rows": 1,
+   "distinct_changes": 1,
+   "changes": [
+    "A184T"
+   ]
+  },
+  "PIK3CA": {
+   "rows": 6,
+   "fatal_rows": 1,
+   "distinct_changes": 1,
+   "changes": [
+    "M164I"
+   ]
+  },
+  "TFRC": {
+   "rows": 6,
+   "fatal_rows": 6,
+   "distinct_changes": 1,
+   "changes": [
+    "M436I"
+   ]
+  }
+ },
+ "leave_one_gene_out": {
+  "drop_BAX": {
+   "n_intro": 66,
+   "fatal_rate_intro": 0.197,
+   "fatal_rate_other": 0.1607,
+   "ratio": 1.226
+  },
+  "drop_EEF2": {
+   "n_intro": 66,
+   "fatal_rate_intro": 0.2727,
+   "fatal_rate_other": 0.157,
+   "ratio": 1.737
+  },
+  "drop_ERBB2": {
+   "n_intro": 66,
+   "fatal_rate_intro": 0.2727,
+   "fatal_rate_other": 0.1637,
+   "ratio": 1.666
+  },
+  "drop_FAS": {
+   "n_intro": 66,
+   "fatal_rate_intro": 0.2727,
+   "fatal_rate_other": 0.1566,
+   "ratio": 1.741
+  },
+  "drop_KPNB1": {
+   "n_intro": 60,
+   "fatal_rate_intro": 0.2833,
+   "fatal_rate_other": 0.1365,
+   "ratio": 2.076
+  },
+  "drop_NF1": {
+   "n_intro": 60,
+   "fatal_rate_intro": 0.2333,
+   "fatal_rate_other": 0.1649,
+   "ratio": 1.415
+  },
+  "drop_NRAS": {
+   "n_intro": 66,
+   "fatal_rate_intro": 0.2727,
+   "fatal_rate_other": 0.1566,
+   "ratio": 1.741
+  },
+  "drop_NUDT5": {
+   "n_intro": 66,
+   "fatal_rate_intro": 0.2576,
+   "fatal_rate_other": 0.1571,
+   "ratio": 1.64
+  },
+  "drop_PIK3CA": {
+   "n_intro": 66,
+   "fatal_rate_intro": 0.2576,
+   "fatal_rate_other": 0.1532,
+   "ratio": 1.682
+  },
+  "drop_TFRC": {
+   "n_intro": 66,
+   "fatal_rate_intro": 0.1818,
+   "fatal_rate_other": 0.1545,
+   "ratio": 1.177
+  }
+ }
+}

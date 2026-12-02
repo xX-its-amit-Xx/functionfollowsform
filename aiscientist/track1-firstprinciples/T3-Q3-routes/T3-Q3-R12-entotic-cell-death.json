@@ -1,0 +1,105 @@
+{
+  "route_id": "R12",
+  "route_name": "Entotic cell death",
+  "nccd2018_term": "Entotic cell death",
+  "nccd2018_definition_verbatim": "Entotic cell death. A type of RCD that originates from actomyosin-dependent cell-in-cell internalization (entosis) and is executed by lysosomes.",
+  "is_death": true,
+  "definition_only": false,
+  "summary": "A cell crawls inside its neighbour. The engulfed cell is alive when it goes in, and is then either digested by the host's lysosomes or let out again. It matters here for one reason the other routes do not share: entosis removes a cell from the counted population without any death programme running inside that cell, and the loss is driven by mechanics - adherens-junction compaction without integrin engagement - not by signalling.",
+  "steps": [
+    {
+      "step_id": "R12.S1",
+      "from_molecule": "matrix detachment with adherens-junction compaction force, no integrin engagement",
+      "to_molecule": "cell-in-cell internalisation (entosis)",
+      "relation": "drives",
+      "source": "Overholtzer M, Mailleux AA, Mouneimne G, et al. A nonapoptotic cell death process, entosis, that occurs by cell-in-cell invasion. Cell. 2007;131:966-979.",
+      "source_key": "overholtzer2007",
+      "source_type": "primary_research",
+      "source_pmid": "18045538",
+      "source_doi": "10.1016/j.cell.2007.10.040",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Matrix-detached epithelial cells invade neighbours; the internalised live cell is then degraded by lysosomal enzymes or released. Driven by adherens-junction compaction force without integrin engagement.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "cell-in-cell figures by imaging, and ROCK-inhibitor abrogation",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    },
+    {
+      "step_id": "R12.S2",
+      "from_molecule": "internalised live cell",
+      "to_molecule": "degraded by host lysosomal enzymes, or released",
+      "relation": "is executed by, or escapes",
+      "source": "Overholtzer M, Mailleux AA, Mouneimne G, et al. A nonapoptotic cell death process, entosis, that occurs by cell-in-cell invasion. Cell. 2007;131:966-979.",
+      "source_key": "overholtzer2007",
+      "source_type": "primary_research",
+      "source_pmid": "18045538",
+      "source_doi": "10.1016/j.cell.2007.10.040",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Matrix-detached epithelial cells invade neighbours; the internalised live cell is then degraded by lysosomal enzymes or released. Driven by adherens-junction compaction force without integrin engagement.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "the fate of the internalised cell by time-lapse imaging - the ONLY way to tell digestion from release",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "The record states internalised cells can survive, escape and even proliferate, so entosis does not always end in death. That makes it, in part, a look-alike as well as a route."
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "unknown",
+      "basis": "overholtzer2007 is human breast epithelial and carcinoma cells. Four of our lines are adherent and one (HAP1) is commonly grown adherent; none was tested. Entosis needs cell-cell contact at some density, which is a CULTURE CONDITION, not a property of the line.",
+      "source_key": "overholtzer2007"
+    },
+    "OVCAR8": {
+      "verdict": "unknown",
+      "basis": "overholtzer2007 is human breast epithelial and carcinoma cells. Four of our lines are adherent and one (HAP1) is commonly grown adherent; none was tested. Entosis needs cell-cell contact at some density, which is a CULTURE CONDITION, not a property of the line.",
+      "source_key": "overholtzer2007"
+    },
+    "MELJUSO": {
+      "verdict": "unknown",
+      "basis": "overholtzer2007 is human breast epithelial and carcinoma cells. Four of our lines are adherent and one (HAP1) is commonly grown adherent; none was tested. Entosis needs cell-cell contact at some density, which is a CULTURE CONDITION, not a property of the line.",
+      "source_key": "overholtzer2007"
+    },
+    "A375": {
+      "verdict": "unknown",
+      "basis": "overholtzer2007 is human breast epithelial and carcinoma cells. Four of our lines are adherent and one (HAP1) is commonly grown adherent; none was tested. Entosis needs cell-cell contact at some density, which is a CULTURE CONDITION, not a property of the line.",
+      "source_key": "overholtzer2007"
+    },
+    "HA1E": {
+      "verdict": "unknown",
+      "basis": "overholtzer2007 is human breast epithelial and carcinoma cells. Four of our lines are adherent and one (HAP1) is commonly grown adherent; none was tested. Entosis needs cell-cell contact at some density, which is a CULTURE CONDITION, not a property of the line.",
+      "source_key": "overholtzer2007"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Time-lapse imaging of cell-in-cell structures. There is no biochemical marker: the observable is a picture of one cell inside another over time.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "0 of 47 panel genes are entosis machinery (no ROCK1/2, CDH1, MYH9).",
+    "Whether entosis happens at all in our screens is a function of plating density and culture format, which the data we hold does not record."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 2,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 0
+}

@@ -1,0 +1,86 @@
+{
+  "route_id": "R11",
+  "route_name": "Lysosome-dependent cell death",
+  "nccd2018_term": "Lysosome-dependent cell death (LDCD)",
+  "nccd2018_definition_verbatim": "Lysosome-dependent cell death. A type of RCD demarcated by primary LMP and precipitated by cathepsins, with optional involvement of MOMP and caspases.",
+  "is_death": true,
+  "definition_only": true,
+  "summary": "The lysosome holds protein-cutting enzymes at acid pH. If its membrane leaks first - before anything happens at the mitochondrion - those cathepsins get into the cytosol and digest the cell from inside. Included for completeness against the controlled vocabulary. NO arrow-level primary record was opened for this route in this unit, so it is a REGISTERED route, not a curated one.",
+  "steps": [
+    {
+      "step_id": "R11.S1",
+      "from_molecule": "primary lysosomal membrane permeabilisation",
+      "to_molecule": "cathepsins in the cytosol, then death",
+      "relation": "precipitates, with MOMP and caspases optional",
+      "source": "Galluzzi L, Vitale I, Aaronson SA, et al. Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death Differ. 2018;25(3):486-541.",
+      "source_key": "nccd2018",
+      "source_type": "consensus_nomenclature",
+      "source_pmid": "29362479",
+      "source_doi": "10.1038/s41418-017-0012-4",
+      "source_url": null,
+      "read_method": "PART",
+      "read_note": "PubMed Central full text retrieved; 'Box 1 Operational definitions' read in full and quoted verbatim, plus the opening of the 'Intrinsic apoptosis' section and the 'Parthanatos' and 'Entotic cell death' sections located by string search. The other ~130 kB of the article was not read.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "lysosomal membrane permeabilisation by a cathepsin-release assay, plus rescue by a cathepsin inhibitor",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "DEFINITION ONLY. This single arrow is the consensus definition restated; it is not a curated mechanism and no experiment behind it was read."
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "unknown",
+      "basis": "No record read.",
+      "source_key": "none_opened"
+    },
+    "OVCAR8": {
+      "verdict": "unknown",
+      "basis": "No record read.",
+      "source_key": "none_opened"
+    },
+    "MELJUSO": {
+      "verdict": "unknown",
+      "basis": "No record read.",
+      "source_key": "none_opened"
+    },
+    "A375": {
+      "verdict": "unknown",
+      "basis": "No record read.",
+      "source_key": "none_opened"
+    },
+    "HA1E": {
+      "verdict": "unknown",
+      "basis": "No record read.",
+      "source_key": "none_opened"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Cathepsin release into the cytosol plus rescue by a cathepsin inhibitor, and the ORDER: lysosomal permeabilisation BEFORE mitochondrial.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "This route is registered from a controlled vocabulary and nothing more. Its single arrow is a definition, not a curated claim.",
+    "0 of 47 panel genes are lysosomal or cathepsin genes."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 1,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 1
+}

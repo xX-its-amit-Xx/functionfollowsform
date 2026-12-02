@@ -1,0 +1,27 @@
+{
+  "generated": "2026-12-02",
+  "unit_of_analysis": "gene x canonical position, missense only, label = any fatal change at that position (lfc_mean below the 5th percentile of non-targeting controls for that editor and cell line)",
+  "n_positions": 3154,
+  "n_positions_fatal": 631,
+  "confound_protein_length": {
+    "spearman_protein_length_vs_per_gene_position_fatal_rate": 0.1083,
+    "spearman_protein_length_vs_positions_measured_per_gene": 0.9143,
+    "n_genes": 47,
+    "reading": "A positive rho here means a statistic that merely grows with protein length will appear to predict lethality. Coupling degree grows with L mechanically, because a position has L-1 candidate partners."
+  },
+  "the_bar_coupling_degree_must_clear": {
+    "auroc_burial_pooled": 0.5987,
+    "auroc_burial_within_gene_weighted": 0.568,
+    "pooled_minus_within_gene": 0.0308,
+    "auroc_protein_length_alone_pooled": 0.5847,
+    "auroc_plddt_pooled": 0.5848,
+    "n_positions_with_rsa": 2828,
+    "reading": "Burial is Track 1's input, consumed here as a DECLARED INPUT and not recomputed. The pooled-minus-within-gene gap is the part of a pooled score that is gene identity rather than residue biology."
+  },
+  "what_this_does_not_cover": [
+    "No coupling statistic has been computed. This file measures the bar and the confound, not the candidate.",
+    "Burial here is relative solvent accessibility on a PREDICTED AlphaFold model. It is a computed label, not an observed one.",
+    "The label is one-sided (D-045): a position with no fatal change may be tolerated or may never have been edited, at an editing-failure rate of roughly a third. Every AUROC in this file is therefore an AUROC against a contaminated negative class, and is biased towards 0.5 by an unknown amount.",
+    "AUROC is computed on positions, but the same change recurs in up to six cell lines; the position-level aggregation hides that replication rather than modelling it."
+  ]
+}

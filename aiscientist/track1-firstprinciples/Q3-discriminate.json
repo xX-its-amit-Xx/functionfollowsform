@@ -1,0 +1,22 @@
+{
+ "all missense": {
+  "n": 19578,
+  "n_fatal": 2348,
+  "base (buried_bulk+rsa+dvol)": 0.0336,
+  "base + ref_is_M indicator (NO geometry)": 0.0326,
+  "base + branch_introduced indicator (NO geometry)": 0.0326,
+  "base + exp_helix_interior indicator alone": 0.0602,
+  "base + FULL branch rule (geometry gated)": 0.036,
+  "base + ref_is_M + exp_helix_interior (both, no interaction)": 0.0592
+ },
+ "alt=I rows": {
+  "n": 3659,
+  "n_fatal": 455,
+  "base (buried_bulk+rsa+dvol)": 0.0362,
+  "base + ref_is_M indicator (NO geometry)": 0.0437,
+  "base + branch_introduced indicator (NO geometry)": 0.0437,
+  "base + exp_helix_interior indicator alone": 0.0086,
+  "base + FULL branch rule (geometry gated)": 0.0588,
+  "base + ref_is_M + exp_helix_interior (both, no interaction)": -0.014
+ }
+}

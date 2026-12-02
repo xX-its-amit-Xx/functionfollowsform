@@ -1,0 +1,110 @@
+{
+  "route_id": "L02",
+  "route_name": "Differentiation (LOOK-ALIKE: not death)",
+  "nccd2018_term": "(not in the NCCD vocabulary: not a death mode)",
+  "nccd2018_definition_verbatim": null,
+  "is_death": false,
+  "definition_only": false,
+  "summary": "A cell that commits to a mature identity usually stops dividing. It is alive, it is working, and its barcode still disappears from the library. Our panel contains lineage transcription factors - SOX10 in melanoma, PAX8 in ovarian, FOXA2, ARNT - whose damage could plausibly change identity rather than viability, and the readout cannot tell the difference.",
+  "steps": [
+    {
+      "step_id": "L02.S1",
+      "from_molecule": "a terminally differentiated human cell",
+      "to_molecule": "NO senescence-associated beta-galactosidase at pH 6",
+      "relation": "lacks the marker that senescent cells carry",
+      "source": "Dimri GP, Lee X, Basile G, et al. A biomarker that identifies senescent human cells in culture and in aging skin in vivo. Proc Natl Acad Sci U S A. 1995;92:9363-9367.",
+      "source_key": "dimri1995",
+      "source_type": "primary_research",
+      "source_pmid": "7568133",
+      "source_doi": "10.1073/pnas.92.20.9363",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. A beta-galactosidase detectable at pH 6 marks senescent but not presenescent, not quiescent and not terminally differentiated cells. This single record gives an observable that separates senescence from both quiescence and differentiation.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "the pH 6 beta-galactosidase stain, which is negative in terminally differentiated keratinocytes and positive in senescent ones",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "This is the arrow that makes differentiation distinguishable from senescence. The record states the marker 'was absent from quiescent fibroblasts and terminally differentiated keratinocytes'."
+    },
+    {
+      "step_id": "L02.S2",
+      "from_molecule": "differentiated, non-dividing cell",
+      "to_molecule": "its barcode's share of the library falls",
+      "relation": "produces no descendants, so",
+      "source": "This project's own DECISIONS.md D-018 (2026-12-01): a base-editing screen measures barcode depletion, which can arise from apoptosis, another death route, slower division, arrest, senescence or differentiation, so the LFC table contains no information about which death route was taken.",
+      "source_key": "d018",
+      "source_type": "project_reasoning",
+      "source_pmid": null,
+      "source_doi": null,
+      "source_url": null,
+      "read_method": "OWN-REASONING",
+      "read_note": "Our own record, read FULL. It is reasoning about the assay, not a cited claim, and it is cited here as such. Per the project's standing rule our own documents are not sources for facts about the world; they are sources for what this project decided.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "NONE in this instrument. Lineage-marker expression or a morphology readout would be needed, and neither is purchasable.",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "OUR OWN REASONING, labelled as such."
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "plausible_unmeasured",
+      "basis": "A chronic myelogenous leukaemia derivative; myeloid differentiation is the classic example of screen depletion without death. No record read here measures it in HAP1.",
+      "source_key": "none_opened"
+    },
+    "MELJUSO": {
+      "verdict": "plausible_unmeasured",
+      "basis": "Melanoma; SOX10 is in the panel and is a melanocyte lineage factor. No record read.",
+      "source_key": "none_opened"
+    },
+    "A375": {
+      "verdict": "plausible_unmeasured",
+      "basis": "Melanoma; same SOX10 argument.",
+      "source_key": "none_opened"
+    },
+    "OVCAR8": {
+      "verdict": "plausible_unmeasured",
+      "basis": "Ovarian; PAX8 is in the panel and is an ovarian/thyroid lineage factor. No record read.",
+      "source_key": "none_opened"
+    },
+    "HA1E": {
+      "verdict": "plausible_unmeasured",
+      "basis": "Kidney epithelium; FOXA2 and ARNT are in the panel. No record read.",
+      "source_key": "none_opened"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Lineage-marker expression (flow cytometry or imaging) with a live/dead marker, plus a NEGATIVE pH 6 beta-galactosidase stain to rule out senescence.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None.",
+  "panel_nodes": [
+    "SOX10",
+    "PAX8",
+    "FOXA2",
+    "ARNT"
+  ],
+  "cannot_say": [
+    "The panel-node list here is MY OWN assignment of four genes to 'lineage transcription factor', by their known roles. It is NOT a measurement that damaging them causes differentiation in our lines, and no record read here shows that.",
+    "The barcode arrow is this project's own arithmetic (D-018), not a literature claim. No record opened in this unit demonstrates differentiation-driven depletion in a pooled base-editing screen."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 2,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 0
+}

@@ -422,7 +422,7 @@ def column_matrix(rows, L):
     return m
 
 
-def sequence_weights(m, identity_threshold=0.8, block=256):
+def sequence_weights(m, identity_threshold=0.8, min_shared=20):
     """Henikoff-style position-independent reweighting used by every modern MSA
     statistic: w_i = 1 / |{j : identity(i, j) >= threshold}|, Neff = sum(w).
 
@@ -437,23 +437,17 @@ def sequence_weights(m, identity_threshold=0.8, block=256):
     afford to lose.
     """
     n = m.shape[0]
-    occ = (m > 0)
-    counts = np.ones(n, dtype=np.float64)
-    for i0 in range(0, n, block):
-        i1 = min(n, i0 + block)
-        A = m[i0:i1]
-        Ao = occ[i0:i1]
-        for j0 in range(0, n, block):
-            j1 = min(n, j0 + block)
-            B = m[j0:j1]
-            Bo = occ[j0:j1]
-            eq = (A[:, None, :] == B[None, :, :]) & Ao[:, None, :] & Bo[None, :, :]
-            shared = (Ao[:, None, :] & Bo[None, :, :]).sum(axis=2)
-            ident = np.where(shared >= 20, eq.sum(axis=2) / np.maximum(shared, 1), 0.0)
-            counts[i0:i1] += (ident >= identity_threshold).sum(axis=1)
-    # a row is similar to itself; the loop above counted that once, so subtract
-    counts -= 1.0
-    counts = np.maximum(counts, 1.0)
+    occ = m > 0
+    counts = np.zeros(n, dtype=np.float64)
+    # One row at a time against the whole matrix: O(n^2 L) time but only O(n L)
+    # memory, which matters on a shared machine.
+    for i in range(n):
+        both = occ & occ[i]
+        shared = both.sum(axis=1)
+        eq = ((m == m[i]) & both).sum(axis=1)
+        ident = np.where(shared >= min_shared, eq / np.maximum(shared, 1), 0.0)
+        counts[i] = float((ident >= identity_threshold).sum())
+    counts = np.maximum(counts, 1.0)  # a row is always similar to itself
     return 1.0 / counts
 
 

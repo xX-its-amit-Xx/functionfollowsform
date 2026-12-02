@@ -1,0 +1,125 @@
+{
+  "route_id": "L01",
+  "route_name": "Cellular senescence (LOOK-ALIKE: not death)",
+  "nccd2018_term": "Cellular senescence",
+  "nccd2018_definition_verbatim": "Cellular senescence. Irreversible loss of proliferative potential associated with specific morphological and biochemical features, including the senescence-associated secretory phenotype (SASP). Cellular senescence does not constitute a form of RCD.",
+  "is_death": false,
+  "definition_only": false,
+  "summary": "The cell is alive, metabolically active, often larger and flatter than its neighbours, and it will never divide again. The controlled vocabulary states in its own words that this is NOT a form of regulated cell death. In a barcode count it is indistinguishable from death, because what the count measures is descendants.",
+  "steps": [
+    {
+      "step_id": "L01.S1",
+      "from_molecule": "damage, oncogenic stress or replicative exhaustion",
+      "to_molecule": "irreversible loss of proliferative potential, with SASP",
+      "relation": "causes",
+      "source": "Galluzzi L, Vitale I, Aaronson SA, et al. Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death Differ. 2018;25(3):486-541.",
+      "source_key": "nccd2018",
+      "source_type": "consensus_nomenclature",
+      "source_pmid": "29362479",
+      "source_doi": "10.1038/s41418-017-0012-4",
+      "source_url": null,
+      "read_method": "PART",
+      "read_note": "PubMed Central full text retrieved; 'Box 1 Operational definitions' read in full and quoted verbatim, plus the opening of the 'Intrinsic apoptosis' section and the 'Parthanatos' and 'Entotic cell death' sections located by string search. The other ~130 kB of the article was not read.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "the vocabulary's own criteria: irreversible arrest plus the secretory phenotype",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    },
+    {
+      "step_id": "L01.S2",
+      "from_molecule": "senescent human cell",
+      "to_molecule": "beta-galactosidase activity detectable histochemically at pH 6",
+      "relation": "expresses",
+      "source": "Dimri GP, Lee X, Basile G, et al. A biomarker that identifies senescent human cells in culture and in aging skin in vivo. Proc Natl Acad Sci U S A. 1995;92:9363-9367.",
+      "source_key": "dimri1995",
+      "source_type": "primary_research",
+      "source_pmid": "7568133",
+      "source_doi": "10.1073/pnas.92.20.9363",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. A beta-galactosidase detectable at pH 6 marks senescent but not presenescent, not quiescent and not terminally differentiated cells. This single record gives an observable that separates senescence from both quiescence and differentiation.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "senescence-associated beta-galactosidase at pH 6, which is ABSENT from presenescent cells, from QUIESCENT cells and from TERMINALLY DIFFERENTIATED cells",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "This one record supplies the discriminator against both other look-alikes: it separates senescence from quiescence (merely not dividing now) and from differentiation. It is the single most useful observable in the look-alike group."
+    },
+    {
+      "step_id": "L01.S3",
+      "from_molecule": "a senescent cell in a pooled screen",
+      "to_molecule": "its barcode's share of the library falls, exactly as a dead cell's would",
+      "relation": "produces no descendants, so",
+      "source": "This project's own DECISIONS.md D-018 (2026-12-01): a base-editing screen measures barcode depletion, which can arise from apoptosis, another death route, slower division, arrest, senescence or differentiation, so the LFC table contains no information about which death route was taken.",
+      "source_key": "d018",
+      "source_type": "project_reasoning",
+      "source_pmid": null,
+      "source_doi": null,
+      "source_url": null,
+      "read_method": "OWN-REASONING",
+      "read_note": "Our own record, read FULL. It is reasoning about the assay, not a cited claim, and it is cited here as such. Per the project's standing rule our own documents are not sources for facts about the world; they are sources for what this project decided.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "NONE. This is the arrow the instrument cannot see, and it is why task 3 cannot be graded from log fold change.",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "OUR OWN REASONING about the assay, labelled as such, not a literature claim."
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "unknown",
+      "basis": "Senescence programmes are usually p53/p21 or p16-dependent; HAP1 carries a TP53 missense allele of unmeasured consequence and its CDKN2A status was not read.",
+      "source_key": "cellosaurus_hap1"
+    },
+    "OVCAR8": {
+      "verdict": "unknown",
+      "basis": "Homozygous TP53 splice mutation argues against a p53-driven senescence programme; other programmes were not assessed.",
+      "source_key": "cellosaurus_ovcar8"
+    },
+    "MELJUSO": {
+      "verdict": "unknown",
+      "basis": "No relevant record read.",
+      "source_key": "none_opened"
+    },
+    "A375": {
+      "verdict": "unknown_cdkn2a_null",
+      "basis": "A375 carries TWO homozygous CDKN2A nonsense alleles (p.Glu61Ter and p.Glu69Ter), so the p16 arm of senescence is compromised. That is a record-based statement about the GENE, not a measurement of the programme.",
+      "source_key": "cellosaurus_a375"
+    },
+    "HA1E": {
+      "verdict": "unknown_immortalised",
+      "basis": "HA1E carries integrated hTERT and SV40 large T antigen, i.e. it was constructed to bypass the two commonest senescence barriers. Replicative senescence is therefore not expected; stress-induced senescence was not assessed.",
+      "source_key": "cellosaurus_ha1e"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Senescence-associated beta-galactosidase at pH 6 (dimri1995), ideally with a proliferation marker and a live/dead marker so that 'alive and not dividing' is distinguished from 'dead'.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None. The box sells no cell-state readout of any kind.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "0 of 47 panel genes are senescence effectors (no CDKN1A, CDKN2A, TP53, RB1).",
+    "A375's CDKN2A nonsense alleles and HA1E's hTERT/large-T construction are facts about the LINES, not measurements of whether senescence runs. They narrow the hypothesis space; they do not close it.",
+    "In our data this look-alike is INDISTINGUISHABLE from every route above. That is not a limitation of this bank, it is the finding."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 3,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 1
+}

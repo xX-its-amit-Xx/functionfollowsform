@@ -1,0 +1,27 @@
+{
+ "lead_centred_partner_count": {
+  "spearman": -0.0847,
+  "n": 1297,
+  "fixed_budget_mcc": 0.1041,
+  "confusion_tp_fp_fn_tn": [
+   68,
+   149,
+   149,
+   563
+  ],
+  "random_mcc_null_mean": 0.0731,
+  "random_mcc_null_p2.5": 0.0019,
+  "random_mcc_null_p97.5": 0.1462,
+  "mcc_percentile_in_null": 0.854,
+  "shuffle_rho_null_mean": -0.0093,
+  "shuffle_rho_null_p2.5": -0.0573,
+  "shuffle_rho_null_p97.5": 0.0348,
+  "rho_percentile_in_shuffle_null": 0.002,
+  "fatal_rate_top_half": 0.1643,
+  "n_fatal_top_half": 102,
+  "n_top_half": 621,
+  "fatal_rate_bottom_half": 0.1701,
+  "n_fatal_bottom_half": 115,
+  "n_bottom_half": 676
+ }
+}

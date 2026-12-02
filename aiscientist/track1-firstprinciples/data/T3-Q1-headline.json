@@ -1,0 +1,36 @@
+{
+ "rows": 21000,
+ "missense": 19084,
+ "stopgain": 1916,
+ "verdict": {
+  "measured": 15366,
+  "unattributable": 5634
+ },
+ "verdict_missense_44": {
+  "measured": 11830,
+  "unattributable": 4463
+ },
+ "rows_with_nonaa_bystander": 25,
+ "genes": 47,
+ "cell_lines": [
+  "A375",
+  "HA1E",
+  "HAP1",
+  "MELJUSO",
+  "OVCAR8"
+ ],
+ "spearman_mask_vs_n_guides": -0.0943,
+ "spearman_mask_vs_n_edits_max": 0.6145,
+ "fatal_rate_measured": 0.1154,
+ "fatal_rate_unattributable": 0.1929,
+ "fatal_rate_ratio": 1.672,
+ "scorable_missense_44genes": 7101,
+ "of_which_unattributable": 1893,
+ "pct_budget_shift_44genes": 26.7,
+ "testbox_BRCA1_pct_unattributable": 27.2,
+ "testbox_BRCA1_scorable": 320,
+ "testbox_HNRNPU_pct_unattributable": 33.2,
+ "testbox_HNRNPU_scorable": 208,
+ "testbox_MED12_pct_unattributable": 25.7,
+ "testbox_MED12_scorable": 645
+}

@@ -1,0 +1,1363 @@
+{
+ "overall": {
+  "rows": 2646,
+  "positions": 413,
+  "changes": 443,
+  "genes": 46,
+  "n_fatal": 232,
+  "n_labelled": 2646,
+  "fatal_rate": 0.0877,
+  "frac_single_guide": 0.8439,
+  "P>L": {
+   "rows": 1363,
+   "positions": 228,
+   "n_fatal": 96,
+   "fatal_rate": 0.0704
+  },
+  "P>F": {
+   "rows": 857,
+   "positions": 143,
+   "n_fatal": 119,
+   "fatal_rate": 0.1389
+  },
+  "P>S": {
+   "rows": 426,
+   "positions": 72,
+   "n_fatal": 17,
+   "fatal_rate": 0.0399
+  }
+ },
+ "by_class": {
+  "cis_proline": {
+   "rows": 6,
+   "positions": 1,
+   "changes": 1,
+   "genes": 1,
+   "n_fatal": 0,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "frac_single_guide": 1.0,
+   "P>L": {
+    "rows": 6,
+    "positions": 1,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "P>F": {
+    "rows": 0,
+    "positions": 0,
+    "n_fatal": 0,
+    "fatal_rate": null
+   },
+   "P>S": {
+    "rows": 0,
+    "positions": 0,
+    "n_fatal": 0,
+    "fatal_rate": null
+   }
+  },
+  "coil_turn_other": {
+   "rows": 186,
+   "positions": 29,
+   "changes": 31,
+   "genes": 17,
+   "n_fatal": 35,
+   "n_labelled": 186,
+   "fatal_rate": 0.1882,
+   "frac_single_guide": 0.7742,
+   "P>L": {
+    "rows": 72,
+    "positions": 12,
+    "n_fatal": 1,
+    "fatal_rate": 0.0139
+   },
+   "P>F": {
+    "rows": 72,
+    "positions": 12,
+    "n_fatal": 22,
+    "fatal_rate": 0.3056
+   },
+   "P>S": {
+    "rows": 42,
+    "positions": 7,
+    "n_fatal": 12,
+    "fatal_rate": 0.2857
+   }
+  },
+  "helix_N_cap": {
+   "rows": 174,
+   "positions": 28,
+   "changes": 29,
+   "genes": 16,
+   "n_fatal": 28,
+   "n_labelled": 174,
+   "fatal_rate": 0.1609,
+   "frac_single_guide": 0.7931,
+   "P>L": {
+    "rows": 72,
+    "positions": 12,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "P>F": {
+    "rows": 60,
+    "positions": 10,
+    "n_fatal": 25,
+    "fatal_rate": 0.4167
+   },
+   "P>S": {
+    "rows": 42,
+    "positions": 7,
+    "n_fatal": 3,
+    "fatal_rate": 0.0714
+   }
+  },
+  "helix_interior_kink": {
+   "rows": 108,
+   "positions": 17,
+   "changes": 18,
+   "genes": 12,
+   "n_fatal": 10,
+   "n_labelled": 108,
+   "fatal_rate": 0.0926,
+   "frac_single_guide": 0.9444,
+   "P>L": {
+    "rows": 48,
+    "positions": 8,
+    "n_fatal": 2,
+    "fatal_rate": 0.0417
+   },
+   "P>F": {
+    "rows": 36,
+    "positions": 6,
+    "n_fatal": 8,
+    "fatal_rate": 0.2222
+   },
+   "P>S": {
+    "rows": 24,
+    "positions": 4,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   }
+  },
+  "low_confidence_or_disordered": {
+   "rows": 1465,
+   "positions": 223,
+   "changes": 246,
+   "genes": 29,
+   "n_fatal": 81,
+   "n_labelled": 1465,
+   "fatal_rate": 0.0553,
+   "frac_single_guide": 0.841,
+   "P>L": {
+    "rows": 793,
+    "positions": 133,
+    "n_fatal": 47,
+    "fatal_rate": 0.0593
+   },
+   "P>F": {
+    "rows": 455,
+    "positions": 76,
+    "n_fatal": 32,
+    "fatal_rate": 0.0703
+   },
+   "P>S": {
+    "rows": 217,
+    "positions": 37,
+    "n_fatal": 2,
+    "fatal_rate": 0.0092
+   }
+  },
+  "no_structure": {
+   "rows": 198,
+   "positions": 33,
+   "changes": 33,
+   "genes": 3,
+   "n_fatal": 51,
+   "n_labelled": 198,
+   "fatal_rate": 0.2576,
+   "frac_single_guide": 0.9394,
+   "P>L": {
+    "rows": 120,
+    "positions": 20,
+    "n_fatal": 32,
+    "fatal_rate": 0.2667
+   },
+   "P>F": {
+    "rows": 60,
+    "positions": 10,
+    "n_fatal": 19,
+    "fatal_rate": 0.3167
+   },
+   "P>S": {
+    "rows": 18,
+    "positions": 3,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   }
+  },
+  "strand_or_ppii": {
+   "rows": 509,
+   "positions": 82,
+   "changes": 85,
+   "genes": 31,
+   "n_fatal": 27,
+   "n_labelled": 509,
+   "fatal_rate": 0.053,
+   "frac_single_guide": 0.835,
+   "P>L": {
+    "rows": 252,
+    "positions": 42,
+    "n_fatal": 14,
+    "fatal_rate": 0.0556
+   },
+   "P>F": {
+    "rows": 174,
+    "positions": 29,
+    "n_fatal": 13,
+    "fatal_rate": 0.0747
+   },
+   "P>S": {
+    "rows": 83,
+    "positions": 14,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   }
+  }
+ },
+ "by_dssp": {
+  "": {
+   "rows": 198,
+   "positions": 33,
+   "changes": 33,
+   "genes": 3,
+   "n_fatal": 51,
+   "n_labelled": 198,
+   "fatal_rate": 0.2576,
+   "frac_single_guide": 0.9394,
+   "P>L": {
+    "rows": 120,
+    "positions": 20,
+    "n_fatal": 32,
+    "fatal_rate": 0.2667
+   },
+   "P>F": {
+    "rows": 60,
+    "positions": 10,
+    "n_fatal": 19,
+    "fatal_rate": 0.3167
+   },
+   "P>S": {
+    "rows": 18,
+    "positions": 3,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   }
+  },
+  "-": {
+   "rows": 1722,
+   "positions": 263,
+   "changes": 289,
+   "genes": 37,
+   "n_fatal": 93,
+   "n_labelled": 1722,
+   "fatal_rate": 0.054,
+   "frac_single_guide": 0.8298,
+   "P>L": {
+    "rows": 907,
+    "positions": 152,
+    "n_fatal": 55,
+    "fatal_rate": 0.0606
+   },
+   "P>F": {
+    "rows": 563,
+    "positions": 94,
+    "n_fatal": 36,
+    "fatal_rate": 0.0639
+   },
+   "P>S": {
+    "rows": 252,
+    "positions": 43,
+    "n_fatal": 2,
+    "fatal_rate": 0.0079
+   }
+  },
+  "B": {
+   "rows": 6,
+   "positions": 1,
+   "changes": 1,
+   "genes": 1,
+   "n_fatal": 0,
+   "n_labelled": 6,
+   "fatal_rate": 0.0,
+   "frac_single_guide": 1.0,
+   "P>L": {
+    "rows": 6,
+    "positions": 1,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "P>F": {
+    "rows": 0,
+    "positions": 0,
+    "n_fatal": 0,
+    "fatal_rate": null
+   },
+   "P>S": {
+    "rows": 0,
+    "positions": 0,
+    "n_fatal": 0,
+    "fatal_rate": null
+   }
+  },
+  "E": {
+   "rows": 78,
+   "positions": 12,
+   "changes": 13,
+   "genes": 7,
+   "n_fatal": 0,
+   "n_labelled": 78,
+   "fatal_rate": 0.0,
+   "frac_single_guide": 0.7692,
+   "P>L": {
+    "rows": 66,
+    "positions": 11,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "P>F": {
+    "rows": 0,
+    "positions": 0,
+    "n_fatal": 0,
+    "fatal_rate": null
+   },
+   "P>S": {
+    "rows": 12,
+    "positions": 2,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   }
+  },
+  "G": {
+   "rows": 42,
+   "positions": 7,
+   "changes": 7,
+   "genes": 7,
+   "n_fatal": 10,
+   "n_labelled": 42,
+   "fatal_rate": 0.2381,
+   "frac_single_guide": 0.8571,
+   "P>L": {
+    "rows": 12,
+    "positions": 2,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "P>F": {
+    "rows": 24,
+    "positions": 4,
+    "n_fatal": 10,
+    "fatal_rate": 0.4167
+   },
+   "P>S": {
+    "rows": 6,
+    "positions": 1,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   }
+  },
+  "H": {
+   "rows": 258,
+   "positions": 41,
+   "changes": 43,
+   "genes": 21,
+   "n_fatal": 29,
+   "n_labelled": 258,
+   "fatal_rate": 0.1124,
+   "frac_single_guide": 0.8372,
+   "P>L": {
+    "rows": 114,
+    "positions": 19,
+    "n_fatal": 2,
+    "fatal_rate": 0.0175
+   },
+   "P>F": {
+    "rows": 78,
+    "positions": 13,
+    "n_fatal": 24,
+    "fatal_rate": 0.3077
+   },
+   "P>S": {
+    "rows": 66,
+    "positions": 11,
+    "n_fatal": 3,
+    "fatal_rate": 0.0455
+   }
+  },
+  "T": {
+   "rows": 342,
+   "positions": 56,
+   "changes": 57,
+   "genes": 28,
+   "n_fatal": 49,
+   "n_labelled": 342,
+   "fatal_rate": 0.1433,
+   "frac_single_guide": 0.8772,
+   "P>L": {
+    "rows": 138,
+    "positions": 23,
+    "n_fatal": 7,
+    "fatal_rate": 0.0507
+   },
+   "P>F": {
+    "rows": 132,
+    "positions": 22,
+    "n_fatal": 30,
+    "fatal_rate": 0.2273
+   },
+   "P>S": {
+    "rows": 72,
+    "positions": 12,
+    "n_fatal": 12,
+    "fatal_rate": 0.1667
+   }
+  }
+ },
+ "by_hbond_axis": {
+  "": {
+   "rows": 198,
+   "positions": 33,
+   "changes": 33,
+   "genes": 3,
+   "n_fatal": 51,
+   "n_labelled": 198,
+   "fatal_rate": 0.2576,
+   "frac_single_guide": 0.9394,
+   "P>L": {
+    "rows": 120,
+    "positions": 20,
+    "n_fatal": 32,
+    "fatal_rate": 0.2667
+   },
+   "P>F": {
+    "rows": 60,
+    "positions": 10,
+    "n_fatal": 19,
+    "fatal_rate": 0.3167
+   },
+   "P>S": {
+    "rows": 18,
+    "positions": 3,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   }
+  },
+  "donor_restored_and_satisfied": {
+   "rows": 347,
+   "positions": 51,
+   "changes": 58,
+   "genes": 25,
+   "n_fatal": 28,
+   "n_labelled": 347,
+   "fatal_rate": 0.0807,
+   "frac_single_guide": 0.8617,
+   "P>L": {
+    "rows": 162,
+    "positions": 27,
+    "n_fatal": 16,
+    "fatal_rate": 0.0988
+   },
+   "P>F": {
+    "rows": 89,
+    "positions": 15,
+    "n_fatal": 6,
+    "fatal_rate": 0.0674
+   },
+   "P>S": {
+    "rows": 96,
+    "positions": 16,
+    "n_fatal": 6,
+    "fatal_rate": 0.0625
+   }
+  },
+  "donor_restored_unsatisfied": {
+   "rows": 2101,
+   "positions": 329,
+   "changes": 352,
+   "genes": 43,
+   "n_fatal": 153,
+   "n_labelled": 2101,
+   "fatal_rate": 0.0728,
+   "frac_single_guide": 0.832,
+   "P>L": {
+    "rows": 1081,
+    "positions": 181,
+    "n_fatal": 48,
+    "fatal_rate": 0.0444
+   },
+   "P>F": {
+    "rows": 708,
+    "positions": 118,
+    "n_fatal": 94,
+    "fatal_rate": 0.1328
+   },
+   "P>S": {
+    "rows": 312,
+    "positions": 53,
+    "n_fatal": 11,
+    "fatal_rate": 0.0353
+   }
+  }
+ },
+ "by_cf_satisfied": {
+  "": {
+   "rows": 198,
+   "positions": 33,
+   "changes": 33,
+   "genes": 3,
+   "n_fatal": 51,
+   "n_labelled": 198,
+   "fatal_rate": 0.2576,
+   "frac_single_guide": 0.9394,
+   "P>L": {
+    "rows": 120,
+    "positions": 20,
+    "n_fatal": 32,
+    "fatal_rate": 0.2667
+   },
+   "P>F": {
+    "rows": 60,
+    "positions": 10,
+    "n_fatal": 19,
+    "fatal_rate": 0.3167
+   },
+   "P>S": {
+    "rows": 18,
+    "positions": 3,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   }
+  },
+  "False": {
+   "rows": 2101,
+   "positions": 329,
+   "changes": 352,
+   "genes": 43,
+   "n_fatal": 153,
+   "n_labelled": 2101,
+   "fatal_rate": 0.0728,
+   "frac_single_guide": 0.832,
+   "P>L": {
+    "rows": 1081,
+    "positions": 181,
+    "n_fatal": 48,
+    "fatal_rate": 0.0444
+   },
+   "P>F": {
+    "rows": 708,
+    "positions": 118,
+    "n_fatal": 94,
+    "fatal_rate": 0.1328
+   },
+   "P>S": {
+    "rows": 312,
+    "positions": 53,
+    "n_fatal": 11,
+    "fatal_rate": 0.0353
+   }
+  },
+  "True": {
+   "rows": 347,
+   "positions": 51,
+   "changes": 58,
+   "genes": 25,
+   "n_fatal": 28,
+   "n_labelled": 347,
+   "fatal_rate": 0.0807,
+   "frac_single_guide": 0.8617,
+   "P>L": {
+    "rows": 162,
+    "positions": 27,
+    "n_fatal": 16,
+    "fatal_rate": 0.0988
+   },
+   "P>F": {
+    "rows": 89,
+    "positions": 15,
+    "n_fatal": 6,
+    "fatal_rate": 0.0674
+   },
+   "P>S": {
+    "rows": 96,
+    "positions": 16,
+    "n_fatal": 6,
+    "fatal_rate": 0.0625
+   }
+  }
+ },
+ "hbond_cutoff_sweep": [
+  {
+   "cutoff_kcal": -0.1,
+   "n_satisfied_rows": 1877,
+   "n_satisfied_positions": 293,
+   "satisfied_n_fatal": 141,
+   "satisfied_fatal_rate": 0.0751,
+   "n_unsatisfied_rows": 571,
+   "unsatisfied_n_fatal": 40,
+   "unsatisfied_fatal_rate": 0.0701,
+   "delta_pp": 0.5
+  },
+  {
+   "cutoff_kcal": -0.2,
+   "n_satisfied_rows": 1409,
+   "n_satisfied_positions": 221,
+   "satisfied_n_fatal": 123,
+   "satisfied_fatal_rate": 0.0873,
+   "n_unsatisfied_rows": 1039,
+   "unsatisfied_n_fatal": 58,
+   "unsatisfied_fatal_rate": 0.0558,
+   "delta_pp": 3.15
+  },
+  {
+   "cutoff_kcal": -0.3,
+   "n_satisfied_rows": 929,
+   "n_satisfied_positions": 144,
+   "satisfied_n_fatal": 78,
+   "satisfied_fatal_rate": 0.084,
+   "n_unsatisfied_rows": 1519,
+   "unsatisfied_n_fatal": 103,
+   "unsatisfied_fatal_rate": 0.0678,
+   "delta_pp": 1.62
+  },
+  {
+   "cutoff_kcal": -0.4,
+   "n_satisfied_rows": 568,
+   "n_satisfied_positions": 85,
+   "satisfied_n_fatal": 47,
+   "satisfied_fatal_rate": 0.0827,
+   "n_unsatisfied_rows": 1880,
+   "unsatisfied_n_fatal": 134,
+   "unsatisfied_fatal_rate": 0.0713,
+   "delta_pp": 1.14
+  },
+  {
+   "cutoff_kcal": -0.5,
+   "n_satisfied_rows": 347,
+   "n_satisfied_positions": 51,
+   "satisfied_n_fatal": 28,
+   "satisfied_fatal_rate": 0.0807,
+   "n_unsatisfied_rows": 2101,
+   "unsatisfied_n_fatal": 153,
+   "unsatisfied_fatal_rate": 0.0728,
+   "delta_pp": 0.79
+  },
+  {
+   "cutoff_kcal": -0.75,
+   "n_satisfied_rows": 47,
+   "n_satisfied_positions": 7,
+   "satisfied_n_fatal": 11,
+   "satisfied_fatal_rate": 0.234,
+   "n_unsatisfied_rows": 2401,
+   "unsatisfied_n_fatal": 170,
+   "unsatisfied_fatal_rate": 0.0708,
+   "delta_pp": 16.32
+  },
+  {
+   "cutoff_kcal": -1.0,
+   "n_satisfied_rows": 6,
+   "n_satisfied_positions": 1,
+   "satisfied_n_fatal": 0,
+   "satisfied_fatal_rate": 0.0,
+   "n_unsatisfied_rows": 2442,
+   "unsatisfied_n_fatal": 181,
+   "unsatisfied_fatal_rate": 0.0741,
+   "delta_pp": -7.41
+  }
+ ],
+ "plddt_floor_sweep": [
+  {
+   "plddt_floor": 0.0,
+   "rows": 2448,
+   "positions": 380,
+   "genes": 45,
+   "n_fatal": 181,
+   "fatal_rate": 0.0739,
+   "n_cis_rows": 306,
+   "cis_positions": 44,
+   "helix_rows": 300,
+   "strand_rows": 84,
+   "coil_rows": 2064
+  },
+  {
+   "plddt_floor": 50.0,
+   "rows": 1345,
+   "positions": 215,
+   "genes": 43,
+   "n_fatal": 110,
+   "fatal_rate": 0.0818,
+   "n_cis_rows": 54,
+   "cis_positions": 7,
+   "helix_rows": 300,
+   "strand_rows": 84,
+   "coil_rows": 961
+  },
+  {
+   "plddt_floor": 70.0,
+   "rows": 983,
+   "positions": 157,
+   "genes": 40,
+   "n_fatal": 100,
+   "fatal_rate": 0.1017,
+   "n_cis_rows": 6,
+   "cis_positions": 1,
+   "helix_rows": 282,
+   "strand_rows": 84,
+   "coil_rows": 617
+  },
+  {
+   "plddt_floor": 80.0,
+   "rows": 845,
+   "positions": 135,
+   "genes": 38,
+   "n_fatal": 96,
+   "fatal_rate": 0.1136,
+   "n_cis_rows": 6,
+   "cis_positions": 1,
+   "helix_rows": 270,
+   "strand_rows": 66,
+   "coil_rows": 509
+  },
+  {
+   "plddt_floor": 90.0,
+   "rows": 581,
+   "positions": 94,
+   "genes": 32,
+   "n_fatal": 81,
+   "fatal_rate": 0.1394,
+   "n_cis_rows": 6,
+   "cis_positions": 1,
+   "helix_rows": 162,
+   "strand_rows": 36,
+   "coil_rows": 383
+  }
+ ],
+ "psi_prev_zeta": {
+  "in_zeta": {
+   "rows": 203,
+   "positions": 32,
+   "changes": 34,
+   "genes": 18,
+   "n_fatal": 33,
+   "n_labelled": 203,
+   "fatal_rate": 0.1626,
+   "frac_single_guide": 0.8818,
+   "P>L": {
+    "rows": 78,
+    "positions": 13,
+    "n_fatal": 8,
+    "fatal_rate": 0.1026
+   },
+   "P>F": {
+    "rows": 60,
+    "positions": 10,
+    "n_fatal": 16,
+    "fatal_rate": 0.2667
+   },
+   "P>S": {
+    "rows": 65,
+    "positions": 11,
+    "n_fatal": 9,
+    "fatal_rate": 0.1385
+   }
+  },
+  "not_in_zeta": {
+   "rows": 2245,
+   "positions": 348,
+   "changes": 376,
+   "genes": 44,
+   "n_fatal": 148,
+   "n_labelled": 2245,
+   "fatal_rate": 0.0659,
+   "frac_single_guide": 0.8321,
+   "P>L": {
+    "rows": 1165,
+    "positions": 195,
+    "n_fatal": 56,
+    "fatal_rate": 0.0481
+   },
+   "P>F": {
+    "rows": 737,
+    "positions": 123,
+    "n_fatal": 84,
+    "fatal_rate": 0.114
+   },
+   "P>S": {
+    "rows": 343,
+    "positions": 58,
+    "n_fatal": 8,
+    "fatal_rate": 0.0233
+   }
+  },
+  "n_psi_prev_missing": 0
+ },
+ "per_gene": {
+  "ARNT": {
+   "rows": 96,
+   "positions": 16,
+   "n_fatal": 7,
+   "fatal_rate": 0.0729,
+   "classes": {
+    "low_confidence_or_disordered": 90,
+    "helix_interior_kink": 6
+   }
+  },
+  "BAK1": {
+   "rows": 18,
+   "positions": 3,
+   "n_fatal": 1,
+   "fatal_rate": 0.0556,
+   "classes": {
+    "low_confidence_or_disordered": 6,
+    "strand_or_ppii": 12
+   }
+  },
+  "BAX": {
+   "rows": 6,
+   "positions": 1,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "BCL2L1": {
+   "rows": 18,
+   "positions": 3,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "low_confidence_or_disordered": 12,
+    "helix_N_cap": 6
+   }
+  },
+  "BCL2L2": {
+   "rows": 12,
+   "positions": 2,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "low_confidence_or_disordered": 6,
+    "helix_N_cap": 6
+   }
+  },
+  "BRCA1": {
+   "rows": 84,
+   "positions": 13,
+   "n_fatal": 8,
+   "fatal_rate": 0.0952,
+   "classes": {
+    "low_confidence_or_disordered": 72,
+    "helix_N_cap": 6,
+    "strand_or_ppii": 6
+   }
+  },
+  "BRCA2": {
+   "rows": 90,
+   "positions": 15,
+   "n_fatal": 30,
+   "fatal_rate": 0.3333,
+   "classes": {
+    "no_structure": 90
+   }
+  },
+  "CD33": {
+   "rows": 24,
+   "positions": 4,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "strand_or_ppii": 12,
+    "low_confidence_or_disordered": 12
+   }
+  },
+  "CD81": {
+   "rows": 6,
+   "positions": 1,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "CUL3": {
+   "rows": 12,
+   "positions": 2,
+   "n_fatal": 3,
+   "fatal_rate": 0.25,
+   "classes": {
+    "helix_N_cap": 12
+   }
+  },
+  "EEF2": {
+   "rows": 96,
+   "positions": 15,
+   "n_fatal": 7,
+   "fatal_rate": 0.0729,
+   "classes": {
+    "coil_turn_other": 30,
+    "helix_N_cap": 18,
+    "helix_interior_kink": 6,
+    "strand_or_ppii": 42
+   }
+  },
+  "ELOF1": {
+   "rows": 6,
+   "positions": 1,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "strand_or_ppii": 6
+   }
+  },
+  "ERBB2": {
+   "rows": 180,
+   "positions": 28,
+   "n_fatal": 5,
+   "fatal_rate": 0.0278,
+   "classes": {
+    "helix_N_cap": 30,
+    "coil_turn_other": 12,
+    "strand_or_ppii": 24,
+    "low_confidence_or_disordered": 114
+   }
+  },
+  "FAS": {
+   "rows": 24,
+   "positions": 3,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "strand_or_ppii": 6,
+    "helix_interior_kink": 18
+   }
+  },
+  "FBXO42": {
+   "rows": 96,
+   "positions": 15,
+   "n_fatal": 8,
+   "fatal_rate": 0.0833,
+   "classes": {
+    "low_confidence_or_disordered": 72,
+    "strand_or_ppii": 24
+   }
+  },
+  "FOXA2": {
+   "rows": 102,
+   "positions": 14,
+   "n_fatal": 1,
+   "fatal_rate": 0.0098,
+   "classes": {
+    "low_confidence_or_disordered": 90,
+    "coil_turn_other": 6,
+    "strand_or_ppii": 6
+   }
+  },
+  "HNRNPU": {
+   "rows": 36,
+   "positions": 6,
+   "n_fatal": 3,
+   "fatal_rate": 0.0833,
+   "classes": {
+    "low_confidence_or_disordered": 36
+   }
+  },
+  "HPRT1": {
+   "rows": 23,
+   "positions": 4,
+   "n_fatal": 7,
+   "fatal_rate": 0.3043,
+   "classes": {
+    "strand_or_ppii": 23
+   }
+  },
+  "HRAS": {
+   "rows": 24,
+   "positions": 4,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "strand_or_ppii": 18,
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "ICAM1": {
+   "rows": 84,
+   "positions": 12,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "low_confidence_or_disordered": 6,
+    "strand_or_ppii": 66,
+    "cis_proline": 6,
+    "coil_turn_other": 6
+   }
+  },
+  "KPNB1": {
+   "rows": 36,
+   "positions": 6,
+   "n_fatal": 6,
+   "fatal_rate": 0.1667,
+   "classes": {
+    "coil_turn_other": 12,
+    "helix_N_cap": 12,
+    "helix_interior_kink": 12
+   }
+  },
+  "KRAS": {
+   "rows": 6,
+   "positions": 1,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "strand_or_ppii": 6
+   }
+  },
+  "MCL1": {
+   "rows": 54,
+   "positions": 9,
+   "n_fatal": 1,
+   "fatal_rate": 0.0185,
+   "classes": {
+    "low_confidence_or_disordered": 48,
+    "strand_or_ppii": 6
+   }
+  },
+  "MED12": {
+   "rows": 192,
+   "positions": 29,
+   "n_fatal": 13,
+   "fatal_rate": 0.0677,
+   "classes": {
+    "low_confidence_or_disordered": 156,
+    "strand_or_ppii": 18,
+    "helix_N_cap": 12,
+    "coil_turn_other": 6
+   }
+  },
+  "NF1": {
+   "rows": 120,
+   "positions": 20,
+   "n_fatal": 30,
+   "fatal_rate": 0.25,
+   "classes": {
+    "helix_N_cap": 18,
+    "strand_or_ppii": 6,
+    "no_structure": 96
+   }
+  },
+  "NF2": {
+   "rows": 30,
+   "positions": 5,
+   "n_fatal": 3,
+   "fatal_rate": 0.1,
+   "classes": {
+    "strand_or_ppii": 18,
+    "coil_turn_other": 6,
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "NFE2L2": {
+   "rows": 30,
+   "positions": 4,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "low_confidence_or_disordered": 30
+   }
+  },
+  "NRAS": {
+   "rows": 18,
+   "positions": 2,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "strand_or_ppii": 18
+   }
+  },
+  "NUDT5": {
+   "rows": 18,
+   "positions": 3,
+   "n_fatal": 10,
+   "fatal_rate": 0.5556,
+   "classes": {
+    "coil_turn_other": 6,
+    "helix_N_cap": 6,
+    "strand_or_ppii": 6
+   }
+  },
+  "PAX8": {
+   "rows": 78,
+   "positions": 11,
+   "n_fatal": 10,
+   "fatal_rate": 0.1282,
+   "classes": {
+    "strand_or_ppii": 6,
+    "coil_turn_other": 6,
+    "low_confidence_or_disordered": 66
+   }
+  },
+  "PELP1": {
+   "rows": 312,
+   "positions": 45,
+   "n_fatal": 5,
+   "fatal_rate": 0.016,
+   "classes": {
+    "no_structure": 12,
+    "low_confidence_or_disordered": 258,
+    "strand_or_ppii": 12,
+    "helix_N_cap": 12,
+    "helix_interior_kink": 12,
+    "coil_turn_other": 6
+   }
+  },
+  "PEX10": {
+   "rows": 41,
+   "positions": 6,
+   "n_fatal": 1,
+   "fatal_rate": 0.0244,
+   "classes": {
+    "helix_N_cap": 6,
+    "strand_or_ppii": 12,
+    "helix_interior_kink": 6,
+    "low_confidence_or_disordered": 17
+   }
+  },
+  "PEX6": {
+   "rows": 140,
+   "positions": 25,
+   "n_fatal": 2,
+   "fatal_rate": 0.0143,
+   "classes": {
+    "low_confidence_or_disordered": 80,
+    "strand_or_ppii": 42,
+    "helix_interior_kink": 6,
+    "coil_turn_other": 6,
+    "helix_N_cap": 6
+   }
+  },
+  "PIK3CA": {
+   "rows": 66,
+   "positions": 11,
+   "n_fatal": 12,
+   "fatal_rate": 0.1818,
+   "classes": {
+    "strand_or_ppii": 36,
+    "coil_turn_other": 24,
+    "helix_N_cap": 6
+   }
+  },
+  "PMAIP1": {
+   "rows": 6,
+   "positions": 1,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "POLR1C": {
+   "rows": 12,
+   "positions": 2,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "strand_or_ppii": 12
+   }
+  },
+  "PSMA6": {
+   "rows": 12,
+   "positions": 1,
+   "n_fatal": 3,
+   "fatal_rate": 0.25,
+   "classes": {
+    "coil_turn_other": 12
+   }
+  },
+  "RNH1": {
+   "rows": 24,
+   "positions": 4,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "coil_turn_other": 18,
+    "helix_interior_kink": 6
+   }
+  },
+  "SF3B1": {
+   "rows": 84,
+   "positions": 14,
+   "n_fatal": 26,
+   "fatal_rate": 0.3095,
+   "classes": {
+    "low_confidence_or_disordered": 66,
+    "strand_or_ppii": 6,
+    "helix_N_cap": 12
+   }
+  },
+  "SLC25A28": {
+   "rows": 36,
+   "positions": 6,
+   "n_fatal": 7,
+   "fatal_rate": 0.1944,
+   "classes": {
+    "low_confidence_or_disordered": 24,
+    "helix_interior_kink": 12
+   }
+  },
+  "SNRPD1": {
+   "rows": 6,
+   "positions": 1,
+   "n_fatal": 2,
+   "fatal_rate": 0.3333,
+   "classes": {
+    "strand_or_ppii": 6
+   }
+  },
+  "SOX10": {
+   "rows": 78,
+   "positions": 13,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "low_confidence_or_disordered": 66,
+    "helix_interior_kink": 6,
+    "strand_or_ppii": 6
+   }
+  },
+  "STEAP3": {
+   "rows": 54,
+   "positions": 9,
+   "n_fatal": 9,
+   "fatal_rate": 0.1667,
+   "classes": {
+    "strand_or_ppii": 24,
+    "helix_interior_kink": 12,
+    "coil_turn_other": 6,
+    "helix_N_cap": 6,
+    "low_confidence_or_disordered": 6
+   }
+  },
+  "TFRC": {
+   "rows": 48,
+   "positions": 8,
+   "n_fatal": 6,
+   "fatal_rate": 0.125,
+   "classes": {
+    "low_confidence_or_disordered": 18,
+    "strand_or_ppii": 6,
+    "coil_turn_other": 18,
+    "helix_interior_kink": 6
+   }
+  },
+  "TNFSF10": {
+   "rows": 6,
+   "positions": 1,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "classes": {
+    "coil_turn_other": 6
+   }
+  },
+  "YAP1": {
+   "rows": 102,
+   "positions": 14,
+   "n_fatal": 6,
+   "fatal_rate": 0.0588,
+   "classes": {
+    "low_confidence_or_disordered": 84,
+    "strand_or_ppii": 18
+   }
+  }
+ },
+ "partner_coverage": {
+  "rows_with_named_acceptor_partner": 2238,
+  "positions_with_named_acceptor_partner": 349,
+  "rows_with_named_counterfactual_donor_partner": 2262,
+  "positions_with_named_counterfactual_donor_partner": 350,
+  "rows_usable": 2448,
+  "rows_total": 2646,
+  "note": "the acceptor partner is the real strongest donor to the proline's own carbonyl oxygen; the counterfactual donor partner is the acceptor the restored amide hydrogen would reach on the unrelaxed backbone"
+ },
+ "experimental_subset": {
+  "rows": 450,
+  "positions": 70,
+  "genes": 23,
+  "by_annotation": {
+   "Beta strand": {
+    "rows": 168,
+    "positions": 25,
+    "dssp": {
+     "T": 54,
+     "E": 48,
+     "-": 60,
+     "": 6
+    },
+    "approx": {
+     "approx_helix": 72,
+     "approx_strand": 78,
+     "approx_other": 12,
+     "": 6
+    },
+    "classes": {
+     "coil_turn_other": 84,
+     "strand_or_ppii": 60,
+     "low_confidence_or_disordered": 18,
+     "no_structure": 6
+    }
+   },
+   "Helix": {
+    "rows": 246,
+    "positions": 39,
+    "dssp": {
+     "H": 174,
+     "T": 6,
+     "G": 18,
+     "": 30,
+     "-": 18
+    },
+    "approx": {
+     "approx_helix": 198,
+     "": 30,
+     "approx_strand": 18
+    },
+    "classes": {
+     "helix_interior_kink": 60,
+     "low_confidence_or_disordered": 30,
+     "helix_N_cap": 120,
+     "no_structure": 30,
+     "strand_or_ppii": 6
+    }
+   },
+   "Turn": {
+    "rows": 36,
+    "positions": 6,
+    "dssp": {
+     "G": 6,
+     "H": 12,
+     "T": 6,
+     "-": 12
+    },
+    "approx": {
+     "approx_helix": 24,
+     "approx_strand": 12
+    },
+    "classes": {
+     "helix_N_cap": 12,
+     "helix_interior_kink": 6,
+     "coil_turn_other": 6,
+     "low_confidence_or_disordered": 12
+    }
+   }
+  }
+ }
+}

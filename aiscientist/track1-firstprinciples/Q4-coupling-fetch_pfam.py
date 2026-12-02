@@ -33,8 +33,8 @@ those four the fetched start/end are flagged `coords_need_remap = True` and must
 screen coordinates without Q2's mapping. PELP1's screened sequence is an Ensembl protein with no
 UniProt isoform suffix at all, so it is flagged separately.
 
-Usage:  python -P Q4-fetch_pfam.py
-Writes: Q4-pfam_domains.csv, Q4-pfam_gene_coverage.csv, Q4-pfam_raw.json (cache, scratch dir)
+Usage:  python -P Q4-coupling-fetch_pfam.py
+Writes: Q4-coupling-pfam_domains.csv, Q4-coupling-pfam_gene_coverage.csv, Q4-coupling-pfam_raw.json (cache, scratch dir)
 """
 
 import csv
@@ -49,7 +49,7 @@ from collections import defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 ANNOT = os.path.join(REPO, "features", "residue_annotation.csv")
-CACHE = os.path.join(HERE, "Q4-pfam_raw.json")
+CACHE = os.path.join(HERE, "Q4-coupling-pfam_raw.json")
 
 BASE = "https://www.ebi.ac.uk/interpro/api"
 # A generic client name: no personal or project identity is sent to an outside service.
@@ -196,12 +196,12 @@ def main():
             "frac_screen_positions_in_pfam_domain": (round(in_dom / len(meas), 4) if meas else ""),
         })
 
-    with open(os.path.join(HERE, "Q4-pfam_domains.csv"), "w", newline="") as fh:
+    with open(os.path.join(HERE, "Q4-coupling-pfam_domains.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(dom_rows[0]))
         w.writeheader()
         w.writerows(sorted(dom_rows, key=lambda r: (r["gene"], r["canonical_start"])))
 
-    with open(os.path.join(HERE, "Q4-pfam_gene_coverage.csv"), "w", newline="") as fh:
+    with open(os.path.join(HERE, "Q4-coupling-pfam_gene_coverage.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(cov_rows[0]))
         w.writeheader()
         w.writerows(cov_rows)

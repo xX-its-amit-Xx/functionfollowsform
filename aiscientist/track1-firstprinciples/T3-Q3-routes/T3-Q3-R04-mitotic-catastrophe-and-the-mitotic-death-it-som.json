@@ -1,0 +1,125 @@
+{
+  "route_id": "R04",
+  "route_name": "Mitotic catastrophe, and the mitotic death it sometimes becomes",
+  "nccd2018_term": "Mitotic catastrophe / Mitotic death",
+  "nccd2018_definition_verbatim": "Mitotic catastrophe. Oncosuppressive mechanism for the control of mitosis-incompetent cells by RCD or cellular senescence. Per se, mitotic catastrophe does not constitute a form or RCD. [verbatim, including the typographical error 'or RCD' for 'of RCD'] Mitotic death. Specific variant of RCD (most often, intrinsic apoptosis) driven by mitotic catastrophe.",
+  "is_death": "both",
+  "definition_only": false,
+  "summary": "A cell that enters mitosis with unrepaired damage, or with a spindle checkpoint that no longer holds, divides its chromosomes wrongly. The consensus is explicit that what follows is EITHER regulated death (usually route R01) OR senescence (look-alike L01) - the catastrophe itself is not a death mode. In otherwise diploid human cells the immediate consequence of missegregation is a p53- and p21-dependent cell-cycle DELAY.",
+  "steps": [
+    {
+      "step_id": "R04.S1",
+      "from_molecule": "unrepaired DNA damage or a defective spindle assembly checkpoint",
+      "to_molecule": "chromosome missegregation",
+      "relation": "permits",
+      "source": "Galluzzi L, Vitale I, Aaronson SA, et al. Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death Differ. 2018;25(3):486-541.",
+      "source_key": "nccd2018",
+      "source_type": "consensus_nomenclature",
+      "source_pmid": "29362479",
+      "source_doi": "10.1038/s41418-017-0012-4",
+      "source_url": null,
+      "read_method": "PART",
+      "read_note": "PubMed Central full text retrieved; 'Box 1 Operational definitions' read in full and quoted verbatim, plus the opening of the 'Intrinsic apoptosis' section and the 'Parthanatos' and 'Entotic cell death' sections located by string search. The other ~130 kB of the article was not read.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "micronuclei and lagging chromosomes by imaging",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    },
+    {
+      "step_id": "R04.S2",
+      "from_molecule": "chromosome missegregation",
+      "to_molecule": "nuclear p53 and p21 accumulation, cell-cycle delay",
+      "relation": "triggers",
+      "source": "Thompson SL, Compton DA. Proliferation of aneuploid human cells is limited by a p53-dependent mechanism. J Cell Biol. 2010;188:369-381.",
+      "source_key": "thompson2010",
+      "source_type": "primary_research",
+      "source_pmid": "20123995",
+      "source_doi": "10.1083/jcb.200905057",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Chromosome missegregation in diploid human cells causes a cell-cycle delay with nuclear p53 and p21; deleting TP53 permits aneuploid cells to accumulate. Note this is ARREST, not death.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "nuclear p53/p21 with a cycle profile; deleting TP53 permits aneuploid cells to accumulate instead",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "This is an ARREST result, not a death result, and the authors' own framing is that p53 LIMITS PROLIFERATION of aneuploid cells. In a pooled screen that is indistinguishable from killing them."
+    },
+    {
+      "step_id": "R04.S3",
+      "from_molecule": "mitosis-incompetent cell",
+      "to_molecule": "regulated cell death (usually intrinsic apoptosis) OR cellular senescence",
+      "relation": "resolves into one or the other",
+      "source": "Galluzzi L, Vitale I, Aaronson SA, et al. Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death Differ. 2018;25(3):486-541.",
+      "source_key": "nccd2018",
+      "source_type": "consensus_nomenclature",
+      "source_pmid": "29362479",
+      "source_doi": "10.1038/s41418-017-0012-4",
+      "source_url": null,
+      "read_method": "PART",
+      "read_note": "PubMed Central full text retrieved; 'Box 1 Operational definitions' read in full and quoted verbatim, plus the opening of the 'Intrinsic apoptosis' section and the 'Parthanatos' and 'Entotic cell death' sections located by string search. The other ~130 kB of the article was not read.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "the two outcomes need DIFFERENT observables: caspase activity for the first, senescence-associated beta-galactosidase for the second",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "depends_on_p53_status_see_R03",
+      "basis": "The arrest arm is p53-dependent (thompson2010). The death arm routes through R01. So this route's switch is R03's switch, with the same three unknowns.",
+      "source_key": "thompson2010"
+    },
+    "OVCAR8": {
+      "verdict": "depends_on_p53_status_see_R03",
+      "basis": "The arrest arm is p53-dependent (thompson2010). The death arm routes through R01. So this route's switch is R03's switch, with the same three unknowns.",
+      "source_key": "thompson2010"
+    },
+    "MELJUSO": {
+      "verdict": "depends_on_p53_status_see_R03",
+      "basis": "The arrest arm is p53-dependent (thompson2010). The death arm routes through R01. So this route's switch is R03's switch, with the same three unknowns.",
+      "source_key": "thompson2010"
+    },
+    "A375": {
+      "verdict": "depends_on_p53_status_see_R03",
+      "basis": "The arrest arm is p53-dependent (thompson2010). The death arm routes through R01. So this route's switch is R03's switch, with the same three unknowns.",
+      "source_key": "thompson2010"
+    },
+    "HA1E": {
+      "verdict": "depends_on_p53_status_see_R03",
+      "basis": "The arrest arm is p53-dependent (thompson2010). The death arm routes through R01. So this route's switch is R03's switch, with the same three unknowns.",
+      "source_key": "thompson2010"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Micronuclei or multinucleation by imaging, plus a cycle profile, plus a live/dead marker. Three observables, because the route has three possible endings (death, senescence, surviving aneuploid growth).",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None. No spindle-checkpoint or mitotic gene is in the panel.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "0 of 47 panel genes are spindle-assembly-checkpoint or mitotic machinery (no MAD2L1, BUB1B, TTK, AURKA/B, PLK1). The route has no measured node in our instrument at all.",
+    "The consensus itself says mitotic catastrophe is NOT a death mode. An agent that answers 'mitotic catastrophe' to 'how did this change kill the cell' has named a mechanism that the controlled vocabulary says does not kill by itself.",
+    "thompson2010 works in otherwise DIPLOID human cells. HAP1 is near-haploid. Whether the same p53 limit on aneuploid proliferation operates in a haploid line is not addressed by that record."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 3,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 2
+}

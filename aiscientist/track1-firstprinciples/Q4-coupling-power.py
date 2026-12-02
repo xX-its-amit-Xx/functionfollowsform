@@ -35,7 +35,7 @@ Inputs (read-only):
 Outputs (written beside this script):
   Q4-coupling_feasibility.csv
   Q4-coupling_power.csv
-  Q4-power.json
+  Q4-coupling-power.json
 
 No network, no alignment, no model. Pure standard library, streams the CSV, so it is safe to run
 under a HALT reading of the resource guard.
@@ -326,7 +326,7 @@ def main():
             "null-distribution deliverable.",
         ],
     }
-    with open(os.path.join(HERE, "Q4-power.json"), "w") as fh:
+    with open(os.path.join(HERE, "Q4-coupling-power.json"), "w") as fh:
         json.dump({"_meta": meta, "pooled_power": power_rows}, fh, indent=2)
 
     print(json.dumps(meta, indent=2))

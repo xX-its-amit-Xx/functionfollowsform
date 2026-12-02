@@ -1,0 +1,143 @@
+{
+  "route_id": "L03",
+  "route_name": "Simply dividing more slowly (LOOK-ALIKE: not death)",
+  "nccd2018_term": "(not in the NCCD vocabulary: not a death mode)",
+  "nccd2018_definition_verbatim": null,
+  "is_death": false,
+  "definition_only": false,
+  "summary": "The look-alike with no biology in it at all, and the one that matters most. A pooled screen reports how a barcode's SHARE of the library changed between two time points. Share is set by relative growth rate. A cell that divides at 90% of the control rate, forever alive, loses share at a rate indistinguishable from a cell that dies. The primary literature is explicit that the quantity a pooled screen measures is FITNESS, and that measuring death instead needs a different instrument.",
+  "steps": [
+    {
+      "step_id": "L03.S1",
+      "from_molecule": "a pooled cytosine-base-editor screen",
+      "to_molecule": "sgRNA abundance under positive or negative selection",
+      "relation": "reports",
+      "source": "Hanna RE, Hegde M, Fagre CR, et al. Massively parallel assessment of human variants with base editor screens. Cell. 2021;184:1064-1080.e20.",
+      "source_key": "hanna2021",
+      "source_type": "primary_research",
+      "source_pmid": "33606977",
+      "source_doi": "10.1016/j.cell.2021.01.012",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. The source of our own log fold change table. It describes 'CRISPR-Cas9 cytosine base editors in pooled screens', benchmarked in 'positive and negative selection screens'. The abstract names NO cell-death readout of any kind: the measurement is sgRNA abundance under selection.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "NONE. The paper that produced our log fold change table describes no cell-death readout of any kind.",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "This is the source of our own data. Its abstract names 'pooled screens', 'positive and negative selection screens' and sgRNA libraries, and no death assay. Read method ABSTRACT: the full text was not opened in this unit, so the stronger claim 'the paper contains no death readout anywhere' is NOT made here."
+    },
+    {
+      "step_id": "L03.S2",
+      "from_molecule": "a pooled CRISPR dropout screen",
+      "to_molecule": "a FITNESS effect per gene",
+      "relation": "measures",
+      "source": "Hart T, Chandrashekhar M, Aregger M, et al. High-resolution CRISPR screens reveal fitness genes and genotype-specific cancer liabilities. Cell. 2015;163:1515-1526.",
+      "source_key": "hart2015",
+      "source_type": "primary_research",
+      "source_pmid": "26627737",
+      "source_doi": "10.1016/j.cell.2015.11.015",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. The quantity a pooled dropout screen reports is called a FITNESS effect throughout ('core fitness genes', 'context-dependent fitness genes'). The abstract names no death-route readout.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "none: the quantity is explicitly a fitness measure ('core fitness genes', 'context-dependent fitness genes')",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "An independent record, different authors, different technology (knockout not base editing), agreeing on what the readout IS. Note this is not corroboration of a biological claim; it is two descriptions of the same class of instrument."
+    },
+    {
+      "step_id": "L03.S3",
+      "from_molecule": "measuring cell death as distinct from growth",
+      "to_molecule": "live and dead markers + high-throughput time-lapse imaging + a mathematical model",
+      "relation": "requires",
+      "source": "Forcina GC, Conlon M, Wells A, Cao JY, Dixon SJ. Systematic quantification of population cell death kinetics in mammalian cells. Cell Syst. 2017;4:600-610.e6.",
+      "source_key": "forcina2017",
+      "source_type": "primary_research",
+      "source_pmid": "28601558",
+      "source_doi": "10.1016/j.cels.2017.05.002",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. To measure cell DEATH as distinct from growth the authors needed live and dead cell markers, high-throughput time-lapse imaging and a mathematical model (STACK). This is the cost of the observable our box does not sell.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "THE observable, and its price: STACK-class measurement. This is what the box would have to sell for task 3 to be gradeable.",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "Two human cancer lines, 1,800+ compounds. The relevance is methodological: these authors needed a purpose-built kinetic assay to separate death from growth, which is direct evidence that an endpoint population measure cannot."
+    },
+    {
+      "step_id": "L03.S4",
+      "from_molecule": "a cell dividing at 90% of the control rate",
+      "to_molecule": "the same barcode-share loss as a cell that died",
+      "relation": "produces",
+      "source": "This project's own DECISIONS.md D-018 (2026-12-01): a base-editing screen measures barcode depletion, which can arise from apoptosis, another death route, slower division, arrest, senescence or differentiation, so the LFC table contains no information about which death route was taken.",
+      "source_key": "d018",
+      "source_type": "project_reasoning",
+      "source_pmid": null,
+      "source_doi": null,
+      "source_url": null,
+      "read_method": "OWN-REASONING",
+      "read_note": "Our own record, read FULL. It is reasoning about the assay, not a cited claim, and it is cited here as such. Per the project's standing rule our own documents are not sources for facts about the world; they are sources for what this project decided.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "NONE in this instrument, by construction.",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "OUR OWN REASONING. The arithmetic: share is the ratio of this clone's doublings to the population's, so any growth-rate deficit compounds over the screen's duration exactly as a survival deficit does."
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "always_available",
+      "basis": "Every line can divide more slowly. This look-alike has no switch: it is available in all five lines, at all times, for every change.",
+      "source_key": "d018"
+    },
+    "OVCAR8": {
+      "verdict": "always_available",
+      "basis": "Every line can divide more slowly. This look-alike has no switch: it is available in all five lines, at all times, for every change.",
+      "source_key": "d018"
+    },
+    "MELJUSO": {
+      "verdict": "always_available",
+      "basis": "Every line can divide more slowly. This look-alike has no switch: it is available in all five lines, at all times, for every change.",
+      "source_key": "d018"
+    },
+    "A375": {
+      "verdict": "always_available",
+      "basis": "Every line can divide more slowly. This look-alike has no switch: it is available in all five lines, at all times, for every change.",
+      "source_key": "d018"
+    },
+    "HA1E": {
+      "verdict": "always_available",
+      "basis": "Every line can divide more slowly. This look-alike has no switch: it is available in all five lines, at all times, for every change.",
+      "source_key": "d018"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "A division-rate measurement per clone, or any live/dead-resolved kinetic assay. The minimum is a death-specific marker measured over time (forcina2017's class of instrument); a single endpoint abundance cannot do it however precisely it is measured.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "be_guide and be_screen:<CELL LINE> buy RELIABILITY and BREADTH for the same quantity. They make the log fold change better measured. They do not make it a different quantity, and no amount of them separates slow growth from death.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "Nothing in the box distinguishes this from any of R01 to R15. This single row is the reason the honest look-alike audit count below is what it is.",
+    "hanna2021 was read at ABSTRACT level. The claim made here is about what the abstract describes, not a verified claim that the paper contains no death readout anywhere."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 4,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 0
+}

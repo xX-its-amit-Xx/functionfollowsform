@@ -1,0 +1,19 @@
+route_id,route_name,is_death,definition_only,n_steps,n_steps_unsourced,names_distinguishing_observable,observable_purchasable_in_box,box_menu_item,indirect_test_in_box_exists,panel_nodes_measured,n_panel_nodes
+R01,Intrinsic apoptosis,True,False,8,0,True,False,,True,BAX;BAK1;BCL2L1;BCL2L2;MCL1;PMAIP1,6
+R02,Extrinsic apoptosis,True,False,7,1,True,False,,True,FAS;TNFSF10,2
+R03,"p53-dependent apoptosis, and the p53-dependent arrest that is not death",both,False,5,0,True,False,,True,PMAIP1,1
+R04,"Mitotic catastrophe, and the mitotic death it sometimes becomes",both,False,3,0,True,False,,False,,0
+R05,Necroptosis,True,False,4,1,True,False,,False,,0
+R06,Pyroptosis,True,False,3,0,True,False,,False,,0
+R07,Ferroptosis,True,False,8,0,True,False,,True,SLC25A28;STEAP3;TFRC;NFE2L2;CUL3,5
+R08,Autophagy-dependent cell death (autosis),True,False,3,0,True,False,,False,,0
+R09,Parthanatos,True,False,3,0,True,False,,False,,0
+R10,Mitochondrial permeability transition-driven necrosis,True,False,2,0,True,False,,False,,0
+R11,Lysosome-dependent cell death,True,True,1,0,True,False,,False,,0
+R12,Entotic cell death,True,False,2,0,True,False,,False,,0
+R13,Anoikis,True,False,2,0,True,False,,False,,0
+R14,NETotic cell death,True,True,1,0,True,False,,False,,0
+R15,Immunogenic cell death,True,True,1,0,True,False,,False,,0
+L01,Cellular senescence (LOOK-ALIKE: not death),False,False,3,0,True,False,,False,,0
+L02,Differentiation (LOOK-ALIKE: not death),False,False,2,0,True,False,,False,SOX10;PAX8;FOXA2;ARNT,4
+L03,Simply dividing more slowly (LOOK-ALIKE: not death),False,False,4,0,True,False,,True,,0

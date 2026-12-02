@@ -119,7 +119,8 @@ def main():
             out = os.path.join(args.outdir, f"{gene}.json")
             if os.path.exists(out) and os.path.getsize(out) > 200:
                 break
-            r = s2.get(f"https://rest.ensembl.org/homology/id/{gid}", params=params, timeout=900)
+            # Ensembl REST 116 route is /homology/id/:species/:id
+            r = s2.get(f"https://rest.ensembl.org/homology/id/human/{gid}", params=params, timeout=900)
             if r.status_code != 200:
                 print(f"  refetch {gene} {gid}: HTTP {r.status_code}", flush=True)
                 continue

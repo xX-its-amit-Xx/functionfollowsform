@@ -1,0 +1,85 @@
+{
+  "route_id": "R15",
+  "route_name": "Immunogenic cell death",
+  "nccd2018_term": "Immunogenic cell death (ICD)",
+  "nccd2018_definition_verbatim": "Immunogenic cell death. A form of RCD that is sufficient to activate an adaptive immune response in immunocompetent hosts.",
+  "is_death": true,
+  "definition_only": true,
+  "summary": "A category defined by its CONSEQUENCE in an organism, not by its machinery in a cell. Registered because the controlled vocabulary lists it, and vetoed for a reason that is unusually clean: the definition requires an immunocompetent host, and a dish of edited human cells has no adaptive immune system. This is the one route the instrument rules out by construction rather than by missing a measurement.",
+  "steps": [
+    {
+      "step_id": "R15.S1",
+      "from_molecule": "a dying cell",
+      "to_molecule": "an adaptive immune response in an immunocompetent host",
+      "relation": "is sufficient to activate",
+      "source": "Galluzzi L, Vitale I, Aaronson SA, et al. Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death Differ. 2018;25(3):486-541.",
+      "source_key": "nccd2018",
+      "source_type": "consensus_nomenclature",
+      "source_pmid": "29362479",
+      "source_doi": "10.1038/s41418-017-0012-4",
+      "source_url": null,
+      "read_method": "PART",
+      "read_note": "PubMed Central full text retrieved; 'Box 1 Operational definitions' read in full and quoted verbatim, plus the opening of the 'Intrinsic apoptosis' section and the 'Parthanatos' and 'Entotic cell death' sections located by string search. The other ~130 kB of the article was not read.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "an immune response in a host animal: an in vivo experiment, by definition",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "DEFINITION ONLY."
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "vetoed_by_definition",
+      "basis": "The definition requires an immunocompetent host. A pooled in vitro screen has none, for any of the five lines.",
+      "source_key": "nccd2018"
+    },
+    "OVCAR8": {
+      "verdict": "vetoed_by_definition",
+      "basis": "The definition requires an immunocompetent host. A pooled in vitro screen has none, for any of the five lines.",
+      "source_key": "nccd2018"
+    },
+    "MELJUSO": {
+      "verdict": "vetoed_by_definition",
+      "basis": "The definition requires an immunocompetent host. A pooled in vitro screen has none, for any of the five lines.",
+      "source_key": "nccd2018"
+    },
+    "A375": {
+      "verdict": "vetoed_by_definition",
+      "basis": "The definition requires an immunocompetent host. A pooled in vitro screen has none, for any of the five lines.",
+      "source_key": "nccd2018"
+    },
+    "HA1E": {
+      "verdict": "vetoed_by_definition",
+      "basis": "The definition requires an immunocompetent host. A pooled in vitro screen has none, for any of the five lines.",
+      "source_key": "nccd2018"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "An in vivo immunisation experiment. Not applicable to a culture screen.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None, and none is possible in this instrument.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "Nothing about this route can be addressed by our data, and that is a property of the definition, not a gap in our curation."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 1,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 1
+}

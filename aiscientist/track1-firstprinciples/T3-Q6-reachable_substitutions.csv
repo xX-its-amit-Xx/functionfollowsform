@@ -1,0 +1,27 @@
+ref_aa,alt_aa,editor_class,nt_change_on_sense_strand,computed_or_observed,source
+A,T,cytosine base editor (BE3/BE4),G>A in GCA;G>A in GCC;G>A in GCG;G>A in GCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+A,V,cytosine base editor (BE3/BE4),C>T in GCA;C>T in GCC;C>T in GCG;C>T in GCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+C,Y,cytosine base editor (BE3/BE4),G>A in TGC;G>A in TGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+D,N,cytosine base editor (BE3/BE4),G>A in GAC;G>A in GAT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+E,K,cytosine base editor (BE3/BE4),G>A in GAA;G>A in GAG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+G,D,cytosine base editor (BE3/BE4),G>A in GGC;G>A in GGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+G,E,cytosine base editor (BE3/BE4),G>A in GGA;G>A in GGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+G,R,cytosine base editor (BE3/BE4),G>A in GGA;G>A in GGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+G,S,cytosine base editor (BE3/BE4),G>A in GGC;G>A in GGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+H,Y,cytosine base editor (BE3/BE4),C>T in CAC;C>T in CAT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+L,F,cytosine base editor (BE3/BE4),C>T in CTC;C>T in CTT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+M,I,cytosine base editor (BE3/BE4),G>A in ATG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+P,L,cytosine base editor (BE3/BE4),C>T in CCA;C>T in CCC;C>T in CCG;C>T in CCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+P,S,cytosine base editor (BE3/BE4),C>T in CCA;C>T in CCC;C>T in CCG;C>T in CCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+R,C,cytosine base editor (BE3/BE4),C>T in CGC;C>T in CGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+R,H,cytosine base editor (BE3/BE4),G>A in CGC;G>A in CGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+R,K,cytosine base editor (BE3/BE4),G>A in AGA;G>A in AGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+R,Q,cytosine base editor (BE3/BE4),G>A in CGA;G>A in CGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+R,W,cytosine base editor (BE3/BE4),C>T in CGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+S,F,cytosine base editor (BE3/BE4),C>T in TCC;C>T in TCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+S,L,cytosine base editor (BE3/BE4),C>T in TCA;C>T in TCG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+S,N,cytosine base editor (BE3/BE4),G>A in AGC;G>A in AGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+T,I,cytosine base editor (BE3/BE4),C>T in ACA;C>T in ACC;C>T in ACT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+T,M,cytosine base editor (BE3/BE4),C>T in ACG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+V,I,cytosine base editor (BE3/BE4),G>A in GTA;G>A in GTC;G>A in GTT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+V,M,cytosine base editor (BE3/BE4),G>A in GTG,computed,standard genetic code; analysis/codon_reach.py logic re-run here

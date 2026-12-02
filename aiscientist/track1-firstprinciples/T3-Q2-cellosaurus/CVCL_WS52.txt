@@ -1,0 +1,35 @@
+ID   R1-Oct4-EGFP
+AC   CVCL_WS52
+DR   FCS-free; 102-5-153-2-4-3
+DR   Wikidata; Q98128776
+RX   PubMed=22714273;
+CC   Characteristics: Transfected with a construct containing Pou5f1/Oct4-eGFP and PGKp-neo-pA.
+CC   Genetic integration: Method=Transfection; Gene=FPbase; R9NL8; eGFP (Note=Enhanced GFP).
+CC   Genetic integration: Method=Transfection; Gene=MGI; MGI:101893; Pou5f1.
+CC   Genetic integration: Method=Transfection; Gene=UniProtKB; P00552; Klebsiella pneumoniae transposon Tn5 neo.
+CC   Derived from site: In situ; Blastocyst; UBERON=UBERON_0000358.
+CC   Cell type: Embryonic stem cell; CL=CL_0002322.
+CC   Breed/subspecies: 129X1/SvJ x 129S1/Sv-Oca2+Tyr+KitlSl-J.
+OX   NCBI_TaxID=10090; ! Mus musculus (Mouse)
+HI   CVCL_2167 ! ES-R1
+SX   Male
+AG   Blastocyst stage
+CA   Embryonic stem cell
+DT   Created: 05-07-19; Last updated: 14-08-25; Version: 8
+//
+RX   PubMed=22714273; DOI=10.1007/s10529-012-0973-9;
+RA   Liu, Li
+RA   Yuan, Qing-Hua
+RA   Shi, Jian
+RA   Li, Xin
+RA   Jung, Dong-Ju
+RA   Wang, Li
+RA   Yamauchi, Kaori
+RA   Nakatsuji, Norio
+RA   Kamei, Ken-ichiro
+RA   Chen, Yong
+RT   "Chemically-defined scaffolds created with electrospun synthetic
+RT   nanofibers to maintain mouse embryonic stem cell culture under
+RT   feeder-free conditions.";
+RL   Biotechnol. Lett. 34:1951-1957(2012).
+//

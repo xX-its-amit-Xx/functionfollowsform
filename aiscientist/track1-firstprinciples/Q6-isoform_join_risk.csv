@@ -1,0 +1,7 @@
+gene,screen_sequence_id,screen_sequence_length,uniprot_canonical_length,positions_measured,positions_same_number_as_canonical,positions_shifted,offset_screen_to_canonical,positions_with_no_canonical_counterpart,missense_rows,failure_mode_of_a_bare_position_join
+BRCA1,P38398-7,1884,1863,140,98,42,-21,0,714,silently_returns_a_different_residue
+HNRNPU,Q00839-2,806,825,87,40,47,+19,0,480,silently_returns_a_different_residue
+NF1,P21359-2,2818,2839,223,95,128,+21,0,1248,silently_returns_a_different_residue_after_the_exon_23a_site_only
+PELP1,ENSP00000301396,1180,1130,218,0,204,-50,14,1398,"204 silently shifted; 14 have no canonical counterpart at all (the first 50 residues)"
+ALL_OTHER_43_GENES,canonical,n/a,n/a,2877,2877,0,0,0,15738,none
+TOTAL,n/a,n/a,n/a,3545,3110,421,n/a,14,19578,"421 of 3545 positions (11.88%) silently wrong + 14 (0.39%) absent = 435 (12.27%)"

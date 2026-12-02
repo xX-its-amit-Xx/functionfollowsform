@@ -60,7 +60,15 @@ ESM2_MODELS = {
     "esm2-150m": "facebook/esm2_t30_150M_UR50D",
 }
 
-CANDIDATES = list(ESM2_MODELS) + ["tables", "alignments", "coevolution"]
+CANDIDATES = list(ESM2_MODELS) + [
+    "esm2-window-agreement",
+    "tables",
+    "tables-detail",
+    "alignments",
+    "compara-panel",
+    "interpro-panel",
+    "coevolution",
+]
 
 UA = {"User-Agent": "runtime-probe/1.0 (python-requests)"}
 
@@ -783,12 +791,451 @@ def run_coevolution(cap_gb: float) -> dict:
     return rec
 
 
+# ------------------------------------------- candidate C, second pass: panel
+
+
+def run_compara_panel(cap_gb: float) -> dict:
+    """The one measurement that decides whether an alignment is usable at all:
+    does Ensembl Compara's HUMAN row correspond, residue for residue, to the
+    sequence our screen positions count along? Run over ALL 47 genes.
+
+    Two ways it can fail, and they need different repairs:
+      gaps in the human row  -> column index != residue index, needs a map
+      different length        -> a different isoform, needs re-keying (D-300)
+    """
+    import requests
+
+    seqs = load_sequences()
+    rec = {
+        "candidate": "compara-panel",
+        "family": "alignment authentication over the whole panel",
+        "endpoint": "https://rest.ensembl.org/homology/symbol/human/{gene}"
+        "?type=orthologues;sequence=protein;aligned=1",
+        "polite_delay_s": 0.35,
+        "genes": [],
+    }
+    t_all = time.perf_counter()
+    total_bytes = 0
+    for g in sorted(seqs):
+        ref = seqs[g]
+        e = {
+            "gene": g,
+            "our_reference_id": ref["sequence_id"],
+            "our_reference_length": ref["length"],
+            "our_reference_is_uniprot_canonical": ref["is_canonical"],
+        }
+        t0 = time.perf_counter()
+        try:
+            u = (
+                f"https://rest.ensembl.org/homology/symbol/human/{g}"
+                "?type=orthologues;sequence=protein;aligned=1"
+                ";content-type=application/json"
+            )
+            r = requests.get(u, headers=UA, timeout=180)
+            e["status"] = r.status_code
+            e["wall_s"] = round(time.perf_counter() - t0, 2)
+            e["bytes"] = len(r.content)
+            total_bytes += len(r.content)
+            if r.status_code == 200:
+                d = r.json()
+                homs = d["data"][0]["homologies"] if d.get("data") else []
+                o2o = [h for h in homs if h.get("type") == "ortholog_one2one"]
+                e["n_homologies"] = len(homs)
+                e["n_one_to_one"] = len(o2o)
+                e["n_distinct_species_one_to_one"] = len(
+                    {h["target"].get("species") for h in o2o}
+                )
+                if homs:
+                    src = homs[0]["source"].get("align_seq", "") or ""
+                    ung = src.replace("-", "")
+                    e["compara_human_protein_id"] = homs[0]["source"].get("id")
+                    e["align_columns"] = len(src)
+                    e["human_row_ungapped_length"] = len(ung)
+                    e["human_row_gaps"] = len(src) - len(ung)
+                    e["length_matches_our_reference"] = len(ung) == ref["length"]
+                    e["identical_to_our_reference"] = ung == ref["seq"]
+                    if not e["identical_to_our_reference"]:
+                        n = min(len(ung), len(ref["seq"]))
+                        e["identity_over_overlap"] = round(
+                            sum(ung[i] == ref["seq"][i] for i in range(n)) / max(1, n), 4
+                        )
+                        e["length_delta_compara_minus_ours"] = len(ung) - ref["length"]
+                    p = SCRATCH / "msa" / f"compara_panel_{g}.json"
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(r.content)
+                    e["cached_at"] = str(p)
+        except Exception as exc:
+            e["status"] = None
+            e["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+            e["wall_s"] = round(time.perf_counter() - t0, 2)
+        rec["genes"].append(e)
+        write_record("compara-panel", rec)
+        time.sleep(0.35)
+    ok = [e for e in rec["genes"] if e.get("status") == 200]
+    rec["summary"] = {
+        "n_genes": len(rec["genes"]),
+        "n_http_200": len(ok),
+        "n_with_homologies": sum(1 for e in ok if e.get("n_homologies")),
+        "n_identical_human_row": sum(
+            1 for e in ok if e.get("identical_to_our_reference")
+        ),
+        "n_length_mismatch": sum(
+            1 for e in ok if e.get("length_matches_our_reference") is False
+        ),
+        "n_gapped_human_row": sum(1 for e in ok if (e.get("human_row_gaps") or 0) > 0),
+        "mismatched_genes": [
+            {
+                "gene": e["gene"],
+                "ours": e["our_reference_length"],
+                "compara": e.get("human_row_ungapped_length"),
+                "delta": e.get("length_delta_compara_minus_ours"),
+                "identity_over_overlap": e.get("identity_over_overlap"),
+            }
+            for e in ok
+            if e.get("identical_to_our_reference") is False
+        ],
+        "median_one_to_one_orthologues": (
+            sorted(e.get("n_one_to_one", 0) for e in ok)[len(ok) // 2] if ok else None
+        ),
+        "total_wall_s": round(time.perf_counter() - t_all, 1),
+        "total_bytes": total_bytes,
+    }
+    rec["peak_wset_mib"] = peak_mib()
+    return rec
+
+
+def run_interpro_panel(cap_gb: float) -> dict:
+    """Pfam domain coverage for every panel gene, with retries, plus the size of
+    a seed alignment against a full alignment for one relevant family."""
+    import requests
+
+    seqs = load_sequences()
+    rec = {
+        "candidate": "interpro-panel",
+        "family": "Pfam domain coverage and alignment size",
+        "endpoint": "https://www.ebi.ac.uk/interpro/api/entry/pfam/protein/uniprot/{acc}",
+        "genes": [],
+    }
+    t_all = time.perf_counter()
+    for g in sorted(seqs):
+        acc = (seqs[g]["sequence_id"] or "").split("-")[0]
+        e = {"gene": g, "uniprot_acc_queried": acc, "protein_length": seqs[g]["length"]}
+        if not acc or not acc[0].isalpha() or acc.startswith("ENSP"):
+            e["skipped"] = "no UniProt accession to query (Ensembl-only reference)"
+            rec["genes"].append(e)
+            continue
+        for attempt in range(3):
+            t0 = time.perf_counter()
+            try:
+                u = (
+                    "https://www.ebi.ac.uk/interpro/api/entry/pfam/protein/uniprot/"
+                    f"{acc}?page_size=100"
+                )
+                r = requests.get(u, headers=UA, timeout=120)
+                e["status"] = r.status_code
+                e["attempts"] = attempt + 1
+                e["wall_s"] = round(time.perf_counter() - t0, 2)
+                if r.status_code == 200:
+                    d = r.json()
+                    res = d.get("results", [])
+                    e["n_pfam_entries"] = len(res)
+                    accs, covered = [], set()
+                    for it in res:
+                        accs.append(it["metadata"]["accession"])
+                        for pr in it.get("proteins", []):
+                            for loc in pr.get("entry_protein_locations", []) or []:
+                                for frag in loc.get("fragments", []) or []:
+                                    covered.update(
+                                        range(frag["start"], frag["end"] + 1)
+                                    )
+                    e["pfam_accessions"] = accs
+                    e["residues_in_a_pfam_domain"] = len(covered)
+                    e["frac_protein_in_a_pfam_domain"] = round(
+                        len(covered) / seqs[g]["length"], 4
+                    )
+                    break
+                if r.status_code == 204:
+                    e["n_pfam_entries"] = 0
+                    e["residues_in_a_pfam_domain"] = 0
+                    e["frac_protein_in_a_pfam_domain"] = 0.0
+                    break
+            except Exception as exc:
+                e["status"] = None
+                e["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+            time.sleep(1.5 * (attempt + 1))
+        rec["genes"].append(e)
+        write_record("interpro-panel", rec)
+        time.sleep(0.35)
+    got = [e for e in rec["genes"] if e.get("frac_protein_in_a_pfam_domain") is not None]
+    fr = sorted(e["frac_protein_in_a_pfam_domain"] for e in got)
+    rec["summary"] = {
+        "n_genes": len(rec["genes"]),
+        "n_answered": len(got),
+        "n_skipped_no_uniprot_acc": sum(1 for e in rec["genes"] if e.get("skipped")),
+        "median_frac_in_a_pfam_domain": fr[len(fr) // 2] if fr else None,
+        "n_genes_under_half_covered": sum(1 for v in fr if v < 0.5),
+        "n_genes_with_no_pfam_domain": sum(1 for v in fr if v == 0.0),
+        "total_wall_s": round(time.perf_counter() - t_all, 1),
+    }
+
+    # seed vs full alignment size, for a family that is actually in the panel
+    rec["alignment_sizes"] = []
+    for pf in ["PF00071", "PF00634"]:  # Ras; BRCA2 repeat
+        for kind in ["seed", "full"]:
+            a = {"pfam": pf, "alignment": kind}
+            t0 = time.perf_counter()
+            try:
+                u = (
+                    f"https://www.ebi.ac.uk/interpro/wwwapi/entry/pfam/{pf}/"
+                    f"?annotation=alignment:{kind}&download"
+                )
+                r = requests.get(u, headers=UA, timeout=600)
+                a["status"] = r.status_code
+                a["wall_s"] = round(time.perf_counter() - t0, 2)
+                a["bytes_gz"] = len(r.content)
+                if r.status_code == 200 and r.content:
+                    import gzip
+
+                    txt = gzip.decompress(r.content).decode("utf-8", "replace")
+                    a["bytes_plain"] = len(txt)
+                    rows = [
+                        ln
+                        for ln in txt.splitlines()
+                        if ln.strip() and not ln.startswith("#") and ln != "//"
+                    ]
+                    a["n_rows"] = len(rows)
+                    if rows:
+                        parts = rows[0].split()
+                        a["n_columns"] = len(parts[-1]) if len(parts) >= 2 else None
+            except Exception as exc:
+                a["status"] = None
+                a["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+            rec["alignment_sizes"].append(a)
+            write_record("interpro-panel", rec)
+            time.sleep(0.5)
+    rec["peak_wset_mib"] = peak_mib()
+    return rec
+
+
+# ------------------------------------------- candidate B, second pass: detail
+
+
+def run_tables_detail(cap_gb: float) -> dict:
+    """Licence from the deposit's own metadata, not from memory; the login walls
+    named as login walls; and a BOUNDED stream of AlphaMissense to see the key
+    format with our own eyes instead of trusting the description."""
+    import requests
+
+    rec = {"candidate": "tables-detail", "family": "precomputed tables, detail", "items": []}
+
+    # Zenodo API gives the licence as a field, so the claim has a source.
+    z = {"source": "https://zenodo.org/api/records/10813168", "read": "FULL (JSON record)"}
+    try:
+        r = requests.get(z["source"], headers=UA, timeout=60)
+        z["status"] = r.status_code
+        if r.status_code == 200:
+            d = r.json()
+            md = d.get("metadata", {})
+            z["title"] = md.get("title")
+            lic = md.get("license")
+            z["license_field"] = lic.get("id") if isinstance(lic, dict) else lic
+            z["access_right"] = md.get("access_right")
+            z["publication_date"] = md.get("publication_date")
+            z["files"] = [
+                {"key": f.get("key"), "size": f.get("size")} for f in d.get("files", [])
+            ]
+            z["version"] = md.get("version")
+    except Exception as exc:
+        z["status"] = None
+        z["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    rec["items"].append({"name": "AlphaMissense zenodo record", **z})
+
+    # EVE: HEAD was refused (405). Try a GET that stops after the headers.
+    ev = {"url": "https://evemodel.org/api/proteins/bulk/download/"}
+    try:
+        with requests.get(ev["url"], headers=UA, timeout=90, stream=True) as r:
+            ev["status"] = r.status_code
+            ev["content_length"] = r.headers.get("Content-Length")
+            ev["content_type"] = r.headers.get("Content-Type")
+            ev["content_disposition"] = r.headers.get("Content-Disposition")
+            if ev["content_length"] and ev["content_length"].isdigit():
+                ev["gib"] = round(int(ev["content_length"]) / 2**30, 3)
+            r.close()
+    except Exception as exc:
+        ev["status"] = None
+        ev["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    rec["items"].append({"name": "EVE bulk download", **ev})
+
+    # ESM-1b human missense table: is the HuggingFace dataset gated?
+    hf = {"api": "https://huggingface.co/api/datasets/ntranoslab/esm_variants"}
+    try:
+        r = requests.get(hf["api"], headers=UA, timeout=60)
+        hf["status"] = r.status_code
+        if r.status_code == 200:
+            d = r.json()
+            hf["gated"] = d.get("gated")
+            hf["private"] = d.get("private")
+            hf["license_tag"] = [
+                t for t in (d.get("tags") or []) if str(t).startswith("license:")
+            ]
+            hf["siblings"] = [s.get("rfilename") for s in (d.get("siblings") or [])][:20]
+    except Exception as exc:
+        hf["status"] = None
+        hf["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    rec["items"].append({"name": "ESM-1b human missense table (HF dataset)", **hf})
+
+    # A bounded look at AlphaMissense's own key format. 24 MiB, no more.
+    am = {
+        "url": "https://zenodo.org/records/10813168/files/"
+        "AlphaMissense_isoforms_aa_substitutions.tsv.gz",
+        "bytes_requested": 24 * 2**20,
+        "why_bounded": "the full file is 2.29 GiB; 24 MiB is enough to read the "
+        "header and see whether keys carry an isoform suffix",
+    }
+    try:
+        got = bytearray()
+        t0 = time.perf_counter()
+        with requests.get(am["url"], headers=UA, timeout=300, stream=True) as r:
+            am["status"] = r.status_code
+            for chunk in r.iter_content(2**20):
+                got += chunk
+                if len(got) >= am["bytes_requested"]:
+                    break
+        am["wall_s"] = round(time.perf_counter() - t0, 2)
+        am["bytes_received"] = len(got)
+        import zlib
+
+        dec = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        txt = dec.decompress(bytes(got)).decode("utf-8", "replace")
+        lines = txt.splitlines()
+        am["lines_decompressed"] = len(lines)
+        am["header_lines"] = [ln for ln in lines[:8] if ln.startswith("#")]
+        body = [ln for ln in lines if ln and not ln.startswith("#")]
+        am["first_body_rows"] = body[:3]
+        am["last_body_row_seen"] = body[-2] if len(body) > 2 else None
+        ids = {ln.split("\t")[0] for ln in body if "\t" in ln}
+        am["n_distinct_keys_in_window"] = len(ids)
+        am["n_keys_with_isoform_suffix"] = sum(1 for i in ids if "-" in i)
+        am["example_isoform_keys"] = sorted(i for i in ids if "-" in i)[:5]
+        p = DOWNLOADS / "alphamissense_isoforms_head_24mib.txt"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("\n".join(lines[:200]), encoding="utf-8")
+        am["sample_saved_at"] = str(p)
+    except Exception as exc:
+        am["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    rec["items"].append({"name": "AlphaMissense isoform table, bounded stream", **am})
+    rec["peak_wset_mib"] = peak_mib()
+    return rec
+
+
+# ------------------------------------------- candidate A, second pass: length
+
+
+def run_esm2_window_agreement(cap_gb: float) -> dict:
+    """ESM-2 ran at 3,418 residues. But it was trained on crops of 1,024 and its
+    config declares max_position_embeddings=1026; rotary position embeddings let
+    it EXTRAPOLATE rather than refuse. So "it ran" and "it means the same thing"
+    are two different claims, and this measures the second one: the per-position
+    wild-type log probability computed full-length, against the same quantity
+    computed in 1,022-residue windows, on the three longest panel proteins."""
+    os.environ["HF_HOME"] = str(HF_HOME)
+    os.environ["OMP_NUM_THREADS"] = "2"
+    import numpy as np
+    import torch
+    from transformers import AutoModelForMaskedLM, AutoTokenizer
+
+    torch.set_num_threads(2)
+    model_id = ESM2_MODELS["esm2-150m"]
+    tok = AutoTokenizer.from_pretrained(model_id)
+    model = AutoModelForMaskedLM.from_pretrained(model_id)
+    model.eval()
+    seqs = load_sequences()
+    rec = {
+        "candidate": "esm2-window-agreement",
+        "family": "length extrapolation check for ESM-2",
+        "model_id": model_id,
+        "quantity": "log P(wild-type residue at position i | the rest of the sequence, "
+        "unmasked single forward pass), natural log",
+        "window_aa": 1022,
+        "overlap_aa": 256,
+        "genes": [],
+    }
+
+    def full_logprob(seq):
+        enc = tok(seq, return_tensors="pt", truncation=False)
+        with torch.no_grad():
+            o = model(**enc)
+        lsm = torch.log_softmax(o.logits[0], dim=-1)
+        ids = enc["input_ids"][0]
+        # token 0 is <cls>, last is <eos>; take the residue positions only
+        return np.array([float(lsm[i, ids[i]]) for i in range(1, len(ids) - 1)])
+
+    def windowed_logprob(seq, window=1022, overlap=256):
+        L = len(seq)
+        step = window - overlap
+        best = np.full(L, np.nan)
+        dist = np.full(L, np.inf)
+        for s in range(0, max(1, L - overlap), step):
+            sub = seq[s : s + window]
+            lp = full_logprob(sub)
+            centre = s + len(sub) / 2.0
+            for k in range(len(lp)):
+                i = s + k
+                d = abs(i - centre)
+                if d < dist[i]:
+                    dist[i] = d
+                    best[i] = lp[k]
+        return best
+
+    for g in ["MED12", "NF1", "BRCA2"]:
+        seq = seqs[g]["seq"]
+        e = {"gene": g, "length_aa": len(seq)}
+        try:
+            t0 = time.perf_counter()
+            a = full_logprob(seq)
+            e["full_wall_s"] = round(time.perf_counter() - t0, 2)
+            t0 = time.perf_counter()
+            b = windowed_logprob(seq)
+            e["windowed_wall_s"] = round(time.perf_counter() - t0, 2)
+            m = np.isfinite(a) & np.isfinite(b)
+            e["n_positions_compared"] = int(m.sum())
+            e["mean_abs_diff_nats"] = round(float(np.abs(a[m] - b[m]).mean()), 4)
+            e["max_abs_diff_nats"] = round(float(np.abs(a[m] - b[m]).max()), 4)
+            e["pearson_r"] = round(float(np.corrcoef(a[m], b[m])[0, 1]), 4)
+            ra = np.argsort(np.argsort(a[m]))
+            rb = np.argsort(np.argsort(b[m]))
+            e["spearman_rho"] = round(float(np.corrcoef(ra, rb)[0, 1]), 4)
+            # the decision that actually matters: would the two agree on which
+            # positions are the most constrained?
+            n = max(1, int(0.1 * m.sum()))
+            top_a = set(np.argsort(a[m])[:n])
+            top_b = set(np.argsort(b[m])[:n])
+            e["top_decile_most_improbable_overlap_frac"] = round(
+                len(top_a & top_b) / n, 4
+            )
+            e["mean_logprob_full"] = round(float(a[m].mean()), 4)
+            e["mean_logprob_windowed"] = round(float(b[m].mean()), 4)
+            e["ok"] = True
+        except Exception as exc:
+            e["ok"] = False
+            e["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+        e["peak_wset_mib"] = peak_mib()
+        rec["genes"].append(e)
+        write_record("esm2-window-agreement", rec)
+    rec["peak_wset_mib"] = peak_mib()
+    return rec
+
+
 # ------------------------------------------------------------------- driver
 
 DISPATCH = {
     "tables": run_tables,
     "alignments": run_alignments,
     "coevolution": run_coevolution,
+    "compara-panel": run_compara_panel,
+    "interpro-panel": run_interpro_panel,
+    "tables-detail": run_tables_detail,
+    "esm2-window-agreement": run_esm2_window_agreement,
 }
 
 

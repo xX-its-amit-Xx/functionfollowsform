@@ -1,0 +1,44 @@
+{
+ "A": {
+  "n_positions": 31272,
+  "n_covered": 31182,
+  "frac_covered": 0.9971,
+  "covered": {
+   "median_n_seqs": 156.0,
+   "median_n_eff": 6.7029,
+   "p10_n_eff": 1.9154,
+   "p90_n_eff": 56.3112,
+   "median_detection_floor": 0.3604,
+   "p10_detection_floor": 0.0518,
+   "p90_detection_floor": 0.7907,
+   "frac_neff_ge_threshold": 0.2637
+  },
+  "covered_and_measured": {
+   "n": 3531,
+   "median_n_eff": 6.7135,
+   "median_detection_floor": 0.36,
+   "frac_neff_ge_threshold": 0.2113
+  }
+ },
+ "B": {
+  "n_positions": 31272,
+  "n_covered": 13603,
+  "frac_covered": 0.435,
+  "covered": {
+   "median_n_seqs": 48.0,
+   "median_n_eff": 46.1667,
+   "p10_n_eff": 10.0,
+   "p90_n_eff": 167.7,
+   "median_detection_floor": 0.0628,
+   "p10_detection_floor": 0.0177,
+   "p90_detection_floor": 0.2589,
+   "frac_neff_ge_threshold": 0.6417
+  },
+  "covered_and_measured": {
+   "n": 1565,
+   "median_n_eff": 47.0,
+   "median_detection_floor": 0.0617,
+   "frac_neff_ge_threshold": 0.6332
+  }
+ }
+}

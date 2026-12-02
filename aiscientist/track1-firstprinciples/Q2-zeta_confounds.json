@@ -1,0 +1,784 @@
+{
+ "pooled": {
+  "stratum": "all usable rows",
+  "zeta": {
+   "rows": 203,
+   "positions": 32,
+   "genes": 18,
+   "n_fatal": 33,
+   "fatal_rate": 0.1626
+  },
+  "non_zeta": {
+   "rows": 2245,
+   "positions": 348,
+   "genes": 44,
+   "n_fatal": 148,
+   "fatal_rate": 0.0659
+  },
+  "delta_pp": 9.67,
+  "ratio": 2.47
+ },
+ "strata": [
+  {
+   "stratum": "plddt_lt_50",
+   "zeta": {
+    "rows": 18,
+    "positions": 2,
+    "genes": 1,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "non_zeta": {
+    "rows": 1085,
+    "positions": 163,
+    "genes": 22,
+    "n_fatal": 71,
+    "fatal_rate": 0.0654
+   },
+   "delta_pp": -6.54,
+   "ratio": null
+  },
+  {
+   "stratum": "plddt_50_70",
+   "zeta": {
+    "rows": 30,
+    "positions": 4,
+    "genes": 4,
+    "n_fatal": 4,
+    "fatal_rate": 0.1333
+   },
+   "non_zeta": {
+    "rows": 332,
+    "positions": 54,
+    "genes": 19,
+    "n_fatal": 6,
+    "fatal_rate": 0.0181
+   },
+   "delta_pp": 11.52,
+   "ratio": 7.36
+  },
+  {
+   "stratum": "plddt_70_90",
+   "zeta": {
+    "rows": 60,
+    "positions": 10,
+    "genes": 8,
+    "n_fatal": 6,
+    "fatal_rate": 0.1
+   },
+   "non_zeta": {
+    "rows": 342,
+    "positions": 53,
+    "genes": 23,
+    "n_fatal": 13,
+    "fatal_rate": 0.038
+   },
+   "delta_pp": 6.2,
+   "ratio": 2.63
+  },
+  {
+   "stratum": "plddt_ge_90",
+   "zeta": {
+    "rows": 95,
+    "positions": 16,
+    "genes": 11,
+    "n_fatal": 23,
+    "fatal_rate": 0.2421
+   },
+   "non_zeta": {
+    "rows": 486,
+    "positions": 78,
+    "genes": 31,
+    "n_fatal": 58,
+    "fatal_rate": 0.1193
+   },
+   "delta_pp": 12.28,
+   "ratio": 2.03
+  },
+  {
+   "stratum": "plddt_ge_70",
+   "zeta": {
+    "rows": 155,
+    "positions": 26,
+    "genes": 16,
+    "n_fatal": 29,
+    "fatal_rate": 0.1871
+   },
+   "non_zeta": {
+    "rows": 828,
+    "positions": 131,
+    "genes": 40,
+    "n_fatal": 71,
+    "fatal_rate": 0.0857
+   },
+   "delta_pp": 10.14,
+   "ratio": 2.18
+  },
+  {
+   "stratum": "P>L",
+   "zeta": {
+    "rows": 78,
+    "positions": 13,
+    "genes": 11,
+    "n_fatal": 8,
+    "fatal_rate": 0.1026
+   },
+   "non_zeta": {
+    "rows": 1165,
+    "positions": 195,
+    "genes": 38,
+    "n_fatal": 56,
+    "fatal_rate": 0.0481
+   },
+   "delta_pp": 5.45,
+   "ratio": 2.13
+  },
+  {
+   "stratum": "P>F",
+   "zeta": {
+    "rows": 60,
+    "positions": 10,
+    "genes": 10,
+    "n_fatal": 16,
+    "fatal_rate": 0.2667
+   },
+   "non_zeta": {
+    "rows": 737,
+    "positions": 123,
+    "genes": 35,
+    "n_fatal": 84,
+    "fatal_rate": 0.114
+   },
+   "delta_pp": 15.27,
+   "ratio": 2.34
+  },
+  {
+   "stratum": "P>S",
+   "zeta": {
+    "rows": 65,
+    "positions": 11,
+    "genes": 10,
+    "n_fatal": 9,
+    "fatal_rate": 0.1385
+   },
+   "non_zeta": {
+    "rows": 343,
+    "positions": 58,
+    "genes": 25,
+    "n_fatal": 8,
+    "fatal_rate": 0.0233
+   },
+   "delta_pp": 11.52,
+   "ratio": 5.94
+  },
+  {
+   "stratum": "dssp_-",
+   "zeta": {
+    "rows": 101,
+    "positions": 15,
+    "genes": 10,
+    "n_fatal": 5,
+    "fatal_rate": 0.0495
+   },
+   "non_zeta": {
+    "rows": 1621,
+    "positions": 248,
+    "genes": 35,
+    "n_fatal": 88,
+    "fatal_rate": 0.0543
+   },
+   "delta_pp": -0.48,
+   "ratio": 0.91
+  },
+  {
+   "stratum": "dssp_T",
+   "zeta": {
+    "rows": 42,
+    "positions": 7,
+    "genes": 6,
+    "n_fatal": 15,
+    "fatal_rate": 0.3571
+   },
+   "non_zeta": {
+    "rows": 300,
+    "positions": 49,
+    "genes": 26,
+    "n_fatal": 34,
+    "fatal_rate": 0.1133
+   },
+   "delta_pp": 24.38,
+   "ratio": 3.15
+  },
+  {
+   "stratum": "dssp_H",
+   "zeta": {
+    "rows": 30,
+    "positions": 5,
+    "genes": 4,
+    "n_fatal": 13,
+    "fatal_rate": 0.4333
+   },
+   "non_zeta": {
+    "rows": 228,
+    "positions": 36,
+    "genes": 21,
+    "n_fatal": 16,
+    "fatal_rate": 0.0702
+   },
+   "delta_pp": 36.31,
+   "ratio": 6.17
+  },
+  {
+   "stratum": "dssp_G",
+   "zeta": {
+    "rows": 18,
+    "positions": 3,
+    "genes": 3,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "non_zeta": {
+    "rows": 24,
+    "positions": 4,
+    "genes": 4,
+    "n_fatal": 10,
+    "fatal_rate": 0.4167
+   },
+   "delta_pp": -41.67,
+   "ratio": null
+  },
+  {
+   "stratum": "dssp_E",
+   "zeta": {
+    "rows": 6,
+    "positions": 1,
+    "genes": 1,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "non_zeta": {
+    "rows": 72,
+    "positions": 11,
+    "genes": 6,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "delta_pp": 0.0,
+   "ratio": null
+  },
+  {
+   "stratum": "dssp_B",
+   "zeta": {
+    "rows": 6,
+    "positions": 1,
+    "genes": 1,
+    "n_fatal": 0,
+    "fatal_rate": 0.0
+   },
+   "non_zeta": {
+    "rows": 0,
+    "positions": 0,
+    "genes": 0,
+    "n_fatal": 0,
+    "fatal_rate": null
+   },
+   "delta_pp": null,
+   "ratio": null
+  },
+  {
+   "stratum": "cell_A375",
+   "zeta": {
+    "rows": 67,
+    "positions": 32,
+    "genes": 18,
+    "n_fatal": 11,
+    "fatal_rate": 0.1642
+   },
+   "non_zeta": {
+    "rows": 749,
+    "positions": 348,
+    "genes": 44,
+    "n_fatal": 38,
+    "fatal_rate": 0.0507
+   },
+   "delta_pp": 11.35,
+   "ratio": 3.24
+  },
+  {
+   "stratum": "cell_HA1E",
+   "zeta": {
+    "rows": 34,
+    "positions": 32,
+    "genes": 18,
+    "n_fatal": 7,
+    "fatal_rate": 0.2059
+   },
+   "non_zeta": {
+    "rows": 374,
+    "positions": 346,
+    "genes": 44,
+    "n_fatal": 29,
+    "fatal_rate": 0.0775
+   },
+   "delta_pp": 12.84,
+   "ratio": 2.66
+  },
+  {
+   "stratum": "cell_HAP1",
+   "zeta": {
+    "rows": 34,
+    "positions": 32,
+    "genes": 18,
+    "n_fatal": 6,
+    "fatal_rate": 0.1765
+   },
+   "non_zeta": {
+    "rows": 374,
+    "positions": 346,
+    "genes": 44,
+    "n_fatal": 32,
+    "fatal_rate": 0.0856
+   },
+   "delta_pp": 9.09,
+   "ratio": 2.06
+  },
+  {
+   "stratum": "cell_MELJUSO",
+   "zeta": {
+    "rows": 34,
+    "positions": 32,
+    "genes": 18,
+    "n_fatal": 4,
+    "fatal_rate": 0.1176
+   },
+   "non_zeta": {
+    "rows": 374,
+    "positions": 346,
+    "genes": 44,
+    "n_fatal": 25,
+    "fatal_rate": 0.0668
+   },
+   "delta_pp": 5.08,
+   "ratio": 1.76
+  },
+  {
+   "stratum": "cell_OVCAR8",
+   "zeta": {
+    "rows": 34,
+    "positions": 32,
+    "genes": 18,
+    "n_fatal": 5,
+    "fatal_rate": 0.1471
+   },
+   "non_zeta": {
+    "rows": 374,
+    "positions": 346,
+    "genes": 44,
+    "n_fatal": 24,
+    "fatal_rate": 0.0642
+   },
+   "delta_pp": 8.29,
+   "ratio": 2.29
+  },
+  {
+   "stratum": "n_guides_1",
+   "zeta": {
+    "rows": 179,
+    "positions": 28,
+    "genes": 17,
+    "n_fatal": 32,
+    "fatal_rate": 0.1788
+   },
+   "non_zeta": {
+    "rows": 1868,
+    "positions": 293,
+    "genes": 44,
+    "n_fatal": 135,
+    "fatal_rate": 0.0723
+   },
+   "delta_pp": 10.65,
+   "ratio": 2.47
+  },
+  {
+   "stratum": "n_guides_2",
+   "zeta": {
+    "rows": 24,
+    "positions": 4,
+    "genes": 4,
+    "n_fatal": 1,
+    "fatal_rate": 0.0417
+   },
+   "non_zeta": {
+    "rows": 341,
+    "positions": 57,
+    "genes": 23,
+    "n_fatal": 13,
+    "fatal_rate": 0.0381
+   },
+   "delta_pp": 0.36,
+   "ratio": 1.09
+  },
+  {
+   "stratum": "n_guides_ge_2",
+   "zeta": {
+    "rows": 24,
+    "positions": 4,
+    "genes": 4,
+    "n_fatal": 1,
+    "fatal_rate": 0.0417
+   },
+   "non_zeta": {
+    "rows": 377,
+    "positions": 63,
+    "genes": 24,
+    "n_fatal": 13,
+    "fatal_rate": 0.0345
+   },
+   "delta_pp": 0.72,
+   "ratio": 1.21
+  }
+ ],
+ "plddt_distribution": {
+  "zeta": {
+   "n": 203,
+   "median_plddt": 88.9,
+   "frac_ge_70": 0.7635
+  },
+  "non_zeta": {
+   "n": 2245,
+   "median_plddt": 52.3,
+   "frac_ge_70": 0.3688
+  }
+ },
+ "within_gene": {
+  "n_genes_with_both_sides": 17,
+  "n_genes_zeta_higher": 6,
+  "n_genes_zeta_lower": 8,
+  "n_genes_equal": 3,
+  "n_genes_with_any_fatal_on_either_side": 14,
+  "detail": [
+   {
+    "gene": "BRCA1",
+    "zeta": {
+     "rows": 6,
+     "positions": 1,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 78,
+     "positions": 12,
+     "genes": 1,
+     "n_fatal": 8,
+     "fatal_rate": 0.1026
+    },
+    "delta_pp": -10.26
+   },
+   {
+    "gene": "ERBB2",
+    "zeta": {
+     "rows": 12,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 168,
+     "positions": 26,
+     "genes": 1,
+     "n_fatal": 5,
+     "fatal_rate": 0.0298
+    },
+    "delta_pp": -2.98
+   },
+   {
+    "gene": "FOXA2",
+    "zeta": {
+     "rows": 18,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 84,
+     "positions": 12,
+     "genes": 1,
+     "n_fatal": 1,
+     "fatal_rate": 0.0119
+    },
+    "delta_pp": -1.19
+   },
+   {
+    "gene": "HPRT1",
+    "zeta": {
+     "rows": 5,
+     "positions": 1,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 18,
+     "positions": 3,
+     "genes": 1,
+     "n_fatal": 7,
+     "fatal_rate": 0.3889
+    },
+    "delta_pp": -38.89
+   },
+   {
+    "gene": "HRAS",
+    "zeta": {
+     "rows": 6,
+     "positions": 1,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 18,
+     "positions": 3,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "delta_pp": 0.0
+   },
+   {
+    "gene": "ICAM1",
+    "zeta": {
+     "rows": 12,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 72,
+     "positions": 10,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "delta_pp": 0.0
+   },
+   {
+    "gene": "MED12",
+    "zeta": {
+     "rows": 12,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 180,
+     "positions": 27,
+     "genes": 1,
+     "n_fatal": 13,
+     "fatal_rate": 0.0722
+    },
+    "delta_pp": -7.22
+   },
+   {
+    "gene": "NF1",
+    "zeta": {
+     "rows": 12,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 9,
+     "fatal_rate": 0.75
+    },
+    "non_zeta": {
+     "rows": 12,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "delta_pp": 75.0
+   },
+   {
+    "gene": "NUDT5",
+    "zeta": {
+     "rows": 6,
+     "positions": 1,
+     "genes": 1,
+     "n_fatal": 5,
+     "fatal_rate": 0.8333
+    },
+    "non_zeta": {
+     "rows": 12,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 5,
+     "fatal_rate": 0.4167
+    },
+    "delta_pp": 41.66
+   },
+   {
+    "gene": "PAX8",
+    "zeta": {
+     "rows": 12,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 3,
+     "fatal_rate": 0.25
+    },
+    "non_zeta": {
+     "rows": 66,
+     "positions": 9,
+     "genes": 1,
+     "n_fatal": 7,
+     "fatal_rate": 0.1061
+    },
+    "delta_pp": 14.39
+   },
+   {
+    "gene": "PELP1",
+    "zeta": {
+     "rows": 18,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 282,
+     "positions": 41,
+     "genes": 1,
+     "n_fatal": 5,
+     "fatal_rate": 0.0177
+    },
+    "delta_pp": -1.77
+   },
+   {
+    "gene": "PEX10",
+    "zeta": {
+     "rows": 6,
+     "positions": 1,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 35,
+     "positions": 5,
+     "genes": 1,
+     "n_fatal": 1,
+     "fatal_rate": 0.0286
+    },
+    "delta_pp": -2.86
+   },
+   {
+    "gene": "PEX6",
+    "zeta": {
+     "rows": 18,
+     "positions": 3,
+     "genes": 1,
+     "n_fatal": 1,
+     "fatal_rate": 0.0556
+    },
+    "non_zeta": {
+     "rows": 122,
+     "positions": 22,
+     "genes": 1,
+     "n_fatal": 1,
+     "fatal_rate": 0.0082
+    },
+    "delta_pp": 4.74
+   },
+   {
+    "gene": "PIK3CA",
+    "zeta": {
+     "rows": 18,
+     "positions": 3,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 48,
+     "positions": 8,
+     "genes": 1,
+     "n_fatal": 12,
+     "fatal_rate": 0.25
+    },
+    "delta_pp": -25.0
+   },
+   {
+    "gene": "SOX10",
+    "zeta": {
+     "rows": 6,
+     "positions": 1,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "non_zeta": {
+     "rows": 72,
+     "positions": 12,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "delta_pp": 0.0
+   },
+   {
+    "gene": "STEAP3",
+    "zeta": {
+     "rows": 12,
+     "positions": 2,
+     "genes": 1,
+     "n_fatal": 9,
+     "fatal_rate": 0.75
+    },
+    "non_zeta": {
+     "rows": 42,
+     "positions": 7,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "delta_pp": 75.0
+   },
+   {
+    "gene": "TFRC",
+    "zeta": {
+     "rows": 18,
+     "positions": 3,
+     "genes": 1,
+     "n_fatal": 6,
+     "fatal_rate": 0.3333
+    },
+    "non_zeta": {
+     "rows": 30,
+     "positions": 5,
+     "genes": 1,
+     "n_fatal": 0,
+     "fatal_rate": 0.0
+    },
+    "delta_pp": 33.33
+   }
+  ]
+ },
+ "protein_length": {
+  "zeta": {
+   "n_genes": 18,
+   "median_length": 532,
+   "min": 189,
+   "max": 2818
+  },
+  "non_zeta": {
+   "n_genes": 44,
+   "median_length": 461,
+   "min": 54,
+   "max": 2818
+  },
+  "zeta_row_weighted_median": 760,
+  "non_zeta_row_weighted_median": 806
+ }
+}

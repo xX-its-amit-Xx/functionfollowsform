@@ -1,0 +1,51 @@
+{
+  "generated": "2026-12-02",
+  "labelled_missense_positions": 3154,
+  "labelled_fatal": 631,
+  "labelled_positions_inside_a_pfam_window": 1390,
+  "labelled_positions_inside_a_pfam_window_fatal": 294,
+  "frac_labelled_positions_inside_a_pfam_window": 0.4407,
+  "labelled_positions_in_a_gene_needing_coordinate_remap": 594,
+  "of_those_inside_a_pfam_window": 143,
+  "depth_bands_upper_bound_raw_seqs_over_L": {
+    "upper_bound_ratio_ge_100": {
+      "n_positions": 775,
+      "n_fatal": 180,
+      "fatal_rate": 0.2323
+    },
+    "upper_bound_ratio_ge_10": {
+      "n_positions": 477,
+      "n_fatal": 95,
+      "fatal_rate": 0.1992
+    },
+    "upper_bound_ratio_ge_1": {
+      "n_positions": 138,
+      "n_fatal": 19,
+      "fatal_rate": 0.1377
+    },
+    "upper_bound_ratio_lt_1": {
+      "n_positions": 0,
+      "n_fatal": 0,
+      "fatal_rate": null
+    }
+  },
+  "clustered_power_on_the_realised_intersection": {
+    "n_genes_contributing": 47,
+    "n_positions": 1390,
+    "icc_fatal_by_gene": 0.1282,
+    "mean_positions_per_gene": 29.57,
+    "design_effect": 4.663,
+    "effective_n_positions": 298.1,
+    "min_detectable_cohens_d_naive": 0.184,
+    "min_detectable_auroc_naive": 0.5518,
+    "min_detectable_cohens_d_clustered": 0.3975,
+    "min_detectable_auroc_clustered": 0.6107,
+    "min_detectable_spearman_rho_clustered": 0.1617
+  },
+  "what_this_does_not_cover": [
+    "The depth bands use the RAW UniProt match count over the window length. That is an upper bound on Neff/L, not Neff/L. A window that fails the band certainly fails the real ratio; a window that passes may still fail it.",
+    "A mutual-information statistic does not need the Neff/L ratio a pseudolikelihood fit needs, so the in-window restriction applies to the DCA column, not to mutual information, which can be computed on an orthologue alignment over the whole protein.",
+    "The intersection assumes a Pfam window is the only place a coupling degree can be computed. A whole-protein orthologue alignment (Q2's Alignment A) gives a degree at every aligned position, so the mutual-information arm has a LARGER n than this file reports; this file bounds the DCA arm.",
+    "No coupling has been computed. Nothing here says whether the signal exists."
+  ]
+}

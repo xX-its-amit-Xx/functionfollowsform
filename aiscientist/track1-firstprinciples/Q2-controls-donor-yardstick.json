@@ -1,0 +1,187 @@
+{
+ "control_1_donor_energy_yardstick": {
+  "measure": "strongest backbone N-H...O=C Kabsch-Sander energy in kcal/mol per residue, at pLDDT >= 70, in the 46 predicted models; real donors are every non-proline residue, counterfactual donors are prolines given the amide hydrogen DSSP would place if they were not prolines, on the UNRELAXED backbone",
+  "real_non_proline_by_dssp": {
+   "-": {
+    "n": 1770,
+    "min": -3.41,
+    "p25": -1.326,
+    "median": -0.375,
+    "p75": -0.194,
+    "max": -0.005,
+    "frac_below_-0.5": 0.3955,
+    "frac_below_-2.0": 0.1915
+   },
+   "B": {
+    "n": 170,
+    "min": -3.198,
+    "p25": -2.09,
+    "median": -1.019,
+    "p75": -0.299,
+    "max": -0.115,
+    "frac_below_-0.5": 0.6706,
+    "frac_below_-2.0": 0.2765
+   },
+   "E": {
+    "n": 2358,
+    "min": -3.573,
+    "p25": -2.726,
+    "median": -2.324,
+    "p75": -0.623,
+    "max": -0.141,
+    "frac_below_-0.5": 0.7803,
+    "frac_below_-2.0": 0.609
+   },
+   "G": {
+    "n": 756,
+    "min": -3.194,
+    "p25": -1.846,
+    "median": -1.146,
+    "p75": -0.292,
+    "max": -0.203,
+    "frac_below_-0.5": 0.6799,
+    "frac_below_-2.0": 0.2037
+   },
+   "H": {
+    "n": 8031,
+    "min": -3.516,
+    "p25": -2.555,
+    "median": -2.215,
+    "p75": -1.457,
+    "max": -0.115,
+    "frac_below_-0.5": 0.8645,
+    "frac_below_-2.0": 0.6086
+   },
+   "I": {
+    "n": 27,
+    "min": -2.861,
+    "p25": -2.049,
+    "median": -1.497,
+    "p75": -1.097,
+    "max": -0.11,
+    "frac_below_-0.5": 0.8889,
+    "frac_below_-2.0": 0.2593
+   },
+   "T": {
+    "n": 2691,
+    "min": -3.487,
+    "p25": -1.805,
+    "median": -0.845,
+    "p75": -0.261,
+    "max": -0.005,
+    "frac_below_-0.5": 0.602,
+    "frac_below_-2.0": 0.1936
+   }
+  },
+  "counterfactual_proline_by_dssp": {
+   "-": {
+    "n": 276,
+    "min": -0.861,
+    "p25": -0.483,
+    "median": -0.324,
+    "p75": -0.186,
+    "max": -0.027,
+    "frac_below_-0.5": 0.2138,
+    "frac_below_-2.0": 0.0
+   },
+   "B": {
+    "n": 3,
+    "min": -0.337,
+    "p25": -0.337,
+    "median": -0.288,
+    "p75": -0.284,
+    "max": -0.284,
+    "frac_below_-0.5": 0.0,
+    "frac_below_-2.0": 0.0
+   },
+   "E": {
+    "n": 50,
+    "min": -0.791,
+    "p25": -0.489,
+    "median": -0.353,
+    "p75": -0.298,
+    "max": -0.167,
+    "frac_below_-0.5": 0.22,
+    "frac_below_-2.0": 0.0
+   },
+   "G": {
+    "n": 44,
+    "min": -0.757,
+    "p25": -0.441,
+    "median": -0.329,
+    "p75": -0.276,
+    "max": -0.242,
+    "frac_below_-0.5": 0.2045,
+    "frac_below_-2.0": 0.0
+   },
+   "H": {
+    "n": 143,
+    "min": -0.782,
+    "p25": -0.525,
+    "median": -0.397,
+    "p75": -0.261,
+    "max": -0.178,
+    "frac_below_-0.5": 0.3007,
+    "frac_below_-2.0": 0.0
+   },
+   "I": {
+    "n": 2,
+    "min": -0.282,
+    "p25": -0.282,
+    "median": -0.277,
+    "p75": -0.277,
+    "max": -0.277,
+    "frac_below_-0.5": 0.0,
+    "frac_below_-2.0": 0.0
+   },
+   "T": {
+    "n": 211,
+    "min": -0.786,
+    "p25": -0.414,
+    "median": -0.293,
+    "p75": -0.247,
+    "max": -0.043,
+    "frac_below_-0.5": 0.1422,
+    "frac_below_-2.0": 0.0
+   }
+  }
+ },
+ "control_2_preproline": {
+  "alpha_basin": {
+   "definition": "phi in [-160,-20] and psi in [-120,50]",
+   "all_residues": {
+    "in": 12156,
+    "n": 25485,
+    "frac": 0.477
+   },
+   "preproline_residues": {
+    "in": 112,
+    "n": 1653,
+    "frac": 0.0678
+   },
+   "all_residues_plddt70": {
+    "in": 10609,
+    "n": 16527,
+    "frac": 0.6419
+   },
+   "preproline_plddt70": {
+    "in": 104,
+    "n": 715,
+    "frac": 0.1455
+   }
+  },
+  "zeta_basin": {
+   "definition": "phi in [-180,-90] and psi in [40,100]",
+   "all_residues": {
+    "in": 538,
+    "n": 25485,
+    "frac": 0.0211
+   },
+   "preproline_residues": {
+    "in": 97,
+    "n": 1653,
+    "frac": 0.0587
+   }
+  }
+ }
+}

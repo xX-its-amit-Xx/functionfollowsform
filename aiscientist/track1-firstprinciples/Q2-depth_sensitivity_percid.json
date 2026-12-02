@@ -1,0 +1,23 @@
+{
+ "0.0": {
+  "rows_kept": 6861,
+  "median_n_eff": 6.703,
+  "median_detection_floor": 0.3604,
+  "frac_depth_ok": 0.2637,
+  "n_covered": 31182
+ },
+ "50.0": {
+  "rows_kept": 6144,
+  "median_n_eff": 4.487,
+  "median_detection_floor": 0.4871,
+  "frac_depth_ok": 0.0349,
+  "n_covered": 31182
+ },
+ "70.0": {
+  "rows_kept": 4912,
+  "median_n_eff": 1.86,
+  "median_detection_floor": 0.8002,
+  "frac_depth_ok": 0.0,
+  "n_covered": 31182
+ }
+}

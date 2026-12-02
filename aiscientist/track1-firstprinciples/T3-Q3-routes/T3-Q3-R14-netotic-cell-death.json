@@ -1,0 +1,86 @@
+{
+  "route_id": "R14",
+  "route_name": "NETotic cell death",
+  "nccd2018_term": "NETotic cell death",
+  "nccd2018_definition_verbatim": "NETotic cell death. A ROS-dependent modality of RCD restricted to cells of hematopoietic derivation and associated with NET extrusion.",
+  "is_death": true,
+  "definition_only": true,
+  "summary": "A neutrophil can die by throwing its own chromatin out as a sticky net to trap bacteria. Registered for completeness. The vocabulary restricts it to cells of haematopoietic derivation, which is a real discriminator for our panel of lines - and it does NOT exclude HAP1, which is bone-marrow-derived.",
+  "steps": [
+    {
+      "step_id": "R14.S1",
+      "from_molecule": "reactive oxygen species in a cell of haematopoietic derivation",
+      "to_molecule": "extrusion of neutrophil extracellular traps, and death",
+      "relation": "drives",
+      "source": "Galluzzi L, Vitale I, Aaronson SA, et al. Molecular mechanisms of cell death: recommendations of the Nomenclature Committee on Cell Death 2018. Cell Death Differ. 2018;25(3):486-541.",
+      "source_key": "nccd2018",
+      "source_type": "consensus_nomenclature",
+      "source_pmid": "29362479",
+      "source_doi": "10.1038/s41418-017-0012-4",
+      "source_url": null,
+      "read_method": "PART",
+      "read_note": "PubMed Central full text retrieved; 'Box 1 Operational definitions' read in full and quoted verbatim, plus the opening of the 'Intrinsic apoptosis' section and the 'Parthanatos' and 'Entotic cell death' sections located by string search. The other ~130 kB of the article was not read.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "extracellular DNA nets by imaging",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "DEFINITION ONLY; no experimental record for this route was opened."
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "not_excluded_by_derivation_but_unknown",
+      "basis": "HAP1 is derived from KBM-7, a chronic myelogenous leukaemia of bone marrow origin, so the vocabulary's restriction to haematopoietic derivation does NOT exclude it. Whether a near-haploid CML-derived line can extrude NETs is not addressed by any record read here, and NET extrusion is a differentiated-neutrophil behaviour.",
+      "source_key": "cellosaurus_hap1"
+    },
+    "OVCAR8": {
+      "verdict": "vetoed",
+      "basis": "Ovarian adenocarcinoma: not of haematopoietic derivation.",
+      "source_key": "cellosaurus_ovcar8"
+    },
+    "MELJUSO": {
+      "verdict": "vetoed",
+      "basis": "Cutaneous melanoma: not haematopoietic.",
+      "source_key": "cellosaurus_meljuso"
+    },
+    "A375": {
+      "verdict": "vetoed",
+      "basis": "Amelanotic melanoma: not haematopoietic.",
+      "source_key": "cellosaurus_a375"
+    },
+    "HA1E": {
+      "verdict": "vetoed",
+      "basis": "Transformed fetal kidney epithelium: not haematopoietic.",
+      "source_key": "cellosaurus_ha1e"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Extracellular chromatin nets by imaging or extracellular DNA quantification.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "Registered from the vocabulary only; no experimental record opened.",
+    "The veto for four of five lines is a veto by DERIVATION taken from the consensus definition. It is the only route in this bank that the cell-line switch excludes outright, and even that leaves HAP1 unresolved rather than capable."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 1,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 1
+}

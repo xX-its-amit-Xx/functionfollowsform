@@ -1,0 +1,886 @@
+{
+ "n_rows": 19578,
+ "fatal_cut": -0.8547,
+ "n_fatal": 2348,
+ "element_table_vs_repo_helix_column": {
+  "both_helix": 3719,
+  "repo_only": 0,
+  "mine_only": 0
+ },
+ "strata": [
+  {
+   "name": "all missense",
+   "n": 19578,
+   "n_fatal": 2348,
+   "fatal_rate": 0.1199,
+   "n_genes": 47,
+   "top_gene_share": 0.085
+  },
+  {
+   "name": "alt=I (the king's class)",
+   "n": 3659,
+   "n_fatal": 455,
+   "fatal_rate": 0.1244,
+   "n_genes": 44,
+   "top_gene_share": 0.092
+  },
+  {
+   "name": "true beta-branch introduction",
+   "n": 468,
+   "n_fatal": 47,
+   "fatal_rate": 0.1004,
+   "n_genes": 29,
+   "top_gene_share": 0.103
+  },
+  {
+   "name": "branched->branched",
+   "n": 3203,
+   "n_fatal": 409,
+   "fatal_rate": 0.1277,
+   "n_genes": 44,
+   "top_gene_share": 0.092
+  },
+  {
+   "name": "branch introduced + experimental helix",
+   "n": 114,
+   "n_fatal": 22,
+   "fatal_rate": 0.193,
+   "n_genes": 12,
+   "top_gene_share": 0.211
+  },
+  {
+   "name": "branch introduced + experimental helix interior (>=2 from each end)",
+   "n": 78,
+   "n_fatal": 18,
+   "fatal_rate": 0.2308,
+   "n_genes": 11,
+   "top_gene_share": 0.154
+  },
+  {
+   "name": "alt=I + experimental helix interior",
+   "n": 612,
+   "n_fatal": 80,
+   "fatal_rate": 0.1307,
+   "n_genes": 23,
+   "top_gene_share": 0.216
+  },
+  {
+   "name": "branch introduced + dihedral helix basin",
+   "n": 216,
+   "n_fatal": 26,
+   "fatal_rate": 0.1204,
+   "n_genes": 18,
+   "top_gene_share": 0.167
+  }
+ ],
+ "sweep": [
+  {
+   "population": "branch_introduced",
+   "min_element_length": 0,
+   "min_end_distance": 0,
+   "n_fires": 114,
+   "n_fatal_among_fires": 22,
+   "fatal_rate": 0.193,
+   "mcc_as_standalone_over_all_missense": 0.0172,
+   "n_genes": 12
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 0,
+   "min_end_distance": 0,
+   "n_fires": 828,
+   "n_fatal_among_fires": 99,
+   "fatal_rate": 0.1196,
+   "mcc_as_standalone_over_all_missense": -0.0002,
+   "n_genes": 26
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 0,
+   "min_end_distance": 1,
+   "n_fires": 84,
+   "n_fatal_among_fires": 22,
+   "fatal_rate": 0.2619,
+   "mcc_as_standalone_over_all_missense": 0.0287,
+   "n_genes": 11
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 0,
+   "min_end_distance": 1,
+   "n_fires": 726,
+   "n_fatal_among_fires": 87,
+   "fatal_rate": 0.1198,
+   "mcc_as_standalone_over_all_missense": -0.0001,
+   "n_genes": 23
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 0,
+   "min_end_distance": 2,
+   "n_fires": 78,
+   "n_fatal_among_fires": 18,
+   "fatal_rate": 0.2308,
+   "mcc_as_standalone_over_all_missense": 0.0216,
+   "n_genes": 11
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 0,
+   "min_end_distance": 2,
+   "n_fires": 612,
+   "n_fatal_among_fires": 80,
+   "fatal_rate": 0.1307,
+   "mcc_as_standalone_over_all_missense": 0.006,
+   "n_genes": 23
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 0,
+   "min_end_distance": 3,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 0,
+   "min_end_distance": 3,
+   "n_fires": 492,
+   "n_fatal_among_fires": 71,
+   "fatal_rate": 0.1443,
+   "mcc_as_standalone_over_all_missense": 0.012,
+   "n_genes": 19
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 0,
+   "min_end_distance": 4,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 0,
+   "min_end_distance": 4,
+   "n_fires": 390,
+   "n_fatal_among_fires": 61,
+   "fatal_rate": 0.1564,
+   "mcc_as_standalone_over_all_missense": 0.016,
+   "n_genes": 18
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 4,
+   "min_end_distance": 0,
+   "n_fires": 108,
+   "n_fatal_among_fires": 18,
+   "fatal_rate": 0.1667,
+   "mcc_as_standalone_over_all_missense": 0.0107,
+   "n_genes": 12
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 4,
+   "min_end_distance": 0,
+   "n_fires": 792,
+   "n_fatal_among_fires": 90,
+   "fatal_rate": 0.1136,
+   "mcc_as_standalone_over_all_missense": -0.004,
+   "n_genes": 24
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 4,
+   "min_end_distance": 1,
+   "n_fires": 78,
+   "n_fatal_among_fires": 18,
+   "fatal_rate": 0.2308,
+   "mcc_as_standalone_over_all_missense": 0.0216,
+   "n_genes": 11
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 4,
+   "min_end_distance": 1,
+   "n_fires": 708,
+   "n_fatal_among_fires": 83,
+   "fatal_rate": 0.1172,
+   "mcc_as_standalone_over_all_missense": -0.0016,
+   "n_genes": 23
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 4,
+   "min_end_distance": 2,
+   "n_fires": 78,
+   "n_fatal_among_fires": 18,
+   "fatal_rate": 0.2308,
+   "mcc_as_standalone_over_all_missense": 0.0216,
+   "n_genes": 11
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 4,
+   "min_end_distance": 2,
+   "n_fires": 612,
+   "n_fatal_among_fires": 80,
+   "fatal_rate": 0.1307,
+   "mcc_as_standalone_over_all_missense": 0.006,
+   "n_genes": 23
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 4,
+   "min_end_distance": 3,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 4,
+   "min_end_distance": 3,
+   "n_fires": 492,
+   "n_fatal_among_fires": 71,
+   "fatal_rate": 0.1443,
+   "mcc_as_standalone_over_all_missense": 0.012,
+   "n_genes": 19
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 4,
+   "min_end_distance": 4,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 4,
+   "min_end_distance": 4,
+   "n_fires": 390,
+   "n_fatal_among_fires": 61,
+   "fatal_rate": 0.1564,
+   "mcc_as_standalone_over_all_missense": 0.016,
+   "n_genes": 18
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 6,
+   "min_end_distance": 0,
+   "n_fires": 102,
+   "n_fatal_among_fires": 18,
+   "fatal_rate": 0.1765,
+   "mcc_as_standalone_over_all_missense": 0.0126,
+   "n_genes": 11
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 6,
+   "min_end_distance": 0,
+   "n_fires": 762,
+   "n_fatal_among_fires": 89,
+   "fatal_rate": 0.1168,
+   "mcc_as_standalone_over_all_missense": -0.0019,
+   "n_genes": 23
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 6,
+   "min_end_distance": 1,
+   "n_fires": 72,
+   "n_fatal_among_fires": 18,
+   "fatal_rate": 0.25,
+   "mcc_as_standalone_over_all_missense": 0.0243,
+   "n_genes": 10
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 6,
+   "min_end_distance": 1,
+   "n_fires": 690,
+   "n_fatal_among_fires": 83,
+   "fatal_rate": 0.1203,
+   "mcc_as_standalone_over_all_missense": 0.0002,
+   "n_genes": 23
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 6,
+   "min_end_distance": 2,
+   "n_fires": 72,
+   "n_fatal_among_fires": 18,
+   "fatal_rate": 0.25,
+   "mcc_as_standalone_over_all_missense": 0.0243,
+   "n_genes": 10
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 6,
+   "min_end_distance": 2,
+   "n_fires": 600,
+   "n_fatal_among_fires": 80,
+   "fatal_rate": 0.1333,
+   "mcc_as_standalone_over_all_missense": 0.0073,
+   "n_genes": 23
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 6,
+   "min_end_distance": 3,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 6,
+   "min_end_distance": 3,
+   "n_fires": 492,
+   "n_fatal_among_fires": 71,
+   "fatal_rate": 0.1443,
+   "mcc_as_standalone_over_all_missense": 0.012,
+   "n_genes": 19
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 6,
+   "min_end_distance": 4,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 6,
+   "min_end_distance": 4,
+   "n_fires": 390,
+   "n_fatal_among_fires": 61,
+   "fatal_rate": 0.1564,
+   "mcc_as_standalone_over_all_missense": 0.016,
+   "n_genes": 18
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 8,
+   "min_end_distance": 0,
+   "n_fires": 90,
+   "n_fatal_among_fires": 17,
+   "fatal_rate": 0.1889,
+   "mcc_as_standalone_over_all_missense": 0.0144,
+   "n_genes": 9
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 8,
+   "min_end_distance": 0,
+   "n_fires": 720,
+   "n_fatal_among_fires": 88,
+   "fatal_rate": 0.1222,
+   "mcc_as_standalone_over_all_missense": 0.0014,
+   "n_genes": 22
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 8,
+   "min_end_distance": 1,
+   "n_fires": 60,
+   "n_fatal_among_fires": 17,
+   "fatal_rate": 0.2833,
+   "mcc_as_standalone_over_all_missense": 0.0279,
+   "n_genes": 8
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 8,
+   "min_end_distance": 1,
+   "n_fires": 654,
+   "n_fatal_among_fires": 82,
+   "fatal_rate": 0.1254,
+   "mcc_as_standalone_over_all_missense": 0.0031,
+   "n_genes": 22
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 8,
+   "min_end_distance": 2,
+   "n_fires": 60,
+   "n_fatal_among_fires": 17,
+   "fatal_rate": 0.2833,
+   "mcc_as_standalone_over_all_missense": 0.0279,
+   "n_genes": 8
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 8,
+   "min_end_distance": 2,
+   "n_fires": 570,
+   "n_fatal_among_fires": 79,
+   "fatal_rate": 0.1386,
+   "mcc_as_standalone_over_all_missense": 0.0099,
+   "n_genes": 22
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 8,
+   "min_end_distance": 3,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 8,
+   "min_end_distance": 3,
+   "n_fires": 480,
+   "n_fatal_among_fires": 71,
+   "fatal_rate": 0.1479,
+   "mcc_as_standalone_over_all_missense": 0.0137,
+   "n_genes": 19
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 8,
+   "min_end_distance": 4,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 8,
+   "min_end_distance": 4,
+   "n_fires": 390,
+   "n_fatal_among_fires": 61,
+   "fatal_rate": 0.1564,
+   "mcc_as_standalone_over_all_missense": 0.016,
+   "n_genes": 18
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 10,
+   "min_end_distance": 0,
+   "n_fires": 84,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.1548,
+   "mcc_as_standalone_over_all_missense": 0.007,
+   "n_genes": 9
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 10,
+   "min_end_distance": 0,
+   "n_fires": 660,
+   "n_fatal_among_fires": 73,
+   "fatal_rate": 0.1106,
+   "mcc_as_standalone_over_all_missense": -0.0054,
+   "n_genes": 22
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 10,
+   "min_end_distance": 1,
+   "n_fires": 54,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.2407,
+   "mcc_as_standalone_over_all_missense": 0.0196,
+   "n_genes": 8
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 10,
+   "min_end_distance": 1,
+   "n_fires": 606,
+   "n_fatal_among_fires": 73,
+   "fatal_rate": 0.1205,
+   "mcc_as_standalone_over_all_missense": 0.0003,
+   "n_genes": 22
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 10,
+   "min_end_distance": 2,
+   "n_fires": 54,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.2407,
+   "mcc_as_standalone_over_all_missense": 0.0196,
+   "n_genes": 8
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 10,
+   "min_end_distance": 2,
+   "n_fires": 528,
+   "n_fatal_among_fires": 70,
+   "fatal_rate": 0.1326,
+   "mcc_as_standalone_over_all_missense": 0.0065,
+   "n_genes": 22
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 10,
+   "min_end_distance": 3,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 10,
+   "min_end_distance": 3,
+   "n_fires": 450,
+   "n_fatal_among_fires": 66,
+   "fatal_rate": 0.1467,
+   "mcc_as_standalone_over_all_missense": 0.0126,
+   "n_genes": 19
+  },
+  {
+   "population": "branch_introduced",
+   "min_element_length": 10,
+   "min_end_distance": 4,
+   "n_fires": 42,
+   "n_fatal_among_fires": 13,
+   "fatal_rate": 0.3095,
+   "mcc_as_standalone_over_all_missense": 0.0271,
+   "n_genes": 7
+  },
+  {
+   "population": "alt_is_I",
+   "min_element_length": 10,
+   "min_end_distance": 4,
+   "n_fires": 390,
+   "n_fatal_among_fires": 61,
+   "fatal_rate": 0.1564,
+   "mcc_as_standalone_over_all_missense": 0.016,
+   "n_genes": 18
+  }
+ ],
+ "increment": [
+  {
+   "population": "all missense, 47 genes",
+   "n": 19578,
+   "n_fatal": 2348,
+   "n_genes": 47,
+   "models": [
+    {
+     "features": "buried_bulk only",
+     "mcc_grouped5foldCV_same_budget": 0.0539
+    },
+    {
+     "features": "branch_rule only",
+     "mcc_grouped5foldCV_same_budget": -0.0555
+    },
+    {
+     "features": "buried_bulk + branch_rule",
+     "mcc_grouped5foldCV_same_budget": 0.0607
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta",
+     "mcc_grouped5foldCV_same_budget": 0.0336
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta + branch_rule",
+     "mcc_grouped5foldCV_same_budget": 0.036
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta + helix_propensity_delta_gated",
+     "mcc_grouped5foldCV_same_budget": 0.0539
+    },
+    {
+     "features": "branch_rule_relaxed_alt_branched only",
+     "mcc_grouped5foldCV_same_budget": -0.0642
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta + branch_rule_relaxed",
+     "mcc_grouped5foldCV_same_budget": 0.021
+    }
+   ]
+  },
+  {
+   "population": "alt=I rows only",
+   "n": 3659,
+   "n_fatal": 455,
+   "n_genes": 44,
+   "models": [
+    {
+     "features": "buried_bulk only",
+     "mcc_grouped5foldCV_same_budget": -0.0567
+    },
+    {
+     "features": "branch_rule only",
+     "mcc_grouped5foldCV_same_budget": -0.019
+    },
+    {
+     "features": "buried_bulk + branch_rule",
+     "mcc_grouped5foldCV_same_budget": -0.014
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta",
+     "mcc_grouped5foldCV_same_budget": 0.0362
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta + branch_rule",
+     "mcc_grouped5foldCV_same_budget": 0.0588
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta + helix_propensity_delta_gated",
+     "mcc_grouped5foldCV_same_budget": 0.0337
+    },
+    {
+     "features": "branch_rule_relaxed_alt_branched only",
+     "mcc_grouped5foldCV_same_budget": -0.0717
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta + branch_rule_relaxed",
+     "mcc_grouped5foldCV_same_budget": 0.0186
+    }
+   ]
+  },
+  {
+   "population": "true beta-branch introduction only",
+   "n": 468,
+   "n_fatal": 47,
+   "n_genes": 29,
+   "models": [
+    {
+     "features": "buried_bulk only",
+     "mcc_grouped5foldCV_same_budget": 0.0303
+    },
+    {
+     "features": "branch_rule only",
+     "mcc_grouped5foldCV_same_budget": 0.1249
+    },
+    {
+     "features": "buried_bulk + branch_rule",
+     "mcc_grouped5foldCV_same_budget": 0.1249
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta",
+     "mcc_grouped5foldCV_same_budget": -0.1116
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta + branch_rule",
+     "mcc_grouped5foldCV_same_budget": 0.1958
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta + helix_propensity_delta_gated",
+     "mcc_grouped5foldCV_same_budget": 0.1958
+    },
+    {
+     "features": "branch_rule_relaxed_alt_branched only",
+     "mcc_grouped5foldCV_same_budget": 0.1249
+    },
+    {
+     "features": "buried_bulk + rsa + volume_delta + branch_rule_relaxed",
+     "mcc_grouped5foldCV_same_budget": 0.1958
+    }
+   ]
+  }
+ ],
+ "de_facto_heldout_genes": [
+  "ELOF1",
+  "HPRT1",
+  "KRAS",
+  "MCL1",
+  "PSMA6",
+  "RPS20",
+  "SNRPD1",
+  "SOX10"
+ ],
+ "heldout_strata": [
+  {
+   "name": "all missense, 8 non-proto5 genes",
+   "n": 1056,
+   "n_fatal": 103,
+   "fatal_rate": 0.0975,
+   "n_genes": 8,
+   "top_gene_share": 0.365
+  },
+  {
+   "name": "alt=I, 8 non-proto5 genes",
+   "n": 162,
+   "n_fatal": 7,
+   "fatal_rate": 0.0432,
+   "n_genes": 6,
+   "top_gene_share": 0.481
+  },
+  {
+   "name": "branch introduced, 8 non-proto5 genes",
+   "n": 18,
+   "n_fatal": 0,
+   "fatal_rate": 0.0,
+   "n_genes": 2,
+   "top_gene_share": 0.667
+  }
+ ],
+ "confounds": [
+  {
+   "name": "alt=I vs rest",
+   "n_in": 3659,
+   "n_out": 15919,
+   "mean_rsa_in": 0.378,
+   "mean_rsa_out": 0.452,
+   "mean_plddt_in": 72.292,
+   "mean_plddt_out": 68.451,
+   "mean_volume_delta_in": 35.714,
+   "mean_volume_delta_out": 41.051,
+   "editors_in": {
+    "be3": 3050,
+    "be4": 609
+   },
+   "cell_lines_in": {
+    "A375": 1219,
+    "HA1E": 610,
+    "HAP1": 610,
+    "MELJUSO": 610,
+    "OVCAR8": 610
+   },
+   "top3_genes_in": [
+    [
+     "NF1",
+     336
+    ],
+    [
+     "MED12",
+     306
+    ],
+    [
+     "ERBB2",
+     198
+    ]
+   ],
+   "mean_n_guides_in": 1.248,
+   "mean_n_guides_out": 1.225
+  },
+  {
+   "name": "branch introduced vs rest",
+   "n_in": 468,
+   "n_out": 19110,
+   "mean_rsa_in": 0.403,
+   "mean_rsa_out": 0.44,
+   "mean_plddt_in": 72.768,
+   "mean_plddt_out": 69.05,
+   "mean_volume_delta_in": 4.408,
+   "mean_volume_delta_out": 40.927,
+   "editors_in": {
+    "be3": 390,
+    "be4": 78
+   },
+   "cell_lines_in": {
+    "A375": 156,
+    "HA1E": 78,
+    "HAP1": 78,
+    "MELJUSO": 78,
+    "OVCAR8": 78
+   },
+   "top3_genes_in": [
+    [
+     "FOXA2",
+     48
+    ],
+    [
+     "MED12",
+     42
+    ],
+    [
+     "NF1",
+     42
+    ]
+   ],
+   "mean_n_guides_in": 1.244,
+   "mean_n_guides_out": 1.229
+  },
+  {
+   "name": "fired rule vs rest",
+   "n_in": 78,
+   "n_out": 19500,
+   "mean_rsa_in": 0.199,
+   "mean_rsa_out": 0.44,
+   "mean_plddt_in": 95.342,
+   "mean_plddt_out": 69.04,
+   "mean_volume_delta_in": 5.623,
+   "mean_volume_delta_out": 40.192,
+   "editors_in": {
+    "be3": 65,
+    "be4": 13
+   },
+   "cell_lines_in": {
+    "A375": 26,
+    "HA1E": 13,
+    "HAP1": 13,
+    "MELJUSO": 13,
+    "OVCAR8": 13
+   },
+   "top3_genes_in": [
+    [
+     "KPNB1",
+     12
+    ],
+    [
+     "NF1",
+     12
+    ],
+    [
+     "BAX",
+     6
+    ]
+   ],
+   "mean_n_guides_in": 1.0,
+   "mean_n_guides_out": 1.23
+  }
+ ],
+ "scale_disagreement": [
+  {
+   "substitution": "T>I",
+   "ddG_helix_ONeil_DeGrado": -0.12,
+   "ddG_helix_Koehl_Levitt": -0.65,
+   "ddG_sheet_Kim_Berg": -0.08,
+   "ddG_sheet_Koehl_Levitt": -0.07,
+   "signs_agree_helix": true
+  },
+  {
+   "substitution": "V>I",
+   "ddG_helix_ONeil_DeGrado": -0.09,
+   "ddG_helix_Koehl_Levitt": -0.2,
+   "ddG_sheet_Kim_Berg": -0.03,
+   "ddG_sheet_Koehl_Levitt": -0.07,
+   "signs_agree_helix": true
+  },
+  {
+   "substitution": "M>I",
+   "ddG_helix_ONeil_DeGrado": 0.27,
+   "ddG_helix_Koehl_Levitt": -0.17,
+   "ddG_sheet_Kim_Berg": -0.1,
+   "ddG_sheet_Koehl_Levitt": -0.06,
+   "signs_agree_helix": false
+  },
+  {
+   "substitution": "A>I",
+   "ddG_helix_ONeil_DeGrado": 0.54,
+   "ddG_helix_Koehl_Levitt": -0.22,
+   "ddG_sheet_Kim_Berg": -0.21,
+   "ddG_sheet_Koehl_Levitt": -0.65,
+   "signs_agree_helix": false
+  }
+ ]
+}

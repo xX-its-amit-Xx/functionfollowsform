@@ -1,10 +1,13 @@
 # Backlog — newest decisions at the top. The loop takes the top unblocked item.
 
-- [ ] **TEST WHETHER TASK 1 IS A CALIBRATION PROBLEM, NOT A PREDICTION PROBLEM** (D-055, from a
-      collaborator's diagnosis): take a ranking that scores Spearman around +0.3 and sweep the fatal
-      cut. If MCC rises towards the ceiling at the right cut, then the binary task never needed a
-      better predictor - it needed the threshold. Cheap, and it would change what all five tracks are
-      optimising. Do this before building another predictor.
+- [ ] **RE-RUN THE CALIBRATION SWEEP ON A STRONG RANKING** (D-056 did it on a weak one): calibration
+      doubled mean MCC from +0.035 to +0.069 and 71% of the gain transferred between genes - but my
+      score ranks at Spearman +0.060, not the +0.300 the claim was about, so the question is still
+      open. Use the collaborator's v4 rule or their neighbour estimator as the ranking and sweep
+      again. analysis/calibration_test.py takes a score function; swap it.
+- [ ] **Make calibration PURCHASABLE** (D-056): an item that returns the fatal base rate for the
+      protein in front of the agent, or a few labelled anchors spanning the cut. Cheap, not the answer
+      key, and it removes a failure mode we have now measured.
 - [ ] **Give proto5 a MEASURE LIST** (D-055): a collaborator's agent had 15 of 16 experiment attempts
       refused as never-measured and gave up. Say up front what is purchasable for the protein in
       front of the agent instead of letting it discover the menu by refusal. Track 5.

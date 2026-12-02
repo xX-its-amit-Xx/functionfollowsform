@@ -1,0 +1,44 @@
+{
+ "n_positions_total_per_source": {
+  "A": 31272,
+  "B": 31272
+ },
+ "source_A": {
+  "n_positions": 31272,
+  "n_positions_with_any_sequence": 31182,
+  "median_n_seqs": 155.0,
+  "median_n_eff": 6.673,
+  "mean_n_eff": 19.011,
+  "median_detection_floor": 0.36169,
+  "frac_depth_ok": 0.2617,
+  "median_n_clades": 20.0,
+  "measured_positions": {
+   "n": 3545,
+   "median_n_eff": 6.692,
+   "median_detection_floor": 0.36087,
+   "frac_depth_ok": 0.2104,
+   "median_n_clades": 20.0
+  }
+ },
+ "source_B": {
+  "n_positions": 31272,
+  "n_positions_with_any_sequence": 13603,
+  "median_n_seqs": 0.0,
+  "median_n_eff": 0.0,
+  "mean_n_eff": 32.851,
+  "median_detection_floor": 1.0,
+  "frac_depth_ok": 0.2461,
+  "median_n_clades": 0.0,
+  "measured_positions": {
+   "n": 3545,
+   "median_n_eff": 0.0,
+   "median_detection_floor": 1.0,
+   "frac_depth_ok": 0.2471,
+   "median_n_clades": 0.0
+  }
+ },
+ "neff_min_threshold": 28.433,
+ "resolution_wanted": 0.1,
+ "alpha": 0.05,
+ "gap_frac_max": 0.5
+}

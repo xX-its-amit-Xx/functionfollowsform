@@ -504,3 +504,1555 @@ SOURCES = {
                      "NOT implemented.",
     },
 }
+
+# --------------------------------------------------------------------------------------
+# The five cell lines, and what a PRIMARY RECORD actually says about each. This is the
+# cell-line switch every route carries. Queen 2 owns the full version (normalised against our
+# own screen); this is the citation half only, and it is deliberately thin where the records
+# are thin. A record with no field for p53 is SILENT on p53, which is not evidence that p53
+# works. Four of the five rows below are such silences or inferences, and the fifth is a
+# mutation whose functional consequence we have NOT measured.
+# --------------------------------------------------------------------------------------
+
+CELL_LINES = {
+    "HAP1": {
+        "cellosaurus": "CVCL_Y019",
+        "origin": "near-haploid derivative of KBM-7, chronic myelogenous leukaemia (BCR-ABL1 "
+                  "positive), bone marrow",
+        "tp53_record": "TP53 p.Ser215Gly (c.643A>G), hemizygous, inherited from KBM-7",
+        "tp53_source": "cellosaurus_hap1",
+        "tp53_functional": "UNKNOWN. Ser215 sits in the DNA-binding core, but the presence of a "
+                           "missense allele is not a measurement of lost function, and nothing in "
+                           "our data measures p53 activity in HAP1.",
+        "p53_routes_verdict": "uncertain",
+    },
+    "OVCAR8": {
+        "cellosaurus": "CVCL_1629",
+        "origin": "high-grade ovarian serous adenocarcinoma",
+        "tp53_record": "TP53 c.376-1G>A (p.Tyr126_Lys132del), HOMOZYGOUS, splice acceptor mutation",
+        "tp53_source": "cellosaurus_ovcar8",
+        "tp53_functional": "A homozygous splice-acceptor mutation deleting seven residues of the "
+                           "DNA-binding domain is the strongest p53 evidence we have for any line, "
+                           "but it is still a genotype, not an assay of p53 output.",
+        "p53_routes_verdict": "probably_vetoed",
+    },
+    "A375": {
+        "cellosaurus": "CVCL_0132",
+        "origin": "amelanotic melanoma, leg skin; BRAF p.Val600Glu homozygous; CDKN2A nonsense "
+                  "homozygous; TERT promoter C250T",
+        "tp53_record": "NOT STATED. The Cellosaurus record lists no TP53 variation and no p53 "
+                       "status.",
+        "tp53_source": "cellosaurus_a375",
+        "tp53_functional": "UNKNOWN from the records read here. Widely described in the field as "
+                           "TP53 wild type; this unit did not open a record that states it, so the "
+                           "claim is NOT made.",
+        "p53_routes_verdict": "unknown",
+    },
+    "MELJUSO": {
+        "cellosaurus": "CVCL_1403",
+        "origin": "cutaneous melanoma, skin",
+        "tp53_record": "NOT STATED. No TP53 field on the record.",
+        "tp53_source": "cellosaurus_meljuso",
+        "tp53_functional": "UNKNOWN from the records read here.",
+        "p53_routes_verdict": "unknown",
+    },
+    "HA1E": {
+        "cellosaurus": "CVCL_VU89",
+        "origin": "transformed human fetal kidney epithelium; parent HA1 (CVCL_C9AK); integrated "
+                  "by transfection: human TERT and SV40 LARGE T ANTIGEN (UniProt P03070), plus "
+                  "hph and neo resistance markers",
+        "tp53_record": "NOT STATED as such. The record states SV40 large T antigen is integrated "
+                       "and says nothing about p53.",
+        "tp53_source": "cellosaurus_ha1e",
+        "tp53_functional": "INFERRED, NOT MEASURED: SV40 large T antigen binds p53 (lane1979) and "
+                           "inhibits wild-type p53 transactivation (mietz1992). Both of those "
+                           "records are tagged NOT-OPENED in this unit, so the inference is a "
+                           "two-step chain in which neither step was read. Treat as a hypothesis.",
+        "p53_routes_verdict": "probably_vetoed_by_inference",
+    },
+}
+
+# A correction this unit owes the track. aiscientist/track3-network/KING-PLAN.md, Q2 item 2,
+# gives HA1E the accession CVCL_WS52. CVCL_WS52 is a MOUSE embryonic stem line, R1-Oct4-EGFP
+# (read FULL, 2026-12-02). HA1E is CVCL_VU89. Any Q2 work keyed to CVCL_WS52 is keyed to the
+# wrong organism.
+KNOWN_CORRECTIONS = [
+    {
+        "where": "aiscientist/track3-network/KING-PLAN.md, Q2 'What to curate' item 2",
+        "claim": "HA1E CVCL_WS52",
+        "finding": "CVCL_WS52 is the mouse embryonic stem cell line R1-Oct4-EGFP. HA1E is "
+                   "CVCL_VU89.",
+        "how_found": "Cellosaurus pages for both accessions read 2026-12-02 (FULL).",
+    },
+    {
+        "where": "PROTO5-SPEC.md section 2 'The evidence menu'",
+        "claim": "an `edit_efficiency` item is on the menu",
+        "finding": "The string 'efficien' does not occur in "
+                   "starter/sandboxes/ffff-proto5/public.py. The implemented menu has 13 items "
+                   "and edit_efficiency is not one of them.",
+        "how_found": "grep over public.py, 2026-12-02.",
+    },
+]
+
+# The box's menu, verbatim keys from public.py. Used to decide `purchasable_in_box` mechanically
+# rather than by opinion.
+BOX_MENU = [
+    "be_screen", "be_screen:A375", "be_screen:HA1E", "be_screen:HAP1", "be_screen:MELJUSO",
+    "be_screen:OVCAR8", "be_guide", "assay:abundance", "assay:activity",
+    "assay:binding:BARD1", "dms_region:abundance", "dms_region:activity",
+    "dms_region:binding:BARD1",
+]
+
+# Our own 47-gene panel, from C:\Temp\ffff\curated\per_gene_summary.csv (gene column, read FULL
+# by script, 47 rows). Kept here so the node-coverage count is reproducible without that file.
+PANEL_47 = [
+    "ARNT", "BAK1", "BAX", "BCL2L1", "BCL2L2", "BRCA1", "BRCA2", "CD33", "CD81", "CUL3",
+    "EEF2", "ELOF1", "ERBB2", "FAS", "FBXO42", "FOXA2", "HNRNPU", "HPRT1", "HRAS", "ICAM1",
+    "KPNB1", "KRAS", "MCL1", "MED12", "NF1", "NF2", "NFE2L2", "NRAS", "NUDT5", "PAX8",
+    "PELP1", "PEX10", "PEX6", "PIK3CA", "PMAIP1", "POLR1C", "PSMA6", "RNH1", "RPS20",
+    "SF3B1", "SLC25A28", "SNRPD1", "SOX10", "STEAP3", "TFRC", "TNFSF10", "YAP1",
+]
+
+SOURCES["deveraux1998"] = {
+    "citation": "Deveraux QL, Roy N, Stennicke HR, et al. IAPs block apoptotic events induced by "
+                "caspase-8 and cytochrome c by direct inhibition of distinct caspases. "
+                "EMBO J. 1998;17:2215-2223.",
+    "pmid": "9545235", "doi": "10.1093/emboj/17.8.2215", "type": "primary_research",
+    "read_method": "ABSTRACT",
+    "read_note": "PubMed abstract. States that IAPs 'did not prevent caspase-8-induced proteolytic "
+                 "activation of pro-caspase-3', i.e. the record asserts caspase-8 activates "
+                 "pro-caspase-3. Cytosolic extracts.",
+}
+SOURCES["kingplan_f3"] = {
+    "citation": "aiscientist/track3-network/KING-PLAN.md, fact F3: unweighted mean guide-level LFC "
+                "over rows with category != 'No Mutation', BE3 screens only, from "
+                "C:\\Temp\\ffff\\curated\\guide_lfc.csv.",
+    "type": "project_measurement",
+    "read_method": "PART",
+    "read_note": "Our own computation, read FULL as a table. MEASURE: a per-gene mean that POOLS "
+                 "silent, missense, stop-gain, intron, splice and UTR guides, so it is a "
+                 "gene-level depletion summary and not a mechanism; per-line screen sensitivity "
+                 "is not normalised (EEF2 runs -0.331 in HAP1 to -0.078 in A375). Quoted here "
+                 "only as a measured per-line contrast awaiting Queen 2's normalisation.",
+}
+SOURCES["none_opened"] = {
+    "citation": "NO SOURCE. This arrow is in the bank because the route is incomplete without it, "
+                "and no primary record for it was opened in this unit.",
+    "type": "absent",
+    "read_method": "NOT-OPENED",
+    "read_note": "An unsourced arrow. Counted in ROUTES.md as such. Do not quote it as curated.",
+}
+
+ALL_LINES = ["HAP1", "OVCAR8", "MELJUSO", "A375", "HA1E"]
+
+
+def step(sid, frm, to, rel, src, obs, lines=None, menu=None, note=None):
+    """One arrow. `src` is a key of SOURCES; read method is inherited from the source so a
+    citation can never appear without how it was read."""
+    s = SOURCES[src]
+    return {
+        "step_id": sid,
+        "from_molecule": frm,
+        "to_molecule": to,
+        "relation": rel,
+        "source": s["citation"],
+        "source_key": src,
+        "source_type": s["type"],
+        "source_pmid": s.get("pmid"),
+        "source_doi": s.get("doi"),
+        "source_url": s.get("url"),
+        "read_method": s["read_method"],
+        "read_note": s["read_note"],
+        "cell_lines_capable": lines if lines is not None else "see route.cell_line_switch",
+        "distinguishing_observable": obs,
+        "purchasable_in_box": menu is not None,
+        "box_menu_item": menu,
+        "note": note,
+    }
+
+
+ROUTES = []
+
+ROUTES.append({
+    "route_id": "R01",
+    "route_name": "Intrinsic apoptosis",
+    "nccd2018_term": "Intrinsic apoptosis",
+    "nccd2018_definition_verbatim":
+        "Intrinsic apoptosis. Type of RCD initiated by perturbations of the extracellular or "
+        "intracellular microenvironment, demarcated by MOMP, and precipitated by executioner "
+        "caspases, mainly CASP3.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "A damaged protein raises an internal stress; BH3-only proteins activate BAX and BAK; the "
+        "two of them punch holes through the outer membrane of the mitochondrion; cytochrome c "
+        "falls out into the cytosol, where it is a signal rather than an electron carrier; it "
+        "binds APAF1, which assembles the apoptosome and activates caspase-9; caspase-9 cuts "
+        "caspase-3; caspase-3 cuts hundreds of substrates, among them the inhibitor that holds a "
+        "DNase shut, and the cell dismantles itself.",
+    "steps": [
+        step("R01.S1", "intracellular stress (misfolding, DNA damage, ER stress, ROS)",
+             "BAX / BAK1 (BAK)", "activates via BH3-only proteins such as tBID", "wei2001",
+             "none at this step: stress itself is not observable in a barcode count",
+             note="The record is mouse cells lacking Bax and Bak, which are COMPLETELY resistant "
+                  "to tBID-induced death. That is a gateway claim, i.e. necessity, not a claim "
+                  "about any particular protein's damage."),
+        step("R01.S2", "BAX / BAK1 monomers", "homo-oligomeric pore in the outer mitochondrial "
+             "membrane (MOMP)", "oligomerises into a pore", "nccd2018",
+             "mitochondrial outer-membrane permeabilisation, by cytochrome c "
+             "immunofluorescence or by a mitochondrial-release reporter",
+             note="Taken from the NCCD consensus definition, which names MOMP as the critical "
+                  "step; the structural pore claim is consensus, not a single experiment."),
+        step("R01.S3", "MOMP", "cytochrome c in the cytosol", "releases", "yang1997",
+             "cytosolic cytochrome c, by fractionation or imaging"),
+        step("R01.S4", "cytochrome c", "APAF1", "binds", "zou1997",
+             "co-immunoprecipitation of cytochrome c with APAF1"),
+        step("R01.S5", "APAF1 + cytochrome c + dATP", "CASP9 (caspase-9), activated",
+             "assembles the apoptosome and activates", "li1997",
+             "caspase-9 activity (LEHD cleavage) in single cells"),
+        step("R01.S6", "caspase-9", "CASP3 (caspase-3), activated", "cleaves and activates",
+             "slee1999",
+             "caspase-3/7 activity (DEVD cleavage), the standard single-cell apoptosis readout"),
+        step("R01.S7", "caspase-3", "ICAD cleaved, releasing CAD/DFF40 nuclease",
+             "cleaves the inhibitor, freeing the nuclease", "enari1998",
+             "internucleosomal DNA fragmentation (TUNEL, DNA ladder)"),
+        step("R01.S8", "BCL2L1 (BCL-xL) / MCL1 / BCL2L2 (BCL-w)",
+             "activator BH3-only proteins sequestered", "sequesters, holding BAX/BAK shut",
+             "certo2006",
+             "BH3 profiling: the pattern of mitochondrial sensitivity to a panel of BH3 peptides, "
+             "which reports which brake the cell depends on",
+             note="This is the step that makes the route cell-line-specific. 'Primed for death' "
+                  "is an experimentally defined state, not a figure of speech."),
+    ],
+    "cell_line_switch": {
+        "HAP1": {"verdict": "capable", "basis": "Has mitochondria and both pore formers are "
+                 "present in the panel's measurement space. Our own screen shows BCL2L1 damage "
+                 "depletes HAP1 at mean LFC -0.260, consistent with dependence on the BCL-xL "
+                 "brake, i.e. with priming.", "source_key": "kingplan_f3"},
+        "OVCAR8": {"verdict": "capable", "basis": "BCL2L1 damage depletes OVCAR8 at mean LFC "
+                   "-0.302, the largest of the five.", "source_key": "kingplan_f3"},
+        "MELJUSO": {"verdict": "capable", "basis": "BCL2L1 damage depletes MELJUSO at -0.104, "
+                    "weaker.", "source_key": "kingplan_f3"},
+        "A375": {"verdict": "capable_but_unprimed_hypothesis", "basis": "BCL2L1 damage gives "
+                 "+0.013 in A375, i.e. no measurable dependence on the BCL-xL brake. The "
+                 "HYPOTHESIS is that A375 is not primed, so routes that kill by releasing BAX and "
+                 "BAK should be weaker there. Not established: A375 is the only line with a BE4 "
+                 "screen, and the quoted figure is its BE3 column for that reason.",
+                 "source_key": "kingplan_f3"},
+        "HA1E": {"verdict": "capable", "basis": "BCL2L1 damage gives -0.108.",
+                 "source_key": "kingplan_f3"},
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Caspase-3/7 activity or cytosolic cytochrome c in SINGLE cells, paired with a live/dead "
+        "marker and time-lapse imaging so that the fraction dying is separated from the rate of "
+        "division (the instrument class of forcina2017). A population endpoint cannot do it.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box":
+        "be_screen:<CELL LINE> on BCL2L1, MCL1, BCL2L2, BAX and BAK1 changes buys the per-line "
+        "brake-dependence contrast, which tests whether a line COULD run the route. It never "
+        "reports whether a given change DID run it.",
+    "panel_nodes": ["BAX", "BAK1", "BCL2L1", "BCL2L2", "MCL1", "PMAIP1"],
+    "cannot_say": [
+        "Nothing in this route is observable in a barcode count. Every step's observable is a "
+        "single-cell or biochemical measurement the box does not sell.",
+        "The route's own executioners are NOT in our 47-gene panel: APAF1, CASP9, CASP3, CASP8 "
+        "and BID are all absent (0 of 47). What the panel measures is the REGULATORS (the BCL2 "
+        "family) and not the machine they regulate.",
+        "wei2001, yang1997, enari1998 and oda2000 are mouse or non-human-line systems in whole or "
+        "part. No step of this route was verified in HAP1, MELJUSO, OVCAR8, HA1E or A375.",
+        "The per-line BCL2L1 contrast quoted above pools silent, missense, stop-gain, intron, "
+        "splice and UTR guides and is not normalised for per-line screen sensitivity. Until "
+        "Queen 2 normalises it, the contrast could be screen depth.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R02",
+    "route_name": "Extrinsic apoptosis",
+    "nccd2018_term": "Extrinsic apoptosis",
+    "nccd2018_definition_verbatim":
+        "Extrinsic apoptosis. Specific variant of RCD initiated by perturbations of the "
+        "extracellular microenvironment detected by plasma membrane receptors, propagated by "
+        "CASP8 and precipitated by executioner caspases, mainly CASP3.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "A death ligand outside the cell (TRAIL, the product of TNFSF10, or FASLG) clamps three "
+        "receptor molecules together; the receptors' intracellular death domains then have a "
+        "shape that FADD's own death domain can bind; FADD brings caspase-8; caspase-8 either "
+        "cuts caspase-3 directly or cuts BID, and truncated BID goes to the mitochondrion and "
+        "turns on the intrinsic route (R01) as an amplifier.",
+    "steps": [
+        step("R02.S1", "TNFSF10 (TRAIL protein)", "apoptosis in transformed cells",
+             "induces at picomolar concentration", "wiley1995",
+             "none at this step",
+             note="wiley1995 identifies the ligand and its potency. It does NOT name the "
+                  "receptor: that is the next arrow, and it is unsourced in this bank."),
+        step("R02.S1b", "TRAIL", "TNFRSF10A / TNFRSF10B (TRAIL-R1 / TRAIL-R2, also DR4 / DR5)",
+             "binds", "none_opened",
+             "receptor-level binding or receptor knockout rescue",
+             note="UNSOURCED ARROW. The receptor identity is textbook but no primary record for "
+                  "it was opened in this unit. Fix before the bank is used for a claim."),
+        step("R02.S2", "aggregated FAS (APO-1/CD95)", "FADD (MORT1)",
+             "binds death domain to death domain", "chinnaiyan1995",
+             "FADD recruitment to the receptor, by co-immunoprecipitation",
+             note="The lpr-analogous point mutation abolishing binding is the control that makes "
+                  "this a death-domain interaction and not a coincidence of association."),
+        step("R02.S3", "aggregated FAS + FADD + CAP3/CAP4",
+             "death-inducing signalling complex (DISC)", "assembles only on the oligomerised "
+             "receptor", "kischkel1995",
+             "DISC immunoprecipitation after receptor crosslinking",
+             note="The decisive detail: CAP1-4 associate with AGGREGATED and not monomeric "
+                  "APO-1, and not at all in an anti-APO-1-resistant line. Receptor clustering, "
+                  "not receptor presence, is the switch."),
+        step("R02.S4", "DISC", "CASP8 (caspase-8 / MACH / FLICE), activated",
+             "recruits and activates", "boldin1996",
+             "caspase-8 activity or cleavage of procaspase-8"),
+        step("R02.S5", "caspase-8", "pro-caspase-3 processed", "cleaves and activates directly",
+             "deveraux1998",
+             "caspase-3/7 activity (DEVD cleavage)"),
+        step("R02.S6", "caspase-8", "truncated BID (tBID) at the mitochondrion",
+             "cleaves BID, which then translocates and releases cytochrome c", "li1998",
+             "cytosolic cytochrome c appearing AFTER caspase-8 activity, and BCL-xL rescue",
+             note="This arrow is the junction between R02 and R01, and it is why a route label of "
+                  "'apoptosis' alone is not a mechanism: the same end state is reached from two "
+                  "different beginnings."),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "unknown", "basis": "Capability needs death-receptor and caspase-8 "
+             "expression in this line, which no record read in this unit reports. FAS and TNFSF10 "
+             "ARE in our panel, but membership of a gene list is not expression of a functional "
+             "receptor pathway.", "source_key": "none_opened"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Caspase-8 activity, or rescue by a caspase-8 inhibitor or FADD loss, measured per cell "
+        "with a live/dead marker.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box":
+        "be_screen:<CELL LINE> on FAS and TNFSF10 changes. Note what our own screen already says, "
+        "and that it points the WRONG WAY for this route: damaging FAS depletes cells (mean LFC "
+        "-0.152 to -0.258 across the five lines) and damaging TNFSF10 depletes them more (-0.251 "
+        "to -0.339), whereas losing a death receptor or a death ligand should, if anything, "
+        "PROTECT a cell in a proliferation screen. So those depletions are evidence of something "
+        "other than death-receptor signalling (a second role for the gene, a bystander edit, or "
+        "guide toxicity), and they are a warning against reading a gene's depletion as its "
+        "pathway running.",
+    "panel_nodes": ["FAS", "TNFSF10"],
+    "cannot_say": [
+        "One arrow (R02.S1b, TRAIL to its receptor) has NO source. The route is not fully curated.",
+        "No record read here reports death-receptor or caspase-8 expression in any of our five "
+        "lines, so the switch is 'unknown' five times over, not 'capable'.",
+        "The extrinsic route needs a LIGAND from outside. A pooled screen of edited cells in "
+        "culture supplies no exogenous TRAIL or FASLG, so unless the cells make their own, this "
+        "route has no trigger in our instrument at all. Nothing in our data tests that.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R03",
+    "route_name": "p53-dependent apoptosis, and the p53-dependent arrest that is not death",
+    "nccd2018_term": "(not a separate NCCD modality; p53 is an initiator of intrinsic apoptosis "
+                     "and of arrest)",
+    "nccd2018_definition_verbatim": None,
+    "is_death": "both",
+    "definition_only": False,
+    "summary":
+        "Damage-sensing kinases phosphorylate p53, which stops p53 being destroyed and lets it "
+        "act as a transcription factor. p53 then has two exits. One raises PUMA and NOXA, two "
+        "small BH3-only proteins that occupy the groove on BCL-xL and MCL1 where those brakes "
+        "hold the activators, so BAX and BAK come free and the cell takes route R01. The other "
+        "raises p21, which blocks the cyclin-dependent kinases and the cell simply STOPS. The two "
+        "exits are indistinguishable in a barcode count: both lose barcode share.",
+    "steps": [
+        step("R03.S1", "ionizing radiation / DNA damage", "ATM kinase, then p53 phosphorylated on "
+             "serine-15", "activates, then phosphorylates", "canman1998",
+             "phospho-Ser15 p53 by immunoblot or immunofluorescence"),
+        step("R03.S2", "p53", "PUMA (BBC3)", "transcriptionally induces", "nakano2001",
+             "PUMA messenger RNA or protein induction"),
+        step("R03.S3", "p53", "NOXA (PMAIP1)", "transcriptionally induces", "oda2000",
+             "NOXA induction, p53-dependent after X-rays"),
+        step("R03.S4", "PUMA / NOXA", "BCL2L1, MCL1 and other antiapoptotic BCL2 members occupied",
+             "binds through its BH3 helix, freeing BAX and BAK", "certo2006",
+             "BH3 profiling, which reads exactly this occupancy as a sensitivity pattern",
+             note="nakano2001 and oda2000 each report binding to antiapoptotic BCL2 members and "
+                  "mitochondrial localisation; certo2006 is what turns that into a per-cell-line "
+                  "dependency measurement. Note these are not independent witnesses of the "
+                  "SAME fact: they are three records of one mechanism, built the same way."),
+        step("R03.S5", "p53", "CDKN1A (p21/WAF1)", "transcriptionally induces through a "
+             "p53-binding site 2.4 kb upstream", "eldeiry1993",
+             "p21 induction plus a DNA-content cell-cycle profile showing G1 arrest",
+             note="THIS ARROW IS THE LOOK-ALIKE INSIDE THE ROUTE. el-Deiry's own result is that "
+                  "introducing WAF1 SUPPRESSES GROWTH of tumour cells in culture. Growth "
+                  "suppression and death are the same barcode loss."),
+    ],
+    "cell_line_switch": {
+        "HAP1": {"verdict": "uncertain", "basis": "TP53 p.Ser215Gly, hemizygous, from parent "
+                 "KBM-7. A missense allele in the DNA-binding core is a reason to doubt p53 "
+                 "output, not a measurement of it.", "source_key": "cellosaurus_hap1"},
+        "OVCAR8": {"verdict": "probably_vetoed", "basis": "TP53 c.376-1G>A, HOMOZYGOUS splice "
+                   "acceptor mutation deleting p.Tyr126_Lys132. The strongest p53 evidence we "
+                   "have for any line.", "source_key": "cellosaurus_ovcar8"},
+        "MELJUSO": {"verdict": "unknown", "basis": "The Cellosaurus record has NO TP53 field. "
+                    "Silence is not evidence of an intact gene.",
+                    "source_key": "cellosaurus_meljuso"},
+        "A375": {"verdict": "unknown", "basis": "The Cellosaurus record lists BRAF, CDKN2A and "
+                 "TERT variations and NO TP53 variation. A record that lists other genes' "
+                 "variants and not this one is weak evidence of absence, and this unit did not "
+                 "open a record that states A375's p53 status.",
+                 "source_key": "cellosaurus_a375"},
+        "HA1E": {"verdict": "probably_vetoed_by_inference", "basis": "SV40 large T antigen is an "
+                 "integrated gene in HA1E (Cellosaurus, FULL). Large T binds p53 (lane1979) and "
+                 "inhibits its transactivation (mietz1992) - but BOTH of those records are "
+                 "NOT-OPENED here, so this veto is an inference over two unread papers.",
+                 "source_key": "cellosaurus_ha1e"},
+    },
+    "distinguishing_observable_from_lookalikes":
+        "A DNA-content cell-cycle profile (or a cycle reporter) taken at the same time as a "
+        "live/dead marker. Arrest shows an accumulation at one phase with cells still alive; "
+        "apoptosis shows caspase-3/7 activity and sub-G1 DNA. Without the cycle readout, the p53 "
+        "arrest exit and the p53 death exit are the same number.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box":
+        "be_screen:<CELL LINE> comparing OVCAR8 (homozygous TP53 splice mutant) against lines with "
+        "no reported TP53 lesion is the only p53 test the box affords, and it is confounded by "
+        "everything else that differs between those lines.",
+    "panel_nodes": ["PMAIP1"],
+    "cannot_say": [
+        "TP53 itself is NOT in the 47-gene panel, and neither is CDKN1A, BBC3, ATM or CHEK2. The "
+        "only node of this route our instrument measures is PMAIP1 (NOXA): 1 of 47.",
+        "STEAP3 is in the panel and the track's KING-PLAN describes it as 'a p53-induced gene'. "
+        "NO record read in this unit states that. ohgami2005 characterises Steap3 as an endosomal "
+        "ferrireductase and says nothing about p53. Treat STEAP3's p53 link as UNSOURCED until "
+        "somebody opens a record for it.",
+        "Three of the five lines have NO p53 statement in the record read. Two of those three "
+        "silences come from a record that does carry a variations field and used it for other "
+        "genes, which is suggestive and still not a statement.",
+        "Whether the arrest exit or the death exit is taken is decided downstream of everything "
+        "measured here, and the barcode count cannot see which.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R04",
+    "route_name": "Mitotic catastrophe, and the mitotic death it sometimes becomes",
+    "nccd2018_term": "Mitotic catastrophe / Mitotic death",
+    "nccd2018_definition_verbatim":
+        "Mitotic catastrophe. Oncosuppressive mechanism for the control of mitosis-incompetent "
+        "cells by RCD or cellular senescence. Per se, mitotic catastrophe does not constitute a "
+        "form or RCD. [verbatim, including the typographical error 'or RCD' for 'of RCD'] "
+        "Mitotic death. Specific variant of RCD (most often, intrinsic apoptosis) driven by "
+        "mitotic catastrophe.",
+    "is_death": "both",
+    "definition_only": False,
+    "summary":
+        "A cell that enters mitosis with unrepaired damage, or with a spindle checkpoint that no "
+        "longer holds, divides its chromosomes wrongly. The consensus is explicit that what "
+        "follows is EITHER regulated death (usually route R01) OR senescence (look-alike L01) - "
+        "the catastrophe itself is not a death mode. In otherwise diploid human cells the "
+        "immediate consequence of missegregation is a p53- and p21-dependent cell-cycle DELAY.",
+    "steps": [
+        step("R04.S1", "unrepaired DNA damage or a defective spindle assembly checkpoint",
+             "chromosome missegregation", "permits", "nccd2018",
+             "micronuclei and lagging chromosomes by imaging"),
+        step("R04.S2", "chromosome missegregation", "nuclear p53 and p21 accumulation, cell-cycle "
+             "delay", "triggers", "thompson2010",
+             "nuclear p53/p21 with a cycle profile; deleting TP53 permits aneuploid cells to "
+             "accumulate instead",
+             note="This is an ARREST result, not a death result, and the authors' own framing is "
+                  "that p53 LIMITS PROLIFERATION of aneuploid cells. In a pooled screen that is "
+                  "indistinguishable from killing them."),
+        step("R04.S3", "mitosis-incompetent cell", "regulated cell death (usually intrinsic "
+             "apoptosis) OR cellular senescence", "resolves into one or the other", "nccd2018",
+             "the two outcomes need DIFFERENT observables: caspase activity for the first, "
+             "senescence-associated beta-galactosidase for the second"),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "depends_on_p53_status_see_R03",
+             "basis": "The arrest arm is p53-dependent (thompson2010). The death arm routes "
+                      "through R01. So this route's switch is R03's switch, with the same three "
+                      "unknowns.", "source_key": "thompson2010"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Micronuclei or multinucleation by imaging, plus a cycle profile, plus a live/dead marker. "
+        "Three observables, because the route has three possible endings (death, senescence, "
+        "surviving aneuploid growth).",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None. No spindle-checkpoint or mitotic gene is in the panel.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "0 of 47 panel genes are spindle-assembly-checkpoint or mitotic machinery (no MAD2L1, "
+        "BUB1B, TTK, AURKA/B, PLK1). The route has no measured node in our instrument at all.",
+        "The consensus itself says mitotic catastrophe is NOT a death mode. An agent that answers "
+        "'mitotic catastrophe' to 'how did this change kill the cell' has named a mechanism that "
+        "the controlled vocabulary says does not kill by itself.",
+        "thompson2010 works in otherwise DIPLOID human cells. HAP1 is near-haploid. Whether the "
+        "same p53 limit on aneuploid proliferation operates in a haploid line is not addressed by "
+        "that record.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R05",
+    "route_name": "Necroptosis",
+    "nccd2018_term": "Necroptosis",
+    "nccd2018_definition_verbatim":
+        "Necroptosis. A modality of RCD triggered by perturbations of extracellular or "
+        "intracellular homeostasis that critically depends on MLKL, RIPK3, and (at least in some "
+        "settings) on the kinase activity of RIPK1.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "When a death receptor fires but caspase-8 cannot act, the signal does not stop; it "
+        "switches tracks. RIPK1's kinase activity and RIPK3 build a phosphorylated complex, RIPK3 "
+        "phosphorylates MLKL on threonine 357 and serine 358, and MLKL ruptures the plasma "
+        "membrane. The cell spills instead of packaging itself. Crucially, the route needs "
+        "caspase-8 BLOCKED, and RIPK3 is silenced in many cancer lines, so it is the route most "
+        "likely to be unavailable in our instrument.",
+    "steps": [
+        step("R05.S1", "FAS / TRAIL / TNF receptor with caspases inhibited",
+             "FADD + RIPK1 (RIP) kinase-dependent necrotic death", "redirects into", "holler2000",
+             "necrotic morphology WITHOUT cytochrome c release, plus rescue by a RIPK1 kinase "
+             "inhibitor",
+             note="The clean discriminator in the record: this death shows late mitochondrial "
+                  "damage and NO cytochrome c release, which is the opposite of R01."),
+        step("R05.S2", "RIPK1", "RIPK1-RIPK3 complex, phosphorylated", "assembles with and is "
+             "phosphorylated by", "cho2009",
+             "RIPK1/RIPK3 phosphorylation and complex formation"),
+        step("R05.S3", "RIPK3", "MLKL phosphorylated at Thr357 / Ser358",
+             "phosphorylates", "sun2012",
+             "phospho-MLKL, and rescue by necrosulfonamide"),
+        step("R05.S4", "phospho-MLKL", "plasma membrane rupture", "executes", "none_opened",
+             "plasma-membrane rupture with an intact nucleus (the morphology that defines "
+             "regulated necrosis)",
+             note="UNSOURCED ARROW at the execution step. sun2012 shows MLKL is required and that "
+                  "blocking it arrests necrosis at a RIP3-punctae stage; the membrane-rupture "
+                  "mechanism itself rests on records not opened here."),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "unknown_prior_low",
+             "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its "
+                      "transcriptional start site, which largely represses RIPK3-dependent MLKL "
+                      "activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, "
+                      "HA1E or A375, so for our lines this is a prior, not a measurement.",
+             "source_key": "koo2015"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Phospho-MLKL, or rescue by necrosulfonamide or RIPK1 kinase inhibition, together with a "
+        "membrane-integrity dye. Also diagnostic: death that a pan-caspase inhibitor makes WORSE "
+        "rather than better.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None. RIPK1, RIPK3 and MLKL are all absent from the 47-gene panel.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "0 of 47 panel genes are necroptosis machinery.",
+        "The route requires caspase-8 to be blocked. Nothing in a plain proliferation screen "
+        "blocks caspase-8, so the trigger condition is absent unless a line has lost caspase-8 or "
+        "cFLIP balance - which no record read here reports for our lines.",
+        "RIPK3 silencing is a statement about cancer cell lines in general. Applying it to our "
+        "five lines is an inference from a population to its members, and the one line that is "
+        "NOT a cancer line (HA1E, transformed fetal kidney epithelium) is not covered by it at all.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R06",
+    "route_name": "Pyroptosis",
+    "nccd2018_term": "Pyroptosis",
+    "nccd2018_definition_verbatim":
+        "Pyroptosis. A type of RCD that critically depends on the formation of plasma membrane "
+        "pores by members of the gasdermin protein family, often (but not always) as a "
+        "consequence of inflammatory caspase activation.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "A sensor protein assembles a platform called the inflammasome, which activates "
+        "caspase-1. Caspase-1 (or caspase-4/5/11 reading bacterial lipopolysaccharide directly) "
+        "cuts gasdermin D once, in the linker between its two halves. That cut releases the "
+        "N-terminal half from its own inhibition; the freed N domain binds acidic membrane lipids "
+        "and sixteen copies of it assemble a pore 10 to 14 nanometres wide. The cell bursts.",
+    "steps": [
+        step("R06.S1", "NALP1 + PYCARD (ASC) + caspase-1 + caspase-5",
+             "inflammasome, with inflammatory caspases activated", "assembles into", "martinon2002",
+             "caspase-1 activity and interleukin-1-beta maturation",
+             note="Characterised in THP-1, a myeloid line. Whether our lines express the "
+                  "components is not addressed."),
+        step("R06.S2", "caspase-1 (or caspase-4/-5/-11)",
+             "GSDMD cleaved between gasdermin-N and gasdermin-C", "cleaves the linker",
+             "shi2015",
+             "the GSDMD cleavage fragment on an immunoblot, or GSDMD knockout rescue",
+             note="Found by a genome-wide CRISPR screen in MOUSE bone-marrow macrophages. The "
+                  "released gasdermin-N domain has intrinsic pyroptosis-inducing activity, so "
+                  "the cut IS the decision."),
+        step("R06.S3", "gasdermin-N domain",
+             "pore in the plasma membrane, 10-14 nm inner diameter, 16 protomers",
+             "binds phosphoinositides and cardiolipin and oligomerises", "ding2016",
+             "membrane permeability to a size-defined dye, or lactate dehydrogenase release"),
+    ],
+    "cell_line_switch": {
+        "HAP1": {"verdict": "unknown_derivation_permits",
+                 "basis": "HAP1 is of haematopoietic derivation (KBM-7, chronic myelogenous "
+                          "leukaemia, bone marrow), the lineage in which the inflammasome is "
+                          "characterised. That removes one objection; it does not show the "
+                          "components are expressed.", "source_key": "cellosaurus_hap1"},
+        "OVCAR8": {"verdict": "unknown", "basis": "Non-myeloid. No record read reports CASP1 or "
+                   "GSDMD expression.", "source_key": "none_opened"},
+        "MELJUSO": {"verdict": "unknown", "basis": "Non-myeloid; no expression record read.",
+                    "source_key": "none_opened"},
+        "A375": {"verdict": "unknown", "basis": "Non-myeloid; no expression record read.",
+                 "source_key": "none_opened"},
+        "HA1E": {"verdict": "unknown", "basis": "Non-myeloid; no expression record read.",
+                 "source_key": "none_opened"},
+    },
+    "distinguishing_observable_from_lookalikes":
+        "GSDMD cleavage on an immunoblot, plus lactate dehydrogenase release, plus rescue by GSDMD "
+        "loss. The lytic morphology alone is not enough, because necroptosis looks the same.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None. No inflammasome, caspase-1 or gasdermin gene is in the panel.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "0 of 47 panel genes are pyroptosis machinery (no NLRP3, NLRP1, PYCARD, CASP1, CASP4, "
+        "CASP5, GSDMD, GSDME).",
+        "Both execution records are mouse (bone-marrow macrophages) or myeloid human (THP-1). "
+        "Nothing here is measured in our lines.",
+        "Pyroptosis is mostly triggered by pathogen or danger signals. A pooled screen of edited "
+        "human cells in medium supplies no lipopolysaccharide, so the canonical trigger is absent.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R07",
+    "route_name": "Ferroptosis",
+    "nccd2018_term": "Ferroptosis",
+    "nccd2018_definition_verbatim":
+        "Ferroptosis. A form of RCD initiated by oxidative perturbations of the intracellular "
+        "microenvironment that is under constitutive control by GPX4 and can be inhibited by iron "
+        "chelators and lipophilic antioxidants.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "The cell's defence against oxidised membrane fat runs on one enzyme, GPX4, and GPX4 runs "
+        "on glutathione, and glutathione needs cysteine, which comes in through an antiporter "
+        "that trades glutamate for cystine. Block the antiporter and the whole chain fails; "
+        "oxidised phospholipids accumulate, and with iron present they propagate. The oxidation "
+        "is strikingly specific: phosphatidylethanolamines carrying arachidonoyl or adrenoyl "
+        "chains, put there by ACSL4. This is the only route in the bank with a clean "
+        "pharmacological signature AND five measured nodes in our own panel.",
+    "steps": [
+        step("R07.S1", "erastin (or cystine starvation)",
+             "system xc- (SLC7A11/SLC3A2) inhibited, glutathione depleted", "inhibits cystine "
+             "uptake, voiding the antioxidant defence", "dixon2012",
+             "glutathione depletion, and rescue by ferrostatin-1"),
+        step("R07.S2", "glutathione depletion", "GPX4 inactivated", "inactivates", "yang2014",
+             "GPX4 activity, or the shift in lethality when GPX4 is over- or under-expressed",
+             note="The discriminating design in the record: GPX4 level modulated the lethality of "
+                  "12 ferroptosis inducers and NOT of 11 compounds with other lethal mechanisms."),
+        step("R07.S3", "ACSL4", "arachidonoyl- and adrenoyl-phosphatidylethanolamine, then their "
+             "oxidised forms", "esterifies those two fatty acyls into PE, which lipoxygenase then "
+             "oxygenates", "kagan2017",
+             "redox lipidomics for oxidised arachidonoyl/adrenoyl PE species; or ACSL4 loss as a "
+             "specific rescue"),
+        step("R07.S4", "intracellular iron", "propagating lipid peroxidation", "is required: the "
+             "death depends on iron and on no other metal, and iron chelators block it",
+             "dixon2012",
+             "rescue by an iron chelator, which is the single most route-specific "
+             "pharmacological test in this bank"),
+        step("R07.S5", "TFRC (transferrin receptor) + STEAP3",
+             "ferrous iron delivered into the cell from transferrin", "takes up and reduces: "
+             "STEAP3 is the endosomal ferrireductase of the transferrin cycle", "ohgami2005",
+             "transferrin-dependent iron uptake",
+             lines=ALL_LINES,
+             note="ohgami2005 is ERYTHROID mouse cells. It establishes STEAP3's biochemistry, NOT "
+                  "a role for TFRC or STEAP3 in ferroptosis, and NOT anything about our lines. "
+                  "Both genes ARE in our 47-gene panel, which is why the arrow is here."),
+        step("R07.S6", "SLC25A28 (mitoferrin-2), bound by mitochondrial p53",
+             "redox-active iron accumulation in mitochondria, then ferroptosis",
+             "has its activity raised, accumulating iron", "zhang2020",
+             "mitochondrial iron and the rescue when SLC25A28 is knocked down",
+             note="HEPATIC STELLATE CELLS. The arrow also makes this route p53-dependent in that "
+                  "system, which would couple it to R03's switch - an interesting coupling that "
+                  "is NOT established in any of our lines."),
+        step("R07.S7", "NFE2L2 (NRF2)", "metallothionein-1G, and ferroptosis resistance",
+             "induces, which inhibits ferroptosis", "sun2016",
+             "lipid peroxidation rising when MT-1G is knocked down",
+             note="Hepatocellular carcinoma cells. Direction matters: NRF2 activity PROTECTS "
+                  "against ferroptosis, so damaging NFE2L2 should SENSITISE, and damaging CUL3 "
+                  "(which degrades NRF2) should PROTECT. That is a falsifiable prediction about "
+                  "two panel genes and it is NOT yet tested."),
+        step("R07.S8", "CUL3 (with KEAP1)", "NFE2L2 degraded by the proteasome",
+             "is the E3 ligase scaffold that ubiquitinates NRF2", "kobayashi2004",
+             "NRF2 protein level after CUL3 loss",
+             note="SOURCE NOT OPENED in this unit: found by title search only. This arrow must be "
+                  "re-read before any conclusion rests on it."),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "capable_in_principle_unmeasured",
+             "basis": "Every cell has iron, membrane phospholipid and GPX4; yang2014 profiled "
+                      "ferroptosis sensitivity across 177 cancer cell lines and found it varies "
+                      "by lineage (diffuse large B-cell lymphoma and renal cell carcinoma "
+                      "particularly susceptible). The values for OUR five lines were not read "
+                      "here, so capability is generic and sensitivity is unknown.",
+             "source_key": "yang2014"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Lipid peroxidation (a C11-BODIPY oxidation ratio or malondialdehyde) PLUS rescue by "
+        "ferrostatin-1 or an iron chelator. The rescue is what makes it specific: no look-alike "
+        "and no other route in this bank is reversed by an iron chelator.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box":
+        "be_screen:<CELL LINE> on SLC25A28, STEAP3, TFRC, NFE2L2 and CUL3 changes gives five "
+        "measured nodes with a DIRECTIONAL prediction (damaging NFE2L2 sensitises; damaging CUL3 "
+        "protects; damaging TFRC or SLC25A28 reduces iron supply and so should protect). That "
+        "directional pattern is the nearest thing in this box to a testable route signature - and "
+        "it still tests the ROUTE'S AVAILABILITY, not which route any one change took.",
+    "panel_nodes": ["SLC25A28", "STEAP3", "TFRC", "NFE2L2", "CUL3"],
+    "cannot_say": [
+        "The route's three central nodes - GPX4, SLC7A11 and ACSL4 - are NOT in the 47-gene "
+        "panel. What the panel holds is iron supply and oxidative-stress control, which are "
+        "upstream modifiers.",
+        "No record read here connects TFRC or STEAP3 to ferroptosis. ohgami2005 is about "
+        "transferrin-dependent iron uptake in erythroid cells. The KING-PLAN's framing of these "
+        "five genes as ferroptosis nodes is MY OWN grouping by biochemical role, and should be "
+        "read as a hypothesis about which route they could modify.",
+        "zhang2020 is hepatic stellate cells and sun2016 is hepatocellular carcinoma. Neither is "
+        "one of our lines, and both are liver systems with unusual iron biology.",
+        "One arrow (CUL3-KEAP1-NRF2) rests on a record that was NOT opened.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R08",
+    "route_name": "Autophagy-dependent cell death (autosis)",
+    "nccd2018_term": "Autophagy-dependent cell death / Autosis",
+    "nccd2018_definition_verbatim":
+        "Autophagy-dependent cell death. A form of RCD that mechanistically depends on the "
+        "autophagic machinery (or components thereof). Autosis. A specific instance of "
+        "autophagy-dependent cell death that critically relies on the plasma membrane "
+        "Na^+^/K^+^-ATPase.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "Autophagy is normally how a cell survives starvation: it eats its own components for "
+        "parts. Pushed hard enough it kills instead, and the killing form called autosis has its "
+        "own fingerprint - swelling of the space around the nucleus - and its own dependency, the "
+        "sodium-potassium pump in the plasma membrane. Cardiac glycosides, which block that pump, "
+        "block the death.",
+    "steps": [
+        step("R08.S1", "Tat-Beclin 1 peptide, starvation or hypoxia-ischaemia",
+             "excess autophagy: autophagosomes and autolysosomes accumulate", "induces",
+             "liu2013", "autophagosome and autolysosome counts by electron microscopy"),
+        step("R08.S2", "excess autophagy", "cell death not blocked by apoptosis or necroptosis "
+             "inhibition", "causes, dose-dependently", "liu2013",
+             "the inhibitor profile itself: blocked by autophagy inhibition, NOT by apoptosis or "
+             "necroptosis inhibition",
+             note="This exclusion pattern is what makes autosis a distinct route rather than "
+                  "apoptosis with extra vesicles."),
+        step("R08.S3", "plasma membrane Na+,K+-ATPase alpha-1 subunit",
+             "autotic death, blocked by cardiac glycosides or by knockdown",
+             "is required for", "liu2013",
+             "rescue by a cardiac glycoside, plus focal perinuclear-space swelling morphology"),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "capable_in_principle_unmeasured",
+             "basis": "The autophagic machinery and the sodium-potassium pump are present in all "
+                      "mammalian cells; liu2013 worked in HeLa and rat neurons. No record read "
+                      "here addresses our lines.", "source_key": "liu2013"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Electron microscopy for the perinuclear-space swelling, plus the pharmacological "
+        "exclusion profile (autophagy inhibitor rescues, caspase inhibitor does not, cardiac "
+        "glycoside rescues).",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None. No autophagy gene is in the panel.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "0 of 47 panel genes are autophagy machinery (no BECN1, ATG5, ATG7, MAP1LC3B, ATP1A1).",
+        "Autosis was defined with a peptide agonist and with starvation. A single amino-acid "
+        "change in one of our 47 proteins is not known to induce it, and no record read here "
+        "links any missense change to autosis.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R09",
+    "route_name": "Parthanatos",
+    "nccd2018_term": "Parthanatos",
+    "nccd2018_definition_verbatim":
+        "Parthanatos. A modality of RCD initiated by PARP1 hyperactivation and precipitated by "
+        "the consequent bioenergetic catastrophe coupled to AIF-dependent and MIF-dependent DNA "
+        "degradation.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "PARP1's job is to mark DNA damage by building chains of ADP-ribose. Overwhelming damage "
+        "makes it build so many chains that it drains the cell's NAD+ and therefore its ATP, and "
+        "the chains themselves act as a signal: they reach the mitochondrion and send "
+        "apoptosis-inducing factor to the nucleus, where DNA is degraded without any caspase "
+        "involved. The relevance here is that this is the death route of DNA-damage overload, and "
+        "our panel is full of DNA-repair genes.",
+    "steps": [
+        step("R09.S1", "severe alkylating DNA damage, oxidative stress, hypoxia or hypoglycaemia",
+             "PARP1 hyperactivation", "triggers", "nccd2018",
+             "poly(ADP-ribose) accumulation"),
+        step("R09.S2", "PARP1 activation",
+             "AIFM1 (AIF) translocated from mitochondria to the nucleus",
+             "is required for the translocation of", "yu2002",
+             "nuclear AIF by immunofluorescence, and rescue by a PARP inhibitor or PARP1 knockout",
+             note="The record's own control: the death is prevented by PARP inhibitors or PARP1 "
+                  "knockout and is CASPASE-INDEPENDENT, which separates it from R01."),
+        step("R09.S3", "nuclear AIF (with MIF)",
+             "large-scale DNA degradation and bioenergetic collapse", "precipitates", "nccd2018",
+             "caspase-independent DNA fragmentation with NAD+/ATP depletion"),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "capable_in_principle_unmeasured",
+             "basis": "PARP1 and AIFM1 are ubiquitous; yu2002 is mouse neurons. No record read "
+                      "here addresses our lines.", "source_key": "yu2002"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Nuclear AIF plus rescue by a PARP inhibitor, with caspase inhibition failing to rescue.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box":
+        "None directly. But note BRCA1 and BRCA2 are in the panel and PARP inhibition is their "
+        "synthetic-lethal partner; hanna2021 itself screened against PARP inhibitors. That is a "
+        "DRUG-SENSITIVITY relationship, not evidence that parthanatos is the route by which a "
+        "BRCA1 change kills an unperturbed cell, and it must not be reported as such.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "0 of 47 panel genes are parthanatos machinery (no PARP1, AIFM1, MIF).",
+        "The temptation this route creates is specific and worth naming: our panel's DNA-repair "
+        "genes make 'DNA damage overload' a plausible-sounding story for almost any change, and "
+        "nothing in our instrument can distinguish it from any other route. A plausible story "
+        "that no measurement can separate from its rivals is exactly what this project keeps "
+        "retracting.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R10",
+    "route_name": "Mitochondrial permeability transition-driven necrosis",
+    "nccd2018_term": "Mitochondrial permeability transition (MPT)-driven necrosis",
+    "nccd2018_definition_verbatim":
+        "Mitochondrial permeability transition (MPT)-driven necrosis. Specific form of RCD "
+        "triggered by perturbations of the intracellular microenvironment and relying on CYPD.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "A different way for a mitochondrion to fail: not a BAX/BAK pore in the outer membrane "
+        "but a sudden loss of the INNER membrane's selectivity, so solutes rush in, the organelle "
+        "swells and the outer membrane tears. It depends on cyclophilin D, the product of PPIF, "
+        "and the knockout experiment shows this route is genuinely separable from R01.",
+    "steps": [
+        step("R10.S1", "calcium overload or oxidative damage",
+             "cyclophilin D (PPIF)-dependent permeability transition, mitochondrial swelling, "
+             "outer-membrane rupture", "opens", "baines2005",
+             "mitochondrial swelling and loss of membrane potential, with rescue by cyclosporin A "
+             "or PPIF loss"),
+        step("R10.S2", "PPIF loss", "protection from calcium- and oxidative-damage death but NOT "
+             "from staurosporine or TNF-alpha death", "separates this route from the BCL2-family "
+             "route", "baines2005",
+             "the SELECTIVITY of the rescue, which is the discriminating observable",
+             note="This is the cleanest 'two routes are not one route' experiment in the bank: "
+                  "the same cells, one genetic change, opposite answers for two kinds of insult."),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "capable_in_principle_unmeasured",
+             "basis": "Cyclophilin D is ubiquitous; baines2005 is mouse heart, liver, brain and "
+                      "fibroblasts. No record read here addresses our lines.",
+             "source_key": "baines2005"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Rescue by cyclosporin A (or PPIF loss) that does NOT rescue staurosporine-type death, "
+        "plus mitochondrial swelling by imaging.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None. PPIF is not in the panel.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "0 of 47 panel genes are MPT machinery (no PPIF, SLC25A4/5/6, VDAC).",
+        "baines2005 is entirely mouse and entirely about ischaemia-reperfusion and calcium "
+        "overload, neither of which a pooled culture screen imposes.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R11",
+    "route_name": "Lysosome-dependent cell death",
+    "nccd2018_term": "Lysosome-dependent cell death (LDCD)",
+    "nccd2018_definition_verbatim":
+        "Lysosome-dependent cell death. A type of RCD demarcated by primary LMP and precipitated "
+        "by cathepsins, with optional involvement of MOMP and caspases.",
+    "is_death": True,
+    "definition_only": True,
+    "summary":
+        "The lysosome holds protein-cutting enzymes at acid pH. If its membrane leaks first - "
+        "before anything happens at the mitochondrion - those cathepsins get into the cytosol "
+        "and digest the cell from inside. Included for completeness against the controlled "
+        "vocabulary. NO arrow-level primary record was opened for this route in this unit, so it "
+        "is a REGISTERED route, not a curated one.",
+    "steps": [
+        step("R11.S1", "primary lysosomal membrane permeabilisation",
+             "cathepsins in the cytosol, then death", "precipitates, with MOMP and caspases "
+             "optional", "nccd2018",
+             "lysosomal membrane permeabilisation by a cathepsin-release assay, plus rescue by a "
+             "cathepsin inhibitor",
+             note="DEFINITION ONLY. This single arrow is the consensus definition restated; it is "
+                  "not a curated mechanism and no experiment behind it was read."),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "unknown", "basis": "No record read.", "source_key": "none_opened"}
+        for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Cathepsin release into the cytosol plus rescue by a cathepsin inhibitor, and the ORDER: "
+        "lysosomal permeabilisation BEFORE mitochondrial.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "This route is registered from a controlled vocabulary and nothing more. Its single arrow "
+        "is a definition, not a curated claim.",
+        "0 of 47 panel genes are lysosomal or cathepsin genes.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R12",
+    "route_name": "Entotic cell death",
+    "nccd2018_term": "Entotic cell death",
+    "nccd2018_definition_verbatim":
+        "Entotic cell death. A type of RCD that originates from actomyosin-dependent "
+        "cell-in-cell internalization (entosis) and is executed by lysosomes.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "A cell crawls inside its neighbour. The engulfed cell is alive when it goes in, and is "
+        "then either digested by the host's lysosomes or let out again. It matters here for one "
+        "reason the other routes do not share: entosis removes a cell from the counted population "
+        "without any death programme running inside that cell, and the loss is driven by "
+        "mechanics - adherens-junction compaction without integrin engagement - not by signalling.",
+    "steps": [
+        step("R12.S1", "matrix detachment with adherens-junction compaction force, no integrin "
+             "engagement", "cell-in-cell internalisation (entosis)", "drives", "overholtzer2007",
+             "cell-in-cell figures by imaging, and ROCK-inhibitor abrogation"),
+        step("R12.S2", "internalised live cell", "degraded by host lysosomal enzymes, or released",
+             "is executed by, or escapes", "overholtzer2007",
+             "the fate of the internalised cell by time-lapse imaging - the ONLY way to tell "
+             "digestion from release",
+             note="The record states internalised cells can survive, escape and even proliferate, "
+                  "so entosis does not always end in death. That makes it, in part, a look-alike "
+                  "as well as a route."),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "unknown", "basis": "overholtzer2007 is human breast epithelial and "
+             "carcinoma cells. Four of our lines are adherent and one (HAP1) is commonly grown "
+             "adherent; none was tested. Entosis needs cell-cell contact at some density, which "
+             "is a CULTURE CONDITION, not a property of the line.",
+             "source_key": "overholtzer2007"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Time-lapse imaging of cell-in-cell structures. There is no biochemical marker: the "
+        "observable is a picture of one cell inside another over time.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "0 of 47 panel genes are entosis machinery (no ROCK1/2, CDH1, MYH9).",
+        "Whether entosis happens at all in our screens is a function of plating density and "
+        "culture format, which the data we hold does not record.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R13",
+    "route_name": "Anoikis",
+    "nccd2018_term": "Anoikis",
+    "nccd2018_definition_verbatim":
+        "Anoikis. Specific variant of intrinsic apoptosis initiated by the loss of "
+        "integrin-dependent anchorage.",
+    "is_death": True,
+    "definition_only": False,
+    "summary":
+        "An epithelial cell that loses its grip on the extracellular matrix kills itself. The "
+        "signal is the absence of an integrin signal. It is a variant of R01 - BCL-2 "
+        "overexpression protects - and it is listed separately because its TRIGGER is a "
+        "mechanical and adhesive state rather than an internal defect.",
+    "steps": [
+        step("R13.S1", "disruption of epithelial cell-matrix interaction",
+             "apoptosis (anoikis)", "induces", "frisch1994",
+             "anchorage-dependence: death in suspension that does not occur on matrix",
+             note="The record's controls are the interesting part: normal fibroblasts do NOT do "
+                  "it, and v-Ha-ras or v-src transformation ABOLISHES it. So a transformed line "
+                  "may well be anoikis-resistant by construction."),
+        step("R13.S2", "anoikis signal", "BAX/BAK-dependent intrinsic apoptosis (route R01)",
+             "is a variant of", "nccd2018",
+             "see R01's observables; bcl-2 overexpression protects (frisch1994)"),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "probably_vetoed_in_an_attached_screen",
+             "basis": "Anoikis is triggered by LOSS OF ANCHORAGE. Cells in an attached pooled "
+                      "screen have anchorage, and frisch1994 reports that ras/src transformation "
+                      "abolishes anoikis in any case. MY OWN JUDGEMENT, not a measurement: this "
+                      "route is not expected to be the one a missense change takes in our "
+                      "instrument.", "source_key": "frisch1994"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Compare the same change in attached culture and in suspension. If death needs detachment, "
+        "it is anoikis.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "0 of 47 panel genes are ECM-integrin adhesion genes. ICAM1 is in the panel and IS an "
+        "adhesion molecule, but it is an immunoglobulin-family cell-cell adhesion receptor, not "
+        "an integrin binding extracellular matrix. Counting ICAM1 as an anoikis node would be a "
+        "word-match, not a mechanism. (My own call, stated so it can be contested.)",
+        "No record read here tests anoikis in any of our five lines.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R14",
+    "route_name": "NETotic cell death",
+    "nccd2018_term": "NETotic cell death",
+    "nccd2018_definition_verbatim":
+        "NETotic cell death. A ROS-dependent modality of RCD restricted to cells of hematopoietic "
+        "derivation and associated with NET extrusion.",
+    "is_death": True,
+    "definition_only": True,
+    "summary":
+        "A neutrophil can die by throwing its own chromatin out as a sticky net to trap bacteria. "
+        "Registered for completeness. The vocabulary restricts it to cells of haematopoietic "
+        "derivation, which is a real discriminator for our panel of lines - and it does NOT "
+        "exclude HAP1, which is bone-marrow-derived.",
+    "steps": [
+        step("R14.S1", "reactive oxygen species in a cell of haematopoietic derivation",
+             "extrusion of neutrophil extracellular traps, and death", "drives", "nccd2018",
+             "extracellular DNA nets by imaging",
+             note="DEFINITION ONLY; no experimental record for this route was opened."),
+    ],
+    "cell_line_switch": {
+        "HAP1": {"verdict": "not_excluded_by_derivation_but_unknown",
+                 "basis": "HAP1 is derived from KBM-7, a chronic myelogenous leukaemia of bone "
+                          "marrow origin, so the vocabulary's restriction to haematopoietic "
+                          "derivation does NOT exclude it. Whether a near-haploid CML-derived "
+                          "line can extrude NETs is not addressed by any record read here, and "
+                          "NET extrusion is a differentiated-neutrophil behaviour.",
+                 "source_key": "cellosaurus_hap1"},
+        "OVCAR8": {"verdict": "vetoed", "basis": "Ovarian adenocarcinoma: not of haematopoietic "
+                   "derivation.", "source_key": "cellosaurus_ovcar8"},
+        "MELJUSO": {"verdict": "vetoed", "basis": "Cutaneous melanoma: not haematopoietic.",
+                    "source_key": "cellosaurus_meljuso"},
+        "A375": {"verdict": "vetoed", "basis": "Amelanotic melanoma: not haematopoietic.",
+                 "source_key": "cellosaurus_a375"},
+        "HA1E": {"verdict": "vetoed", "basis": "Transformed fetal kidney epithelium: not "
+                 "haematopoietic.", "source_key": "cellosaurus_ha1e"},
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Extracellular chromatin nets by imaging or extracellular DNA quantification.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "Registered from the vocabulary only; no experimental record opened.",
+        "The veto for four of five lines is a veto by DERIVATION taken from the consensus "
+        "definition. It is the only route in this bank that the cell-line switch excludes "
+        "outright, and even that leaves HAP1 unresolved rather than capable.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "R15",
+    "route_name": "Immunogenic cell death",
+    "nccd2018_term": "Immunogenic cell death (ICD)",
+    "nccd2018_definition_verbatim":
+        "Immunogenic cell death. A form of RCD that is sufficient to activate an adaptive immune "
+        "response in immunocompetent hosts.",
+    "is_death": True,
+    "definition_only": True,
+    "summary":
+        "A category defined by its CONSEQUENCE in an organism, not by its machinery in a cell. "
+        "Registered because the controlled vocabulary lists it, and vetoed for a reason that is "
+        "unusually clean: the definition requires an immunocompetent host, and a dish of edited "
+        "human cells has no adaptive immune system. This is the one route the instrument rules "
+        "out by construction rather than by missing a measurement.",
+    "steps": [
+        step("R15.S1", "a dying cell", "an adaptive immune response in an immunocompetent host",
+             "is sufficient to activate", "nccd2018",
+             "an immune response in a host animal: an in vivo experiment, by definition",
+             note="DEFINITION ONLY."),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "vetoed_by_definition",
+             "basis": "The definition requires an immunocompetent host. A pooled in vitro screen "
+                      "has none, for any of the five lines.", "source_key": "nccd2018"}
+        for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "An in vivo immunisation experiment. Not applicable to a culture screen.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None, and none is possible in this instrument.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "Nothing about this route can be addressed by our data, and that is a property of the "
+        "definition, not a gap in our curation.",
+    ],
+})
+
+# --------------------------------------------------------------------------------------
+# THE LOOK-ALIKES. This group is the point of the exercise. A pooled screen counts barcodes; a
+# cell dividing at 90% of the control rate loses the same barcode share as a cell that dies.
+# --------------------------------------------------------------------------------------
+
+ROUTES.append({
+    "route_id": "L01",
+    "route_name": "Cellular senescence (LOOK-ALIKE: not death)",
+    "nccd2018_term": "Cellular senescence",
+    "nccd2018_definition_verbatim":
+        "Cellular senescence. Irreversible loss of proliferative potential associated with "
+        "specific morphological and biochemical features, including the senescence-associated "
+        "secretory phenotype (SASP). Cellular senescence does not constitute a form of RCD.",
+    "is_death": False,
+    "definition_only": False,
+    "summary":
+        "The cell is alive, metabolically active, often larger and flatter than its neighbours, "
+        "and it will never divide again. The controlled vocabulary states in its own words that "
+        "this is NOT a form of regulated cell death. In a barcode count it is indistinguishable "
+        "from death, because what the count measures is descendants.",
+    "steps": [
+        step("L01.S1", "damage, oncogenic stress or replicative exhaustion",
+             "irreversible loss of proliferative potential, with SASP", "causes", "nccd2018",
+             "the vocabulary's own criteria: irreversible arrest plus the secretory phenotype"),
+        step("L01.S2", "senescent human cell",
+             "beta-galactosidase activity detectable histochemically at pH 6", "expresses",
+             "dimri1995",
+             "senescence-associated beta-galactosidase at pH 6, which is ABSENT from presenescent "
+             "cells, from QUIESCENT cells and from TERMINALLY DIFFERENTIATED cells",
+             note="This one record supplies the discriminator against both other look-alikes: it "
+                  "separates senescence from quiescence (merely not dividing now) and from "
+                  "differentiation. It is the single most useful observable in the look-alike "
+                  "group."),
+        step("L01.S3", "a senescent cell in a pooled screen",
+             "its barcode's share of the library falls, exactly as a dead cell's would",
+             "produces no descendants, so", "d018",
+             "NONE. This is the arrow the instrument cannot see, and it is why task 3 cannot be "
+             "graded from log fold change.",
+             note="OUR OWN REASONING about the assay, labelled as such, not a literature claim."),
+    ],
+    "cell_line_switch": {
+        "HAP1": {"verdict": "unknown", "basis": "Senescence programmes are usually p53/p21 or "
+                 "p16-dependent; HAP1 carries a TP53 missense allele of unmeasured consequence "
+                 "and its CDKN2A status was not read.", "source_key": "cellosaurus_hap1"},
+        "OVCAR8": {"verdict": "unknown", "basis": "Homozygous TP53 splice mutation argues against "
+                   "a p53-driven senescence programme; other programmes were not assessed.",
+                   "source_key": "cellosaurus_ovcar8"},
+        "MELJUSO": {"verdict": "unknown", "basis": "No relevant record read.",
+                    "source_key": "none_opened"},
+        "A375": {"verdict": "unknown_cdkn2a_null", "basis": "A375 carries TWO homozygous CDKN2A "
+                 "nonsense alleles (p.Glu61Ter and p.Glu69Ter), so the p16 arm of senescence is "
+                 "compromised. That is a record-based statement about the GENE, not a "
+                 "measurement of the programme.", "source_key": "cellosaurus_a375"},
+        "HA1E": {"verdict": "unknown_immortalised", "basis": "HA1E carries integrated hTERT and "
+                 "SV40 large T antigen, i.e. it was constructed to bypass the two commonest "
+                 "senescence barriers. Replicative senescence is therefore not expected; "
+                 "stress-induced senescence was not assessed.",
+                 "source_key": "cellosaurus_ha1e"},
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Senescence-associated beta-galactosidase at pH 6 (dimri1995), ideally with a "
+        "proliferation marker and a live/dead marker so that 'alive and not dividing' is "
+        "distinguished from 'dead'.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None. The box sells no cell-state readout of any kind.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "0 of 47 panel genes are senescence effectors (no CDKN1A, CDKN2A, TP53, RB1).",
+        "A375's CDKN2A nonsense alleles and HA1E's hTERT/large-T construction are facts about the "
+        "LINES, not measurements of whether senescence runs. They narrow the hypothesis space; "
+        "they do not close it.",
+        "In our data this look-alike is INDISTINGUISHABLE from every route above. That is not a "
+        "limitation of this bank, it is the finding.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "L02",
+    "route_name": "Differentiation (LOOK-ALIKE: not death)",
+    "nccd2018_term": "(not in the NCCD vocabulary: not a death mode)",
+    "nccd2018_definition_verbatim": None,
+    "is_death": False,
+    "definition_only": False,
+    "summary":
+        "A cell that commits to a mature identity usually stops dividing. It is alive, it is "
+        "working, and its barcode still disappears from the library. Our panel contains "
+        "lineage transcription factors - SOX10 in melanoma, PAX8 in ovarian, FOXA2, ARNT - whose "
+        "damage could plausibly change identity rather than viability, and the readout cannot "
+        "tell the difference.",
+    "steps": [
+        step("L02.S1", "a terminally differentiated human cell",
+             "NO senescence-associated beta-galactosidase at pH 6", "lacks the marker that "
+             "senescent cells carry", "dimri1995",
+             "the pH 6 beta-galactosidase stain, which is negative in terminally differentiated "
+             "keratinocytes and positive in senescent ones",
+             note="This is the arrow that makes differentiation distinguishable from senescence. "
+                  "The record states the marker 'was absent from quiescent fibroblasts and "
+                  "terminally differentiated keratinocytes'."),
+        step("L02.S2", "differentiated, non-dividing cell",
+             "its barcode's share of the library falls", "produces no descendants, so", "d018",
+             "NONE in this instrument. Lineage-marker expression or a morphology readout would be "
+             "needed, and neither is purchasable.",
+             note="OUR OWN REASONING, labelled as such."),
+    ],
+    "cell_line_switch": {
+        "HAP1": {"verdict": "plausible_unmeasured", "basis": "A chronic myelogenous leukaemia "
+                 "derivative; myeloid differentiation is the classic example of screen depletion "
+                 "without death. No record read here measures it in HAP1.",
+                 "source_key": "none_opened"},
+        "MELJUSO": {"verdict": "plausible_unmeasured", "basis": "Melanoma; SOX10 is in the panel "
+                    "and is a melanocyte lineage factor. No record read.",
+                    "source_key": "none_opened"},
+        "A375": {"verdict": "plausible_unmeasured", "basis": "Melanoma; same SOX10 argument.",
+                 "source_key": "none_opened"},
+        "OVCAR8": {"verdict": "plausible_unmeasured", "basis": "Ovarian; PAX8 is in the panel and "
+                   "is an ovarian/thyroid lineage factor. No record read.",
+                   "source_key": "none_opened"},
+        "HA1E": {"verdict": "plausible_unmeasured", "basis": "Kidney epithelium; FOXA2 and ARNT "
+                 "are in the panel. No record read.", "source_key": "none_opened"},
+    },
+    "distinguishing_observable_from_lookalikes":
+        "Lineage-marker expression (flow cytometry or imaging) with a live/dead marker, plus a "
+        "NEGATIVE pH 6 beta-galactosidase stain to rule out senescence.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box": "None.",
+    "panel_nodes": ["SOX10", "PAX8", "FOXA2", "ARNT"],
+    "cannot_say": [
+        "The panel-node list here is MY OWN assignment of four genes to 'lineage transcription "
+        "factor', by their known roles. It is NOT a measurement that damaging them causes "
+        "differentiation in our lines, and no record read here shows that.",
+        "The barcode arrow is this project's own arithmetic (D-018), not a literature claim. No "
+        "record opened in this unit demonstrates differentiation-driven depletion in a pooled "
+        "base-editing screen.",
+    ],
+})
+
+ROUTES.append({
+    "route_id": "L03",
+    "route_name": "Simply dividing more slowly (LOOK-ALIKE: not death)",
+    "nccd2018_term": "(not in the NCCD vocabulary: not a death mode)",
+    "nccd2018_definition_verbatim": None,
+    "is_death": False,
+    "definition_only": False,
+    "summary":
+        "The look-alike with no biology in it at all, and the one that matters most. A pooled "
+        "screen reports how a barcode's SHARE of the library changed between two time points. "
+        "Share is set by relative growth rate. A cell that divides at 90% of the control rate, "
+        "forever alive, loses share at a rate indistinguishable from a cell that dies. The "
+        "primary literature is explicit that the quantity a pooled screen measures is FITNESS, "
+        "and that measuring death instead needs a different instrument.",
+    "steps": [
+        step("L03.S1", "a pooled cytosine-base-editor screen",
+             "sgRNA abundance under positive or negative selection", "reports", "hanna2021",
+             "NONE. The paper that produced our log fold change table describes no cell-death "
+             "readout of any kind.",
+             note="This is the source of our own data. Its abstract names 'pooled screens', "
+                  "'positive and negative selection screens' and sgRNA libraries, and no "
+                  "death assay. Read method ABSTRACT: the full text was not opened in this unit, "
+                  "so the stronger claim 'the paper contains no death readout anywhere' is NOT "
+                  "made here."),
+        step("L03.S2", "a pooled CRISPR dropout screen",
+             "a FITNESS effect per gene", "measures", "hart2015",
+             "none: the quantity is explicitly a fitness measure ('core fitness genes', "
+             "'context-dependent fitness genes')",
+             note="An independent record, different authors, different technology (knockout not "
+                  "base editing), agreeing on what the readout IS. Note this is not "
+                  "corroboration of a biological claim; it is two descriptions of the same class "
+                  "of instrument."),
+        step("L03.S3", "measuring cell death as distinct from growth",
+             "live and dead markers + high-throughput time-lapse imaging + a mathematical model",
+             "requires", "forcina2017",
+             "THE observable, and its price: STACK-class measurement. This is what the box would "
+             "have to sell for task 3 to be gradeable.",
+             note="Two human cancer lines, 1,800+ compounds. The relevance is methodological: "
+                  "these authors needed a purpose-built kinetic assay to separate death from "
+                  "growth, which is direct evidence that an endpoint population measure cannot."),
+        step("L03.S4", "a cell dividing at 90% of the control rate",
+             "the same barcode-share loss as a cell that died", "produces", "d018",
+             "NONE in this instrument, by construction.",
+             note="OUR OWN REASONING. The arithmetic: share is the ratio of this clone's doublings "
+                  "to the population's, so any growth-rate deficit compounds over the screen's "
+                  "duration exactly as a survival deficit does."),
+    ],
+    "cell_line_switch": {
+        ln: {"verdict": "always_available",
+             "basis": "Every line can divide more slowly. This look-alike has no switch: it is "
+                      "available in all five lines, at all times, for every change.",
+             "source_key": "d018"} for ln in ALL_LINES
+    },
+    "distinguishing_observable_from_lookalikes":
+        "A division-rate measurement per clone, or any live/dead-resolved kinetic assay. The "
+        "minimum is a death-specific marker measured over time (forcina2017's class of "
+        "instrument); a single endpoint abundance cannot do it however precisely it is measured.",
+    "observable_purchasable_in_box": False,
+    "box_menu_item": None,
+    "indirect_test_in_box":
+        "be_guide and be_screen:<CELL LINE> buy RELIABILITY and BREADTH for the same quantity. "
+        "They make the log fold change better measured. They do not make it a different "
+        "quantity, and no amount of them separates slow growth from death.",
+    "panel_nodes": [],
+    "cannot_say": [
+        "Nothing in the box distinguishes this from any of R01 to R15. This single row is the "
+        "reason the honest look-alike audit count below is what it is.",
+        "hanna2021 was read at ABSTRACT level. The claim made here is about what the abstract "
+        "describes, not a verified claim that the paper contains no death readout anywhere.",
+    ],
+})
+
+# --------------------------------------------------------------------------------------
+# PRESPECIFIED TEST (a): completeness against an INDEPENDENT controlled vocabulary.
+# Every row below is an entry of Box 1 'Operational definitions' in Galluzzi L et al.,
+# Cell Death Differ 2018 (PMID 29362479), read PART (that box in full, verbatim). The vocabulary
+# was compiled by the Nomenclature Committee on Cell Death, which is independent of this project.
+# `kind` is the vocabulary's OWN classification, not ours.
+# --------------------------------------------------------------------------------------
+
+NCCD2018_BOX1 = [
+    ("Accidental cell death (ACD)", "not_regulated", None,
+     "Uncontrollable physical disassembly of the plasma membrane. In a pooled screen this acts "
+     "on all cells alike and is not variant-specific, so it is registered, not curated."),
+    ("Anoikis", "rcd_variant", "R13", None),
+    ("Autophagy-dependent cell death", "rcd", "R08", None),
+    ("Autosis", "rcd_instance", "R08", "Curated as a step inside R08."),
+    ("Cell death", "definition", None, "A definition, not a modality."),
+    ("Cellular senescence", "explicitly_not_rcd", "L01",
+     "The vocabulary states in its own words that senescence does not constitute a form of RCD. "
+     "We curate it as a LOOK-ALIKE."),
+    ("Efferocytosis", "not_a_death_mode", None,
+     "Clearance of already-dead cells by phagocytes. No phagocytes in our screen."),
+    ("Entotic cell death", "rcd", "R12", None),
+    ("Extrinsic apoptosis", "rcd", "R02", None),
+    ("Ferroptosis", "rcd", "R07", None),
+    ("Immunogenic cell death", "rcd", "R15", "Vetoed in vitro by its own definition."),
+    ("Intrinsic apoptosis", "rcd", "R01", None),
+    ("Lysosome-dependent cell death", "rcd", "R11", "DEFINITION ONLY in our bank."),
+    ("Mitochondrial permeability transition (MPT)-driven necrosis", "rcd", "R10", None),
+    ("Mitotic catastrophe", "explicitly_not_rcd_per_se", "R04",
+     "The vocabulary says mitotic catastrophe is not per se a form of RCD."),
+    ("Mitotic death", "rcd_variant", "R04", "Curated as a step inside R04."),
+    ("Necroptosis", "rcd", "R05", None),
+    ("NETotic cell death", "rcd", "R14", "DEFINITION ONLY in our bank."),
+    ("Parthanatos", "rcd", "R09", None),
+    ("Programmed cell death (PCD)", "definition", None, "A definition, not a modality."),
+    ("Pyroptosis", "rcd", "R06", None),
+    ("Regulated cell death (RCD)", "definition", None, "A definition, not a modality."),
+]
+
+# Routes in our bank with NO entry in the independent vocabulary. This is the half of the
+# completeness test that matters most, and it runs the other way: the controlled vocabulary of
+# CELL DEATH has no field for two of the three things our instrument most likely measures.
+NOT_IN_NCCD = [
+    ("L02", "Differentiation",
+     "Not a death mode, so the cell-death vocabulary has no entry for it. A source with no field "
+     "for a fact is silent on it: the absence of 'differentiation' from Box 1 is NOT evidence "
+     "that differentiation does not cause barcode loss."),
+    ("L03", "Simply dividing more slowly",
+     "Not a death mode, and not a cell state at all - a rate. The cell-death vocabulary cannot "
+     "name it, and it is the single most likely explanation for a small negative log fold change "
+     "in a pooled screen."),
+    ("R03", "p53-dependent apoptosis / p53-dependent arrest",
+     "p53 is an INITIATOR in the vocabulary's scheme, not a modality; its death exit is intrinsic "
+     "apoptosis and its arrest exit is not death at all. Curated separately because the brief "
+     "names it and because its two exits are the clearest case of one trigger, two outcomes, one "
+     "number."),
+]
+
+
+# --------------------------------------------------------------------------------------
+# Emitters
+# --------------------------------------------------------------------------------------
+
+def slug(name):
+    out = []
+    for ch in name.lower():
+        if ch.isalnum():
+            out.append(ch)
+        elif out and out[-1] != "-":
+            out.append("-")
+    return "".join(out).strip("-")[:48]
+
+
+def write_routes(outdir):
+    rdir = os.path.join(outdir, "T3-Q3-routes")
+    os.makedirs(rdir, exist_ok=True)
+    paths = []
+    for r in ROUTES:
+        doc = dict(r)
+        doc["schema"] = "T3-Q3-SCHEMA.md v1"
+        doc["curated_by"] = "Track 3 Queen 3 (route bank), 2026-12-02"
+        doc["box_menu_at_curation"] = BOX_MENU
+        doc["n_steps"] = len(r["steps"])
+        doc["n_steps_unsourced"] = sum(
+            1 for s in r["steps"] if s["source_key"] == "none_opened")
+        doc["n_steps_read_full_or_part"] = sum(
+            1 for s in r["steps"] if s["read_method"] in ("FULL", "PART"))
+        p = os.path.join(rdir, "T3-Q3-%s-%s.json" % (r["route_id"], slug(r["route_name"])))
+        with open(p, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(doc, fh, indent=2, ensure_ascii=True)
+            fh.write("\n")
+        paths.append(p)
+    return paths
+
+
+def write_lookalike_audit(outdir):
+    """PRESPECIFIED TEST (b): for each route, does the bank name an observable that separates it
+    from slower division, and can that observable be bought from the box's menu?"""
+    p = os.path.join(outdir, "T3-Q3-lookalike-audit.csv")
+    cols = ["route_id", "route_name", "is_death", "definition_only", "n_steps",
+            "n_steps_unsourced", "names_distinguishing_observable",
+            "observable_purchasable_in_box", "box_menu_item", "indirect_test_in_box_exists",
+            "panel_nodes_measured", "n_panel_nodes"]
+    with open(p, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(cols)
+        for r in ROUTES:
+            obs = r["distinguishing_observable_from_lookalikes"]
+            names_obs = bool(obs) and not obs.strip().lower().startswith("none")
+            indirect = r["indirect_test_in_box"]
+            w.writerow([
+                r["route_id"], r["route_name"], r["is_death"], r["definition_only"],
+                len(r["steps"]),
+                sum(1 for s in r["steps"] if s["source_key"] == "none_opened"),
+                names_obs, r["observable_purchasable_in_box"], r["box_menu_item"] or "",
+                not indirect.strip().lower().startswith("none"),
+                ";".join(r["panel_nodes"]), len(r["panel_nodes"]),
+            ])
+    return p
+
+
+def write_vocabulary(outdir):
+    p = os.path.join(outdir, "T3-Q3-nccd2018-vocabulary.csv")
+    with open(p, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["nccd2018_term", "nccd_classification", "our_route_id", "coverage", "note",
+                    "source", "read_method"])
+        s = SOURCES["nccd2018"]
+        for term, kind, rid, note in NCCD2018_BOX1:
+            if rid:
+                cov = "definition_only" if any(
+                    r["route_id"] == rid and r["definition_only"] for r in ROUTES) else "curated"
+            else:
+                cov = "registered_not_a_modality"
+            w.writerow([term, kind, rid or "", cov, note or "", s["citation"], s["read_method"]])
+        for rid, name, note in NOT_IN_NCCD:
+            w.writerow(["(no entry in Box 1)", "absent_from_vocabulary", rid,
+                        "ours_only", "%s - %s" % (name, note), s["citation"], s["read_method"]])
+    return p
+
+
+def write_panel_coverage(outdir):
+    p = os.path.join(outdir, "T3-Q3-panel-node-coverage.csv")
+    with open(p, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["route_id", "route_name", "panel_nodes", "n_panel_nodes", "n_panel_total",
+                    "frac_of_panel", "measure"])
+        for r in ROUTES:
+            n = len(r["panel_nodes"])
+            w.writerow([
+                r["route_id"], r["route_name"], ";".join(r["panel_nodes"]), n, len(PANEL_47),
+                round(n / float(len(PANEL_47)), 4),
+                "count of gene symbols assigned to this route by this curation, over the 47 gene "
+                "symbols in C:\\Temp\\ffff\\curated\\per_gene_summary.csv. The ASSIGNMENT is "
+                "ours; the gene list is the instrument's.",
+            ])
+    return p
+
+
+def write_sources(outdir):
+    p = os.path.join(outdir, "T3-Q3-sources.csv")
+    used = {}
+    for r in ROUTES:
+        for s in r["steps"]:
+            used.setdefault(s["source_key"], set()).add(r["route_id"])
+        for ln, sw in r["cell_line_switch"].items():
+            if isinstance(sw, dict) and sw.get("source_key"):
+                used.setdefault(sw["source_key"], set()).add(r["route_id"])
+    with open(p, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["source_key", "type", "read_method", "pmid", "doi", "url", "citation",
+                    "read_note", "used_by_routes"])
+        for k in sorted(used):
+            s = SOURCES[k]
+            w.writerow([k, s["type"], s["read_method"], s.get("pmid") or "",
+                        s.get("doi") or "", s.get("url") or "", s["citation"], s["read_note"],
+                        ";".join(sorted(used[k]))])
+    return p
+
+
+def summary():
+    rcd_terms = [t for t in NCCD2018_BOX1
+                 if t[1] in ("rcd", "rcd_variant", "rcd_instance")]
+    rcd_covered = [t for t in rcd_terms if t[2]]
+    def_only = sorted({r["route_id"] for r in ROUTES if r["definition_only"]})
+    unsourced = [(r["route_id"], s["step_id"]) for r in ROUTES for s in r["steps"]
+                 if s["source_key"] == "none_opened"]
+    return {
+        "n_route_files": len(ROUTES),
+        "n_steps_total": sum(len(r["steps"]) for r in ROUTES),
+        "n_steps_unsourced": len(unsourced),
+        "unsourced_steps": unsourced,
+        "nccd_rcd_terms": len(rcd_terms),
+        "nccd_rcd_terms_with_a_file": len(rcd_covered),
+        "routes_definition_only": def_only,
+        "routes_in_brief_required_set": 9,
+        "routes_added_beyond_the_brief": [
+            r["route_id"] for r in ROUTES
+            if r["route_id"] in ("R09", "R10", "R11", "R12", "R13", "R14", "R15")],
+        "n_routes_naming_a_distinguishing_observable": sum(
+            1 for r in ROUTES if r["distinguishing_observable_from_lookalikes"]
+            and not r["distinguishing_observable_from_lookalikes"].strip().lower()
+            .startswith("none")),
+        "n_routes_whose_observable_is_purchasable_in_box": sum(
+            1 for r in ROUTES if r["observable_purchasable_in_box"]),
+        "n_routes_with_an_indirect_test_in_box": sum(
+            1 for r in ROUTES if not r["indirect_test_in_box"].strip().lower()
+            .startswith("none")),
+        "box_menu_items": len(BOX_MENU),
+        "panel_size": len(PANEL_47),
+        "panel_nodes_by_route": {r["route_id"]: len(r["panel_nodes"]) for r in ROUTES},
+    }
+
+
+def main():
+    outdir = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
+    os.makedirs(outdir, exist_ok=True)
+    paths = write_routes(outdir)
+    paths.append(write_lookalike_audit(outdir))
+    paths.append(write_vocabulary(outdir))
+    paths.append(write_panel_coverage(outdir))
+    paths.append(write_sources(outdir))
+    s = summary()
+    with open(os.path.join(outdir, "T3-Q3-summary.json"), "w", encoding="utf-8",
+              newline="\n") as fh:
+        json.dump(s, fh, indent=2)
+        fh.write("\n")
+    for p in paths:
+        print("wrote", p)
+    print(json.dumps(s, indent=2))
+
+
+if __name__ == "__main__":
+    main()

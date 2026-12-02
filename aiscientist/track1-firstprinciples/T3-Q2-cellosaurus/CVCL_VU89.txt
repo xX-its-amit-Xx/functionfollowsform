@@ -1,0 +1,51 @@
+ID   HA1E
+AC   CVCL_VU89
+DR   CLO; CLO_0037169
+DR   Cell_Model_Passport; SIDM01712
+DR   DepMap; ACH-001310
+DR   LINCS_LDP; LCL-2090
+DR   Wikidata; Q93937521
+RX   PubMed=9843956;
+RX   PubMed=15509531;
+CC   Part of: Cancer Dependency Map project (DepMap) (includes Cancer Cell Line Encyclopedia - CCLE).
+CC   Genetic integration: Method=Transfection; Gene=HGNC; HGNC:11730; TERT.
+CC   Genetic integration: Method=Transfection; Gene=UniProtKB; P00557; Escherichia coli hygromycin-B 4-O-kinase (hph) (HygR).
+CC   Genetic integration: Method=Transfection; Gene=UniProtKB; P00552; Klebsiella pneumoniae transposon Tn5 neo.
+CC   Genetic integration: Method=Transfection; Gene=UniProtKB; P03070; Simian virus 40 (SV40) large T antigen.
+CC   Transformant: NCBI_TaxID; 1891767; Simian virus 40 (SV40).
+CC   Omics: Genomics; Whole exome sequencing.
+CC   Derived from site: In situ; Kidney; UBERON=UBERON_0002113.
+OX   NCBI_TaxID=9606; ! Homo sapiens (Human)
+HI   CVCL_C9AK ! HA1
+SX   Sex unspecified
+AG   Fetus
+CA   Transformed cell line
+DT   Created: 24-05-19; Last updated: 14-08-25; Version: 11
+//
+RX   PubMed=15509531; DOI=10.1016/S0002-9440(10)63418-9; PMCID=PMC1618658;
+RA   Lu, Xiao-Jun
+RA   Arbiser, Jack Leonard
+RA   West, James
+RA   Hoedt-Miller, Marloes
+RA   Sheridan, Alison
+RA   Govindarajan, Baskaran
+RA   Harral, Julie Wright
+RA   Rodman, David M.
+RA   Fouty, Brian William
+RT   "Tumor necrosis factor-related apoptosis-inducing ligand can induce
+RT   apoptosis in subsets of premalignant cells.";
+RL   Am. J. Pathol. 165:1613-1620(2004).
+//
+RX   PubMed=9843956; DOI=10.1073/pnas.95.25.14723; PMCID=PMC24516;
+RA   Counter, Christopher M.
+RA   Hahn, William Chun
+RA   Wei, Wen-Yi
+RA   Caddle, Stephanie Dickinson
+RA   Beijersbergen, Roderick L.
+RA   Lansdorp, Peter Michael
+RA   Sedivy, John Michael
+RA   Weinberg, Robert Allan
+RT   "Dissociation among in vitro telomerase activity, telomere
+RT   maintenance, and cellular immortalization.";
+RL   Proc. Natl. Acad. Sci. U.S.A. 95:14723-14728(1998).
+//

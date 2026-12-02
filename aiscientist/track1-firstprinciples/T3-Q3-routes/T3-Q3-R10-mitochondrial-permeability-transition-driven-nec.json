@@ -1,0 +1,105 @@
+{
+  "route_id": "R10",
+  "route_name": "Mitochondrial permeability transition-driven necrosis",
+  "nccd2018_term": "Mitochondrial permeability transition (MPT)-driven necrosis",
+  "nccd2018_definition_verbatim": "Mitochondrial permeability transition (MPT)-driven necrosis. Specific form of RCD triggered by perturbations of the intracellular microenvironment and relying on CYPD.",
+  "is_death": true,
+  "definition_only": false,
+  "summary": "A different way for a mitochondrion to fail: not a BAX/BAK pore in the outer membrane but a sudden loss of the INNER membrane's selectivity, so solutes rush in, the organelle swells and the outer membrane tears. It depends on cyclophilin D, the product of PPIF, and the knockout experiment shows this route is genuinely separable from R01.",
+  "steps": [
+    {
+      "step_id": "R10.S1",
+      "from_molecule": "calcium overload or oxidative damage",
+      "to_molecule": "cyclophilin D (PPIF)-dependent permeability transition, mitochondrial swelling, outer-membrane rupture",
+      "relation": "opens",
+      "source": "Baines CP, Kaiser RA, Purcell NH, et al. Loss of cyclophilin D reveals a critical role for mitochondrial permeability transition in cell death. Nature. 2005;434:658-662.",
+      "source_key": "baines2005",
+      "source_type": "primary_research",
+      "source_pmid": "15800627",
+      "source_doi": "10.1038/nature03434",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Ppif (cyclophilin D) null cells resist Ca2+-overload and oxidative-stress death but NOT staurosporine or TNF-alpha death, so the MPT route is separable from the BCL2-family route. Mouse.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "mitochondrial swelling and loss of membrane potential, with rescue by cyclosporin A or PPIF loss",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    },
+    {
+      "step_id": "R10.S2",
+      "from_molecule": "PPIF loss",
+      "to_molecule": "protection from calcium- and oxidative-damage death but NOT from staurosporine or TNF-alpha death",
+      "relation": "separates this route from the BCL2-family route",
+      "source": "Baines CP, Kaiser RA, Purcell NH, et al. Loss of cyclophilin D reveals a critical role for mitochondrial permeability transition in cell death. Nature. 2005;434:658-662.",
+      "source_key": "baines2005",
+      "source_type": "primary_research",
+      "source_pmid": "15800627",
+      "source_doi": "10.1038/nature03434",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Ppif (cyclophilin D) null cells resist Ca2+-overload and oxidative-stress death but NOT staurosporine or TNF-alpha death, so the MPT route is separable from the BCL2-family route. Mouse.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "the SELECTIVITY of the rescue, which is the discriminating observable",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "This is the cleanest 'two routes are not one route' experiment in the bank: the same cells, one genetic change, opposite answers for two kinds of insult."
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "Cyclophilin D is ubiquitous; baines2005 is mouse heart, liver, brain and fibroblasts. No record read here addresses our lines.",
+      "source_key": "baines2005"
+    },
+    "OVCAR8": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "Cyclophilin D is ubiquitous; baines2005 is mouse heart, liver, brain and fibroblasts. No record read here addresses our lines.",
+      "source_key": "baines2005"
+    },
+    "MELJUSO": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "Cyclophilin D is ubiquitous; baines2005 is mouse heart, liver, brain and fibroblasts. No record read here addresses our lines.",
+      "source_key": "baines2005"
+    },
+    "A375": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "Cyclophilin D is ubiquitous; baines2005 is mouse heart, liver, brain and fibroblasts. No record read here addresses our lines.",
+      "source_key": "baines2005"
+    },
+    "HA1E": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "Cyclophilin D is ubiquitous; baines2005 is mouse heart, liver, brain and fibroblasts. No record read here addresses our lines.",
+      "source_key": "baines2005"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Rescue by cyclosporin A (or PPIF loss) that does NOT rescue staurosporine-type death, plus mitochondrial swelling by imaging.",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None. PPIF is not in the panel.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "0 of 47 panel genes are MPT machinery (no PPIF, SLC25A4/5/6, VDAC).",
+    "baines2005 is entirely mouse and entirely about ischaemia-reperfusion and calcium overload, neither of which a pooled culture screen imposes."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 2,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 0
+}

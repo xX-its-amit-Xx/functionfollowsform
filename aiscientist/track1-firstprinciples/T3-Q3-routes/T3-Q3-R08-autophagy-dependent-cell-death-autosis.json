@@ -1,0 +1,124 @@
+{
+  "route_id": "R08",
+  "route_name": "Autophagy-dependent cell death (autosis)",
+  "nccd2018_term": "Autophagy-dependent cell death / Autosis",
+  "nccd2018_definition_verbatim": "Autophagy-dependent cell death. A form of RCD that mechanistically depends on the autophagic machinery (or components thereof). Autosis. A specific instance of autophagy-dependent cell death that critically relies on the plasma membrane Na^+^/K^+^-ATPase.",
+  "is_death": true,
+  "definition_only": false,
+  "summary": "Autophagy is normally how a cell survives starvation: it eats its own components for parts. Pushed hard enough it kills instead, and the killing form called autosis has its own fingerprint - swelling of the space around the nucleus - and its own dependency, the sodium-potassium pump in the plasma membrane. Cardiac glycosides, which block that pump, block the death.",
+  "steps": [
+    {
+      "step_id": "R08.S1",
+      "from_molecule": "Tat-Beclin 1 peptide, starvation or hypoxia-ischaemia",
+      "to_molecule": "excess autophagy: autophagosomes and autolysosomes accumulate",
+      "relation": "induces",
+      "source": "Liu Y, Shoji-Kawata S, Sumpter RM, et al. Autosis is a Na+,K+-ATPase-regulated form of cell death triggered by autophagy-inducing peptides, starvation, and hypoxia-ischemia. Proc Natl Acad Sci U S A. 2013;110:20364-20371.",
+      "source_key": "liu2013",
+      "source_type": "primary_research",
+      "source_pmid": "24277826",
+      "source_doi": "10.1073/pnas.1319661110",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Tat-Beclin 1 causes death blocked by autophagy inhibition but not by apoptosis or necroptosis inhibition; cardiac glycosides and knockdown of the Na+,K+-ATPase alpha-1 subunit block it. HeLa, rat neurons.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "autophagosome and autolysosome counts by electron microscopy",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    },
+    {
+      "step_id": "R08.S2",
+      "from_molecule": "excess autophagy",
+      "to_molecule": "cell death not blocked by apoptosis or necroptosis inhibition",
+      "relation": "causes, dose-dependently",
+      "source": "Liu Y, Shoji-Kawata S, Sumpter RM, et al. Autosis is a Na+,K+-ATPase-regulated form of cell death triggered by autophagy-inducing peptides, starvation, and hypoxia-ischemia. Proc Natl Acad Sci U S A. 2013;110:20364-20371.",
+      "source_key": "liu2013",
+      "source_type": "primary_research",
+      "source_pmid": "24277826",
+      "source_doi": "10.1073/pnas.1319661110",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Tat-Beclin 1 causes death blocked by autophagy inhibition but not by apoptosis or necroptosis inhibition; cardiac glycosides and knockdown of the Na+,K+-ATPase alpha-1 subunit block it. HeLa, rat neurons.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "the inhibitor profile itself: blocked by autophagy inhibition, NOT by apoptosis or necroptosis inhibition",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": "This exclusion pattern is what makes autosis a distinct route rather than apoptosis with extra vesicles."
+    },
+    {
+      "step_id": "R08.S3",
+      "from_molecule": "plasma membrane Na+,K+-ATPase alpha-1 subunit",
+      "to_molecule": "autotic death, blocked by cardiac glycosides or by knockdown",
+      "relation": "is required for",
+      "source": "Liu Y, Shoji-Kawata S, Sumpter RM, et al. Autosis is a Na+,K+-ATPase-regulated form of cell death triggered by autophagy-inducing peptides, starvation, and hypoxia-ischemia. Proc Natl Acad Sci U S A. 2013;110:20364-20371.",
+      "source_key": "liu2013",
+      "source_type": "primary_research",
+      "source_pmid": "24277826",
+      "source_doi": "10.1073/pnas.1319661110",
+      "source_url": null,
+      "read_method": "ABSTRACT",
+      "read_note": "PubMed abstract. Tat-Beclin 1 causes death blocked by autophagy inhibition but not by apoptosis or necroptosis inhibition; cardiac glycosides and knockdown of the Na+,K+-ATPase alpha-1 subunit block it. HeLa, rat neurons.",
+      "cell_lines_capable": "see route.cell_line_switch",
+      "distinguishing_observable": "rescue by a cardiac glycoside, plus focal perinuclear-space swelling morphology",
+      "purchasable_in_box": false,
+      "box_menu_item": null,
+      "note": null
+    }
+  ],
+  "cell_line_switch": {
+    "HAP1": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "The autophagic machinery and the sodium-potassium pump are present in all mammalian cells; liu2013 worked in HeLa and rat neurons. No record read here addresses our lines.",
+      "source_key": "liu2013"
+    },
+    "OVCAR8": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "The autophagic machinery and the sodium-potassium pump are present in all mammalian cells; liu2013 worked in HeLa and rat neurons. No record read here addresses our lines.",
+      "source_key": "liu2013"
+    },
+    "MELJUSO": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "The autophagic machinery and the sodium-potassium pump are present in all mammalian cells; liu2013 worked in HeLa and rat neurons. No record read here addresses our lines.",
+      "source_key": "liu2013"
+    },
+    "A375": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "The autophagic machinery and the sodium-potassium pump are present in all mammalian cells; liu2013 worked in HeLa and rat neurons. No record read here addresses our lines.",
+      "source_key": "liu2013"
+    },
+    "HA1E": {
+      "verdict": "capable_in_principle_unmeasured",
+      "basis": "The autophagic machinery and the sodium-potassium pump are present in all mammalian cells; liu2013 worked in HeLa and rat neurons. No record read here addresses our lines.",
+      "source_key": "liu2013"
+    }
+  },
+  "distinguishing_observable_from_lookalikes": "Electron microscopy for the perinuclear-space swelling, plus the pharmacological exclusion profile (autophagy inhibitor rescues, caspase inhibitor does not, cardiac glycoside rescues).",
+  "observable_purchasable_in_box": false,
+  "box_menu_item": null,
+  "indirect_test_in_box": "None. No autophagy gene is in the panel.",
+  "panel_nodes": [],
+  "cannot_say": [
+    "0 of 47 panel genes are autophagy machinery (no BECN1, ATG5, ATG7, MAP1LC3B, ATP1A1).",
+    "Autosis was defined with a peptide agonist and with starvation. A single amino-acid change in one of our 47 proteins is not known to induce it, and no record read here links any missense change to autosis."
+  ],
+  "schema": "T3-Q3-SCHEMA.md v1",
+  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+  "box_menu_at_curation": [
+    "be_screen",
+    "be_screen:A375",
+    "be_screen:HA1E",
+    "be_screen:HAP1",
+    "be_screen:MELJUSO",
+    "be_screen:OVCAR8",
+    "be_guide",
+    "assay:abundance",
+    "assay:activity",
+    "assay:binding:BARD1",
+    "dms_region:abundance",
+    "dms_region:activity",
+    "dms_region:binding:BARD1"
+  ],
+  "n_steps": 3,
+  "n_steps_unsourced": 0,
+  "n_steps_read_full_or_part": 0
+}

@@ -1,0 +1,330 @@
+gene,evidence_type,available,in_be_panel_47,has_mave_score_set,source
+ARNT,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+ARNT,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+ARNT,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+ARNT,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+ARNT,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+ARNT,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+ARNT,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+BAK1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BAK1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BAK1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+BAK1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+BAK1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+BAK1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+BAK1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+BAX,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BAX,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BAX,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+BAX,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+BAX,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+BAX,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+BAX,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+BCL2L1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BCL2L1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BCL2L1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+BCL2L1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+BCL2L1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+BCL2L1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+BCL2L1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+BCL2L2,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BCL2L2,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BCL2L2,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+BCL2L2,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+BCL2L2,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+BCL2L2,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+BCL2L2,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+BRCA1,be_screen,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BRCA1,be_guide,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BRCA1,edit_efficiency,False,True,True,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+BRCA1,assay:abundance,True,True,True,assays/catalogue.json genes_with_score_set
+BRCA1,assay:activity,True,True,True,assays/catalogue.json genes_with_score_set
+BRCA1,assay:binding:<PARTNER>,True,True,True,assays/catalogue.json genes_with_score_set
+BRCA1,dms_region,True,True,True,assays/catalogue.json genes_with_score_set
+BRCA2,be_screen,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BRCA2,be_guide,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+BRCA2,edit_efficiency,False,True,True,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+BRCA2,assay:abundance,True,True,True,assays/catalogue.json genes_with_score_set
+BRCA2,assay:activity,True,True,True,assays/catalogue.json genes_with_score_set
+BRCA2,assay:binding:<PARTNER>,True,True,True,assays/catalogue.json genes_with_score_set
+BRCA2,dms_region,True,True,True,assays/catalogue.json genes_with_score_set
+CD33,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+CD33,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+CD33,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+CD33,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+CD33,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+CD33,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+CD33,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+CD81,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+CD81,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+CD81,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+CD81,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+CD81,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+CD81,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+CD81,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+CUL3,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+CUL3,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+CUL3,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+CUL3,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+CUL3,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+CUL3,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+CUL3,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+EEF2,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+EEF2,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+EEF2,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+EEF2,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+EEF2,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+EEF2,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+EEF2,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+ELOF1,be_screen,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+ELOF1,be_guide,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+ELOF1,edit_efficiency,False,True,True,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+ELOF1,assay:abundance,True,True,True,assays/catalogue.json genes_with_score_set
+ELOF1,assay:activity,True,True,True,assays/catalogue.json genes_with_score_set
+ELOF1,assay:binding:<PARTNER>,True,True,True,assays/catalogue.json genes_with_score_set
+ELOF1,dms_region,True,True,True,assays/catalogue.json genes_with_score_set
+ERBB2,be_screen,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+ERBB2,be_guide,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+ERBB2,edit_efficiency,False,True,True,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+ERBB2,assay:abundance,True,True,True,assays/catalogue.json genes_with_score_set
+ERBB2,assay:activity,True,True,True,assays/catalogue.json genes_with_score_set
+ERBB2,assay:binding:<PARTNER>,True,True,True,assays/catalogue.json genes_with_score_set
+ERBB2,dms_region,True,True,True,assays/catalogue.json genes_with_score_set
+FAS,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+FAS,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+FAS,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+FAS,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+FAS,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+FAS,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+FAS,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+FBXO42,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+FBXO42,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+FBXO42,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+FBXO42,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+FBXO42,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+FBXO42,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+FBXO42,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+FOXA2,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+FOXA2,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+FOXA2,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+FOXA2,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+FOXA2,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+FOXA2,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+FOXA2,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+HNRNPU,be_screen,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+HNRNPU,be_guide,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+HNRNPU,edit_efficiency,False,True,True,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+HNRNPU,assay:abundance,True,True,True,assays/catalogue.json genes_with_score_set
+HNRNPU,assay:activity,True,True,True,assays/catalogue.json genes_with_score_set
+HNRNPU,assay:binding:<PARTNER>,True,True,True,assays/catalogue.json genes_with_score_set
+HNRNPU,dms_region,True,True,True,assays/catalogue.json genes_with_score_set
+HPRT1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+HPRT1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+HPRT1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+HPRT1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+HPRT1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+HPRT1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+HPRT1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+HRAS,be_screen,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+HRAS,be_guide,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+HRAS,edit_efficiency,False,True,True,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+HRAS,assay:abundance,True,True,True,assays/catalogue.json genes_with_score_set
+HRAS,assay:activity,True,True,True,assays/catalogue.json genes_with_score_set
+HRAS,assay:binding:<PARTNER>,True,True,True,assays/catalogue.json genes_with_score_set
+HRAS,dms_region,True,True,True,assays/catalogue.json genes_with_score_set
+ICAM1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+ICAM1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+ICAM1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+ICAM1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+ICAM1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+ICAM1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+ICAM1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+KPNB1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+KPNB1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+KPNB1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+KPNB1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+KPNB1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+KPNB1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+KPNB1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+KRAS,be_screen,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+KRAS,be_guide,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+KRAS,edit_efficiency,False,True,True,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+KRAS,assay:abundance,True,True,True,assays/catalogue.json genes_with_score_set
+KRAS,assay:activity,True,True,True,assays/catalogue.json genes_with_score_set
+KRAS,assay:binding:<PARTNER>,True,True,True,assays/catalogue.json genes_with_score_set
+KRAS,dms_region,True,True,True,assays/catalogue.json genes_with_score_set
+MCL1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+MCL1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+MCL1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+MCL1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+MCL1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+MCL1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+MCL1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+MED12,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+MED12,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+MED12,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+MED12,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+MED12,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+MED12,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+MED12,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+NF1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NF1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NF1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+NF1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+NF1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+NF1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+NF1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+NF2,be_screen,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NF2,be_guide,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NF2,edit_efficiency,False,True,True,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+NF2,assay:abundance,False,True,True,assays/catalogue.json genes_with_score_set
+NF2,assay:activity,False,True,True,assays/catalogue.json genes_with_score_set
+NF2,assay:binding:<PARTNER>,False,True,True,assays/catalogue.json genes_with_score_set
+NF2,dms_region,False,True,True,assays/catalogue.json genes_with_score_set
+NFE2L2,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NFE2L2,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NFE2L2,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+NFE2L2,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+NFE2L2,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+NFE2L2,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+NFE2L2,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+NRAS,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NRAS,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NRAS,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+NRAS,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+NRAS,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+NRAS,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+NRAS,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+NUDT5,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NUDT5,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+NUDT5,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+NUDT5,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+NUDT5,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+NUDT5,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+NUDT5,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+PAX8,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PAX8,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PAX8,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+PAX8,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+PAX8,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+PAX8,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+PAX8,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+PELP1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PELP1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PELP1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+PELP1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+PELP1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+PELP1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+PELP1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+PEX10,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PEX10,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PEX10,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+PEX10,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+PEX10,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+PEX10,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+PEX10,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+PEX6,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PEX6,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PEX6,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+PEX6,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+PEX6,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+PEX6,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+PEX6,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+PIK3CA,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PIK3CA,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PIK3CA,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+PIK3CA,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+PIK3CA,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+PIK3CA,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+PIK3CA,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+PMAIP1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PMAIP1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PMAIP1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+PMAIP1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+PMAIP1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+PMAIP1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+PMAIP1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+POLR1C,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+POLR1C,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+POLR1C,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+POLR1C,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+POLR1C,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+POLR1C,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+POLR1C,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+PSMA6,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PSMA6,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+PSMA6,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+PSMA6,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+PSMA6,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+PSMA6,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+PSMA6,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+RNH1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+RNH1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+RNH1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+RNH1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+RNH1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+RNH1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+RNH1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+RPS20,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+RPS20,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+RPS20,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+RPS20,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+RPS20,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+RPS20,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+RPS20,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+SF3B1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+SF3B1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+SF3B1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+SF3B1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+SF3B1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+SF3B1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+SF3B1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+SLC25A28,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+SLC25A28,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+SLC25A28,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+SLC25A28,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+SLC25A28,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+SLC25A28,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+SLC25A28,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+SNRPD1,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+SNRPD1,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+SNRPD1,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+SNRPD1,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+SNRPD1,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+SNRPD1,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+SNRPD1,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+SOX10,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+SOX10,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+SOX10,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+SOX10,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+SOX10,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+SOX10,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+SOX10,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+STEAP3,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+STEAP3,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+STEAP3,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+STEAP3,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+STEAP3,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+STEAP3,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+STEAP3,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+TFRC,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+TFRC,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+TFRC,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+TFRC,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+TFRC,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+TFRC,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+TFRC,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+TNFSF10,be_screen,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+TNFSF10,be_guide,True,True,False,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+TNFSF10,edit_efficiency,False,True,False,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+TNFSF10,assay:abundance,False,True,False,assays/catalogue.json genes_with_score_set
+TNFSF10,assay:activity,False,True,False,assays/catalogue.json genes_with_score_set
+TNFSF10,assay:binding:<PARTNER>,False,True,False,assays/catalogue.json genes_with_score_set
+TNFSF10,dms_region,False,True,False,assays/catalogue.json genes_with_score_set
+YAP1,be_screen,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+YAP1,be_guide,True,True,True,C:/Temp/ffff/curated/per_gene_summary.csv (47 panel genes)
+YAP1,edit_efficiency,False,True,True,DECISIONS.md D-051: no editing-efficiency readout exists in Hanna 2021
+YAP1,assay:abundance,True,True,True,assays/catalogue.json genes_with_score_set
+YAP1,assay:activity,True,True,True,assays/catalogue.json genes_with_score_set
+YAP1,assay:binding:<PARTNER>,True,True,True,assays/catalogue.json genes_with_score_set
+YAP1,dms_region,True,True,True,assays/catalogue.json genes_with_score_set

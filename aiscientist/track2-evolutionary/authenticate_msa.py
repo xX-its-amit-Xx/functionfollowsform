@@ -30,6 +30,15 @@ WHAT THE CHECKS COVER
       sequence was silently substituted for an isoform
   C6  every Pfam domain range, which InterPro gives in canonical coordinates,
       translates onto screen positions whose amino acids match
+  C7  the Ensembl GENE ID that produced each alignment is one of the Ensembl gene
+      IDs UniProt cross-references for that accession.  This check was added
+      because it FIRED: Ensembl's gene-symbol lookup returned a paralogue for
+      three of the 47 genes - "FAS" gave FASN (ENSG00000169710, 2,511 aa) instead
+      of FAS/CD95 (ENSG00000026103, 335 aa), "SF3B1" gave SF3B2
+      (ENSG00000087365, 895 aa) instead of SF3B1 (ENSG00000115524, 1,304 aa), and
+      "SNRPD1" gave SNRPD2 (ENSG00000125743, 118 aa) instead of SNRPD1
+      (ENSG00000167088, 119 aa).  A gene symbol is a label; the cross-reference
+      is the identifier.
 
 WHAT THE CHECKS DO NOT COVER
   - They do not check that Compara's orthology calls are correct, only that the
@@ -80,7 +89,13 @@ def sha(s):
 def main():
     lib = load_lib()
     compara_dir = os.environ.get("Q2_COMPARA_DIR", r"C:/Temp/ffff-track2/raw/compara")
+    compara_byid_dir = os.environ.get("Q2_COMPARA_BYID_DIR", r"C:/Temp/ffff-track2/raw/compara_byid")
     pfam_dir = os.environ.get("Q2_PFAM_DIR", r"C:/Temp/ffff-track2/raw/pfam")
+    idres_path = os.path.join(compara_byid_dir, "_id_resolution.json")
+    idres = json.load(open(idres_path, encoding="utf-8")) if os.path.exists(idres_path) else None
+    if idres is None:
+        print("FAIL C7: no Ensembl ID resolution record; run Q2-resolve_ensembl_ids.py first", file=sys.stderr)
+        sys.exit(2)
 
     ref_path = os.path.join(REPO, "features", "reference_sequences.json")
     ref = json.load(open(ref_path, encoding="utf-8"))
@@ -207,8 +222,13 @@ def main():
             rec["canonical_to_screen_map"] = None
             NOTES.append({"gene": g, "note": "no UniProt canonical fasta cached; alignment B unavailable"})
 
-        # ---- C3, C4: Compara human row
-        cpath = os.path.join(compara_dir, f"{g}.json")
+        # ---- C3, C4, C7: Compara human row.  Prefer the ID-keyed fetch when one
+        # exists, because that is the one whose gene identity was resolved from
+        # UniProt rather than from a symbol.
+        byid = os.path.join(compara_byid_dir, f"{g}.json")
+        cpath = byid if os.path.exists(byid) and os.path.getsize(byid) > 200 else os.path.join(compara_dir, f"{g}.json")
+        rec["compara_fetch_route"] = "ensembl_gene_id" if cpath == byid else "gene_symbol"
+        rec["compara_source_file"] = cpath
         if not os.path.exists(cpath):
             fail("C3", f"{g}: no Compara cache at {cpath}")
             per_gene[g] = rec
@@ -228,6 +248,20 @@ def main():
         rec["compara_n_homologies"] = len(homs)
         rec["compara_n_one2one"] = n121
         rec["compara_human_protein_ids"] = sorted(x for x in human_ids if x)
+        # ---- C7: the gene that produced this alignment must be UniProt's gene
+        src_gene_ids = sorted({h["source"].get("id") for h in homs if h.get("source", {}).get("id")})
+        want_ids = idres["xref"].get(g, {}).get("ensembl_gene_ids", [])
+        rec["ensembl_gene_ids_in_alignment"] = src_gene_ids
+        rec["ensembl_gene_ids_from_uniprot"] = want_ids
+        if not want_ids:
+            fail("C7", f"{g}: UniProt lists no Ensembl gene cross-reference; gene identity unverifiable")
+        elif any(x not in want_ids for x in src_gene_ids):
+            fail(
+                "C7",
+                f"{g}: alignment was built from Ensembl gene(s) {src_gene_ids}, but UniProt "
+                f"{e['uniprot_accession']} cross-references {want_ids}. A gene symbol resolved to a "
+                "different gene - most likely a paralogue with a similar name.",
+            )
         if len(human_rows) == 0:
             fail("C3", f"{g}: no one-to-one orthologues in the Compara response")
             per_gene[g] = rec
@@ -305,7 +339,9 @@ def main():
         "failures": FAILURES,
         "notes": NOTES,
         "compara_dir": compara_dir,
+        "compara_byid_dir": compara_byid_dir,
         "pfam_dir": pfam_dir,
+        "ensembl_id_resolution": idres["symbol_vs_uniprot"] if idres else None,
         "compara_release": (
             json.load(open(os.path.join(compara_dir, "_release.json"), encoding="utf-8"))
             if os.path.exists(os.path.join(compara_dir, "_release.json"))

@@ -1,0 +1,89 @@
+{
+ "measure": "residues at pLDDT >= 70 in the 46 predicted models, excluding prolines themselves; alpha basin phi in [-160,-20] and psi in [-120,50]; zeta basin phi in [-180,-90] and psi in [40,100]; pre-proline means the NEXT residue is a proline",
+ "by_dssp_class": [
+  {
+   "dssp": "-",
+   "preproline_n": 206,
+   "preproline_in_alpha": 0,
+   "preproline_frac_alpha": 0.0,
+   "other_n": 1561,
+   "other_in_alpha": 499,
+   "other_frac_alpha": 0.3197,
+   "ratio": 0.0,
+   "preproline_frac_zeta": 0.0825,
+   "other_frac_zeta": 0.0224
+  },
+  {
+   "dssp": "B",
+   "preproline_n": 12,
+   "preproline_in_alpha": 0,
+   "preproline_frac_alpha": 0.0,
+   "other_n": 158,
+   "other_in_alpha": 0,
+   "other_frac_alpha": 0.0,
+   "ratio": null,
+   "preproline_frac_zeta": 0.0833,
+   "other_frac_zeta": 0.019
+  },
+  {
+   "dssp": "E",
+   "preproline_n": 59,
+   "preproline_in_alpha": 0,
+   "preproline_frac_alpha": 0.0,
+   "other_n": 2299,
+   "other_in_alpha": 0,
+   "other_frac_alpha": 0.0,
+   "ratio": null,
+   "preproline_frac_zeta": 0.0508,
+   "other_frac_zeta": 0.0139
+  },
+  {
+   "dssp": "G",
+   "preproline_n": 14,
+   "preproline_in_alpha": 14,
+   "preproline_frac_alpha": 1.0,
+   "other_n": 742,
+   "other_in_alpha": 708,
+   "other_frac_alpha": 0.9542,
+   "ratio": 1.048,
+   "preproline_frac_zeta": 0.0,
+   "other_frac_zeta": 0.0013
+  },
+  {
+   "dssp": "H",
+   "preproline_n": 75,
+   "preproline_in_alpha": 75,
+   "preproline_frac_alpha": 1.0,
+   "other_n": 7956,
+   "other_in_alpha": 7940,
+   "other_frac_alpha": 0.998,
+   "ratio": 1.002,
+   "preproline_frac_zeta": 0.0,
+   "other_frac_zeta": 0.0003
+  },
+  {
+   "dssp": "I",
+   "preproline_n": 2,
+   "preproline_in_alpha": 2,
+   "preproline_frac_alpha": 1.0,
+   "other_n": 25,
+   "other_in_alpha": 25,
+   "other_frac_alpha": 1.0,
+   "ratio": 1.0,
+   "preproline_frac_zeta": 0.0,
+   "other_frac_zeta": 0.0
+  },
+  {
+   "dssp": "T",
+   "preproline_n": 304,
+   "preproline_in_alpha": 9,
+   "preproline_frac_alpha": 0.0296,
+   "other_n": 2385,
+   "other_in_alpha": 991,
+   "other_frac_alpha": 0.4155,
+   "ratio": 0.071,
+   "preproline_frac_zeta": 0.1908,
+   "other_frac_zeta": 0.0214
+  }
+ ]
+}
