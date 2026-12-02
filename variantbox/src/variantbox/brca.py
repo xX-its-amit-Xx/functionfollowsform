@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from Bio import SeqIO
 
-from .common import file_hash
+from .common import file_hash, urn_cache_path
 from .data import _control_summary
 from .sequtil import translate_codon
 
@@ -18,7 +18,7 @@ def parse_brca(cfg):
     raw = cfg.path("raw")
     source = cfg["source"]
     urn, accession = source["urn"], source["transcript"]
-    metadata_path, scores_path = [raw / f"{urn}.{s}" for s in ("metadata.json", "scores.csv")]
+    metadata_path, scores_path = [urn_cache_path(raw, urn, s) for s in ("metadata.json", "scores.csv")]
     metadata = json.loads(metadata_path.read_text())
     if metadata["urn"] != urn or metadata["license"]["shortName"] != "CC0":
         raise ValueError("unexpected BRCA source identity or license")

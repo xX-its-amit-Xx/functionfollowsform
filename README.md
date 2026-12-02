@@ -1,6 +1,6 @@
 # FunctionFollowsForm
 
-Two halves of one project, by two workstreams:
+Two halves of one project, by two workstreams (now joined by `variantbox/` and `knowledge/` — see [`INTEGRATION.md`](INTEGRATION.md) and [`BRAIN.md`](BRAIN.md), and run `python -P check_all.py` to verify all four workstreams at once):
 
 - **the sandbox** an agent runs inside, built on BroadBox (`sandboxes/`), and
 - **the evaluation harness** that scores a run (`sandbox_eval/`).
@@ -133,8 +133,10 @@ Yoochan
 
 ## Usage
 
-    uv run --env-file .env agent.py <table-file> "<question>"   # prints yes or no; use - to read the table from stdin
-    uv run --env-file .env ui.py                                  # opens a local web page at http://127.0.0.1:8000
+> **Note:** `agent.py`, `ui.py` and `prepare_screen.py` below were upstream scratchpad drivers in the knowledge-layer author's local repo (`ai-coscientist`) and are not tracked in this merged repository; their precomputed QC summary is committed at `knowledge/evidence/hanna2021_measured_qc.json`, and the runnable modules in this repository are `src/mechanismbox/` (`tests/test_knowledge.py`, `tests/test_episode.py`, and `python -m mechanismbox.cli`).
+
+    uv run --env-file .env agent.py <table-file> "<question>"   # upstream scratchpad CLI (not in repo)
+    uv run --env-file .env ui.py                                  # upstream local UI (not in repo)
 
 ## Screen data
 
@@ -229,7 +231,7 @@ A policy consumes it in one line, with no edit to the policy module:
 `context_for_observation(assay_id=..., fate=..., z=...)` swaps the purchase priors for the ones
 about reading a revealed result. Tests:
 
-    uv run python -I tests/test_knowledge.py
+    PYTHONPATH=src python -P tests/test_knowledge.py
 
 ## Budgeted discovery episode
 
@@ -238,11 +240,11 @@ discovery on the BRCA1/BRCA2 missense slice and emit exactly the artifacts the t
 `sandbox_eval` harness consumes. Nothing here computes the primary metric: `cli.py` shells out to
 `evaluation/molecular.py`, `evaluation/credit_curve.py` and `evaluation/validate_trace.py`.
 
-    PYTHONPATH=src uv run python -m mechanismbox.cli dataset
-    PYTHONPATH=src uv run python -m mechanismbox.cli split --seed 1
-    PYTHONPATH=src uv run python -m mechanismbox.cli run --policy priors --seed 1
-    PYTHONPATH=src uv run python -m mechanismbox.cli compare --seeds 1,2,3,4,5
-    uv run python -I tests/test_episode.py        # 41 checks
+    PYTHONPATH=src python -P -m mechanismbox.cli dataset
+    PYTHONPATH=src python -P -m mechanismbox.cli split --seed 1
+    PYTHONPATH=src python -P -m mechanismbox.cli run --policy priors --seed 1
+    PYTHONPATH=src python -P -m mechanismbox.cli compare --seeds 1,2,3,4,5
+    PYTHONPATH=src python -P tests/test_episode.py        # 43 checks (uses synthetic slice when TSV is absent)
 
 The evaluator's location comes from `--eval-dir` or `$SANDBOX_EVAL`.
 

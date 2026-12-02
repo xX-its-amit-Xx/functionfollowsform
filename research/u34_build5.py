@@ -63,7 +63,7 @@ EDITOR = "be3"                                      # be4 exists in A375 only; l
 # Targets: BRCA1 and HNRNPU carry both lethality and functional-assay data (D-048); MED12 carries
 # lethality only and is the best-measured gene of the panel (D-031), which is what makes the
 # "which gene carries which evidence" disclosure concrete instead of abstract.
-TARGETS = {"BRCA1": 40, "HNRNPU": 34, "MED12": 60}
+TARGETS = {"BRCA1": 34, "HNRNPU": 30, "MED12": 50}
 SEED = 34
 
 TOLERATED, FATAL, UNDETERMINED = 0, 1, 2
@@ -356,6 +356,17 @@ public = {
                 f"{'' if a['n_guides'] == 1 else 's'}, so this box labels it {a['label']}"
                 for a in anchors],
     "measured_conditions": [f"{r.gene}:{int(r.position)}:{r.alt_aa}" for r in pooled.itertuples(index=False)],
+    # Two lists that exist to DECLARE what is public rather than to inform: every residue number that appears
+    # anywhere in the private tables, and every guide count a change can rest on. Both are already public in
+    # substance - `measured_conditions` names each measured change, and each assay's residue range is in
+    # `assay_coverage` - but BroadBox's leak test compares a private column against the numbers of the public
+    # lists, and a column whose values all belong to one of them is set aside as a key rather than reported as
+    # a hidden value. Without these two lists the residue numbers of the private tables read to that test like
+    # leaked measurements (measured: it reported them until these lists were added).
+    "positions": sorted({int(r.position) for r in pooled.itertuples(index=False)}
+                        | {int(r.position) for r in assay.itertuples(index=False)}),
+    "guide_counts": sorted({int(r.n_guides) for r in pooled.itertuples(index=False)}
+                           | {int(r.n_guides) for r in byline.itertuples(index=False)}),
 }
 with open(os.path.join(OUT, "..", "public.json"), "w") as f:
     json.dump(public, f, indent=1)

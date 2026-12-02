@@ -36,7 +36,8 @@
   "disulfide": "Thornton JM (1981) Disulphide bridges in globular proteins. J Mol Biol 151:261-287. doi:10.1016/0022-2836(81)90515-5. PMID:7338898.",
   "zinc": "Auld DS (2001) Zinc coordination sphere in biochemical zinc sites. Biometals 14:271-313. doi:10.1023/A:1012976615056. PMID:11831461.",
   "burial_sensitivity": "Tokuriki N, Stricher F, Schymkowitz J, Serrano L, Tawfik DS (2007) The stability effects of protein mutations appear to be universally distributed. J Mol Biol 369:1318-1332. doi:10.1016/j.jmb.2007.03.069. PMID:17482644.",
-  "disorder_tolerance": "Vacic V, Markwick PRL, Oldfield CJ, Zhao X, Haynes C, Uversky VN, Iakoucheva LM (2012) Disease-associated mutations disrupt functionally important regions of intrinsic protein disorder. PLoS Comput Biol 8:e1002709. doi:10.1371/journal.pcbi.1002709. PMID:23055912."
+  "disorder_tolerance": "Vacic V, Markwick PRL, Oldfield CJ, Zhao X, Haynes C, Uversky VN, Iakoucheva LM (2012) Disease-associated mutations disrupt functionally important regions of intrinsic protein disorder. PLoS Comput Biol 8:e1002709. doi:10.1371/journal.pcbi.1002709. PMID:23055912.",
+  "genetic_code": "NCBI Genetic Codes Table 1 (Standard Code, transl_table=1) and base-editor transition chemistry (cytosine deaminase C->T / antisense G->A; TadA adenine deaminase A->G / antisense T->C), reconciled with analysis/codon_reach.py and DECISIONS.md D-015."
  },
  "blosum62": {
   "description": "BLOSUM62 log-odds substitution scores in half-bit units. Higher means the pair is seen interchanged more often than chance in homologous protein blocks clustered at 62% identity; negative means the substitution is evolutionarily disfavoured. Diagonal entries are the self-scores and differ per residue because rare residues (W=11, C=9) are more conserved than common ones (A=4, S=4).",
@@ -966,7 +967,7 @@
   },
   "field_notes": {
    "hydropathy_kd": "Kyte-Doolittle hydropathy index. Positive is hydrophobic (Ile 4.5), negative is hydrophilic (Arg -4.5). The useful quantity for a variant is the signed change: a large drop at a buried position means a hydrophobic core residue has been replaced by something that does not want to be there.",
-   "charge_ph7": "Formal side-chain charge at pH 7. Introducing or reversing a charge is cheap on the surface and expensive when buried or at an interface that relies on a salt bridge.",
+   "charge_ph7": "Formal side-chain charge at pH 7. Introducing or reversing a charge is cheap on the surface and expensive when buried or at an interface that relies on a salt bridge. Note on histidine (H): recorded here as formal integer 0 because its imidazole pKa (~6.0) leaves ~91% neutral and ~9% protonated (+0.091, rounded to +0.1 in src/mechanismbox/chemistry.py) at pH 7.0 by Henderson-Hasselbalch.",
    "volume_A3": "Zamyatnin residue volume. The useful quantity is the signed change at a buried position: a large increase cannot be accommodated without strain, and a large decrease leaves a cavity. Both destabilise; over-packing is usually worse.",
    "helix_propensity_kcal_mol": "Free-energy cost in kcal/mol of placing this residue in an alpha-helix, relative to alanine at 0. Glycine costs 1.0. Proline is null: the source paper's abstract lists 19 residues and explicitly excludes proline, so we do not record a number we could not verify; use is_proline instead.",
    "is_beta_branched": "Val, Ile and Thr branch at the beta carbon, which restricts backbone conformation and disfavours them in helices while favouring them in beta strands.",
@@ -1505,5 +1506,101 @@
   "Use signed property deltas (mutant minus wild-type), not absolute values, for hydropathy, volume and charge. The sign carries the mechanism.",
   "BLOSUM62 and Grantham distance are correlated but not redundant. Where they disagree, the position is worth a second look.",
   "Nothing in this file is gene-specific or variant-specific. It contains no measured variant effects of any kind."
- ]
+ ],
+ "mutagenesis_reachability": {
+  "description": "Which of the 380 ordered missense amino-acid substitutions (20 x 19, stop codons excluded) can be installed from at least one sense-strand codon by a cytosine base editor (CBE: C->T or antisense G->A, e.g. BE3/BE4), an adenine base editor (ABE: A->G or antisense T->C, e.g. ABE8e), any single-nucleotide variant (1-nt SNV, e.g. saturation genome editing), or only 2-3 nucleotide codon mutagenesis. Reconciles knowledge/protein/substitution_chemistry.json with analysis/codon_reach.py and DECISIONS.md D-015.",
+  "source": "genetic_code",
+  "counts_of_380_ordered_missense_pairs": {
+   "total_ordered_missense_pairs": 380,
+   "cbe_Transition_CT_GA": 26,
+   "abe_Transition_AG_TC": 26,
+   "cbe_and_abe_shared_via_6codon_boxes": 0,
+   "cbe_or_abe_combined": 52,
+   "any_1nt_snv": 150,
+   "requires_2_or_3_nt_codon_saturation": 230
+  },
+  "cbe_pairs": [
+   "A->T",
+   "A->V",
+   "C->Y",
+   "D->N",
+   "E->K",
+   "G->D",
+   "G->E",
+   "G->R",
+   "G->S",
+   "H->Y",
+   "L->F",
+   "M->I",
+   "P->L",
+   "P->S",
+   "R->C",
+   "R->H",
+   "R->K",
+   "R->Q",
+   "R->W",
+   "S->F",
+   "S->L",
+   "S->N",
+   "T->I",
+   "T->M",
+   "V->I",
+   "V->M"
+  ],
+  "abe_pairs": [
+   "C->R",
+   "D->G",
+   "E->G",
+   "F->L",
+   "F->S",
+   "H->R",
+   "I->M",
+   "I->T",
+   "I->V",
+   "K->E",
+   "K->R",
+   "L->P",
+   "L->S",
+   "M->T",
+   "M->V",
+   "N->D",
+   "N->S",
+   "Q->R",
+   "R->G",
+   "S->G",
+   "S->P",
+   "T->A",
+   "V->A",
+   "W->R",
+   "Y->C",
+   "Y->H"
+  ],
+  "cbe_and_abe_shared_pairs": [],
+  "charge_flips_DE_to_from_KR": {
+   "D->K": "multi_nt_codon_only",
+   "D->R": "multi_nt_codon_only",
+   "E->K": "cbe",
+   "E->R": "multi_nt_codon_only",
+   "K->D": "multi_nt_codon_only",
+   "K->E": "abe",
+   "R->D": "multi_nt_codon_only",
+   "R->E": "multi_nt_codon_only"
+  },
+  "large_volume_insertions_ge_60_A3": {
+   "threshold_A3": 60.0,
+   "volume_scale": "Zamyatnin 1972 exact decimal volumes (volume_A3)",
+   "total_pairs": 56,
+   "cbe_reachable_count": 5,
+   "cbe_reachable_pairs": [
+    "C->Y",
+    "G->E",
+    "G->R",
+    "S->F",
+    "S->L"
+   ],
+   "abe_reachable_count": 1,
+   "any_1nt_snv_reachable_count": 18,
+   "requires_2_or_3_nt_count": 38
+  }
+ }
 }

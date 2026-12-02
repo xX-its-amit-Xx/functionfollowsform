@@ -10,9 +10,18 @@ def rd(n):
 def j(n, default):
     p = os.path.join(proj, n)
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
-tasks = json.load(open(os.path.join(root, "tasks.json")))
-runs = [{k: r.get(k) for k in ("id","time","agent","precision_at_10","spearman","random_baseline","oracle_calls","notes","notebook","experiments","refused")}
-        for r in (json.load(open(f)) for f in sorted(glob.glob(os.path.join(proj, "runs", "*.json"))))]
+tasks = json.load(open(os.path.join(root, "tasks.json"), encoding="utf-8"))
+RUN_KEYS = (
+    "id", "time", "agent", "box", "precision_at_10", "mean_missense_mcc",
+    "mean_missense_mcc_pct_of_ceiling", "spearman", "random_baseline", "oracle_calls",
+    "missense_mcc_per_protein", "missense_mcc_per_protein_pct_of_ceiling",
+    "stopgain_mcc_per_protein", "precision_missense_per_protein",
+    "recall_missense_per_protein", "spearman_per_protein", "metric_note",
+    "notes", "notebook", "experiments", "refused",
+)
+runs = [{k: r.get(k) for k in RUN_KEYS if k in r or k in ("id","time","agent","precision_at_10","spearman","random_baseline","oracle_calls","notes","notebook","experiments","refused")}
+        for r in (json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(proj, "runs", "*.json")))
+                  if not os.path.basename(f).startswith("credit_curve-"))]
 decisions = []
 for blk in re.split(r"(?m)^## ", rd("DECISIONS.md"))[1:]:
     head, _, body = blk.partition("\n"); decisions.append({"title": head.strip(), "body": body.strip()})

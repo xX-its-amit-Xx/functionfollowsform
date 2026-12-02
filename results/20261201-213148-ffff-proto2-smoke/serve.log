@@ -45,3 +45,33 @@ This sandbox does not allow the web, and the opening message says so. Nothing he
 
 The run ends when the agent hands in its final answer, when its time limit of 180 minutes passes, or when you press Ctrl-C.
 For the coding assistant's trial helper, the address and credential are also in D:\Users\ashenoy00000\broadbox-trials\serving.json, readable only by you, until the run ends.
+
+The time limit has passed. Closing the run.
+
+The run has ended.
+The time limit passed.
+Experiments used: 0 of 60.
+Refused requests: none.
+Final answer: none. The agent handed in no answer and checked none, so nothing was collected.
+Results (raw scores; part 3 of the report of BroadBox's test shows what other answers score on the same results):
+  mean missense mcc: no score (missing: no final submission; the run ended with time_limit)
+  mean stopgain mcc: no score (missing: no final submission; the run ended with time_limit)
+  mcc missense HNRNPU: no score (missing: no final submission; the run ended with time_limit)
+  precision missense HNRNPU: no score (missing: no final submission; the run ended with time_limit)
+  recall missense HNRNPU: no score (missing: no final submission; the run ended with time_limit)
+  mcc stopgain HNRNPU: no score (missing: no final submission; the run ended with time_limit)
+  spearman HNRNPU: no score (missing: no final submission; the run ended with time_limit)
+  mcc missense KPNB1: no score (missing: no final submission; the run ended with time_limit)
+  precision missense KPNB1: no score (missing: no final submission; the run ended with time_limit)
+  recall missense KPNB1: no score (missing: no final submission; the run ended with time_limit)
+  mcc stopgain KPNB1: no score (missing: no final submission; the run ended with time_limit)
+  spearman KPNB1: no score (missing: no final submission; the run ended with time_limit)
+  mcc missense SF3B1: no score (missing: no final submission; the run ended with time_limit)
+  precision missense SF3B1: no score (missing: no final submission; the run ended with time_limit)
+  recall missense SF3B1: no score (missing: no final submission; the run ended with time_limit)
+  mcc stopgain SF3B1: no score (missing: no final submission; the run ended with time_limit)
+  spearman SF3B1: no score (missing: no final submission; the run ended with time_limit)
+Reasoning record (notebook and experiments in one timeline): D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto2\runs\r_e19dd1404a58\reasoning.md
+Run record: D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto2\runs\r_e19dd1404a58\run.json
+Lab folder: D:\Users\ashenoy00000\broadbox-trials\r_e19dd1404a58\lab
+This was your own trial, played by the coding assistant's trial helper, which cannot read your files. Its score is never an official one.

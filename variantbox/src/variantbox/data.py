@@ -13,7 +13,7 @@ from scipy.stats import spearmanr
 
 from .config import Config
 from .sequtil import AA3_TO_1, blosum62
-from .common import AMINO_ACIDS, VERSION, digest, file_hash, write_json
+from .common import AMINO_ACIDS, VERSION, digest, file_hash, urn_cache_path, write_json
 
 REPLICATES = [f"standardized_score_replicate_{i}" for i in (1, 2, 3)]
 
@@ -26,7 +26,7 @@ def fetch(cfg: Config) -> dict:
     for spec in cfg["assays"].values():
         urn = spec["urn"]
         for suffix, ext in (("", "metadata.json"), ("/scores", "scores.csv")):
-            path = raw / f"{urn}.{ext}"
+            path = urn_cache_path(raw, urn, ext)
             if not path.exists():
                 url = f"https://api.mavedb.org/api/v1/score-sets/{urn}{suffix}"
                 with urllib.request.urlopen(url, timeout=60) as response:
@@ -70,7 +70,7 @@ def _parse(cfg: Config):
     observations, controls, sources, audit = [], {}, {}, {}
     for assay, spec in cfg["assays"].items():
         urn = spec["urn"]
-        mp, sp = (cfg.path("raw") / f"{urn}.{s}" for s in ("metadata.json", "scores.csv"))
+        mp, sp = (urn_cache_path(cfg.path("raw"), urn, s) for s in ("metadata.json", "scores.csv"))
         meta = json.loads(mp.read_text())
         if meta["urn"] != urn or meta["license"]["shortName"] != "CC0":
             raise ValueError("unexpected source identity or license")

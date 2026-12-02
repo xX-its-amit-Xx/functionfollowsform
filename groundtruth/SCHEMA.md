@@ -47,7 +47,9 @@ for example `brca2-d2723n-hdr-assay.json`.
   rescue, protein level, localisation, imaging); `T3` a purified-protein or structural result
   (activity, binding, stability, a structure).
 - `mechanism_class`: one of `lost interface`, `misfolding or destabilisation`, `mislocalisation`,
-  `splicing or RNA level`, `dominant-negative or gain-of-function toxicity`, `unexplained`.
+  `splicing or RNA level`, `dominant-negative or gain-of-function toxicity`,
+  `every tested partner lost at once with normal abundance` (for upstream cofactor or nucleotide
+  defects such as KRAS S17N; `DECISIONS.md` D-027, D-044), `unexplained`.
   **`catalytic loss` is deliberately not offered**: zero of 3,537 measured positions in this gene
   panel fall in a UniProt active site, so it is a class nothing here can be right about while still
   being guessable into (`DECISIONS.md` D-020).

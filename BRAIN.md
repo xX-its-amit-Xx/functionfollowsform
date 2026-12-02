@@ -1,0 +1,87 @@
+# BRAIN: FunctionFollowsForm
+
+*Last updated: 2026-12-01 (portable project memory; private by default — cut `BRAIN-public.md` before external sharing).*
+
+## 1. In one breath
+**FunctionFollowsForm** is a scientific evaluation benchmark and agent harness built for the Broad Institute BroadBox Science Hackathon (1–2 December 2026) by Amit Shenoy, Aleena, Hoang, Patrick, and Yoochan.
+It tests whether an artificial intelligence (AI) scientist given a limited experimental budget can move beyond predicting **which** single-amino-acid mutations kill human cells to assembling and verifying **why** they kill — down to the physical chain of molecules, protein folds, and binding interfaces.
+Four parallel workstreams live together in this repository: the BroadBox sandboxes (`sandboxes/`, `starter/sandboxes/`), the zero-dependency evaluation suite (`sandbox_eval/`), the nucleotide- and assay-resolved landscape sandboxes (`variantbox/`), and the prior-knowledge plus budgeted-acquisition engine (`knowledge/`, `src/mechanismbox/`).
+
+## 2. The map
+
+```mermaid
+flowchart TD
+    subgraph Inputs["Public Experimental & Reference Sources"]
+        Z4["Hanna et al. 2021 Base-Editing Screens (Zenodo Dataset 4: 47 genes, 5 cell lines)"]
+        MAVE["MaveDB Multiplexed Assays (KRAS, ERBB2, BRCA1, BRCA2 abundance/activity/binding)"]
+        CHEM["Reference Chemistry & Genetic Code (BLOSUM62, Grantham, Zamyatnin, Codon Table)"]
+    end
+
+    subgraph Sandboxes["Agent Runtime Environments"]
+        BB["BroadBox Sandboxes (sandboxes/ffff-proto* & starter/sandboxes/)"]
+        VB["VariantBox Tasks (variantbox/: KRAS & BRCA1/2 HTTP/MCP labs)"]
+    end
+
+    subgraph AgentSide["Agent Knowledge & Acquisition Harness"]
+        KP["25 Validated Priors (knowledge/priors/*.json)"]
+        MB["MechanismBox Engine & Policies (src/mechanismbox/)"]
+    end
+
+    subgraph Grading["Sealed Scoring & Audit Layer"]
+        LA["No-Leak Surface Audit (harness/leak_audit.py)"]
+        SE["Independent Evaluator (sandbox_eval/evaluation/*.py)"]
+        JR["Post-Run Evidence Judge (harness/judge_run.py)"]
+        CA["Unified Repo Health Check (check_all.py)"]
+    end
+
+    Z4 -->|"data/curate_zenodo.py"| BB
+    Z4 -->|"sandbox_eval/ingest/"| SE
+    MAVE -->|"assays/ & variantbox/data.py"| BB
+    MAVE --> VB
+    CHEM -->|"src/mechanismbox/chemistry.py"| MB
+    KP -->|"knowledge.select() (agent side only)"| MB
+    BB -->|"run-record/ & submission.json"| JR
+    JR -->|"imports mechanism_judge.py"| SE
+    MB -->|"ledger.jsonl & predictions CSV"| SE
+    BB --> LA
+    CA -->|"verifies all 4 workstreams"| Grading
+```
+
+## 3. How we got here (key decisions, newest last)
+Full log with reserved ID blocks lives in [`DECISIONS.md`](DECISIONS.md) (`D-001..D-099` orchestrator, `D-100..` judging, `D-200..` cases, `D-300..` features):
+
+- **2026-12-01 (`D-013` — Per-protein hold-out, rejecting whole-gene hold-out):** `ffff-proto` held out entire genes; a zero-experiment agent matched the 60-experiment trial (`0.30` top-10 precision) purely by recalling from literature which genes are essential to cell survival and picking stop codons (`*`, premature protein truncations). Switched in `ffff-proto2` to holding out residues *within* each target protein so every candidate shares the same gene essentiality.
+- **2026-12-01 (`D-015` — Genetic-code reachability audited, rejecting saturation assumptions):** Cytosine base editors (CBEs, such as BE3 and BE4, which chemically deaminate cytosine `C` to uracil `U` read as thymine `T`, or `G` to `A` on the opposite DNA strand) can reach only **26 of the 380** ordered amino-acid swaps (`6.8%`), and glutamate-to-lysine (`E->K`) is the only charge reversal (`D/E <-> K/R`) CBEs can make. Any task requiring full 19-substitution chemistry at one site must expose deep mutational scanning (DMS) or saturation genome editing (SGE) data alongside base editing.
+- **2026-12-01 (`D-018`, `D-020` — What guide depletion cannot grade):** Base-editing screens measure log2 fold change (LFC: base-2 logarithm of guide ribonucleic acid abundance after cell growth divided by starting plasmid deoxyribonucleic acid abundance). Depletion means cells vanished or divided more slowly — it carries zero information on apoptosis versus cell-cycle arrest, and **0 of 3,537** screened positions sit in a UniProt enzyme active site. Removed `"catalytic loss"` from mechanism options (guessable, never right here) and separated *evidence-grounding judgement* (`sandbox_eval/evaluation/mechanism_judge.py`) from *molecular readout scoring*.
+- **2026-12-01 (`D-021`, `D-023`, `D-024` — Missense scored separately from stop-gains; undefined is `not_comparable`, never `0`):** Stop-gains (`*`) confounded three early analyses because they simultaneously kill cells most often, appear most in ClinVar (a public clinical variant archive), and are trivial to spot. Task 1 now scores missense swaps (one amino acid to another) separately via Matthews correlation coefficient (MCC, a balanced binary correlation from `-1` to `+1`), reporting constant predictions as `not_comparable` rather than `0` (since MCC divides by zero when variance is zero).
+- **2026-12-01 (`D-027`, `D-043`, `D-044`, `D-045` — Priced multi-modal experiment menu and three-valued edits):** Because 60 pooled LFC lookups could not beat a free baseline on binary lethality, `PROTO5-SPEC.md` introduces (a) three-valued labels (`fatal`, `tolerated`, `undetermined`) because near-zero LFC mixes harmless edits with failed deamination where the enzyme never edited the DNA, (b) cell-line- and guide-resolved base-editing purchases to buy *generality* and *reliability*, and (c) stepwise functional assays (`abundance` -> `activity` -> `partner binding`) on KRAS and ERBB2, where losing all partners at normal protein abundance diagnoses a nucleotide/cofactor defect (e.g., KRAS `S17N` losing magnesium-coordinated guanosine triphosphate, GTP) rather than a single broken binding surface.
+- **2026-12-01 (`D-040`, `D-215`, `D-317` — Zero gene exclusions; scope stated on every count):** Across all 47 genes, zero genes have enough replicate pairs (`>= 16` needed at 25% base fatality) to prove true insensitivity (`P < 0.05`). Published a measurement-adequacy map instead of an exclusion list: in missense scope, **37 capable**, **6 under-measured**, **4 never replicated for missense** (`KRAS`, `PMAIP1`, `RPS20`, `SNRPD1`), **0 excluded**.
+- **2026-12-01 (Cross-workstream audit & integration hardening):** Fixed Windows NTFS (New Technology File System) colon-filename crashes and HTTP loopback proxy interception in `variantbox/`, restored `SealedLeak` export and `sandbox_eval` path wiring plus synthetic slice fallback in `mechanismbox`, removed non-standard `NaN` literals from JSON files, reconciled genetic-code reachability in `knowledge/protein/substitution_chemistry.json`, fixed multi-stage submission in `harness/smoke_agent.py`, and added `check_all.py`.
+
+## 4. What we believe, and how strongly
+- **`Measured` — Replicate noise sets a +0.45 MCC ceiling on binary lethality, not 1.00:** Predicting one guide RNA's fatal call from an independent guide RNA making the *exact same* amino-acid change yields pooled missense MCC `+0.441` to `+0.462` (`DECISIONS.md` `D-030`). Moreover, `84%` of held-out changes rest on a single guide, and two guides targeting the same change differ by `0.349` LFC on average (comparable to negative-control standard deviation `0.34–0.45`).
+- **`Measured` — Core destabilisation outnumbers interface loss roughly 2:1 among lethal missense hits:** Across mapped structural features (`D-036`, `D-306`), buried hydrophobic-core disruptions enrich `2.29x` versus `1.15x` at annotated protein-protein interfaces; in paired KRAS MaveDB assays (`3,727` changes), `920` are destabilised (low abundance) versus `288` abundance-normal functional lesions (`~70` single-interface losses).
+- **`Measured` — Immediate sequence neighbourhood carries free signal unless splits block by >=25 residues:** In `src/mechanismbox/splits.py`, a simple neighbour average reaches Spearman `+0.24` when adjacent residues are visible and drops to `-0.02` when whole `25`-residue contiguous blocks are held out together.
+- **`Measured` — Four genes use non-canonical protein isoforms in the screen table:** `BRCA1` (`P38398-7`), `HNRNPU` (`Q00839-2`), `NF1` (`P21359-2`), and `PELP1` (`ENSP00000301396`). Joining residue numbers to canonical UniProt without isoform mapping scrambles structural coordinates (`D-019`, verified across `3,545/3,545` rows).
+- **`Measured` (What did NOT work):** (1) Whole-gene hold-out (`ffff-proto` — beaten by zero-experiment gene reputation + stop-gains); (2) Pooling stop-gains with missense in Task 1 (`ffff-proto2` pre-`u23` — tied by stop-gain rule); (3) Single-axis pooled-LFC budget (`ffff-proto2`/`proto3` — 60 neighbour lookups scored `-0.024` to `+0.107` missense MCC, below the 95th percentile of random draws `+0.184`, though beating zero-experiment baselines on continuous LFC Spearman `+0.378` vs `+0.346`); (4) DisMech as variant-level ground truth (`groundtruth/merge_dismech.py` — disease-level and AI-curated, yielding `0` independent task-3 truth rows).
+- **`Hypothesis` — Multi-modal priced menus (`ffff-proto5`) will separate strong experimental design from recall:** Allowing agents to buy per-cell-line LFC, second-guide replicates, editing-efficiency checks, and ordered abundance -> activity -> partner-binding assays should make credit-spending order itself diagnostic of scientific reasoning (`PROTO5-SPEC.md`).
+
+## 5. Open questions
+1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
+2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).
+3. **BroadBox check notes requiring scientist sign-off (`D5` / `E16`):** Assistant notes record measurements only; scientific endorsement of continuous-vs-binary task promotion awaits Amit.
+
+## 6. Vocabulary
+- **LFC (Log2 Fold Change):** $\log_2(\text{treated guide fraction} / \text{starting plasmid fraction})$; negative means cells carrying that guide depleted, while near-zero is ambiguous between "tolerated mutation" and "unedited DNA".
+- **CBE / ABE (Cytosine / Adenine Base Editor):** Catalytically impaired CRISPR-Cas9 fused to a deaminase enzyme that converts `C->T` (`G->A` antisense) or `A->G` (`T->C` antisense) inside a ~5-nucleotide window without cutting both DNA strands.
+- **Bystander edit:** An unintended second `C` or `A` inside the guide's editing window mutated alongside the intended target nucleotide; an **attributable** guide has zero bystanders (`knowledge/evidence/hanna2021_measured_qc.json`).
+- **MCC (Matthews Correlation Coefficient):** Binary classification correlation using all four confusion-matrix quadrants; invariant to class imbalance and undefined (reported as `not_comparable`, never `0`) when either predictions or labels are constant.
+- **Read tags (`FULL`, `PART`, `SCAN`, `ABSTRACT`, `SUMMARY`, `SECONDHAND`, `NOT-OPENED`):** Mandatory provenance label on every claim (`CONTRIBUTING.md`); verbatim quotes are permitted **only** from `FULL` or `PART`.
+- **Sealed / Private store:** Held-out truth tables (`private/` in BroadBox, `private/evaluator` in VariantBox, `sealed_pairs.csv` in `sandbox_eval`) excluded by `.gitignore` and audited by `harness/leak_audit.py`.
+
+## 7. Pointers — to take this over, start here
+1. **Read first:** [`STATE.md`](STATE.md) (what is running right now), [`INTEGRATION.md`](INTEGRATION.md) (how the four workstreams join), [`RUNNING.md`](RUNNING.md) (5-minute sandbox build), and [`AUDIT_AND_IMPROVEMENTS.md`](AUDIT_AND_IMPROVEMENTS.md).
+2. **Verify everything works (`~20 s`, offline):** `python -P check_all.py` (runs JSON RFC 8259 check, provenance validators, chemistry/codon reconciliation, leak audits, `sandbox_eval` 147 tests, `mechanismbox` 39+43 checks, and `variantbox` 53 tests).
+3. **Run or inspect sandboxes:** `starter/sandboxes/ffff-proto2` through `ffff-proto5` (mirrored without `private/` under [`sandboxes/`](sandboxes/)); live dashboard at https://ffff-dev-dashboard.ashenoy000.workers.dev.
+4. **Who to ask:** Amit Shenoy (project lead & BroadBox sandbox design), Aleena (`sandbox_eval/`), Hoang (`knowledge/` & `src/mechanismbox/`), Patrick & Yoochan (`variantbox/` & features/cases).
+

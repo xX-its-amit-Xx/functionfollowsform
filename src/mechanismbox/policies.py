@@ -26,6 +26,7 @@ from mechanismbox.engine import (
     NEIGHBOUR_WINDOW,
     Engine,
     PublicView,
+    SealedLeak,
 )
 
 NULL_CEILING = -1.0

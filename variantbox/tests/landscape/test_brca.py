@@ -11,6 +11,7 @@ from Bio.SeqFeature import SeqFeature, FeatureLocation
 from Bio.SeqRecord import SeqRecord
 
 from variantbox.brca import parse_brca
+from variantbox.common import urn_cache_path
 from variantbox.config import Config
 from variantbox.data import ingest
 from variantbox.engine import LandscapeEngine
@@ -26,11 +27,11 @@ def brca_cfg(tmp_path):
     SeqIO.write(record,raw/f"{accession}.gb","genbank")
     meta={"urn":urn,"license":{"shortName":"CC0"},"title":"synthetic SGE","publishedDate":"2000-01-01",
           "targetGenes":[{"name":"FIXTURE","targetAccession":{"accession":accession}}]}
-    (raw/f"{urn}.metadata.json").write_text(json.dumps(meta))
+    urn_cache_path(raw, urn, "metadata.json").write_text(json.dumps(meta))
     rows=[{"accession":str(i),"hgvs_nt":accession+":"+v,"score":s,"rna":r} for i,(v,s,r) in enumerate([
           ("c.6T>C",0.0,0.0),("c.6T>A",-1.0,-0.5),("c.6T>G",-2.0,None),
           ("c.9T>A",-3.0,-3.0),("c.4-1A>T",-4.0,-4.0)])]
-    pd.DataFrame(rows).to_csv(raw/f"{urn}.scores.csv",index=False)
+    pd.DataFrame(rows).to_csv(urn_cache_path(raw, urn, "scores.csv"),index=False)
     data={"source_kind":"brca_sge","source":{"urn":urn,"transcript":accession,"title_contains":"synthetic","processing":"synthetic"},
           "protein_id":"FIXTURE","dataset_id":"fixture_brca","mode":"real","role":"target","seed":1,
           "paths":{"raw":"raw","public":"public","oracle_private":"private/oracle","evaluator_private":"private/evaluator","runs":"runs"},
@@ -55,9 +56,9 @@ def test_dna_identity_is_not_collapsed(brca_cfg):
 def test_brca_rejects_wrong_identity(brca_cfg,change):
     raw=brca_cfg.path("raw"); urn=brca_cfg["source"]["urn"]
     if change=="license":
-        p=raw/f"{urn}.metadata.json"; d=json.loads(p.read_text()); d["license"]["shortName"]="OTHER";p.write_text(json.dumps(d))
+        p=urn_cache_path(raw, urn, "metadata.json"); d=json.loads(p.read_text()); d["license"]["shortName"]="OTHER";p.write_text(json.dumps(d))
     else:
-        p=raw/f"{urn}.scores.csv"; frame=pd.read_csv(p)
+        p=urn_cache_path(raw, urn, "scores.csv"); frame=pd.read_csv(p)
         if change=="reference": frame.loc[1,"hgvs_nt"]="NM_FIXTURE.1:c.6A>C"
         else: frame=pd.concat([frame,frame.iloc[[1]]],ignore_index=True)
         frame.to_csv(p,index=False)

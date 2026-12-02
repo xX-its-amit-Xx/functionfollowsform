@@ -97,13 +97,25 @@ class LabClient:
 
 
 def request(url, route, token, body):
-    req = urllib.request.Request(url.rstrip("/") + "/" + route, data=json.dumps(body, allow_nan=False).encode(),
+    from urllib.parse import urlparse
+
+    target = url.rstrip("/") + "/" + route
+    req = urllib.request.Request(target, data=json.dumps(body, allow_nan=False).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": "Bearer " + token})
+    # Bypass ambient HTTP_PROXY for loopback lab servers so local episodes never route via external proxies.
+    host = (urlparse(target).hostname or "").lower()
+    opener = (urllib.request.build_opener(urllib.request.ProxyHandler({}))
+              if host in {"127.0.0.1", "localhost", "::1"} else urllib.request.build_opener())
     try:
-        with urllib.request.urlopen(req, timeout=60) as response:
+        with opener.open(req, timeout=60) as response:
             return json.load(response)
     except urllib.error.HTTPError as exc:
-        message = json.loads(exc.read()).get("error", "lab request failed")
+        raw_err = exc.read().decode("utf-8", errors="replace").strip()
+        try:
+            parsed = json.loads(raw_err)
+            message = parsed.get("error", "lab request failed") if isinstance(parsed, dict) else (raw_err or "lab request failed")
+        except json.JSONDecodeError:
+            message = raw_err or "lab request failed"
         if exc.code == 403:
             raise PermissionError(message) from None
         raise LabError(message) from None

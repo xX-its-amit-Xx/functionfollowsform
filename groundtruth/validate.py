@@ -3,7 +3,7 @@
     python -P groundtruth/validate.py            # all records
     python -P groundtruth/validate.py rec.json   # one file, before you commit it
 Exit status 0 if every record passes, 1 otherwise."""
-import json, glob, os, re, sys
+import json, glob, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REQUIRED = ["id", "gene", "position", "alt_aa", "quantity", "source", "evidence_tier", "computed",
@@ -11,7 +11,8 @@ REQUIRED = ["id", "gene", "position", "alt_aa", "quantity", "source", "evidence_
 TIERS = {"T1", "T2", "T3"}
 READS = {"FULL", "PART", "SCAN", "ABSTRACT", "SUMMARY", "SECONDHAND", "NOT-OPENED"}
 CLASSES = {"lost interface", "misfolding or destabilisation", "mislocalisation",
-           "splicing or RNA level", "dominant-negative or gain-of-function toxicity", "unexplained"}
+           "splicing or RNA level", "dominant-negative or gain-of-function toxicity",
+           "every tested partner lost at once with normal abundance", "unexplained"}
 # the four genes whose screen numbering is not the UniProt canonical sequence
 NON_CANONICAL = {"BRCA1": "P38398-7", "HNRNPU": "Q00839-2", "NF1": "P21359-2",
                  "PELP1": "ENSP00000301396"}
@@ -36,8 +37,8 @@ def problems(rec, path, seen):
             p.append("`source.url` is required: copy it from the page you actually opened")
         if src.get("read") not in READS:
             p.append(f"`source.read` must be one of {sorted(READS)}")
-        if src.get("read") in {"SUMMARY", "SECONDHAND", "ABSTRACT", "NOT-OPENED"} and src.get("quote"):
-            p.append("a verbatim quote is only allowed from a FULL, PART or SCAN read; paraphrase instead")
+        if src.get("read") not in {"FULL", "PART"} and src.get("quote"):
+            p.append("a verbatim quote is only allowed from a FULL or PART read (CONTRIBUTING.md); paraphrase instead")
     elif src is not None:
         p.append("`source` must be an object with url and read")
     mc = rec.get("mechanism_class")
@@ -45,12 +46,14 @@ def problems(rec, path, seen):
         extra = " (`catalytic loss` is deliberately not offered; see DECISIONS.md D-020)" \
             if mc and "catalytic" in str(mc).lower() else ""
         p.append(f"`mechanism_class` must be one of {sorted(CLASSES)}{extra}")
-    if rec.get("value") is not None and not isinstance(rec["value"], (int, float)):
-        p.append("`value` must be a number")
+    val = rec.get("value")
+    if val is not None and (isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val))):
+        p.append("`value` must be a finite number (not a boolean or NaN)")
     if rec.get("alt_aa") is not None and str(rec["alt_aa"]) not in AA:
         p.append("`alt_aa` must be a one-letter amino acid, or * for a stop codon")
-    if rec.get("position") is not None and not isinstance(rec["position"], int):
-        p.append("`position` must be a whole number")
+    pos = rec.get("position")
+    if pos is not None and (isinstance(pos, bool) or not isinstance(pos, int) or pos < 1):
+        p.append("`position` must be a positive whole number")
     g = rec.get("gene")
     if g in NON_CANONICAL and not rec.get("sequence_id"):
         p.append(f"`sequence_id` is required for {g}: its screen positions follow "
@@ -69,7 +72,8 @@ def main(argv):
     seen, bad = {}, 0
     for f in files:
         try:
-            rec = json.load(open(f, encoding="utf-8"))
+            with open(f, encoding="utf-8") as fh:
+                rec = json.load(fh, parse_constant=lambda c: (_ for _ in ()).throw(ValueError(f"non-standard JSON {c}")))
         except Exception as e:
             print(f"FAIL {os.path.basename(f)}: not readable JSON: {e}")
             bad += 1

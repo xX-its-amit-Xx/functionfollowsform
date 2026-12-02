@@ -21,6 +21,23 @@ def file_hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def urn_cache_path(raw: Path, urn: str, suffix: str) -> Path:
+    """Return a cross-platform cache path for a MaveDB URN.
+
+    Windows NTFS forbids ':' in filenames (one colon writes a hidden Alternate Data
+    Stream; two colons raise OSError Errno 22). Sanitize ':' to '_' by default, while
+    still reading an existing colon-named file on POSIX caches if present.
+    """
+    import os
+
+    safe = raw / f"{urn.replace(':', '_')}.{suffix}"
+    if os.name != "nt" and ":" in urn:
+        legacy = raw / f"{urn}.{suffix}"
+        if legacy.exists():
+            return legacy
+    return safe
+
+
 def write_json(path: Path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")

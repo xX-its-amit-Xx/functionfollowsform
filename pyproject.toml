@@ -1,10 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "ai-coscientist"
 version = "0.1.0"
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.16.0",
     "openpyxl>=3.1.5",
     "pandas>=3.1.2",
     "pyarrow>=26.0.1",
+    "pydantic>=2.0.0",
 ]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

@@ -55,10 +55,7 @@ ABLATION = (
     ("+chemistry", ("neighbourhood", "class", "chemistry"), None),
     ("+protein", ("neighbourhood", "class", "chemistry", "protein"), None),
 )
-DEFAULT_EVAL = Path(
-    "/private/tmp/claude-501/-Users-hoangdang-Documents-ai-coscientist/"
-    "808e6cee-2d1c-4903-9455-5805b8860bf3/scratchpad/ffform/sandbox_eval"
-)
+DEFAULT_EVAL = ROOT / "sandbox_eval"
 ORDER = ("no_oracle", "random", "diversity", "priors")
 
 

@@ -615,13 +615,6 @@
    "note": "No HuRI edge is a weak negative."
   },
   {
-   "quote": "we now recommend a threshold of LOEUF < 0.6 for v4.0",
-   "where": "gnomAD v4.0 constraint news post",
-   "source": "s1",
-   "read": "SUMMARY",
-   "note": "Thresholds change with version."
-  },
-  {
    "quote": "leaving \u223c2350 annotatable human proteins not yet in Reactome",
    "where": "Reactome 2024, Annotating the whole human proteome (as returned by fetch tool)",
    "source": "s6",

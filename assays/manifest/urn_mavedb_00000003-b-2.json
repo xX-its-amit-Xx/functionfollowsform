@@ -19,22 +19,63 @@
  "url": "https://mavedb.org/score-sets/urn:mavedb:00000003-b-2",
  "scores_url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000003-b-2/scores",
  "licence": "CC0",
- "read": "metadata-only (api.mavedb.org record + scores-endpoint headers, 2026-12-01); scores file NOT downloaded by this unit",
- "n_rows": null,
- "n_changes": null,
+ "read": "scores file downloaded and parsed (api.mavedb.org, unauthenticated GET, 2026-12-01). 3,892,816 bytes, text/csv, matching the stub's expected_bytes exactly. No login, paywall or bot check was met.",
+ "n_rows": 4338,
+ "n_changes": 4338,
  "cell_line": "",
- "assay_description": "yeast two-hybrid for BRCA1-BARD1 heterodimer formation",
+ "host_system": "Saccharomyces cerevisiae (budding yeast), yeast two-hybrid; NO human cell line, and not even a human cellular context",
+ "assay_description": "Yeast two-hybrid selection for BRCA1-BARD1 RING heterodimer formation. Y2H = yeast two-hybrid: one protein is fused to a DNA-binding domain that sits on a reporter gene's promoter, the partner is fused to a transcription-activating domain, and the reporter only switches on if the two proteins touch each other, because only then is the activating domain brought to the DNA. Here BRCA1's RING domain is one half and BARD1's RING domain the other. BARD1 is BRCA1's obligate partner: the two RINGs wind their flanking alpha-helices around each other into a four-helix bundle, and BRCA1 is unstable and inactive without it. So a variant that still folds its RING and still presents that helical face switches the reporter on, the yeast grows under selection, and its barcode rises over rounds; a variant that cannot make the interface does not grow and falls away. Barcode counts over 4 time points in 6 replicates (two experiments, three replicates each) were converted to a score with the Enrich2 weighted-least-squares model.",
  "readout_evidence": {
   "field": "experiment.abstractText",
   "quote": "This entry contains scores from the yeast two-hybrid assay, which tested the BRCA1-BARD1 heterodimer formation in BRCA1 variants."
  },
  "direction": "lower_is_worse",
+ "direction_evidence": {
+  "source": "Rubin et al. 2017, Genome Biology 18:150, doi:10.1186/s13059-017-1272-5 (PMC5547491), the publication attached to this MaveDB record and the paper whose reanalysis produced these very scores. Read as full text via PubMed Central on 2026-12-01.",
+  "quotes": [
+   "For each time point in the selection, including the input time point, we calculate a log ratio of the variant's frequency relative to the wild-type's frequency in the same time point and regress these values on time.",
+   "Each variant's score is defined as the slope of the regression line.",
+   "We implemented per-time point normalization and compared variant standard errors calculated with and without wild-type normalization for a total of 14 replicates in three different experiments: a phage selection for BRCA1 E3 ubiquitin ligase activity; a yeast two-hybrid selection for BRCA1-BARD1 binding; and a phage selection for E4B E3 ubiquitin ligase activity"
+  ],
+  "reasoning": "The score is the slope of log(variant frequency / wild-type frequency) across rounds of a selection FOR BRCA1-BARD1 binding, so wild-type-like equals 0, a variant that keeps the interface is not depleted, and a variant that loses it is depleted (negative slope). Lower is therefore worse, and 0 is the wild-type reference point, not the midpoint of the range.",
+  "a_trap_that_was_checked_and_is_NOT_an_inversion": "A naive check on this file looks as if the direction were backwards: the 196 nonsense (stop) changes have a HIGHER median score (+0.62) than the 4,142 missense changes (-0.04). Splitting the stops by where they fall explains it and restores the expected picture. Stops inside the RING domain itself (reference positions 2-101) are strongly negative: median -3.84 for positions 2-51 and -2.87 for 52-101. Stops BEYOND the RING (reference 102 onward) are not negative at all (median +0.80 to +1.38), because the BARD1-binding RING is already complete by then, so truncating the rest of the 303-residue construct does not cost the interface, and a shorter fusion protein can even read out slightly higher. The whole-set nonsense median was therefore an artefact of pooling stops that do and do not remove the binding surface. Direction confirmed as lower_is_worse. The contrast with the sibling activity set is itself informative: there, nonsense is negative at EVERY position window, because autoubiquitination needs substrate lysines spread through the construct, not just the RING."
+ },
+ "numbering": {
+  "verdict": "VERIFIED. Positions in this CSV are in UniProt P38398 reference numbering, which over this dataset's residues is IDENTICAL to the P38398-7 isoform numbering our screen uses. The join to our data is sound.",
+  "what_the_deposit_says": "The MaveDB record carries no UniProt or RefSeq accession for its target (targetGenes[0].targetAccession is null, externalIdentifiers is empty) and mappingState is 'incomplete', so MaveDB's own variant mapper never mapped these variants to a reference protein. There is therefore no mapped-variants endpoint to read the numbering off. What the record DOES supply is the target's own 909-nucleotide DNA sequence, labelled 'BRCA1 RING domain' - the same target sequence as the sibling activity set urn_mavedb_00000003-a-2, byte for byte.",
+  "how_it_was_established": "909 nt = 303 codons. Translating that DNA gives a 303-residue peptide beginning DLSALRVEEVQNVINAMQKILECPICLELIK and containing no internal stop. Aligning that peptide to UniProt P38398 (downloaded from rest.uniprot.org on 2026-12-01) places it at reference residue 2 with 302 of 303 residues identical; at reference residue 1 or 3 only 23 of 303 match. So target position 1 = reference position 2, i.e. reference position = file position + 1. Independently, the reference amino acid named in hgvs_pro agrees with the translated target at position-1 for all 4,633 single-change rows in the file, with zero disagreements, which confirms that hgvs_pro is numbered against this deposited target and not against anything else. No offset was fitted to the scores; it comes from sequence identity alone.",
+  "why_the_isoform_question_does_not_bite_here": "UniProt P38398 canonical (1,863 residues) and isoform P38398-7 (1,884 residues) were both downloaded and compared residue by residue: they are identical over residues 1-1452 and first differ at residue 1453. This dataset covers reference residues 2-304 only (the RING domain), which sits entirely inside that identical region. Canonical numbering and P38398-7 numbering are therefore the same number for every row here, and the uniprot column is written as P38398-7 so the file joins directly to our screen.",
+  "one_residue_where_the_construct_differs_from_uniprot": "At reference position 175 the deposited construct carries Arg, while both P38398 canonical and P38398-7 carry Lys. This is the single mismatch in the 303-residue alignment. The rows for position 175 in this CSV therefore record ref_aa = R, the residue actually present in the assayed construct, not the UniProt residue. Any join on ref_aa at position 175 will not match our screen, which would carry K. It is one position of 303 and our base-editing data holds no BRCA1 change at position 175, so nothing in the overlap below depends on it.",
+  "position_range_in_this_file": [2, 304]
+ },
+ "parse": {
+  "rows_in_source_file": 12316,
+  "dropped_multi_change": 7683,
+  "dropped_no_combined_score": 295,
+  "dropped_synonymous": 0,
+  "dropped_reference_mismatch": 0,
+  "duplicate_changes_dropped": 0,
+  "kept_missense": 4142,
+  "kept_nonsense": 196,
+  "n_replicates_per_row": "6 on every one of the 4,338 rows (score_Y2H_1_Rep1/2/3 and score_Y2H_2_Rep1/2/3 are all non-NA)",
+  "notes": "7,683 of the 12,316 source rows carry a multi-mutant hgvs_pro of the form p.[Gln147Ter;Arg251Ser;Met296Ter] and cannot be written as one (position, ref, alt), so they are dropped: this is the biggest single loss and it is a property of the library, which was not one-change-per-barcode. The dropped multi-mutant rows are the SAME 7,683 variants as in the sibling activity set, because both score sets were built from one shared variant library. A further 295 single-change rows have score = NA in the deposited combined column and are dropped because they carry no measurement. hgvs_nt and hgvs_splice are 'NA' on all 12,316 rows, so no nucleotide-level information is available here; unlike the BRCA2 sibling dataset, hgvs_pro is populated on every row, so NO translation from c. notation was needed and none was done."
+ },
+ "value_column": {
+  "unit": "enrich2_score (slope of log[variant frequency / wild-type frequency] over selection rounds; wild type = 0)",
+  "source_column": "score",
+  "range_in_this_file": "the deposit's own scoreDistribution gives min -6.014, max 2.775 over all scored rows"
+ },
  "calibrated": false,
- "agent_findable_in_one_query": null,
- "caveats": "RING domain only. Amino acid-level scores.",
- "why_priority": "A named-partner binding assay for a second gene. Binding to a named partner currently exists only for KRAS; BARD1 is BRCA1's obligate RING partner, so this makes 'which contact is lost' answerable for BRCA1, where we hold only viability and HDR activity. Amino-acid level, 12,316 rows.",
- "expected_bytes": 3892816,
- "unauth_get": true,
- "retrieved": "2026-12-01",
- "_stub": "Written by assays/build_catalogue.py as a place for the fetching agent to write. Fill n_rows, n_changes, agent_findable_in_one_query and anything you correct; never edit another source_id's file."
+ "calibrated_note": "The score is a raw functional score, not calibrated to ACMG evidence strength or to an odds ratio. The record's scoreCalibrations field is an empty list. Contrast urn_mavedb_00000093-a-1, which measures the SAME readout (BRCA1-BARD1 RING heterodimerisation, by mammalian two-hybrid) but whose score column IS calibrated ACMG points; that makes it the natural cross-check on this one, in a mammalian rather than a yeast context.",
+ "agent_findable_in_one_query": true,
+ "agent_findable_note": "Honestly yes, and there is no reason to dress it up: api.mavedb.org is a public, unauthenticated REST API. One GET on https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00000003-b-2 returns the full record and one GET on the /scores path returns the whole table as text/csv. No key, no login, no bot check. An agent that knows the gene symbol can reach it by a MaveDB search for BRCA1.",
+ "caveats": "RING domain only: reference residues 2-304 of a 1,884-residue protein, so roughly 16% of BRCA1 and none of the BRCT domains. Measured in yeast, NOT in a human cell line, so this readout cannot be set beside our HAP1 lethality as if both came from the same cellular context; a yeast two-hybrid also reports whether two fusion proteins can touch, which is not the same thing as whether the endogenous complex forms at endogenous levels. The deposit is explicit that it is a reanalysis, not the published numbers: scoreSet.abstractText says 'Note that this score set does not describe the scores presented in the original publication. It is a reanalysis of the raw data that was produced as part of testing and development for Enrich2.' The underlying experiment is Starita et al. 2015, Genetics 200:413-22, doi:10.1534/genetics.115.175802; PubMed Central returned no full text for it (publisher does not release it as XML), tagged NOT-OPENED, so the direction and the assay description here rest on the Rubin 2017 paper and the MaveDB record, both of which were opened in full. Because the construct extends 200 residues past the RING, a low score at a position beyond about reference 101 should not be read as 'lost the BARD1 interface' without a second look: see the direction_evidence block for what the stop codons show about that region.",
+ "overlap_with_our_base_editing": {
+  "join": "gene + position + reference amino acid + substituted amino acid, against C:\\Temp\\ffff\\curated\\guide_lfc.csv (columns gene, first_edit_pos, first_edit_ref, first_edit_alt, cell_line, LFC)",
+  "n_changes_with_both_readouts": 20,
+  "per_cell_line": {"A375": 20, "HA1E": 20, "HAP1": 20, "MELJUSO": 20, "OVCAR8": 20},
+  "changes": ["L51F", "L52F", "C64Y", "D67N", "R78K", "S123F", "R131K", "S140N", "P142F", "Q155*", "G160K", "T161I", "T164I", "S177F", "T208I", "E215K", "S217N", "P258L", "P258S", "E286K"],
+  "what_limits_it": "Not assay coverage: the window. Our base-editing data holds 143 distinct BRCA1 changes spanning positions 51-1885, and only 20 of those 143 fall inside this assay's residue window (2-304). All 20 are measured here, so within the RING domain the join is complete, and the number is set by how little of our base-editing library targets the RING, not by gaps in the assay."
+ },
+ "retrieved": "2026-12-01"
 }

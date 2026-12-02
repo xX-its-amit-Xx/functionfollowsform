@@ -14,6 +14,7 @@ node_modules/
 .wrangler/
 __pycache__/
 *.pyc
+*.egg-info/
 .broadbox/
 dashboard/public/status.json
 
@@ -24,7 +25,9 @@ _backup/
 .env
 .venv/
 data.md
-data/
-runs/
+data/raw/
+data/processed/
+runs/*/
+runs/credit_curve-*.json
 docs/*.pdf
 all_genes_mutation_hits.tsv

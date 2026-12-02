@@ -3,7 +3,7 @@ import json
 import pandas as pd
 import pytest
 
-from variantbox.common import manifest
+from variantbox.common import manifest, urn_cache_path
 from variantbox.data import _parse, ingest
 
 
@@ -54,7 +54,7 @@ def test_source_identity_and_reference_checks(tmp_path, change):
         metadata["license"]["shortName"] = "unknown"
     for row in rows:
         row.update({f"standardized_score_replicate_{i}": row["score"] for i in (1, 2, 3)})
-    (raw/"urn:test.metadata.json").write_text(json.dumps(metadata))
-    pd.DataFrame(rows).to_csv(raw/"urn:test.scores.csv", index=False)
+    urn_cache_path(raw, "urn:test", "metadata.json").write_text(json.dumps(metadata))
+    pd.DataFrame(rows).to_csv(urn_cache_path(raw, "urn:test", "scores.csv"), index=False)
     with pytest.raises(ValueError):
         _parse(cfg)

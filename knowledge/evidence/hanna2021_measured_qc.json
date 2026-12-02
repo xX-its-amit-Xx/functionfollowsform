@@ -258,37 +258,37 @@
       {
         "comparison": "BE3 HT29 vs BE3 MELJUSO, Hygromycin",
         "n": 68526,
-        "paper": NaN,
+        "paper": null,
         "r": 0.8909
       },
       {
         "comparison": "BE3 HT29 vs wtCas9 HT29, Dropout",
         "n": 68526,
-        "paper": NaN,
+        "paper": null,
         "r": 0.5773
       },
       {
         "comparison": "BE3 HT29 vs wtCas9 HT29, Cisplatin",
         "n": 68526,
-        "paper": NaN,
+        "paper": null,
         "r": 0.5486
       },
       {
         "comparison": "BE3 HT29 vs wtCas9 HT29, Hygromycin",
         "n": 68526,
-        "paper": NaN,
+        "paper": null,
         "r": 0.5513
       },
       {
         "comparison": "BE3 HT29, Dropout vs Cisplatin",
         "n": 68526,
-        "paper": NaN,
+        "paper": null,
         "r": 0.8944
       },
       {
         "comparison": "BE3 MELJUSO, Dropout vs Cisplatin",
         "n": 68526,
-        "paper": NaN,
+        "paper": null,
         "r": 0.9614
       },
       {
@@ -300,7 +300,7 @@
       {
         "comparison": "BE3 HT29 vs BE3 MELJUSO, Hygromycin minus Dropout",
         "n": 68526,
-        "paper": NaN,
+        "paper": null,
         "r": 0.0122
       }
     ],
