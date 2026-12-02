@@ -164,10 +164,12 @@ def main():
         print(f"{name:<26}{a_}{na:>6}   {i_:>13}{ni:>5}   {o_:>16}{no:>6}")
     print("-" * (len(hdr) + 2))
     print()
-    print("TEST_TARGETS are BRCA1, HNRNPU and MED12 - the proteins the box scores. VEP PolyPhen")
-    print("excludes BRCA1 and HNRNPU by design (their screen numbering is not canonical), so its")
-    print("TARGETS column is MED12 only; that is stated rather than hidden because it weakens it as")
-    print("a control without destroying it.")
+    print("TEST_TARGETS are BRCA1, HNRNPU and MED12 - the proteins the box scores.")
+    print("VEP now covers all three: harness/vep_for_targets.py added BRCA1 and HNRNPU using the")
+    print("verified piecewise numbering maps (D-085), with VEP's own reference residue confirming")
+    print("every one of the 138 it returned and none discarded. Its TARGETS column was 44 changes of")
+    print("MED12 alone when D-114 was written; it is now 182 across all three, and the conclusion")
+    print("reversed when the sample stopped being one gene.")
 
     return 0
 
