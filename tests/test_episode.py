@@ -130,6 +130,20 @@ run_dir = TEMP / "oracle"
 oracle = Oracle.for_split(DATA, SPLIT, run_dir)
 assert oracle.remaining == BUDGET == 10
 menu = sorted(SPLIT.query)
+
+# The opening entry is forced before any data arrives, so a purchase before it raises.
+raises(
+    "a purchase before the opening notebook entry is refused",
+    lambda: oracle.purchase(menu[0], ["h"], "too early"),
+    PermissionError,
+    contains="open_notebook",
+)
+oracle.open_notebook("test theory: the budget arithmetic is what is under test here")
+raises(
+    "the opening entry cannot be rewritten",
+    lambda: oracle.open_notebook("a revised theory"),
+    PermissionError,
+)
 first = oracle.purchase(menu[0], ["h"], "first")
 assert first.charge == 1 and first.remaining == 9 and first.z is not None
 ok("a new pair costs one credit", f"remaining {first.remaining}")

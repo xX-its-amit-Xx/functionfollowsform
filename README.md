@@ -245,6 +245,49 @@ about reading a revealed result. Tests:
 
     PYTHONPATH=src python -P tests/test_knowledge.py
 
+## Harness integrity: nulls, frozen submissions, retrieval canary
+
+Distilled from an audit of 31 BroadBox agent runs on a comparable box. Each piece guards an observed
+failure, and the claims below were verified against those runs' logs before anything was built:
+
+| verified from the archive | number |
+|---|---|
+| the box is deterministic | 239 distinct queries, **0** conflicting reports across 31 runs, 165 asked by more than one run |
+| per-guide noise dominates the label | MED12 early stop-gains are complete nulls and read **-1.61 to +0.66**; 3 of 10 cross the fatal cut |
+| spatial signal is short-range | LFC autocorrelation **+0.358** within 5 residues, **+0.027** at 6-15, **-0.008** beyond 50 |
+| single readings are the norm | **195 of 206** measured missense came back on one guide |
+| web access replaced measurement | all 14 web arms found the source paper; median budget use fell from **60/60** to **10.5/60**, and 5 runs claimed 4-decimal reproduction of the box's own values |
+
+    uv run python -I tests/test_harness_integrity.py   # 98 checks
+
+`scoring.py` computes the **exact** null, not a simulated one: a random caller's overlap with the true
+positives is hypergeometric, so the MCC null is a finite sum over that support, and `null_mean_mcc`
+convolves the per-task supports for a mean-of-proteins headline. `ScoreCard.render` *refuses* to format
+a headline that carries no null bar or no zero-evidence prior, because a level with neither is not a
+result. `brier`, `log_loss` and `reliability` are the proper rules that cannot be gamed by relabelling;
+`mcc` returns `None` in the degenerate case rather than 0.0, since an agent in the archive stated before
+spending a credit that it would fabricate positives to keep the metric defined. `noise_floor` takes
+groups of items whose answers must agree and returns the spread that any real effect has to clear.
+
+`submission.py` freezes the scored artifact: write-once, sha256 over canonical JSON, and `freeze` raises
+rather than overwrite changed content, so an answer edited after a result arrived cannot be published
+quietly. `TerminalStatus` separates completed / budget_exhausted / abstained / refused / errored /
+disqualified, because four runs in the archive had empty logs for three different reasons and the record
+could not tell them apart. That ambiguity also breaks any budget-based retrieval filter.
+
+`audit.py` therefore treats the budget signature as circumstantial and the **canary** as the only proof:
+perturb one sandbox value off its published number and see which one a submission tracks. Measured, a
+"under 30% of budget" rule flags 11 runs, of which 4 never started, and misses 3 web runs that spent the
+full budget. `voi_trace` and `flatlined` catch a dead subtask on run one instead of run 31;
+`Expectation` and `grade_expectations` score the pre-registered rationale that the archive logged and
+never graded, yielding a calibration curve and an overconfidence number that relabelling cannot move.
+
+`oracle.py` gained a forced opening notebook entry (`open_notebook`; `purchase` raises until it is
+called) so that a theory cannot be written after the data, and a configurable `replicate_price`.
+**The replicate price stays at 1**, equal to a new query: every number in this README was measured
+under flat pricing, so lowering it silently invalidates them. Pass `replicate_price=0` to adopt the
+recommendation and re-run the comparisons when you do.
+
 ## Budgeted discovery episode
 
 `src/mechanismbox/{dataset,splits,oracle,policies,run,cli}.py` run one episode of budgeted
