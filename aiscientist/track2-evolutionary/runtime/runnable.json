@@ -1,0 +1,613 @@
+{
+ "_meta": {
+  "produced_by": "aiscientist/track2-evolutionary/runtime/build_runnable.py",
+  "from_records_in": "C:\\Temp\\ffff-track2\\probe-records",
+  "probe_script": "aiscientist/track2-evolutionary/runtime/probe.py",
+  "built_utc": "2026-12-02T07:16:03Z",
+  "probe_date_local": "2026-12-02",
+  "machine": "shared Windows Server 2022 box, python 3.14.2, torch 2.14.0+cpu, transformers 5.20.1, CPU only, torch.set_num_threads(2)",
+  "resource_guard_during": "WARN to HALT and back; every candidate carries its own guard_before and guard_after in its probe record",
+  "verdict_vocabulary": [
+   "precomputed-only",
+   "runs",
+   "runs-with-windowing",
+   "unavailable"
+  ],
+  "what_a_verdict_means": "verdict describes RUNNABILITY on this machine only. It says nothing about accuracy. A thing that runs is not a thing that works.",
+  "test_box_touched": false
+ },
+ "candidates": [
+  {
+   "candidate": "esm2-8m",
+   "label": "ESM-2 8M (facebook/esm2_t6_8M_UR50D)",
+   "family": "protein language model, CPU",
+   "verdict": "runs",
+   "n_parameters": 7512474,
+   "weights_bytes_on_disk": 31455392,
+   "cache_location": "C:\\Temp\\ffff-track2\\hf",
+   "download_and_load_wall_s": 1.92,
+   "load_peak_ram_mib": 505.7,
+   "longest_protein_tested_aa": 3418,
+   "longest_protein_gene": "BRCA2",
+   "longest_protein_wall_s": 2.06,
+   "peak_ram_mib": 626.2,
+   "length_at_which_it_fails": "none found up to 3,418 residues (BRCA2), the longest protein in the panel; no out-of-memory and no length error",
+   "windowing_needed_for_memory": false,
+   "windowing_recommended_anyway": true,
+   "windowing_reason": "config max_position_embeddings=1026 and rotary position embeddings, so lengths above ~1,024 are EXTRAPOLATION, not refusal; see candidate esm2-window-agreement for the measured disagreement",
+   "licence": "MIT (ESM-2 weights, Meta/FAIR). Recorded from memory, read method NOT-OPENED; confirm on the model card before any redistribution.",
+   "blocking_reason": null,
+   "supervisor_wall_s": 16.45,
+   "supervisor_peak_ram_mib": 626.2,
+   "guard_before": "HALT ram_free=20.4GB (16%) cpu=44% commit=93% c_free=25.8GB d_free=3.9GB claude_procs=57",
+   "guard_after": "WARN ram_free=23.3GB (19%) cpu=50% commit=88% c_free=25.8GB d_free=3.9GB claude_procs=57"
+  },
+  {
+   "candidate": "esm2-35m",
+   "label": "ESM-2 35M (facebook/esm2_t12_35M_UR50D)",
+   "family": "protein language model, CPU",
+   "verdict": "runs",
+   "n_parameters": 33501394,
+   "weights_bytes_on_disk": 136047295,
+   "cache_location": "C:\\Temp\\ffff-track2\\hf",
+   "download_and_load_wall_s": 3.02,
+   "load_peak_ram_mib": 619.0,
+   "longest_protein_tested_aa": 3418,
+   "longest_protein_gene": "BRCA2",
+   "longest_protein_wall_s": 5.2,
+   "peak_ram_mib": 769.4,
+   "length_at_which_it_fails": "none found up to 3,418 residues (BRCA2), the longest protein in the panel; no out-of-memory and no length error",
+   "windowing_needed_for_memory": false,
+   "windowing_recommended_anyway": true,
+   "windowing_reason": "config max_position_embeddings=1026 and rotary position embeddings, so lengths above ~1,024 are EXTRAPOLATION, not refusal; see candidate esm2-window-agreement for the measured disagreement",
+   "licence": "MIT (ESM-2 weights, Meta/FAIR). Recorded from memory, read method NOT-OPENED; confirm on the model card before any redistribution.",
+   "blocking_reason": null,
+   "supervisor_wall_s": 27.42,
+   "supervisor_peak_ram_mib": 769.4,
+   "guard_before": "HALT ram_free=23.2GB (18%) cpu=53% commit=90% c_free=25.8GB d_free=3.9GB claude_procs=57",
+   "guard_after": "HALT ram_free=21.9GB (17%) cpu=55% commit=91% c_free=25.6GB d_free=3.9GB claude_procs=57"
+  },
+  {
+   "candidate": "esm2-150m",
+   "label": "ESM-2 150M (facebook/esm2_t30_150M_UR50D)",
+   "family": "protein language model, CPU",
+   "verdict": "runs",
+   "n_parameters": 148140154,
+   "weights_bytes_on_disk": 595484601,
+   "cache_location": "C:\\Temp\\ffff-track2\\hf",
+   "download_and_load_wall_s": 3.0,
+   "load_peak_ram_mib": 1064.4,
+   "longest_protein_tested_aa": 3418,
+   "longest_protein_gene": "BRCA2",
+   "longest_protein_wall_s": 16.52,
+   "peak_ram_mib": 1277.4,
+   "length_at_which_it_fails": "none found up to 3,418 residues (BRCA2), the longest protein in the panel; no out-of-memory and no length error",
+   "windowing_needed_for_memory": false,
+   "windowing_recommended_anyway": true,
+   "windowing_reason": "config max_position_embeddings=1026 and rotary position embeddings, so lengths above ~1,024 are EXTRAPOLATION, not refusal; see candidate esm2-window-agreement for the measured disagreement",
+   "licence": "MIT (ESM-2 weights, Meta/FAIR). Recorded from memory, read method NOT-OPENED; confirm on the model card before any redistribution.",
+   "blocking_reason": null,
+   "supervisor_wall_s": 64.94,
+   "supervisor_peak_ram_mib": 1277.4,
+   "guard_before": "HALT ram_free=23.2GB (18%) cpu=62% commit=90% c_free=25.6GB d_free=3.9GB claude_procs=57",
+   "guard_after": "WARN ram_free=24.2GB (19%) cpu=38% commit=87% c_free=24.9GB d_free=3.9GB claude_procs=57"
+  },
+  {
+   "candidate": "esm2-window-agreement",
+   "label": "ESM-2 150M: full-length against 1,022-residue windows",
+   "family": "length-extrapolation check",
+   "verdict": "runs",
+   "quantity": "log P(wild-type residue at position i | the rest of the sequence, unmasked single forward pass), natural log",
+   "per_gene": [
+    {
+     "gene": "MED12",
+     "length_aa": 2177,
+     "spearman_rho": 0.9485,
+     "pearson_r": 0.9437,
+     "mean_abs_diff_nats": 0.0642,
+     "max_abs_diff_nats": 1.2083,
+     "top_decile_most_improbable_overlap_frac": 0.8157,
+     "full_wall_s": 8.49,
+     "windowed_wall_s": 6.55
+    },
+    {
+     "gene": "NF1",
+     "length_aa": 2818,
+     "spearman_rho": 0.9251,
+     "pearson_r": 0.9175,
+     "mean_abs_diff_nats": 0.0789,
+     "max_abs_diff_nats": 1.4851,
+     "top_decile_most_improbable_overlap_frac": 0.7687,
+     "full_wall_s": 12.42,
+     "windowed_wall_s": 8.97
+    },
+    {
+     "gene": "BRCA2",
+     "length_aa": 3418,
+     "spearman_rho": 0.8517,
+     "pearson_r": 0.8648,
+     "mean_abs_diff_nats": 0.0908,
+     "max_abs_diff_nats": 3.6637,
+     "top_decile_most_improbable_overlap_frac": 0.7243,
+     "full_wall_s": 16.62,
+     "windowed_wall_s": 10.5
+    }
+   ],
+   "finding": "agreement FALLS as length rises: Spearman 0.949 at 2,177 residues, 0.925 at 2,818, 0.852 at 3,418; the top decile of most-improbable positions overlaps only 0.724 on BRCA2. The window size and the overlap are therefore constants of the method that must be swept, not conveniences.",
+   "peak_ram_mib": 1247.0,
+   "blocking_reason": null
+  },
+  {
+   "candidate": "esm2-panel",
+   "label": "whole 47-gene panel through ESM-2 150M, windowed",
+   "family": "panel-scale cost",
+   "verdict": "runs",
+   "n_genes": 47,
+   "n_genes_ok": 47,
+   "n_forward_passes": 62,
+   "total_residues": 31272,
+   "total_wall_s": 76.8,
+   "peak_ram_mib": 1106.9,
+   "scores_written_to_disk": false,
+   "blocking_reason": null
+  },
+  {
+   "candidate": "AlphaMissense",
+   "label": "AlphaMissense precomputed missense pathogenicity",
+   "family": "precomputed score table",
+   "verdict": "precomputed-only",
+   "record": "https://zenodo.org/records/10813168 (Zenodo API record, read FULL)",
+   "file_canonical": "AlphaMissense_aa_substitutions.tsv.gz",
+   "bytes_canonical": 1207278510,
+   "gib_canonical": 1.124,
+   "key_canonical": "uniprot_id (bare accession, e.g. A0A024R1R8). Verified by decompressing the first 8 MiB: header row is 'uniprot_id<TAB>protein_variant<TAB>am_pathogenicity<TAB>am_class'. 0 of the keys seen in that window carried an isoform suffix.",
+   "file_isoforms": "AlphaMissense_isoforms_aa_substitutions.tsv.gz",
+   "bytes_isoforms": 2461351945,
+   "gib_isoforms": 2.292,
+   "key_isoforms": "transcript_id, an ENSEMBL TRANSCRIPT id (e.g. ENST00000000442.11), NOT a UniProt isoform accession. Verified by decompressing the first 24 MiB.",
+   "fits_on_c_drive": true,
+   "c_free_gib_at_probe": 24.93,
+   "measured_download_mib_per_s": [
+    0.9049773755656109,
+    1.942
+   ],
+   "licence_CONTRADICTION": {
+    "zenodo_metadata_license_field": "cc-by-4.0",
+    "file_own_header_verbatim": [
+     "# Copyright 2023 DeepMind Technologies Limited",
+     "#",
+     "# Licensed under CC BY-NC-SA 4.0 license"
+    ],
+    "note": "the deposit's metadata field and the file's own header DISAGREE. The header is the depositor's own statement inside the artefact and is the more specific; treat the data as CC BY-NC-SA 4.0 (non-commercial, share-alike) until a human resolves it."
+   },
+   "coverage_of_our_47_genes": "NOT MEASURED. Measuring it needs the full file. The 43 genes whose screen numbering is UniProt canonical are addressable in the canonical file by accession. The four that are not (BRCA1 P38398-7, HNRNPU Q00839-2, NF1 P21359-2, PELP1 ENSP00000301396) are NOT addressable there, and in the isoform file they need a UniProt-isoform to Ensembl-transcript mapping first. PELP1 is the easiest of the four in the isoform file and the hardest in the canonical one, because its reference is already an Ensembl protein id.",
+   "blocking_reason": null
+  },
+  {
+   "candidate": "EVE",
+   "label": "EVE (evolutionary model of variant effect) bulk download",
+   "family": "precomputed score table",
+   "verdict": "precomputed-only",
+   "record": "https://evemodel.org/download/bulk",
+   "file_url": "https://evemodel.org/api/proteins/bulk/download/",
+   "http_status": 200,
+   "bytes": 9571754713,
+   "gib": 8.914,
+   "content_disposition": "attachment; filename=\"EVE_all_data.zip\"",
+   "head_request_refused_405": true,
+   "fits_on_c_drive": true,
+   "practical_concern": "8.91 GiB zipped; unzipping roughly doubles the footprint against 24.8 GiB free on C:, and at the download rate measured here (0.77 to 1.94 MiB/s) the transfer alone is 1.3 to 3.3 hours.",
+   "licence": "site states CC-BY-NC-SA-4.0; read method NOT-OPENED, unconfirmed",
+   "coverage_of_our_47_genes": "NOT MEASURED. EVE covers roughly 3,000 human proteins (claim read SECONDHAND, not opened), so partial coverage of a 47-gene panel is the expected case and must be measured, not assumed.",
+   "blocking_reason": null
+  },
+  {
+   "candidate": "ESM-1b-human-missense-table",
+   "label": "published ESM-1b all-human-missense log-likelihood-ratio table",
+   "family": "precomputed score table",
+   "verdict": "unavailable",
+   "record": "https://huggingface.co/datasets/ntranoslab/esm_variants",
+   "http_status_dataset_api": 401,
+   "http_status_file": 401,
+   "blocking_reason": "HTTP 401 on both the dataset API and the file URL from an unauthenticated client: an authentication or gating wall. Per the hard rules the probe STOPPED there and did not attempt to work around it. Tagged NOT-OPENED. A human with an account can resolve this; an agent must not.",
+   "licence": "not read",
+   "coverage_of_our_47_genes": "not measured; the file was never opened"
+  },
+  {
+   "candidate": "CADD",
+   "label": "CADD v1.7 GRCh38 whole-genome single-nucleotide-variant scores",
+   "family": "precomputed score table",
+   "verdict": "unavailable",
+   "record": "https://cadd.gs.washington.edu/download",
+   "file_url": "https://krishna.gs.washington.edu/download/CADD/v1.7/GRCh38/whole_genome_SNVs.tsv.gz",
+   "http_status": 200,
+   "bytes": 87473403655,
+   "gib": 81.466,
+   "fits_on_c_drive": false,
+   "blocking_reason": "81.47 GiB against 24.8 GiB free on C: and 3.8 GiB on D:. It does not fit. At the download rate measured here the transfer alone would be 12 to 30 hours. Separately, CADD is keyed by GENOMIC COORDINATE, so reaching a residue needs a transcript and strand mapping we have not built.",
+   "licence": "free for non-commercial use, commercial licence required; read method NOT-OPENED",
+   "coverage_of_our_47_genes": "not measured"
+  },
+  {
+   "candidate": "PrimateAI",
+   "label": "PrimateAI deep-learning missense scores",
+   "family": "precomputed score table",
+   "verdict": "unavailable",
+   "record": "https://basespace.illumina.com/s/yYGFdGih1rXL",
+   "blocking_reason": "distributed through Illumina BaseSpace, which requires an account. A login wall. The probe stopped and tagged it NOT-OPENED; no file URL was attempted.",
+   "licence": "not read",
+   "coverage_of_our_47_genes": "not measured"
+  },
+  {
+   "candidate": "ensembl-compara-orthologues",
+   "label": "Ensembl Compara one-to-one orthologues with aligned protein sequences",
+   "family": "alignment source",
+   "verdict": "runs",
+   "endpoint": "https://rest.ensembl.org/homology/symbol/human/{gene}?type=orthologues;sequence=protein;aligned=1",
+   "n_genes_requested": 47,
+   "n_http_200": 47,
+   "requests_for_47_genes": 47,
+   "total_wall_s": 278.2,
+   "polite_delay_s": 0.35,
+   "total_bytes": 20964022,
+   "median_one_to_one_orthologues_per_gene": 150,
+   "returns_an_alignment": true,
+   "no_aligner_needed": true,
+   "human_row_identical_to_our_reference": "39 of 47",
+   "n_genes_with_gaps_in_the_human_row": 19,
+   "n_genes_whose_human_row_is_not_our_sequence": 8,
+   "mismatched_genes": [
+    {
+     "gene": "BRCA1",
+     "ours": 1884,
+     "compara": 1863,
+     "delta": -21,
+     "identity_over_overlap": 0.7923
+    },
+    {
+     "gene": "FOXA2",
+     "ours": 457,
+     "compara": 463,
+     "delta": 6,
+     "identity_over_overlap": 0.1225
+    },
+    {
+     "gene": "HNRNPU",
+     "ours": 806,
+     "compara": 825,
+     "delta": 19,
+     "identity_over_overlap": 0.3325
+    },
+    {
+     "gene": "KRAS",
+     "ours": 189,
+     "compara": 188,
+     "delta": -1,
+     "identity_over_overlap": 0.8883
+    },
+    {
+     "gene": "NF1",
+     "ours": 2818,
+     "compara": 2839,
+     "delta": 21,
+     "identity_over_overlap": 0.5138
+    },
+    {
+     "gene": "PELP1",
+     "ours": 1180,
+     "compara": 1130,
+     "delta": -50,
+     "identity_over_overlap": 0.1239
+    },
+    {
+     "gene": "SNRPD1",
+     "ours": 119,
+     "compara": 118,
+     "delta": -1,
+     "identity_over_overlap": 0.0932
+    },
+    {
+     "gene": "STEAP3",
+     "ours": 488,
+     "compara": 498,
+     "delta": 10,
+     "identity_over_overlap": 0.0738
+    }
+   ],
+   "licence": "Ensembl data are released without restriction (Apache-2.0 for code, no restriction on data); read method NOT-OPENED, unconfirmed",
+   "blocking_reason": null
+  },
+  {
+   "candidate": "interpro-pfam-alignments",
+   "label": "Pfam domain hits and domain alignments through the InterPro API",
+   "family": "alignment source",
+   "verdict": "runs",
+   "endpoint": "https://www.ebi.ac.uk/interpro/api/entry/pfam/protein/uniprot/{acc}",
+   "n_genes_requested": 47,
+   "n_answered": 45,
+   "n_skipped_no_uniprot_accession": 1,
+   "total_wall_s": 255.6,
+   "median_fraction_of_protein_inside_a_pfam_domain": 0.5365,
+   "n_genes_under_half_covered": 19,
+   "alignment_sizes": [
+    {
+     "pfam": "PF00071",
+     "alignment": "seed",
+     "status": 200,
+     "wall_s": 0.51,
+     "bytes_gz": 7245,
+     "bytes_plain": 19415,
+     "n_rows": 60,
+     "n_columns": 229
+    },
+    {
+     "pfam": "PF00071",
+     "alignment": "full",
+     "status": 200,
+     "wall_s": 3.79,
+     "bytes_gz": 68961250,
+     "bytes_plain": 660056377,
+     "n_rows": 286391,
+     "n_columns": 2216
+    },
+    {
+     "pfam": "PF00634",
+     "alignment": "seed",
+     "status": 200,
+     "wall_s": 0.45,
+     "bytes_gz": 1752,
+     "bytes_plain": 4273,
+     "n_rows": 33,
+     "n_columns": 29
+    },
+    {
+     "pfam": "PF00634",
+     "alignment": "full",
+     "status": 200,
+     "wall_s": 0.86,
+     "bytes_gz": 373059,
+     "bytes_plain": 1375226,
+     "n_rows": 9624,
+     "n_columns": 54
+    }
+   ],
+   "finding": "a Pfam SEED alignment is tiny and instant (PF00071: 60 rows, 229 columns, 19 KB, 0.51 s). A FULL alignment is not bounded: PF00071 full is 286,391 rows and 660 MB uncompressed, and PF00001 full is 366,231 rows and 1.31 GB. Size must be checked before any full alignment is pulled.",
+   "transient_failures": "HRAS returned HTTP 503 on the first pass and SNRPD1 returned 503 on all three retries. The API is reachable but not reliable; a retry with backoff is mandatory, and a 503 must never be recorded as 'no domains'.",
+   "licence": "InterPro and Pfam are CC0; read method NOT-OPENED, unconfirmed",
+   "blocking_reason": null
+  },
+  {
+   "candidate": "uniref-clusters",
+   "label": "UniRef cluster membership through the UniProt REST API",
+   "family": "alignment source (membership only, not an alignment)",
+   "verdict": "runs",
+   "endpoint": "https://rest.uniprot.org/uniref/search",
+   "probes": [
+    {
+     "gene": "HRAS",
+     "acc": "P01112",
+     "status": 200,
+     "wall_s": 0.45,
+     "bytes": 302,
+     "clusters": [
+      {
+       "id": "UniRef100_P01112",
+       "identity": "UniRef100",
+       "member_count": 48,
+       "name": "Cluster: GTPase HRas"
+      },
+      {
+       "id": "UniRef50_P01112",
+       "identity": "UniRef50",
+       "member_count": 84,
+       "name": "Cluster: GTPase HRas"
+      },
+      {
+       "id": "UniRef90_P01112",
+       "identity": "UniRef90",
+       "member_count": 70,
+       "name": "Cluster: GTPase HRas"
+      }
+     ]
+    },
+    {
+     "gene": "BRCA2",
+     "acc": "P51587",
+     "status": 200,
+     "wall_s": 0.44,
+     "bytes": 399,
+     "clusters": [
+      {
+       "id": "UniRef50_P51587",
+       "identity": "UniRef50",
+       "member_count": 301,
+       "name": "Cluster: Breast cancer type 2 susceptibility protein"
+      },
+      {
+       "id": "UniRef90_P51587",
+       "identity": "UniRef90",
+       "member_count": 64,
+       "name": "Cluster: Breast cancer type 2 susceptibility protein"
+      },
+      {
+       "id": "UniRef100_P51587",
+       "identity": "UniRef100",
+       "member_count": 32,
+       "name": "Cluster: Breast cancer type 2 susceptibility protein"
+      }
+     ]
+    }
+   ],
+   "finding": "answers in under 0.5 s and a few hundred bytes per accession, and returns member COUNTS. UniRef50 for BRCA2 holds 301 members and for HRAS 84. It returns cluster membership, NOT an alignment, so it needs an aligner.",
+   "licence": "UniProt data are CC-BY-4.0; read method NOT-OPENED, unconfirmed",
+   "blocking_reason": null
+  },
+  {
+   "candidate": "aligner",
+   "label": "a multiple-sequence-alignment program",
+   "family": "tooling",
+   "verdict": "runs",
+   "on_path": {
+    "mafft": false,
+    "muscle": false,
+    "clustalo": false,
+    "hmmalign": false,
+    "famsa": false
+   },
+   "finding": "no MAFFT, MUSCLE, Clustal Omega or hmmalign binary is on PATH. But pyfamsa 0.7.0 (FAMSA, a progressive aligner built for very large families) is ALREADY INSTALLED and imports in-process, so an aligner exists without any installation. pymuscle5 is not on the index at all.",
+   "pip_dry_run": {
+    "pyfamsa": {
+     "exit_code": 0,
+     "wall_s": 1.1,
+     "wheels": []
+    },
+    "pymuscle5": {
+     "exit_code": 1,
+     "wall_s": 0.99,
+     "stderr_tail": "ERROR: Could not find a version that satisfies the requirement pymuscle5 (from versions: none)\n\n[notice] A new release of pip is available: 25.3 -> 26.3\n[notice] To update, run: python.exe -m pip install --upgrade pip\nERROR: No matching distribution found for pymuscle5\n"
+    }
+   },
+   "pyfamsa_version": "0.7.0, verified by import",
+   "blocking_reason": null
+  },
+  {
+   "candidate": "mutual-information-apc",
+   "label": "mutual information with average product correction, blocked",
+   "family": "coevolution",
+   "verdict": "runs",
+   "implementation": "aiscientist/track2-evolutionary/runtime/probe.py::mi_apc, 256-column blocks so the joint-count tensor is never materialised for all pairs at once",
+   "ladder": [
+    {
+     "L": 200,
+     "N": 200,
+     "wall_s": 0.39,
+     "matrix_mib": 0.2,
+     "peak_wset_mib": 455.5
+    },
+    {
+     "L": 500,
+     "N": 200,
+     "wall_s": 1.77,
+     "matrix_mib": 1.0,
+     "peak_wset_mib": 722.1
+    },
+    {
+     "L": 1000,
+     "N": 200,
+     "wall_s": 6.5,
+     "matrix_mib": 3.8,
+     "peak_wset_mib": 725.9
+    },
+    {
+     "L": 1500,
+     "N": 200,
+     "wall_s": 12.99,
+     "matrix_mib": 8.6,
+     "peak_wset_mib": 730.8
+    },
+    {
+     "L": 2177,
+     "N": 200,
+     "wall_s": 27.01,
+     "matrix_mib": 18.1,
+     "peak_wset_mib": 740.6
+    },
+    {
+     "L": 2818,
+     "N": 200,
+     "wall_s": 42.19,
+     "matrix_mib": 30.3,
+     "peak_wset_mib": 753.9
+    },
+    {
+     "L": 3418,
+     "N": 200,
+     "wall_s": 60.68,
+     "matrix_mib": 44.6,
+     "peak_wset_mib": 769.1
+    }
+   ],
+   "longest_L": 3418,
+   "longest_wall_s": 60.68,
+   "peak_ram_mib": 769.1,
+   "why_blocking_is_required": "the dense one-hot Gram matrix is (21L) x (21L); at L=3,418 that is 19.19 GiB in float32 and does not fit. A 256-column block pair is 110 MiB.",
+   "cost_scaling": "roughly quadratic in length: 0.39 s at L=200, 6.5 s at 1,000, 27.0 s at 2,177, 60.7 s at 3,418, at N=200 sequences",
+   "blocking_reason": null,
+   "alignment_used": "SYNTHETIC random states at the right shape. This measures COST ONLY and says nothing about whether coevolution carries signal."
+  },
+  {
+   "candidate": "pseudolikelihood-dca",
+   "label": "pseudolikelihood direct coupling analysis (torch, dense couplings)",
+   "family": "coevolution",
+   "verdict": "unavailable",
+   "ladder_ok": [
+    {
+     "L": 100,
+     "wall_s_5_iters": 0.38,
+     "J_gib": 0.016,
+     "peak_wset_mib": 769.1
+    },
+    {
+     "L": 200,
+     "wall_s_5_iters": 2.17,
+     "J_gib": 0.066,
+     "peak_wset_mib": 769.1
+    },
+    {
+     "L": 400,
+     "wall_s_5_iters": 8.0,
+     "J_gib": 0.263,
+     "peak_wset_mib": 1984.0
+    },
+    {
+     "L": 800,
+     "wall_s_5_iters": 49.38,
+     "J_gib": 1.051,
+     "peak_wset_mib": 6901.4
+    }
+   ],
+   "ladder_failed": [],
+   "longest_L_that_ran": 800,
+   "length_at_which_it_stops": "between 800 and 1,600 residues. L=800 ran at 49.4 s for five iterations with a 6.90 GiB peak; L=1,600 was killed by the probe's own 10 GiB cap.",
+   "memory_arithmetic": {
+    "200": {
+     "n_pairs": 19900,
+     "coupling_parameters": 8775900,
+     "couplings_float32_gib": 0.033,
+     "with_grad_and_adam_x4_gib": 0.131,
+     "dense_onehot_gram_float32_gib": 0.066
+    },
+    "500": {
+     "n_pairs": 124750,
+     "coupling_parameters": 55014750,
+     "couplings_float32_gib": 0.205,
+     "with_grad_and_adam_x4_gib": 0.82,
+     "dense_onehot_gram_float32_gib": 0.411
+    },
+    "1000": {
+     "n_pairs": 499500,
+     "coupling_parameters": 220279500,
+     "couplings_float32_gib": 0.821,
+     "with_grad_and_adam_x4_gib": 3.282,
+     "dense_onehot_gram_float32_gib": 1.643
+    },
+    "2177": {
+     "n_pairs": 2368576,
+     "coupling_parameters": 1044542016,
+     "couplings_float32_gib": 3.891,
+     "with_grad_and_adam_x4_gib": 15.565,
+     "dense_onehot_gram_float32_gib": 7.786
+    },
+    "3418": {
+     "n_pairs": 5839653,
+     "coupling_parameters": 2575286973,
+     "couplings_float32_gib": 9.594,
+     "with_grad_and_adam_x4_gib": 38.375,
+     "dense_onehot_gram_float32_gib": 19.193
+    }
+   },
+   "blocking_reason": "the coupling tensor alone is 3.89 GiB at L=2,177 and 9.59 GiB at L=3,418 in float32, and with gradients and two Adam moments that is 15.6 and 38.4 GiB. On a shared box with 24 GiB free at WARN this is not available for the long proteins. 35 of 47 panel genes are 800 residues or shorter, so a length-restricted version would cover 35 genes and exclude 12.",
+   "alignment_used": "SYNTHETIC random states at the right shape; cost only."
+  }
+ ]
+}

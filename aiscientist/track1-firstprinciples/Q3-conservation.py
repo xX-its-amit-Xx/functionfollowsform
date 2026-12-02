@@ -823,14 +823,27 @@ def main():
         json.dump(out, fh, indent=1)
 
     # ---------------- the per-row CSV
+    # the whole grid as a table, because 1,280 rows belong in a CSV not in prose
+    if sweep_rows:
+        gcsv = os.path.join(a.out, "Q3-sweep_grid.csv")
+        cols = list(sweep_rows[0].keys())
+        with open(gcsv, "w", newline="") as fh:
+            wr = csv.DictWriter(fh, fieldnames=cols)
+            wr.writeheader()
+            for r in sweep_rows:
+                wr.writerow(r)
+        print(f"wrote {gcsv} ({len(sweep_rows)} grid points)", flush=True)
+
     csvpath = os.path.join(a.out, "Q3-conservation_score.csv")
     B = built[gp["identity_threshold"]]
+    NS = built[1.01]        # every sequence one vote: neff == species count
     seen = set()
     with open(csvpath, "w", newline="") as fh:
         wr = csv.writer(fh)
         wr.writerow(["gene", "position", "canonical_position", "ref_aa", "alt_aa",
                      "entropy_rw", "jsd", "subst_logodds", "n_eff", "gap_frac",
-                     "depth_ok", "n_seqs_in_alignment", "is_stop_gain"])
+                     "depth_ok", "n_species_in_column", "depth_ok_species",
+                     "n_seqs_in_alignment", "is_stop_gain"])
         for i, r in enumerate(rows):
             key = (r["gene"], r["position"], r["ref_aa"], r["alt_aa"])
             if key in seen:
@@ -844,9 +857,17 @@ def main():
             def q(v):
                 return "" if v is None or (isinstance(v, float) and math.isnan(v)) \
                     else round(float(v), 5)
+            # n_species_in_column is the UNWEIGHTED count of orthologues carrying a
+            # residue here (one-to-one orthologues, so one row per species). It is
+            # the depth measure the sweep showed is nearly free of the column's own
+            # conservation: rho with unweighted entropy is -0.170 across 47 genes,
+            # against +0.885 for the reweighted Neff. depth_ok_species uses it.
+            nsp = (round(float(NS["neff"][k]), 1) if k is not None else "")
+            ok_sp = (k is not None and NS["neff"][k] >= 20)
             wr.writerow([r["gene"], r["position"], r["canonical_position"],
                          r["ref_aa"], r["alt_aa"], q(ent[i]), q(jsd[i]), q(slo[i]),
-                         ne, gf, ok, nseq.get(r["gene"], 0), r["is_stop_gain"]])
+                         ne, gf, ok, nsp, ok_sp,
+                         nseq.get(r["gene"], 0), r["is_stop_gain"]])
     print(f"wrote {csvpath} ({len(seen)} distinct changes)", flush=True)
     print(json.dumps({"headline_missense": headline["missense_only"],
                       "n_pairs": len(miss)}, indent=1))

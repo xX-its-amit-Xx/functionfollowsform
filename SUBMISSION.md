@@ -79,6 +79,32 @@ from real runs, and links into `private/`. **Clean on all seven.** It also print
 prove, which matters as much.
 
 
+## The ceiling is measured, not estimated: MCC +0.7578
+
+Every score in this box should be read against what a *second real experiment* achieves, because that
+is the best predictor that physically exists.
+
+One cell line in this screen, A375, was edited with **two different base editors** - be3 and be4 -
+giving 3,256 changes measured twice, independently, in the same cells. That is a true technical
+replicate, and it lets the ceiling be measured rather than modelled. Using one editor's label to
+predict the other's:
+
+| quantity | value | what it bounds |
+|---|---|---|
+| MCC | **+0.7578** | task 1, calling a change fatal |
+| Spearman | **+0.8359** | task 2, ranking the log fold change |
+| mean editor-to-editor gap | 0.2032 LFC | how far a single measurement can be from the truth |
+| fatal calls that replicate | **64.8%** | 472 changes are fatal under one editor, only 306 under both |
+
+That last row is the one that matters for reading any score in this box. **About a third of "fatal"
+labels are editor-specific.** A model that disagrees with a label is sometimes right and the label
+wrong, and no metric computed against a single-editor label set can tell those apart.
+
+So the honest statement of where the field is: our best transferable predictor reaches **MCC +0.100**
+on held-out genes - 13% of the measured ceiling. The headroom is real, and larger than we had been
+assuming from an earlier pooled estimate of +0.441.
+
+
 ## What version 5 adds
 
 **Three-valued labels.** A change is `fatal`, `tolerated`, or **`undetermined`**. The third is not a

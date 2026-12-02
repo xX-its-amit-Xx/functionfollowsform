@@ -34,11 +34,12 @@ def main() -> int:
     comp = {e["gene"]: e for e in load(REC / "compara-panel.json")["genes"]}
     ipro = {e["gene"]: e for e in load(REC / "interpro-panel.json")["genes"]}
     esm = load(REC / "esm2-150m.json")
+    panel = {e["gene"]: e for e in load(REC / "esm2-panel.json")["genes"]}
 
     # Throughput fit for ESM-2 150M on this CPU: a straight line through the two
     # extreme measured points of the length ladder (wall seconds vs residues).
-    # Deliberately crude: it is reported as an ESTIMATE in its own column, and
-    # the measured points it rests on are in the same row of the SOURCES file.
+    # Used ONLY for the full-length column, which was measured on six proteins,
+    # not 47. The windowed column below is measured on all 47.
     pts = [(s["length_aa"], s["wall_s"]) for s in esm["steps"] if s.get("ok")]
     pts.sort()
     (l0, t0), (l1, t1) = pts[0], pts[-1]
@@ -58,7 +59,9 @@ def main() -> int:
                 "our_reference_length_aa": L,
                 "our_reference_is_uniprot_canonical": r["is_canonical"],
                 "compara_status": c.get("status"),
-                "compara_human_protein_id": c.get("compara_human_protein_id"),
+                # NOTE: the Compara homology record's source.id is an Ensembl
+                # GENE id (ENSG...), not a protein id. Named for what it is.
+                "compara_source_ensembl_gene_id": c.get("compara_human_protein_id"),
                 "compara_n_one_to_one_orthologues": c.get("n_one_to_one"),
                 "compara_n_distinct_species": c.get("n_distinct_species_one_to_one"),
                 "compara_align_columns": c.get("align_columns"),
@@ -80,11 +83,10 @@ def main() -> int:
                 "pfam_residues_in_a_domain": i.get("residues_in_a_pfam_domain"),
                 "pfam_frac_in_a_domain": i.get("frac_protein_in_a_pfam_domain"),
                 "pfam_note": i.get("skipped") or ("" if i.get("status") == 200 else "api_error"),
-                "esm2_150m_full_length_wall_s_est": round(
+                "esm2_150m_windowed_wall_s_measured": (panel.get(g) or {}).get("wall_s"),
+                "esm2_150m_n_windows_measured": (panel.get(g) or {}).get("n_windows"),
+                "esm2_150m_full_length_wall_s_interpolated": round(
                     max(0.05, slope * L + inter), 2
-                ),
-                "esm2_150m_n_windows_1022_overlap_256": max(
-                    1, len(range(0, max(1, L - 256), 1022 - 256))
                 ),
                 "plmdca_feasible_on_this_box": L <= 800,
                 "mi_apc_feasible_on_this_box": True,
@@ -103,8 +105,10 @@ def main() -> int:
     print(f"esm2_150m_fit: wall_s = {slope:.6f} * L + {inter:.4f}  "
           f"(through L={l0} t={t0}s and L={l1} t={t1}s)")
     print("panel_total_residues=", sum(r["our_reference_length_aa"] for r in rows))
-    print("panel_esm2_150m_est_total_wall_s=",
-          round(sum(r["esm2_150m_full_length_wall_s_est"] for r in rows), 1))
+    print("panel_esm2_150m_windowed_measured_total_wall_s=",
+          round(sum(r["esm2_150m_windowed_wall_s_measured"] or 0 for r in rows), 1))
+    print("panel_esm2_150m_full_length_interpolated_total_wall_s=",
+          round(sum(r["esm2_150m_full_length_wall_s_interpolated"] for r in rows), 1))
     print("n_identical_compara_row=",
           sum(1 for r in rows if r["compara_row_identical_to_our_reference"]))
     print("n_gapped_human_row=",
