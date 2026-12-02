@@ -1,0 +1,391 @@
+"""Score every AI-scientist skill on ffff-val, the VALIDATION box. Never on the test box.
+
+    python -P harness/score_skills_on_val.py
+    python -P harness/score_skills_on_val.py --skill physics_verdict
+
+Why this file exists, and what it is NOT. The three tracks produced ten skill adapters. Until now
+nobody had measured any of them against held-out truth, so "we have eight skills" was a statement
+about files rather than about prediction. This runs each one over the 108 held-out changes of
+ffff-val and reports whether it beats answering without looking.
+
+It scores on the VALIDATION box by construction - the path is hardcoded - because aiscientist/LOOP.md
+forbids tuning against the test box and a number measured on the test box cannot be unlearned.
+
+THE ADAPTERS DO NOT SHARE A CONTRACT, which is the first thing this file had to deal with and a
+finding in its own right. HIERARCHY.md asked each track for "an adapter the harness can call" and did
+not say what calling one looks like, so ten adapters arrived with five different entry points:
+
+    call(changes)                                   physics_verdict, evo_coupling, evo_witness,
+                                                    scorability, route_bank, sidechain_environment
+    handle(request, store=None)                     backbone_geometry
+    handle(payload) / handle_batch(payloads)        evo_substitution_prior
+    handler(gene, position, ref_aa, alt_aa, ...)    propagate
+    tool_call(arguments)                            evo_conservation
+
+So the shim below tries each convention in turn. That is not a virtue: a single contract should
+replace it, and until one does, every consumer of these skills pays this cost again.
+
+HOW A VERDICT BECOMES A PREDICTION. Each skill speaks its own vocabulary (FATAL_BY_PHYSICS,
+TOLERATED_BY_PHYSICS, UNDETERMINED, UNFALSIFIABLE_REGION, and others). The mapping is deliberately
+blunt: anything whose name contains FATAL or DAMAGING counts as a fatal call, anything containing
+TOLERATED or BENIGN as a tolerated call, and everything else - including every refusal, every
+"cannot evaluate" and every crash - as no call at all. A skill is never credited with a lucky guess
+it did not make, and never punished for declining.
+
+WHAT IS REPORTED, and why each number is there:
+  coverage   the share of labelled held-out changes the skill was willing to call. A skill that calls
+             three changes and gets them right has not beaten anything.
+  MCC        Matthews correlation on the changes it DID call, missense only, per protein and averaged.
+             Missense only because stop-gains are a different problem (D-023) and pooling them rewards
+             recognising essential genes rather than reading a residue.
+  vs base    the same MCC an uninformed answer gets on exactly the changes that skill chose to call -
+             the honest comparison, because a skill that only calls easy changes faces an easier
+             baseline and must beat THAT, not the baseline on the whole set.
+"""
+import argparse
+import csv
+import json
+import os
+import sys
+import math
+import importlib.util
+import io
+import contextlib
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VAL = os.path.join(ROOT, "starter", "sandboxes", "ffff-val")
+SKILLS = os.path.join(ROOT, "aiscientist", "skills")
+FATAL, TOLERATED, UNDETERMINED = 1, 0, 2
+
+ADAPTERS = {
+    "physics_verdict": "physics_verdict_adapter.py",
+    "evo_conservation": "evo_conservation_adapter.py",
+    "evo_substitution_prior": "evo_substitution_prior_adapter.py",
+    "evo_coupling": os.path.join("adapters", "evo_coupling_adapter.py"),
+    "evo_witness": os.path.join("adapters", "evo_witness_adapter.py"),
+    "backbone_geometry": os.path.join("adapters", "backbone_geometry_adapter.py"),
+    "sidechain_environment": "sidechain_environment_adapter.py",
+    "route_bank": "route_bank_adapter.py",
+    "scorability": os.path.join("adapters", "scorability_adapter.py"),
+    "propagate": os.path.join("adapters", "propagate_adapter.py"),
+}
+
+
+def mcc(tp, tn, fp, fn):
+    d = math.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
+    return (tp * tn - fp * fn) / d if d > 0 else float("nan")
+
+
+def truth():
+    """The labelled, missense, held-out changes of ffff-val, per protein."""
+    m = json.load(open(os.path.join(VAL, "private", "case_meta.json"), encoding="utf-8"))
+    out = {}
+    for cid, c in m["cases"].items():
+        if c["outcome"] not in (FATAL, TOLERATED):
+            continue                                  # undetermined is not scored against (D-045)
+        if c["alt_aa"] == "*":
+            continue                                  # stop-gains are a different problem (D-023)
+        out[cid] = c
+    return out
+
+
+def load(path):
+    spec = importlib.util.spec_from_file_location(f"skill_{os.path.basename(path)[:-3]}", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, os.path.dirname(path))
+    sys.path.insert(0, SKILLS)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            spec.loader.exec_module(mod)
+    finally:
+        sys.path.pop(0)
+        sys.path.pop(0)
+    return mod
+
+
+def as_call(mod):
+    """Return [(label, f)] of ways to call this adapter, each f(changes) -> list one per change.
+
+    The signatures were READ, not inferred, after a round of signature-guessing produced nine
+    unscorable skills and broke the one that had worked. There are exactly two families:
+
+      keyword style   call(gene, position, ref_aa, alt_aa, ...)      evo_coupling, evo_witness,
+                                                                    scorability, propagate
+      one argument    call(payload) / tool_call(arguments) /         physics_verdict,
+                      handle(payload) / handle(request)              evo_conservation,
+                                                                    evo_substitution_prior,
+                                                                    route_bank, sidechain_environment,
+                                                                    backbone_geometry
+
+    For the one-argument family the SHAPE of that argument is undocumented and differs - a list of
+    changes, one change, or {"changes": [...]} - so each shape is tried and the one the adapter
+    actually answers is used and named in the output. Trying is legitimate here: a wrong shape raises
+    or returns nothing, and nothing is scored from it.
+    """
+    import inspect
+    out = []
+    for nm in ("call", "tool_call", "handle", "handle_batch", "handler"):
+        f = getattr(mod, nm, None)
+        if not callable(f):
+            continue
+        try:
+            ps = list(inspect.signature(f).parameters.values())
+        except (TypeError, ValueError):
+            continue
+        names = [p.name.lower() for p in ps]
+        if "gene" in names:
+            def kw(chs, f=f, names=names):
+                res = []
+                for c in chs:
+                    kwargs = {"gene": c["gene"], "position": c["position"]}
+                    if "ref_aa" in names:
+                        kwargs["ref_aa"] = c.get("ref_aa")
+                    if "alt_aa" in names:
+                        kwargs["alt_aa"] = c["alt_aa"]
+                    if "cell_line" in names:
+                        kwargs["cell_line"] = "HAP1"
+                    res.append(_try(f, kwargs=kwargs))
+                return res
+            out.append((f"{nm}(gene=...)", kw))
+            continue
+        out.append((f"{nm}(list)", lambda chs, f=f: _batch(f, chs)))
+        out.append((f"{nm}(one change)", lambda chs, f=f: [_try(f, args=(c,)) for c in chs]))
+        out.append((f"{nm}(changes=...)",
+                    lambda chs, f=f: _batch(f, chs, wrap=lambda l: {"changes": l})))
+    return out
+
+
+def _try(f, args=(), kwargs=None):
+    try:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return f(*args, **(kwargs or {}))
+    except Exception:
+        return None
+
+
+def _flatten(got, n):
+    if isinstance(got, dict):
+        for k in ("results", "verdicts", "entries", "answers"):
+            if isinstance(got.get(k), list):
+                got = got[k]
+                break
+        else:
+            got = [got]
+    return got if isinstance(got, list) and len(got) == n else None
+
+
+def _batch(f, chs, wrap=lambda l: l):
+    got = _flatten(_try(f, args=(wrap(chs),)), len(chs))
+    if got is not None:
+        return got
+    return [_flatten(_try(f, args=(wrap([c]),)), 1) for c in chs] and \
+           [(_flatten(_try(f, args=(wrap([c]),)), 1) or [None])[0] for c in chs]
+
+
+def number_of(obj):
+    """A numeric severity from the result, if the adapter offers one. Higher must mean more damaging.
+
+    This exists because of what the first run showed. physics_verdict called 21 of 27 changes
+    `tolerated` on a held-out set where 18 of those 27 are fatal, and scored MCC -0.102 - worse than
+    not answering. The cause is not that it cannot tell residues apart: ffff-val's held-out set is
+    stratified 2:1 towards fatal by construction (D-061), while these proteins' MEASURABLE fatal rates
+    are 11.6 to 24.4 per cent. A skill whose threshold is calibrated to the real prior must call most
+    things tolerated, and on this set that looks like being wrong about everything.
+
+    So a binary call is the wrong instrument for judging a skill here. AUROC on whatever continuous
+    score the skill already computes is threshold-free: it asks only whether the skill ORDERS fatal
+    above tolerated, which is the part a box can calibrate afterwards and the part D-056 showed is
+    worth a doubling. A skill with no numeric output simply has no AUROC, and that is reported.
+    """
+    if not isinstance(obj, dict):
+        return None
+    for k in ("score", "severity", "penalty", "damage", "llr", "confidence_score"):
+        v = obj.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return float(v)
+    for k in ("results", "result", "answer", "report"):
+        v = obj.get(k)
+        if isinstance(v, dict):
+            got = number_of(v)
+            if got is not None:
+                return got
+        if isinstance(v, list) and v:
+            got = number_of(v[0])
+            if got is not None:
+                return got
+    return None
+
+
+def auroc(scored):
+    """scored: [(number, is_fatal)]. The share of fatal/tolerated pairs the skill orders correctly."""
+    pos = [x for x, y in scored if y]
+    neg = [x for x, y in scored if not y]
+    if not pos or not neg:
+        return float("nan")
+    wins = ties = 0
+    for a in pos:
+        for b in neg:
+            if a > b:
+                wins += 1
+            elif a == b:
+                ties += 1
+    return (wins + 0.5 * ties) / (len(pos) * len(neg))
+
+
+def verdict_of(obj):
+    """Pull a call out of whatever shape came back; None means the skill made no call."""
+    if obj is None:
+        return None
+    if isinstance(obj, dict):
+        for k in ("verdict", "call", "prediction", "label", "outcome", "classification"):
+            if k in obj and obj[k] is not None:
+                t = str(obj[k]).upper()
+                if "FATAL" in t or "DAMAG" in t or "DELETER" in t:
+                    return FATAL
+                if "TOLERAT" in t or "BENIGN" in t or "NEUTRAL" in t:
+                    return TOLERATED
+                return None
+        for k in ("results", "verdicts", "entries", "answer", "result", "report"):
+            v = obj.get(k)
+            if isinstance(v, list) and v:
+                return verdict_of(v[0])
+            if isinstance(v, dict):
+                got = verdict_of(v)
+                if got is not None:
+                    return got
+        # last resort: a bare string anywhere obvious
+        for k in ("summary", "status", "decision"):
+            t = str(obj.get(k, "")).upper()
+            if "FATAL" in t or "DAMAG" in t:
+                return FATAL
+            if "TOLERAT" in t or "BENIGN" in t:
+                return TOLERATED
+    if isinstance(obj, str):
+        t = obj.upper()
+        if "FATAL" in t or "DAMAG" in t:
+            return FATAL
+        if "TOLERAT" in t or "BENIGN" in t:
+            return TOLERATED
+    return None
+
+
+def score_one(name, rel, cases, verbose=False):
+    path = os.path.join(SKILLS, rel)
+    if not os.path.isfile(path):
+        # adapters live in two places; try the other one before declaring it missing
+        alt = (os.path.join(SKILLS, "adapters", os.path.basename(rel))
+               if os.sep not in rel else os.path.join(SKILLS, os.path.basename(rel)))
+        if os.path.isfile(alt):
+            path = alt
+        else:
+            return {"skill": name, "status": "no adapter file at either location"}
+    try:
+        mod = load(path)
+    except Exception as e:
+        return {"skill": name, "status": f"import failed: {type(e).__name__}: {str(e)[:90]}"}
+    ways = as_call(mod)
+    if not ways:
+        return {"skill": name, "status": "no recognised entry point "
+                                        "(call/handle/handle_batch/handler/tool_call)"}
+    changes = [{"gene": c["gene"], "position": c["position"], "ref_aa": c["ref_aa"],
+                "alt_aa": c["alt_aa"]} for c in cases.values()]
+    ids = list(cases)
+    best, how = None, ""
+    for label, fn in ways:
+        got = fn(changes)
+        if not isinstance(got, list) or len(got) != len(changes):
+            continue
+        n = sum(1 for r in got if verdict_of(r) is not None)
+        if best is None or n > best[0]:
+            best, how = (n, got), label
+        if n == len(changes):
+            break
+    if best is None:
+        return {"skill": name, "status": f"no calling convention returned one result per change "
+                                         f"(tried: {', '.join(l for l, _ in ways)})"}
+    got = best[1]
+
+    per_gene, called, ranked = {}, 0, []
+    for cid, res in zip(ids, got):
+        num = number_of(res)
+        if num is not None:
+            ranked.append((num, cases[cid]["outcome"] == FATAL))
+        v = verdict_of(res)
+        if v is None:
+            continue
+        called += 1
+        g = cases[cid]["gene"]
+        per_gene.setdefault(g, []).append((v, cases[cid]["outcome"]))
+    if not called:
+        return {"skill": name, "coverage": 0.0, "auroc": auroc(ranked) if ranked else float("nan"),
+                "n_ranked": len(ranked),
+                "status": f"ran via {how} and returned a result for every change, but committed to "
+                          f"neither fatal nor tolerated on any of them"}
+    mccs, bases = [], []
+    for g, pairs in sorted(per_gene.items()):
+        tp = sum(1 for p, t in pairs if p == FATAL and t == FATAL)
+        fp = sum(1 for p, t in pairs if p == FATAL and t == TOLERATED)
+        fn_ = sum(1 for p, t in pairs if p == TOLERATED and t == FATAL)
+        tn = sum(1 for p, t in pairs if p == TOLERATED and t == TOLERATED)
+        m = mcc(tp, tn, fp, fn_)
+        if m == m:
+            mccs.append(m)
+        # the uninformed answer ON THE SAME CHANGES: call everything fatal
+        n_f = sum(1 for _p, t in pairs if t == FATAL)
+        b = mcc(n_f, 0, len(pairs) - n_f, 0)
+        bases.append(b if b == b else 0.0)
+    return {"skill": name, "status": "scored", "how": how, "coverage": called / len(changes),
+            "n_called": called, "n_total": len(changes),
+            "auroc": auroc(ranked) if ranked else float("nan"), "n_ranked": len(ranked),
+            "mcc": sum(mccs) / len(mccs) if mccs else float("nan"),
+            "base": sum(bases) / len(bases) if bases else float("nan"),
+            "genes": len(per_gene)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--skill", default="", help="score one skill by name")
+    a = ap.parse_args()
+    if not os.path.isdir(VAL):
+        raise SystemExit("ffff-val does not exist; build it with harness/build_val_box.py")
+    cases = truth()
+    genes = sorted({c["gene"] for c in cases.values()})
+    print(f"Scoring on ffff-val (the VALIDATION box), never the test box.")
+    print(f"{len(cases)} labelled missense held-out changes over {len(genes)} proteins: "
+          f"{', '.join(genes)}")
+    nf = sum(1 for c in cases.values() if c['outcome'] == FATAL)
+    print(f"of them {nf} fatal and {len(cases) - nf} tolerated\n")
+    items = [(a.skill, ADAPTERS[a.skill])] if a.skill else sorted(ADAPTERS.items())
+    rows = [score_one(n, r, cases) for n, r in items]
+    w = max(len(r["skill"]) for r in rows) + 1
+    print(f"{'skill':<{w}} {'coverage':>9} {'called':>7} {'MCC':>8} {'uninformed':>11} "
+          f"{'margin':>8} {'AUROC':>7} {'ranked':>7}")
+    print("-" * (w + 64))
+    scored = [r for r in rows if r.get("status") == "scored"]
+    def rank(r):
+        m = r.get("mcc")
+        return -m if isinstance(m, float) and m == m else 9.0      # unscored and NaN sort last
+    for r in sorted(rows, key=rank):
+        au = r.get("auroc"); nr = r.get("n_ranked") or 0
+        aus = f"{au:>+7.3f}" if isinstance(au, float) and au == au else f"{'-':>7}"
+        if r.get("status") != "scored":
+            print(f"{r['skill']:<{w}} {'-':>9} {'-':>7} {'-':>8} {'-':>11} {'-':>8} {aus} {nr:>7}"
+                  f"   {r['status'][:70]}")
+            continue
+        print(f"{r['skill']:<{w}} {100 * r['coverage']:>8.1f}% {r['n_called']:>7} "
+              f"{r['mcc']:>+8.3f} {r['base']:>+11.3f} {r['mcc'] - r['base']:>+8.3f} {aus} {nr:>7}")
+    print("-" * (w + 64))
+    print(f"\n{len(scored)} of {len(rows)} adapters produced a score.")
+    print("`uninformed` is call-everything-fatal ON THE CHANGES THAT SKILL CHOSE TO CALL, so a skill")
+    print("that only answers where the answer is easy is compared against an equally easy baseline.")
+    print("AUROC is the threshold-free reading and the fairer one: 0.500 is chance, and it asks only")
+    print("whether the skill ORDERS fatal changes above tolerated ones. It matters here because this")
+    print("box's held-out set is stratified 2:1 towards fatal while these proteins' measurable fatal")
+    print("rates are 11.6 to 24.4 per cent, so a skill calibrated to the real prior is forced to call")
+    print("most changes tolerated and its binary MCC understates it. A box can fix a threshold; it")
+    print("cannot fix an ordering.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -806,20 +806,28 @@ class Prior:
         for k in range(len(self.position)):
             self._row[(self.genes[int(self.gene_id[k])], int(self.position[k]))] = k
         self._p_cache: dict[str, np.ndarray] = {}
+        self._src_cache: dict[str, tuple] = {}
 
     # -- counts for the configured source -----------------------------------
     def _source_counts(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         s = self.config["source"]
         if s in ("A", "B"):
             return self.counts[s], self.depth[s][:, 1], self.depth[s][:, 0]
+        if s in self._src_cache:
+            return self._src_cache[s]
         if s == "AB":
             # pooled: sum the reweighted counts. Stated as a choice: it lets a deep Pfam
             # column dominate a shallow orthologue column at the same position, which is
             # the point of pooling and also its risk. Reported as a separate sweep arm,
             # never silently merged into the default.
-            C = self.counts["A"] + self.counts["B"]
-            return (C, self.depth["A"][:, 1] + self.depth["B"][:, 1],
-                    self.depth["A"][:, 0] + self.depth["B"][:, 0])
+            # cached: without this, summing two 31,272 x 20 arrays on every one of the
+            # 16,633 rows of a scoring pass made the pooled arm of the sweep eight times
+            # slower than the single-source arms
+            self._src_cache["AB"] = (
+                self.counts["A"] + self.counts["B"],
+                self.depth["A"][:, 1] + self.depth["B"][:, 1],
+                self.depth["A"][:, 0] + self.depth["B"][:, 0])
+            return self._src_cache["AB"]
         raise ValueError("source must be A, B or AB")
 
     def p_matrix(self) -> np.ndarray:
@@ -1117,6 +1125,7 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
     per_pair, prior_mccs, phys_mccs = [], [], []
     n_no_column = n_scored_rows = 0
     pooled_prior, pooled_phys, pooled_truth, pooled_rsa, pooled_neff = [], [], [], [], []
+    pooled_sub: list[str] = []
     bin_edges = [-99, -3, -2, -1, 0, 1, 99]
     bins: dict[int, dict] = {i: {"n": 0, "n_fatal": 0, "n_2plus_guides": 0,
                                  "n_distinct_changes": set()} for i in range(len(bin_edges) - 1)}
@@ -1129,6 +1138,7 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
             continue
         cut = t["threshold_lfc"]
         keep, pscore, fscore, truth, rsas, neffs = [], [], [], [], [], []
+        subs: list[str] = []
         for r in grp:
             try:
                 sc, n_eff = prior.score_only(gene, int(r["position"]), r["ref_aa"],
@@ -1150,6 +1160,7 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
             rsas.append(bl.f(r, "rsa"))
             neffs.append(n_eff)
             sub = "%s->%s" % (r["ref_aa"], r["alt_aa"])
+            subs.append(sub)
             per_sub[sub]["n"] += 1
             per_sub[sub]["scores"].append(sc)
             if lfc < cut:
@@ -1186,6 +1197,7 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
             pooled_truth += truth
             pooled_rsa += rsas
             pooled_neff += neffs
+            pooled_sub += subs
 
     def mean(v):
         return round(sum(v) / len(v), 4) if v else None
@@ -1212,6 +1224,55 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
         depth_bands[name] = {"n": len(idx), "n_fatal": sum(tr),
                              "mcc_prior": ep and ep.get("mcc"),
                              "mcc_physics": ef and ef.get("mcc")}
+
+    # --- the THIRD measure, and the decisive one for WHERE the signal is supposed to be.
+    # The score has two sources of variance: WHICH amino-acid pair this is (the published
+    # matrix term, constant within a substitution type) and WHERE in the protein it sits
+    # (the alignment column term). Pooling them means a pooled zero could be either "no
+    # positional signal" or "positional signal cancelled by a misleading pair term". So
+    # score WITHIN each substitution type, where the pair term is constant by construction
+    # and only the positional term can move the ranking. Reported per substitution with
+    # its row count, because this is 28 small tests and not one large one.
+    within_sub: dict[str, dict] = {}
+    by_sub_rows: dict[str, list] = defaultdict(list)
+    for i, s in enumerate(pooled_sub):
+        by_sub_rows[s].append(i)
+    for s, idx in sorted(by_sub_rows.items(), key=lambda kv: -len(kv[1])):
+        tr = [pooled_truth[i] for i in idx]
+        if len(idx) < 40 or not (0 < sum(tr) < len(tr)):
+            within_sub[s] = {"n": len(idx), "n_fatal": sum(tr), "mcc_prior": None,
+                             "mcc_physics": None,
+                             "note": "fewer than 40 rows, or no variation in the label"}
+            continue
+        ep = bl.evaluate([pooled_prior[i] for i in idx], tr)
+        ef = bl.evaluate([pooled_phys[i] for i in idx], tr)
+        within_sub[s] = {"n": len(idx), "n_fatal": sum(tr),
+                         "mcc_prior": ep and ep.get("mcc"),
+                         "mcc_physics": ef and ef.get("mcc")}
+    scored_w = [v for v in within_sub.values() if v["mcc_prior"] is not None]
+    within_summary = {
+        "n_substitutions_scored": len(scored_w),
+        "n_substitutions_too_small_or_no_label_variation":
+            len(within_sub) - len(scored_w),
+        "mean_mcc_prior_within_substitution":
+            round(sum(v["mcc_prior"] for v in scored_w) / len(scored_w), 4)
+            if scored_w else None,
+        "mean_mcc_physics_within_substitution":
+            round(sum(v["mcc_physics"] for v in scored_w
+                      if v["mcc_physics"] is not None) / len(scored_w), 4)
+            if scored_w else None,
+        "n_substitutions_where_prior_mcc_positive":
+            sum(1 for v in scored_w if v["mcc_prior"] > 0),
+        "_measure": "each substitution type scored on its own rows, pooled across genes "
+                    "and cell lines, at evaluate()'s equal-budget operating point. This is "
+                    "NOT the per-(gene, editor, cell line) unit the headline uses, so it is "
+                    "not comparable to the +0.441 pooled or +0.7578 replicate ceilings; it "
+                    "is a diagnostic of where the score's information is.",
+        "_what_it_does_not_cover": "pooling genes and cell lines inside one substitution "
+                                   "type reintroduces the between-gene differences the "
+                                   "headline unit was designed to hold constant, so a "
+                                   "positive here could still be a gene effect.",
+    }
 
     # --- confound check 3: burial. If the prior adds nothing INSIDE a burial band it has
     # re-expressed Track 1's input and the two tracks are one witness, not two.
@@ -1302,6 +1363,8 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
                     "decide WHICH pairs clear the gate, which is what this correlation "
                     "looks for.",
             },
+            "within_substitution": within_summary,
+            "within_substitution_detail": within_sub,
             "alignment_depth_bands": depth_bands,
             "alignment_depth_note": "the SECOND measure, because one metric's zero is not "
                 "an absence. alpha = n_eff - 1, so a column with n_eff near 1 contributes "
@@ -1367,6 +1430,13 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
               % out["confounds"]["spearman_prior_vs_physics_same_rows"])
         print("  prior vs predicted rsa : %s"
               % out["confounds"]["spearman_prior_vs_rsa"])
+        w = out["confounds"]["within_substitution"]
+        print("  WITHIN substitution type (the pair term held constant): mean mcc_prior %s "
+              "vs physics %s\n    over %s substitutions, positive for %s of them"
+              % (w["mean_mcc_prior_within_substitution"],
+                 w["mean_mcc_physics_within_substitution"],
+                 w["n_substitutions_scored"],
+                 w["n_substitutions_where_prior_mcc_positive"]))
         for name, v in depth_bands.items():
             print("  depth  %-22s n=%-6s fatal=%-5s mcc_prior=%-9s mcc_physics=%s"
                   % (name, v["n"], v.get("n_fatal"), v.get("mcc_prior"),
@@ -1575,7 +1645,30 @@ def selftest(verbose: bool = True) -> tuple[int, int, list]:
           (a["score"] is not None, a["falsifiable_in_this_box"], a["panel_rows"] > 0),
           (True, True, True), "KRAS G12D, %d panel rows" % a["panel_rows"])
 
-    # 15: size, and no peeking
+    # 15: the fast path the scoring loop uses must return EXACTLY what call() returns.
+    # The score is reported from score_only() and the agent is served by call(); if they
+    # ever drift, the published number stops describing the delivered tool.
+    import random
+    rnd = random.Random(20261202)
+    rows_idx = []
+    with open(os.path.join(PRIOR_DIR, "prior_index.csv"), newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            rows_idx.append((r["gene"], int(r["position"]), r["ref_aa"]))
+    sample = rnd.sample(rows_idx, 300)
+    drift = 0
+    for src in ("A", "B", "AB"):
+        p2 = Prior({"source": src})
+        for gene, pos, ref in sample:
+            alt = AA[(AA_IDX[ref] + 7) % 20]
+            if alt == ref:
+                continue
+            a1 = p2.call(gene, pos, ref, alt)["score"]
+            a2 = p2.score_only(gene, pos, ref, alt)[0]
+            drift += (a1 != a2)
+    check("fast path score_only() == call() over 300 positions x 3 sources", drift, 0,
+          "the scoring loop and the agent-facing answer must be the same number")
+
+    # 16: size, and no peeking
     total = sum(os.path.getsize(os.path.join(PRIOR_DIR, f)) for f in os.listdir(PRIOR_DIR)
                 if os.path.isfile(os.path.join(PRIOR_DIR, f)))
     check("prior/ under 5 MB", bool(total < SIZE_LIMIT_BYTES), True,

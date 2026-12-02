@@ -103,6 +103,180 @@
    "spearman_pair_mcc_vs_protein_length": -0.1039,
    "_why_this_is_the_right_check": "every per-gene criterion this project built turned out to be downstream of protein length, which correlates +0.844 with fatal-pair count (D-038). Scoring WITHIN a (gene, editor, cell line) pair makes length constant inside the unit of evaluation, so length cannot drive the within-pair MCC; what it can still do is decide WHICH pairs clear the gate, which is what this correlation looks for."
   },
+  "within_substitution": {
+   "n_substitutions_scored": 26,
+   "n_substitutions_too_small_or_no_label_variation": 1,
+   "mean_mcc_prior_within_substitution": -0.0215,
+   "mean_mcc_physics_within_substitution": 0.0862,
+   "n_substitutions_where_prior_mcc_positive": 9,
+   "_measure": "each substitution type scored on its own rows, pooled across genes and cell lines, at evaluate()'s equal-budget operating point. This is NOT the per-(gene, editor, cell line) unit the headline uses, so it is not comparable to the +0.441 pooled or +0.7578 replicate ceilings; it is a diagnostic of where the score's information is.",
+   "_what_it_does_not_cover": "pooling genes and cell lines inside one substitution type reintroduces the between-gene differences the headline unit was designed to hold constant, so a positive here could still be a gene effect."
+  },
+  "within_substitution_detail": {
+   "E->K": {
+    "n": 1223,
+    "n_fatal": 243,
+    "mcc_prior": -0.0425,
+    "mcc_physics": 0.1115
+   },
+   "T->I": {
+    "n": 1045,
+    "n_fatal": 200,
+    "mcc_prior": -0.0326,
+    "mcc_physics": -0.1192
+   },
+   "D->N": {
+    "n": 829,
+    "n_fatal": 174,
+    "mcc_prior": 0.0035,
+    "mcc_physics": 0.1635
+   },
+   "V->I": {
+    "n": 735,
+    "n_fatal": 110,
+    "mcc_prior": -0.1119,
+    "mcc_physics": -0.1653
+   },
+   "P->L": {
+    "n": 681,
+    "n_fatal": 71,
+    "mcc_prior": -0.1164,
+    "mcc_physics": -0.1164
+   },
+   "S->F": {
+    "n": 602,
+    "n_fatal": 94,
+    "mcc_prior": 0.1049,
+    "mcc_physics": 0.2058
+   },
+   "L->F": {
+    "n": 531,
+    "n_fatal": 125,
+    "mcc_prior": -0.0463,
+    "mcc_physics": -0.0672
+   },
+   "G->S": {
+    "n": 503,
+    "n_fatal": 31,
+    "mcc_prior": -0.0657,
+    "mcc_physics": 0.175
+   },
+   "P->F": {
+    "n": 497,
+    "n_fatal": 82,
+    "mcc_prior": 0.0215,
+    "mcc_physics": 0.2113
+   },
+   "G->K": {
+    "n": 459,
+    "n_fatal": 93,
+    "mcc_prior": 0.0695,
+    "mcc_physics": 0.2179
+   },
+   "H->Y": {
+    "n": 334,
+    "n_fatal": 82,
+    "mcc_prior": -0.0183,
+    "mcc_physics": -0.0021
+   },
+   "S->L": {
+    "n": 328,
+    "n_fatal": 70,
+    "mcc_prior": 0.0556,
+    "mcc_physics": -0.1079
+   },
+   "V->M": {
+    "n": 324,
+    "n_fatal": 47,
+    "mcc_prior": -0.0204,
+    "mcc_physics": 0.0294
+   },
+   "R->Q": {
+    "n": 302,
+    "n_fatal": 12,
+    "mcc_prior": -0.0414,
+    "mcc_physics": 0.0454
+   },
+   "R->K": {
+    "n": 286,
+    "n_fatal": 53,
+    "mcc_prior": 0.0736,
+    "mcc_physics": null
+   },
+   "P->S": {
+    "n": 245,
+    "n_fatal": 9,
+    "mcc_prior": -0.0381,
+    "mcc_physics": null
+   },
+   "S->N": {
+    "n": 239,
+    "n_fatal": 41,
+    "mcc_prior": 0.2051,
+    "mcc_physics": -0.0304
+   },
+   "M->I": {
+    "n": 232,
+    "n_fatal": 35,
+    "mcc_prior": -0.0094,
+    "mcc_physics": -0.0431
+   },
+   "G->R": {
+    "n": 196,
+    "n_fatal": 34,
+    "mcc_prior": 0.0036,
+    "mcc_physics": 0.1104
+   },
+   "G->N": {
+    "n": 179,
+    "n_fatal": 40,
+    "mcc_prior": -0.159,
+    "mcc_physics": -0.0302
+   },
+   "C->Y": {
+    "n": 176,
+    "n_fatal": 34,
+    "mcc_prior": -0.0207,
+    "mcc_physics": 0.0522
+   },
+   "R->C": {
+    "n": 175,
+    "n_fatal": 15,
+    "mcc_prior": 0.1979,
+    "mcc_physics": -0.0938
+   },
+   "R->W": {
+    "n": 168,
+    "n_fatal": 4,
+    "mcc_prior": -0.0244,
+    "mcc_physics": 0.4878
+   },
+   "G->E": {
+    "n": 134,
+    "n_fatal": 6,
+    "mcc_prior": -0.0469,
+    "mcc_physics": -0.0469
+   },
+   "T->M": {
+    "n": 55,
+    "n_fatal": 15,
+    "mcc_prior": -0.375,
+    "mcc_physics": 0.8167
+   },
+   "R->H": {
+    "n": 48,
+    "n_fatal": 16,
+    "mcc_prior": -0.125,
+    "mcc_physics": 0.4375
+   },
+   "G->D": {
+    "n": 34,
+    "n_fatal": 2,
+    "mcc_prior": null,
+    "mcc_physics": null,
+    "note": "fewer than 40 rows, or no variation in the label"
+   }
+  },
   "alignment_depth_bands": {
    "n_eff_lt_2": {
     "n": 1183,
