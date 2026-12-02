@@ -8,8 +8,11 @@
 #
 #   run_one.sh <variant> <prompt-file> <url> <credential> <model-flag>
 #
-# <variant> is "full", "menu" or "none". "none" reproduces the baseline: the box's own message with
-# nothing in front of it.
+# <variant> is "full", "menu", "nostructure" or "none". "none" reproduces the baseline: the box's own
+# message with nothing in front of it. "nostructure" is the ablation that separates the two halves of
+# the v3 fix: it keeps the corrected strategy, including the 42-per-cent rule, and drops only the
+# per-residue burial and disorder table, so what the ranking table is worth can be measured apart
+# from what the fraction is worth.
 #
 # <model-flag> arrives already formed, as "--model sonnet " or empty, and is deliberately used
 # unquoted so the shell splits it into the two arguments claude expects, or into none at all.
@@ -40,11 +43,27 @@ case "$VARIANT" in
       --only gates,menu \
       --out "$WORK/preamble.md" --prompt "$WORK/prompt.txt" >&2
     ;;
+  nostructure)
+    uv run --directory "$REPO" python -I "$REPO/agent/build_preamble.py" \
+      --menu "$REPO/agent/out/menu.json" \
+      --opening-message "$PROMPT_FILE" \
+      --proteins "$REPO/agent/out/target_proteins.json" \
+      --only gates,menu,strategy,chemistry,proteins,priors \
+      --out "$WORK/preamble.md" --prompt "$WORK/prompt.txt" >&2
+    ;;
+  v4)
+    uv run --directory "$REPO" python -I "$REPO/agent/build_preamble.py" \
+      --menu "$REPO/agent/out/menu.json" \
+      --opening-message "$PROMPT_FILE" \
+      --proteins "$REPO/agent/out/target_proteins.json" \
+      --rule v4 \
+      --out "$WORK/preamble.md" --prompt "$WORK/prompt.txt" >&2
+    ;;
   none)
     cp "$PROMPT_FILE" "$WORK/prompt.txt"
     ;;
   *)
-    echo "unknown variant $VARIANT; use full, menu or none" >&2
+    echo "unknown variant $VARIANT; use full, v4, menu, nostructure or none" >&2
     exit 2
     ;;
 esac

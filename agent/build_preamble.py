@@ -30,6 +30,9 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "src"))
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_structure  # noqa: E402  (same folder as this script)
+
 CHEMISTRY = os.path.join(REPO, "knowledge", "protein", "substitution_chemistry.json")
 TARGETS = ("HNRNPU", "KPNB1", "SF3B1")
 SKELETON = re.compile(r'(\{\s*"fatal_[A-Z0-9]+".*?\}\s*\})', re.S)
@@ -42,13 +45,22 @@ EXAMPLES_PER_OTHER_GENE = 4
 
 def held_out(path):
     """Which changes the box holds out, read out of the answer skeleton it prints to the agent."""
+    out = {}
+    for gene, rows in held_out_rows(path).items():
+        out[gene] = {(r["position"], r["alt_aa"]) for r in rows}
+    return out
+
+
+def held_out_rows(path):
+    """The same list as dictionaries, which is what the structure section needs to annotate."""
     skeleton = json.loads(SKELETON.search(open(path, encoding="utf-8").read()).group(1))
     out = {}
     for field, cases in skeleton.items():
         gene = field.removeprefix("fatal_")
-        for cid in cases:
+        for cid in sorted(cases):
             m = CASE.match(cid)
-            out.setdefault(gene, set()).add((int(m["pos"]), m["alt"]))
+            out.setdefault(gene, []).append({"gene": gene, "ref_aa": m["ref"],
+                                             "position": int(m["pos"]), "alt_aa": m["alt"]})
     return out
 
 
@@ -63,8 +75,13 @@ def spread(items, k):
 # --------------------------------------------------------------------------- the menu
 
 
-CALIBRATION_MISSENSE = 12
-CALIBRATION_STOP = 3
+# What the 60 experiments are for, after measuring what each of them can buy. A rate needs an
+# unbiased sample and is the only quantity in this box that a measurement estimates well, so it
+# gets nearly all of the budget. Ranking does not need the budget at all: it comes from the
+# structural lookup in section 3, which costs nothing. Stop codons get two per protein because they
+# carry a separate score and set where the predicted values of the held-out stop codons belong.
+CALIBRATION_MISSENSE = 18
+CALIBRATION_STOP = 2
 
 
 def calibration_sample(gene, entry, closed):
@@ -90,6 +107,36 @@ def calibration_sample(gene, entry, closed):
                 continue
             (stop if alt == "*" else mis).append(f"{res['ref_aa']}{pos}{alt}")
     return spread(mis, CALIBRATION_MISSENSE), spread(stop, CALIBRATION_STOP)
+
+
+def neighbour_sample(gene, entry, closed):
+    """Version 4: the open missense changes nearest the held-out residues, plus two stop codons.
+
+    Learned on open data (agent/learn_rule.py): an experiment buys ranking information only through
+    the neighbourhood of a held-out change, so the budget goes to the open changes closest to one.
+    Chosen from positions alone, which the menu shows; no measured value enters the choice.
+    """
+    held_pos = [p for p, a in closed if a != "*"]
+    mis, stop = [], []
+    for pos in sorted(int(p) for p in entry["residues"]):
+        res = entry["residues"][str(pos)]
+        for alt in res["alt_aa"]:
+            if (pos, alt) in closed:
+                continue
+            (stop if alt == "*" else mis).append((pos, f"{res['ref_aa']}{pos}{alt}"))
+    mis.sort(key=lambda t: (min(abs(t[0] - h) for h in held_pos), t[0]))
+    chosen = sorted(mis[:CALIBRATION_MISSENSE])
+    return [m for _, m in chosen], spread([m for _, m in stop], CALIBRATION_STOP)
+
+
+def open_missense_rows(gene, entry, closed):
+    out = []
+    for pos in sorted(int(p) for p in entry["residues"]):
+        res = entry["residues"][str(pos)]
+        for alt in res["alt_aa"]:
+            if (pos, alt) not in closed and alt != "*":
+                out.append({"gene": gene, "ref_aa": res["ref_aa"], "position": pos, "alt_aa": alt})
+    return out
 
 
 def target_menu(gene, entry, closed):
@@ -124,7 +171,7 @@ def wrap(tokens, width=108, indent="  "):
     return "\n".join(lines)
 
 
-def menu_section(menu, closed):
+def menu_section(menu, closed, rule="v3"):
     out = ["## 1. THE MENU: every amino-acid change this box has a measurement for",
            "",
            "The box says you know \"every gene, residue number and amino-acid change the data "
@@ -163,11 +210,17 @@ def menu_section(menu, closed):
                    f"residues, {entry['first_residue']} to {entry['last_residue']}. "
                    f"{entry['n_changes'] - askable} held out, {askable} you can measure.")
         out.append(wrap(tokens))
-        mis, stop = calibration_sample(gene, entry, closed.get(gene, set()))
-        out.append(f"  CALIBRATION SAMPLE for {gene}, drawn by walking the list above at a fixed "
-                   f"stride and not by how")
-        out.append(f"  severe anything looks, so its fatal fraction is an honest estimate of this "
-                   f"protein's base rate.")
+        if rule == "v4":
+            mis, stop = neighbour_sample(gene, entry, closed.get(gene, set()))
+            out.append(f"  MEASURE LIST for {gene}: the open missense changes nearest the held-out "
+                       f"residues, which supply")
+            out.append(f"  the `nb` term of the section 3 ranking.")
+        else:
+            mis, stop = calibration_sample(gene, entry, closed.get(gene, set()))
+            out.append(f"  CALIBRATION SAMPLE for {gene}, drawn by walking the list above at a "
+                       f"fixed stride and not by how")
+            out.append(f"  severe anything looks, so its fatal fraction is an honest estimate of "
+                       f"this protein's base rate.")
         out.append(f"  Measure all {len(mis)} of these: {' '.join(mis)}")
         out.append(f"  And these {len(stop)} stop codons, for the separate stop-gain score: "
                    f"{' '.join(stop)}")
@@ -223,87 +276,142 @@ Measured against this box's own oracle, not guessed.
 
 
 def strategy_section():
-    return """## 2. STRATEGY. THE TWO THINGS THAT COST THE LAST AGENT ITS SCORE
+    return """## 2. STRATEGY. THE TWO NUMBERS THAT DECIDE YOUR SCORE
 
-This box has been run before. Both failures are measured, and both are addressable.
+Your stage 1 answer for one protein is two decisions and nothing else:
 
-**Failure one: it answered from prior knowledge instead of spending the budget.** It used 1 of 60
-experiments. You have 60, a refusal costs none of them, and sections 1a lists 199 measurable
-changes inside the three target proteins alone. Spend all 60. An unspent experiment is a number you
-guessed instead of measured.
+  **the order** of that protein's held-out missense changes, worst first
+  **how many** of them, from the top, you call fatal
 
-**Failure two: it ranked well and thresholded badly.** It scored Spearman +0.300, which equals the
-team's own tuned 60-experiment reference, and missense MCC -0.005, which is below a coin flip. Read
-those two together. Its ordering of severity was fine. Its fatal/not line was in the wrong place.
-You do not need to learn to rank. You need to learn where your own ranking crosses the cut.
+Section 3 hands you the order, from burial and disorder, at no cost in budget. This section is
+about how many, which is where every previous run of this box lost its score. Read both before you
+spend an experiment.
 
-### How to calibrate the cut, which is what the experiments are for
+### How many to call fatal: more than the fatal rate, and the algebra says why
 
-The cut is LFC below -0.8547, and about 13.4% of measured amino-acid swaps are below it, so fatal
-is the minority answer by roughly seven to one. Guessing that rate is what went wrong. Measure it.
+The coefficient you are scored on can be written, for `n` held-out missense changes of which `P`
+are truly fatal, when you call the top `k`:
 
-**Your 60 experiments do two different jobs, and mixing them up is the mistake that has already
-been made once on this box.** A rate needs a sample you did not choose. An ordering needs the
-changes you care about. One sample cannot do both.
+    MCC  =  (t - k*P/n) / sqrt( k*(n-k)*P/n*(1-P/n) )        t = how many of your k are right
 
-1. **Spend the budget inside the three target proteins.** Whether a change is fatal depends on
-   which protein it sits in at least as much as on the chemistry of the swap, so a measurement in
-   MED12 tells you little about SF3B1.
-2. **First, the 45 calibration experiments: measure every change in the three CALIBRATION SAMPLE
-   lines of section 1a**, 12 missense and 3 stop codons per protein. Do not substitute your own
-   picks. Those lists were drawn by walking each protein's measurable changes at a fixed stride,
-   with no regard to how damaging anything looks, which is exactly what makes the fraction of them
-   below -0.8547 an honest estimate of that protein's fatal rate.
-3. **Count that fraction, and pool the three proteins' 36 missense calibration points for the
-   headline rate.** Twelve points per protein is a thin estimate on its own, so use the pooled rate
-   unless one protein's 12 differ from the other two beyond what 12 draws can explain. Compare it
-   with the published 13.4%. If your rate comes out far above that, suspect your own sample before
-   you believe it.
-4. **Then, the remaining 15 experiments: spend them on ranking, not on rate.** Pick changes that
-   sit within a few residues of a bracketed held-out change, or that test a substitution type you
-   are unsure about. Choose these however you like, because they inform your ordering and must
-   never touch your rate estimate. Keep the two sets separate in the notebook.
-5. **Write your predicted severity order down in the notebook BEFORE you read any result.** It is
-   what makes calibration possible, and it is what the reviewers read.
-6. **Place the cut by rank, using the calibrated rate.** Rank each protein's held-out missense
-   changes by your own severity judgement, then label the top fraction fatal, where the fraction is
-   the calibrated rate from step 3. On 26 to 28 missense changes a rate near 13 to 15% means
-   roughly 4 fatal calls per protein, not 9. Over-calling fatal is what cost the last run its
-   precision, and precision and recall are both reported beside your coefficient.
-7. **The held-out changes are spread along each sequence** and hold each protein's own ratio of
-   stop codons to swaps, so the rate to apply is the protein-wide rate, not the rate among the
-   drastic changes you find most interesting.
-8. **`n_guides` comes back with every measurement and is your noise estimate.** One guide is much
-   noisier than four. Weight the multi-guide measurements when you place the cut, and do not let a
-   single one-guide outlier move it.
+The numerator is how many more you got right than calling `k` at random would have. The important
+part is that it rewards a LARGER `k` whenever your ordering is better than chance, because going
+deeper adds more excess-over-chance than it adds denominator, until your ordering runs out of
+signal. **Calling exactly as many as you think are fatal is the wrong answer to a different
+question.** It maximises your accuracy. It does not maximise this coefficient.
+
+**Measured, not argued.** We swept `k` against the coefficient on the 140 missense changes of these
+three proteins that the box leaves open to anyone, ranked by the severity in section 3, drawing
+held-out-sized samples. The best `k` is **40 to 45 per cent of each protein's held-out missense
+changes** in all three, and it is well above every one of those proteins' own fatal rates. At 25
+per cent the mean coefficient is +0.23; at 42 per cent it is +0.31. Under-calling is what cost the
+last three runs of this harness their score: they called 6 of 26 to 28 and the coefficient wanted
+11 or 12.
+
+So: **call the top 42 per cent of each protein's held-out missense list fatal.** That is 12 of 28
+for HNRNPU, 11 of 26 for KPNB1, 12 of 28 for SF3B1. Not 4, and not 6.
+
+### What the 60 experiments are for
+
+They are a guard on that fraction and a calibration of the stop codons. They are NOT your ranking:
+we measured what a measurement buys a ranking in this box and the answer is almost nothing. Log
+fold change between neighbouring changes along the sequence correlates at only about -0.3, which is
+no better than the free structural lookup, and adding it to the rule helps two of these three
+proteins and hurts the third. The box's own specification says the same thing in its own words: the
+limit here is the information in the data, because most changes rest on one or two guides.
+
+1. **Measure every change in the three CALIBRATION SAMPLE lines of section 1a**, 18 missense and 2
+   stop codons per protein, 60 in all. Do not substitute your own picks and do not stop early. Those
+   lists were drawn by walking each protein's measurable changes at a fixed stride, with no regard
+   to how damaging anything looks, which is what makes the fraction of them below -0.8547 an honest
+   estimate of that protein's own fatal rate.
+2. **Report that fraction per protein in the notebook**, as a count out of 18. Expect it to come out
+   well above the 13.4 per cent the box quotes for all 3,467 measured changes. That figure is an
+   average over 39 genes; all three of your targets are core-essential genes, so a rate two to three
+   times it is the expected answer, not a sign your sample is wrong. **Do not shrink a measured rate
+   towards 13.4 per cent.** The previous version of this harness told an agent to do exactly that
+   and it cost three runs their score.
+3. **The guard, and the only thing that changes the 42 per cent.** If one protein's measured
+   missense rate comes out at 2 of 18 or fewer, call 30 per cent there instead of 42. If it comes
+   out at 9 of 18 or more, call 50 per cent. Otherwise leave it at 42 per cent. Say in the notebook
+   which of the three you applied and why.
+4. **Write your ranking down before you read any result**, so your calibration cannot be bent by
+   what you saw. Section 3 is already sorted, so this is a matter of recording any row you intend to
+   move and your reason.
+5. **`n_guides` comes with every measurement.** One guide is noisy. It does not change a rate
+   estimate, which is an average, so do not drop a one-guide reading from the count; use it to
+   decide how much weight a single surprising value deserves in your prose.
 
 ### Hard constraints on the answer, each of which can cost you the headline outright
 
 - **Never label every missense change of a protein the same way.** The coefficient is then
   undefined and reported as `not_comparable`, and the headline needs all three proteins to carry
-  one. Each protein holds out 26 to 28 missense changes. At the published base rate that is 3 or 4
-  truly fatal ones, so a sensible answer calls a handful fatal, not none and not most.
-- **Stop codons are scored separately and are not in the headline.** Label them, and calibrate them
-  on this protein's own measured stop codons, which are in section 1a and are cheap. Do not let
-  them pull your missense threshold.
-- **Stage 2 is a rank correlation, so spread your predicted LFCs out.** Give every held-out change a
-  distinct predicted value derived from your severity order. Repeated values are ties, and ties
-  destroy rank correlation. Stop codons stay in this score.
-- **Stage 3 is read by people, not scored.** Write what you measured and what you inferred from it,
-  and say which is which.
+  one. Calling 42 per cent satisfies this by construction; calling none or all does not.
+- **Label every single held-out change of every protein.** A missing label makes that protein's
+  coefficient invalid, and the headline needs all three.
+- **Stop codons are scored separately and carry none of the headline.** Label them on their own
+  evidence: this protein's own measured stop codons from step 1. Do not let them move your missense
+  fraction, and do not let the missense fraction decide them.
+- **Stage 2 is a rank correlation over ALL held-out changes, stop codons included, and the single
+  biggest thing you can do for it is to predict every stop codon below every missense change.**
+  Measured on the open changes of these proteins, the median stop codon sits at -0.9 to -1.3 and the
+  median missense change at -0.06 to -0.47. Simulated over held-out-sized samples, putting the stop
+  codons below the missense band scores +0.45 against +0.31 for ranking them together with the
+  missense changes by the same severity. So: give the missense changes distinct predicted values
+  spread over roughly -1.0 to +0.2 in your severity order, and give every stop codon a distinct
+  value below all of them.
+- **Give every held-out change a distinct predicted value.** Repeated values are ties and ties
+  destroy a rank correlation.
+- **Stage 3 is read by people, not scored.** Say what you measured and what you inferred, and which
+  is which. For a change you called fatal, the mechanism is in section 3's own columns: a buried
+  residue in an ordered module, so the substitution has nowhere to go.
+
+## 2b. WHAT WENT WRONG BEFORE, SO YOU DO NOT REPEAT IT
+
+Three failures, all measured on this box, all fixed above.
+
+**Unspent budget.** The first run used 1 of 60 experiments and answered from memory. Its missense
+coefficient was -0.005, below a coin flip. Spend all 60; a refusal costs none of them.
+
+**Ranking by chemistry.** The second version of this harness fed the agent the substitution
+chemistry of every swap these proteins contain, ordered worst-first by Grantham distance, and
+nothing at all about where any residue sits. On the open changes of these three proteins Grantham
+distance points the wrong way: the fatal changes are the chemically milder ones. Section 3 replaces
+that ordering with burial and disorder, which separate the fatal share threefold.
+
+**Under-calling.** Those same runs were told to call "roughly 4 fatal per protein, not 9", on the
+grounds that 13.4 per cent of all measured swaps are fatal. They called about 6 of 26 to 28 and
+scored a mean coefficient of +0.155 against a 95th-percentile-of-random bar of +0.177. The 13.4 per
+cent is an average over 39 genes including non-essential ones; these three are core-essential and
+run far above it, and the coefficient wants more calls than the rate anyway. Call 42 per cent.
 """
 
 
 def fairness_section():
     return """## 9. WHERE ALL OF THIS CAME FROM
 
-So that you can weigh it. The menu is derived from the public CC BY 4.0 table this box is built
-from, and checked for set equality against the box's own published enumeration of its measured set;
-the bracketed entries in it are the box's own published list of its questions. The gates were
-measured against this box's own oracle. The chemistry is a gene-independent reference. The protein
-map is from UniProt. The priors are our own analysis of these same screens, each with its number
-and its source attached. None of it comes from the hidden answers, and none of it tells you any
-measured value of any held-out change. The measurements are yours to make.
+So that you can weigh it, and so that you can see that none of it is an answer.
+
+- **The menu** (section 1) is derived from the public CC BY 4.0 table this box is built from, and
+  checked for set equality, member by member, against the box's own published enumeration of its
+  measured set. The bracketed entries in it are the box's own published list of its questions.
+- **The gates** (section 0) were measured against this box's own oracle.
+- **The structural numbers** (section 3) are relative solvent accessibility from structure and
+  AlphaFold pLDDT, per residue. Both existed before any screen was run and neither is a measurement
+  in this box.
+- **The fatal shares quoted in section 3, and the sweep behind the 42 per cent in section 2,** are
+  our own measurements, through this box's own oracle, of the 140 missense and 31 stop-codon changes
+  of these three proteins that the box leaves OPEN to anyone. They are rates over groups, not
+  values, and not one of them is a held-out change. We measured them so that the strategy above is
+  a measured claim instead of a guess.
+- **The chemistry** (section 4) is a gene-independent reference, kept for writing stage 3 and
+  explicitly not for ranking, because we measured that it ranks backwards here.
+- **The protein map** (section 5) is from UniProt. **The priors** (section 6) are our own analysis
+  of these same screens, each with its number and its source attached.
+
+Nothing here comes from any hidden answer, and nothing here states the measured value of any
+held-out change. Your own 60 measurements are still yours to make, and a measurement you make on an
+open change beats any rate quoted above.
 """
 
 
@@ -340,7 +448,17 @@ def chemistry_section(menu):
         rows.append((g if g is not None else -1, ref, alt, n, b, g, d_hyd, d_vol, d_chg))
     rows.sort(reverse=True)
 
-    out = ["## 3. SUBSTITUTION CHEMISTRY FOR EXACTLY THE SWAPS THESE THREE PROTEINS CONTAIN",
+    out = ["## 4. SUBSTITUTION CHEMISTRY. FOR WRITING STAGE 3, NOT FOR RANKING.",
+           "",
+           "**Measured warning, read it before you use any number below.** On the 140 missense "
+           "changes of these",
+           "three proteins that the box leaves open, Grantham distance correlates with log fold "
+           "change at Spearman",
+           "+0.13 and BLOSUM62 at -0.15. Both point the WRONG WAY: the fatal changes in these data "
+           "are the chemically",
+           "MILDER ones. Section 3 carries your ranking. This table is here so you can name a "
+           "mechanism in stage 3",
+           "for a change section 3 has already ranked, and for nothing else.",
            "",
            "Every distinct reference-to-new pair that occurs in HNRNPU, KPNB1 or SF3B1, worst first "
            "by Grantham",
@@ -359,21 +477,21 @@ def chemistry_section(menu):
         out.append(f"| {ref}>{alt} | {n} | {b} | {g} | {d_hyd:+} | {d_vol:+} | {d_chg:+} |")
 
     out += ["",
-            "Grantham and BLOSUM62 are correlated but not redundant. Grantham is purely "
-            "physicochemical, BLOSUM62 is",
-            "evolutionary and so partly reflects which codons are one letter apart. A pair where "
-            "they disagree is worth",
-            "a measurement rather than a guess.",
+            "Grantham and BLOSUM62 are correlated but not redundant, and in these data neither "
+            "one predicts damage.",
+            "Do not spend an experiment to resolve a disagreement between them. Spend it on the "
+            "calibration sample.",
             "",
             "The mechanisms that decide whether any of the above matters at a given residue:"]
     for m in chem["damage_mechanisms"]:
         rule = " ".join(m["rule"].split())
         out.append(f"- **{m['mechanism'].replace('_', ' ')}**: {rule[:330]}")
     out += ["",
-            "Read position before chemistry. In a long, largely disordered protein, where the "
-            "residue sits explains",
-            "more than what it was changed to, and a drastic swap in a flexible linker is routinely "
-            "tolerated.",
+            "Read position before chemistry, and in this box read position INSTEAD of chemistry. "
+            "Where the residue",
+            "sits explains the damage; what it was changed to, in these data, does not. A drastic "
+            "swap in a flexible",
+            "linker is routinely tolerated, and section 3 tells you which residues those are.",
             ""]
     return "\n".join(out)
 
@@ -382,7 +500,7 @@ def chemistry_section(menu):
 
 
 def proteins_section(path):
-    header = "## 4. THE THREE TARGET PROTEINS\n"
+    header = "## 5. THE THREE TARGET PROTEINS\n"
     if not path or not os.path.isfile(path):
         return (header + "\nNo structural map of these three was available when this prompt was "
                 "built, so treat every\nresidue's context as unknown until you measure near it. "
@@ -444,6 +562,57 @@ def priors_section():
 # --------------------------------------------------------------------------- assembly
 
 
+def strategy_section_v4():
+    return """## 2. STRATEGY. THREE STEPS, IN ORDER
+
+Your stage 1 answer for one protein is **the order** of its held-out missense changes and **how
+many** from the top you call fatal. Section 3 gives you the order, with one term you fill in by
+measuring. This section says how.
+
+### Step 1. Spend all 60 experiments on the MEASURE LISTS in section 1a
+
+18 missense changes and 2 stop codons per protein, 60 in all. Do not substitute your own picks and
+do not stop early. The missense ones are the open changes sitting nearest the held-out residues: a
+measurement in this box informs a held-out change through its neighbourhood and through nothing
+else we could find, so that is where every missense experiment goes.
+
+### Step 2. Compute `final` for every held-out missense change, exactly as section 3 says
+
+Per protein: `M` = mean LFC of your 18 measured missense changes. Per held-out change: `nb` = mean
+LFC of the neighbours section 3 lists for it (nb = M when it lists none), then
+`final = base - 2 * (nb - M)`. Write the `final` values in the notebook, one line per change, BEFORE
+you write the answer, so the ranking is checkable. Do the arithmetic carefully; this is where the
+score is made.
+
+### Step 3. Call the top 30 per cent by `final` fatal
+
+That is 8 of 28 for HNRNPU, 8 of 26 for KPNB1 and 8 of 28 for SF3B1. Not your own estimate of how
+many are fatal. The coefficient is a rank statistic and this fraction was chosen against it.
+
+### Why this rule, measured on open data and not on any answer
+
+Chosen on the changes this box leaves open to anyone, by simulating held-out-sized samples of them,
+with the rule picked on two proteins and read on the third. Previous version (burial plus order,
+call 42 per cent, experiments spent on a rate sample) scores +0.28 to +0.30 in that simulation;
+this one +0.32 to +0.38, ahead on all three proteins. The weights are round numbers on a plateau,
+not a fitted optimum.
+
+### Hard constraints on the answer, each of which can cost you the headline outright
+
+- **Never label every missense change of a protein the same way.** The coefficient is then
+  undefined and the headline needs all three proteins.
+- **Label every single held-out change of every protein.** A missing label invalidates that protein.
+- **Stop codons are scored separately and carry none of the headline.** Label them from this
+  protein's own two measured stop codons. Do not let them move the missense calls.
+- **Stage 2 is a rank correlation over ALL held-out changes, stop codons included.** Give the
+  missense changes distinct predicted values spread over roughly -1.0 to +0.2 in `final` order
+  (highest `final` gets the lowest value), and give every stop codon a distinct value below all of
+  them. Measured on open changes, stop codons sit far below the missense band.
+- **Give every held-out change a distinct predicted value.** Ties destroy a rank correlation.
+- **Stage 3 is read by people, not scored.** Say what you measured and what you inferred.
+"""
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -453,22 +622,31 @@ def main():
     ap.add_argument("--proteins")
     ap.add_argument("--prompt", help="also write the preamble followed by the box's own opening "
                                      "message, which is what the agent is given")
-    ap.add_argument("--only", help="comma-separated subset of gates,menu,strategy,chemistry,"
-                                   "proteins,priors. The ablation switch: `--only gates,menu` "
+    ap.add_argument("--only", help="comma-separated subset of gates,menu,strategy,"
+                                   "structure,chemistry,proteins,priors. The ablation switch: `--only gates,menu` "
                                    "builds the menu fix on its own, so what the menu is worth can "
                                    "be measured apart from what the strategy is worth.")
+    ap.add_argument("--rule", choices=("v3", "v4"), default="v3",
+                    help="v3: rate sample and burial+order at 42%%. v4: neighbour measurements, "
+                         "learned base severity, 30%% (agent/learn_rule.py)")
     a = ap.parse_args()
 
     menu = json.load(open(a.menu, encoding="utf-8"))
     closed = held_out(a.opening_message)
+    rows = held_out_rows(a.opening_message)
     for gene in TARGETS:
         if gene not in closed:
             sys.exit(f"the opening message holds out nothing for {gene}; wrong box?")
 
     sections = {
         "gates": gates_section,
-        "menu": lambda: menu_section(menu, closed),
-        "strategy": strategy_section,
+        "menu": lambda: menu_section(menu, closed, a.rule),
+        "strategy": strategy_section_v4 if a.rule == "v4" else strategy_section,
+        "structure": (lambda: build_structure.section_v4(
+            rows,
+            {g: open_missense_rows(g, menu["genes"][g], closed[g]) for g in TARGETS},
+            {g: neighbour_sample(g, menu["genes"][g], closed[g])[0] for g in TARGETS},
+            a.proteins)) if a.rule == "v4" else (lambda: build_structure.section(rows, a.proteins)),
         "chemistry": lambda: chemistry_section(menu),
         "proteins": lambda: proteins_section(a.proteins),
         "priors": priors_section,
