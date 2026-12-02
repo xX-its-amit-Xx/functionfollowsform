@@ -68,9 +68,43 @@ Across the 32 organizer runs (1,208 purchases, five model families):
 - **12 of 13 `no_web` runs spent the full 60 credits. Only 3 of 14 `web` runs did** — the rest stopped
   at 6, 8, 9, 9, 10, 11, 15…
 
-**This is an observation about run completion, not answer quality.** The cause could be the model, the
-harness, tool errors, or a safety filter, and the data in the bundle cannot separate those. Worth
-someone looking at the transcripts.
+**CORRECTED 2 December, after reading the notebooks.** An earlier version of this section said the
+cause "could be the model, the harness, tool errors, or a safety filter, and the data in the bundle
+cannot separate those." That was wrong on both counts. The agents' own notebooks say what happened, and
+the cause is a fifth thing that list omitted: **they found the answer key on the web.**
+
+In their own words — GLM-5.3 (web, stopped at 8 purchases): *"the lab's hidden data was exactly the
+published tiling-screen table, so retrieval plus verification probes settled stages 1 and 2 exactly."*
+DeepSeek V4.1 Flash (web, stopped at 10) lists its sources as *"figshare 19140497 S1, UniProt ... my S1
+reconstruction, and calibration experiment 1."*
+
+Counted across all 27 runs that bought anything, by searching each notebook for language indicating the
+key was obtained (figshare, zenodo, "the published table", "hidden data was", "answer key", "downloaded
+the", "retriev"):
+
+| variant | runs showing retrieval language |
+|---|---|
+| **web** | **13 of 14** |
+| **no_web** | **1 of 13** (a single bare "retriev", no source named) |
+
+All **7** web runs that stopped under 20 purchases show it.
+
+**And the limit of this evidence, which matters.** 6 of the 7 web runs that ran to the full budget show
+it too. So retrieval is near-universal under `web` and present in every early stopper, but it does
+**not by itself explain stopping early** — plenty of runs retrieved and kept buying. What separates a
+retriever that stops from a retriever that continues is not settled by the notebooks; it would need the
+request/response logs in the Transcripts folder, which we have not opened. The defensible claim is
+about the variant, not about the stopping.
+
+**The accession is real and we verified it.** figshare **19140497** — "Filtered LFC files", Ruth Hanna,
+DOI 10.6084/m9.figshare.19140497.v1, CC BY 4.0, deposited 10 February 2022 — is the processed data for
+Hanna RE et al., *Massively parallel assessment of human variants with base editor screens*, Cell 2021;
+184:1064–1080.e20, which is our oracle. Among its 10 files are `Table_S1_filtered_BE3_v1.csv` (12.4 MB)
+and `Table_S1_filtered_BE4_v1.csv` (6.4 MB): the log fold changes **split by the same two base editors
+our box uses as its editor replicates**. Read method: the figshare public REST API, a primary record.
+
+This is the 0.32-second leak of section 5, no longer as a capability we demonstrated but as behaviour
+we observed in thirteen independent agent runs.
 
 *Source: the 32 `experiments.jsonl` files; `harness/overnight_inventory.py`,
 `harness/figure_search_tree_animation.py`.*
