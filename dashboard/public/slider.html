@@ -565,11 +565,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
       evidence <i>against</i> contamination explaining the result. Where contamination is real is here —
       our answers <i>are</i> public, which is exactly why <code>no_web</code> is the only honest variant.</p></div>
     </details>
-    <div class="foot"><p class="src"><b>Checked three times, 2 Dec, and the third check reversed the second.</b> Our best skill scores <b>+0.0487</b> on the three proteins the box actually grades — against +0.0816 elsewhere. The obvious excuse is that these proteins are hard. They are not: once the numbering maps let VEP PolyPhen reach all three (182 changes, not the 44 of MED12 alone that the earlier check rested on), the free public tool scores <b>+0.3354</b> on them against +0.1413 everywhere else. <b>It finds them markedly EASIER, and beats us there roughly sevenfold.</b> Plausibly because BRCA1 is among the most heavily annotated proteins in human genetics — which makes that score recall, not discovery, and is the same distinction this whole box exists to draw.<br><b>Source:</b> Arora RK, Chen LT, Du M, Marks D, Church G,
-      "PG-LLM: Benchmarking General-Purpose Language Models for Protein Variant Ranking", bioRxiv,
-      28 Jul 2026, doi 10.64898/2026.07.27.741045 — <b>read method: ABSTRACT</b> via the bioRxiv API,
-      full text not opened, <b>preprint, not peer-reviewed</b> · our figures: DECISIONS.md D-065–D-103,
-      harness/score_vep_oracle.py, harness/score_skills_on_val.py</p></div>
+    <div class="foot"><p class="src"><b>Measured four times; here is the version that survived.</b> Compared like for like — the same 182 changes, both tools scoring — VEP PolyPhen reaches <b>+0.3354</b> on the three proteins the box grades and our best skill <b>+0.1645</b>: twice as good, not the sevenfold an earlier aggregate suggested. Off those proteins the two are <b>level</b> (+0.1413 against +0.1332). The per-gene split is the real story and no aggregate shows it: on <b>HNRNPU</b> everything works (VEP +0.576, ours +0.339); on <b>MED12</b> almost nothing does, and <b>ours is three times PolyPhen’s</b> there (+0.249 against +0.067). The three target proteins are not one population, and the earlier “annotation depth explains it” story is dead — BRCA1, the most curated of the three, sits in the middle.</p></div>
   </section>
 
   <!-- 09 -->
