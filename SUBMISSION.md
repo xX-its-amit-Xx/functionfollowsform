@@ -1,7 +1,9 @@
 # FunctionFollowsForm — a science sandbox for *why* a mutation kills a cell
 
+*Version 5. Supersedes the `ffff-proto4` submission.*
+
 BroadBox Science Hackathon, Broad Institute, 1–2 December 2026.
-Sandbox submitted: **`ffff-proto4`**. Repository: <https://github.com/xX-its-amit-Xx/functionfollowsform>
+Sandbox submitted: **`ffff-proto5`**. Repository: <https://github.com/xX-its-amit-Xx/functionfollowsform>
 
 ---
 
@@ -75,6 +77,54 @@ and **+0.462**.
 public archive, the files BroadBox writes for the agent, every public file on disk, agent lab folders
 from real runs, and links into `private/`. **Clean on all seven.** It also prints what it cannot
 prove, which matters as much.
+
+
+## What version 5 adds
+
+**Three-valued labels.** A change is `fatal`, `tolerated`, or **`undetermined`**. The third is not a
+hedge: a near-zero log fold change is genuinely ambiguous between "tolerated" and "never edited", at
+an editing-failure rate of roughly a third, and a two-valued label over contaminated negatives cannot
+be rescued by a better metric. The agent is **told** the assay is one-sided, and five anchor changes
+are published with their values so any agent can calibrate — because buying anchors is precisely the
+behaviour that found this.
+
+**A priced menu of evidence.** The budget now buys different *kinds* of evidence rather than more of
+one: a change's value in a *named cell line* rather than pooled, an *individual guide's* value (which
+buys reliability, since 84% of changes rest on one guide and two guides differ by 0.349 LFC on
+average), and real functional assays — BRCA1 activity and BARD1 binding, HNRNPU abundance. So *how* an
+agent spends is itself evidence about its reasoning.
+
+**A two-tier mechanism vocabulary.** Naming a mechanism now means choosing from expert-written
+language rather than writing prose, in two tiers scored separately:
+
+- **consequence** — what the change does to the gene's output: loss of function, haploinsufficiency,
+  gain of function, dominant negative, hypomorphic, neomorphic, tolerated-redundant.
+- **mechanism** — how it happened: the seven classes, `unexplained` included and often correct.
+
+The tier-one list is derived from a curated public table of mechanism-linked disease variants (the
+Monarch Initiative's DisMech, CC-BY 4.0): 3,074 rows, 4,724 mechanism statements, 1,028 distinct.
+**It is a vocabulary, not an answer key** — only 4 of this panel's 47 genes appear in it, 13 rows, and
+none carries a readout in our screen.
+
+Building it exposed a gap in our own design worth reporting. Mapping those 1,028 statements onto our
+seven mechanism classes left **half unmapped**, because our classes are all *specific mechanisms*
+while curators overwhelmingly name a *consequence*: "loss of function" alone appears 817 times. We
+had no tier for that at all.
+
+And one figure from the same table calibrates what a good answer looks like: of 1,028 expert-written
+statements, only **69 — about one in fifteen — name both a consequence and a mechanism.** Specialists
+writing with the paper in front of them usually commit to one tier and not the other. So "consequence
+named, route unexplained" is the commonest expert answer, not a cop-out, and the agent-visible text
+says so.
+
+**An honest cost of the three-valued fix.** Over the fatal-or-tolerated rows, *"fatal if and only if
+one guide"* scores **MCC +0.8662** (462 true positives, 541 true negatives, **0 false positives**).
+Among single-guide changes there are no `tolerated` rows by construction, so the label now depends on
+measurement depth. Held-out guide counts are therefore withheld, and the box says so *with the
+number* — while `be_guide` still sells the guide count and every individual guide's value for any
+**measurable** change, which is the capability an agent actually needs. Fixing the contaminated
+negatives moved the problem rather than removing it; the clean fix needs an editing-efficiency
+readout, and **no such readout exists in this dataset.**
 
 ---
 

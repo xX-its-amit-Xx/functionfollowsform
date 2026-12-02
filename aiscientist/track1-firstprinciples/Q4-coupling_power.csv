@@ -1,0 +1,5 @@
+stratum,n_positions_total,n_positions_fatal,n_positions_nonfatal,fatal_rate,min_detectable_cohens_d,min_detectable_auroc,min_detectable_point_biserial_r,min_detectable_spearman_rho,note
+"all measured missense positions, pooled, treated as independent",3154,631,2523,0.2001,0.1247,0.5351,0.0498,0.0499,OPTIMISTIC: ignores that positions cluster by gene
+"all measured missense positions, effective n after gene clustering",372,74,297,0.1989,0.364,0.6016,0.1439,0.1448,"ICC(fatal|gene)=0.1132, mean positions per gene=67.1, design effect=8.49"
+positions with >=2 guides on at least one change (cleaner labels),615,87,528,0.1415,0.3242,0.5907,0.1123,0.1128,guide-count restriction; D-051 notes this introduces its own dependency
+"per-gene unit of analysis (47 genes, degree averaged per gene)",47,0,0,0.0,,,,0.3989,between-gene test only; see min_detectable_spearman_rho column

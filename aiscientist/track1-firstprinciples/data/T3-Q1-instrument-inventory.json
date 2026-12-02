@@ -1,0 +1,97 @@
+{
+ "source": "C:/Temp/ffff/curated/guide_lfc.csv",
+ "read_method": "FULL by script (every row parsed; not read by eye)",
+ "n_rows": 230156,
+ "n_mutation_bearing_rows": 41028,
+ "cells": {
+  "A375": 76656,
+  "HA1E": 38375,
+  "HAP1": 38375,
+  "MELJUSO": 38375,
+  "OVCAR8": 38375
+ },
+ "editors": {
+  "be3": 191875,
+  "be4": 38281
+ },
+ "n_screens": 282,
+ "category_x_n_edits": {
+  "Intron|0": 2196,
+  "Missense|1": 15093,
+  "Missense|2": 8515,
+  "Missense|3": 462,
+  "Nonsense|1": 1494,
+  "Nonsense|2": 1303,
+  "Nonsense|3": 114,
+  "Silent|1": 9463,
+  "Silent|2": 1217,
+  "Silent|3": 36,
+  "Splice Site|0": 888,
+  "UTR|0": 247
+ },
+ "n_edits_zero_detail": {
+  "Intron|mutation_list_empty": 2196,
+  "Splice Site|mutation_list_empty": 888,
+  "UTR|mutation_list_empty": 247
+ },
+ "entries_vs_aachanges": {
+  "Intron|entries=0|aachg=0": 2196,
+  "Missense|entries=1|aachg=1": 15093,
+  "Missense|entries=2|aachg=1": 4994,
+  "Missense|entries=2|aachg=2": 3521,
+  "Missense|entries=3|aachg=1": 162,
+  "Missense|entries=3|aachg=2": 276,
+  "Missense|entries=3|aachg=3": 24,
+  "Nonsense|entries=1|aachg=1": 1494,
+  "Nonsense|entries=2|aachg=1": 745,
+  "Nonsense|entries=2|aachg=2": 558,
+  "Nonsense|entries=3|aachg=1": 30,
+  "Nonsense|entries=3|aachg=2": 78,
+  "Nonsense|entries=3|aachg=3": 6,
+  "Silent|entries=1|aachg=0": 9463,
+  "Silent|entries=2|aachg=0": 1211,
+  "Silent|entries=2|aachg=1": 6,
+  "Silent|entries=3|aachg=0": 30,
+  "Silent|entries=3|aachg=2": 6,
+  "Splice Site|entries=0|aachg=0": 888,
+  "UTR|entries=0|aachg=0": 247
+ },
+ "control_lfc_5th_percentile": {
+  "A375|be3": {
+   "n_control_guide_rows": 31537,
+   "p5": -0.882436,
+   "mean": -0.006324,
+   "sd": 0.433845
+  },
+  "A375|be4": {
+   "n_control_guide_rows": 31443,
+   "p5": -0.931651,
+   "mean": -0.0251,
+   "sd": 0.451877
+  },
+  "HA1E|be3": {
+   "n_control_guide_rows": 31537,
+   "p5": -0.639788,
+   "mean": 0.021156,
+   "sd": 0.340313
+  },
+  "HAP1|be3": {
+   "n_control_guide_rows": 31537,
+   "p5": -0.8359,
+   "mean": 0.035474,
+   "sd": 0.435975
+  },
+  "MELJUSO|be3": {
+   "n_control_guide_rows": 31537,
+   "p5": -0.832323,
+   "mean": 0.024957,
+   "sd": 0.412197
+  },
+  "OVCAR8|be3": {
+   "n_control_guide_rows": 31537,
+   "p5": -0.891461,
+   "mean": 0.028149,
+   "sd": 0.439851
+  }
+ }
+}

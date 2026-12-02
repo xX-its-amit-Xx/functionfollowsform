@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "generated": "2026-12-02",
+    "label_rule": "lfc_mean < 5th percentile of non-targeting control guides for the same (editor, cell line); stop-gains excluded",
+    "n_feature_rows": 21900,
+    "n_missense_rows": 19578,
+    "n_rows_dropped_no_control_threshold": 0,
+    "n_genes": 47,
+    "n_positions_measured_missense": 3154,
+    "n_positions_fatal": 631,
+    "n_positions_nonfatal": 2523,
+    "position_fatal_rate": 0.2001,
+    "icc_fatal_by_gene": 0.1132,
+    "mean_positions_per_gene": 67.11,
+    "design_effect": 8.486,
+    "effective_n_positions": 371.7,
+    "total_column_pairs_full_length_all_genes": 21389138,
+    "total_column_pairs_both_positions_measured": 189102,
+    "genes_powered_for_auroc_0p60": 0,
+    "what_this_does_not_cover": [
+      "It does not measure whether coupling degree has any relationship to lethality; it measures only what size of relationship this sample could see.",
+      "The ICC is computed on the LABEL, not on coupling degree. Coupling degree will have its own, probably larger, within-gene autocorrelation, so the effective n for a degree-vs-label test is an UPPER bound on what is written here.",
+      "It assumes the alignment side will deliver a degree value for every measured position. It will not: Pfam domain coverage is partial, so the realised n is smaller.",
+      "It says nothing about the three causes of a column correlation. That is the separate null-distribution deliverable."
+    ]
+  },
+  "pooled_power": [
+    {
+      "stratum": "all measured missense positions, pooled, treated as independent",
+      "n_positions_total": 3154,
+      "n_positions_fatal": 631,
+      "n_positions_nonfatal": 2523,
+      "fatal_rate": 0.2001,
+      "min_detectable_cohens_d": 0.1247,
+      "min_detectable_auroc": 0.5351,
+      "min_detectable_point_biserial_r": 0.0498,
+      "min_detectable_spearman_rho": 0.0499,
+      "note": "OPTIMISTIC: ignores that positions cluster by gene"
+    },
+    {
+      "stratum": "all measured missense positions, effective n after gene clustering",
+      "n_positions_total": 372,
+      "n_positions_fatal": 74,
+      "n_positions_nonfatal": 297,
+      "fatal_rate": 0.1989,
+      "min_detectable_cohens_d": 0.364,
+      "min_detectable_auroc": 0.6016,
+      "min_detectable_point_biserial_r": 0.1439,
+      "min_detectable_spearman_rho": 0.1448,
+      "note": "ICC(fatal|gene)=0.1132, mean positions per gene=67.1, design effect=8.49"
+    },
+    {
+      "stratum": "positions with >=2 guides on at least one change (cleaner labels)",
+      "n_positions_total": 615,
+      "n_positions_fatal": 87,
+      "n_positions_nonfatal": 528,
+      "fatal_rate": 0.1415,
+      "min_detectable_cohens_d": 0.3242,
+      "min_detectable_auroc": 0.5907,
+      "min_detectable_point_biserial_r": 0.1123,
+      "min_detectable_spearman_rho": 0.1128,
+      "note": "guide-count restriction; D-051 notes this introduces its own dependency"
+    },
+    {
+      "stratum": "per-gene unit of analysis (47 genes, degree averaged per gene)",
+      "n_positions_total": 47,
+      "n_positions_fatal": 0,
+      "n_positions_nonfatal": 0,
+      "fatal_rate": 0.0,
+      "min_detectable_cohens_d": "",
+      "min_detectable_auroc": "",
+      "min_detectable_point_biserial_r": "",
+      "min_detectable_spearman_rho": 0.3989,
+      "note": "between-gene test only; see min_detectable_spearman_rho column"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "_measure": {
+  "genetic_code": "NCBI translation table 1, entered in this script; stops excluded",
+  "panel_table": "features/residue_features.csv",
+  "panel_row_unit": "gene x position x ref->alt x editor x cell line",
+  "guide_table": "C:\\Temp\\ffff\\curated\\guide_lfc.csv",
+  "guide_row_unit": "one sgRNA row, counted by its FIRST recorded edit only",
+  "labels_read": "none - no log fold change or fatal call is read by this script"
+ },
+ "n_ordered_substitutions": 380,
+ "reachable_cbe_ours": 26,
+ "reachable_cbe_plus_abe": 52,
+ "reachable_any_single_nt": 150,
+ "needs_codon_saturation": 230,
+ "panel_missense_rows": 19578,
+ "panel_total_rows": 21900,
+ "panel_distinct_substitutions_observed": 28,
+ "panel_substitutions_observed_not_cbe_reachable": [
+  "G->K",
+  "G->N",
+  "P->F"
+ ],
+ "panel_cbe_reachable_substitutions_never_observed": [
+  "A->V"
+ ],
+ "guide_edited_rows_with_aa_change": 26981,
+ "guide_distinct_substitutions_observed": 28,
+ "guide_substitutions_observed_not_cbe_reachable": [
+  "G->K",
+  "G->N",
+  "P->F"
+ ],
+ "proline_introduced_panel_rows": 0,
+ "charge_reversals_possible": 8,
+ "charge_reversals_cbe_reachable": [
+  "E->K"
+ ],
+ "charge_reversals_abe_only": [
+  "K->E"
+ ],
+ "charge_reversals_needing_codon_saturation": [
+  "D->K",
+  "D->R",
+  "E->R",
+  "K->D",
+  "R->D",
+  "R->E"
+ ],
+ "ek_panel_rows": 2117,
+ "ek_guide_rows": 2579
+}

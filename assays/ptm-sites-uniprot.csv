@@ -1,0 +1,414 @@
+gene,uniprot,canonical_position,screen_position,ref_aa,feature_kind,modification,acceptor_reachable_by_our_editors,measured_alt_aa_in_screen,source_id
+ARNT,P27540,2,2,A,MOD_RES,N-acetylalanine,yes,,uniprot_2026_04
+ARNT,P27540,58,58,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+ARNT,P27540,77,77,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BAK1,Q16611,2,2,A,MOD_RES,N-acetylalanine,yes,,uniprot_2026_04
+BAX,Q07812,1,1,M,MOD_RES,N-acetylmethionine,yes,,uniprot_2026_04
+BAX,Q07812,128,128,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+BAX,Q07812,190,190,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+BCL2L1,Q07817,49,49,S,MOD_RES,Phosphoserine; by PLK3,yes,,uniprot_2026_04
+BCL2L1,Q07817,62,62,S,MOD_RES,Phosphoserine; by CDK1,yes,,uniprot_2026_04
+BCL2L2,Q92843,2,2,A,MOD_RES,N-acetylalanine,yes,,uniprot_2026_04
+BRCA1,P38398,1,1,M,MOD_RES,N-acetylmethionine,yes,,uniprot_2026_04
+BRCA1,P38398,109,109,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,114,114,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,301,301,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,339,339,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,395,395,S,MOD_RES,Phosphoserine,yes,F,uniprot_2026_04
+BRCA1,P38398,398,398,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,423,423,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,434,434,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,443,443,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,459,459,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,519,519,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,551,551,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,583,583,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,654,654,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,694,694,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,708,708,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,725,725,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,734,734,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,739,739,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,753,753,S,MOD_RES,Phosphoserine,yes,N,uniprot_2026_04
+BRCA1,P38398,840,840,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,918,918,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,987,987,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,988,988,S,MOD_RES,Phosphoserine; by CHEK2,yes,,uniprot_2026_04
+BRCA1,P38398,1009,1009,S,MOD_RES,Phosphoserine,yes,L,uniprot_2026_04
+BRCA1,P38398,1079,1079,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+BRCA1,P38398,1143,1143,S,MOD_RES,Phosphoserine; by ATR; in vitro,yes,,uniprot_2026_04
+BRCA1,P38398,1189,1189,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,1191,1191,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,1211,1211,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,1217,1217,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,1218,1218,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,1280,1280,S,MOD_RES,Phosphoserine; by ATR; in vitro,yes,,uniprot_2026_04
+BRCA1,P38398,1328,1328,S,MOD_RES,Phosphoserine,yes,F,uniprot_2026_04
+BRCA1,P38398,1336,1336,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,1342,1342,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA1,P38398,1387,1387,S,MOD_RES,Phosphoserine; by ATM and ATR,yes,,uniprot_2026_04
+BRCA1,P38398,1394,1394,T,MOD_RES,Phosphothreonine; by ATR; in vitro,yes,,uniprot_2026_04
+BRCA1,P38398,1423,1423,S,MOD_RES,Phosphoserine; by ATM and ATR,yes,,uniprot_2026_04
+BRCA1,P38398,1457,1478,S,MOD_RES,Phosphoserine; by ATR; in vitro,yes,,uniprot_2026_04
+BRCA1,P38398,1524,1545,S,MOD_RES,Phosphoserine; by ATM,yes,,uniprot_2026_04
+BRCA1,P38398,1542,1563,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA2,P51587,70,70,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA2,P51587,445,445,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA2,P51587,492,492,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA2,P51587,755,755,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA2,P51587,1970,1970,S,MOD_RES,Phosphoserine,yes,L,uniprot_2026_04
+BRCA2,P51587,2035,2035,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+BRCA2,P51587,2095,2095,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA2,P51587,3291,3291,S,MOD_RES,Phosphoserine; by CDK1 and CDK2,yes,F,uniprot_2026_04
+BRCA2,P51587,3319,3319,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+BRCA2,P51587,3387,3387,T,MOD_RES,Phosphothreonine; by CHEK1 and CHEK2,yes,,uniprot_2026_04
+CD33,P20138,100,100,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+CD33,P20138,113,113,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+CD33,P20138,160,160,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+CD33,P20138,209,209,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+CD33,P20138,230,230,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+CD33,P20138,340,340,Y,MOD_RES,Phosphotyrosine; by LCK,no,,uniprot_2026_04
+CD33,P20138,358,358,Y,MOD_RES,Phosphotyrosine; by LCK,no,,uniprot_2026_04
+CUL3,Q13618,2,2,S,MOD_RES,N-acetylserine,yes,L,uniprot_2026_04
+CUL3,Q13618,585,585,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+CUL3,Q13618,712,712,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in NEDD8),no,,uniprot_2026_04
+EEF2,P13639,54,54,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+EEF2,P13639,57,57,T,MOD_RES,Phosphothreonine; by EEF2K,yes,,uniprot_2026_04
+EEF2,P13639,59,59,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+EEF2,P13639,152,152,K,MOD_RES,N6-succinyllysine,no,,uniprot_2026_04
+EEF2,P13639,235,235,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+EEF2,P13639,239,239,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO1); alternate,no,,uniprot_2026_04
+EEF2,P13639,239,239,K,MOD_RES,N6-acetyllysine; alternate,no,,uniprot_2026_04
+EEF2,P13639,265,265,Y,MOD_RES,Phosphotyrosine; by CSK,no,,uniprot_2026_04
+EEF2,P13639,272,272,K,MOD_RES,N6-acetyllysine; alternate,no,,uniprot_2026_04
+EEF2,P13639,272,272,K,MOD_RES,N6-succinyllysine; alternate,no,,uniprot_2026_04
+EEF2,P13639,275,275,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+EEF2,P13639,322,322,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO),no,,uniprot_2026_04
+EEF2,P13639,325,325,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+EEF2,P13639,373,373,Y,MOD_RES,Phosphotyrosine; by CSK,no,,uniprot_2026_04
+EEF2,P13639,435,435,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+EEF2,P13639,439,439,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+EEF2,P13639,445,445,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+EEF2,P13639,502,502,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+EEF2,P13639,525,525,K,MOD_RES,"N6,N6,N6-trimethyllysine",no,,uniprot_2026_04
+EEF2,P13639,529,529,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO),no,,uniprot_2026_04
+EEF2,P13639,572,572,K,MOD_RES,N6-succinyllysine,no,,uniprot_2026_04
+EEF2,P13639,595,595,S,MOD_RES,Phosphoserine; by CDK2,yes,F,uniprot_2026_04
+EEF2,P13639,619,619,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+EEF2,P13639,715,715,H,MOD_RES,(Microbial infection) ADP-ribosyldiphthamide,yes,,uniprot_2026_04
+EEF2,P13639,715,715,H,MOD_RES,Diphthamide,yes,,uniprot_2026_04
+ERBB2,P04626,68,68,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ERBB2,P04626,124,124,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ERBB2,P04626,182,182,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+ERBB2,P04626,187,187,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ERBB2,P04626,259,259,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ERBB2,P04626,530,530,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ERBB2,P04626,571,571,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ERBB2,P04626,629,629,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ERBB2,P04626,877,877,Y,MOD_RES,Phosphotyrosine,no,,uniprot_2026_04
+ERBB2,P04626,1054,1054,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+ERBB2,P04626,1078,1078,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+ERBB2,P04626,1083,1083,S,MOD_RES,Phosphoserine,yes,F,uniprot_2026_04
+ERBB2,P04626,1107,1107,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+ERBB2,P04626,1112,1112,Y,MOD_RES,Phosphotyrosine,no,,uniprot_2026_04
+ERBB2,P04626,1139,1139,Y,MOD_RES,Phosphotyrosine,no,,uniprot_2026_04
+ERBB2,P04626,1151,1151,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+ERBB2,P04626,1166,1166,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+ERBB2,P04626,1196,1196,Y,MOD_RES,Phosphotyrosine,no,,uniprot_2026_04
+ERBB2,P04626,1248,1248,Y,MOD_RES,Phosphotyrosine; by autocatalysis,no,,uniprot_2026_04
+FAS,P25445,28,28,T,CARBOHYD,O-linked (GalNAc...) threonine,yes,I,uniprot_2026_04
+FAS,P25445,118,118,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+FAS,P25445,136,136,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+FAS,P25445,199,199,C,LIPID,S-palmitoyl cysteine,yes,,uniprot_2026_04
+FAS,P25445,209,209,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FAS,P25445,214,214,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+FAS,P25445,225,225,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FAS,P25445,250,250,R,CARBOHYD,(Microbial infection) N-beta-linked (GlcNAc) arginine,yes,,uniprot_2026_04
+FBXO42,Q6P3S6,365,365,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FBXO42,Q6P3S6,373,373,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FBXO42,Q6P3S6,378,378,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+FBXO42,Q6P3S6,552,552,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FOXA2,Q9Y261,156,156,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+FOXA2,Q9Y261,212,212,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FOXA2,Q9Y261,283,283,S,MOD_RES,Phosphoserine,yes,L,uniprot_2026_04
+FOXA2,Q9Y261,301,301,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+FOXA2,Q9Y261,303,303,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FOXA2,Q9Y261,306,306,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FOXA2,Q9Y261,307,307,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FOXA2,Q9Y261,309,309,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FOXA2,Q9Y261,436,436,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+FOXA2,Q9Y261,457,457,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+HNRNPU,Q00839,2,2,S,MOD_RES,N-acetylserine; partial,yes,,uniprot_2026_04
+HNRNPU,Q00839,4,4,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+HNRNPU,Q00839,17,17,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+HNRNPU,Q00839,21,21,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+HNRNPU,Q00839,59,59,S,MOD_RES,Phosphoserine; by PLK1,yes,,uniprot_2026_04
+HNRNPU,Q00839,66,66,S,MOD_RES,Phosphoserine,yes,F,uniprot_2026_04
+HNRNPU,Q00839,186,186,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+HNRNPU,Q00839,187,187,S,MOD_RES,ADP-ribosylserine,yes,,uniprot_2026_04
+HNRNPU,Q00839,255,236,R,MOD_RES,Citrulline,yes,H,uniprot_2026_04
+HNRNPU,Q00839,265,246,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO1); alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,265,246,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2); alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,265,246,K,MOD_RES,N6-acetyllysine; alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,266,247,Y,MOD_RES,Phosphotyrosine,no,,uniprot_2026_04
+HNRNPU,Q00839,267,248,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+HNRNPU,Q00839,271,252,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+HNRNPU,Q00839,286,267,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+HNRNPU,Q00839,352,333,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+HNRNPU,Q00839,495,476,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+HNRNPU,Q00839,516,497,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2); alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,516,497,K,MOD_RES,N6-acetyllysine; alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,524,505,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2); alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,524,505,K,MOD_RES,N6-acetyllysine; alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,532,513,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+HNRNPU,Q00839,536,517,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+HNRNPU,Q00839,551,532,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+HNRNPU,Q00839,565,546,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2); alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,565,546,K,MOD_RES,N6-acetyllysine; alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,574,555,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+HNRNPU,Q00839,582,563,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+HNRNPU,Q00839,609,590,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+HNRNPU,Q00839,626,607,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+HNRNPU,Q00839,635,616,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2); alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,635,616,K,MOD_RES,N6-acetyllysine; alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,664,645,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+HNRNPU,Q00839,670,651,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+HNRNPU,Q00839,702,683,R,MOD_RES,Omega-N-methylarginine,yes,,uniprot_2026_04
+HNRNPU,Q00839,715,696,R,MOD_RES,Asymmetric dimethylarginine,yes,,uniprot_2026_04
+HNRNPU,Q00839,720,701,R,MOD_RES,Asymmetric dimethylarginine,yes,,uniprot_2026_04
+HNRNPU,Q00839,727,708,R,MOD_RES,Asymmetric dimethylarginine,yes,C,uniprot_2026_04
+HNRNPU,Q00839,733,714,R,MOD_RES,Asymmetric dimethylarginine; alternate,yes,,uniprot_2026_04
+HNRNPU,Q00839,733,714,R,MOD_RES,Omega-N-methylarginine; alternate,yes,,uniprot_2026_04
+HNRNPU,Q00839,739,720,R,MOD_RES,Asymmetric dimethylarginine; alternate,yes,,uniprot_2026_04
+HNRNPU,Q00839,739,720,R,MOD_RES,Dimethylated arginine; in A2780 ovarian carcinoma cell line,yes,,uniprot_2026_04
+HNRNPU,Q00839,739,720,R,MOD_RES,Omega-N-methylarginine; alternate,yes,,uniprot_2026_04
+HNRNPU,Q00839,755,736,R,MOD_RES,Asymmetric dimethylarginine,yes,,uniprot_2026_04
+HNRNPU,Q00839,762,743,R,MOD_RES,Asymmetric dimethylarginine,yes,H,uniprot_2026_04
+HNRNPU,Q00839,814,795,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2); alternate,no,,uniprot_2026_04
+HNRNPU,Q00839,814,795,K,MOD_RES,N6-acetyllysine; alternate,no,,uniprot_2026_04
+HPRT1,P00492,2,2,A,MOD_RES,N-acetylalanine,yes,,uniprot_2026_04
+HPRT1,P00492,103,103,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+HPRT1,P00492,115,115,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO1); alternate,no,,uniprot_2026_04
+HPRT1,P00492,115,115,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2); alternate,no,,uniprot_2026_04
+HPRT1,P00492,142,142,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+HRAS,P01112,1,1,M,MOD_RES,N-acetylmethionine; in GTPase HRas; alternate,yes,,uniprot_2026_04
+HRAS,P01112,2,2,T,MOD_RES,"N-acetylthreonine; in GTPase HRas, N-terminally processed",yes,M,uniprot_2026_04
+HRAS,P01112,35,35,T,CARBOHYD,(Microbial infection) O-linked (Glc) threonine; by P.sordellii toxin TcsL,yes,,uniprot_2026_04
+HRAS,P01112,118,118,C,MOD_RES,S-nitrosocysteine,yes,,uniprot_2026_04
+HRAS,P01112,170,170,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+HRAS,P01112,181,181,C,LIPID,S-palmitoyl cysteine,yes,,uniprot_2026_04
+HRAS,P01112,184,184,C,LIPID,"S-(15-deoxy-Delta12,14-prostaglandin J2-9-yl)cysteine; alternate",yes,,uniprot_2026_04
+HRAS,P01112,184,184,C,LIPID,S-palmitoyl cysteine; alternate,yes,,uniprot_2026_04
+HRAS,P01112,186,186,C,LIPID,S-farnesyl cysteine,yes,,uniprot_2026_04
+HRAS,P01112,186,186,C,MOD_RES,Cysteine methyl ester,yes,,uniprot_2026_04
+ICAM1,P05362,130,130,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ICAM1,P05362,145,145,N,CARBOHYD,N-linked (GlcNAc...) (complex) asparagine,no,,uniprot_2026_04
+ICAM1,P05362,183,183,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ICAM1,P05362,202,202,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ICAM1,P05362,267,267,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ICAM1,P05362,296,296,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ICAM1,P05362,385,385,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ICAM1,P05362,406,406,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+ICAM1,P05362,521,521,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+ICAM1,P05362,530,530,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+KPNB1,Q14974,1,1,M,MOD_RES,N-acetylmethionine,yes,,uniprot_2026_04
+KPNB1,Q14974,12,12,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+KPNB1,Q14974,211,211,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+KPNB1,Q14974,835,835,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+KPNB1,Q14974,867,867,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+KRAS,P01116,1,1,M,MOD_RES,N-acetylmethionine; in GTPase KRas; alternate,yes,,uniprot_2026_04
+KRAS,P01116,2,2,T,MOD_RES,"N-acetylthreonine; in GTPase KRas, N-terminally processed",yes,,uniprot_2026_04
+KRAS,P01116,35,35,T,CARBOHYD,(Microbial infection) O-linked (Glc) threonine; by P.sordellii toxin TcsL,yes,,uniprot_2026_04
+KRAS,P01116,104,104,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+KRAS,P01116,170,170,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+KRAS,P01116,180,180,C,LIPID,S-palmitoyl cysteine,yes,,uniprot_2026_04
+KRAS,P01116,182,182,K,LIPID,N6-palmitoyl lysine,no,,uniprot_2026_04
+KRAS,P01116,184,184,K,LIPID,N6-palmitoyl lysine,no,,uniprot_2026_04
+KRAS,P01116,185,185,K,LIPID,N6-palmitoyl lysine,no,,uniprot_2026_04
+KRAS,P01116,186,186,C,LIPID,S-farnesyl cysteine,yes,,uniprot_2026_04
+KRAS,P01116,186,186,C,MOD_RES,Cysteine methyl ester,yes,,uniprot_2026_04
+MCL1,Q07820,5,5,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+MCL1,Q07820,40,40,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+MCL1,Q07820,121,121,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+MCL1,Q07820,136,136,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+MCL1,Q07820,159,159,S,MOD_RES,Phosphoserine; by GSK3-alpha and GSK3-beta,yes,,uniprot_2026_04
+MCL1,Q07820,162,162,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+MCL1,Q07820,163,163,T,MOD_RES,Phosphothreonine; by MAPK,yes,,uniprot_2026_04
+MCL1,Q07820,194,194,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+MCL1,Q07820,197,197,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+MED12,Q93074,80,80,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+MED12,Q93074,166,166,Y,MOD_RES,Phosphotyrosine,no,,uniprot_2026_04
+MED12,Q93074,635,635,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+MED12,Q93074,665,665,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+MED12,Q93074,698,698,S,MOD_RES,Phosphoserine,yes,N,uniprot_2026_04
+MED12,Q93074,700,700,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+MED12,Q93074,1258,1258,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+MED12,Q93074,1269,1269,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+MED12,Q93074,1798,1798,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+MED12,Q93074,1899,1899,R,MOD_RES,Asymmetric dimethylarginine; alternate,yes,W,uniprot_2026_04
+MED12,Q93074,1899,1899,R,MOD_RES,Omega-N-methylarginine; alternate,yes,W,uniprot_2026_04
+MED12,Q93074,1910,1910,R,MOD_RES,Omega-N-methylarginine,yes,,uniprot_2026_04
+MED12,Q93074,1994,1994,R,MOD_RES,Asymmetric dimethylarginine,yes,Q,uniprot_2026_04
+MED12,Q93074,2015,2015,R,MOD_RES,Asymmetric dimethylarginine,yes,,uniprot_2026_04
+NF1,P21359,2,2,A,MOD_RES,N-acetylalanine,yes,,uniprot_2026_04
+NF1,P21359,864,864,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF1,P21359,876,876,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF1,P21359,2188,2167,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF1,P21359,2467,2446,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF1,P21359,2514,2493,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+NF1,P21359,2515,2494,S,MOD_RES,Phosphoserine,yes,N,uniprot_2026_04
+NF1,P21359,2521,2500,S,MOD_RES,Phosphoserine,yes,F,uniprot_2026_04
+NF1,P21359,2523,2502,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF1,P21359,2543,2522,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF1,P21359,2565,2544,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+NF1,P21359,2597,2576,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF1,P21359,2802,2781,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF1,P21359,2817,2796,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF2,P35240,13,13,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NF2,P35240,518,518,S,MOD_RES,Phosphoserine; by PAK,yes,,uniprot_2026_04
+NFE2L2,Q16236,40,40,S,MOD_RES,Phosphoserine; by PKC,yes,,uniprot_2026_04
+NFE2L2,Q16236,215,215,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NFE2L2,Q16236,462,462,K,CARBOHYD,N-linked (Glc) (glycation) lysine,no,,uniprot_2026_04
+NFE2L2,Q16236,472,472,K,CARBOHYD,N-linked (Glc) (glycation) lysine,no,,uniprot_2026_04
+NFE2L2,Q16236,487,487,K,CARBOHYD,N-linked (Glc) (glycation) lysine,no,,uniprot_2026_04
+NFE2L2,Q16236,499,499,R,CARBOHYD,N-linked (Glc) (glycation) arginine,yes,W,uniprot_2026_04
+NFE2L2,Q16236,569,569,R,CARBOHYD,N-linked (Glc) (glycation) arginine,yes,,uniprot_2026_04
+NFE2L2,Q16236,574,574,K,CARBOHYD,N-linked (Glc) (glycation) lysine,no,,uniprot_2026_04
+NFE2L2,Q16236,596,596,K,MOD_RES,N6-acetyllysine; by CREBBP,no,,uniprot_2026_04
+NFE2L2,Q16236,599,599,K,MOD_RES,N6-acetyllysine; by CREBBP,no,,uniprot_2026_04
+NRAS,P01111,35,35,T,CARBOHYD,(Microbial infection) O-linked (Glc) threonine; by P.sordellii toxin TcsL,yes,,uniprot_2026_04
+NRAS,P01111,89,89,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NRAS,P01111,170,170,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+NRAS,P01111,181,181,C,LIPID,S-palmitoyl cysteine,yes,,uniprot_2026_04
+NRAS,P01111,186,186,C,LIPID,S-farnesyl cysteine,yes,,uniprot_2026_04
+NUDT5,Q9UKK9,1,1,M,MOD_RES,N-acetylmethionine,yes,,uniprot_2026_04
+NUDT5,Q9UKK9,3,3,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NUDT5,Q9UKK9,10,10,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+NUDT5,Q9UKK9,42,42,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+NUDT5,Q9UKK9,45,45,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+NUDT5,Q9UKK9,74,74,Y,MOD_RES,Phosphotyrosine,no,,uniprot_2026_04
+NUDT5,Q9UKK9,210,210,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+NUDT5,Q9UKK9,218,218,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+PAX8,Q06710,303,303,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+PELP1,Q8IZL8,2,52,A,MOD_RES,N-acetylalanine,yes,,uniprot_2026_04
+PELP1,Q8IZL8,13,63,S,MOD_RES,Phosphoserine,yes,F,uniprot_2026_04
+PELP1,Q8IZL8,477,527,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+PELP1,Q8IZL8,481,531,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+PELP1,Q8IZL8,488,538,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+PELP1,Q8IZL8,745,795,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+PELP1,Q8IZL8,826,876,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO),no,,uniprot_2026_04
+PELP1,Q8IZL8,1033,1083,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+PELP1,Q8IZL8,1043,1093,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+PEX6,Q13608,119,119,R,MOD_RES,Omega-N-methylarginine,yes,,uniprot_2026_04
+POLR1C,O15160,2,2,A,MOD_RES,N-acetylalanine,yes,,uniprot_2026_04
+POLR1C,O15160,4,4,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+PSMA6,P60900,5,5,S,CARBOHYD,O-linked (GlcNAc) serine,yes,,uniprot_2026_04
+PSMA6,P60900,17,17,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+PSMA6,P60900,63,63,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+PSMA6,P60900,64,64,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+PSMA6,P60900,102,102,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+PSMA6,P60900,104,104,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+PSMA6,P60900,159,159,Y,MOD_RES,Phosphotyrosine,no,,uniprot_2026_04
+RNH1,P13489,2,2,S,MOD_RES,N-acetylserine,yes,,uniprot_2026_04
+RNH1,P13489,82,82,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+RNH1,P13489,91,91,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+RPS20,P60866,2,2,A,MOD_RES,N-acetylalanine,yes,,uniprot_2026_04
+RPS20,P60866,4,4,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+RPS20,P60866,8,8,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin); alternate,no,,uniprot_2026_04
+RPS20,P60866,8,8,K,MOD_RES,N6-succinyllysine; alternate,no,,uniprot_2026_04
+RPS20,P60866,9,9,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+RPS20,P60866,34,34,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+RPS20,P60866,75,75,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+RPS20,P60866,93,93,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,125,125,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,129,129,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,141,141,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+SF3B1,O75533,142,142,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,157,157,R,MOD_RES,Citrulline,yes,,uniprot_2026_04
+SF3B1,O75533,194,194,S,MOD_RES,Phosphoserine,yes,L,uniprot_2026_04
+SF3B1,O75533,203,203,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+SF3B1,O75533,207,207,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,211,211,T,MOD_RES,Phosphothreonine; by CDK11,yes,,uniprot_2026_04
+SF3B1,O75533,214,214,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2); alternate,no,,uniprot_2026_04
+SF3B1,O75533,214,214,K,MOD_RES,N6-acetyllysine; alternate,no,,uniprot_2026_04
+SF3B1,O75533,223,223,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,227,227,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+SF3B1,O75533,229,229,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,235,235,T,MOD_RES,Phosphothreonine; by CDK11,yes,I,uniprot_2026_04
+SF3B1,O75533,244,244,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+SF3B1,O75533,248,248,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+SF3B1,O75533,257,257,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,261,261,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,267,267,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,273,273,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,278,278,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+SF3B1,O75533,287,287,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,296,296,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+SF3B1,O75533,299,299,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,303,303,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+SF3B1,O75533,313,313,T,MOD_RES,Phosphothreonine; by CDK11,yes,I,uniprot_2026_04
+SF3B1,O75533,322,322,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,326,326,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,328,328,T,MOD_RES,Phosphothreonine; by CDK11,yes,,uniprot_2026_04
+SF3B1,O75533,332,332,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,341,341,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+SF3B1,O75533,344,344,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,349,349,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,350,350,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+SF3B1,O75533,354,354,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,400,400,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,413,413,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO1); alternate,no,,uniprot_2026_04
+SF3B1,O75533,413,413,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2); alternate,no,,uniprot_2026_04
+SF3B1,O75533,426,426,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,430,430,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+SF3B1,O75533,434,434,T,MOD_RES,Phosphothreonine; by DYRK1A,yes,I,uniprot_2026_04
+SF3B1,O75533,436,436,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+SF3B1,O75533,488,488,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+SF3B1,O75533,554,554,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+SF3B1,O75533,562,562,K,MOD_RES,N6-acetyllysine,no,,uniprot_2026_04
+SNRPD1,P62314,86,86,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in SUMO2),no,,uniprot_2026_04
+SOX10,P56693,24,24,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+STEAP3,Q658P3,11,11,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+STEAP3,Q658P3,17,17,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+STEAP3,Q658P3,20,20,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+STEAP3,Q658P3,256,256,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+STEAP3,Q658P3,344,344,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+STEAP3,Q658P3,474,474,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+STEAP3,Q658P3,486,486,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+TFRC,P02786,10,10,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+TFRC,P02786,19,19,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+TFRC,P02786,20,20,Y,MOD_RES,Phosphotyrosine,no,,uniprot_2026_04
+TFRC,P02786,21,21,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+TFRC,P02786,24,24,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+TFRC,P02786,39,39,K,CROSSLNK,Glycyl lysine isopeptide (Lys-Gly) (interchain with G-Cter in ubiquitin),no,,uniprot_2026_04
+TFRC,P02786,62,62,C,LIPID,S-palmitoyl cysteine,yes,,uniprot_2026_04
+TFRC,P02786,67,67,C,LIPID,S-palmitoyl cysteine,yes,,uniprot_2026_04
+TFRC,P02786,104,104,T,CARBOHYD,O-linked (GalNAc...) threonine,yes,I,uniprot_2026_04
+TFRC,P02786,251,251,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+TFRC,P02786,317,317,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+TFRC,P02786,727,727,N,CARBOHYD,N-linked (GlcNAc...) asparagine,no,,uniprot_2026_04
+YAP1,P46937,61,61,S,MOD_RES,Phosphoserine; by LATS1 and LATS2,yes,L,uniprot_2026_04
+YAP1,P46937,63,63,T,MOD_RES,Phosphothreonine,yes,,uniprot_2026_04
+YAP1,P46937,90,90,K,MOD_RES,N6-lactoyllysine,no,,uniprot_2026_04
+YAP1,P46937,105,105,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+YAP1,P46937,109,109,S,MOD_RES,Phosphoserine; by LATS1 and LATS2,yes,,uniprot_2026_04
+YAP1,P46937,110,110,T,MOD_RES,Phosphothreonine,yes,I,uniprot_2026_04
+YAP1,P46937,119,119,T,MOD_RES,Phosphothreonine; by MAPK8 and MAPK9,yes,,uniprot_2026_04
+YAP1,P46937,127,127,S,MOD_RES,Phosphoserine; by LATS1 and LATS2,yes,,uniprot_2026_04
+YAP1,P46937,128,128,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+YAP1,P46937,131,131,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+YAP1,P46937,138,138,S,MOD_RES,Phosphoserine; by MAPK8 and MAPK9,yes,,uniprot_2026_04
+YAP1,P46937,154,154,T,MOD_RES,Phosphothreonine; by MAPK8 and MAPK9,yes,,uniprot_2026_04
+YAP1,P46937,164,164,S,MOD_RES,Phosphoserine; by LATS1 and LATS2,yes,,uniprot_2026_04
+YAP1,P46937,274,274,S,MOD_RES,Phosphoserine,yes,N,uniprot_2026_04
+YAP1,P46937,289,289,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+YAP1,P46937,367,367,S,MOD_RES,Phosphoserine; by MAPK8 and MAPK9,yes,,uniprot_2026_04
+YAP1,P46937,371,371,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+YAP1,P46937,381,381,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+YAP1,P46937,382,382,S,MOD_RES,Phosphoserine,yes,L,uniprot_2026_04
+YAP1,P46937,388,388,S,MOD_RES,Phosphoserine,yes,,uniprot_2026_04
+YAP1,P46937,397,397,S,MOD_RES,Phosphoserine; by LATS1 and LATS2,yes,,uniprot_2026_04
+YAP1,P46937,400,400,S,MOD_RES,Phosphoserine; by CK1,yes,,uniprot_2026_04
+YAP1,P46937,403,403,S,MOD_RES,Phosphoserine; by CK1,yes,,uniprot_2026_04
+YAP1,P46937,407,407,Y,MOD_RES,Phosphotyrosine; by ABL1,no,,uniprot_2026_04
+YAP1,P46937,412,412,T,MOD_RES,Phosphothreonine; by MAPK8 and MAPK9,yes,,uniprot_2026_04
