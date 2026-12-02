@@ -96,10 +96,15 @@ Stages 2 and 3 are answered from what you already bought and from your own reaso
 
 This is stated here because it is irreversible and because the run limits line above says only
 "Experiment budget: 60 experiments", which does not say when they can be spent. An agent that hands in a
-quick stage 1 to get a baseline down, meaning to buy evidence afterwards, has forfeited all 60 without
-being told. That has happened: in the overnight runs on this box, one agent wrote that it would use
-priors "with a few experiments possibly", submitted stage 1, and then recorded that experiments were
-closed after the lock. It scored all three stages on no evidence at all.
+quick stage 1 to get a baseline down, meaning to buy evidence afterwards, forfeits all 60 without ever
+being told.
+
+Honestly stated: no agent has yet been observed hitting that wall. Seven overnight transcripts were
+searched and none contains an `experiments_closed` refusal - nobody tried to buy after locking. The
+nearest case is an agent that wrote it would use priors "with a few experiments possibly", submitted
+stage 1 without buying anything, and then noted in its own notebook that experiments were closed after
+the lock. It may have changed its mind rather than been blocked. The rule is written down here because
+it is a trap whether or not anyone has fallen into it, not because anyone has.
 
 So: buy what you need for ALL THREE questions first - the outcome, the value, and the mechanism - and
 lock stage 1 only when your evidence is complete. Nothing stops you from writing a provisional answer in
