@@ -1946,3 +1946,18 @@ I had written on a public slide that "only 3 of 10 adapters return a severity th
 | `evo_conservation_*`, `evo_witness_score`, `physics_verdict_score` | **all 3** | all 3 |
 **The skills that produce a score are exactly the ones whose data covers the validation box.** So "7 of 10 adapters are silent" is mostly a **coverage** fact, not an instrumentation bug, and my slide caveat named the wrong cause.
 **WHY THIS MATTERS MORE THAN A BUG.** `ffff-val` exists so a skill can be developed and scored **without touching the test box** (D-061). A skill whose precomputed data covers only the test box's proteins **cannot be validated there at all** - so any number it has ever produced was produced on test-box proteins. That is not tuning in the sense the rule forbids, and no skill was fitted to held-out answers, but it does mean the separation the validation box was built to provide is **not actually in force for several skills**. Closing it means rebuilding their tables over the validation genes, which is real work and is now the top backlog item.
+
+## D-106 (2026-12-02, tick 43): the early-stopping runs did not stop - they FINISHED. Clean exits on 0.1% of the time limit, zero refusals. And the two empty runs have two different causes, which corrects my own exclusion.
+Opened the Transcripts tarballs - the only evidence that could settle this, flagged open for three ticks. Six web runs, three harnesses, extracted safely (tarfile `filter='data'`) to C: because D: is at 1.2 GB.
+| run | buys | runtime | model reqs | refusals | exit | time-limit hit | oom |
+|---|---|---|---|---|---|---|---|
+| deepseek-v41-flash | 10 | **10.6m** | 52 | 0 | 0 | False | 0 |
+| glm53-max | 8 | **10.1m** | 80 | 0 | 0 | False | 0 |
+| **neon-low** | **37** | **7.2m** | 102 | 0 | 0 | False | 0 |
+| sol62-low | 9 | **5.5m** | 47 | 0 | 0 | False | 0 |
+| **opus55-max** | **0** | 1.1m | 8 | **10** | 0 | False | 0 |
+| **sonnet55-low** | **0** | 0.8m | 5 | **0** | 0 | False | 0 |
+**THE TIME LIMIT WAS SIX HOURS. The longest run here used 10.6 minutes** - under 0.3% of it. Every run exited with status 0, no OOM kill, and `time_limit_hit: false`. So the four causes I originally listed - the model, the harness, tool errors, a safety filter - are **all wrong for the early stoppers.** They were not stopped by anything. **They finished, and handed in.** Retrieval had settled stages 1 and 2 (D-104), so there was nothing left they judged worth buying.
+**PURCHASE COUNT IS A CHOICE, NOT A RESOURCE CONSTRAINT**, and `neon-low` proves it: it bought **37** - four times GLM's 8 - in **less** wall-clock time (7.2m against 10.1m) and 102 model requests. Nothing about the budget, the clock or the harness forced any of these numbers.
+**AND A CORRECTION TO MY OWN EXCLUSION.** I excluded all five zero-purchase runs from every figure on the grounds, taken from the organizers' README, that "a run that a model's safety filter stopped may have little or nothing in either file." **That is true for one of the two I examined and unevidenced for the other.** `opus55-max` shows **10 refusal-discarded responses across 8 requests** - a safety stop, confirmed in its own files. `sonnet55-low` shows **zero refusals**, 5 requests, 0.8 minutes, clean exit. Two empty runs, two different stories, and I had assigned both the same cause from a general statement in a README rather than from their own records. The README said *may*; I read it as *did*.
+**WHAT IS STILL NOT SETTLED:** why `sonnet55-low` made five requests and stopped. Its own log would say, and I have not read it. Stated as open rather than filled with the nearest plausible cause, which is exactly the move that produced the error above.
