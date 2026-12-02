@@ -878,7 +878,7 @@
      "minimum": 1,
      "maximum": 3500,
      "multipleOf": 1,
-     "description": "Residue number of the amino acid that is changed, in the screen authors' numbering. A whole number: there is no residue 51.5."
+     "description": "Residue number of the amino acid that is changed, in the screen authors' numbering. A whole number: there is no residue 51.5. Omitted by a whole-protein request such as `base_rate`, which names no residue; required by every other kind, and `validate_request` refuses one that is missing."
     },
     "alt_aa": {
      "type": "string",
@@ -906,8 +906,7 @@
    },
    "required": [
     "evidence",
-    "gene",
-    "position"
+    "gene"
    ],
    "additionalProperties": false
   },

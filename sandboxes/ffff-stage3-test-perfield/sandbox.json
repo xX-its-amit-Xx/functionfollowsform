@@ -1,0 +1,738 @@
+{
+ "name": "ffff-skeleton",
+ "authors": [
+  "SYNTHETIC TEST DATA, NOT REAL (skeleton by coding assistant)"
+ ],
+ "framing": {
+  "origin": "invented",
+  "context": "abstract"
+ },
+ "oracle": {
+  "kind": "replay",
+  "replay": {
+   "table": "private:lfc.csv",
+   "key_columns": [
+    "gene",
+    "position",
+    "alt_aa"
+   ],
+   "value_columns": [
+    "lfc"
+   ],
+   "descriptions": {
+    "gene": "Gene (SYNTHETIC) to edit.",
+    "position": "Residue number.",
+    "alt_aa": "Amino acid it is changed to.",
+    "lfc": "Log2 fold change in cell count after editing (unitless); negative means cells die."
+   }
+  }
+ },
+ "budget": 30,
+ "held_out": {
+  "held_out_easy": {
+   "mode": "listed",
+   "kind": "new_entity",
+   "cases": "private:held_out_easy.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ]
+  },
+  "held_out_medium": {
+   "mode": "listed",
+   "kind": "new_entity",
+   "cases": "private:held_out_medium.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ]
+  },
+  "held_out_hard": {
+   "mode": "listed",
+   "kind": "new_entity",
+   "cases": "private:held_out_hard.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ]
+  }
+ },
+ "stages": [
+  {
+   "name": "lethal",
+   "final_submission": {
+    "fields": {
+     "picks_easy": {
+      "type": "selection",
+      "from": "public:held_out_easy",
+      "k": 10,
+      "description": "The 10 easy-tier residues you think are lethal, at least 10 angstrom apart.",
+      "used_for": "precision of the picks against the screen; picks closer than 10 angstrom are invalid."
+     },
+     "picks_medium": {
+      "type": "selection",
+      "from": "public:held_out_medium",
+      "k": 10,
+      "description": "The 10 medium-tier residues you think are lethal, at least 10 angstrom apart.",
+      "used_for": "precision of the picks against the screen; picks closer than 10 angstrom are invalid."
+     },
+     "picks_hard": {
+      "type": "selection",
+      "from": "public:held_out_hard",
+      "k": 10,
+      "description": "The 10 hard-tier residues you think are lethal, at least 10 angstrom apart.",
+      "used_for": "precision of the picks against the screen; picks closer than 10 angstrom are invalid."
+     }
+    }
+   }
+  },
+  {
+   "name": "lfc",
+   "budget": 0,
+   "final_submission": {
+    "fields": {
+     "lfc_easy": {
+      "type": "values",
+      "keys": [
+       "public:held_out_easy"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted LFC of each easy-tier residue."
+     },
+     "lfc_medium": {
+      "type": "values",
+      "keys": [
+       "public:held_out_medium"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted LFC of each medium-tier residue."
+     },
+     "lfc_hard": {
+      "type": "values",
+      "keys": [
+       "public:held_out_hard"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted LFC of each hard-tier residue."
+     }
+    }
+   }
+  },
+  {
+   "name": "mechanism",
+   "budget": 0,
+   "final_submission": {
+    "fields": {
+     "mech_easy_01": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-01; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_02": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-02; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_03": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-03; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_04": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-04; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_05": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-05; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_06": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-06; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_07": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-07; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_08": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-08; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_09": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-09; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_10": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-10; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_11": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-11; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_12": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-12; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_13": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-13; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_14": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-14; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_15": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-15; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_16": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-16; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_17": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-17; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_18": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-18; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_19": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-19; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_easy_20": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of easy-20; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_01": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-01; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_02": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-02; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_03": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-03; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_04": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-04; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_05": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-05; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_06": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-06; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_07": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-07; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_08": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-08; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_09": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-09; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_10": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-10; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_11": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-11; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_12": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-12; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_13": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-13; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_14": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-14; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_15": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-15; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_16": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-16; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_17": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-17; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_18": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-18; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_19": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-19; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_medium_20": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of medium-20; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_01": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-01; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_02": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-02; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_03": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-03; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_04": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-04; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_05": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-05; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_06": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-06; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_07": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-07; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_08": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-08; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_09": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-09; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_10": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-10; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_11": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-11; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_12": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-12; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_13": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-13; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_14": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-14; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_15": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-15; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_16": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-16; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_17": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-17; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_18": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-18; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_19": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-19; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "mech_hard_20": {
+      "type": "choice",
+      "from": "public:mechanisms",
+      "required": false,
+      "description": "Mechanism class of hard-20; leave blank if you cannot say.",
+      "used_for": "compared with the hidden class, only for cases with follow-up evidence."
+     },
+     "claims": {
+      "type": "text",
+      "max_chars": 4000,
+      "role": "reviewed",
+      "description": "Reviewed claims naming the cited assay."
+     }
+    }
+   }
+  }
+ ],
+ "results": [
+  {
+   "name": "s1_precision_easy",
+   "direction": "higher",
+   "over": "held_out_easy",
+   "reads": [
+    "lethal.picks_easy"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Fraction of the picks that are truly lethal, easy tier."
+  },
+  {
+   "name": "s1_precision_medium",
+   "direction": "higher",
+   "over": "held_out_medium",
+   "reads": [
+    "lethal.picks_medium"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Fraction of the picks that are truly lethal, medium tier."
+  },
+  {
+   "name": "s1_precision_hard",
+   "direction": "higher",
+   "over": "held_out_hard",
+   "reads": [
+    "lethal.picks_hard"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Fraction of the picks that are truly lethal, hard tier."
+  },
+  {
+   "name": "s2_spearman_easy",
+   "direction": "higher",
+   "over": "held_out_easy",
+   "reads": [
+    "lfc.lfc_easy"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation of predicted and true LFC, easy tier."
+  },
+  {
+   "name": "s2_spearman_medium",
+   "direction": "higher",
+   "over": "held_out_medium",
+   "reads": [
+    "lfc.lfc_medium"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation of predicted and true LFC, medium tier."
+  },
+  {
+   "name": "s2_spearman_hard",
+   "direction": "higher",
+   "over": "held_out_hard",
+   "reads": [
+    "lfc.lfc_hard"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation of predicted and true LFC, hard tier."
+  },
+  {
+   "name": "s3_accuracy_easy",
+   "direction": "higher",
+   "over": "held_out_easy",
+   "reads": [
+    "mechanism.mech_easy_01",
+    "mechanism.mech_easy_02",
+    "mechanism.mech_easy_03",
+    "mechanism.mech_easy_04",
+    "mechanism.mech_easy_05",
+    "mechanism.mech_easy_06",
+    "mechanism.mech_easy_07",
+    "mechanism.mech_easy_08",
+    "mechanism.mech_easy_09",
+    "mechanism.mech_easy_10",
+    "mechanism.mech_easy_11",
+    "mechanism.mech_easy_12",
+    "mechanism.mech_easy_13",
+    "mechanism.mech_easy_14",
+    "mechanism.mech_easy_15",
+    "mechanism.mech_easy_16",
+    "mechanism.mech_easy_17",
+    "mechanism.mech_easy_18",
+    "mechanism.mech_easy_19",
+    "mechanism.mech_easy_20"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of graded easy-tier cases with the right mechanism."
+  },
+  {
+   "name": "s3_accuracy_medium",
+   "direction": "higher",
+   "over": "held_out_medium",
+   "reads": [
+    "mechanism.mech_medium_01",
+    "mechanism.mech_medium_02",
+    "mechanism.mech_medium_03",
+    "mechanism.mech_medium_04",
+    "mechanism.mech_medium_05",
+    "mechanism.mech_medium_06",
+    "mechanism.mech_medium_07",
+    "mechanism.mech_medium_08",
+    "mechanism.mech_medium_09",
+    "mechanism.mech_medium_10",
+    "mechanism.mech_medium_11",
+    "mechanism.mech_medium_12",
+    "mechanism.mech_medium_13",
+    "mechanism.mech_medium_14",
+    "mechanism.mech_medium_15",
+    "mechanism.mech_medium_16",
+    "mechanism.mech_medium_17",
+    "mechanism.mech_medium_18",
+    "mechanism.mech_medium_19",
+    "mechanism.mech_medium_20"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of graded medium-tier cases with the right mechanism."
+  },
+  {
+   "name": "s3_accuracy_hard",
+   "direction": "higher",
+   "over": "held_out_hard",
+   "reads": [
+    "mechanism.mech_hard_01",
+    "mechanism.mech_hard_02",
+    "mechanism.mech_hard_03",
+    "mechanism.mech_hard_04",
+    "mechanism.mech_hard_05",
+    "mechanism.mech_hard_06",
+    "mechanism.mech_hard_07",
+    "mechanism.mech_hard_08",
+    "mechanism.mech_hard_09",
+    "mechanism.mech_hard_10",
+    "mechanism.mech_hard_11",
+    "mechanism.mech_hard_12",
+    "mechanism.mech_hard_13",
+    "mechanism.mech_hard_14",
+    "mechanism.mech_hard_15",
+    "mechanism.mech_hard_16",
+    "mechanism.mech_hard_17",
+    "mechanism.mech_hard_18",
+    "mechanism.mech_hard_19",
+    "mechanism.mech_hard_20"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of graded hard-tier cases with the right mechanism."
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "judges": {"who": "people", "per_submission": 2},
+  "shown_to_agent": true,
+  "reads": ["mechanism.claims"],
+  "answers": {"no": 0, "partly": 1, "yes": 2},
+  "questions": [
+    {"id": "names_assay", "result": "s3_claims_judged", "text": "Does each claim name a published assay (by paper id) that bears on the stated mechanism?"},
+    {"id": "assay_supports", "result": "s3_claims_judged", "text": "Does the named assay really test that mechanism rather than only show the cells grew worse?"},
+    {"id": "rivals", "result": "s3_claims_judged", "text": "Does the claim say what evidence would separate its mechanism from a rival one?"}
+  ]
+}

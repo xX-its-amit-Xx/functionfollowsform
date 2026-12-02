@@ -1,0 +1,30 @@
+[
+ {
+  "evidence": "be_screen",
+  "gene": "EEF2",
+  "position": 14,
+  "alt_aa": "N"
+ },
+ {
+  "evidence": "be_screen:HAP1",
+  "gene": "FBXO42",
+  "position": 284,
+  "alt_aa": "S"
+ },
+ {
+  "evidence": "be_guide",
+  "gene": "NF1",
+  "position": 1199,
+  "alt_aa": "I"
+ },
+ {
+  "evidence": "be_editor",
+  "gene": "EEF2",
+  "position": 14,
+  "alt_aa": "N"
+ },
+ {
+  "evidence": "base_rate",
+  "gene": "EEF2"
+ }
+]

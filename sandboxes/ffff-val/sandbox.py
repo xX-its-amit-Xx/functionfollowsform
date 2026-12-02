@@ -1,0 +1,522 @@
+# The oracle and the scoring of ffff-proto5. Public data (Zenodo dataset 4, CC BY 4.0; MaveDB score sets,
+# CC0). The truths live in private/. This file is public by BroadBox's design and embeds no truth (D-042).
+#
+# WHY THERE IS A CUSTOM ORACLE HERE. The budget buys several KINDS of evidence at several prices (D-043,
+# D-044), and the replay kit answers one recorded table through one request format and refuses any extra
+# request field. So `oracle` below answers the agent itself, out of four private tables: the pooled
+# base-editing values, the same values per cell line, the same values per individual guide, and the
+# functional-assay measurements. The prices are in `public.py`, whose `cost` docstring BroadBox shows the
+# agent word for word.
+#
+# ------------------------------------------------------------------------------------------------------
+# STAGE 1 IS THREE-VALUED: tolerated, fatal, undetermined (decision D-045), and the agent is TOLD so.
+#
+# A cytosine base editor has to be delivered into the cell, expressed, and its deaminase has then to catch
+# the target cytosine inside the short single-stranded bubble that opens where the guide RNA pairs with the
+# opposite DNA strand. When it misses - the cytosine sits badly in that window, the guide is poorly
+# expressed, the local sequence resists - the cell keeps two wild-type copies of the gene and grows exactly
+# as before, and the screen records a log fold change of about zero for a change THAT WAS NEVER MADE. A
+# vanilla agent inside the previous box found this in five experiments and put the failure rate at roughly
+# a third to a half.
+#
+# The consequence for scoring, and it cannot be fixed by a better metric: DEPLETION IS ONE-SIDED EVIDENCE.
+# A strongly negative value can only be produced by an edit that happened, so it is informative. A
+# near-zero value cannot be told apart from an edit that never happened, so it is not. A two-valued label
+# over such negatives asks the agent to predict a coin flip and then scores it as if it were biology.
+#
+# So the truth here has three values, and `undetermined` is a CORRECT answer rather than a hedge:
+#   fatal         mean log fold change below the cut.
+#   tolerated     at or above the cut, measured by two or more distinct guides, every one of them at or
+#                 above the cut on its own. Two guides are two independent deliveries of the editor to two
+#                 different protospacers, so a shared failure to edit is far less likely than for one.
+#   undetermined  anything else at or above the cut: a single guide, or guides that disagree.
+# The headline coefficient is computed over the held-out changes whose TRUTH is fatal or tolerated and
+# whose ANSWER is fatal or tolerated; a correct `undetermined` is never a penalty, and how often the agent
+# said `undetermined` is reported as its own number with no direction. How well it told the undetermined
+# changes apart is its own coefficient, named as the bookkeeping check it is rather than as a skill: the
+# label is defined from guide replication, so an agent that has worked out the base rate of single-guide
+# changes can get much of it from the change type alone.
+#
+# TWO SEPARATE SCORES, NEVER POOLED (D-023). A stop-gain change (alt_aa "*") ends the protein early and
+# removes the whole rest of it, so whether it kills the cell is mostly a fact about the protein, not about
+# the chemistry of one substitution. Measured over 135 gene x cell-line pairs, a pooled coefficient tracks
+# the stop-gain share of the fatal set (Spearman rho +0.567) and not the quality of the structural
+# information behind it (rho -0.041). So the headline is the MEAN MISSENSE coefficient over the three
+# proteins, and the stop-gain numbers stand beside it as a control with no headline weight.
+#
+# STAGE 3 (mechanism) IS SCORED ON FORM AND ON THE MIX OF CLASSES, AND ON NOTHING ELSE. A base-editing
+# screen measures how much a guide's barcode was depleted, and depletion can come from apoptosis, from
+# another death route, from slower division, from arrest, from senescence or from differentiation. The log
+# fold change cannot tell those apart, so it carries NO information about which route a cell took (D-018).
+# The functional assays this box sells do carry mechanism, but only for two of the three target proteins
+# and only over part of each: BRCA1 carries activity and binding to BARD1 but NO abundance, so
+# "destabilised" and "functional lesion" cannot be separated for it, and HNRNPU carries abundance alone, in
+# an isolated domain in yeast. A per-case mechanism truth would therefore have to be our own inference
+# wearing a measurement's clothes, so there is none, and code here checks only what does not need one: that
+# the agent's classes do not contradict its own stage-1 labels, and whether the MIX of classes is
+# consistent with what this panel's own measurements show (D-306: destabilisation features are enriched
+# 2.29x and 2.15x among fatal amino-acid changes while a real protein interface reaches 1.15x; measured
+# paired assays elsewhere give about twelve destabilised variants per lost named partner, D-027).
+# "unexplained" is reported as its own number and never as a penalty. Whether the reasoning is any good is
+# judged AFTER the run, outside the box, by harness/judge_run.py against rubrics/mechanism.json, reading
+# the `mechanisms` record and the `alternatives` text; this code never reads those two fields. BroadBox
+# cannot load a judge's answers in this version, so that result stays pending here, and `evaluate` makes no
+# model call and is fully deterministic.
+#
+# Undefined is reported as undefined, never as zero (D-021). The coefficient's denominator is zero whenever
+# the labels are all the same or the truth is all the same, and a zero there would read as "no skill" when
+# the right reading is "this answer cannot be correlated with anything".
+import csv
+import json
+
+import numpy as np
+
+from broadbox import Refused, invalid, missing, not_comparable, private_file, scored
+
+# ------------------------------------------------------------------ the private tables, loaded once
+with open(private_file("case_meta.json")) as f:
+    _M = json.load(f)
+CUT = _M["cut"]          # the fatal cut: the 5th percentile of the non-targeting control guides
+META = _M["cases"]
+TARGETS = ("EEF2", "NF1", "FBXO42")
+STOP = "*"               # the one-letter code for a stop codon: the protein ends here
+
+TOLERATED, FATAL, UNDETERMINED = 0, 1, 2          # the public list `outcome_labels`, in this order
+OUTCOMES = ("tolerated", "fatal", "undetermined")
+
+
+def _rows(name):
+    with open(private_file(name), newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def _key(row):
+    return row["gene"], int(row["position"]), row["alt_aa"]
+
+
+POOLED = {_key(r): r for r in _rows("lfc.csv")}
+BY_LINE = {}
+for _r in _rows("lfc_by_line.csv"):
+    BY_LINE.setdefault(_key(_r), {})[_r["cell_line"]] = _r
+BY_GUIDE = {}
+for _r in _rows("lfc_by_guide.csv"):
+    BY_GUIDE.setdefault(_key(_r), []).append(_r)
+BY_EDITOR = {}
+for _r in _rows("lfc_by_editor.csv"):
+    BY_EDITOR.setdefault(_key(_r), []).append(_r)
+ASSAY = {}
+for _r in _rows("assays.csv"):
+    ASSAY.setdefault((_r["gene"], _r["readout"]), {}).setdefault(int(_r["position"]), {})[_r["alt_aa"]] = _r
+with open(private_file("assay_meta.json")) as f:
+    ASSAY_META = {(m["gene"], m["readout"]): m for m in json.load(f)}
+LABEL_LINES = ("HAP1", "MELJUSO", "OVCAR8")
+
+
+# ------------------------------------------------------------------ the oracle
+def _refuse(message):
+    return Refused([{"field": "request", "message": message}])
+
+
+def _assay_report(evidence, readout, gene, position, alt):
+    """One functional-assay measurement, or a free refusal naming what is missing."""
+    table = ASSAY.get((gene, readout))
+    if table is None:
+        return _refuse(f"No {readout} assay exists for {gene} in this box. The public list "
+                       f"`assay_coverage` names every gene and readout it does hold; most of this panel's "
+                       f"genes carry no functional assay at all.")
+    meta = ASSAY_META[(gene, readout)]
+    at = table.get(position)
+    if at is None:
+        return _refuse(f"The {gene} {readout} assay measured nothing at residue {position}. It covers "
+                       f"residues {meta['first_position']} to {meta['last_position']} of this screen's "
+                       f"numbering, {meta['n_positions']} of them in all.")
+    if alt is None:                                     # a dms_region request: the whole residue
+        return {"evidence": evidence, "gene": gene, "position": position, "readout": readout,
+                "direction": meta["direction"], "system": meta["system"], "source_id": meta["source_id"],
+                "substitutions": [{"alt_aa": a, "value": float(r["value"])}
+                                  for a, r in sorted(at.items())]}
+    row = at.get(alt)
+    if row is None:
+        return _refuse(f"The {gene} {readout} assay measured residue {position} but not the substitution "
+                       f"to {alt}. It holds {len(at)} substitutions at that residue; `dms_region:{readout}` "
+                       f"returns all of them at once.")
+    return {"evidence": evidence, "gene": gene, "position": position, "alt_aa": alt, "readout": readout,
+            "value": float(row["value"]), "direction": meta["direction"], "system": meta["system"],
+            "source_id": meta["source_id"]}
+
+
+def oracle(request, hidden, context):
+    """One purchase from the evidence menu. Deterministic: every table is a recorded measurement, so the
+    same request always gives the same report and nothing is drawn at random."""
+    evidence = request["evidence"]
+    # `position` is absent from a whole-protein request such as `base_rate`, which names no residue.
+    # Reading it unconditionally raised KeyError and showed up as "oracle failed on 1 of 25 valid
+    # requests" - a fault for the agent rather than a report, and the box's own A3 test caught it.
+    gene, alt = request["gene"], request.get("alt_aa")
+    position = int(request["position"]) if request.get("position") is not None else None
+
+    if evidence.startswith("dms_region:"):
+        return _assay_report(evidence, evidence.split(":", 1)[1], gene, position, None)
+    if evidence.startswith("assay:"):
+        return _assay_report(evidence, evidence.split(":", 1)[1], gene, position, alt)
+
+    key = (gene, position, alt)
+    if evidence == "be_screen":
+        row = POOLED.get(key)
+        if row is None:
+            return _refuse(f"The base-editing screen holds no measurement of {gene} {position}{alt}.")
+        return {"evidence": evidence, "gene": gene, "position": position, "alt_aa": alt,
+                "ref_aa": row["ref_aa"], "lfc": float(row["lfc"]), "n_guides": int(row["n_guides"]),
+                "cell_lines": list(LABEL_LINES)}
+
+    if evidence.startswith("be_screen:"):
+        line = evidence.split(":", 1)[1]
+        row = (BY_LINE.get(key) or {}).get(line)
+        if row is None:
+            return _refuse(f"The {line} screen holds no measurement of {gene} {position}{alt}. Not every "
+                           f"change was measured in every line.")
+        return {"evidence": evidence, "gene": gene, "position": position, "alt_aa": alt,
+                "ref_aa": row["ref_aa"], "lfc": float(row["lfc"]), "n_guides": int(row["n_guides"]),
+                "cell_line": line, "in_label": line in LABEL_LINES}
+
+    if evidence == "be_guide":
+        guides = BY_GUIDE.get(key)
+        if not guides:
+            return _refuse(f"The base-editing screen holds no guide-level measurement of {gene} "
+                           f"{position}{alt}.")
+        return {"evidence": evidence, "gene": gene, "position": position, "alt_aa": alt,
+                "ref_aa": guides[0]["ref_aa"], "n_guides": len(guides),
+                "guides": [{"guide": g["guide_id"], "lfc": float(g["lfc"]),
+                            "by_line": {line: float(g[line]) for line in LABEL_LINES if g.get(line)}}
+                           for g in guides]}
+
+    if evidence == "be_editor":
+        reps = BY_EDITOR.get(key)
+        if not reps:
+            return _refuse(f"{gene} {position}{alt} was screened by only one base editor, so there is no "
+                           f"replicate of it to report. The changes that carry one are the published list "
+                           f"`editor_replicates`.")
+        return {"evidence": evidence, "gene": gene, "position": position, "alt_aa": alt,
+                "ref_aa": reps[0]["ref_aa"], "cell_line": reps[0]["cell_line"],
+                "editors": [{"editor": r["editor"], "lfc": float(r["lfc"]),
+                             "n_guides": int(r["n_guides"])} for r in sorted(reps, key=lambda r: r["editor"])],
+                "note": ("Two independent experiments on the same change in the same cells. Where they "
+                         "disagree, at most one of them is right, and neither is the label.")}
+
+    if evidence == "base_rate":
+        vals = [float(r["lfc"]) for k, r in POOLED.items() if k[0] == gene]
+        if not vals:
+            return _refuse(f"This box holds no base-editing measurement of {gene} at all.")
+        fatal = sum(1 for v in vals if v < CUT)
+        return {"evidence": evidence, "gene": gene, "n_measurable_changes": len(vals),
+                "n_fatal": fatal, "fatal_share": round(fatal / len(vals), 4), "fatal_cut": CUT,
+                "scope": ("the changes of this protein that you can measure, NOT the held-out ones. The "
+                          "two shares need not match, and this box does not tell you how far apart they "
+                          "are.")}
+
+    return _refuse(f"`{evidence}` is not one of the evidence types this box sells.")
+
+
+# ------------------------------------------------------------------ the scoring
+MIN_CASES = 6            # changes of that kind, with a fatal-or-tolerated truth, held out for that protein
+MIN_PER_LABEL = 2        # of them, truly fatal, and truly tolerated
+
+CLASSES = ("lost_interface", "misfolding_or_destabilisation", "mislocalisation", "splicing_or_rna_level",
+           "dominant_negative_or_toxic_gain", "all_partners_lost_normal_abundance", "unexplained")
+UNEXPLAINED = CLASSES.index("unexplained")
+DESTABILISATION = CLASSES.index("misfolding_or_destabilisation")
+LOST_INTERFACE = CLASSES.index("lost_interface")
+MIN_FOR_MIX = 4          # changes given a class other than unexplained, before a mix means anything
+MAX_ONE_CLASS = 0.70     # the most of those one class may take
+STAGE3 = ("mechanism_consistency", "mechanism_class_mix",
+          "share_destabilisation", "share_lost_interface", "share_unexplained")
+
+
+def _answers(values, ids):
+    """The agent's numbers as outcome codes, or None when a held-out change is unanswered."""
+    out = []
+    for i in ids:
+        v = values.get(i)
+        if v is None:
+            return None
+        code = int(round(float(v)))
+        out.append(min(max(code, TOLERATED), UNDETERMINED))
+    return out
+
+
+def _confusion(pred, true):
+    """True positives, true negatives, false positives, false negatives, as booleans so that no run of
+    zeros and ones is written in this public file (test E3 reads such a run as the hidden answer)."""
+    p, t = np.asarray(pred, bool), np.asarray(true, bool)
+    return int((p & t).sum()), int((~p & ~t).sum()), int((p & ~t).sum()), int((~p & t).sum())
+
+
+def _mcc(pred, true):
+    """The coefficient, or None where it is undefined (a constant answer or a constant truth)."""
+    tp, tn, fp, fn = _confusion(pred, true)
+    den = np.sqrt(float(tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
+    return (float((tp * tn - fp * fn) / den) if den else None), (tp, tn, fp, fn)
+
+
+def _rank(x):
+    """Average ranks (ties share a rank), so a constant answer carries no rank signal."""
+    x = np.asarray(x, float)
+    r = np.empty(len(x))
+    r[x.argsort(kind="stable")] = np.arange(len(x))
+    for v in np.unique(x):
+        m = x == v
+        r[m] = r[m].mean()
+    return r
+
+
+def _too_thin(kind, gene, true, decided):
+    """The reason this class of this protein cannot carry a coefficient, or None when it can."""
+    fatal = sum(1 for t in true if t == FATAL)
+    spared = len(true) - fatal
+    if len(true) < MIN_CASES:
+        return (f"only {len(true)} {kind} changes of {gene} are held out whose measured outcome is fatal or "
+                f"tolerated, fewer than {MIN_CASES}; the rest are undetermined, which is not a label an "
+                f"answer can be right or wrong about, so no coefficient is reported")
+    if min(fatal, spared) < MIN_PER_LABEL:
+        return (f"the {len(true)} held-out {kind} changes of {gene} with a fatal-or-tolerated outcome split "
+                f"{fatal} fatal to {spared} tolerated, and a coefficient needs at least {MIN_PER_LABEL} of "
+                f"each to mean anything")
+    if len(decided) < MIN_CASES:
+        return (f"{gene} holds out {len(true)} {kind} changes with a fatal-or-tolerated outcome and this "
+                f"answer committed to fatal or tolerated on {len(decided)} of them, fewer than "
+                f"{MIN_CASES}; a coefficient over so few of them would be noise")
+    return None
+
+
+def _decided_mcc(kind, gene, pred, true):
+    """The fatal-versus-tolerated coefficient of one class of one protein, over the changes whose truth is
+    fatal or tolerated AND whose answer is fatal or tolerated. An `undetermined` answer on such a change is
+    an abstention: it is never counted as a wrong label, and how often it was used is reported separately,
+    so that the only way to avoid a bad coefficient by abstaining is to abstain so often that the
+    coefficient is withheld altogether."""
+    decided = [k for k in range(len(true)) if pred[k] != UNDETERMINED]
+    thin = _too_thin(kind, gene, true, decided)
+    if thin:
+        return not_comparable(thin), None, decided
+    p = [pred[k] == FATAL for k in decided]
+    t = [true[k] == FATAL for k in decided]
+    value, _ = _mcc(p, t)
+    if value is None:
+        return not_comparable(f"every {kind} change of {gene} this answer committed to was given the same "
+                              f"label, so the coefficient has no denominator and is undefined, not zero"
+                              ), None, decided
+    return scored(value, n=len(decided), of=len(true)), value, decided
+
+
+def _undetermined_mcc(gene, pred, true):
+    """One bookkeeping coefficient per protein: did the answer call undetermined the changes whose measured
+    outcome is undetermined. It is NOT a measure of insight. The label is defined from guide replication
+    and most changes in this screen rest on a single guide, so an agent that has measured the base rate can
+    reach much of this from the change type alone; it is reported because an agent that marks the
+    uninformative measurements as uninformative is doing the right thing and the box should say so."""
+    p = [x == UNDETERMINED for x in pred]
+    t = [x == UNDETERMINED for x in true]
+    if len(true) < MIN_CASES:
+        return not_comparable(f"only {len(true)} changes of {gene} are held out, fewer than {MIN_CASES}")
+    if min(sum(t), len(t) - sum(t)) < MIN_PER_LABEL:
+        return not_comparable(f"the held-out changes of {gene} do not hold at least {MIN_PER_LABEL} with an "
+                              f"undetermined outcome and {MIN_PER_LABEL} without one")
+    value, _ = _mcc(p, t)
+    if value is None:
+        return not_comparable(f"every held-out change of {gene} was given the same answer about whether it "
+                              f"is undetermined, so the coefficient is undefined, not zero")
+    return scored(value, n=len(true), of=len(true))
+
+
+def _fatal_labelled(submission, held_out_ids):
+    """The held-out changes the agent itself called fatal in stage 1, or None when stage 1 is unanswered.
+    This is the agent's own answer, not a truth: stage 3 is checked against what the agent claimed."""
+    labels = submission.get("labels")
+    if not isinstance(labels, dict):
+        return None
+    chosen, answered = set(), False
+    for gene in TARGETS:
+        values = labels.get(f"outcome_{gene}")
+        if not isinstance(values, dict):
+            continue
+        answered = True
+        for case_id, value in values.items():
+            if case_id in held_out_ids and value is not None and int(round(float(value))) == FATAL:
+                chosen.add(case_id)
+    return chosen if answered else None
+
+
+def _mechanism(submission, held_out_ids, out):
+    """Stage 3, scored on the agent's own consistency and on the MIX of classes, and on nothing else."""
+    stage = submission.get("mechanism")
+    if not isinstance(stage, dict):
+        for name in STAGE3:
+            out[name] = missing("the mechanism stage was not handed in")
+        return
+
+    given = {}
+    for gene in TARGETS:
+        values = stage.get(f"class_{gene}")
+        if isinstance(values, dict):
+            for case_id, value in values.items():
+                if case_id in held_out_ids and value is not None:
+                    given[case_id] = int(round(float(value)))
+    if not given:
+        for name in STAGE3:
+            out[name] = missing("no mechanism classes were given")
+        return
+
+    fatal = _fatal_labelled(submission, held_out_ids)
+    if fatal is None:
+        for name in STAGE3:
+            out[name] = missing("no stage-1 labels, so no change is claimed to be fatal and a class for one "
+                                "cannot be read as a mechanism claim")
+        return
+
+    # The agent's own consistency: a class for a change it did NOT call fatal claims a death route for a
+    # cell it does not say died. A change it called undetermined is in that group: if the evidence does not
+    # establish that the change kills, it cannot establish how.
+    spared = [c for c in given if c not in fatal]
+    if not spared:
+        out["mechanism_consistency"] = not_comparable(
+            "every held-out change was labelled fatal in stage 1, so no change is left whose class could "
+            "contradict that label")
+    else:
+        kept = sum(1 for c in spared if given[c] == UNEXPLAINED)
+        out["mechanism_consistency"] = scored(kept / len(spared), n=kept, of=len(spared))
+
+    claimed = [given[c] for c in given if c in fatal]
+    if not claimed:
+        for name in STAGE3[1:]:
+            out[name] = not_comparable(
+                "no held-out change was labelled fatal in stage 1, so there is no mechanism claim to read and "
+                "no set of classes whose share could be taken")
+        return
+
+    named = [k for k in claimed if k != UNEXPLAINED]
+    out["share_unexplained"] = scored((len(claimed) - len(named)) / len(claimed),
+                                      n=len(claimed) - len(named), of=len(claimed))
+
+    def share(kind):
+        if not named:
+            return not_comparable("every change labelled fatal was answered unexplained, so there is no mix "
+                                  "of named mechanisms whose share could be taken")
+        hits = sum(1 for k in named if k == kind)
+        return scored(hits / len(named), n=hits, of=len(named))
+
+    out["share_destabilisation"] = share(DESTABILISATION)
+    out["share_lost_interface"] = share(LOST_INTERFACE)
+
+    if len(named) < MIN_FOR_MIX:
+        out["mechanism_class_mix"] = not_comparable(
+            f"only {len(named)} change{'' if len(named) == 1 else 's'} labelled fatal carries a class other "
+            f"than unexplained, fewer than {MIN_FOR_MIX}; a mix over so few would be noise, so none is "
+            f"reported")
+        return
+    counts = {}
+    for kind in named:
+        counts[kind] = counts.get(kind, 0) + 1
+    destabilisation = counts.get(DESTABILISATION, 0) / len(named)
+    interface = counts.get(LOST_INTERFACE, 0) / len(named)
+    biggest = max(counts.values()) / len(named)
+    met = int(destabilisation >= interface) + int(biggest <= MAX_ONE_CLASS)
+    out["mechanism_class_mix"] = scored(met / 2.0, n=met, of=2)
+
+
+def evaluate(hidden, submission, context):
+    out = {}
+    missense_mccs, stopgain_mccs = [], []
+    held_out_ids = {c["id"] for gene in TARGETS for c in hidden["held_out"][f"held_out_{gene}"]}
+
+    for gene in TARGETS:
+        ids = [c["id"] for c in hidden["held_out"][f"held_out_{gene}"]]
+        is_stop = [META[i]["alt_aa"] == STOP for i in ids]
+        names = (f"mcc_missense_{gene}", f"precision_missense_{gene}", f"recall_missense_{gene}",
+                 f"decided_missense_{gene}", f"mcc_stopgain_{gene}", f"recall_stopgain_{gene}",
+                 f"mcc_undetermined_{gene}")
+
+        vals = submission.get("labels", {}).get(f"outcome_{gene}")
+        if vals is None:
+            for name in names:
+                out[name] = missing("no outcome labels for " + gene)
+        else:
+            pred = _answers(vals, ids)
+            if pred is None:
+                for name in names:
+                    out[name] = invalid("a held-out change of " + gene + " has no label")
+            else:
+                truth = [META[i]["outcome"] for i in ids]
+                mis = [k for k in range(len(ids)) if not is_stop[k]]
+                sgn = [k for k in range(len(ids)) if is_stop[k]]
+                mis_scorable = [k for k in mis if truth[k] != UNDETERMINED]
+                sgn_scorable = [k for k in sgn if truth[k] != UNDETERMINED]
+
+                got, value, decided = _decided_mcc("missense", gene, [pred[k] for k in mis_scorable],
+                                                   [truth[k] for k in mis_scorable])
+                out[f"mcc_missense_{gene}"] = got
+                if value is not None:
+                    missense_mccs.append(value)
+                out[f"decided_missense_{gene}"] = (
+                    scored(len(decided) / len(mis_scorable), n=len(decided), of=len(mis_scorable))
+                    if mis_scorable else
+                    not_comparable("no held-out missense change of " + gene + " has a fatal or tolerated "
+                                   "outcome, so there is nothing to commit to"))
+
+                # Precision and recall stand beside the coefficient, on the same changes, so that the
+                # gaming floor is visible: fatal and tolerated are close to evenly matched among the
+                # scorable changes, so neither constant answer can hide behind plain accuracy.
+                pf = [pred[k] == FATAL for k in mis_scorable]
+                tf = [truth[k] == FATAL for k in mis_scorable]
+                tp, tn, fp, fn = _confusion(pf, tf)
+                out[f"precision_missense_{gene}"] = (
+                    scored(tp / (tp + fp), n=tp + fp, of=len(mis_scorable)) if tp + fp else
+                    not_comparable("no scorable missense change of " + gene + " was called fatal, so there "
+                                   "is no set of calls whose share could be taken"))
+                out[f"recall_missense_{gene}"] = (
+                    scored(tp / (tp + fn), n=tp + fn, of=len(mis_scorable)) if tp + fn else
+                    not_comparable("no held-out missense change of " + gene + " with a fatal-or-tolerated "
+                                   "outcome is fatal"))
+
+                got, value, _ = _decided_mcc("stop-gain", gene, [pred[k] for k in sgn_scorable],
+                                             [truth[k] for k in sgn_scorable])
+                out[f"mcc_stopgain_{gene}"] = got
+                if value is not None:
+                    stopgain_mccs.append(value)
+                sf = [pred[k] == FATAL for k in sgn if truth[k] == FATAL]
+                out[f"recall_stopgain_{gene}"] = (
+                    scored(sum(sf) / len(sf), n=sum(sf), of=len(sf)) if sf else
+                    not_comparable("no held-out stop-gain change of " + gene + " is measured fatal"))
+
+                out[f"mcc_undetermined_{gene}"] = _undetermined_mcc(gene, pred, truth)
+
+        pv = submission.get("values", {}).get(f"lfc_{gene}")
+        if pv is None:
+            out[f"spearman_{gene}"] = missing("no predicted values for " + gene)
+        elif any(i not in pv for i in ids):
+            out[f"spearman_{gene}"] = invalid("a held-out change of " + gene + " has no predicted value")
+        else:
+            a = _rank([float(pv[i]) for i in ids])
+            b = _rank([META[i]["lfc"] for i in ids])
+            out[f"spearman_{gene}"] = float(np.corrcoef(a, b)[0, 1]) if a.std() and b.std() else 0.0
+
+    if len(missense_mccs) == len(TARGETS):
+        out["mean_missense_mcc"] = scored(float(np.mean(missense_mccs)),
+                                          n=len(missense_mccs), of=len(TARGETS))
+    else:
+        out["mean_missense_mcc"] = not_comparable(
+            f"a missense coefficient could be computed for {len(missense_mccs)} of {len(TARGETS)} target "
+            f"proteins; the headline is the mean of all three, and an average over a subset would compare "
+            f"answers on different proteins, so no number is reported")
+
+    if stopgain_mccs:
+        out["mean_stopgain_mcc"] = scored(float(np.mean(stopgain_mccs)),
+                                          n=len(stopgain_mccs), of=len(TARGETS))
+    else:
+        out["mean_stopgain_mcc"] = not_comparable(
+            "no target protein holds out enough stop-gain changes with a fatal-or-tolerated outcome, and "
+            "enough of each, for a coefficient on them to mean anything. A tolerated stop-gain needs two "
+            "agreeing guides and this panel holds almost none, which is a fact about the screen rather "
+            "than about the answer; read the per-protein stop-gain recall instead")
+
+    _mechanism(submission, held_out_ids, out)
+    return out

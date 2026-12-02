@@ -139,6 +139,11 @@ def validate_request(request, public, history=()):
                          f"`{evidence}` is a measurement of ONE amino-acid change, so it needs `alt_aa`, the "
                          f"one-letter amino acid the residue is changed to."})
 
+    if evidence not in WHOLE_PROTEIN and position is None:
+        problems.append({"field": "request.position", "message":
+                         f"`{evidence}` is a measurement at one residue, so it needs `position`. Only a "
+                         f"whole-protein summary such as `base_rate` may leave it out."})
+
     if evidence in BASE_EDITING and alt is not None:
         if f"{gene}:{position}:{alt}" not in set(public.get("measured_conditions") or ()):
             problems.append({"field": "request", "message":

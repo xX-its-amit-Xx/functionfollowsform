@@ -1,0 +1,122 @@
+{
+ "lethal": {
+  "picks_easy": [
+   "easy-10",
+   "easy-17",
+   "easy-01",
+   "easy-05",
+   "easy-13",
+   "easy-14",
+   "easy-18",
+   "easy-04",
+   "easy-15",
+   "easy-20"
+  ],
+  "picks_medium": [
+   "medium-02",
+   "medium-05",
+   "medium-19",
+   "medium-07",
+   "medium-14",
+   "medium-09",
+   "medium-08",
+   "medium-10",
+   "medium-04",
+   "medium-11"
+  ],
+  "picks_hard": [
+   "hard-04",
+   "hard-18",
+   "hard-11",
+   "hard-06",
+   "hard-16",
+   "hard-15",
+   "hard-08",
+   "hard-20",
+   "hard-14",
+   "hard-02"
+  ]
+ },
+ "lfc": {
+  "lfc_easy": {
+   "easy-01": 0.0,
+   "easy-02": 0.0,
+   "easy-03": 0.0,
+   "easy-04": 0.0,
+   "easy-05": 0.0,
+   "easy-06": 0.0,
+   "easy-07": 0.0,
+   "easy-08": 0.0,
+   "easy-09": 0.0,
+   "easy-10": 0.0,
+   "easy-11": 0.0,
+   "easy-12": 0.0,
+   "easy-13": 0.0,
+   "easy-14": 0.0,
+   "easy-15": 0.0,
+   "easy-16": 0.0,
+   "easy-17": 0.0,
+   "easy-18": 0.0,
+   "easy-19": 0.0,
+   "easy-20": 0.0
+  },
+  "lfc_medium": {
+   "medium-01": 0.0,
+   "medium-02": 0.0,
+   "medium-03": 0.0,
+   "medium-04": 0.0,
+   "medium-05": 0.0,
+   "medium-06": 0.0,
+   "medium-07": 0.0,
+   "medium-08": 0.0,
+   "medium-09": 0.0,
+   "medium-10": 0.0,
+   "medium-11": 0.0,
+   "medium-12": 0.0,
+   "medium-13": 0.0,
+   "medium-14": 0.0,
+   "medium-15": 0.0,
+   "medium-16": 0.0,
+   "medium-17": 0.0,
+   "medium-18": 0.0,
+   "medium-19": 0.0,
+   "medium-20": 0.0
+  },
+  "lfc_hard": {
+   "hard-01": 0.0,
+   "hard-02": 0.0,
+   "hard-03": 0.0,
+   "hard-04": 0.0,
+   "hard-05": 0.0,
+   "hard-06": 0.0,
+   "hard-07": 0.0,
+   "hard-08": 0.0,
+   "hard-09": 0.0,
+   "hard-10": 0.0,
+   "hard-11": 0.0,
+   "hard-12": 0.0,
+   "hard-13": 0.0,
+   "hard-14": 0.0,
+   "hard-15": 0.0,
+   "hard-16": 0.0,
+   "hard-17": 0.0,
+   "hard-18": 0.0,
+   "hard-19": 0.0,
+   "hard-20": 0.0
+  }
+ },
+ "mechanism": {
+  "mechanisms": [
+   {
+    "case": "easy-01",
+    "mechanism": "unexplained",
+    "tier": "none",
+    "paper": "none"
+   }
+  ],
+  "claims": "SYNTHETIC placeholder claims.",
+  "key_class": "unexplained",
+  "key_paper": "none",
+  "key_tier": "none"
+ }
+}

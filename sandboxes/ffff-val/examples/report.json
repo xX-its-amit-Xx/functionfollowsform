@@ -1,0 +1,14 @@
+{
+ "evidence": "be_screen",
+ "gene": "EEF2",
+ "position": 14,
+ "alt_aa": "N",
+ "ref_aa": "D",
+ "lfc": -0.3166,
+ "n_guides": 1,
+ "cell_lines": [
+  "HAP1",
+  "MELJUSO",
+  "OVCAR8"
+ ]
+}

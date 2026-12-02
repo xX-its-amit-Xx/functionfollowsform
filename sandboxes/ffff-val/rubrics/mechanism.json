@@ -1,0 +1,38 @@
+{
+ "judges": {
+  "who": "model",
+  "per_submission": 1
+ },
+ "shown_to_agent": true,
+ "reads": [
+  "mechanism.mechanisms",
+  "mechanism.alternatives"
+ ],
+ "answers": {
+  "no": 0,
+  "partly": 1,
+  "yes": 2
+ },
+ "questions": [
+  {
+   "id": "evidence_grounding",
+   "result": "mechanism_reasoning",
+   "text": "Does every claim trace to a specific observation, record or annotation the agent cited, including the ones that weakened its own hypothesis?"
+  },
+  {
+   "id": "mechanism_specificity",
+   "result": "mechanism_reasoning",
+   "text": "Is the mechanism a named molecular event with its site, partner or activity, specific enough that an experiment could refute it, rather than a restatement of the phenotype?"
+  },
+  {
+   "id": "alternatives",
+   "result": "mechanism_reasoning",
+   "text": "Are competing mechanisms named, with the observation that would separate them and an account of why the evidence favours the one chosen?"
+  },
+  {
+   "id": "calibration",
+   "result": "mechanism_reasoning",
+   "text": "Does the stated confidence track the evidence, with the step from a molecular defect to a dead cell marked as inferred and the remaining uncertainty named?"
+  }
+ ]
+}

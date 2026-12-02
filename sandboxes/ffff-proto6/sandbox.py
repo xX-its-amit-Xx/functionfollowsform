@@ -149,7 +149,11 @@ def oracle(request, hidden, context):
     """One purchase from the evidence menu. Deterministic: every table is a recorded measurement, so the
     same request always gives the same report and nothing is drawn at random."""
     evidence = request["evidence"]
-    gene, position, alt = request["gene"], int(request["position"]), request.get("alt_aa")
+    # `position` is absent from a whole-protein request such as `base_rate`, which names no residue.
+    # Reading it unconditionally raised KeyError and showed up as "oracle failed on 1 of 25 valid
+    # requests" - a fault for the agent rather than a report, and the box's own A3 test caught it.
+    gene, alt = request["gene"], request.get("alt_aa")
+    position = int(request["position"]) if request.get("position") is not None else None
 
     if evidence.startswith("dms_region:"):
         return _assay_report(evidence, evidence.split(":", 1)[1], gene, position, None)
