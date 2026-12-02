@@ -1,0 +1,3350 @@
+{
+ "ARNT_S12L": {
+  "sift": 0,
+  "polyphen": 0.994,
+  "amino_acids": "S/L",
+  "protein_start": 12
+ },
+ "ARNT_P28F": {
+  "sift": 0,
+  "polyphen": 0.053,
+  "amino_acids": "P/F",
+  "protein_start": 28
+ },
+ "ARNT_H94Y": {
+  "sift": 0,
+  "polyphen": 0.469,
+  "amino_acids": "H/Y",
+  "protein_start": 94
+ },
+ "ARNT_V136I": {
+  "sift": 0,
+  "polyphen": 0.997,
+  "amino_acids": "V/I",
+  "protein_start": 136
+ },
+ "ARNT_H138Y": {
+  "sift": 0.01,
+  "polyphen": 0.998,
+  "amino_acids": "H/Y",
+  "protein_start": 138
+ },
+ "ARNT_S180L": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "S/L",
+  "protein_start": 180
+ },
+ "ARNT_S252F": {
+  "sift": 0,
+  "polyphen": 0.993,
+  "amino_acids": "S/F",
+  "protein_start": 252
+ },
+ "ARNT_L293F": {
+  "sift": 0,
+  "polyphen": 0.024,
+  "amino_acids": "L/F",
+  "protein_start": 293
+ },
+ "ARNT_E328K": {
+  "sift": 0,
+  "polyphen": 0.151,
+  "amino_acids": "E/K",
+  "protein_start": 328
+ },
+ "ARNT_S355N": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "S/N",
+  "protein_start": 355
+ },
+ "ARNT_G371N": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "G/N",
+  "protein_start": 371
+ },
+ "ARNT_E455K": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "E/K",
+  "protein_start": 455
+ },
+ "ARNT_S476F": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "S/F",
+  "protein_start": 476
+ },
+ "ARNT_G497K": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "G/K",
+  "protein_start": 497
+ },
+ "ARNT_P541L": {
+  "sift": 0.02,
+  "polyphen": null,
+  "amino_acids": "P/L",
+  "protein_start": 541
+ },
+ "ARNT_G547N": {
+  "sift": 0.27,
+  "polyphen": null,
+  "amino_acids": "G/N",
+  "protein_start": 547
+ },
+ "ARNT_H562Y": {
+  "sift": 0.01,
+  "polyphen": null,
+  "amino_acids": "H/Y",
+  "protein_start": 562
+ },
+ "ARNT_V612I": {
+  "sift": 1,
+  "polyphen": null,
+  "amino_acids": "V/I",
+  "protein_start": 612
+ },
+ "ARNT_G646S": {
+  "sift": 0.74,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 646
+ },
+ "ARNT_T662I": {
+  "sift": 0.04,
+  "polyphen": null,
+  "amino_acids": "T/I",
+  "protein_start": 662
+ },
+ "ARNT_G690N": {
+  "sift": 0.08,
+  "polyphen": null,
+  "amino_acids": "G/N",
+  "protein_start": 690
+ },
+ "ARNT_R718W": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "R/W",
+  "protein_start": 718
+ },
+ "ARNT_G754S": {
+  "sift": 1,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 754
+ },
+ "BAK1_R169W": {
+  "sift": 0.06,
+  "polyphen": 0.818,
+  "amino_acids": "R/W",
+  "protein_start": 169
+ },
+ "BAK1_G186N": {
+  "sift": 0.51,
+  "polyphen": 0.001,
+  "amino_acids": "G/N",
+  "protein_start": 186
+ },
+ "BAK1_R207K": {
+  "sift": 0.05,
+  "polyphen": 0.903,
+  "amino_acids": "R/K",
+  "protein_start": 207
+ },
+ "BAX_R94Q": {
+  "sift": 0.19,
+  "polyphen": null,
+  "amino_acids": "R/Q",
+  "protein_start": 94
+ },
+ "BAX_S101F": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "S/F",
+  "protein_start": 101
+ },
+ "BAX_T140I": {
+  "sift": 0.01,
+  "polyphen": null,
+  "amino_acids": "T/I",
+  "protein_start": 140
+ },
+ "BAX_L144F": {
+  "sift": 0.03,
+  "polyphen": null,
+  "amino_acids": "L/F",
+  "protein_start": 144
+ },
+ "BAX_G150S": {
+  "sift": 0.3,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 150
+ },
+ "BAX_L161F": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "L/F",
+  "protein_start": 161
+ },
+ "BAX_G192S": {
+  "sift": 0.01,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 192
+ },
+ "BCL2L1_G53S": {
+  "sift": 0.07,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 53
+ },
+ "BCL2L1_D61N": {
+  "sift": 0.46,
+  "polyphen": null,
+  "amino_acids": "D/N",
+  "protein_start": 61
+ },
+ "BCL2L1_R132W": {
+  "sift": 0.06,
+  "polyphen": null,
+  "amino_acids": "R/W",
+  "protein_start": 132
+ },
+ "BCL2L1_G227S": {
+  "sift": 0.02,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 227
+ },
+ "BCL2L2_D9N": {
+  "sift": 0.18,
+  "polyphen": null,
+  "amino_acids": "D/N",
+  "protein_start": 9
+ },
+ "BCL2L2_V14M": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "V/M",
+  "protein_start": 14
+ },
+ "BCL2L2_V97I": {
+  "sift": 0.05,
+  "polyphen": null,
+  "amino_acids": "V/I",
+  "protein_start": 97
+ },
+ "BCL2L2_G103E": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "G/E",
+  "protein_start": 103
+ },
+ "BCL2L2_T148I": {
+  "sift": 0.01,
+  "polyphen": null,
+  "amino_acids": "T/I",
+  "protein_start": 148
+ },
+ "BCL2L2_R161H": {
+  "sift": 0.06,
+  "polyphen": null,
+  "amino_acids": "R/H",
+  "protein_start": 161
+ },
+ "BCL2L2_T175M": {
+  "sift": 0.19,
+  "polyphen": null,
+  "amino_acids": "T/M",
+  "protein_start": 175
+ },
+ "BRCA2_P26L": {
+  "sift": 0.02,
+  "polyphen": 0.277,
+  "amino_acids": "P/L",
+  "protein_start": 26
+ },
+ "BRCA2_P69L": {
+  "sift": 0.07,
+  "polyphen": 0.006,
+  "amino_acids": "P/L",
+  "protein_start": 69
+ },
+ "BRCA2_E83K": {
+  "sift": 0,
+  "polyphen": 0.087,
+  "amino_acids": "E/K",
+  "protein_start": 83
+ },
+ "BRCA2_T119I": {
+  "sift": 0.26,
+  "polyphen": 0.783,
+  "amino_acids": "T/I",
+  "protein_start": 119
+ },
+ "BRCA2_C138Y": {
+  "sift": 0.09,
+  "polyphen": 0.003,
+  "amino_acids": "C/Y",
+  "protein_start": 138
+ },
+ "BRCA2_C148Y": {
+  "sift": 0.4,
+  "polyphen": 0.003,
+  "amino_acids": "C/Y",
+  "protein_start": 148
+ },
+ "BRCA2_S163N": {
+  "sift": 0.13,
+  "polyphen": 0.506,
+  "amino_acids": "S/N",
+  "protein_start": 163
+ },
+ "BRCA2_T167I": {
+  "sift": 0,
+  "polyphen": 0.277,
+  "amino_acids": "T/I",
+  "protein_start": 167
+ },
+ "BRCA2_H179Y": {
+  "sift": 0.05,
+  "polyphen": 0.261,
+  "amino_acids": "H/Y",
+  "protein_start": 179
+ },
+ "BRCA2_S183N": {
+  "sift": 0,
+  "polyphen": 0.426,
+  "amino_acids": "S/N",
+  "protein_start": 183
+ },
+ "BRCA2_S196N": {
+  "sift": 0,
+  "polyphen": 0.946,
+  "amino_acids": "S/N",
+  "protein_start": 196
+ },
+ "BRCA2_V208M": {
+  "sift": 0.02,
+  "polyphen": 0.84,
+  "amino_acids": "V/M",
+  "protein_start": 208
+ },
+ "BRCA2_E297K": {
+  "sift": 0.02,
+  "polyphen": 0.812,
+  "amino_acids": "E/K",
+  "protein_start": 297
+ },
+ "BRCA2_V370I": {
+  "sift": 0.33,
+  "polyphen": 0.087,
+  "amino_acids": "V/I",
+  "protein_start": 370
+ },
+ "BRCA2_D381N": {
+  "sift": 0.11,
+  "polyphen": 0.003,
+  "amino_acids": "D/N",
+  "protein_start": 381
+ },
+ "BRCA2_T399I": {
+  "sift": 0.01,
+  "polyphen": 0.25,
+  "amino_acids": "T/I",
+  "protein_start": 399
+ },
+ "BRCA2_G405K": {
+  "sift": 0.13,
+  "polyphen": 0.179,
+  "amino_acids": "G/K",
+  "protein_start": 405
+ },
+ "BRCA2_V464M": {
+  "sift": 0.12,
+  "polyphen": 0.034,
+  "amino_acids": "V/M",
+  "protein_start": 464
+ },
+ "BRCA2_T544I": {
+  "sift": 0.16,
+  "polyphen": 0.023,
+  "amino_acids": "T/I",
+  "protein_start": 544
+ },
+ "BRCA2_P555L": {
+  "sift": 0.1,
+  "polyphen": 0.003,
+  "amino_acids": "P/L",
+  "protein_start": 555
+ },
+ "BRCA2_G561K": {
+  "sift": 0.13,
+  "polyphen": 0.679,
+  "amino_acids": "G/K",
+  "protein_start": 561
+ },
+ "BRCA2_E718K": {
+  "sift": 0.09,
+  "polyphen": 0.019,
+  "amino_acids": "E/K",
+  "protein_start": 718
+ },
+ "BRCA2_S727L": {
+  "sift": 0.45,
+  "polyphen": 0.154,
+  "amino_acids": "S/L",
+  "protein_start": 727
+ },
+ "BRCA2_S795L": {
+  "sift": 0.03,
+  "polyphen": 0.161,
+  "amino_acids": "S/L",
+  "protein_start": 795
+ },
+ "BRCA2_T810I": {
+  "sift": 0.08,
+  "polyphen": 0.028,
+  "amino_acids": "T/I",
+  "protein_start": 810
+ },
+ "BRCA2_R898K": {
+  "sift": 0.54,
+  "polyphen": 0.062,
+  "amino_acids": "R/K",
+  "protein_start": 898
+ },
+ "BRCA2_D932N": {
+  "sift": 0.06,
+  "polyphen": 0.089,
+  "amino_acids": "D/N",
+  "protein_start": 932
+ },
+ "BRCA2_S942L": {
+  "sift": 1,
+  "polyphen": 0.001,
+  "amino_acids": "S/L",
+  "protein_start": 942
+ },
+ "BRCA2_V1045I": {
+  "sift": 0.7,
+  "polyphen": 0.046,
+  "amino_acids": "V/I",
+  "protein_start": 1045
+ },
+ "BRCA2_T1116I": {
+  "sift": 0,
+  "polyphen": 0.601,
+  "amino_acids": "T/I",
+  "protein_start": 1116
+ },
+ "BRCA2_R1160K": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "R/K",
+  "protein_start": 1160
+ },
+ "BRCA2_D1177N": {
+  "sift": 0.04,
+  "polyphen": 0.082,
+  "amino_acids": "D/N",
+  "protein_start": 1177
+ },
+ "BRCA2_T1185I": {
+  "sift": 0.47,
+  "polyphen": 0.003,
+  "amino_acids": "T/I",
+  "protein_start": 1185
+ },
+ "BRCA2_T1209I": {
+  "sift": 0.09,
+  "polyphen": 0.212,
+  "amino_acids": "T/I",
+  "protein_start": 1209
+ },
+ "BRCA2_S1263N": {
+  "sift": 0.29,
+  "polyphen": 0.044,
+  "amino_acids": "S/N",
+  "protein_start": 1263
+ },
+ "BRCA2_H1350Y": {
+  "sift": 0.07,
+  "polyphen": 0.08,
+  "amino_acids": "H/Y",
+  "protein_start": 1350
+ },
+ "BRCA2_S1369F": {
+  "sift": 0,
+  "polyphen": 0.195,
+  "amino_acids": "S/F",
+  "protein_start": 1369
+ },
+ "BRCA2_G1376K": {
+  "sift": 0.16,
+  "polyphen": 0.29,
+  "amino_acids": "G/K",
+  "protein_start": 1376
+ },
+ "BRCA2_T1566I": {
+  "sift": 0.68,
+  "polyphen": 0.013,
+  "amino_acids": "T/I",
+  "protein_start": 1566
+ },
+ "BRCA2_V1610M": {
+  "sift": 0.15,
+  "polyphen": 0.093,
+  "amino_acids": "V/M",
+  "protein_start": 1610
+ },
+ "BRCA2_L1687F": {
+  "sift": 0.84,
+  "polyphen": 0.007,
+  "amino_acids": "L/F",
+  "protein_start": 1687
+ },
+ "BRCA2_E1780K": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "E/K",
+  "protein_start": 1780
+ },
+ "BRCA2_H1932Y": {
+  "sift": 0.12,
+  "polyphen": 0.1,
+  "amino_acids": "H/Y",
+  "protein_start": 1932
+ },
+ "BRCA2_E1953K": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "E/K",
+  "protein_start": 1953
+ },
+ "BRCA2_H2038Y": {
+  "sift": 0.03,
+  "polyphen": 0.003,
+  "amino_acids": "H/Y",
+  "protein_start": 2038
+ },
+ "BRCA2_S2052L": {
+  "sift": 0.12,
+  "polyphen": 0.242,
+  "amino_acids": "S/L",
+  "protein_start": 2052
+ },
+ "BRCA2_E2175K": {
+  "sift": 0.18,
+  "polyphen": 0.155,
+  "amino_acids": "E/K",
+  "protein_start": 2175
+ },
+ "BRCA2_P2187F": {
+  "sift": 0.01,
+  "polyphen": 0.223,
+  "amino_acids": "P/F",
+  "protein_start": 2187
+ },
+ "BRCA2_S2307L": {
+  "sift": 0.09,
+  "polyphen": 0.859,
+  "amino_acids": "S/L",
+  "protein_start": 2307
+ },
+ "BRCA2_H2395Y": {
+  "sift": 0.4,
+  "polyphen": 0,
+  "amino_acids": "H/Y",
+  "protein_start": 2395
+ },
+ "BRCA2_H2563Y": {
+  "sift": 0.15,
+  "polyphen": 0.07,
+  "amino_acids": "H/Y",
+  "protein_start": 2563
+ },
+ "BRCA2_P2589F": {
+  "sift": 0,
+  "polyphen": 0.909,
+  "amino_acids": "P/F",
+  "protein_start": 2589
+ },
+ "BRCA2_R2617K": {
+  "sift": 0.17,
+  "polyphen": 0.039,
+  "amino_acids": "R/K",
+  "protein_start": 2617
+ },
+ "BRCA2_R2645K": {
+  "sift": 0,
+  "polyphen": 0.929,
+  "amino_acids": "R/K",
+  "protein_start": 2645
+ },
+ "BRCA2_L2654F": {
+  "sift": 0,
+  "polyphen": 0.926,
+  "amino_acids": "L/F",
+  "protein_start": 2654
+ },
+ "BRCA2_D2723N": {
+  "sift": 0,
+  "polyphen": 0.994,
+  "amino_acids": "D/N",
+  "protein_start": 2723
+ },
+ "BRCA2_L2753F": {
+  "sift": 0.06,
+  "polyphen": 0.573,
+  "amino_acids": "L/F",
+  "protein_start": 2753
+ },
+ "BRCA2_H2754Y": {
+  "sift": 0.06,
+  "polyphen": 0.098,
+  "amino_acids": "H/Y",
+  "protein_start": 2754
+ },
+ "BRCA2_R2842C": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "R/C",
+  "protein_start": 2842
+ },
+ "BRCA2_R2933K": {
+  "sift": 0.03,
+  "polyphen": 0.245,
+  "amino_acids": "R/K",
+  "protein_start": 2933
+ },
+ "BRCA2_R2973H": {
+  "sift": 0,
+  "polyphen": 0.959,
+  "amino_acids": "R/H",
+  "protein_start": 2973
+ },
+ "BRCA2_S2998F": {
+  "sift": 0,
+  "polyphen": 0.222,
+  "amino_acids": "S/F",
+  "protein_start": 2998
+ },
+ "BRCA2_D3073N": {
+  "sift": 0,
+  "polyphen": 0.995,
+  "amino_acids": "D/N",
+  "protein_start": 3073
+ },
+ "BRCA2_S3080F": {
+  "sift": 0.08,
+  "polyphen": 0.509,
+  "amino_acids": "S/F",
+  "protein_start": 3080
+ },
+ "BRCA2_D3095N": {
+  "sift": 0,
+  "polyphen": 0.037,
+  "amino_acids": "D/N",
+  "protein_start": 3095
+ },
+ "BRCA2_L3135F": {
+  "sift": 0.01,
+  "polyphen": 0.005,
+  "amino_acids": "L/F",
+  "protein_start": 3135
+ },
+ "BRCA2_C3198Y": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "C/Y",
+  "protein_start": 3198
+ },
+ "BRCA2_T3204I": {
+  "sift": 0.02,
+  "polyphen": 0.196,
+  "amino_acids": "T/I",
+  "protein_start": 3204
+ },
+ "BRCA2_S3231L": {
+  "sift": 0,
+  "polyphen": 0.063,
+  "amino_acids": "S/L",
+  "protein_start": 3231
+ },
+ "BRCA2_S3389F": {
+  "sift": 0,
+  "polyphen": 0.811,
+  "amino_acids": "S/F",
+  "protein_start": 3389
+ },
+ "CD33_S28L": {
+  "sift": 0.09,
+  "polyphen": 0.674,
+  "amino_acids": "S/L",
+  "protein_start": 28
+ },
+ "CD33_D51N": {
+  "sift": 0.49,
+  "polyphen": 0,
+  "amino_acids": "D/N",
+  "protein_start": 51
+ },
+ "CD33_H57Y": {
+  "sift": 0.77,
+  "polyphen": 0.023,
+  "amino_acids": "H/Y",
+  "protein_start": 57
+ },
+ "CD33_G156S": {
+  "sift": 0.02,
+  "polyphen": 0.718,
+  "amino_acids": "G/S",
+  "protein_start": 156
+ },
+ "CD33_G207S": {
+  "sift": 0.05,
+  "polyphen": 0.877,
+  "amino_acids": "G/S",
+  "protein_start": 207
+ },
+ "CD33_T299I": {
+  "sift": 1,
+  "polyphen": 0.001,
+  "amino_acids": "T/I",
+  "protein_start": 299
+ },
+ "CD33_C325Y": {
+  "sift": 0.58,
+  "polyphen": 0,
+  "amino_acids": "C/Y",
+  "protein_start": 325
+ },
+ "CD33_S342F": {
+  "sift": 0.08,
+  "polyphen": 0.911,
+  "amino_acids": "S/F",
+  "protein_start": 342
+ },
+ "CD33_S355F": {
+  "sift": 0.5,
+  "polyphen": 0.234,
+  "amino_acids": "S/F",
+  "protein_start": 355
+ },
+ "CD81_D38N": {
+  "sift": 0,
+  "polyphen": 0.936,
+  "amino_acids": "D/N",
+  "protein_start": 38
+ },
+ "CD81_L44F": {
+  "sift": 0,
+  "polyphen": 0.889,
+  "amino_acids": "L/F",
+  "protein_start": 44
+ },
+ "CD81_S87F": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "S/F",
+  "protein_start": 87
+ },
+ "CUL3_T14I": {
+  "sift": 0.19,
+  "polyphen": 0.111,
+  "amino_acids": "T/I",
+  "protein_start": 14
+ },
+ "CUL3_G51S": {
+  "sift": 0.05,
+  "polyphen": 0.599,
+  "amino_acids": "G/S",
+  "protein_start": 51
+ },
+ "CUL3_H84Y": {
+  "sift": 0,
+  "polyphen": 0.616,
+  "amino_acids": "H/Y",
+  "protein_start": 84
+ },
+ "CUL3_T104M": {
+  "sift": 0.03,
+  "polyphen": 0.939,
+  "amino_acids": "T/M",
+  "protein_start": 104
+ },
+ "CUL3_H112Y": {
+  "sift": 0.04,
+  "polyphen": 0.44,
+  "amino_acids": "H/Y",
+  "protein_start": 112
+ },
+ "CUL3_R153C": {
+  "sift": 0.03,
+  "polyphen": 0.388,
+  "amino_acids": "R/C",
+  "protein_start": 153
+ },
+ "CUL3_G194S": {
+  "sift": 0.09,
+  "polyphen": 0.384,
+  "amino_acids": "G/S",
+  "protein_start": 194
+ },
+ "CUL3_E258K": {
+  "sift": 0.71,
+  "polyphen": 0.017,
+  "amino_acids": "E/K",
+  "protein_start": 258
+ },
+ "CUL3_E265K": {
+  "sift": 0.07,
+  "polyphen": 0.969,
+  "amino_acids": "E/K",
+  "protein_start": 265
+ },
+ "CUL3_H286Y": {
+  "sift": 0.36,
+  "polyphen": 0.011,
+  "amino_acids": "H/Y",
+  "protein_start": 286
+ },
+ "CUL3_G325N": {
+  "sift": 0.01,
+  "polyphen": 1,
+  "amino_acids": "G/N",
+  "protein_start": 325
+ },
+ "CUL3_P338F": {
+  "sift": 0,
+  "polyphen": 0.976,
+  "amino_acids": "P/F",
+  "protein_start": 338
+ },
+ "CUL3_D394N": {
+  "sift": 0.05,
+  "polyphen": 0.982,
+  "amino_acids": "D/N",
+  "protein_start": 394
+ },
+ "CUL3_E424K": {
+  "sift": 0,
+  "polyphen": 0.982,
+  "amino_acids": "E/K",
+  "protein_start": 424
+ },
+ "CUL3_T467M": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "T/M",
+  "protein_start": 467
+ },
+ "CUL3_E533K": {
+  "sift": 0.05,
+  "polyphen": 0.181,
+  "amino_acids": "E/K",
+  "protein_start": 533
+ },
+ "CUL3_T549I": {
+  "sift": 0.04,
+  "polyphen": 0.628,
+  "amino_acids": "T/I",
+  "protein_start": 549
+ },
+ "CUL3_S573F": {
+  "sift": 0,
+  "polyphen": 0.434,
+  "amino_acids": "S/F",
+  "protein_start": 573
+ },
+ "CUL3_S650L": {
+  "sift": 0.01,
+  "polyphen": 0.124,
+  "amino_acids": "S/L",
+  "protein_start": 650
+ },
+ "CUL3_R744H": {
+  "sift": 0.01,
+  "polyphen": 0.787,
+  "amino_acids": "R/H",
+  "protein_start": 744
+ },
+ "EEF2_T34M": {
+  "sift": 0,
+  "polyphen": 0.57,
+  "amino_acids": "T/M",
+  "protein_start": 34
+ },
+ "EEF2_T59I": {
+  "sift": 0,
+  "polyphen": 0.997,
+  "amino_acids": "T/I",
+  "protein_start": 59
+ },
+ "EEF2_E80K": {
+  "sift": 0.05,
+  "polyphen": 0.046,
+  "amino_acids": "E/K",
+  "protein_start": 80
+ },
+ "EEF2_G107K": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "G/K",
+  "protein_start": 107
+ },
+ "EEF2_L119F": {
+  "sift": 0,
+  "polyphen": 0.998,
+  "amino_acids": "L/F",
+  "protein_start": 119
+ },
+ "EEF2_G124S": {
+  "sift": 0.02,
+  "polyphen": 0.999,
+  "amino_acids": "G/S",
+  "protein_start": 124
+ },
+ "EEF2_P207F": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "P/F",
+  "protein_start": 207
+ },
+ "EEF2_E230K": {
+  "sift": 0.1,
+  "polyphen": 0.993,
+  "amino_acids": "E/K",
+  "protein_start": 230
+ },
+ "EEF2_E370K": {
+  "sift": 0,
+  "polyphen": 0.354,
+  "amino_acids": "E/K",
+  "protein_start": 370
+ },
+ "EEF2_R409Q": {
+  "sift": 0.01,
+  "polyphen": 0.116,
+  "amino_acids": "R/Q",
+  "protein_start": 409
+ },
+ "EEF2_P432L": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "P/L",
+  "protein_start": 432
+ },
+ "EEF2_T435I": {
+  "sift": 0.27,
+  "polyphen": 0,
+  "amino_acids": "T/I",
+  "protein_start": 435
+ },
+ "EEF2_C466Y": {
+  "sift": 0,
+  "polyphen": 0.881,
+  "amino_acids": "C/Y",
+  "protein_start": 466
+ },
+ "EEF2_P532F": {
+  "sift": 0,
+  "polyphen": 0.469,
+  "amino_acids": "P/F",
+  "protein_start": 532
+ },
+ "EEF2_V534M": {
+  "sift": 0,
+  "polyphen": 0.7,
+  "amino_acids": "V/M",
+  "protein_start": 534
+ },
+ "EEF2_D560N": {
+  "sift": 0,
+  "polyphen": 0.822,
+  "amino_acids": "D/N",
+  "protein_start": 560
+ },
+ "EEF2_S595F": {
+  "sift": 0,
+  "polyphen": 0.703,
+  "amino_acids": "S/F",
+  "protein_start": 595
+ },
+ "EEF2_D616N": {
+  "sift": 0.02,
+  "polyphen": 0.274,
+  "amino_acids": "D/N",
+  "protein_start": 616
+ },
+ "EEF2_L662F": {
+  "sift": 0.01,
+  "polyphen": 0.767,
+  "amino_acids": "L/F",
+  "protein_start": 662
+ },
+ "EEF2_D664N": {
+  "sift": 0,
+  "polyphen": 0.997,
+  "amino_acids": "D/N",
+  "protein_start": 664
+ },
+ "EEF2_E742K": {
+  "sift": 0,
+  "polyphen": 0.995,
+  "amino_acids": "E/K",
+  "protein_start": 742
+ },
+ "EEF2_D826N": {
+  "sift": 0.08,
+  "polyphen": 0.355,
+  "amino_acids": "D/N",
+  "protein_start": 826
+ },
+ "EEF2_T838I": {
+  "sift": 0.61,
+  "polyphen": 0,
+  "amino_acids": "T/I",
+  "protein_start": 838
+ },
+ "EEF2_D856N": {
+  "sift": 0,
+  "polyphen": 0.985,
+  "amino_acids": "D/N",
+  "protein_start": 856
+ },
+ "ERBB2_T130I": {
+  "sift": 0.2,
+  "polyphen": 0.012,
+  "amino_acids": "T/I",
+  "protein_start": 130
+ },
+ "ERBB2_E139K": {
+  "sift": 0.11,
+  "polyphen": 0.828,
+  "amino_acids": "E/K",
+  "protein_start": 139
+ },
+ "ERBB2_D165N": {
+  "sift": 0.17,
+  "polyphen": 0.007,
+  "amino_acids": "D/N",
+  "protein_start": 165
+ },
+ "ERBB2_E238K": {
+  "sift": 0.62,
+  "polyphen": 0.403,
+  "amino_acids": "E/K",
+  "protein_start": 238
+ },
+ "ERBB2_G262S": {
+  "sift": 0.01,
+  "polyphen": 0.99,
+  "amino_acids": "G/S",
+  "protein_start": 262
+ },
+ "ERBB2_R288Q": {
+  "sift": 0,
+  "polyphen": 0.895,
+  "amino_acids": "R/Q",
+  "protein_start": 288
+ },
+ "ERBB2_L304F": {
+  "sift": 0,
+  "polyphen": 0.957,
+  "amino_acids": "L/F",
+  "protein_start": 304
+ },
+ "ERBB2_V322M": {
+  "sift": 0,
+  "polyphen": 0.762,
+  "amino_acids": "V/M",
+  "protein_start": 322
+ },
+ "ERBB2_P378L": {
+  "sift": 0.01,
+  "polyphen": 0.87,
+  "amino_acids": "P/L",
+  "protein_start": 378
+ },
+ "ERBB2_R487Q": {
+  "sift": 0.67,
+  "polyphen": 0.024,
+  "amino_acids": "R/Q",
+  "protein_start": 487
+ },
+ "ERBB2_C584Y": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "C/Y",
+  "protein_start": 584
+ },
+ "ERBB2_D607N": {
+  "sift": 0.02,
+  "polyphen": 0.013,
+  "amino_acids": "D/N",
+  "protein_start": 607
+ },
+ "ERBB2_R713Q": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "R/Q",
+  "protein_start": 713
+ },
+ "ERBB2_E766K": {
+  "sift": 0,
+  "polyphen": 0.992,
+  "amino_acids": "E/K",
+  "protein_start": 766
+ },
+ "ERBB2_D808N": {
+  "sift": 0,
+  "polyphen": 0.996,
+  "amino_acids": "D/N",
+  "protein_start": 808
+ },
+ "ERBB2_T875I": {
+  "sift": 0,
+  "polyphen": 0.967,
+  "amino_acids": "T/I",
+  "protein_start": 875
+ },
+ "ERBB2_D950N": {
+  "sift": 0,
+  "polyphen": 0.996,
+  "amino_acids": "D/N",
+  "protein_start": 950
+ },
+ "ERBB2_V951I": {
+  "sift": 0.01,
+  "polyphen": 0.903,
+  "amino_acids": "V/I",
+  "protein_start": 951
+ },
+ "ERBB2_D962N": {
+  "sift": 0,
+  "polyphen": 0.689,
+  "amino_acids": "D/N",
+  "protein_start": 962
+ },
+ "ERBB2_V988I": {
+  "sift": 0.02,
+  "polyphen": 0.477,
+  "amino_acids": "V/I",
+  "protein_start": 988
+ },
+ "ERBB2_D1001N": {
+  "sift": 0.01,
+  "polyphen": 0.061,
+  "amino_acids": "D/N",
+  "protein_start": 1001
+ },
+ "ERBB2_E1022K": {
+  "sift": 0.02,
+  "polyphen": 0.837,
+  "amino_acids": "E/K",
+  "protein_start": 1022
+ },
+ "ERBB2_C1032Y": {
+  "sift": 0.12,
+  "polyphen": 0.029,
+  "amino_acids": "C/Y",
+  "protein_start": 1032
+ },
+ "ERBB2_P1035F": {
+  "sift": 0.01,
+  "polyphen": 0.219,
+  "amino_acids": "P/F",
+  "protein_start": 1035
+ },
+ "ERBB2_G1041S": {
+  "sift": 0.4,
+  "polyphen": 0.006,
+  "amino_acids": "G/S",
+  "protein_start": 1041
+ },
+ "ERBB2_V1043I": {
+  "sift": 0.08,
+  "polyphen": 0.011,
+  "amino_acids": "V/I",
+  "protein_start": 1043
+ },
+ "ERBB2_R1048C": {
+  "sift": 0.01,
+  "polyphen": 0.523,
+  "amino_acids": "R/C",
+  "protein_start": 1048
+ },
+ "ERBB2_D1058N": {
+  "sift": 0.29,
+  "polyphen": 0.012,
+  "amino_acids": "D/N",
+  "protein_start": 1058
+ },
+ "ERBB2_D1089N": {
+  "sift": 0.09,
+  "polyphen": 0.041,
+  "amino_acids": "D/N",
+  "protein_start": 1089
+ },
+ "ERBB2_R1111Q": {
+  "sift": 0,
+  "polyphen": 0.99,
+  "amino_acids": "R/Q",
+  "protein_start": 1111
+ },
+ "ERBB2_E1114K": {
+  "sift": 0.87,
+  "polyphen": 0.015,
+  "amino_acids": "E/K",
+  "protein_start": 1114
+ },
+ "ERBB2_P1149L": {
+  "sift": 0.25,
+  "polyphen": 0.068,
+  "amino_acids": "P/L",
+  "protein_start": 1149
+ },
+ "ERBB2_G1155S": {
+  "sift": 0.61,
+  "polyphen": 0.003,
+  "amino_acids": "G/S",
+  "protein_start": 1155
+ },
+ "ERBB2_P1170L": {
+  "sift": 0.01,
+  "polyphen": 0.803,
+  "amino_acids": "P/L",
+  "protein_start": 1170
+ },
+ "ERBB2_G1176K": {
+  "sift": 0.14,
+  "polyphen": 0.174,
+  "amino_acids": "G/K",
+  "protein_start": 1176
+ },
+ "ERBB2_V1181I": {
+  "sift": 0.77,
+  "polyphen": 0.01,
+  "amino_acids": "V/I",
+  "protein_start": 1181
+ },
+ "ERBB2_P1233L": {
+  "sift": 0.1,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 1233
+ },
+ "ERBB2_G1239K": {
+  "sift": 0.07,
+  "polyphen": 0.001,
+  "amino_acids": "G/K",
+  "protein_start": 1239
+ },
+ "ERBB2_D1252N": {
+  "sift": 0.23,
+  "polyphen": 0.728,
+  "amino_acids": "D/N",
+  "protein_start": 1252
+ },
+ "FAS_T28I": {
+  "sift": 0.05,
+  "polyphen": 0.517,
+  "amino_acids": "T/I",
+  "protein_start": 28
+ },
+ "FAS_R38K": {
+  "sift": 0.33,
+  "polyphen": 0.029,
+  "amino_acids": "R/K",
+  "protein_start": 38
+ },
+ "FAS_R128K": {
+  "sift": 0.13,
+  "polyphen": 0.386,
+  "amino_acids": "R/K",
+  "protein_start": 128
+ },
+ "FAS_H151Y": {
+  "sift": 0.1,
+  "polyphen": 0.996,
+  "amino_acids": "H/Y",
+  "protein_start": 151
+ },
+ "FAS_S170F": {
+  "sift": 0.08,
+  "polyphen": 0.062,
+  "amino_acids": "S/F",
+  "protein_start": 170
+ },
+ "FBXO42_P171F": {
+  "sift": 0.01,
+  "polyphen": 0.988,
+  "amino_acids": "P/F",
+  "protein_start": 171
+ },
+ "FBXO42_G284N": {
+  "sift": 0.25,
+  "polyphen": 0.901,
+  "amino_acids": "G/N",
+  "protein_start": 284
+ },
+ "FBXO42_E385K": {
+  "sift": 0.03,
+  "polyphen": 0.119,
+  "amino_acids": "E/K",
+  "protein_start": 385
+ },
+ "FBXO42_E400K": {
+  "sift": 0.09,
+  "polyphen": 0.101,
+  "amino_acids": "E/K",
+  "protein_start": 400
+ },
+ "FBXO42_S545N": {
+  "sift": 0.1,
+  "polyphen": 0.026,
+  "amino_acids": "S/N",
+  "protein_start": 545
+ },
+ "FBXO42_R558Q": {
+  "sift": 0,
+  "polyphen": 0.006,
+  "amino_acids": "R/Q",
+  "protein_start": 558
+ },
+ "FBXO42_S583F": {
+  "sift": 0.01,
+  "polyphen": 0.112,
+  "amino_acids": "S/F",
+  "protein_start": 583
+ },
+ "FBXO42_E597K": {
+  "sift": 0.68,
+  "polyphen": 0.301,
+  "amino_acids": "E/K",
+  "protein_start": 597
+ },
+ "FBXO42_P616F": {
+  "sift": 0,
+  "polyphen": 0.586,
+  "amino_acids": "P/F",
+  "protein_start": 616
+ },
+ "FBXO42_G622S": {
+  "sift": 0,
+  "polyphen": 0.997,
+  "amino_acids": "G/S",
+  "protein_start": 622
+ },
+ "FBXO42_T680I": {
+  "sift": 0,
+  "polyphen": 0.981,
+  "amino_acids": "T/I",
+  "protein_start": 680
+ },
+ "FOXA2_G357S": {
+  "sift": 0.87,
+  "polyphen": 0.005,
+  "amino_acids": "G/S",
+  "protein_start": 357
+ },
+ "HRAS_P110L": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "P/L",
+  "protein_start": 110
+ },
+ "HRAS_G178S": {
+  "sift": 0.25,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 178
+ },
+ "ICAM1_L13F": {
+  "sift": 0.07,
+  "polyphen": 0,
+  "amino_acids": "L/F",
+  "protein_start": 13
+ },
+ "ICAM1_V44M": {
+  "sift": 0.3,
+  "polyphen": 0.509,
+  "amino_acids": "V/M",
+  "protein_start": 44
+ },
+ "ICAM1_S94L": {
+  "sift": 0.11,
+  "polyphen": 0.06,
+  "amino_acids": "S/L",
+  "protein_start": 94
+ },
+ "ICAM1_P122F": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "P/F",
+  "protein_start": 122
+ },
+ "ICAM1_G128S": {
+  "sift": 0,
+  "polyphen": 0.955,
+  "amino_acids": "G/S",
+  "protein_start": 128
+ },
+ "ICAM1_R134C": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "R/C",
+  "protein_start": 134
+ },
+ "ICAM1_T147I": {
+  "sift": 0,
+  "polyphen": 0.966,
+  "amino_acids": "T/I",
+  "protein_start": 147
+ },
+ "ICAM1_R159W": {
+  "sift": 0.01,
+  "polyphen": 1,
+  "amino_acids": "R/W",
+  "protein_start": 159
+ },
+ "ICAM1_R177K": {
+  "sift": 0.01,
+  "polyphen": 0.665,
+  "amino_acids": "R/K",
+  "protein_start": 177
+ },
+ "ICAM1_D230N": {
+  "sift": 0.01,
+  "polyphen": 0.28,
+  "amino_acids": "D/N",
+  "protein_start": 230
+ },
+ "ICAM1_G266S": {
+  "sift": 0.86,
+  "polyphen": 0.067,
+  "amino_acids": "G/S",
+  "protein_start": 266
+ },
+ "ICAM1_T289M": {
+  "sift": 0.14,
+  "polyphen": 0.017,
+  "amino_acids": "T/M",
+  "protein_start": 289
+ },
+ "ICAM1_P320L": {
+  "sift": 0.17,
+  "polyphen": 0.27,
+  "amino_acids": "P/L",
+  "protein_start": 320
+ },
+ "ICAM1_T361I": {
+  "sift": 0,
+  "polyphen": 0.916,
+  "amino_acids": "T/I",
+  "protein_start": 361
+ },
+ "ICAM1_D402N": {
+  "sift": 0.07,
+  "polyphen": 0.024,
+  "amino_acids": "D/N",
+  "protein_start": 402
+ },
+ "ICAM1_P417L": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 417
+ },
+ "ICAM1_T436I": {
+  "sift": 0.1,
+  "polyphen": 0.652,
+  "amino_acids": "T/I",
+  "protein_start": 436
+ },
+ "ICAM1_E443K": {
+  "sift": 0.91,
+  "polyphen": 0.028,
+  "amino_acids": "E/K",
+  "protein_start": 443
+ },
+ "ICAM1_T448I": {
+  "sift": 0.01,
+  "polyphen": 0.516,
+  "amino_acids": "T/I",
+  "protein_start": 448
+ },
+ "ICAM1_V482I": {
+  "sift": 0.57,
+  "polyphen": 0.072,
+  "amino_acids": "V/I",
+  "protein_start": 482
+ },
+ "KPNB1_P47S": {
+  "sift": 0.42,
+  "polyphen": 0.06,
+  "amino_acids": "P/S",
+  "protein_start": 47
+ },
+ "KPNB1_G58D": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "G/D",
+  "protein_start": 58
+ },
+ "KPNB1_S108F": {
+  "sift": 0.01,
+  "polyphen": 0.829,
+  "amino_acids": "S/F",
+  "protein_start": 108
+ },
+ "KPNB1_S110L": {
+  "sift": 0,
+  "polyphen": 0.068,
+  "amino_acids": "S/L",
+  "protein_start": 110
+ },
+ "KPNB1_E128K": {
+  "sift": 0.04,
+  "polyphen": 0.103,
+  "amino_acids": "E/K",
+  "protein_start": 128
+ },
+ "KPNB1_L129F": {
+  "sift": 0,
+  "polyphen": 0.446,
+  "amino_acids": "L/F",
+  "protein_start": 129
+ },
+ "KPNB1_D168N": {
+  "sift": 0.4,
+  "polyphen": 0,
+  "amino_acids": "D/N",
+  "protein_start": 168
+ },
+ "KPNB1_T175I": {
+  "sift": 0,
+  "polyphen": 0.998,
+  "amino_acids": "T/I",
+  "protein_start": 175
+ },
+ "KPNB1_E185K": {
+  "sift": 0.01,
+  "polyphen": 0.187,
+  "amino_acids": "E/K",
+  "protein_start": 185
+ },
+ "KPNB1_L198F": {
+  "sift": 0.02,
+  "polyphen": 0.936,
+  "amino_acids": "L/F",
+  "protein_start": 198
+ },
+ "KPNB1_S284F": {
+  "sift": 0,
+  "polyphen": 0.99,
+  "amino_acids": "S/F",
+  "protein_start": 284
+ },
+ "KPNB1_E290K": {
+  "sift": 0,
+  "polyphen": 0.949,
+  "amino_acids": "E/K",
+  "protein_start": 290
+ },
+ "KPNB1_V350M": {
+  "sift": 0,
+  "polyphen": 0.997,
+  "amino_acids": "V/M",
+  "protein_start": 350
+ },
+ "KPNB1_P378L": {
+  "sift": 0.02,
+  "polyphen": 0.013,
+  "amino_acids": "P/L",
+  "protein_start": 378
+ },
+ "KPNB1_D384N": {
+  "sift": 0,
+  "polyphen": 0.52,
+  "amino_acids": "D/N",
+  "protein_start": 384
+ },
+ "KPNB1_D419N": {
+  "sift": 0,
+  "polyphen": 0.917,
+  "amino_acids": "D/N",
+  "protein_start": 419
+ },
+ "KPNB1_D426N": {
+  "sift": 0.01,
+  "polyphen": 0.089,
+  "amino_acids": "D/N",
+  "protein_start": 426
+ },
+ "KPNB1_T427I": {
+  "sift": 0,
+  "polyphen": 0.952,
+  "amino_acids": "T/I",
+  "protein_start": 427
+ },
+ "KPNB1_E530K": {
+  "sift": 0,
+  "polyphen": 0.854,
+  "amino_acids": "E/K",
+  "protein_start": 530
+ },
+ "KPNB1_C585Y": {
+  "sift": 0,
+  "polyphen": 0.996,
+  "amino_acids": "C/Y",
+  "protein_start": 585
+ },
+ "KPNB1_L644F": {
+  "sift": 0.03,
+  "polyphen": 0.027,
+  "amino_acids": "L/F",
+  "protein_start": 644
+ },
+ "KPNB1_G657K": {
+  "sift": 0,
+  "polyphen": 0.493,
+  "amino_acids": "G/K",
+  "protein_start": 657
+ },
+ "KPNB1_E727K": {
+  "sift": 0.1,
+  "polyphen": 0.007,
+  "amino_acids": "E/K",
+  "protein_start": 727
+ },
+ "KPNB1_D809N": {
+  "sift": 0.14,
+  "polyphen": 0.003,
+  "amino_acids": "D/N",
+  "protein_start": 809
+ },
+ "MED12_R18Q": {
+  "sift": 0,
+  "polyphen": 0.879,
+  "amino_acids": "R/Q",
+  "protein_start": 18
+ },
+ "MED12_D28N": {
+  "sift": 0,
+  "polyphen": 0.254,
+  "amino_acids": "D/N",
+  "protein_start": 28
+ },
+ "MED12_T150I": {
+  "sift": 0,
+  "polyphen": 0.146,
+  "amino_acids": "T/I",
+  "protein_start": 150
+ },
+ "MED12_H252Y": {
+  "sift": 0,
+  "polyphen": 0.187,
+  "amino_acids": "H/Y",
+  "protein_start": 252
+ },
+ "MED12_C261Y": {
+  "sift": 0,
+  "polyphen": 0.131,
+  "amino_acids": "C/Y",
+  "protein_start": 261
+ },
+ "MED12_D348N": {
+  "sift": 0,
+  "polyphen": 0.621,
+  "amino_acids": "D/N",
+  "protein_start": 348
+ },
+ "MED12_V359I": {
+  "sift": 0,
+  "polyphen": 0.249,
+  "amino_acids": "V/I",
+  "protein_start": 359
+ },
+ "MED12_S411N": {
+  "sift": 0.03,
+  "polyphen": 0.12,
+  "amino_acids": "S/N",
+  "protein_start": 411
+ },
+ "MED12_R519W": {
+  "sift": 0,
+  "polyphen": 0.947,
+  "amino_acids": "R/W",
+  "protein_start": 519
+ },
+ "MED12_E589K": {
+  "sift": 0,
+  "polyphen": 0.954,
+  "amino_acids": "E/K",
+  "protein_start": 589
+ },
+ "MED12_D639N": {
+  "sift": 0,
+  "polyphen": 0.062,
+  "amino_acids": "D/N",
+  "protein_start": 639
+ },
+ "MED12_E650K": {
+  "sift": 0,
+  "polyphen": 0.092,
+  "amino_acids": "E/K",
+  "protein_start": 650
+ },
+ "MED12_P689F": {
+  "sift": 0,
+  "polyphen": 0.343,
+  "amino_acids": "P/F",
+  "protein_start": 689
+ },
+ "MED12_S698N": {
+  "sift": 0.01,
+  "polyphen": 0.358,
+  "amino_acids": "S/N",
+  "protein_start": 698
+ },
+ "MED12_E719K": {
+  "sift": 0,
+  "polyphen": 0.413,
+  "amino_acids": "E/K",
+  "protein_start": 719
+ },
+ "MED12_T775I": {
+  "sift": 0,
+  "polyphen": 0.991,
+  "amino_acids": "T/I",
+  "protein_start": 775
+ },
+ "MED12_V797M": {
+  "sift": 0.04,
+  "polyphen": 0.074,
+  "amino_acids": "V/M",
+  "protein_start": 797
+ },
+ "MED12_H838Y": {
+  "sift": 0,
+  "polyphen": 0.003,
+  "amino_acids": "H/Y",
+  "protein_start": 838
+ },
+ "MED12_S883L": {
+  "sift": 0,
+  "polyphen": 0.657,
+  "amino_acids": "S/L",
+  "protein_start": 883
+ },
+ "MED12_L939F": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "L/F",
+  "protein_start": 939
+ },
+ "MED12_D977N": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "D/N",
+  "protein_start": 977
+ },
+ "MED12_H984Y": {
+  "sift": 0,
+  "polyphen": 0.03,
+  "amino_acids": "H/Y",
+  "protein_start": 984
+ },
+ "MED12_S1011L": {
+  "sift": 0,
+  "polyphen": 0.151,
+  "amino_acids": "S/L",
+  "protein_start": 1011
+ },
+ "MED12_T1033I": {
+  "sift": 0,
+  "polyphen": 0,
+  "amino_acids": "T/I",
+  "protein_start": 1033
+ },
+ "MED12_L1058F": {
+  "sift": 0,
+  "polyphen": 0.732,
+  "amino_acids": "L/F",
+  "protein_start": 1058
+ },
+ "MED12_S1087L": {
+  "sift": 0.07,
+  "polyphen": 0.029,
+  "amino_acids": "S/L",
+  "protein_start": 1087
+ },
+ "MED12_P1153F": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "P/F",
+  "protein_start": 1153
+ },
+ "MED12_V1485M": {
+  "sift": 0,
+  "polyphen": 0.994,
+  "amino_acids": "V/M",
+  "protein_start": 1485
+ },
+ "MED12_T1501I": {
+  "sift": 0,
+  "polyphen": 0.069,
+  "amino_acids": "T/I",
+  "protein_start": 1501
+ },
+ "MED12_V1648I": {
+  "sift": 0,
+  "polyphen": 0.249,
+  "amino_acids": "V/I",
+  "protein_start": 1648
+ },
+ "MED12_G1662S": {
+  "sift": 0,
+  "polyphen": 0.917,
+  "amino_acids": "G/S",
+  "protein_start": 1662
+ },
+ "MED12_S1697L": {
+  "sift": 0.03,
+  "polyphen": 0.703,
+  "amino_acids": "S/L",
+  "protein_start": 1697
+ },
+ "MED12_E1718K": {
+  "sift": 0,
+  "polyphen": 0.956,
+  "amino_acids": "E/K",
+  "protein_start": 1718
+ },
+ "MED12_V1816M": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "V/M",
+  "protein_start": 1816
+ },
+ "MED12_T1830I": {
+  "sift": 0.01,
+  "polyphen": 0.006,
+  "amino_acids": "T/I",
+  "protein_start": 1830
+ },
+ "MED12_V1877M": {
+  "sift": 0.44,
+  "polyphen": 0.011,
+  "amino_acids": "V/M",
+  "protein_start": 1877
+ },
+ "MED12_T1881I": {
+  "sift": 0.09,
+  "polyphen": 0.01,
+  "amino_acids": "T/I",
+  "protein_start": 1881
+ },
+ "MED12_V1885I": {
+  "sift": 0.08,
+  "polyphen": 0.006,
+  "amino_acids": "V/I",
+  "protein_start": 1885
+ },
+ "MED12_P1946F": {
+  "sift": 0,
+  "polyphen": 0.706,
+  "amino_acids": "P/F",
+  "protein_start": 1946
+ },
+ "MED12_G1952K": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "G/K",
+  "protein_start": 1952
+ },
+ "MED12_V1964M": {
+  "sift": 0,
+  "polyphen": 0.962,
+  "amino_acids": "V/M",
+  "protein_start": 1964
+ },
+ "MED12_R1994Q": {
+  "sift": 0,
+  "polyphen": 0.968,
+  "amino_acids": "R/Q",
+  "protein_start": 1994
+ },
+ "MED12_T2031I": {
+  "sift": 0.03,
+  "polyphen": 0.001,
+  "amino_acids": "T/I",
+  "protein_start": 2031
+ },
+ "MED12_G2175K": {
+  "sift": 0,
+  "polyphen": 0,
+  "amino_acids": "G/K",
+  "protein_start": 2175
+ },
+ "NF2_R25K": {
+  "sift": 0.85,
+  "polyphen": 0.081,
+  "amino_acids": "R/K",
+  "protein_start": 25
+ },
+ "NF2_T67I": {
+  "sift": 0.13,
+  "polyphen": 0.022,
+  "amino_acids": "T/I",
+  "protein_start": 67
+ },
+ "NF2_H116Y": {
+  "sift": 0,
+  "polyphen": 0.994,
+  "amino_acids": "H/Y",
+  "protein_start": 116
+ },
+ "NF2_V139M": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "V/M",
+  "protein_start": 139
+ },
+ "NF2_P155F": {
+  "sift": 0,
+  "polyphen": 0.619,
+  "amino_acids": "P/F",
+  "protein_start": 155
+ },
+ "NF2_G161K": {
+  "sift": 0,
+  "polyphen": 0.984,
+  "amino_acids": "G/K",
+  "protein_start": 161
+ },
+ "NF2_R291C": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "R/C",
+  "protein_start": 291
+ },
+ "NF2_R309K": {
+  "sift": 0.02,
+  "polyphen": 0.437,
+  "amino_acids": "R/K",
+  "protein_start": 309
+ },
+ "NF2_E394K": {
+  "sift": 0,
+  "polyphen": 0.944,
+  "amino_acids": "E/K",
+  "protein_start": 394
+ },
+ "NF2_P496L": {
+  "sift": 0.02,
+  "polyphen": 0.003,
+  "amino_acids": "P/L",
+  "protein_start": 496
+ },
+ "NFE2L2_L11F": {
+  "sift": 0.7,
+  "polyphen": 0.026,
+  "amino_acids": "L/F",
+  "protein_start": 11
+ },
+ "NFE2L2_E95K": {
+  "sift": 0.23,
+  "polyphen": 0.972,
+  "amino_acids": "E/K",
+  "protein_start": 95
+ },
+ "NFE2L2_D112N": {
+  "sift": 0.05,
+  "polyphen": 0.003,
+  "amino_acids": "D/N",
+  "protein_start": 112
+ },
+ "NFE2L2_E134K": {
+  "sift": 0.04,
+  "polyphen": 0.972,
+  "amino_acids": "E/K",
+  "protein_start": 134
+ },
+ "NFE2L2_G179N": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "G/N",
+  "protein_start": 179
+ },
+ "NFE2L2_S230L": {
+  "sift": 0.09,
+  "polyphen": 0.056,
+  "amino_acids": "S/L",
+  "protein_start": 230
+ },
+ "NFE2L2_L309F": {
+  "sift": 0.14,
+  "polyphen": 0.013,
+  "amino_acids": "L/F",
+  "protein_start": 309
+ },
+ "NFE2L2_S310F": {
+  "sift": 0,
+  "polyphen": 0.829,
+  "amino_acids": "S/F",
+  "protein_start": 310
+ },
+ "NFE2L2_D321N": {
+  "sift": 0.02,
+  "polyphen": 0.99,
+  "amino_acids": "D/N",
+  "protein_start": 321
+ },
+ "NFE2L2_E338K": {
+  "sift": 0.01,
+  "polyphen": 0.981,
+  "amino_acids": "E/K",
+  "protein_start": 338
+ },
+ "NFE2L2_S356L": {
+  "sift": 0,
+  "polyphen": 0.978,
+  "amino_acids": "S/L",
+  "protein_start": 356
+ },
+ "NFE2L2_E358K": {
+  "sift": 0.48,
+  "polyphen": 0.134,
+  "amino_acids": "E/K",
+  "protein_start": 358
+ },
+ "NFE2L2_E379K": {
+  "sift": 0,
+  "polyphen": 0.981,
+  "amino_acids": "E/K",
+  "protein_start": 379
+ },
+ "NFE2L2_T395I": {
+  "sift": 0.44,
+  "polyphen": 0.037,
+  "amino_acids": "T/I",
+  "protein_start": 395
+ },
+ "NFE2L2_D402N": {
+  "sift": 0.06,
+  "polyphen": 0.122,
+  "amino_acids": "D/N",
+  "protein_start": 402
+ },
+ "NFE2L2_G412K": {
+  "sift": 0.35,
+  "polyphen": 0.333,
+  "amino_acids": "G/K",
+  "protein_start": 412
+ },
+ "NFE2L2_E483K": {
+  "sift": 0.01,
+  "polyphen": 0.981,
+  "amino_acids": "E/K",
+  "protein_start": 483
+ },
+ "NFE2L2_R499W": {
+  "sift": 0,
+  "polyphen": 0.998,
+  "amino_acids": "R/W",
+  "protein_start": 499
+ },
+ "NRAS_D33N": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "D/N",
+  "protein_start": 33
+ },
+ "NRAS_S39F": {
+  "sift": 0.07,
+  "polyphen": null,
+  "amino_acids": "S/F",
+  "protein_start": 39
+ },
+ "NRAS_S136N": {
+  "sift": 0.07,
+  "polyphen": null,
+  "amino_acids": "S/N",
+  "protein_start": 136
+ },
+ "NUDT5_P39F": {
+  "sift": 0,
+  "polyphen": 0.659,
+  "amino_acids": "P/F",
+  "protein_start": 39
+ },
+ "NUDT5_S48L": {
+  "sift": 0.02,
+  "polyphen": 0,
+  "amino_acids": "S/L",
+  "protein_start": 48
+ },
+ "NUDT5_P158L": {
+  "sift": 0,
+  "polyphen": 0.994,
+  "amino_acids": "P/L",
+  "protein_start": 158
+ },
+ "PAX8_H3Y": {
+  "sift": 0.16,
+  "polyphen": null,
+  "amino_acids": "H/Y",
+  "protein_start": 3
+ },
+ "PAX8_R72W": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "R/W",
+  "protein_start": 72
+ },
+ "PAX8_G78S": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 78
+ },
+ "PAX8_R110W": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "R/W",
+  "protein_start": 110
+ },
+ "PAX8_G177S": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 177
+ },
+ "PAX8_H254Y": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "H/Y",
+  "protein_start": 254
+ },
+ "PAX8_E258K": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "E/K",
+  "protein_start": 258
+ },
+ "PAX8_P280F": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "P/F",
+  "protein_start": 280
+ },
+ "PAX8_P304F": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "P/F",
+  "protein_start": 304
+ },
+ "PAX8_E310K": {
+  "sift": 0.01,
+  "polyphen": null,
+  "amino_acids": "E/K",
+  "protein_start": 310
+ },
+ "PAX8_G382K": {
+  "sift": 0,
+  "polyphen": null,
+  "amino_acids": "G/K",
+  "protein_start": 382
+ },
+ "PAX8_G384S": {
+  "sift": 0.08,
+  "polyphen": null,
+  "amino_acids": "G/S",
+  "protein_start": 384
+ },
+ "PAX8_E415K": {
+  "sift": 0.01,
+  "polyphen": null,
+  "amino_acids": "E/K",
+  "protein_start": 415
+ },
+ "PEX10_L60F": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "L/F",
+  "protein_start": 60
+ },
+ "PEX10_V74I": {
+  "sift": 0,
+  "polyphen": 0.998,
+  "amino_acids": "V/I",
+  "protein_start": 74
+ },
+ "PEX10_V86M": {
+  "sift": 0,
+  "polyphen": 0.981,
+  "amino_acids": "V/M",
+  "protein_start": 86
+ },
+ "PEX10_G93S": {
+  "sift": 0.33,
+  "polyphen": 0.027,
+  "amino_acids": "G/S",
+  "protein_start": 93
+ },
+ "PEX10_G132K": {
+  "sift": 0.02,
+  "polyphen": 0.025,
+  "amino_acids": "G/K",
+  "protein_start": 132
+ },
+ "PEX10_T153I": {
+  "sift": 0,
+  "polyphen": 0.513,
+  "amino_acids": "T/I",
+  "protein_start": 153
+ },
+ "PEX10_R157K": {
+  "sift": 0.51,
+  "polyphen": 0.015,
+  "amino_acids": "R/K",
+  "protein_start": 157
+ },
+ "PEX10_P207L": {
+  "sift": 0.59,
+  "polyphen": 0.003,
+  "amino_acids": "P/L",
+  "protein_start": 207
+ },
+ "PEX10_R212K": {
+  "sift": 0.27,
+  "polyphen": 0,
+  "amino_acids": "R/K",
+  "protein_start": 212
+ },
+ "PEX10_G289S": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "G/S",
+  "protein_start": 289
+ },
+ "PEX6_E33K": {
+  "sift": 0.34,
+  "polyphen": 0,
+  "amino_acids": "E/K",
+  "protein_start": 33
+ },
+ "PEX6_T64I": {
+  "sift": 0.21,
+  "polyphen": 0,
+  "amino_acids": "T/I",
+  "protein_start": 64
+ },
+ "PEX6_S88F": {
+  "sift": 0.01,
+  "polyphen": 0.067,
+  "amino_acids": "S/F",
+  "protein_start": 88
+ },
+ "PEX6_P100L": {
+  "sift": 0.01,
+  "polyphen": 0.912,
+  "amino_acids": "P/L",
+  "protein_start": 100
+ },
+ "PEX6_T110I": {
+  "sift": 0.03,
+  "polyphen": 0.014,
+  "amino_acids": "T/I",
+  "protein_start": 110
+ },
+ "PEX6_P132L": {
+  "sift": 0.54,
+  "polyphen": 0.138,
+  "amino_acids": "P/L",
+  "protein_start": 132
+ },
+ "PEX6_V138M": {
+  "sift": 0,
+  "polyphen": 0.255,
+  "amino_acids": "V/M",
+  "protein_start": 138
+ },
+ "PEX6_V157M": {
+  "sift": 0,
+  "polyphen": 0.125,
+  "amino_acids": "V/M",
+  "protein_start": 157
+ },
+ "PEX6_T158I": {
+  "sift": 0.01,
+  "polyphen": 0.981,
+  "amino_acids": "T/I",
+  "protein_start": 158
+ },
+ "PEX6_T190I": {
+  "sift": 0.21,
+  "polyphen": 0.007,
+  "amino_acids": "T/I",
+  "protein_start": 190
+ },
+ "PEX6_L194F": {
+  "sift": 0.05,
+  "polyphen": 0.92,
+  "amino_acids": "L/F",
+  "protein_start": 194
+ },
+ "PEX6_G200K": {
+  "sift": 0.04,
+  "polyphen": 0.809,
+  "amino_acids": "G/K",
+  "protein_start": 200
+ },
+ "PEX6_T201I": {
+  "sift": 0.17,
+  "polyphen": 0.148,
+  "amino_acids": "T/I",
+  "protein_start": 201
+ },
+ "PEX6_L215F": {
+  "sift": 0,
+  "polyphen": 0.259,
+  "amino_acids": "L/F",
+  "protein_start": 215
+ },
+ "PEX6_L217F": {
+  "sift": 0.03,
+  "polyphen": 0.884,
+  "amino_acids": "L/F",
+  "protein_start": 217
+ },
+ "PEX6_L251F": {
+  "sift": 0.27,
+  "polyphen": 0.022,
+  "amino_acids": "L/F",
+  "protein_start": 251
+ },
+ "PEX6_P257F": {
+  "sift": 0.26,
+  "polyphen": 0.891,
+  "amino_acids": "P/F",
+  "protein_start": 257
+ },
+ "PEX6_E290K": {
+  "sift": 0.59,
+  "polyphen": 0.455,
+  "amino_acids": "E/K",
+  "protein_start": 290
+ },
+ "PEX6_E324K": {
+  "sift": 0.03,
+  "polyphen": 0.082,
+  "amino_acids": "E/K",
+  "protein_start": 324
+ },
+ "PEX6_T333I": {
+  "sift": 0.2,
+  "polyphen": 0,
+  "amino_acids": "T/I",
+  "protein_start": 333
+ },
+ "PEX6_G335K": {
+  "sift": 0.01,
+  "polyphen": 0.013,
+  "amino_acids": "G/K",
+  "protein_start": 335
+ },
+ "PEX6_P451L": {
+  "sift": 0,
+  "polyphen": 0.398,
+  "amino_acids": "P/L",
+  "protein_start": 451
+ },
+ "PEX6_C500Y": {
+  "sift": 0,
+  "polyphen": 0.941,
+  "amino_acids": "C/Y",
+  "protein_start": 500
+ },
+ "PEX6_R522Q": {
+  "sift": 0.71,
+  "polyphen": 0.321,
+  "amino_acids": "R/Q",
+  "protein_start": 522
+ },
+ "PEX6_V525I": {
+  "sift": 0.3,
+  "polyphen": 0.038,
+  "amino_acids": "V/I",
+  "protein_start": 525
+ },
+ "PEX6_T529I": {
+  "sift": 0.01,
+  "polyphen": 0.668,
+  "amino_acids": "T/I",
+  "protein_start": 529
+ },
+ "PEX6_R536W": {
+  "sift": 0.01,
+  "polyphen": 0.061,
+  "amino_acids": "R/W",
+  "protein_start": 536
+ },
+ "PEX6_P594L": {
+  "sift": 0.02,
+  "polyphen": 0.277,
+  "amino_acids": "P/L",
+  "protein_start": 594
+ },
+ "PEX6_T648I": {
+  "sift": 0.09,
+  "polyphen": 0.009,
+  "amino_acids": "T/I",
+  "protein_start": 648
+ },
+ "PEX6_T660I": {
+  "sift": 0.02,
+  "polyphen": 0.003,
+  "amino_acids": "T/I",
+  "protein_start": 660
+ },
+ "PEX6_S703F": {
+  "sift": 0.32,
+  "polyphen": 0.097,
+  "amino_acids": "S/F",
+  "protein_start": 703
+ },
+ "PEX6_E729K": {
+  "sift": 0.01,
+  "polyphen": 0.94,
+  "amino_acids": "E/K",
+  "protein_start": 729
+ },
+ "PEX6_S738L": {
+  "sift": 0,
+  "polyphen": 0.94,
+  "amino_acids": "S/L",
+  "protein_start": 738
+ },
+ "PEX6_V757I": {
+  "sift": 0.02,
+  "polyphen": 0.969,
+  "amino_acids": "V/I",
+  "protein_start": 757
+ },
+ "PEX6_D803N": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "D/N",
+  "protein_start": 803
+ },
+ "PEX6_L830F": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "L/F",
+  "protein_start": 830
+ },
+ "PEX6_S884N": {
+  "sift": 0.12,
+  "polyphen": 0.611,
+  "amino_acids": "S/N",
+  "protein_start": 884
+ },
+ "PEX6_V899I": {
+  "sift": 0.18,
+  "polyphen": 0.029,
+  "amino_acids": "V/I",
+  "protein_start": 899
+ },
+ "PEX6_G911S": {
+  "sift": 0.01,
+  "polyphen": 1,
+  "amino_acids": "G/S",
+  "protein_start": 911
+ },
+ "PEX6_D913N": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "D/N",
+  "protein_start": 913
+ },
+ "PEX6_V962I": {
+  "sift": 0.03,
+  "polyphen": 0.031,
+  "amino_acids": "V/I",
+  "protein_start": 962
+ },
+ "PEX6_E966K": {
+  "sift": 0,
+  "polyphen": 0.949,
+  "amino_acids": "E/K",
+  "protein_start": 966
+ },
+ "PIK3CA_S6L": {
+  "sift": 0,
+  "polyphen": 0.69,
+  "amino_acids": "S/L",
+  "protein_start": 6
+ },
+ "PIK3CA_E23K": {
+  "sift": 0,
+  "polyphen": 0.01,
+  "amino_acids": "E/K",
+  "protein_start": 23
+ },
+ "PIK3CA_D129N": {
+  "sift": 0.27,
+  "polyphen": 0.113,
+  "amino_acids": "D/N",
+  "protein_start": 129
+ },
+ "PIK3CA_T322I": {
+  "sift": 0.18,
+  "polyphen": 0.003,
+  "amino_acids": "T/I",
+  "protein_start": 322
+ },
+ "PIK3CA_S323F": {
+  "sift": 0.02,
+  "polyphen": 0.194,
+  "amino_acids": "S/F",
+  "protein_start": 323
+ },
+ "PIK3CA_S332N": {
+  "sift": 0.4,
+  "polyphen": 0,
+  "amino_acids": "S/N",
+  "protein_start": 332
+ },
+ "PIK3CA_V409I": {
+  "sift": 0.06,
+  "polyphen": 0.871,
+  "amino_acids": "V/I",
+  "protein_start": 409
+ },
+ "PIK3CA_H419Y": {
+  "sift": 0.19,
+  "polyphen": 0.96,
+  "amino_acids": "H/Y",
+  "protein_start": 419
+ },
+ "PIK3CA_L445F": {
+  "sift": 0,
+  "polyphen": 0.961,
+  "amino_acids": "L/F",
+  "protein_start": 445
+ },
+ "PIK3CA_G463K": {
+  "sift": 0,
+  "polyphen": 0.871,
+  "amino_acids": "G/K",
+  "protein_start": 463
+ },
+ "PIK3CA_E476K": {
+  "sift": 0.01,
+  "polyphen": 0.392,
+  "amino_acids": "E/K",
+  "protein_start": 476
+ },
+ "PIK3CA_E493K": {
+  "sift": 0.07,
+  "polyphen": 0.636,
+  "amino_acids": "E/K",
+  "protein_start": 493
+ },
+ "PIK3CA_P592L": {
+  "sift": 0.85,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 592
+ },
+ "PIK3CA_T659I": {
+  "sift": 0.39,
+  "polyphen": 0.019,
+  "amino_acids": "T/I",
+  "protein_start": 659
+ },
+ "PIK3CA_S690F": {
+  "sift": 0,
+  "polyphen": 0.593,
+  "amino_acids": "S/F",
+  "protein_start": 690
+ },
+ "PIK3CA_G696K": {
+  "sift": 0,
+  "polyphen": 0.997,
+  "amino_acids": "G/K",
+  "protein_start": 696
+ },
+ "PIK3CA_T716I": {
+  "sift": 0,
+  "polyphen": 0.921,
+  "amino_acids": "T/I",
+  "protein_start": 716
+ },
+ "PIK3CA_L719F": {
+  "sift": 0.02,
+  "polyphen": 0.975,
+  "amino_acids": "L/F",
+  "protein_start": 719
+ },
+ "PIK3CA_P757F": {
+  "sift": 0.06,
+  "polyphen": 0.87,
+  "amino_acids": "P/F",
+  "protein_start": 757
+ },
+ "PIK3CA_G762K": {
+  "sift": 0,
+  "polyphen": 0.54,
+  "amino_acids": "G/K",
+  "protein_start": 762
+ },
+ "PIK3CA_P778L": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "P/L",
+  "protein_start": 778
+ },
+ "PIK3CA_E791K": {
+  "sift": 0.04,
+  "polyphen": 0.354,
+  "amino_acids": "E/K",
+  "protein_start": 791
+ },
+ "PIK3CA_S840L": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "S/L",
+  "protein_start": 840
+ },
+ "PIK3CA_G914K": {
+  "sift": 0.02,
+  "polyphen": 0.974,
+  "amino_acids": "G/K",
+  "protein_start": 914
+ },
+ "PIK3CA_H940Y": {
+  "sift": 0,
+  "polyphen": 0.945,
+  "amino_acids": "H/Y",
+  "protein_start": 940
+ },
+ "PIK3CA_D959N": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "D/N",
+  "protein_start": 959
+ },
+ "PIK3CA_T1052I": {
+  "sift": 0.05,
+  "polyphen": 0.704,
+  "amino_acids": "T/I",
+  "protein_start": 1052
+ },
+ "PMAIP1_S47F": {
+  "sift": 0.14,
+  "polyphen": 0.007,
+  "amino_acids": "S/F",
+  "protein_start": 47
+ },
+ "POLR1C_R78Q": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "R/Q",
+  "protein_start": 78
+ },
+ "POLR1C_L106F": {
+  "sift": 0.01,
+  "polyphen": 0.964,
+  "amino_acids": "L/F",
+  "protein_start": 106
+ },
+ "POLR1C_R125Q": {
+  "sift": 0.03,
+  "polyphen": 0.718,
+  "amino_acids": "R/Q",
+  "protein_start": 125
+ },
+ "POLR1C_D155N": {
+  "sift": 0.07,
+  "polyphen": 0.073,
+  "amino_acids": "D/N",
+  "protein_start": 155
+ },
+ "POLR1C_T170I": {
+  "sift": 0,
+  "polyphen": 0.54,
+  "amino_acids": "T/I",
+  "protein_start": 170
+ },
+ "POLR1C_T174I": {
+  "sift": 0.06,
+  "polyphen": 0.027,
+  "amino_acids": "T/I",
+  "protein_start": 174
+ },
+ "POLR1C_D183N": {
+  "sift": 0.06,
+  "polyphen": 0.195,
+  "amino_acids": "D/N",
+  "protein_start": 183
+ },
+ "POLR1C_L198F": {
+  "sift": 0.01,
+  "polyphen": 0.838,
+  "amino_acids": "L/F",
+  "protein_start": 198
+ },
+ "POLR1C_V215I": {
+  "sift": 0.06,
+  "polyphen": 0.163,
+  "amino_acids": "V/I",
+  "protein_start": 215
+ },
+ "POLR1C_V264M": {
+  "sift": 0.02,
+  "polyphen": 0.851,
+  "amino_acids": "V/M",
+  "protein_start": 264
+ },
+ "POLR1C_S309F": {
+  "sift": 0,
+  "polyphen": 0.85,
+  "amino_acids": "S/F",
+  "protein_start": 309
+ },
+ "POLR1C_G331K": {
+  "sift": 0.6,
+  "polyphen": 0.03,
+  "amino_acids": "G/K",
+  "protein_start": 331
+ },
+ "POLR1C_E339K": {
+  "sift": 0.05,
+  "polyphen": 0.766,
+  "amino_acids": "E/K",
+  "protein_start": 339
+ },
+ "RNH1_T98M": {
+  "sift": 0,
+  "polyphen": 0.751,
+  "amino_acids": "T/M",
+  "protein_start": 98
+ },
+ "RNH1_E117K": {
+  "sift": 0.05,
+  "polyphen": 0.945,
+  "amino_acids": "E/K",
+  "protein_start": 117
+ },
+ "RNH1_L124F": {
+  "sift": 0.01,
+  "polyphen": 0.091,
+  "amino_acids": "L/F",
+  "protein_start": 124
+ },
+ "RNH1_R167K": {
+  "sift": 0.18,
+  "polyphen": 0.084,
+  "amino_acids": "R/K",
+  "protein_start": 167
+ },
+ "RNH1_R188C": {
+  "sift": 0.02,
+  "polyphen": 0.969,
+  "amino_acids": "R/C",
+  "protein_start": 188
+ },
+ "RNH1_R259K": {
+  "sift": 0.62,
+  "polyphen": 0.035,
+  "amino_acids": "R/K",
+  "protein_start": 259
+ },
+ "RNH1_T269I": {
+  "sift": 0,
+  "polyphen": 0.299,
+  "amino_acids": "T/I",
+  "protein_start": 269
+ },
+ "RNH1_P368L": {
+  "sift": 0,
+  "polyphen": 0.6,
+  "amino_acids": "P/L",
+  "protein_start": 368
+ },
+ "SF3B1_G46K": {
+  "sift": 0.06,
+  "polyphen": 0,
+  "amino_acids": "G/K",
+  "protein_start": 46
+ },
+ "SF3B1_D93N": {
+  "sift": 0.02,
+  "polyphen": 0.116,
+  "amino_acids": "D/N",
+  "protein_start": 93
+ },
+ "SF3B1_E131K": {
+  "sift": 0.01,
+  "polyphen": 0.015,
+  "amino_acids": "E/K",
+  "protein_start": 131
+ },
+ "SF3B1_P192L": {
+  "sift": 0.04,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 192
+ },
+ "SF3B1_P212L": {
+  "sift": 0.02,
+  "polyphen": 0.007,
+  "amino_acids": "P/L",
+  "protein_start": 212
+ },
+ "SF3B1_T227I": {
+  "sift": 0.04,
+  "polyphen": 0.011,
+  "amino_acids": "T/I",
+  "protein_start": 227
+ },
+ "SF3B1_E234K": {
+  "sift": 0.03,
+  "polyphen": 0.444,
+  "amino_acids": "E/K",
+  "protein_start": 234
+ },
+ "SF3B1_T235I": {
+  "sift": 0.01,
+  "polyphen": 0.916,
+  "amino_acids": "T/I",
+  "protein_start": 235
+ },
+ "SF3B1_P249L": {
+  "sift": 0,
+  "polyphen": 0.975,
+  "amino_acids": "P/L",
+  "protein_start": 249
+ },
+ "SF3B1_R289C": {
+  "sift": 0,
+  "polyphen": 0.968,
+  "amino_acids": "R/C",
+  "protein_start": 289
+ },
+ "SF3B1_P355F": {
+  "sift": 0.01,
+  "polyphen": 0.034,
+  "amino_acids": "P/F",
+  "protein_start": 355
+ },
+ "SF3B1_G361S": {
+  "sift": 0.02,
+  "polyphen": 0.975,
+  "amino_acids": "G/S",
+  "protein_start": 361
+ },
+ "SF3B1_E403K": {
+  "sift": 0,
+  "polyphen": 0.94,
+  "amino_acids": "E/K",
+  "protein_start": 403
+ },
+ "SF3B1_V422I": {
+  "sift": 0.41,
+  "polyphen": 0.009,
+  "amino_acids": "V/I",
+  "protein_start": 422
+ },
+ "SF3B1_G443N": {
+  "sift": 0,
+  "polyphen": 0.977,
+  "amino_acids": "G/N",
+  "protein_start": 443
+ },
+ "SF3B1_D586N": {
+  "sift": 0,
+  "polyphen": 0.599,
+  "amino_acids": "D/N",
+  "protein_start": 586
+ },
+ "SF3B1_P615F": {
+  "sift": 0,
+  "polyphen": 0.998,
+  "amino_acids": "P/F",
+  "protein_start": 615
+ },
+ "SF3B1_D618N": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "D/N",
+  "protein_start": 618
+ },
+ "SF3B1_D621N": {
+  "sift": 0,
+  "polyphen": 0.979,
+  "amino_acids": "D/N",
+  "protein_start": 621
+ },
+ "SF3B1_V687I": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "V/I",
+  "protein_start": 687
+ },
+ "SF3B1_E714K": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "E/K",
+  "protein_start": 714
+ },
+ "SF3B1_E760K": {
+  "sift": 0.04,
+  "polyphen": 0.213,
+  "amino_acids": "E/K",
+  "protein_start": 760
+ },
+ "SF3B1_E768K": {
+  "sift": 0,
+  "polyphen": 0.583,
+  "amino_acids": "E/K",
+  "protein_start": 768
+ },
+ "SF3B1_T871I": {
+  "sift": 0,
+  "polyphen": 0.312,
+  "amino_acids": "T/I",
+  "protein_start": 871
+ },
+ "SF3B1_L994F": {
+  "sift": 0,
+  "polyphen": 0.985,
+  "amino_acids": "L/F",
+  "protein_start": 994
+ },
+ "SF3B1_R1027K": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "R/K",
+  "protein_start": 1027
+ },
+ "SF3B1_G1082N": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "G/N",
+  "protein_start": 1082
+ },
+ "SF3B1_L1101F": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "L/F",
+  "protein_start": 1101
+ },
+ "SF3B1_E1135K": {
+  "sift": 0,
+  "polyphen": 0.983,
+  "amino_acids": "E/K",
+  "protein_start": 1135
+ },
+ "SF3B1_R1137K": {
+  "sift": 0.02,
+  "polyphen": 0.348,
+  "amino_acids": "R/K",
+  "protein_start": 1137
+ },
+ "SF3B1_V1230I": {
+  "sift": 0.01,
+  "polyphen": 0.014,
+  "amino_acids": "V/I",
+  "protein_start": 1230
+ },
+ "SF3B1_V1239I": {
+  "sift": 0.03,
+  "polyphen": 0.051,
+  "amino_acids": "V/I",
+  "protein_start": 1239
+ },
+ "SF3B1_G1242K": {
+  "sift": 0,
+  "polyphen": 0.985,
+  "amino_acids": "G/K",
+  "protein_start": 1242
+ },
+ "SF3B1_V1264I": {
+  "sift": 0.09,
+  "polyphen": 0.014,
+  "amino_acids": "V/I",
+  "protein_start": 1264
+ },
+ "SF3B1_D1291N": {
+  "sift": 0.27,
+  "polyphen": 0.003,
+  "amino_acids": "D/N",
+  "protein_start": 1291
+ },
+ "SLC25A28_P19L": {
+  "sift": 0.02,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 19
+ },
+ "SLC25A28_S26L": {
+  "sift": 0.1,
+  "polyphen": 0,
+  "amino_acids": "S/L",
+  "protein_start": 26
+ },
+ "SLC25A28_R39W": {
+  "sift": 0.01,
+  "polyphen": 0,
+  "amino_acids": "R/W",
+  "protein_start": 39
+ },
+ "SLC25A28_D58N": {
+  "sift": 0.07,
+  "polyphen": 0.001,
+  "amino_acids": "D/N",
+  "protein_start": 58
+ },
+ "SLC25A28_E86K": {
+  "sift": 0.02,
+  "polyphen": 0.999,
+  "amino_acids": "E/K",
+  "protein_start": 86
+ },
+ "SLC25A28_P92F": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "P/F",
+  "protein_start": 92
+ },
+ "SLC25A28_R123K": {
+  "sift": 0.11,
+  "polyphen": 0.043,
+  "amino_acids": "R/K",
+  "protein_start": 123
+ },
+ "SLC25A28_V136I": {
+  "sift": 0.4,
+  "polyphen": 0.046,
+  "amino_acids": "V/I",
+  "protein_start": 136
+ },
+ "SLC25A28_T137I": {
+  "sift": 0.02,
+  "polyphen": 0.068,
+  "amino_acids": "T/I",
+  "protein_start": 137
+ },
+ "SLC25A28_E153K": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "E/K",
+  "protein_start": 153
+ },
+ "SLC25A28_V236I": {
+  "sift": 1,
+  "polyphen": 0.029,
+  "amino_acids": "V/I",
+  "protein_start": 236
+ },
+ "SLC25A28_T245I": {
+  "sift": 0.01,
+  "polyphen": 0.606,
+  "amino_acids": "T/I",
+  "protein_start": 245
+ },
+ "SLC25A28_L266F": {
+  "sift": 0.04,
+  "polyphen": 0.413,
+  "amino_acids": "L/F",
+  "protein_start": 266
+ },
+ "SLC25A28_T287I": {
+  "sift": 0,
+  "polyphen": 0.998,
+  "amino_acids": "T/I",
+  "protein_start": 287
+ },
+ "SLC25A28_T302I": {
+  "sift": 0.02,
+  "polyphen": 0.305,
+  "amino_acids": "T/I",
+  "protein_start": 302
+ },
+ "SLC25A28_T314M": {
+  "sift": 0.02,
+  "polyphen": 0.294,
+  "amino_acids": "T/M",
+  "protein_start": 314
+ },
+ "SLC25A28_P337L": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "P/L",
+  "protein_start": 337
+ },
+ "STEAP3_P215L": {
+  "sift": 0,
+  "polyphen": 0.528,
+  "amino_acids": "P/L",
+  "protein_start": 215
+ },
+ "TFRC_T21I": {
+  "sift": 0,
+  "polyphen": 0.85,
+  "amino_acids": "T/I",
+  "protein_start": 21
+ },
+ "TFRC_T104I": {
+  "sift": 0.07,
+  "polyphen": 0.017,
+  "amino_acids": "T/I",
+  "protein_start": 104
+ },
+ "TFRC_V255M": {
+  "sift": 0.29,
+  "polyphen": 0.98,
+  "amino_acids": "V/M",
+  "protein_start": 255
+ },
+ "TFRC_T359I": {
+  "sift": 0.25,
+  "polyphen": 0,
+  "amino_acids": "T/I",
+  "protein_start": 359
+ },
+ "TFRC_H401Y": {
+  "sift": 0,
+  "polyphen": 0.237,
+  "amino_acids": "H/Y",
+  "protein_start": 401
+ },
+ "TFRC_S434L": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "S/L",
+  "protein_start": 434
+ },
+ "TFRC_V437I": {
+  "sift": 0.09,
+  "polyphen": 0.094,
+  "amino_acids": "V/I",
+  "protein_start": 437
+ },
+ "TFRC_D457N": {
+  "sift": 0,
+  "polyphen": 0.793,
+  "amino_acids": "D/N",
+  "protein_start": 457
+ },
+ "TFRC_G549K": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "G/K",
+  "protein_start": 549
+ },
+ "TFRC_C556Y": {
+  "sift": 1,
+  "polyphen": 0.417,
+  "amino_acids": "C/Y",
+  "protein_start": 556
+ },
+ "TFRC_T561I": {
+  "sift": 0.12,
+  "polyphen": 0.054,
+  "amino_acids": "T/I",
+  "protein_start": 561
+ },
+ "TFRC_E578K": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "E/K",
+  "protein_start": 578
+ },
+ "TFRC_P581F": {
+  "sift": 0.05,
+  "polyphen": 0.953,
+  "amino_acids": "P/F",
+  "protein_start": 581
+ },
+ "TFRC_L749F": {
+  "sift": 0,
+  "polyphen": 0.895,
+  "amino_acids": "L/F",
+  "protein_start": 749
+ },
+ "TNFSF10_T39I": {
+  "sift": 0.02,
+  "polyphen": 0.85,
+  "amino_acids": "T/I",
+  "protein_start": 39
+ },
+ "TNFSF10_S72N": {
+  "sift": 0.44,
+  "polyphen": 0,
+  "amino_acids": "S/N",
+  "protein_start": 72
+ },
+ "TNFSF10_R149C": {
+  "sift": 0.01,
+  "polyphen": 0.949,
+  "amino_acids": "R/C",
+  "protein_start": 149
+ },
+ "TNFSF10_S153F": {
+  "sift": 0.01,
+  "polyphen": 0.389,
+  "amino_acids": "S/F",
+  "protein_start": 153
+ },
+ "TNFSF10_L239F": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "L/F",
+  "protein_start": 239
+ },
+ "TNFSF10_S241F": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "S/F",
+  "protein_start": 241
+ },
+ "YAP1_P11L": {
+  "sift": 0,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 11
+ },
+ "YAP1_P20L": {
+  "sift": 0.02,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 20
+ },
+ "YAP1_P29L": {
+  "sift": 0,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 29
+ },
+ "YAP1_G34K": {
+  "sift": 0.15,
+  "polyphen": 0,
+  "amino_acids": "G/K",
+  "protein_start": 34
+ },
+ "YAP1_P45L": {
+  "sift": 0,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 45
+ },
+ "YAP1_V55M": {
+  "sift": 0,
+  "polyphen": 0.375,
+  "amino_acids": "V/M",
+  "protein_start": 55
+ },
+ "YAP1_V80M": {
+  "sift": 0.03,
+  "polyphen": 0.122,
+  "amino_acids": "V/M",
+  "protein_start": 80
+ },
+ "YAP1_R87K": {
+  "sift": 0.02,
+  "polyphen": 0.017,
+  "amino_acids": "R/K",
+  "protein_start": 87
+ },
+ "YAP1_R106Q": {
+  "sift": 0.02,
+  "polyphen": 0.003,
+  "amino_acids": "R/Q",
+  "protein_start": 106
+ },
+ "YAP1_V123I": {
+  "sift": 0.09,
+  "polyphen": 0.006,
+  "amino_acids": "V/I",
+  "protein_start": 123
+ },
+ "YAP1_G150S": {
+  "sift": 0.06,
+  "polyphen": 0.984,
+  "amino_acids": "G/S",
+  "protein_start": 150
+ },
+ "YAP1_R161Q": {
+  "sift": 0.05,
+  "polyphen": 0.014,
+  "amino_acids": "R/Q",
+  "protein_start": 161
+ },
+ "YAP1_P172F": {
+  "sift": 0,
+  "polyphen": 0.577,
+  "amino_acids": "P/F",
+  "protein_start": 172
+ },
+ "YAP1_V220M": {
+  "sift": 0.09,
+  "polyphen": 0.811,
+  "amino_acids": "V/M",
+  "protein_start": 220
+ },
+ "YAP1_P231F": {
+  "sift": 0,
+  "polyphen": 0.971,
+  "amino_acids": "P/F",
+  "protein_start": 231
+ },
+ "YAP1_G293S": {
+  "sift": 0.04,
+  "polyphen": 0.985,
+  "amino_acids": "G/S",
+  "protein_start": 293
+ },
+ "YAP1_P353L": {
+  "sift": 0.01,
+  "polyphen": 0.998,
+  "amino_acids": "P/L",
+  "protein_start": 353
+ },
+ "YAP1_T354I": {
+  "sift": 0.02,
+  "polyphen": 0.305,
+  "amino_acids": "T/I",
+  "protein_start": 354
+ },
+ "YAP1_D415N": {
+  "sift": 0,
+  "polyphen": 0.993,
+  "amino_acids": "D/N",
+  "protein_start": 415
+ },
+ "YAP1_R440H": {
+  "sift": 0.05,
+  "polyphen": 0.267,
+  "amino_acids": "R/H",
+  "protein_start": 440
+ },
+ "YAP1_L445F": {
+  "sift": 0,
+  "polyphen": 0.996,
+  "amino_acids": "L/F",
+  "protein_start": 445
+ }
+}

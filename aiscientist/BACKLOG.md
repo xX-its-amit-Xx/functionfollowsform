@@ -4,33 +4,24 @@
       base_rate and the measured-ceiling text; 0 hard failures, leak audit clean, all four behaviours
       verified on a served box. The measure list was struck - proto5 already published it. REMAINING:
       pack proto6, re-run holdout_probe with be_editor in its list, regenerate SUBMISSION for v6.
-- [ ] ~~PROTO6 original scope~~ (D-058 explains why they are batched - each
-      prose edit invalidates check_notes and forces a repair, a repack and a re-send):
-      1. the measured +0.7578 ceiling and the 64.8% fatal-replication rate in the agent-visible text,
-      2. a purchasable `be_editor` - the same change under the other base editor, a real replicate
-         (measurable changes only; it needs its OWN hold-out gate, which D-058 showed is not inherited),
-      3. a purchasable calibration item - the fatal base rate among the MEASURABLE changes of the
-         protein in front of the agent (D-056: calibration doubled what a weak ranking delivered),
-      4. a MEASURE LIST up front (D-055: a collaborator's agent had 15 of 16 experiments refused as
-         never-measured and gave up after one success).
-      Then `broadbox check`, `leak_audit.py`, `holdout_probe.py` with be_editor in its list, and pack.
 
 - [x] ~~ASK THE COLLABORATOR ABOUT DISTANCE-ZERO NEIGHBOURS~~ **SETTLED without asking** (D-058):
       every box's replay table has one row per change, 3,467 of 3,467, with no editor or cell-line
       column, so a pool built by probing our box cannot hold an editor twin. The artefact was in my
       script only. Their number is unaffected.
-- [ ] **QUOTE EVERY TASK-1 SCORE AGAINST +0.7578** (D-057): done in SUBMISSION.md and the dashboard;
-      the BOX TEXT is the remainder and rides with the proto6 edit below.
-- [ ] **ADD A STRUCTURAL DUPLICATE CHECK TO leak_audit.py** (D-057): a held-out change whose twin
-      measurement is purchasable is a leak that no string search can see, because the twin carries a
-      different number for the same biology. proto5 passes today (0 of 122); the check should keep it
-      that way.
-- [ ] **Sell `be_editor`** (D-057): the same change measured by the other base editor - a real
-      replicate, free orthogonal evidence, and the kind of purchase Amit asked for. Measurable
-      changes only, exactly as `be_guide` is, or it hands over any A375 held-out answer.
-- [ ] **Make calibration PURCHASABLE** (D-056): an item that returns the fatal base rate for the
-      protein in front of the agent, or a few labelled anchors spanning the cut. Cheap, not the answer
-      key, and it removes a failure mode we have now measured.
+- [x] ~~Quote every task-1 score against +0.7578~~ **DONE** (D-057, D-059): in SUBMISSION.md, the
+      dashboard, and proto6's agent-visible text.
+
+- [x] ~~Add a structural duplicate check to leak_audit.py~~ **SUPERSEDED** (D-058): harness/
+      holdout_probe.py answers the stronger question by ASKING the served box for every held-out
+      change under every base-editing purchase. 854 of 976 refused, 0 served (D-060).
+
+- [x] ~~Sell be_editor~~ **DONE** (D-059): 2 credits, 3,023 replicated changes published as
+      editor_replicates, hold-out gate inherited by the be_ naming convention and tested.
+
+- [x] ~~Make calibration purchasable~~ **DONE** (D-059): `base_rate`, 1 credit, the fatal share
+      among a protein's MEASURABLE changes. BRCA1 returns 0.3028 against a panel rate near 12%.
+
 - [x] ~~Give proto5 a MEASURE LIST~~ **ALREADY EXISTED** (D-059): measured_conditions publishes all
       3,467 purchasable changes, with assay_coverage, positions, guide_counts and five anchors. The
       collaborator's stalled agent was in proto2, which lacked it. Original note: (D-055): a collaborator's agent had 15 of 16 experiment attempts
