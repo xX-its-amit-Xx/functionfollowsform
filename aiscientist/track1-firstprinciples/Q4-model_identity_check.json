@@ -1,0 +1,290 @@
+{
+ "BCL2L1": {
+  "model": "AF-Q07817-F1",
+  "rows": 12,
+  "identity_ok": 12,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q07817",
+  "af_sequence_equals_canonical": true
+ },
+ "BCL2L2": {
+  "model": "AF-Q92843-F1",
+  "rows": 12,
+  "identity_ok": 12,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q92843",
+  "af_sequence_equals_canonical": true
+ },
+ "BRCA1": {
+  "model": "AF-P38398-F1",
+  "rows": 12,
+  "identity_ok": 12,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P38398-7",
+  "af_sequence_equals_canonical": true
+ },
+ "CD33": {
+  "model": "AF-P20138-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P20138",
+  "af_sequence_equals_canonical": true
+ },
+ "CUL3": {
+  "model": "AF-Q13618-F1",
+  "rows": 18,
+  "identity_ok": 18,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q13618",
+  "af_sequence_equals_canonical": true
+ },
+ "EEF2": {
+  "model": "AF-P13639-F1",
+  "rows": 72,
+  "identity_ok": 72,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P13639",
+  "af_sequence_equals_canonical": true
+ },
+ "ERBB2": {
+  "model": "AF-P04626-F1",
+  "rows": 72,
+  "identity_ok": 72,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P04626",
+  "af_sequence_equals_canonical": true
+ },
+ "FAS": {
+  "model": "AF-P25445-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P25445",
+  "af_sequence_equals_canonical": true
+ },
+ "FBXO42": {
+  "model": "AF-Q6P3S6-F1",
+  "rows": 12,
+  "identity_ok": 12,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q6P3S6",
+  "af_sequence_equals_canonical": true
+ },
+ "HNRNPU": {
+  "model": "AF-Q00839-F1",
+  "rows": 12,
+  "identity_ok": 12,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q00839-2",
+  "af_sequence_equals_canonical": true
+ },
+ "HPRT1": {
+  "model": "AF-P00492-F1",
+  "rows": 12,
+  "identity_ok": 12,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P00492",
+  "af_sequence_equals_canonical": true
+ },
+ "HRAS": {
+  "model": "AF-P01112-F1",
+  "rows": 12,
+  "identity_ok": 12,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P01112",
+  "af_sequence_equals_canonical": true
+ },
+ "ICAM1": {
+  "model": "AF-P05362-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P05362",
+  "af_sequence_equals_canonical": true
+ },
+ "KPNB1": {
+  "model": "AF-Q14974-F1",
+  "rows": 36,
+  "identity_ok": 36,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q14974",
+  "af_sequence_equals_canonical": true
+ },
+ "MCL1": {
+  "model": "AF-Q07820-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q07820",
+  "af_sequence_equals_canonical": true
+ },
+ "MED12": {
+  "model": "AF-Q93074-F1",
+  "rows": 72,
+  "identity_ok": 72,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q93074",
+  "af_sequence_equals_canonical": true
+ },
+ "NF1": {
+  "model": "AF-P21359-5-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P21359-2",
+  "af_sequence_equals_canonical": false
+ },
+ "NF2": {
+  "model": "AF-P35240-F1",
+  "rows": 36,
+  "identity_ok": 36,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P35240",
+  "af_sequence_equals_canonical": true
+ },
+ "NRAS": {
+  "model": "AF-P01111-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P01111",
+  "af_sequence_equals_canonical": true
+ },
+ "NUDT5": {
+  "model": "AF-Q9UKK9-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q9UKK9",
+  "af_sequence_equals_canonical": true
+ },
+ "PELP1": {
+  "model": "AF-Q8IZL8-F1",
+  "rows": 54,
+  "identity_ok": 54,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "ENSP00000301396",
+  "af_sequence_equals_canonical": true
+ },
+ "PEX10": {
+  "model": "AF-O60683-F1",
+  "rows": 30,
+  "identity_ok": 30,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "O60683",
+  "af_sequence_equals_canonical": true
+ },
+ "PEX6": {
+  "model": "AF-Q13608-F1",
+  "rows": 48,
+  "identity_ok": 48,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q13608",
+  "af_sequence_equals_canonical": true
+ },
+ "PIK3CA": {
+  "model": "AF-P42336-F1",
+  "rows": 48,
+  "identity_ok": 48,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P42336",
+  "af_sequence_equals_canonical": true
+ },
+ "POLR1C": {
+  "model": "AF-O15160-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "O15160",
+  "af_sequence_equals_canonical": true
+ },
+ "RNH1": {
+  "model": "AF-P13489-F1",
+  "rows": 60,
+  "identity_ok": 60,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P13489",
+  "af_sequence_equals_canonical": true
+ },
+ "SF3B1": {
+  "model": "AF-O75533-F1",
+  "rows": 30,
+  "identity_ok": 30,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "O75533",
+  "af_sequence_equals_canonical": true
+ },
+ "SLC25A28": {
+  "model": "AF-Q96A46-F1",
+  "rows": 24,
+  "identity_ok": 24,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "Q96A46",
+  "af_sequence_equals_canonical": true
+ },
+ "SNRPD1": {
+  "model": "AF-P62314-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P62314",
+  "af_sequence_equals_canonical": true
+ },
+ "TFRC": {
+  "model": "AF-P02786-F1",
+  "rows": 30,
+  "identity_ok": 30,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P02786",
+  "af_sequence_equals_canonical": true
+ },
+ "TNFSF10": {
+  "model": "AF-P50591-F1",
+  "rows": 12,
+  "identity_ok": 12,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P50591",
+  "af_sequence_equals_canonical": true
+ },
+ "YAP1": {
+  "model": "AF-P46937-F1",
+  "rows": 6,
+  "identity_ok": 6,
+  "identity_mismatch": 0,
+  "residue_absent_from_model": 0,
+  "screen_sequence_id": "P46937",
+  "af_sequence_equals_canonical": true
+ }
+}

@@ -1,0 +1,460 @@
+{
+ "source": "AlphaFold Protein Structure Database, predicted_aligned_error_v6.json",
+ "fetched_utc": "2026-12-02T06:49:17Z",
+ "read": "FULL (the whole PAE matrix was parsed; only the needed cells are kept)",
+ "definition_note": "PAE(i,j) = expected positional error at residue j when aligned on i, in Angstrom. Asymmetric, so both orders are reported.",
+ "pairs": {
+  "AF-O15160-F1:324-120": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-O15160-F1:324-327": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-O60683-F1:10-202": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-O60683-F1:116-146": {
+   "pae_i_to_j_A": 9,
+   "pae_j_to_i_A": 7,
+   "pae_max_A": 9
+  },
+  "AF-O75533-F1:116-124": {
+   "pae_i_to_j_A": 7,
+   "pae_j_to_i_A": 4,
+   "pae_max_A": 7
+  },
+  "AF-O75533-F1:116-827": {
+   "pae_i_to_j_A": 31,
+   "pae_j_to_i_A": 28,
+   "pae_max_A": 31
+  },
+  "AF-O75533-F1:548-468": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-O75533-F1:548-505": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 2
+  },
+  "AF-O75533-F1:768-736": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-O75533-F1:1135-1102": {
+   "pae_i_to_j_A": 5,
+   "pae_j_to_i_A": 4,
+   "pae_max_A": 5
+  },
+  "AF-P00492-F1:70-135": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-P00492-F1:70-200": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 2
+  },
+  "AF-P01112-F1:76-167": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-P02786-F1:339-343": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P04626-F1:379-354": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-P04626-F1:404-368": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P04626-F1:704-871": {
+   "pae_i_to_j_A": 22,
+   "pae_j_to_i_A": 18,
+   "pae_max_A": 22
+  },
+  "AF-P13489-F1:117-146": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P13489-F1:136-110": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-P13489-F1:231-205": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P13639-F1:230-85": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-P13639-F1:230-226": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P13639-F1:431-441": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P13639-F1:742-767": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-P13639-F1:792-767": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-P13639-F1:792-830": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-P20138-F1:172-107": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 3
+  },
+  "AF-P35240-F1:108-310": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-P35240-F1:204-200": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P35240-F1:593-227": {
+   "pae_i_to_j_A": 4,
+   "pae_j_to_i_A": 4,
+   "pae_max_A": 4
+  },
+  "AF-P42336-F1:9-38": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-P42336-F1:9-741": {
+   "pae_i_to_j_A": 4,
+   "pae_j_to_i_A": 4,
+   "pae_max_A": 4
+  },
+  "AF-P42336-F1:476-337": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P42336-F1:493-588": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-P42336-F1:596-627": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P42336-F1:600-567": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P42336-F1:707-704": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P46937-F1:262-260": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-P62314-F1:22-66": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-Q00839-F1:456-462": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-Q00839-F1:486-285": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-Q13608-F1:221-295": {
+   "pae_i_to_j_A": 12,
+   "pae_j_to_i_A": 6,
+   "pae_max_A": 12
+  },
+  "AF-Q13608-F1:324-386": {
+   "pae_i_to_j_A": 4,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 4
+  },
+  "AF-Q13608-F1:649-678": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 3
+  },
+  "AF-Q13618-F1:265-305": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-Q13618-F1:386-688": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-Q13618-F1:386-692": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-Q13618-F1:692-386": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 3
+  },
+  "AF-Q14974-F1:185-147": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 2
+  },
+  "AF-Q14974-F1:185-182": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-Q14974-F1:622-663": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-Q6P3S6-F1:209-205": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-Q8IZL8-F1:224-192": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 4,
+   "pae_max_A": 4
+  },
+  "AF-Q8IZL8-F1:263-214": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-Q8IZL8-F1:283-347": {
+   "pae_i_to_j_A": 7,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 7
+  },
+  "AF-Q8IZL8-F1:375-312": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-Q8IZL8-F1:615-577": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-Q93074-F1:140-138": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 2
+  },
+  "AF-Q93074-F1:140-192": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 2,
+   "pae_max_A": 3
+  },
+  "AF-Q93074-F1:304-270": {
+   "pae_i_to_j_A": 3,
+   "pae_j_to_i_A": 4,
+   "pae_max_A": 4
+  },
+  "AF-Q93074-F1:532-500": {
+   "pae_i_to_j_A": 2,
+   "pae_j_to_i_A": 3,
+   "pae_max_A": 3
+  },
+  "AF-Q93074-F1:532-535": {
+   "pae_i_to_j_A": 1,
+   "pae_j_to_i_A": 1,
+   "pae_max_A": 1
+  },
+  "AF-Q93074-F1:1652-1664": {
+   "pae_i_to_j_A": 8,
+   "pae_j_to_i_A": 9,
+   "pae_max_A": 9
+  }
+ },
+ "models": {
+  "AF-O15160-F1": {
+   "status": "ok",
+   "matrix_n": 346,
+   "bytes": 260087,
+   "max_pae_reported": 31.75
+  },
+  "AF-O60683-F1": {
+   "status": "ok",
+   "matrix_n": 326,
+   "bytes": 275769,
+   "max_pae_reported": 31.75
+  },
+  "AF-O75533-F1": {
+   "status": "ok",
+   "matrix_n": 1304,
+   "bytes": 4717380,
+   "max_pae_reported": 31.75
+  },
+  "AF-P00492-F1": {
+   "status": "ok",
+   "matrix_n": 218,
+   "bytes": 101791,
+   "max_pae_reported": 31.75
+  },
+  "AF-P01112-F1": {
+   "status": "ok",
+   "matrix_n": 189,
+   "bytes": 80921,
+   "max_pae_reported": 31.75
+  },
+  "AF-P02786-F1": {
+   "status": "ok",
+   "matrix_n": 760,
+   "bytes": 1359733,
+   "max_pae_reported": 31.75
+  },
+  "AF-P04626-F1": {
+   "status": "ok",
+   "matrix_n": 1255,
+   "bytes": 4436579,
+   "max_pae_reported": 31.75
+  },
+  "AF-P13489-F1": {
+   "status": "ok",
+   "matrix_n": 461,
+   "bytes": 436835,
+   "max_pae_reported": 31.75
+  },
+  "AF-P13639-F1": {
+   "status": "ok",
+   "matrix_n": 858,
+   "bytes": 1782036,
+   "max_pae_reported": 31.75
+  },
+  "AF-P20138-F1": {
+   "status": "ok",
+   "matrix_n": 364,
+   "bytes": 351680,
+   "max_pae_reported": 31.75
+  },
+  "AF-P35240-F1": {
+   "status": "ok",
+   "matrix_n": 595,
+   "bytes": 898506,
+   "max_pae_reported": 31.75
+  },
+  "AF-P42336-F1": {
+   "status": "ok",
+   "matrix_n": 1068,
+   "bytes": 2579190,
+   "max_pae_reported": 31.75
+  },
+  "AF-P46937-F1": {
+   "status": "ok",
+   "matrix_n": 504,
+   "bytes": 753218,
+   "max_pae_reported": 31.75
+  },
+  "AF-P62314-F1": {
+   "status": "ok",
+   "matrix_n": 119,
+   "bytes": 35575,
+   "max_pae_reported": 31.75
+  },
+  "AF-Q00839-F1": {
+   "status": "ok",
+   "matrix_n": 825,
+   "bytes": 1896142,
+   "max_pae_reported": 31.75
+  },
+  "AF-Q13608-F1": {
+   "status": "ok",
+   "matrix_n": 980,
+   "bytes": 2743378,
+   "max_pae_reported": 31.75
+  },
+  "AF-Q13618-F1": {
+   "status": "ok",
+   "matrix_n": 768,
+   "bytes": 1498389,
+   "max_pae_reported": 31.75
+  },
+  "AF-Q14974-F1": {
+   "status": "ok",
+   "matrix_n": 876,
+   "bytes": 1727511,
+   "max_pae_reported": 31.75
+  },
+  "AF-Q6P3S6-F1": {
+   "status": "ok",
+   "matrix_n": 717,
+   "bytes": 1419040,
+   "max_pae_reported": 31.75
+  },
+  "AF-Q8IZL8-F1": {
+   "status": "ok",
+   "matrix_n": 1130,
+   "bytes": 3658857,
+   "max_pae_reported": 31.75
+  },
+  "AF-Q93074-F1": {
+   "status": "ok",
+   "matrix_n": 2177,
+   "bytes": 13669374,
+   "max_pae_reported": 31.75
+  }
+ },
+ "summary": {
+  "n_pairs": 63,
+  "min": 1,
+  "median": 2,
+  "max": 31,
+  "n_pae_max_le_2A": 34,
+  "n_pae_max_le_4A": 55,
+  "n_pae_max_gt_8A": 5
+ }
+}

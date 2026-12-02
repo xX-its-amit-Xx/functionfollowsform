@@ -1,0 +1,227 @@
+{
+ "_what_this_is": "Published amino-acid exchangeability, expressed as ordered 380-entry quantities. q_ordered = s_ij * pi_j / scale, the instantaneous rate of a reversible model.",
+ "_measure": {
+  "n_ordered_substitutions": 380,
+  "n_independent_numbers_in_a_symmetric_matrix": 190,
+  "scaling": "q divided by mu = sum_i sum_{j!=i} pi_i s_ij pi_j, so one expected substitution per site per unit time (the PAML convention)",
+  "read_method": {
+   "paml_dat_files": "FULL - whole file including the notes section",
+   "ncbi_matrix_files": "FULL - whole file including the # header comments",
+   "primary_papers": "ABSTRACT via PubMed metadata; see Q5-DATA.md for citations"
+  }
+ },
+ "models": {
+  "wag": {
+   "source_file": "C:\\Temp\\ffff-track2\\q5\\mat\\wag.dat",
+   "scale_mu": 0.95282116,
+   "pi": {
+    "A": 0.086628,
+    "R": 0.043972,
+    "N": 0.039089,
+    "D": 0.057045,
+    "C": 0.019308,
+    "Q": 0.036728,
+    "E": 0.058059,
+    "G": 0.083252,
+    "H": 0.024431,
+    "I": 0.048466,
+    "L": 0.086209,
+    "K": 0.062029,
+    "M": 0.019503,
+    "F": 0.038432,
+    "P": 0.045763,
+    "S": 0.069518,
+    "T": 0.061013,
+    "W": 0.014386,
+    "Y": 0.035274,
+    "V": 0.070896
+   },
+   "citation_lines_in_file": [
+    "Citation:",
+    "Whelan, S. and N. Goldman.  2001.  A general empirical model of"
+   ]
+  },
+  "lg": {
+   "source_file": "C:\\Temp\\ffff-track2\\q5\\mat\\lg.dat",
+   "scale_mu": 1.00000285,
+   "pi": {
+    "A": 0.079066,
+    "R": 0.055941,
+    "N": 0.041977,
+    "D": 0.053052,
+    "C": 0.012937,
+    "Q": 0.040767,
+    "E": 0.071586,
+    "G": 0.057337,
+    "H": 0.022355,
+    "I": 0.062157,
+    "L": 0.099081,
+    "K": 0.0646,
+    "M": 0.022951,
+    "F": 0.042302,
+    "P": 0.04404,
+    "S": 0.061197,
+    "T": 0.053287,
+    "W": 0.012066,
+    "Y": 0.034155,
+    "V": 0.069147
+   },
+   "citation_lines_in_file": [
+    "Citation:"
+   ]
+  },
+  "dayhoff_paml": {
+   "source_file": "C:\\Temp\\ffff-track2\\q5\\mat\\dayhoff.dat",
+   "scale_mu": 100.57528921,
+   "pi": {
+    "A": 0.087127,
+    "R": 0.040904,
+    "N": 0.040432,
+    "D": 0.046872,
+    "C": 0.033474,
+    "Q": 0.038255,
+    "E": 0.04953,
+    "G": 0.088612,
+    "H": 0.033618,
+    "I": 0.036886,
+    "L": 0.085357,
+    "K": 0.080482,
+    "M": 0.014753,
+    "F": 0.039772,
+    "P": 0.05068,
+    "S": 0.069577,
+    "T": 0.058542,
+    "W": 0.010494,
+    "Y": 0.029916,
+    "V": 0.064718
+   },
+   "citation_lines_in_file": []
+  }
+ },
+ "ncbi_matrices": {
+  "BLOSUM62": {
+   "source_file": "D:\\Users\\ashenoy00000\\AppData\\Roaming\\Python\\Python314\\site-packages\\Bio\\Align\\substitution_matrices\\data\\BLOSUM62",
+   "header_comments": [
+    "#  Matrix made by matblas from blosum62.iij",
+    "#  * column uses minimum score",
+    "#  BLOSUM Clustered Scoring Matrix in 1/2 Bit Units",
+    "#  Blocks Database = /data/blocks_5.0/blocks.dat",
+    "#  Cluster Percentage: >= 62",
+    "#  Entropy =   0.6979, Expected =  -0.5209"
+   ]
+  },
+  "PAM250": {
+   "source_file": "D:\\Users\\ashenoy00000\\AppData\\Roaming\\Python\\Python314\\site-packages\\Bio\\Align\\substitution_matrices\\data\\PAM250",
+   "header_comments": [
+    "#",
+    "# This matrix was produced by \"pam\" Version 1.0.6 [28-Jul-93]",
+    "#",
+    "# PAM 250 substitution matrix, scale = ln(2)/3 = 0.231049",
+    "#",
+    "# Expected score = -0.844, Entropy = 0.354 bits",
+    "#",
+    "# Lowest score = -8, Highest score = 17",
+    "#"
+   ]
+  }
+ },
+ "zero_entries_per_model": {
+  "wag": {
+   "n_ordered_pairs_with_zero_rate": 0,
+   "measure": "a zero is a zero COUNT in that model's training alignments, i.e. a property of its sample size, not a forbidden substitution",
+   "examples": []
+  },
+  "lg": {
+   "n_ordered_pairs_with_zero_rate": 0,
+   "measure": "a zero is a zero COUNT in that model's training alignments, i.e. a property of its sample size, not a forbidden substitution",
+   "examples": []
+  },
+  "dayhoff_paml": {
+   "n_ordered_pairs_with_zero_rate": 68,
+   "measure": "a zero is a zero COUNT in that model's training alignments, i.e. a property of its sample size, not a forbidden substitution",
+   "examples": [
+    "A->W",
+    "C->D",
+    "C->E",
+    "C->F",
+    "C->K",
+    "C->L",
+    "C->M",
+    "C->N",
+    "C->Q",
+    "C->W",
+    "D->C",
+    "D->F"
+   ]
+  }
+ },
+ "agreement_spearman_over_380": {
+  "wag_s_symmetric vs wag_q_ordered": 0.9165,
+  "wag_s_symmetric vs lg_s_symmetric": 0.9414,
+  "wag_s_symmetric vs lg_q_ordered": 0.9197,
+  "wag_s_symmetric vs dayhoff_paml_s_symmetric": 0.8236,
+  "wag_s_symmetric vs dayhoff_paml_q_ordered": 0.7812,
+  "wag_s_symmetric vs blosum62_symmetric": 0.8524,
+  "wag_s_symmetric vs pam250_symmetric": 0.7968,
+  "wag_q_ordered vs lg_s_symmetric": 0.8272,
+  "wag_q_ordered vs lg_q_ordered": 0.9504,
+  "wag_q_ordered vs dayhoff_paml_s_symmetric": 0.8115,
+  "wag_q_ordered vs dayhoff_paml_q_ordered": 0.864,
+  "wag_q_ordered vs blosum62_symmetric": 0.7995,
+  "wag_q_ordered vs pam250_symmetric": 0.7896,
+  "lg_s_symmetric vs lg_q_ordered": 0.9226,
+  "lg_s_symmetric vs dayhoff_paml_s_symmetric": 0.74,
+  "lg_s_symmetric vs dayhoff_paml_q_ordered": 0.6906,
+  "lg_s_symmetric vs blosum62_symmetric": 0.8659,
+  "lg_s_symmetric vs pam250_symmetric": 0.7266,
+  "lg_q_ordered vs dayhoff_paml_s_symmetric": 0.778,
+  "lg_q_ordered vs dayhoff_paml_q_ordered": 0.8039,
+  "lg_q_ordered vs blosum62_symmetric": 0.8611,
+  "lg_q_ordered vs pam250_symmetric": 0.7659,
+  "dayhoff_paml_s_symmetric vs dayhoff_paml_q_ordered": 0.9545,
+  "dayhoff_paml_s_symmetric vs blosum62_symmetric": 0.7075,
+  "dayhoff_paml_s_symmetric vs pam250_symmetric": 0.8821,
+  "dayhoff_paml_q_ordered vs blosum62_symmetric": 0.6772,
+  "dayhoff_paml_q_ordered vs pam250_symmetric": 0.8549,
+  "blosum62_symmetric vs pam250_symmetric": 0.775
+ },
+ "agreement_caveat": "High agreement is NOT corroboration. Every matrix here is a count of observed substitutions in alignments of homologous proteins; BLOSUM62 counts blocks of aligned segments, WAG and LG fit a rate model to protein families, Dayhoff counted closely related pairs. They share the data TYPE and largely the same sequence databases, so they are one witness measured several ways, not several witnesses. Treat the spread between them as a lower bound on uncertainty.",
+ "directional_asymmetry": {
+  "where_it_comes_from": "entirely from pi_j. log2(q_ij / q_ji) = log2(pi_j / pi_i) exactly, for every reversible model. So these matrices order a substitution and its reverse only by how common the target amino acid is.",
+  "largest_asymmetries_lg_log2_ratio": [
+   {
+    "pair": "L<->W",
+    "abs_log2_ratio": 3.038
+   },
+   {
+    "pair": "C<->L",
+    "abs_log2_ratio": 2.937
+   },
+   {
+    "pair": "A<->W",
+    "abs_log2_ratio": 2.712
+   },
+   {
+    "pair": "A<->C",
+    "abs_log2_ratio": 2.612
+   },
+   {
+    "pair": "E<->W",
+    "abs_log2_ratio": 2.569
+   },
+   {
+    "pair": "V<->W",
+    "abs_log2_ratio": 2.519
+   },
+   {
+    "pair": "C<->E",
+    "abs_log2_ratio": 2.468
+   },
+   {
+    "pair": "K<->W",
+    "abs_log2_ratio": 2.421
+   }
+  ],
+  "median_abs_log2_ratio_lg": 0.695
+ }
+}

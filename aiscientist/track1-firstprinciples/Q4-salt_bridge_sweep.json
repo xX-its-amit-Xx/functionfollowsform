@@ -1,0 +1,267 @@
+{
+ "note": "fired-row counts only. No LFC is read anywhere in this file.",
+ "class_rows": 786,
+ "missense_rows": 19578,
+ "grid": {
+  "cut3.0A_plddt0": {
+   "rows_with_opposite_partner": 228,
+   "rows_site_plddt_ge_floor": 228,
+   "rows_pair_min_plddt_ge_floor": 228,
+   "rows_reversed_into_repulsion_pair_floor": 192,
+   "distinct_changes_pair_floor": 38,
+   "genes_pair_floor": 17
+  },
+  "cut3.0A_plddt50": {
+   "rows_with_opposite_partner": 228,
+   "rows_site_plddt_ge_floor": 228,
+   "rows_pair_min_plddt_ge_floor": 228,
+   "rows_reversed_into_repulsion_pair_floor": 192,
+   "distinct_changes_pair_floor": 38,
+   "genes_pair_floor": 17
+  },
+  "cut3.0A_plddt70": {
+   "rows_with_opposite_partner": 228,
+   "rows_site_plddt_ge_floor": 210,
+   "rows_pair_min_plddt_ge_floor": 210,
+   "rows_reversed_into_repulsion_pair_floor": 174,
+   "distinct_changes_pair_floor": 35,
+   "genes_pair_floor": 17
+  },
+  "cut3.0A_plddt90": {
+   "rows_with_opposite_partner": 228,
+   "rows_site_plddt_ge_floor": 126,
+   "rows_pair_min_plddt_ge_floor": 96,
+   "rows_reversed_into_repulsion_pair_floor": 96,
+   "distinct_changes_pair_floor": 16,
+   "genes_pair_floor": 11
+  },
+  "cut3.2A_plddt0": {
+   "rows_with_opposite_partner": 246,
+   "rows_site_plddt_ge_floor": 246,
+   "rows_pair_min_plddt_ge_floor": 246,
+   "rows_reversed_into_repulsion_pair_floor": 204,
+   "distinct_changes_pair_floor": 41,
+   "genes_pair_floor": 17
+  },
+  "cut3.2A_plddt50": {
+   "rows_with_opposite_partner": 246,
+   "rows_site_plddt_ge_floor": 246,
+   "rows_pair_min_plddt_ge_floor": 246,
+   "rows_reversed_into_repulsion_pair_floor": 204,
+   "distinct_changes_pair_floor": 41,
+   "genes_pair_floor": 17
+  },
+  "cut3.2A_plddt70": {
+   "rows_with_opposite_partner": 246,
+   "rows_site_plddt_ge_floor": 228,
+   "rows_pair_min_plddt_ge_floor": 228,
+   "rows_reversed_into_repulsion_pair_floor": 186,
+   "distinct_changes_pair_floor": 38,
+   "genes_pair_floor": 17
+  },
+  "cut3.2A_plddt90": {
+   "rows_with_opposite_partner": 246,
+   "rows_site_plddt_ge_floor": 144,
+   "rows_pair_min_plddt_ge_floor": 108,
+   "rows_reversed_into_repulsion_pair_floor": 102,
+   "distinct_changes_pair_floor": 18,
+   "genes_pair_floor": 11
+  },
+  "cut3.5A_plddt0": {
+   "rows_with_opposite_partner": 258,
+   "rows_site_plddt_ge_floor": 258,
+   "rows_pair_min_plddt_ge_floor": 258,
+   "rows_reversed_into_repulsion_pair_floor": 216,
+   "distinct_changes_pair_floor": 43,
+   "genes_pair_floor": 17
+  },
+  "cut3.5A_plddt50": {
+   "rows_with_opposite_partner": 258,
+   "rows_site_plddt_ge_floor": 258,
+   "rows_pair_min_plddt_ge_floor": 258,
+   "rows_reversed_into_repulsion_pair_floor": 216,
+   "distinct_changes_pair_floor": 43,
+   "genes_pair_floor": 17
+  },
+  "cut3.5A_plddt70": {
+   "rows_with_opposite_partner": 258,
+   "rows_site_plddt_ge_floor": 240,
+   "rows_pair_min_plddt_ge_floor": 240,
+   "rows_reversed_into_repulsion_pair_floor": 198,
+   "distinct_changes_pair_floor": 40,
+   "genes_pair_floor": 17
+  },
+  "cut3.5A_plddt90": {
+   "rows_with_opposite_partner": 258,
+   "rows_site_plddt_ge_floor": 156,
+   "rows_pair_min_plddt_ge_floor": 120,
+   "rows_reversed_into_repulsion_pair_floor": 114,
+   "distinct_changes_pair_floor": 20,
+   "genes_pair_floor": 11
+  },
+  "cut4.0A_plddt0": {
+   "rows_with_opposite_partner": 270,
+   "rows_site_plddt_ge_floor": 270,
+   "rows_pair_min_plddt_ge_floor": 270,
+   "rows_reversed_into_repulsion_pair_floor": 222,
+   "distinct_changes_pair_floor": 45,
+   "genes_pair_floor": 18
+  },
+  "cut4.0A_plddt50": {
+   "rows_with_opposite_partner": 270,
+   "rows_site_plddt_ge_floor": 270,
+   "rows_pair_min_plddt_ge_floor": 270,
+   "rows_reversed_into_repulsion_pair_floor": 222,
+   "distinct_changes_pair_floor": 45,
+   "genes_pair_floor": 18
+  },
+  "cut4.0A_plddt70": {
+   "rows_with_opposite_partner": 270,
+   "rows_site_plddt_ge_floor": 252,
+   "rows_pair_min_plddt_ge_floor": 252,
+   "rows_reversed_into_repulsion_pair_floor": 204,
+   "distinct_changes_pair_floor": 42,
+   "genes_pair_floor": 18
+  },
+  "cut4.0A_plddt90": {
+   "rows_with_opposite_partner": 270,
+   "rows_site_plddt_ge_floor": 162,
+   "rows_pair_min_plddt_ge_floor": 126,
+   "rows_reversed_into_repulsion_pair_floor": 114,
+   "distinct_changes_pair_floor": 21,
+   "genes_pair_floor": 12
+  },
+  "cut4.5A_plddt0": {
+   "rows_with_opposite_partner": 294,
+   "rows_site_plddt_ge_floor": 294,
+   "rows_pair_min_plddt_ge_floor": 294,
+   "rows_reversed_into_repulsion_pair_floor": 234,
+   "distinct_changes_pair_floor": 49,
+   "genes_pair_floor": 18
+  },
+  "cut4.5A_plddt50": {
+   "rows_with_opposite_partner": 294,
+   "rows_site_plddt_ge_floor": 294,
+   "rows_pair_min_plddt_ge_floor": 294,
+   "rows_reversed_into_repulsion_pair_floor": 234,
+   "distinct_changes_pair_floor": 49,
+   "genes_pair_floor": 18
+  },
+  "cut4.5A_plddt70": {
+   "rows_with_opposite_partner": 294,
+   "rows_site_plddt_ge_floor": 276,
+   "rows_pair_min_plddt_ge_floor": 276,
+   "rows_reversed_into_repulsion_pair_floor": 216,
+   "distinct_changes_pair_floor": 46,
+   "genes_pair_floor": 18
+  },
+  "cut4.5A_plddt90": {
+   "rows_with_opposite_partner": 294,
+   "rows_site_plddt_ge_floor": 180,
+   "rows_pair_min_plddt_ge_floor": 144,
+   "rows_reversed_into_repulsion_pair_floor": 126,
+   "distinct_changes_pair_floor": 24,
+   "genes_pair_floor": 12
+  },
+  "cut5.0A_plddt0": {
+   "rows_with_opposite_partner": 318,
+   "rows_site_plddt_ge_floor": 318,
+   "rows_pair_min_plddt_ge_floor": 318,
+   "rows_reversed_into_repulsion_pair_floor": 252,
+   "distinct_changes_pair_floor": 53,
+   "genes_pair_floor": 20
+  },
+  "cut5.0A_plddt50": {
+   "rows_with_opposite_partner": 318,
+   "rows_site_plddt_ge_floor": 318,
+   "rows_pair_min_plddt_ge_floor": 318,
+   "rows_reversed_into_repulsion_pair_floor": 252,
+   "distinct_changes_pair_floor": 53,
+   "genes_pair_floor": 20
+  },
+  "cut5.0A_plddt70": {
+   "rows_with_opposite_partner": 318,
+   "rows_site_plddt_ge_floor": 300,
+   "rows_pair_min_plddt_ge_floor": 300,
+   "rows_reversed_into_repulsion_pair_floor": 234,
+   "distinct_changes_pair_floor": 50,
+   "genes_pair_floor": 20
+  },
+  "cut5.0A_plddt90": {
+   "rows_with_opposite_partner": 318,
+   "rows_site_plddt_ge_floor": 198,
+   "rows_pair_min_plddt_ge_floor": 162,
+   "rows_reversed_into_repulsion_pair_floor": 138,
+   "distinct_changes_pair_floor": 27,
+   "genes_pair_floor": 14
+  },
+  "cut6.0A_plddt0": {
+   "rows_with_opposite_partner": 342,
+   "rows_site_plddt_ge_floor": 342,
+   "rows_pair_min_plddt_ge_floor": 342,
+   "rows_reversed_into_repulsion_pair_floor": 276,
+   "distinct_changes_pair_floor": 57,
+   "genes_pair_floor": 22
+  },
+  "cut6.0A_plddt50": {
+   "rows_with_opposite_partner": 342,
+   "rows_site_plddt_ge_floor": 342,
+   "rows_pair_min_plddt_ge_floor": 342,
+   "rows_reversed_into_repulsion_pair_floor": 276,
+   "distinct_changes_pair_floor": 57,
+   "genes_pair_floor": 22
+  },
+  "cut6.0A_plddt70": {
+   "rows_with_opposite_partner": 342,
+   "rows_site_plddt_ge_floor": 324,
+   "rows_pair_min_plddt_ge_floor": 324,
+   "rows_reversed_into_repulsion_pair_floor": 258,
+   "distinct_changes_pair_floor": 54,
+   "genes_pair_floor": 22
+  },
+  "cut6.0A_plddt90": {
+   "rows_with_opposite_partner": 342,
+   "rows_site_plddt_ge_floor": 222,
+   "rows_pair_min_plddt_ge_floor": 186,
+   "rows_reversed_into_repulsion_pair_floor": 162,
+   "distinct_changes_pair_floor": 31,
+   "genes_pair_floor": 16
+  }
+ },
+ "calls": {
+  "not_measurable_no_side_chain": 378,
+  "no_partner_found": 138,
+  "charge_pair_reversed_into_repulsion": 222,
+  "charge_pair_retained_geometry_altered": 48
+ },
+ "calls_by_substitution": {
+  "E>K": {
+   "no_partner_found": 114,
+   "charge_pair_reversed_into_repulsion": 222
+  },
+  "G>D": {
+   "not_measurable_no_side_chain": 12
+  },
+  "G>E": {
+   "not_measurable_no_side_chain": 48
+  },
+  "G>K": {
+   "not_measurable_no_side_chain": 168
+  },
+  "G>R": {
+   "not_measurable_no_side_chain": 150
+  },
+  "R>K": {
+   "charge_pair_retained_geometry_altered": 48,
+   "no_partner_found": 24
+  }
+ },
+ "depth_quartiles_n_heavy_10A": {
+  "min": 73,
+  "q1": 131,
+  "median": 152,
+  "q3": 176,
+  "max": 221,
+  "n": 786
+ }
+}

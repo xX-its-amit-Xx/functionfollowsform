@@ -1,0 +1,32 @@
+{
+  "source_id": "urn_mavedb_00001268",
+  "gene": "BRCA2",
+  "readout_types": ["viability"],
+  "title": "Saturation genome editing of BRCA2 exon 13, three condition arms",
+  "authors": ["Sahu S", "Sullivan TL", "Mitrophanov AY", "Galloux M", "Nousome D", "Southon E", "Caylor D", "Mishra AP", "Evans CN", "Clapp ME", "Burkett S", "Malys T", "Chari R", "Biswas K", "Sharan SK"],
+  "year": 2023,
+  "doi_or_accession": "10.1371/journal.pgen.1010940",
+  "url": "https://api.mavedb.org/api/v1/score-sets/urn:mavedb:00001268-c-1/scores",
+  "licence": "CC0 - the MaveDB score sets are CC0, and the paper states 'The work is made available under the Creative Commons CC0 public domain dedication.'",
+  "read": "FULL for the four score sets and their MaveDB records; PART for the paper (journals.plos.org page, first 100,000 characters)",
+  "n_rows": 1008,
+  "n_changes": 252,
+  "cell_line": "PL2F7 mouse ES (humanised BRCA2)",
+  "assay_description": "Saturation genome editing of BRCA2 exon 13 in a humanised mouse embryonic stem cell line carrying a single copy of human BRCA2. All possible single-nucleotide variants of the exon were written in with CRISPR-Cas9 and a pool of 180-mer single-stranded donor DNA, and their frequencies read by sequencing at day 14 against day 3. THREE CONDITION ARMS over the SAME 252 variants: no drug (DMSO), 0.4 uM cisplatin, 0.05 uM olaparib. A fourth set (-0-1) is the weighted mean of the three and is not an independent measurement.",
+  "arms": {
+    "urn_mavedb_00001268-c-1": "no drug (DMSO)",
+    "urn_mavedb_00001268-a-1": "0.4 uM cisplatin selection",
+    "urn_mavedb_00001268-b-1": "0.05 uM olaparib selection",
+    "urn_mavedb_00001268-0-1": "weighted mean of the three arms - DERIVED, not an independent arm"
+  },
+  "condition": "no drug | cisplatin | olaparib",
+  "contrast_group": "mavedb_00001268_brca2_exon13",
+  "baseline_source_id": "urn_mavedb_00001268-c-1",
+  "direction": "lower_is_worse",
+  "direction_evidence": "scoreSet.abstractText: 'we show a significant drop in the frequency of non-functional variants, whereas functional variants are enriched in the pool of the cells'. scoreSet.methodText: 'the log2 ratio of each SNV's frequency at day 14 relative to day 3 was calculated' and 'scores were normalized such that the median synonymous and nonsense SNV values within each exon segment were aligned with their respective global medians'. Paper: 'the nonsense variants had a more negative FS, whereas synonymous variants ranged between -1 to +0.6.' So a lower score means depleted, which means loss of function.",
+  "calibrated": true,
+  "agent_findable_in_one_query": true,
+  "caveats": "NO PROTEIN-LEVEL NOMENCLATURE: hgvs_pro is 'NA' in all 252 rows of all three arms, so the score files cannot be joined to amino-acid changes without translating RefSeq transcript NM_000059.4's coding sequence. Our parse is therefore nucleotide-level and makes no amino-acid claim. 49 of the 252 variants are intronic (their coding position carries a + or - offset). 252 variants, exon 13 only. The system is humanised MOUSE embryonic stem cells, not a human line, so the link to lethality in HAP1 is a hypothesis (D-050). The drug arms measure sensitivity to a crosslinker or a PARP inhibitor, not baseline essentiality. The paper's derived 'PIF' statistic has an UNVERIFIED direction: two of its sentences point opposite ways in the portion read, so use the raw score only. Thresholds used to label our contrast file (fail below 0.25, tolerated at or above 0.6) are ours, not the depositors'.",
+  "what_the_contrast_buys": "Measured on the files: 26 of 252 variants fail in all three arms; 8 score 0.6 or better with no drug and below 0.25 under a drug, i.e. a conditional defect invisible to the no-drug arm; 168 are tolerated in all three. The drug spreads the scores rather than shifting them - mean change -0.107 (cisplatin) and -0.137 (olaparib), while the standard deviation grows from 0.455 (no drug) to 0.513 (cisplatin) to 0.651 (olaparib). The authors' own classifier accuracies are 80% (DMSO), 80% (cisplatin) and 70% (olaparib) singly against 100% on the full data set using all three, cross-validated at 94%, 92% and 92% for K = 5, 10 and 50.",
+  "retrieved": "2026-12-02"
+}

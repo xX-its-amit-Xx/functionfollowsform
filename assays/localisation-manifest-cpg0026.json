@@ -1,0 +1,34 @@
+{
+  "source_id": "cpg0026_lacoste_haghighi",
+  "gene": ["BRCA1", "ERBB2", "FAS", "HPRT1", "HRAS", "ICAM1", "KRAS", "NF2", "NFE2L2", "NRAS", "PIK3CA", "SOX10"],
+  "readout_types": ["localisation", "other:loc_vs_wt_derived", "abundance"],
+  "title": "Pervasive mislocalization of pathogenic coding variants underlying human disorders",
+  "authors": "Lacoste J, Haghighi M, Haider S, Lin Z-Y, Segal D, Reno C, Qian WW, Xiong X, Shafqat-Abbasi H, Ryder P, Senft R, Cimini B, Roth F, Calderwood M, Hill D, Vidal M, Yi S, Sahni N, Peng J, Gingras A-C, Singh S, Carpenter A, Taipale M",
+  "year": 2024,
+  "doi_or_accession": "10.1016/j.cell.2024.09.003 (journal); 10.1101/2023.09.05.556368 (preprint); cpg0026-lacoste_haghighi-rare-diseases (Cell Painting Gallery prefix)",
+  "url": "https://registry.opendata.aws/cellpainting-gallery/  |  s3://cellpainting-gallery/cpg0026-lacoste_haghighi-rare-diseases/broad/  |  https://github.com/carpenter-singh-lab/2024_LacosteHaghighi_Cell_Mislocalization",
+  "scores_url": [
+    "https://cellpainting-gallery.s3.amazonaws.com/cpg0026-lacoste_haghighi-rare-diseases/broad/workspace/metadata/reprocessed/set1_set2.csv",
+    "https://cellpainting-gallery.s3.amazonaws.com/cpg0026-lacoste_haghighi-rare-diseases/broad/workspace/metadata/raw/RC4_IF_standardized_annotations_20180813.xlsx"
+  ],
+  "licence": "DATA: CC0 1.0 Universal (Cell Painting Gallery stated licence; citation of the paper requested). CODE: BSD-3-Clause. PAPER TEXT: not open - journal version 'Copyright (c) 2024 Elsevier Inc. All rights reserved.' (PubMed copyright record, PMID 39500324 family), bioRxiv preprint licence field 'cc_by_nc_nd'. Only the CC0 data files were reused; the text is quoted verbatim and attributed for verification only.",
+  "read": "FULL for both data files (parsed in their entirety on 2026-12-02). PART for the paper (PubMed Central author manuscript PMC11568917, read in two targeted windows, not the whole 196,000-character text). PART for the GitHub README. ABSTRACT for the bioRxiv API record.",
+  "n_rows": 55,
+  "n_changes": 54,
+  "cell_line": "HeLa",
+  "assay_description": "Transient transfection of 3xFLAG-V5 C-terminally tagged open reading frames from hmORFeome1.1 into HeLa cells in 96-well format; immunofluorescence; high-content confocal imaging; each variant well scored against the wild-type well of the same plate, by two independent human observers and by a CellProfiler pipeline, with a secondary validation round for primary hits.",
+  "readout_evidence": {
+    "field": "Cell (PMC11568917), section 'Widespread mislocalization of pathogenic missense variants'",
+    "quote": "Variants that had a visually different localization pattern than the reference protein"
+  },
+  "direction": "higher_is_worse (1 = mislocalised relative to the wild-type well; 0 = wild-type pattern)",
+  "calibrated": false,
+  "agent_findable_in_one_query": false,
+  "controls_for_abundance": false,
+  "caveats": "(1) NO per-variant abundance measurement is released, so a mislocalisation hit does not by itself distinguish mislocalisation from destabilisation; the paper's stability claim rests on LUMIER chaperone binding, not on protein amount. (2) 'Not expressed' wells are NOT evidence of instability: the paper states 'Upon further investigation, over 90% of non-expressed clones were caused by technical reasons.' The 13 abundance rows are blanks of this kind (including KRAS G12V and HRAS G12D, which are abundant in real tumours) and must never be read as destabilised. (3) The tag is C-TERMINAL, which can destroy C-terminal targeting signals; HRAS, KRAS and NRAS are CAAX proteins, so their localisation calls are the least trustworthy in the set, and HRAS wild type is annotated with no plasma membrane in PILOT_1 but with plasma membrane in the Replicates batch. (4) Every call is relative to the wild-type well, and the wild-type well reads 'not expressed' for BRCA1, HPRT1 and SOX10 (PILOT_1) and for PIK3CA and NFE2L2 (Cancer_Mutations), which voids those comparisons; they are dropped, not kept. (5) The authors' own Hit-confirmed column exists only for the PILOT_1 plates; rows labelled other:loc_vs_wt_derived are OUR comparison, not theirs. (6) No transcript or isoform is stated for any gene; positions are confirmed as canonical only for the genes with literature hotspots (KRAS, HRAS, NRAS, ERBB2, PIK3CA, NFE2L2) and are UNVERIFIED for FAS, ICAM1, HPRT1, NF2, SOX10, BRCA1. BRCA1 T1773S and R1495M lie beyond residue 1452, where canonical P38398 and our P38398-7 diverge, so they must not be joined to our screen. (7) HeLa, transient over-expression: a different system from our base-edited HAP1/MELJUSO/OVCAR8/HA1E/A375 lethality, so any link is a hypothesis (D-016, D-050).",
+  "parsed_to": "assays/localisation-cpg0026-panel-rows.csv",
+  "parser": "assays/localisation-parse-cpg0026.py",
+  "download_dir": "C:\\Temp\\ffff-assays\\localisation\\",
+  "unauth_get": true,
+  "retrieved": "2026-12-02"
+}

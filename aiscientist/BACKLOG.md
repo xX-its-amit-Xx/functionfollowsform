@@ -1,5 +1,13 @@
 # Backlog — newest decisions at the top. The loop takes the top unblocked item.
 
+- [ ] **TEST WHETHER TASK 1 IS A CALIBRATION PROBLEM, NOT A PREDICTION PROBLEM** (D-055, from a
+      collaborator's diagnosis): take a ranking that scores Spearman around +0.3 and sweep the fatal
+      cut. If MCC rises towards the ceiling at the right cut, then the binary task never needed a
+      better predictor - it needed the threshold. Cheap, and it would change what all five tracks are
+      optimising. Do this before building another predictor.
+- [ ] **Give proto5 a MEASURE LIST** (D-055): a collaborator's agent had 15 of 16 experiment attempts
+      refused as never-measured and gave up. Say up front what is purchasable for the protein in
+      front of the agent instead of letting it discover the menu by refusal. Track 5.
 - [ ] **Track 4 launch (QUEUED on resources)**: exhaustive oracle and foundation-model survey - Evo 2,
       AlphaGenome, CellGemma, Marin, Perturb-seq models, Ensembl VEP, AlphaMissense, stability
       predictors, inverse folding, complex prediction. Brief is aiscientist/FIVE-TRACKS.md. Launch when

@@ -1,0 +1,4021 @@
+{
+ "built_utc": "2026-12-02T06:51:55Z",
+ "passed": true,
+ "n_failures": 0,
+ "failures": [],
+ "notes": [
+  {
+   "measured_positions_total": 3545,
+   "feature_rows_with_blank_ref_match": 42,
+   "note": "blank = the row's reference letter is not one of the 20 standard amino acids, or the row is a stop-gain; these positions are excluded from authentication, which is why the denominator is stated"
+  },
+  {
+   "structure_residue_matches_ref_aa_False": 19,
+   "rows": [
+    [
+     "NF1",
+     574,
+     "S"
+    ],
+    [
+     "NF1",
+     575,
+     "S"
+    ],
+    [
+     "NF1",
+     576,
+     "Q"
+    ],
+    [
+     "NF1",
+     577,
+     "M"
+    ],
+    [
+     "NF1",
+     578,
+     "L"
+    ],
+    [
+     "NF1",
+     579,
+     "F"
+    ],
+    [
+     "NF1",
+     580,
+     "Y"
+    ],
+    [
+     "NF1",
+     581,
+     "I"
+    ],
+    [
+     "NF1",
+     582,
+     "C"
+    ],
+    [
+     "NF1",
+     583,
+     "K"
+    ],
+    [
+     "NF1",
+     584,
+     "K"
+    ],
+    [
+     "NF1",
+     585,
+     "L"
+    ],
+    [
+     "NF1",
+     586,
+     "T"
+    ],
+    [
+     "NF1",
+     587,
+     "S"
+    ],
+    [
+     "NF1",
+     588,
+     "H"
+    ],
+    [
+     "NF1",
+     589,
+     "Q"
+    ],
+    [
+     "NF1",
+     590,
+     "M"
+    ],
+    [
+     "NF1",
+     591,
+     "L"
+    ],
+    [
+     "NF1",
+     592,
+     "S"
+    ]
+   ],
+   "note": "cross-check asked for by the task. These are positions where the AlphaFold model's residue disagrees with the screen reference letter. Reported, NOT asserted: it bears on Track 1's structural features, not on whether the alignment's human row is right."
+  }
+ ],
+ "compara_dir": "C:/Temp/ffff-track2/raw/compara",
+ "pfam_dir": "C:/Temp/ffff-track2/raw/pfam",
+ "compara_release": {
+  "ensembl_rest_release": 116,
+  "compara_vertebrates_release": 116,
+  "fetched_utc": "2026-12-02T06:45:40Z"
+ },
+ "checks_do_not_cover": [
+  "whether Compara's orthology calls are correct",
+  "any non-human row of any alignment",
+  "the internal correctness of a Pfam seed alignment",
+  "the screen's own labels",
+  "C5 is a length check; equal-length substitutions are caught only by C3 and C6"
+ ],
+ "genes": {
+  "ARNT": {
+   "gene": "ARNT",
+   "screen_sequence_id": "P27540",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 789,
+   "screen_sha256_16": "d8f724407ae4b648",
+   "uniprot_accession": "P27540",
+   "is_canonical": true,
+   "n_measured_positions": 112,
+   "uniprot_canonical_length_fetched": 789,
+   "canonical_to_screen_map": {
+    "len_src": 789,
+    "len_dst": 789,
+    "n_src_positions_mapped": 789,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 216,
+   "compara_n_one2one": 179,
+   "compara_human_protein_ids": [
+    "ENSP00000351407"
+   ],
+   "compara_human_length": 789,
+   "compara_human_sha256_16": "d8f724407ae4b648",
+   "screen_to_comparaA_map": {
+    "len_src": 789,
+    "len_dst": 789,
+    "n_src_positions_mapped": 789,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 112,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00010",
+     "pfam_name": "Helix-loop-helix DNA-binding domain",
+     "range_canonical": [
+      91,
+      143
+     ],
+     "range_screen": [
+      91,
+      143
+     ],
+     "n_canonical_positions": 53,
+     "n_translated_to_screen": 53,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00989",
+     "pfam_name": "PAS fold",
+     "range_canonical": [
+      166,
+      269
+     ],
+     "range_screen": [
+      166,
+      269
+     ],
+     "n_canonical_positions": 104,
+     "n_translated_to_screen": 104,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF14598",
+     "pfam_name": "PAS domain",
+     "range_canonical": [
+      362,
+      465
+     ],
+     "range_screen": [
+      362,
+      465
+     ],
+     "n_canonical_positions": 104,
+     "n_translated_to_screen": 104,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 261
+  },
+  "BAK1": {
+   "gene": "BAK1",
+   "screen_sequence_id": "Q16611",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 211,
+   "screen_sha256_16": "2360f2a15601a5cc",
+   "uniprot_accession": "Q16611",
+   "is_canonical": true,
+   "n_measured_positions": 26,
+   "uniprot_canonical_length_fetched": 211,
+   "canonical_to_screen_map": {
+    "len_src": 211,
+    "len_dst": 211,
+    "n_src_positions_mapped": 211,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 130,
+   "compara_n_one2one": 112,
+   "compara_human_protein_ids": [
+    "ENSP00000363591"
+   ],
+   "compara_human_length": 211,
+   "compara_human_sha256_16": "2360f2a15601a5cc",
+   "screen_to_comparaA_map": {
+    "len_src": 211,
+    "len_dst": 211,
+    "n_src_positions_mapped": 211,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 26,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00452",
+     "pfam_name": "Apoptosis regulator proteins, Bcl-2 family",
+     "range_canonical": [
+      78,
+      177
+     ],
+     "range_screen": [
+      78,
+      177
+     ],
+     "n_canonical_positions": 100,
+     "n_translated_to_screen": 100,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 100
+  },
+  "BAX": {
+   "gene": "BAX",
+   "screen_sequence_id": "Q07812",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 192,
+   "screen_sha256_16": "e2c7433b9cb73feb",
+   "uniprot_accession": "Q07812",
+   "is_canonical": true,
+   "n_measured_positions": 33,
+   "uniprot_canonical_length_fetched": 192,
+   "canonical_to_screen_map": {
+    "len_src": 192,
+    "len_dst": 192,
+    "n_src_positions_mapped": 192,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 201,
+   "compara_n_one2one": 144,
+   "compara_human_protein_ids": [
+    "ENSP00000263262"
+   ],
+   "compara_human_length": 192,
+   "compara_human_sha256_16": "e2c7433b9cb73feb",
+   "screen_to_comparaA_map": {
+    "len_src": 192,
+    "len_dst": 192,
+    "n_src_positions_mapped": 192,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 33,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00452",
+     "pfam_name": "Apoptosis regulator proteins, Bcl-2 family",
+     "range_canonical": [
+      63,
+      158
+     ],
+     "range_screen": [
+      63,
+      158
+     ],
+     "n_canonical_positions": 96,
+     "n_translated_to_screen": 96,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 96
+  },
+  "BCL2L1": {
+   "gene": "BCL2L1",
+   "screen_sequence_id": "Q07817",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 233,
+   "screen_sha256_16": "7ff04ddccf949e11",
+   "uniprot_accession": "Q07817",
+   "is_canonical": true,
+   "n_measured_positions": 35,
+   "uniprot_canonical_length_fetched": 233,
+   "canonical_to_screen_map": {
+    "len_src": 233,
+    "len_dst": 233,
+    "n_src_positions_mapped": 233,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 285,
+   "compara_n_one2one": 121,
+   "compara_human_protein_ids": [
+    "ENSP00000302564"
+   ],
+   "compara_human_length": 233,
+   "compara_human_sha256_16": "7ff04ddccf949e11",
+   "screen_to_comparaA_map": {
+    "len_src": 233,
+    "len_dst": 233,
+    "n_src_positions_mapped": 233,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 35,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00452",
+     "pfam_name": "Apoptosis regulator proteins, Bcl-2 family",
+     "range_canonical": [
+      90,
+      188
+     ],
+     "range_screen": [
+      90,
+      188
+     ],
+     "n_canonical_positions": 99,
+     "n_translated_to_screen": 99,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF02180",
+     "pfam_name": "Bcl-2 homology region 4",
+     "range_canonical": [
+      1,
+      26
+     ],
+     "range_screen": [
+      1,
+      26
+     ],
+     "n_canonical_positions": 26,
+     "n_translated_to_screen": 26,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 125
+  },
+  "BCL2L2": {
+   "gene": "BCL2L2",
+   "screen_sequence_id": "Q92843",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 193,
+   "screen_sha256_16": "7aefc129cd06ec74",
+   "uniprot_accession": "Q92843",
+   "is_canonical": true,
+   "n_measured_positions": 25,
+   "uniprot_canonical_length_fetched": 193,
+   "canonical_to_screen_map": {
+    "len_src": 193,
+    "len_dst": 193,
+    "n_src_positions_mapped": 193,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 62,
+   "compara_n_one2one": 57,
+   "compara_human_protein_ids": [
+    "ENSP00000250405"
+   ],
+   "compara_human_length": 193,
+   "compara_human_sha256_16": "7aefc129cd06ec74",
+   "screen_to_comparaA_map": {
+    "len_src": 193,
+    "len_dst": 193,
+    "n_src_positions_mapped": 193,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 25,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00452",
+     "pfam_name": "Apoptosis regulator proteins, Bcl-2 family",
+     "range_canonical": [
+      46,
+      144
+     ],
+     "range_screen": [
+      46,
+      144
+     ],
+     "n_canonical_positions": 99,
+     "n_translated_to_screen": 99,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF02180",
+     "pfam_name": "Bcl-2 homology region 4",
+     "range_canonical": [
+      7,
+      31
+     ],
+     "range_screen": [
+      7,
+      31
+     ],
+     "n_canonical_positions": 25,
+     "n_translated_to_screen": 25,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 124
+  },
+  "BRCA1": {
+   "gene": "BRCA1",
+   "screen_sequence_id": "P38398-7",
+   "screen_sequence_source": "uniprot_isoform",
+   "screen_length": 1884,
+   "screen_sha256_16": "9ab679e60902b3bb",
+   "uniprot_accession": "P38398",
+   "is_canonical": false,
+   "n_measured_positions": 140,
+   "uniprot_canonical_length_fetched": 1863,
+   "canonical_to_screen_map": {
+    "len_src": 1863,
+    "len_dst": 1884,
+    "n_src_positions_mapped": 1862,
+    "n_src_positions_unmapped": 1,
+    "identity_map": false
+   },
+   "compara_n_homologies": 199,
+   "compara_n_one2one": 170,
+   "compara_human_protein_ids": [
+    "ENSP00000350283"
+   ],
+   "compara_human_length": 1863,
+   "compara_human_sha256_16": "80d7199c8d1550a5",
+   "screen_to_comparaA_map": {
+    "len_src": 1884,
+    "len_dst": 1863,
+    "n_src_positions_mapped": 1862,
+    "n_src_positions_unmapped": 22,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 140,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00097",
+     "pfam_name": "Zinc finger, C3HC4 type (RING finger)",
+     "range_canonical": [
+      24,
+      64
+     ],
+     "range_screen": [
+      24,
+      64
+     ],
+     "n_canonical_positions": 41,
+     "n_translated_to_screen": 41,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00533",
+     "pfam_name": "BRCA1 C Terminus (BRCT) domain",
+     "range_canonical": [
+      1645,
+      1723
+     ],
+     "range_screen": [
+      1666,
+      1744
+     ],
+     "n_canonical_positions": 79,
+     "n_translated_to_screen": 79,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00533",
+     "pfam_name": "BRCA1 C Terminus (BRCT) domain",
+     "range_canonical": [
+      1758,
+      1841
+     ],
+     "range_screen": [
+      1779,
+      1862
+     ],
+     "n_canonical_positions": 84,
+     "n_translated_to_screen": 84,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF12820",
+     "pfam_name": "Serine-rich domain associated with BRCT",
+     "range_canonical": [
+      345,
+      508
+     ],
+     "range_screen": [
+      345,
+      508
+     ],
+     "n_canonical_positions": 164,
+     "n_translated_to_screen": 164,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 368
+  },
+  "BRCA2": {
+   "gene": "BRCA2",
+   "screen_sequence_id": "P51587",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 3418,
+   "screen_sha256_16": "02fa9247ce635b2f",
+   "uniprot_accession": "P51587",
+   "is_canonical": true,
+   "n_measured_positions": 187,
+   "uniprot_canonical_length_fetched": 3418,
+   "canonical_to_screen_map": {
+    "len_src": 3418,
+    "len_dst": 3418,
+    "n_src_positions_mapped": 3418,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 174,
+   "compara_n_one2one": 168,
+   "compara_human_protein_ids": [
+    "ENSP00000369497"
+   ],
+   "compara_human_length": 3418,
+   "compara_human_sha256_16": "02fa9247ce635b2f",
+   "screen_to_comparaA_map": {
+    "len_src": 3418,
+    "len_dst": 3418,
+    "n_src_positions_mapped": 3418,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 187,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00634",
+     "pfam_name": "BRCA2 repeat",
+     "range_canonical": [
+      1005,
+      1033
+     ],
+     "range_screen": [
+      1005,
+      1033
+     ],
+     "n_canonical_positions": 29,
+     "n_translated_to_screen": 29,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00634",
+     "pfam_name": "BRCA2 repeat",
+     "range_canonical": [
+      1216,
+      1243
+     ],
+     "range_screen": [
+      1216,
+      1243
+     ],
+     "n_canonical_positions": 28,
+     "n_translated_to_screen": 28,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00634",
+     "pfam_name": "BRCA2 repeat",
+     "range_canonical": [
+      1424,
+      1452
+     ],
+     "range_screen": [
+      1424,
+      1452
+     ],
+     "n_canonical_positions": 29,
+     "n_translated_to_screen": 29,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00634",
+     "pfam_name": "BRCA2 repeat",
+     "range_canonical": [
+      1522,
+      1548
+     ],
+     "range_screen": [
+      1522,
+      1548
+     ],
+     "n_canonical_positions": 27,
+     "n_translated_to_screen": 27,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00634",
+     "pfam_name": "BRCA2 repeat",
+     "range_canonical": [
+      1667,
+      1695
+     ],
+     "range_screen": [
+      1667,
+      1695
+     ],
+     "n_canonical_positions": 29,
+     "n_translated_to_screen": 29,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00634",
+     "pfam_name": "BRCA2 repeat",
+     "range_canonical": [
+      1974,
+      2002
+     ],
+     "range_screen": [
+      1974,
+      2002
+     ],
+     "n_canonical_positions": 29,
+     "n_translated_to_screen": 29,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00634",
+     "pfam_name": "BRCA2 repeat",
+     "range_canonical": [
+      2055,
+      2080
+     ],
+     "range_screen": [
+      2055,
+      2080
+     ],
+     "n_canonical_positions": 26,
+     "n_translated_to_screen": 26,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF09103",
+     "pfam_name": "BRCA2, oligonucleotide/oligosaccharide-binding, domain 1",
+     "range_canonical": [
+      2670,
+      2795
+     ],
+     "range_screen": [
+      2670,
+      2795
+     ],
+     "n_canonical_positions": 126,
+     "n_translated_to_screen": 126,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF09104",
+     "pfam_name": "BRCA2, oligonucleotide/oligosaccharide-binding, domain 3",
+     "range_canonical": [
+      3052,
+      3185
+     ],
+     "range_screen": [
+      3052,
+      3185
+     ],
+     "n_canonical_positions": 134,
+     "n_translated_to_screen": 134,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF09121",
+     "pfam_name": "Tower",
+     "range_canonical": [
+      2831,
+      2872
+     ],
+     "range_screen": [
+      2831,
+      2872
+     ],
+     "n_canonical_positions": 42,
+     "n_translated_to_screen": 42,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF09169",
+     "pfam_name": "BRCA2, helical",
+     "range_canonical": [
+      2482,
+      2667
+     ],
+     "range_screen": [
+      2482,
+      2667
+     ],
+     "n_canonical_positions": 186,
+     "n_translated_to_screen": 186,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF21318",
+     "pfam_name": "BRCA2, OB2",
+     "range_canonical": [
+      2969,
+      3035
+     ],
+     "range_screen": [
+      2969,
+      3035
+     ],
+     "n_canonical_positions": 67,
+     "n_translated_to_screen": 67,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF22687",
+     "pfam_name": "BRCA2 TR2 domain",
+     "range_canonical": [
+      3260,
+      3334
+     ],
+     "range_screen": [
+      3260,
+      3334
+     ],
+     "n_canonical_positions": 75,
+     "n_translated_to_screen": 75,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 827
+  },
+  "CD33": {
+   "gene": "CD33",
+   "screen_sequence_id": "P20138",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 364,
+   "screen_sha256_16": "8fb99dae835bde97",
+   "uniprot_accession": "P20138",
+   "is_canonical": true,
+   "n_measured_positions": 57,
+   "uniprot_canonical_length_fetched": 364,
+   "canonical_to_screen_map": {
+    "len_src": 364,
+    "len_dst": 364,
+    "n_src_positions_mapped": 364,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 468,
+   "compara_n_one2one": 18,
+   "compara_human_protein_ids": [
+    "ENSP00000262262"
+   ],
+   "compara_human_length": 364,
+   "compara_human_sha256_16": "8fb99dae835bde97",
+   "screen_to_comparaA_map": {
+    "len_src": 364,
+    "len_dst": 364,
+    "n_src_positions_mapped": 364,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 57,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00047",
+     "pfam_name": "Immunoglobulin domain",
+     "range_canonical": [
+      151,
+      224
+     ],
+     "range_screen": [
+      151,
+      224
+     ],
+     "n_canonical_positions": 74,
+     "n_translated_to_screen": 74,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF07686",
+     "pfam_name": "Immunoglobulin V-set domain",
+     "range_canonical": [
+      24,
+      138
+     ],
+     "range_screen": [
+      24,
+      138
+     ],
+     "n_canonical_positions": 115,
+     "n_translated_to_screen": 115,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF27822",
+     "pfam_name": "SIGLEC family-like protein 1 C-terminal domain",
+     "range_canonical": [
+      252,
+      298
+     ],
+     "range_screen": [
+      252,
+      298
+     ],
+     "n_canonical_positions": 47,
+     "n_translated_to_screen": 47,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 236
+  },
+  "CD81": {
+   "gene": "CD81",
+   "screen_sequence_id": "P60033",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 236,
+   "screen_sha256_16": "2d48a92016393745",
+   "uniprot_accession": "P60033",
+   "is_canonical": true,
+   "n_measured_positions": 26,
+   "uniprot_canonical_length_fetched": 236,
+   "canonical_to_screen_map": {
+    "len_src": 236,
+    "len_dst": 236,
+    "n_src_positions_mapped": 236,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 260,
+   "compara_n_one2one": 127,
+   "compara_human_protein_ids": [
+    "ENSP00000263645"
+   ],
+   "compara_human_length": 236,
+   "compara_human_sha256_16": "2d48a92016393745",
+   "screen_to_comparaA_map": {
+    "len_src": 236,
+    "len_dst": 236,
+    "n_src_positions_mapped": 236,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 26,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00335",
+     "pfam_name": "Tetraspanin family",
+     "range_canonical": [
+      10,
+      228
+     ],
+     "range_screen": [
+      10,
+      228
+     ],
+     "n_canonical_positions": 219,
+     "n_translated_to_screen": 219,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 219
+  },
+  "CUL3": {
+   "gene": "CUL3",
+   "screen_sequence_id": "Q13618",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 768,
+   "screen_sha256_16": "27e97812a5f05c1d",
+   "uniprot_accession": "Q13618",
+   "is_canonical": true,
+   "n_measured_positions": 50,
+   "uniprot_canonical_length_fetched": 768,
+   "canonical_to_screen_map": {
+    "len_src": 768,
+    "len_dst": 768,
+    "n_src_positions_mapped": 768,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 290,
+   "compara_n_one2one": 132,
+   "compara_human_protein_ids": [
+    "ENSP00000264414"
+   ],
+   "compara_human_length": 768,
+   "compara_human_sha256_16": "27e97812a5f05c1d",
+   "screen_to_comparaA_map": {
+    "len_src": 768,
+    "len_dst": 768,
+    "n_src_positions_mapped": 768,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 50,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00888",
+     "pfam_name": "Cullin alpha solenoid domain",
+     "range_canonical": [
+      34,
+      484
+     ],
+     "range_screen": [
+      34,
+      484
+     ],
+     "n_canonical_positions": 451,
+     "n_translated_to_screen": 451,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF10557",
+     "pfam_name": "Cullin protein neddylation domain",
+     "range_canonical": [
+      698,
+      760
+     ],
+     "range_screen": [
+      698,
+      760
+     ],
+     "n_canonical_positions": 63,
+     "n_translated_to_screen": 63,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF26557",
+     "pfam_name": "Cullin alpha+beta domain",
+     "range_canonical": [
+      507,
+      665
+     ],
+     "range_screen": [
+      507,
+      665
+     ],
+     "n_canonical_positions": 159,
+     "n_translated_to_screen": 159,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 673
+  },
+  "EEF2": {
+   "gene": "EEF2",
+   "screen_sequence_id": "P13639",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 858,
+   "screen_sha256_16": "d793bf6234484955",
+   "uniprot_accession": "P13639",
+   "is_canonical": true,
+   "n_measured_positions": 124,
+   "uniprot_canonical_length_fetched": 858,
+   "canonical_to_screen_map": {
+    "len_src": 858,
+    "len_dst": 858,
+    "n_src_positions_mapped": 858,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 250,
+   "compara_n_one2one": 148,
+   "compara_human_protein_ids": [
+    "ENSP00000307940"
+   ],
+   "compara_human_length": 858,
+   "compara_human_sha256_16": "d793bf6234484955",
+   "screen_to_comparaA_map": {
+    "len_src": 858,
+    "len_dst": 858,
+    "n_src_positions_mapped": 858,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 124,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00009",
+     "pfam_name": "Elongation factor Tu GTP binding domain",
+     "range_canonical": [
+      18,
+      229
+     ],
+     "range_screen": [
+      18,
+      229
+     ],
+     "n_canonical_positions": 212,
+     "n_translated_to_screen": 212,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00679",
+     "pfam_name": "Elongation factor G C-terminus",
+     "range_canonical": [
+      739,
+      826
+     ],
+     "range_screen": [
+      739,
+      826
+     ],
+     "n_canonical_positions": 88,
+     "n_translated_to_screen": 88,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF03144",
+     "pfam_name": "Elongation factor Tu domain 2",
+     "range_canonical": [
+      389,
+      485
+     ],
+     "range_screen": [
+      389,
+      485
+     ],
+     "n_canonical_positions": 97,
+     "n_translated_to_screen": 97,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF03764",
+     "pfam_name": "Elongation factor G, domain IV",
+     "range_canonical": [
+      622,
+      737
+     ],
+     "range_screen": [
+      622,
+      737
+     ],
+     "n_canonical_positions": 116,
+     "n_translated_to_screen": 116,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF14492",
+     "pfam_name": "Elongation Factor G, domain III",
+     "range_canonical": [
+      502,
+      564
+     ],
+     "range_screen": [
+      502,
+      564
+     ],
+     "n_canonical_positions": 63,
+     "n_translated_to_screen": 63,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 576
+  },
+  "ELOF1": {
+   "gene": "ELOF1",
+   "screen_sequence_id": "P60002",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 83,
+   "screen_sha256_16": "908b03979d398dce",
+   "uniprot_accession": "P60002",
+   "is_canonical": true,
+   "n_measured_positions": 10,
+   "uniprot_canonical_length_fetched": 83,
+   "canonical_to_screen_map": {
+    "len_src": 83,
+    "len_dst": 83,
+    "n_src_positions_mapped": 83,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 245,
+   "compara_n_one2one": 128,
+   "compara_human_protein_ids": [
+    "ENSP00000252445"
+   ],
+   "compara_human_length": 83,
+   "compara_human_sha256_16": "908b03979d398dce",
+   "screen_to_comparaA_map": {
+    "len_src": 83,
+    "len_dst": 83,
+    "n_src_positions_mapped": 83,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 10,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF05129",
+     "pfam_name": "Transcription elongation factor Elf1 like",
+     "range_canonical": [
+      2,
+      80
+     ],
+     "range_screen": [
+      2,
+      80
+     ],
+     "n_canonical_positions": 79,
+     "n_translated_to_screen": 79,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 79
+  },
+  "ERBB2": {
+   "gene": "ERBB2",
+   "screen_sequence_id": "P04626",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 1255,
+   "screen_sha256_16": "a5f256fc653515d1",
+   "uniprot_accession": "P04626",
+   "is_canonical": true,
+   "n_measured_positions": 217,
+   "uniprot_canonical_length_fetched": 1255,
+   "canonical_to_screen_map": {
+    "len_src": 1255,
+    "len_dst": 1255,
+    "n_src_positions_mapped": 1255,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 201,
+   "compara_n_one2one": 176,
+   "compara_human_protein_ids": [
+    "ENSP00000269571"
+   ],
+   "compara_human_length": 1255,
+   "compara_human_sha256_16": "a5f256fc653515d1",
+   "screen_to_comparaA_map": {
+    "len_src": 1255,
+    "len_dst": 1255,
+    "n_src_positions_mapped": 1255,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 217,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00757",
+     "pfam_name": "Furin-like cysteine rich region",
+     "range_canonical": [
+      189,
+      343
+     ],
+     "range_screen": [
+      189,
+      343
+     ],
+     "n_canonical_positions": 155,
+     "n_translated_to_screen": 155,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF01030",
+     "pfam_name": "Receptor L domain",
+     "range_canonical": [
+      52,
+      172
+     ],
+     "range_screen": [
+      52,
+      172
+     ],
+     "n_canonical_positions": 121,
+     "n_translated_to_screen": 121,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF01030",
+     "pfam_name": "Receptor L domain",
+     "range_canonical": [
+      366,
+      484
+     ],
+     "range_screen": [
+      366,
+      484
+     ],
+     "n_canonical_positions": 119,
+     "n_translated_to_screen": 119,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF07714",
+     "pfam_name": "Protein tyrosine and serine/threonine kinase",
+     "range_canonical": [
+      722,
+      975
+     ],
+     "range_screen": [
+      722,
+      975
+     ],
+     "n_canonical_positions": 254,
+     "n_translated_to_screen": 254,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF14843",
+     "pfam_name": "Growth factor receptor domain IV",
+     "range_canonical": [
+      511,
+      642
+     ],
+     "range_screen": [
+      511,
+      642
+     ],
+     "n_canonical_positions": 132,
+     "n_translated_to_screen": 132,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF21314",
+     "pfam_name": "Epidermal growth factor receptor transmembrane-juxtamembrane segment",
+     "range_canonical": [
+      654,
+      688
+     ],
+     "range_screen": [
+      654,
+      688
+     ],
+     "n_canonical_positions": 35,
+     "n_translated_to_screen": 35,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 816
+  },
+  "FAS": {
+   "gene": "FAS",
+   "screen_sequence_id": "P25445",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 335,
+   "screen_sha256_16": "18fba7cb73dd4b2e",
+   "uniprot_accession": "P25445",
+   "is_canonical": true,
+   "n_measured_positions": 23,
+   "uniprot_canonical_length_fetched": 335,
+   "canonical_to_screen_map": {
+    "len_src": 335,
+    "len_dst": 335,
+    "n_src_positions_mapped": 335,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 198,
+   "compara_n_one2one": 158,
+   "compara_human_protein_ids": [
+    "ENSP00000304592"
+   ],
+   "compara_human_length": 2511,
+   "compara_human_sha256_16": "8b6485d9b3b5022c",
+   "screen_to_comparaA_map": {
+    "len_src": 335,
+    "len_dst": 2511,
+    "n_src_positions_mapped": 65,
+    "n_src_positions_unmapped": 270,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 2,
+   "n_measured_without_column_A": 21,
+   "measured_positions_without_column_A": [
+    32,
+    38,
+    46,
+    60,
+    66,
+    84,
+    90,
+    105,
+    128,
+    151,
+    163,
+    170,
+    176,
+    183,
+    185,
+    189,
+    240,
+    241,
+    276,
+    311,
+    321
+   ],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00020",
+     "pfam_name": "TNFR/NGFR cysteine-rich region",
+     "range_canonical": [
+      85,
+      127
+     ],
+     "range_screen": [
+      85,
+      127
+     ],
+     "n_canonical_positions": 43,
+     "n_translated_to_screen": 43,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00531",
+     "pfam_name": "Death domain",
+     "range_canonical": [
+      231,
+      313
+     ],
+     "range_screen": [
+      231,
+      313
+     ],
+     "n_canonical_positions": 83,
+     "n_translated_to_screen": 83,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 126
+  },
+  "FBXO42": {
+   "gene": "FBXO42",
+   "screen_sequence_id": "Q6P3S6",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 717,
+   "screen_sha256_16": "7fb38d56bde945ea",
+   "uniprot_accession": "Q6P3S6",
+   "is_canonical": true,
+   "n_measured_positions": 124,
+   "uniprot_canonical_length_fetched": 717,
+   "canonical_to_screen_map": {
+    "len_src": 717,
+    "len_dst": 717,
+    "n_src_positions_mapped": 717,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 211,
+   "compara_n_one2one": 179,
+   "compara_human_protein_ids": [
+    "ENSP00000364742"
+   ],
+   "compara_human_length": 717,
+   "compara_human_sha256_16": "7fb38d56bde945ea",
+   "screen_to_comparaA_map": {
+    "len_src": 717,
+    "len_dst": 717,
+    "n_src_positions_mapped": 717,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 124,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF12937",
+     "pfam_name": "F-box-like",
+     "range_canonical": [
+      48,
+      82
+     ],
+     "range_screen": [
+      48,
+      82
+     ],
+     "n_canonical_positions": 35,
+     "n_translated_to_screen": 35,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13415",
+     "pfam_name": "FBX42, beta-propeller domain",
+     "range_canonical": [
+      119,
+      322
+     ],
+     "range_screen": [
+      119,
+      322
+     ],
+     "n_canonical_positions": 204,
+     "n_translated_to_screen": 204,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 239
+  },
+  "FOXA2": {
+   "gene": "FOXA2",
+   "screen_sequence_id": "Q9Y261",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 457,
+   "screen_sha256_16": "0eddffe1de63ed5f",
+   "uniprot_accession": "Q9Y261",
+   "is_canonical": true,
+   "n_measured_positions": 74,
+   "uniprot_canonical_length_fetched": 457,
+   "canonical_to_screen_map": {
+    "len_src": 457,
+    "len_dst": 457,
+    "n_src_positions_mapped": 457,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 252,
+   "compara_n_one2one": 132,
+   "compara_human_protein_ids": [
+    "ENSP00000400341"
+   ],
+   "compara_human_length": 463,
+   "compara_human_sha256_16": "e513abc7f8d063c3",
+   "screen_to_comparaA_map": {
+    "len_src": 457,
+    "len_dst": 463,
+    "n_src_positions_mapped": 457,
+    "n_src_positions_unmapped": 0,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 74,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00250",
+     "pfam_name": "Forkhead domain",
+     "range_canonical": [
+      159,
+      244
+     ],
+     "range_screen": [
+      159,
+      244
+     ],
+     "n_canonical_positions": 86,
+     "n_translated_to_screen": 86,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF08430",
+     "pfam_name": "Forkhead N-terminal region",
+     "range_canonical": [
+      17,
+      158
+     ],
+     "range_screen": [
+      17,
+      158
+     ],
+     "n_canonical_positions": 142,
+     "n_translated_to_screen": 142,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF09354",
+     "pfam_name": "HNF3 C-terminal domain",
+     "range_canonical": [
+      373,
+      446
+     ],
+     "range_screen": [
+      373,
+      446
+     ],
+     "n_canonical_positions": 74,
+     "n_translated_to_screen": 74,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 302
+  },
+  "HNRNPU": {
+   "gene": "HNRNPU",
+   "screen_sequence_id": "Q00839-2",
+   "screen_sequence_source": "uniprot_isoform",
+   "screen_length": 806,
+   "screen_sha256_16": "cc60a811bf803c19",
+   "uniprot_accession": "Q00839",
+   "is_canonical": false,
+   "n_measured_positions": 87,
+   "uniprot_canonical_length_fetched": 825,
+   "canonical_to_screen_map": {
+    "len_src": 825,
+    "len_dst": 806,
+    "n_src_positions_mapped": 806,
+    "n_src_positions_unmapped": 19,
+    "identity_map": false
+   },
+   "compara_n_homologies": 231,
+   "compara_n_one2one": 164,
+   "compara_human_protein_ids": [
+    "ENSP00000491215"
+   ],
+   "compara_human_length": 825,
+   "compara_human_sha256_16": "bdde991a41ffa7f1",
+   "screen_to_comparaA_map": {
+    "len_src": 806,
+    "len_dst": 825,
+    "n_src_positions_mapped": 806,
+    "n_src_positions_unmapped": 0,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 87,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00622",
+     "pfam_name": "SPRY domain",
+     "range_canonical": [
+      357,
+      461
+     ],
+     "range_screen": [
+      338,
+      442
+     ],
+     "n_canonical_positions": 105,
+     "n_translated_to_screen": 105,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF02037",
+     "pfam_name": "SAP domain",
+     "range_canonical": [
+      8,
+      42
+     ],
+     "range_screen": [
+      8,
+      42
+     ],
+     "n_canonical_positions": 35,
+     "n_translated_to_screen": 35,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13671",
+     "pfam_name": "AAA domain",
+     "range_canonical": [
+      499,
+      643
+     ],
+     "range_screen": [
+      480,
+      624
+     ],
+     "n_canonical_positions": 145,
+     "n_translated_to_screen": 145,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 285
+  },
+  "HPRT1": {
+   "gene": "HPRT1",
+   "screen_sequence_id": "P00492",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 218,
+   "screen_sha256_16": "819c9375ca8203a7",
+   "uniprot_accession": "P00492",
+   "is_canonical": true,
+   "n_measured_positions": 21,
+   "uniprot_canonical_length_fetched": 218,
+   "canonical_to_screen_map": {
+    "len_src": 218,
+    "len_dst": 218,
+    "n_src_positions_mapped": 218,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 244,
+   "compara_n_one2one": 152,
+   "compara_human_protein_ids": [
+    "ENSP00000298556"
+   ],
+   "compara_human_length": 218,
+   "compara_human_sha256_16": "819c9375ca8203a7",
+   "screen_to_comparaA_map": {
+    "len_src": 218,
+    "len_dst": 218,
+    "n_src_positions_mapped": 218,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 21,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00156",
+     "pfam_name": "Phosphoribosyl transferase domain",
+     "range_canonical": [
+      41,
+      195
+     ],
+     "range_screen": [
+      41,
+      195
+     ],
+     "n_canonical_positions": 155,
+     "n_translated_to_screen": 155,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 155
+  },
+  "HRAS": {
+   "gene": "HRAS",
+   "screen_sequence_id": "P01112",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 189,
+   "screen_sha256_16": "d9360238882c010c",
+   "uniprot_accession": "P01112",
+   "is_canonical": true,
+   "n_measured_positions": 32,
+   "uniprot_canonical_length_fetched": 189,
+   "canonical_to_screen_map": {
+    "len_src": 189,
+    "len_dst": 189,
+    "n_src_positions_mapped": 189,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 222,
+   "compara_n_one2one": 159,
+   "compara_human_protein_ids": [
+    "ENSP00000309845"
+   ],
+   "compara_human_length": 189,
+   "compara_human_sha256_16": "d9360238882c010c",
+   "screen_to_comparaA_map": {
+    "len_src": 189,
+    "len_dst": 189,
+    "n_src_positions_mapped": 189,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 32,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00071",
+     "pfam_name": "Ras family",
+     "range_canonical": [
+      5,
+      164
+     ],
+     "range_screen": [
+      5,
+      164
+     ],
+     "n_canonical_positions": 160,
+     "n_translated_to_screen": 160,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 160
+  },
+  "ICAM1": {
+   "gene": "ICAM1",
+   "screen_sequence_id": "P05362",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 532,
+   "screen_sha256_16": "c13e370f975e57b5",
+   "uniprot_accession": "P05362",
+   "is_canonical": true,
+   "n_measured_positions": 102,
+   "uniprot_canonical_length_fetched": 532,
+   "canonical_to_screen_map": {
+    "len_src": 532,
+    "len_dst": 532,
+    "n_src_positions_mapped": 532,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 93,
+   "compara_n_one2one": 78,
+   "compara_human_protein_ids": [
+    "ENSP00000264832"
+   ],
+   "compara_human_length": 532,
+   "compara_human_sha256_16": "c13e370f975e57b5",
+   "screen_to_comparaA_map": {
+    "len_src": 532,
+    "len_dst": 532,
+    "n_src_positions_mapped": 532,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 102,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF03921",
+     "pfam_name": "Intercellular adhesion molecule (ICAM), N-terminal domain",
+     "range_canonical": [
+      25,
+      115
+     ],
+     "range_screen": [
+      25,
+      115
+     ],
+     "n_canonical_positions": 91,
+     "n_translated_to_screen": 91,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13895",
+     "pfam_name": "Immunoglobulin domain",
+     "range_canonical": [
+      313,
+      391
+     ],
+     "range_screen": [
+      313,
+      391
+     ],
+     "n_canonical_positions": 79,
+     "n_translated_to_screen": 79,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF21146",
+     "pfam_name": "ICAM-1/3/5, D2 domain",
+     "range_canonical": [
+      219,
+      308
+     ],
+     "range_screen": [
+      219,
+      308
+     ],
+     "n_canonical_positions": 90,
+     "n_translated_to_screen": 90,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 260
+  },
+  "KPNB1": {
+   "gene": "KPNB1",
+   "screen_sequence_id": "Q14974",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 876,
+   "screen_sha256_16": "dbd1f334538d2dfa",
+   "uniprot_accession": "Q14974",
+   "is_canonical": true,
+   "n_measured_positions": 80,
+   "uniprot_canonical_length_fetched": 876,
+   "canonical_to_screen_map": {
+    "len_src": 876,
+    "len_dst": 876,
+    "n_src_positions_mapped": 876,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 214,
+   "compara_n_one2one": 176,
+   "compara_human_protein_ids": [
+    "ENSP00000290158"
+   ],
+   "compara_human_length": 876,
+   "compara_human_sha256_16": "dbd1f334538d2dfa",
+   "screen_to_comparaA_map": {
+    "len_src": 876,
+    "len_dst": 876,
+    "n_src_positions_mapped": 876,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 80,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF03810",
+     "pfam_name": "Importin-beta N-terminal domain",
+     "range_canonical": [
+      21,
+      101
+     ],
+     "range_screen": [
+      21,
+      101
+     ],
+     "n_canonical_positions": 81,
+     "n_translated_to_screen": 81,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13513",
+     "pfam_name": "HEAT-like repeat",
+     "range_canonical": [
+      380,
+      435
+     ],
+     "range_screen": [
+      380,
+      435
+     ],
+     "n_canonical_positions": 56,
+     "n_translated_to_screen": 56,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF25574",
+     "pfam_name": "Importin subunit beta-1-like, TPR repeats",
+     "range_canonical": [
+      451,
+      851
+     ],
+     "range_screen": [
+      451,
+      851
+     ],
+     "n_canonical_positions": 401,
+     "n_translated_to_screen": 401,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 538
+  },
+  "KRAS": {
+   "gene": "KRAS",
+   "screen_sequence_id": "P01116",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 189,
+   "screen_sha256_16": "1d5a9ab11f64cb88",
+   "uniprot_accession": "P01116",
+   "is_canonical": true,
+   "n_measured_positions": 7,
+   "uniprot_canonical_length_fetched": 189,
+   "canonical_to_screen_map": {
+    "len_src": 189,
+    "len_dst": 189,
+    "n_src_positions_mapped": 189,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 216,
+   "compara_n_one2one": 163,
+   "compara_human_protein_ids": [
+    "ENSP00000308495"
+   ],
+   "compara_human_length": 188,
+   "compara_human_sha256_16": "9a0ed04ef46e1586",
+   "screen_to_comparaA_map": {
+    "len_src": 189,
+    "len_dst": 188,
+    "n_src_positions_mapped": 171,
+    "n_src_positions_unmapped": 18,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 7,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00071",
+     "pfam_name": "Ras family",
+     "range_canonical": [
+      5,
+      164
+     ],
+     "range_screen": [
+      5,
+      164
+     ],
+     "n_canonical_positions": 160,
+     "n_translated_to_screen": 160,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 160
+  },
+  "MCL1": {
+   "gene": "MCL1",
+   "screen_sequence_id": "Q07820",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 350,
+   "screen_sha256_16": "0b63beb01de62ea4",
+   "uniprot_accession": "Q07820",
+   "is_canonical": true,
+   "n_measured_positions": 62,
+   "uniprot_canonical_length_fetched": 350,
+   "canonical_to_screen_map": {
+    "len_src": 350,
+    "len_dst": 350,
+    "n_src_positions_mapped": 350,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 234,
+   "compara_n_one2one": 147,
+   "compara_human_protein_ids": [
+    "ENSP00000358022"
+   ],
+   "compara_human_length": 350,
+   "compara_human_sha256_16": "0b63beb01de62ea4",
+   "screen_to_comparaA_map": {
+    "len_src": 350,
+    "len_dst": 350,
+    "n_src_positions_mapped": 350,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 62,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00452",
+     "pfam_name": "Apoptosis regulator proteins, Bcl-2 family",
+     "range_canonical": [
+      213,
+      312
+     ],
+     "range_screen": [
+      213,
+      312
+     ],
+     "n_canonical_positions": 100,
+     "n_translated_to_screen": 100,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 100
+  },
+  "MED12": {
+   "gene": "MED12",
+   "screen_sequence_id": "Q93074",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 2177,
+   "screen_sha256_16": "9c34c8cb78fac942",
+   "uniprot_accession": "Q93074",
+   "is_canonical": true,
+   "n_measured_positions": 300,
+   "uniprot_canonical_length_fetched": 2177,
+   "canonical_to_screen_map": {
+    "len_src": 2177,
+    "len_dst": 2177,
+    "n_src_positions_mapped": 2177,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 193,
+   "compara_n_one2one": 172,
+   "compara_human_protein_ids": [
+    "ENSP00000363193"
+   ],
+   "compara_human_length": 2177,
+   "compara_human_sha256_16": "9c34c8cb78fac942",
+   "screen_to_comparaA_map": {
+    "len_src": 2177,
+    "len_dst": 2177,
+    "n_src_positions_mapped": 2177,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 300,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF09497",
+     "pfam_name": "Transcription mediator complex subunit Med12",
+     "range_canonical": [
+      107,
+      161
+     ],
+     "range_screen": [
+      107,
+      161
+     ],
+     "n_canonical_positions": 55,
+     "n_translated_to_screen": 55,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF12144",
+     "pfam_name": "Eukaryotic Mediator 12 catenin-binding domain",
+     "range_canonical": [
+      1819,
+      2022
+     ],
+     "range_screen": [
+      1819,
+      2022
+     ],
+     "n_canonical_positions": 204,
+     "n_translated_to_screen": 204,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF12145",
+     "pfam_name": "Eukaryotic Mediator 12 subunit domain",
+     "range_canonical": [
+      286,
+      757
+     ],
+     "range_screen": [
+      286,
+      757
+     ],
+     "n_canonical_positions": 472,
+     "n_translated_to_screen": 472,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF36188",
+     "pfam_name": "Med12, TPR repeats",
+     "range_canonical": [
+      1426,
+      1639
+     ],
+     "range_screen": [
+      1426,
+      1639
+     ],
+     "n_canonical_positions": 214,
+     "n_translated_to_screen": 214,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 945
+  },
+  "NF1": {
+   "gene": "NF1",
+   "screen_sequence_id": "P21359-2",
+   "screen_sequence_source": "uniprot_isoform",
+   "screen_length": 2818,
+   "screen_sha256_16": "d683d1a8f5f117eb",
+   "uniprot_accession": "P21359",
+   "is_canonical": false,
+   "n_measured_positions": 223,
+   "uniprot_canonical_length_fetched": 2839,
+   "canonical_to_screen_map": {
+    "len_src": 2839,
+    "len_dst": 2818,
+    "n_src_positions_mapped": 2818,
+    "n_src_positions_unmapped": 21,
+    "identity_map": false
+   },
+   "compara_n_homologies": 234,
+   "compara_n_one2one": 168,
+   "compara_human_protein_ids": [
+    "ENSP00000351015"
+   ],
+   "compara_human_length": 2839,
+   "compara_human_sha256_16": "19d5410b884c8bb7",
+   "screen_to_comparaA_map": {
+    "len_src": 2818,
+    "len_dst": 2839,
+    "n_src_positions_mapped": 2818,
+    "n_src_positions_unmapped": 0,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 223,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00616",
+     "pfam_name": "GTPase-activator protein for Ras-like GTPase",
+     "range_canonical": [
+      1329,
+      1451
+     ],
+     "range_screen": [
+      1329,
+      1430
+     ],
+     "n_canonical_positions": 123,
+     "n_translated_to_screen": 102,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13716",
+     "pfam_name": "Divergent CRAL/TRIO domain",
+     "range_canonical": [
+      1602,
+      1736
+     ],
+     "range_screen": [
+      1581,
+      1715
+     ],
+     "n_canonical_positions": 135,
+     "n_translated_to_screen": 135,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF21877",
+     "pfam_name": "PH domain-like",
+     "range_canonical": [
+      1737,
+      1831
+     ],
+     "range_screen": [
+      1716,
+      1810
+     ],
+     "n_canonical_positions": 95,
+     "n_translated_to_screen": 95,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF38858",
+     "pfam_name": "Nf1/IRA2 TPR repeat",
+     "range_canonical": [
+      2110,
+      2446
+     ],
+     "range_screen": [
+      2089,
+      2425
+     ],
+     "n_canonical_positions": 337,
+     "n_translated_to_screen": 337,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF49576",
+     "pfam_name": "Neurofibromin middle domain",
+     "range_canonical": [
+      1152,
+      1213
+     ],
+     "range_screen": [
+      1152,
+      1213
+     ],
+     "n_canonical_positions": 62,
+     "n_translated_to_screen": 62,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 731
+  },
+  "NF2": {
+   "gene": "NF2",
+   "screen_sequence_id": "P35240",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 595,
+   "screen_sha256_16": "dbf4321ad04529da",
+   "uniprot_accession": "P35240",
+   "is_canonical": true,
+   "n_measured_positions": 59,
+   "uniprot_canonical_length_fetched": 595,
+   "canonical_to_screen_map": {
+    "len_src": 595,
+    "len_dst": 595,
+    "n_src_positions_mapped": 595,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 203,
+   "compara_n_one2one": 189,
+   "compara_human_protein_ids": [
+    "ENSP00000344666"
+   ],
+   "compara_human_length": 595,
+   "compara_human_sha256_16": "dbf4321ad04529da",
+   "screen_to_comparaA_map": {
+    "len_src": 595,
+    "len_dst": 595,
+    "n_src_positions_mapped": 595,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 59,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00373",
+     "pfam_name": "FERM central domain",
+     "range_canonical": [
+      106,
+      221
+     ],
+     "range_screen": [
+      106,
+      221
+     ],
+     "n_canonical_positions": 116,
+     "n_translated_to_screen": 116,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00769",
+     "pfam_name": "Ezrin/radixin/moesin family C terminal",
+     "range_canonical": [
+      519,
+      595
+     ],
+     "range_screen": [
+      519,
+      595
+     ],
+     "n_canonical_positions": 77,
+     "n_translated_to_screen": 77,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF09379",
+     "pfam_name": "FERM N-terminal domain",
+     "range_canonical": [
+      28,
+      86
+     ],
+     "range_screen": [
+      28,
+      86
+     ],
+     "n_canonical_positions": 59,
+     "n_translated_to_screen": 59,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF09380",
+     "pfam_name": "FERM C-terminal PH-like domain",
+     "range_canonical": [
+      226,
+      314
+     ],
+     "range_screen": [
+      226,
+      314
+     ],
+     "n_canonical_positions": 89,
+     "n_translated_to_screen": 89,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF20492",
+     "pfam_name": "Ezrin/radixin/moesin, alpha-helical domain",
+     "range_canonical": [
+      346,
+      465
+     ],
+     "range_screen": [
+      346,
+      465
+     ],
+     "n_canonical_positions": 120,
+     "n_translated_to_screen": 120,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 461
+  },
+  "NFE2L2": {
+   "gene": "NFE2L2",
+   "screen_sequence_id": "Q16236",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 605,
+   "screen_sha256_16": "850aba8ba2a5e168",
+   "uniprot_accession": "Q16236",
+   "is_canonical": true,
+   "n_measured_positions": 50,
+   "uniprot_canonical_length_fetched": 605,
+   "canonical_to_screen_map": {
+    "len_src": 605,
+    "len_dst": 605,
+    "n_src_positions_mapped": 605,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 210,
+   "compara_n_one2one": 181,
+   "compara_human_protein_ids": [
+    "ENSP00000380252"
+   ],
+   "compara_human_length": 605,
+   "compara_human_sha256_16": "850aba8ba2a5e168",
+   "screen_to_comparaA_map": {
+    "len_src": 605,
+    "len_dst": 605,
+    "n_src_positions_mapped": 605,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 50,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF03131",
+     "pfam_name": "bZIP Maf transcription factor",
+     "range_canonical": [
+      469,
+      559
+     ],
+     "range_screen": [
+      469,
+      559
+     ],
+     "n_canonical_positions": 91,
+     "n_translated_to_screen": 91,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF33131",
+     "pfam_name": "Neh2 N-terminal Keap1-binding motif",
+     "range_canonical": [
+      20,
+      60
+     ],
+     "range_screen": [
+      20,
+      60
+     ],
+     "n_canonical_positions": 41,
+     "n_translated_to_screen": 41,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 132
+  },
+  "NRAS": {
+   "gene": "NRAS",
+   "screen_sequence_id": "P01111",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 189,
+   "screen_sha256_16": "89016168d82568aa",
+   "uniprot_accession": "P01111",
+   "is_canonical": true,
+   "n_measured_positions": 18,
+   "uniprot_canonical_length_fetched": 189,
+   "canonical_to_screen_map": {
+    "len_src": 189,
+    "len_dst": 189,
+    "n_src_positions_mapped": 189,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 149,
+   "compara_n_one2one": 117,
+   "compara_human_protein_ids": [
+    "ENSP00000358548"
+   ],
+   "compara_human_length": 189,
+   "compara_human_sha256_16": "89016168d82568aa",
+   "screen_to_comparaA_map": {
+    "len_src": 189,
+    "len_dst": 189,
+    "n_src_positions_mapped": 189,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 18,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00071",
+     "pfam_name": "Ras family",
+     "range_canonical": [
+      5,
+      164
+     ],
+     "range_screen": [
+      5,
+      164
+     ],
+     "n_canonical_positions": 160,
+     "n_translated_to_screen": 160,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 160
+  },
+  "NUDT5": {
+   "gene": "NUDT5",
+   "screen_sequence_id": "Q9UKK9",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 219,
+   "screen_sha256_16": "d396af5535346061",
+   "uniprot_accession": "Q9UKK9",
+   "is_canonical": true,
+   "n_measured_positions": 16,
+   "uniprot_canonical_length_fetched": 219,
+   "canonical_to_screen_map": {
+    "len_src": 219,
+    "len_dst": 219,
+    "n_src_positions_mapped": 219,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 207,
+   "compara_n_one2one": 177,
+   "compara_human_protein_ids": [
+    "ENSP00000419628"
+   ],
+   "compara_human_length": 219,
+   "compara_human_sha256_16": "d396af5535346061",
+   "screen_to_comparaA_map": {
+    "len_src": 219,
+    "len_dst": 219,
+    "n_src_positions_mapped": 219,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 16,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00293",
+     "pfam_name": "NUDIX domain",
+     "range_canonical": [
+      60,
+      180
+     ],
+     "range_screen": [
+      60,
+      180
+     ],
+     "n_canonical_positions": 121,
+     "n_translated_to_screen": 121,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF38819",
+     "pfam_name": "NUDT5 N-terminal domain",
+     "range_canonical": [
+      15,
+      50
+     ],
+     "range_screen": [
+      15,
+      50
+     ],
+     "n_canonical_positions": 36,
+     "n_translated_to_screen": 36,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 157
+  },
+  "PAX8": {
+   "gene": "PAX8",
+   "screen_sequence_id": "Q06710",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 450,
+   "screen_sha256_16": "eb9393b05bbb9144",
+   "uniprot_accession": "Q06710",
+   "is_canonical": true,
+   "n_measured_positions": 77,
+   "uniprot_canonical_length_fetched": 450,
+   "canonical_to_screen_map": {
+    "len_src": 450,
+    "len_dst": 450,
+    "n_src_positions_mapped": 450,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 169,
+   "compara_n_one2one": 145,
+   "compara_human_protein_ids": [
+    "ENSP00000395498"
+   ],
+   "compara_human_length": 450,
+   "compara_human_sha256_16": "eb9393b05bbb9144",
+   "screen_to_comparaA_map": {
+    "len_src": 450,
+    "len_dst": 450,
+    "n_src_positions_mapped": 450,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 77,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00292",
+     "pfam_name": "'Paired box' domain",
+     "range_canonical": [
+      9,
+      133
+     ],
+     "range_screen": [
+      9,
+      133
+     ],
+     "n_canonical_positions": 125,
+     "n_translated_to_screen": 125,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF12403",
+     "pfam_name": "Paired-box protein 2 C terminal",
+     "range_canonical": [
+      339,
+      449
+     ],
+     "range_screen": [
+      339,
+      449
+     ],
+     "n_canonical_positions": 111,
+     "n_translated_to_screen": 111,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 236
+  },
+  "PELP1": {
+   "gene": "PELP1",
+   "screen_sequence_id": "ENSP00000301396",
+   "screen_sequence_source": "ensembl_translation",
+   "screen_length": 1180,
+   "screen_sha256_16": "01410ae88b50491d",
+   "uniprot_accession": "Q8IZL8",
+   "is_canonical": false,
+   "n_measured_positions": 218,
+   "uniprot_canonical_length_fetched": 1130,
+   "canonical_to_screen_map": {
+    "len_src": 1130,
+    "len_dst": 1180,
+    "n_src_positions_mapped": 1130,
+    "n_src_positions_unmapped": 0,
+    "identity_map": false
+   },
+   "compara_n_homologies": 112,
+   "compara_n_one2one": 112,
+   "compara_human_protein_ids": [
+    "ENSP00000460300"
+   ],
+   "compara_human_length": 1130,
+   "compara_human_sha256_16": "7715376d5a1aa403",
+   "screen_to_comparaA_map": {
+    "len_src": 1180,
+    "len_dst": 1130,
+    "n_src_positions_mapped": 1130,
+    "n_src_positions_unmapped": 50,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 204,
+   "n_measured_without_column_A": 14,
+   "measured_positions_without_column_A": [
+    10,
+    19,
+    25,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    35,
+    40,
+    44,
+    47,
+    49
+   ],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF08166",
+     "pfam_name": "PELP1, middle domain",
+     "range_canonical": [
+      423,
+      487
+     ],
+     "range_screen": [
+      473,
+      537
+     ],
+     "n_canonical_positions": 65,
+     "n_translated_to_screen": 65,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF08166",
+     "pfam_name": "PELP1, middle domain",
+     "range_canonical": [
+      569,
+      639
+     ],
+     "range_screen": [
+      619,
+      689
+     ],
+     "n_canonical_positions": 71,
+     "n_translated_to_screen": 71,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF08167",
+     "pfam_name": "rRNA processing/ribosome biogenesis",
+     "range_canonical": [
+      65,
+      225
+     ],
+     "range_screen": [
+      115,
+      275
+     ],
+     "n_canonical_positions": 161,
+     "n_translated_to_screen": 161,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 297
+  },
+  "PEX10": {
+   "gene": "PEX10",
+   "screen_sequence_id": "O60683",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 326,
+   "screen_sha256_16": "e6bbba8f01d8aeaa",
+   "uniprot_accession": "O60683",
+   "is_canonical": true,
+   "n_measured_positions": 48,
+   "uniprot_canonical_length_fetched": 326,
+   "canonical_to_screen_map": {
+    "len_src": 326,
+    "len_dst": 326,
+    "n_src_positions_mapped": 326,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 191,
+   "compara_n_one2one": 189,
+   "compara_human_protein_ids": [
+    "ENSP00000407922"
+   ],
+   "compara_human_length": 326,
+   "compara_human_sha256_16": "e6bbba8f01d8aeaa",
+   "screen_to_comparaA_map": {
+    "len_src": 326,
+    "len_dst": 326,
+    "n_src_positions_mapped": 326,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 48,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF04757",
+     "pfam_name": "Pex2 / Pex12 amino terminal region",
+     "range_canonical": [
+      18,
+      242
+     ],
+     "range_screen": [
+      18,
+      242
+     ],
+     "n_canonical_positions": 225,
+     "n_translated_to_screen": 225,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13639",
+     "pfam_name": "Ring finger domain",
+     "range_canonical": [
+      272,
+      311
+     ],
+     "range_screen": [
+      272,
+      311
+     ],
+     "n_canonical_positions": 40,
+     "n_translated_to_screen": 40,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 265
+  },
+  "PEX6": {
+   "gene": "PEX6",
+   "screen_sequence_id": "Q13608",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 980,
+   "screen_sha256_16": "25250fe95b7bc22c",
+   "uniprot_accession": "Q13608",
+   "is_canonical": true,
+   "n_measured_positions": 181,
+   "uniprot_canonical_length_fetched": 980,
+   "canonical_to_screen_map": {
+    "len_src": 980,
+    "len_dst": 980,
+    "n_src_positions_mapped": 980,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 200,
+   "compara_n_one2one": 185,
+   "compara_human_protein_ids": [
+    "ENSP00000303511"
+   ],
+   "compara_human_length": 980,
+   "compara_human_sha256_16": "25250fe95b7bc22c",
+   "screen_to_comparaA_map": {
+    "len_src": 980,
+    "len_dst": 980,
+    "n_src_positions_mapped": 980,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 181,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00004",
+     "pfam_name": "ATPase family associated with various cellular activities (AAA)",
+     "range_canonical": [
+      466,
+      594
+     ],
+     "range_screen": [
+      466,
+      594
+     ],
+     "n_canonical_positions": 129,
+     "n_translated_to_screen": 129,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00004",
+     "pfam_name": "ATPase family associated with various cellular activities (AAA)",
+     "range_canonical": [
+      740,
+      871
+     ],
+     "range_screen": [
+      740,
+      871
+     ],
+     "n_canonical_positions": 132,
+     "n_translated_to_screen": 132,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF25394",
+     "pfam_name": "PEX6 N-terminal domain",
+     "range_canonical": [
+      1,
+      100
+     ],
+     "range_screen": [
+      1,
+      100
+     ],
+     "n_canonical_positions": 100,
+     "n_translated_to_screen": 100,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF25395",
+     "pfam_name": "PEX6 double psi barrel domain",
+     "range_canonical": [
+      191,
+      296
+     ],
+     "range_screen": [
+      191,
+      296
+     ],
+     "n_canonical_positions": 106,
+     "n_translated_to_screen": 106,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 467
+  },
+  "PIK3CA": {
+   "gene": "PIK3CA",
+   "screen_sequence_id": "P42336",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 1068,
+   "screen_sha256_16": "d3e28ff8f2168f27",
+   "uniprot_accession": "P42336",
+   "is_canonical": true,
+   "n_measured_positions": 93,
+   "uniprot_canonical_length_fetched": 1068,
+   "canonical_to_screen_map": {
+    "len_src": 1068,
+    "len_dst": 1068,
+    "n_src_positions_mapped": 1068,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 221,
+   "compara_n_one2one": 178,
+   "compara_human_protein_ids": [
+    "ENSP00000263967"
+   ],
+   "compara_human_length": 1068,
+   "compara_human_sha256_16": "d3e28ff8f2168f27",
+   "screen_to_comparaA_map": {
+    "len_src": 1068,
+    "len_dst": 1068,
+    "n_src_positions_mapped": 1068,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 93,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00454",
+     "pfam_name": "Phosphatidylinositol 3- and 4-kinase",
+     "range_canonical": [
+      798,
+      1014
+     ],
+     "range_screen": [
+      798,
+      1014
+     ],
+     "n_canonical_positions": 217,
+     "n_translated_to_screen": 217,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00613",
+     "pfam_name": "Phosphoinositide 3-kinase family, accessory domain (PIK domain)",
+     "range_canonical": [
+      520,
+      703
+     ],
+     "range_screen": [
+      520,
+      703
+     ],
+     "n_canonical_positions": 184,
+     "n_translated_to_screen": 184,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00792",
+     "pfam_name": "Phosphoinositide 3-kinase C2",
+     "range_canonical": [
+      351,
+      483
+     ],
+     "range_screen": [
+      351,
+      483
+     ],
+     "n_canonical_positions": 133,
+     "n_translated_to_screen": 133,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00794",
+     "pfam_name": "PI3-kinase family, ras-binding domain",
+     "range_canonical": [
+      174,
+      291
+     ],
+     "range_screen": [
+      174,
+      291
+     ],
+     "n_canonical_positions": 118,
+     "n_translated_to_screen": 118,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF02192",
+     "pfam_name": "PI3-kinase family, p85-binding domain",
+     "range_canonical": [
+      32,
+      107
+     ],
+     "range_screen": [
+      32,
+      107
+     ],
+     "n_canonical_positions": 76,
+     "n_translated_to_screen": 76,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 728
+  },
+  "PMAIP1": {
+   "gene": "PMAIP1",
+   "screen_sequence_id": "Q13794",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 54,
+   "screen_sha256_16": "d43898cd564c36c3",
+   "uniprot_accession": "Q13794",
+   "is_canonical": true,
+   "n_measured_positions": 6,
+   "uniprot_canonical_length_fetched": 54,
+   "canonical_to_screen_map": {
+    "len_src": 54,
+    "len_dst": 54,
+    "n_src_positions_mapped": 54,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 48,
+   "compara_n_one2one": 48,
+   "compara_human_protein_ids": [
+    "ENSP00000326119"
+   ],
+   "compara_human_length": 54,
+   "compara_human_sha256_16": "d43898cd564c36c3",
+   "screen_to_comparaA_map": {
+    "len_src": 54,
+    "len_dst": 54,
+    "n_src_positions_mapped": 54,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 6,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF15150",
+     "pfam_name": "Phorbol-12-myristate-13-acetate-induced",
+     "range_canonical": [
+      1,
+      54
+     ],
+     "range_screen": [
+      1,
+      54
+     ],
+     "n_canonical_positions": 54,
+     "n_translated_to_screen": 54,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 54
+  },
+  "POLR1C": {
+   "gene": "POLR1C",
+   "screen_sequence_id": "O15160",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 346,
+   "screen_sha256_16": "8e36d28e612fad0f",
+   "uniprot_accession": "O15160",
+   "is_canonical": true,
+   "n_measured_positions": 46,
+   "uniprot_canonical_length_fetched": 346,
+   "canonical_to_screen_map": {
+    "len_src": 346,
+    "len_dst": 346,
+    "n_src_positions_mapped": 346,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 208,
+   "compara_n_one2one": 180,
+   "compara_human_protein_ids": [
+    "ENSP00000496044"
+   ],
+   "compara_human_length": 346,
+   "compara_human_sha256_16": "8e36d28e612fad0f",
+   "screen_to_comparaA_map": {
+    "len_src": 346,
+    "len_dst": 346,
+    "n_src_positions_mapped": 346,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 46,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF01000",
+     "pfam_name": "RNA polymerase Rpb3/RpoA insert domain",
+     "range_canonical": [
+      103,
+      224
+     ],
+     "range_screen": [
+      103,
+      224
+     ],
+     "n_canonical_positions": 122,
+     "n_translated_to_screen": 122,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF01193",
+     "pfam_name": "RNA polymerase Rpb3/Rpb11 dimerisation domain",
+     "range_canonical": [
+      62,
+      102
+     ],
+     "range_screen": [
+      62,
+      102
+     ],
+     "n_canonical_positions": 41,
+     "n_translated_to_screen": 41,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF01193",
+     "pfam_name": "RNA polymerase Rpb3/Rpb11 dimerisation domain",
+     "range_canonical": [
+      225,
+      333
+     ],
+     "range_screen": [
+      225,
+      333
+     ],
+     "n_canonical_positions": 109,
+     "n_translated_to_screen": 109,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 272
+  },
+  "PSMA6": {
+   "gene": "PSMA6",
+   "screen_sequence_id": "P60900",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 246,
+   "screen_sha256_16": "650a3357b0ab2492",
+   "uniprot_accession": "P60900",
+   "is_canonical": true,
+   "n_measured_positions": 10,
+   "uniprot_canonical_length_fetched": 246,
+   "canonical_to_screen_map": {
+    "len_src": 246,
+    "len_dst": 246,
+    "n_src_positions_mapped": 246,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 278,
+   "compara_n_one2one": 139,
+   "compara_human_protein_ids": [
+    "ENSP00000261479"
+   ],
+   "compara_human_length": 246,
+   "compara_human_sha256_16": "650a3357b0ab2492",
+   "screen_to_comparaA_map": {
+    "len_src": 246,
+    "len_dst": 246,
+    "n_src_positions_mapped": 246,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 10,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00227",
+     "pfam_name": "Proteasome subunit",
+     "range_canonical": [
+      35,
+      220
+     ],
+     "range_screen": [
+      35,
+      220
+     ],
+     "n_canonical_positions": 186,
+     "n_translated_to_screen": 186,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF10584",
+     "pfam_name": "Proteasome subunit A N-terminal signature",
+     "range_canonical": [
+      9,
+      31
+     ],
+     "range_screen": [
+      9,
+      31
+     ],
+     "n_canonical_positions": 23,
+     "n_translated_to_screen": 23,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 209
+  },
+  "RNH1": {
+   "gene": "RNH1",
+   "screen_sequence_id": "P13489",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 461,
+   "screen_sha256_16": "b45e15b9cea806bb",
+   "uniprot_accession": "P13489",
+   "is_canonical": true,
+   "n_measured_positions": 71,
+   "uniprot_canonical_length_fetched": 461,
+   "canonical_to_screen_map": {
+    "len_src": 461,
+    "len_dst": 461,
+    "n_src_positions_mapped": 461,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 126,
+   "compara_n_one2one": 111,
+   "compara_human_protein_ids": [
+    "ENSP00000346402"
+   ],
+   "compara_human_length": 461,
+   "compara_human_sha256_16": "b45e15b9cea806bb",
+   "screen_to_comparaA_map": {
+    "len_src": 461,
+    "len_dst": 461,
+    "n_src_positions_mapped": 461,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 71,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF13516",
+     "pfam_name": "Leucine Rich repeat",
+     "range_canonical": [
+      55,
+      73
+     ],
+     "range_screen": [
+      55,
+      73
+     ],
+     "n_canonical_positions": 19,
+     "n_translated_to_screen": 19,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13516",
+     "pfam_name": "Leucine Rich repeat",
+     "range_canonical": [
+      113,
+      134
+     ],
+     "range_screen": [
+      113,
+      134
+     ],
+     "n_canonical_positions": 22,
+     "n_translated_to_screen": 22,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13516",
+     "pfam_name": "Leucine Rich repeat",
+     "range_canonical": [
+      227,
+      248
+     ],
+     "range_screen": [
+      227,
+      248
+     ],
+     "n_canonical_positions": 22,
+     "n_translated_to_screen": 22,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13516",
+     "pfam_name": "Leucine Rich repeat",
+     "range_canonical": [
+      285,
+      305
+     ],
+     "range_screen": [
+      285,
+      305
+     ],
+     "n_canonical_positions": 21,
+     "n_translated_to_screen": 21,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13516",
+     "pfam_name": "Leucine Rich repeat",
+     "range_canonical": [
+      339,
+      362
+     ],
+     "range_screen": [
+      339,
+      362
+     ],
+     "n_canonical_positions": 24,
+     "n_translated_to_screen": 24,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF13516",
+     "pfam_name": "Leucine Rich repeat",
+     "range_canonical": [
+      397,
+      416
+     ],
+     "range_screen": [
+      397,
+      416
+     ],
+     "n_canonical_positions": 20,
+     "n_translated_to_screen": 20,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF18779",
+     "pfam_name": "Capping Ribonuclease inhibitor Leucine Rich Repeat",
+     "range_canonical": [
+      6,
+      35
+     ],
+     "range_screen": [
+      6,
+      35
+     ],
+     "n_canonical_positions": 30,
+     "n_translated_to_screen": 30,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 158
+  },
+  "RPS20": {
+   "gene": "RPS20",
+   "screen_sequence_id": "P60866",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 119,
+   "screen_sha256_16": "df15d723ac75d079",
+   "uniprot_accession": "P60866",
+   "is_canonical": true,
+   "n_measured_positions": 2,
+   "uniprot_canonical_length_fetched": 119,
+   "canonical_to_screen_map": {
+    "len_src": 119,
+    "len_dst": 119,
+    "n_src_positions_mapped": 119,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 164,
+   "compara_n_one2one": 145,
+   "compara_human_protein_ids": [
+    "ENSP00000009589"
+   ],
+   "compara_human_length": 119,
+   "compara_human_sha256_16": "df15d723ac75d079",
+   "screen_to_comparaA_map": {
+    "len_src": 119,
+    "len_dst": 119,
+    "n_src_positions_mapped": 119,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 2,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00338",
+     "pfam_name": "Ribosomal protein S10p/S20e",
+     "range_canonical": [
+      21,
+      115
+     ],
+     "range_screen": [
+      21,
+      115
+     ],
+     "n_canonical_positions": 95,
+     "n_translated_to_screen": 95,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 95
+  },
+  "SF3B1": {
+   "gene": "SF3B1",
+   "screen_sequence_id": "O75533",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 1304,
+   "screen_sha256_16": "ba2d4198daa42ed4",
+   "uniprot_accession": "O75533",
+   "is_canonical": true,
+   "n_measured_positions": 120,
+   "uniprot_canonical_length_fetched": 1304,
+   "canonical_to_screen_map": {
+    "len_src": 1304,
+    "len_dst": 1304,
+    "n_src_positions_mapped": 1304,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 202,
+   "compara_n_one2one": 170,
+   "compara_human_protein_ids": [
+    "ENSP00000318861"
+   ],
+   "compara_human_length": 895,
+   "compara_human_sha256_16": "6393cb68dbede129",
+   "screen_to_comparaA_map": {
+    "len_src": 1304,
+    "len_dst": 895,
+    "n_src_positions_mapped": 113,
+    "n_src_positions_unmapped": 1191,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 13,
+   "n_measured_without_column_A": 107,
+   "measured_positions_without_column_A": [
+    25,
+    41,
+    72,
+    93,
+    108,
+    110,
+    116,
+    131,
+    145,
+    192,
+    196,
+    212,
+    227,
+    234,
+    235,
+    248,
+    249,
+    250,
+    258,
+    264,
+    270,
+    274,
+    276,
+    278,
+    280,
+    282,
+    289,
+    296,
+    303,
+    310,
+    313,
+    315,
+    318,
+    341,
+    342,
+    348,
+    350,
+    355,
+    356,
+    361,
+    362,
+    379,
+    380,
+    384,
+    386,
+    403,
+    409,
+    415,
+    422,
+    429
+   ],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF08920",
+     "pfam_name": "Splicing factor 3B subunit 1",
+     "range_canonical": [
+      329,
+      451
+     ],
+     "range_screen": [
+      329,
+      451
+     ],
+     "n_canonical_positions": 123,
+     "n_translated_to_screen": 123,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF22646",
+     "pfam_name": "PPP2R1A-like HEAT repeat",
+     "range_canonical": [
+      1086,
+      1158
+     ],
+     "range_screen": [
+      1086,
+      1158
+     ],
+     "n_canonical_positions": 73,
+     "n_translated_to_screen": 73,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 196
+  },
+  "SLC25A28": {
+   "gene": "SLC25A28",
+   "screen_sequence_id": "Q96A46",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 364,
+   "screen_sha256_16": "682e49f3ad83b218",
+   "uniprot_accession": "Q96A46",
+   "is_canonical": true,
+   "n_measured_positions": 54,
+   "uniprot_canonical_length_fetched": 364,
+   "canonical_to_screen_map": {
+    "len_src": 364,
+    "len_dst": 364,
+    "n_src_positions_mapped": 364,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 264,
+   "compara_n_one2one": 135,
+   "compara_human_protein_ids": [
+    "ENSP00000359526"
+   ],
+   "compara_human_length": 364,
+   "compara_human_sha256_16": "682e49f3ad83b218",
+   "screen_to_comparaA_map": {
+    "len_src": 364,
+    "len_dst": 364,
+    "n_src_positions_mapped": 364,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 54,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00153",
+     "pfam_name": "Mitochondrial carrier protein",
+     "range_canonical": [
+      71,
+      159
+     ],
+     "range_screen": [
+      71,
+      159
+     ],
+     "n_canonical_positions": 89,
+     "n_translated_to_screen": 89,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00153",
+     "pfam_name": "Mitochondrial carrier protein",
+     "range_canonical": [
+      171,
+      253
+     ],
+     "range_screen": [
+      171,
+      253
+     ],
+     "n_canonical_positions": 83,
+     "n_translated_to_screen": 83,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00153",
+     "pfam_name": "Mitochondrial carrier protein",
+     "range_canonical": [
+      260,
+      351
+     ],
+     "range_screen": [
+      260,
+      351
+     ],
+     "n_canonical_positions": 92,
+     "n_translated_to_screen": 92,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 264
+  },
+  "SNRPD1": {
+   "gene": "SNRPD1",
+   "screen_sequence_id": "P62314",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 119,
+   "screen_sha256_16": "c2a46b9076e49c34",
+   "uniprot_accession": "P62314",
+   "is_canonical": true,
+   "n_measured_positions": 5,
+   "uniprot_canonical_length_fetched": 119,
+   "canonical_to_screen_map": {
+    "len_src": 119,
+    "len_dst": 119,
+    "n_src_positions_mapped": 119,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 187,
+   "compara_n_one2one": 150,
+   "compara_human_protein_ids": [
+    "ENSP00000342374"
+   ],
+   "compara_human_length": 118,
+   "compara_human_sha256_16": "7c85b904a2049dec",
+   "screen_to_comparaA_map": {
+    "len_src": 119,
+    "len_dst": 118,
+    "n_src_positions_mapped": 34,
+    "n_src_positions_unmapped": 85,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 1,
+   "n_measured_without_column_A": 4,
+   "measured_positions_without_column_A": [
+    16,
+    22,
+    26,
+    71
+   ],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF01423",
+     "pfam_name": "LSM domain",
+     "range_canonical": [
+      5,
+      69
+     ],
+     "range_screen": [
+      5,
+      69
+     ],
+     "n_canonical_positions": 65,
+     "n_translated_to_screen": 65,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 65
+  },
+  "SOX10": {
+   "gene": "SOX10",
+   "screen_sequence_id": "P56693",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 466,
+   "screen_sha256_16": "03b793e16b4891b0",
+   "uniprot_accession": "P56693",
+   "is_canonical": true,
+   "n_measured_positions": 66,
+   "uniprot_canonical_length_fetched": 466,
+   "canonical_to_screen_map": {
+    "len_src": 466,
+    "len_dst": 466,
+    "n_src_positions_mapped": 466,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 266,
+   "compara_n_one2one": 131,
+   "compara_human_protein_ids": [
+    "ENSP00000380093"
+   ],
+   "compara_human_length": 466,
+   "compara_human_sha256_16": "03b793e16b4891b0",
+   "screen_to_comparaA_map": {
+    "len_src": 466,
+    "len_dst": 466,
+    "n_src_positions_mapped": 466,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 66,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00505",
+     "pfam_name": "HMG (high mobility group) box",
+     "range_canonical": [
+      104,
+      172
+     ],
+     "range_screen": [
+      104,
+      172
+     ],
+     "n_canonical_positions": 69,
+     "n_translated_to_screen": 69,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF12444",
+     "pfam_name": "Sox developmental protein N terminal",
+     "range_canonical": [
+      13,
+      93
+     ],
+     "range_screen": [
+      13,
+      93
+     ],
+     "n_canonical_positions": 81,
+     "n_translated_to_screen": 81,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 150
+  },
+  "STEAP3": {
+   "gene": "STEAP3",
+   "screen_sequence_id": "Q658P3",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 488,
+   "screen_sha256_16": "f3ecacb00f341db3",
+   "uniprot_accession": "Q658P3",
+   "is_canonical": true,
+   "n_measured_positions": 67,
+   "uniprot_canonical_length_fetched": 488,
+   "canonical_to_screen_map": {
+    "len_src": 488,
+    "len_dst": 488,
+    "n_src_positions_mapped": 488,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 217,
+   "compara_n_one2one": 169,
+   "compara_human_protein_ids": [
+    "ENSP00000376822"
+   ],
+   "compara_human_length": 498,
+   "compara_human_sha256_16": "9f8890b73641f64c",
+   "screen_to_comparaA_map": {
+    "len_src": 488,
+    "len_dst": 498,
+    "n_src_positions_mapped": 488,
+    "n_src_positions_unmapped": 0,
+    "identity_map": false
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 67,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF01794",
+     "pfam_name": "Ferric reductase like transmembrane component",
+     "range_canonical": [
+      261,
+      404
+     ],
+     "range_screen": [
+      261,
+      404
+     ],
+     "n_canonical_positions": 144,
+     "n_translated_to_screen": 144,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF03807",
+     "pfam_name": "NADP oxidoreductase coenzyme F420-dependent",
+     "range_canonical": [
+      30,
+      117
+     ],
+     "range_screen": [
+      30,
+      117
+     ],
+     "n_canonical_positions": 88,
+     "n_translated_to_screen": 88,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 232
+  },
+  "TFRC": {
+   "gene": "TFRC",
+   "screen_sequence_id": "P02786",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 760,
+   "screen_sha256_16": "c6a44b119bef1302",
+   "uniprot_accession": "P02786",
+   "is_canonical": true,
+   "n_measured_positions": 52,
+   "uniprot_canonical_length_fetched": 760,
+   "canonical_to_screen_map": {
+    "len_src": 760,
+    "len_dst": 760,
+    "n_src_positions_mapped": 760,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 281,
+   "compara_n_one2one": 124,
+   "compara_human_protein_ids": [
+    "ENSP00000353224"
+   ],
+   "compara_human_length": 760,
+   "compara_human_sha256_16": "c6a44b119bef1302",
+   "screen_to_comparaA_map": {
+    "len_src": 760,
+    "len_dst": 760,
+    "n_src_positions_mapped": 760,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 52,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF02225",
+     "pfam_name": "PA domain",
+     "range_canonical": [
+      228,
+      312
+     ],
+     "range_screen": [
+      228,
+      312
+     ],
+     "n_canonical_positions": 85,
+     "n_translated_to_screen": 85,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF04253",
+     "pfam_name": "Transferrin receptor-like dimerisation domain",
+     "range_canonical": [
+      638,
+      749
+     ],
+     "range_screen": [
+      638,
+      749
+     ],
+     "n_canonical_positions": 112,
+     "n_translated_to_screen": 112,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF04389",
+     "pfam_name": "Peptidase family M28",
+     "range_canonical": [
+      388,
+      576
+     ],
+     "range_screen": [
+      388,
+      576
+     ],
+     "n_canonical_positions": 189,
+     "n_translated_to_screen": 189,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 386
+  },
+  "TNFSF10": {
+   "gene": "TNFSF10",
+   "screen_sequence_id": "P50591",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 281,
+   "screen_sha256_16": "99c06fd1fbaf0561",
+   "uniprot_accession": "P50591",
+   "is_canonical": true,
+   "n_measured_positions": 23,
+   "uniprot_canonical_length_fetched": 281,
+   "canonical_to_screen_map": {
+    "len_src": 281,
+    "len_dst": 281,
+    "n_src_positions_mapped": 281,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 243,
+   "compara_n_one2one": 134,
+   "compara_human_protein_ids": [
+    "ENSP00000241261"
+   ],
+   "compara_human_length": 281,
+   "compara_human_sha256_16": "99c06fd1fbaf0561",
+   "screen_to_comparaA_map": {
+    "len_src": 281,
+    "len_dst": 281,
+    "n_src_positions_mapped": 281,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 23,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00229",
+     "pfam_name": "TNF(Tumour Necrosis Factor) family",
+     "range_canonical": [
+      153,
+      280
+     ],
+     "range_screen": [
+      153,
+      280
+     ],
+     "n_canonical_positions": 128,
+     "n_translated_to_screen": 128,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 128
+  },
+  "YAP1": {
+   "gene": "YAP1",
+   "screen_sequence_id": "P46937",
+   "screen_sequence_source": "uniprot_canonical",
+   "screen_length": 504,
+   "screen_sha256_16": "1f9731060cb93482",
+   "uniprot_accession": "P46937",
+   "is_canonical": true,
+   "n_measured_positions": 86,
+   "uniprot_canonical_length_fetched": 504,
+   "canonical_to_screen_map": {
+    "len_src": 504,
+    "len_dst": 504,
+    "n_src_positions_mapped": 504,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "compara_n_homologies": 210,
+   "compara_n_one2one": 177,
+   "compara_human_protein_ids": [
+    "ENSP00000282441"
+   ],
+   "compara_human_length": 504,
+   "compara_human_sha256_16": "1f9731060cb93482",
+   "screen_to_comparaA_map": {
+    "len_src": 504,
+    "len_dst": 504,
+    "n_src_positions_mapped": 504,
+    "n_src_positions_unmapped": 0,
+    "identity_map": true
+   },
+   "n_character_mismatches_A": 0,
+   "n_measured_with_column_A": 86,
+   "n_measured_without_column_A": 0,
+   "measured_positions_without_column_A": [],
+   "pfam_domains": [
+    {
+     "pfam_acc": "PF00397",
+     "pfam_name": "WW domain",
+     "range_canonical": [
+      173,
+      202
+     ],
+     "range_screen": [
+      173,
+      202
+     ],
+     "n_canonical_positions": 30,
+     "n_translated_to_screen": 30,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF00397",
+     "pfam_name": "WW domain",
+     "range_canonical": [
+      232,
+      261
+     ],
+     "range_screen": [
+      232,
+      261
+     ],
+     "n_canonical_positions": 30,
+     "n_translated_to_screen": 30,
+     "n_character_mismatches": 0
+    },
+    {
+     "pfam_acc": "PF15238",
+     "pfam_name": "Omega loop, TEAD interacting region 3",
+     "range_canonical": [
+      84,
+      99
+     ],
+     "range_screen": [
+      84,
+      99
+     ],
+     "n_canonical_positions": 16,
+     "n_translated_to_screen": 16,
+     "n_character_mismatches": 0
+    }
+   ],
+   "n_screen_positions_in_any_pfam_domain": 76
+  }
+ }
+}

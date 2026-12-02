@@ -1,0 +1,43 @@
+{
+ "tiers_all_786_rows": {
+  "no_pair_to_judge": 474,
+  "B": 138,
+  "A": 132,
+  "untrusted": 36,
+  "C": 6
+ },
+ "reversed_into_repulsion": {
+  "rows": 222,
+  "by_tier": {
+   "A": 108,
+   "B": 78,
+   "C": 6,
+   "untrusted": 30
+  },
+  "distinct_changes_tier_A_or_B": 31,
+  "genes_tier_A_or_B": [
+   "CUL3",
+   "EEF2",
+   "ERBB2",
+   "FBXO42",
+   "HNRNPU",
+   "HRAS",
+   "KPNB1",
+   "MED12",
+   "NF2",
+   "PELP1",
+   "PEX10",
+   "PEX6",
+   "PIK3CA",
+   "POLR1C",
+   "RNH1",
+   "SF3B1"
+  ]
+ },
+ "worst_pairs_pae_gt_8A": [
+  "ERBB2 G704K partner=D871(ASP,q-1,dmin3.99,dcen4.92,pLDDT40.8) pae=22 plddt_pair=38.56",
+  "MED12 E1652K partner=K1664(LYS,q+1,dmin2.61,dcen3.44,pLDDT56.2) pae=9 plddt_pair=56.25",
+  "PEX10 E116K partner=R146(ARG,q+1,dmin2.83,dcen3.32,pLDDT71.3) pae=9 plddt_pair=71.31",
+  "PEX6 E221K partner=R295(ARG,q+1,dmin2.64,dcen3.51,pLDDT70.7) pae=12 plddt_pair=70.69"
+ ]
+}

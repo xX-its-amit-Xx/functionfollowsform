@@ -1,0 +1,1333 @@
+{
+ "fatal_thresholds": {
+  "HAP1": -0.8359,
+  "MELJUSO": -0.83232,
+  "OVCAR8": -0.89146,
+  "HA1E": -0.63979,
+  "A375": -0.93022
+ },
+ "n_rows_total": 16322,
+ "n_rows_dev": 13946,
+ "n_rows_proto5_targets": 2376,
+ "n_reached_dev": 1297,
+ "n_reached_proto5_targets": 130,
+ "A_n": 1297,
+ "A_spearman_smgm_vs_lfc": 0.03490658346845597,
+ "A_partial_spearman_controlling_length": 0.036176162585192774,
+ "A_spearman_smgm_vs_length_SANITY": 0.00854021822504398,
+ "A_spearman_rawscore_vs_length": 0.12437629702674126,
+ "A_spearman_rawscore_vs_lfc": -0.13597073751827263,
+ "A_by_line": {
+  "HAP1": {
+   "n": 257,
+   "n_fatal": 50,
+   "spearman": 0.06553711455376107
+  },
+  "MELJUSO": {
+   "n": 261,
+   "n_fatal": 42,
+   "spearman": 0.0390273332870585
+  },
+  "OVCAR8": {
+   "n": 261,
+   "n_fatal": 43,
+   "spearman": 0.018450330706387606
+  },
+  "HA1E": {
+   "n": 257,
+   "n_fatal": 46,
+   "spearman": 0.004770552867485284
+  },
+  "A375": {
+   "n": 261,
+   "n_fatal": 36,
+   "spearman": 0.011067276975090072
+  }
+ },
+ "A_detectable_rho_at_80pct_power": 0.0777,
+ "B_real_spearman": 0.034594502931610364,
+ "B_null_n": 500,
+ "B_null_mean": -0.025017882262416268,
+ "B_null_sd": 0.05633404450231843,
+ "B_null_p2.5": -0.13157059503988375,
+ "B_null_p97.5": 0.08241254738949771,
+ "B_real_percentile_in_null": 0.854,
+ "B_real_beats_null": false,
+ "C_pairs": [
+  {
+   "gene": "ARNT",
+   "cell_line": "A375",
+   "n_reached": 14,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": -0.5731902027660701,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ARNT",
+   "cell_line": "HA1E",
+   "n_reached": 14,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ARNT",
+   "cell_line": "HAP1",
+   "n_reached": 14,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ARNT",
+   "cell_line": "MELJUSO",
+   "n_reached": 14,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ARNT",
+   "cell_line": "OVCAR8",
+   "n_reached": 14,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": -0.6471502289294341,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAK1",
+   "cell_line": "A375",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.41039134083406165,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAK1",
+   "cell_line": "HA1E",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.6668859288553503,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAK1",
+   "cell_line": "HAP1",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.20519567041703082,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAK1",
+   "cell_line": "MELJUSO",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.30779350562554625,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAK1",
+   "cell_line": "OVCAR8",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.051298917604257706,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAX",
+   "cell_line": "A375",
+   "n_reached": 9,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": 0.10350983390135311,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAX",
+   "cell_line": "HA1E",
+   "n_reached": 9,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.11969747440993463,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAX",
+   "cell_line": "HAP1",
+   "n_reached": 9,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.11927107455535572,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAX",
+   "cell_line": "MELJUSO",
+   "n_reached": 9,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.07339758434175737,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BAX",
+   "cell_line": "OVCAR8",
+   "n_reached": 9,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.059761430466719674,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L1",
+   "cell_line": "A375",
+   "n_reached": 7,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.4008918628686366,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L1",
+   "cell_line": "HA1E",
+   "n_reached": 7,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.22271770159368698,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L1",
+   "cell_line": "HAP1",
+   "n_reached": 7,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.1336306209562122,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L1",
+   "cell_line": "MELJUSO",
+   "n_reached": 7,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.6573757351339165,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L1",
+   "cell_line": "OVCAR8",
+   "n_reached": 7,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": 0.4008918628686366,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L2",
+   "cell_line": "A375",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L2",
+   "cell_line": "HA1E",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L2",
+   "cell_line": "HAP1",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L2",
+   "cell_line": "MELJUSO",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BCL2L2",
+   "cell_line": "OVCAR8",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BRCA2",
+   "cell_line": "A375",
+   "n_reached": 8,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.19155354158954885,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BRCA2",
+   "cell_line": "HA1E",
+   "n_reached": 8,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.35599574670167133,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BRCA2",
+   "cell_line": "HAP1",
+   "n_reached": 8,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.1473085848420709,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BRCA2",
+   "cell_line": "MELJUSO",
+   "n_reached": 8,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": -0.36827146210517725,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "BRCA2",
+   "cell_line": "OVCAR8",
+   "n_reached": 8,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.14047259716566915,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "CUL3",
+   "cell_line": "A375",
+   "n_reached": 14,
+   "n_fatal": 4,
+   "spearman_smgm_vs_lfc": -0.20727082729615345,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "CUL3",
+   "cell_line": "HA1E",
+   "n_reached": 14,
+   "n_fatal": 5,
+   "spearman_smgm_vs_lfc": -0.27711208431985734,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "CUL3",
+   "cell_line": "HAP1",
+   "n_reached": 14,
+   "n_fatal": 5,
+   "spearman_smgm_vs_lfc": -0.36272394776826855,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "CUL3",
+   "cell_line": "MELJUSO",
+   "n_reached": 14,
+   "n_fatal": 5,
+   "spearman_smgm_vs_lfc": -0.36272394776826855,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "CUL3",
+   "cell_line": "OVCAR8",
+   "n_reached": 14,
+   "n_fatal": 5,
+   "spearman_smgm_vs_lfc": -0.2793650280948155,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "ELOF1",
+   "cell_line": "A375",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ELOF1",
+   "cell_line": "HA1E",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ELOF1",
+   "cell_line": "HAP1",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ELOF1",
+   "cell_line": "MELJUSO",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ELOF1",
+   "cell_line": "OVCAR8",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ERBB2",
+   "cell_line": "A375",
+   "n_reached": 15,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.13481759278551966,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ERBB2",
+   "cell_line": "HA1E",
+   "n_reached": 15,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": -0.24010064054787403,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ERBB2",
+   "cell_line": "HAP1",
+   "n_reached": 15,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.08927110873635762,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ERBB2",
+   "cell_line": "MELJUSO",
+   "n_reached": 15,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.23474811827840167,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ERBB2",
+   "cell_line": "OVCAR8",
+   "n_reached": 15,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.2131575453500784,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FAS",
+   "cell_line": "A375",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FAS",
+   "cell_line": "HA1E",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FAS",
+   "cell_line": "HAP1",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FAS",
+   "cell_line": "MELJUSO",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FAS",
+   "cell_line": "OVCAR8",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FBXO42",
+   "cell_line": "A375",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FBXO42",
+   "cell_line": "HA1E",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FBXO42",
+   "cell_line": "HAP1",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FBXO42",
+   "cell_line": "MELJUSO",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "FBXO42",
+   "cell_line": "OVCAR8",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "HRAS",
+   "cell_line": "A375",
+   "n_reached": 12,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.3829300404332168,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "HRAS",
+   "cell_line": "HA1E",
+   "n_reached": 12,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": -0.17517343456777196,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "HRAS",
+   "cell_line": "HAP1",
+   "n_reached": 12,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.18768582275118426,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "HRAS",
+   "cell_line": "MELJUSO",
+   "n_reached": 12,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.07830421195446947,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "HRAS",
+   "cell_line": "OVCAR8",
+   "n_reached": 12,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.09206721518942423,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ICAM1",
+   "cell_line": "A375",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ICAM1",
+   "cell_line": "HA1E",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ICAM1",
+   "cell_line": "HAP1",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ICAM1",
+   "cell_line": "MELJUSO",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "ICAM1",
+   "cell_line": "OVCAR8",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "KPNB1",
+   "cell_line": "A375",
+   "n_reached": 18,
+   "n_fatal": 3,
+   "spearman_smgm_vs_lfc": -0.07882544191057644,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "KPNB1",
+   "cell_line": "HA1E",
+   "n_reached": 18,
+   "n_fatal": 5,
+   "spearman_smgm_vs_lfc": 0.2086555815279965,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "KPNB1",
+   "cell_line": "HAP1",
+   "n_reached": 18,
+   "n_fatal": 6,
+   "spearman_smgm_vs_lfc": 0.1391037210186643,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "KPNB1",
+   "cell_line": "MELJUSO",
+   "n_reached": 18,
+   "n_fatal": 6,
+   "spearman_smgm_vs_lfc": 0.12983013961742002,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "KPNB1",
+   "cell_line": "OVCAR8",
+   "n_reached": 18,
+   "n_fatal": 4,
+   "spearman_smgm_vs_lfc": 0.18547162802488576,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "KRAS",
+   "cell_line": "A375",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "KRAS",
+   "cell_line": "HA1E",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "KRAS",
+   "cell_line": "HAP1",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "KRAS",
+   "cell_line": "MELJUSO",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "KRAS",
+   "cell_line": "OVCAR8",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "MCL1",
+   "cell_line": "A375",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.7775419143502351,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "MCL1",
+   "cell_line": "HA1E",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.8451542547285165,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "MCL1",
+   "cell_line": "HAP1",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.8451542547285165,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "MCL1",
+   "cell_line": "MELJUSO",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.1690308509457033,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "MCL1",
+   "cell_line": "OVCAR8",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.1690308509457033,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF1",
+   "cell_line": "A375",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF1",
+   "cell_line": "HA1E",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF1",
+   "cell_line": "HAP1",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF1",
+   "cell_line": "MELJUSO",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF1",
+   "cell_line": "OVCAR8",
+   "n_reached": 5,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF2",
+   "cell_line": "A375",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF2",
+   "cell_line": "HA1E",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF2",
+   "cell_line": "HAP1",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF2",
+   "cell_line": "MELJUSO",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NF2",
+   "cell_line": "OVCAR8",
+   "n_reached": 2,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NFE2L2",
+   "cell_line": "A375",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NFE2L2",
+   "cell_line": "HA1E",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NFE2L2",
+   "cell_line": "HAP1",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NFE2L2",
+   "cell_line": "MELJUSO",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NFE2L2",
+   "cell_line": "OVCAR8",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NRAS",
+   "cell_line": "A375",
+   "n_reached": 2,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NRAS",
+   "cell_line": "HA1E",
+   "n_reached": 2,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NRAS",
+   "cell_line": "HAP1",
+   "n_reached": 2,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NRAS",
+   "cell_line": "MELJUSO",
+   "n_reached": 2,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "NRAS",
+   "cell_line": "OVCAR8",
+   "n_reached": 2,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PELP1",
+   "cell_line": "A375",
+   "n_reached": 21,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": 0.15470467688852882,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PELP1",
+   "cell_line": "HA1E",
+   "n_reached": 17,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": -0.10206207261596575,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PELP1",
+   "cell_line": "HAP1",
+   "n_reached": 17,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": -0.2551551815399144,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PELP1",
+   "cell_line": "MELJUSO",
+   "n_reached": 21,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": 0.21850943063351527,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PELP1",
+   "cell_line": "OVCAR8",
+   "n_reached": 21,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": 0.2525969018123437,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PIK3CA",
+   "cell_line": "A375",
+   "n_reached": 20,
+   "n_fatal": 6,
+   "spearman_smgm_vs_lfc": -0.29839300500728466,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "PIK3CA",
+   "cell_line": "HA1E",
+   "n_reached": 20,
+   "n_fatal": 6,
+   "spearman_smgm_vs_lfc": 0.29839300500728466,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "PIK3CA",
+   "cell_line": "HAP1",
+   "n_reached": 20,
+   "n_fatal": 8,
+   "spearman_smgm_vs_lfc": -0.1790358030043708,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "PIK3CA",
+   "cell_line": "MELJUSO",
+   "n_reached": 20,
+   "n_fatal": 6,
+   "spearman_smgm_vs_lfc": -0.25860727100631337,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "PIK3CA",
+   "cell_line": "OVCAR8",
+   "n_reached": 20,
+   "n_fatal": 6,
+   "spearman_smgm_vs_lfc": -0.2188215370053421,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "POLR1C",
+   "cell_line": "A375",
+   "n_reached": 19,
+   "n_fatal": 3,
+   "spearman_smgm_vs_lfc": 0.2032991086473417,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "POLR1C",
+   "cell_line": "HA1E",
+   "n_reached": 19,
+   "n_fatal": 3,
+   "spearman_smgm_vs_lfc": 0.06498253120490569,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "POLR1C",
+   "cell_line": "HAP1",
+   "n_reached": 19,
+   "n_fatal": 5,
+   "spearman_smgm_vs_lfc": 0.1361962640321996,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "POLR1C",
+   "cell_line": "MELJUSO",
+   "n_reached": 19,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": 0.18960656365267,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "POLR1C",
+   "cell_line": "OVCAR8",
+   "n_reached": 19,
+   "n_fatal": 3,
+   "spearman_smgm_vs_lfc": 0.11572231584435258,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PSMA6",
+   "cell_line": "A375",
+   "n_reached": 8,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.1718600156490827,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PSMA6",
+   "cell_line": "HA1E",
+   "n_reached": 8,
+   "n_fatal": 5,
+   "spearman_smgm_vs_lfc": -0.1473085848420709,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "PSMA6",
+   "cell_line": "HAP1",
+   "n_reached": 8,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": -0.27006573887713,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PSMA6",
+   "cell_line": "MELJUSO",
+   "n_reached": 8,
+   "n_fatal": 3,
+   "spearman_smgm_vs_lfc": -0.24551430807011815,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "PSMA6",
+   "cell_line": "OVCAR8",
+   "n_reached": 8,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": -0.1718600156490827,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RNH1",
+   "cell_line": "A375",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.12344267996967351,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RNH1",
+   "cell_line": "HA1E",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RNH1",
+   "cell_line": "HAP1",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.41403933560541256,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RNH1",
+   "cell_line": "MELJUSO",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.030860669992418377,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RNH1",
+   "cell_line": "OVCAR8",
+   "n_reached": 6,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.030860669992418377,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RPS20",
+   "cell_line": "A375",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RPS20",
+   "cell_line": "HA1E",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RPS20",
+   "cell_line": "HAP1",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RPS20",
+   "cell_line": "MELJUSO",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "RPS20",
+   "cell_line": "OVCAR8",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "SF3B1",
+   "cell_line": "A375",
+   "n_reached": 38,
+   "n_fatal": 10,
+   "spearman_smgm_vs_lfc": -0.008163537315229388,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "SF3B1",
+   "cell_line": "HA1E",
+   "n_reached": 38,
+   "n_fatal": 11,
+   "spearman_smgm_vs_lfc": 0.00011031193742244668,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "SF3B1",
+   "cell_line": "HAP1",
+   "n_reached": 38,
+   "n_fatal": 13,
+   "spearman_smgm_vs_lfc": 0.09532975466348045,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "SF3B1",
+   "cell_line": "MELJUSO",
+   "n_reached": 38,
+   "n_fatal": 12,
+   "spearman_smgm_vs_lfc": 0.03828037092411619,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "SF3B1",
+   "cell_line": "OVCAR8",
+   "n_reached": 38,
+   "n_fatal": 12,
+   "spearman_smgm_vs_lfc": 0.07567819727361298,
+   "scorable_min5_fatal": true
+  },
+  {
+   "gene": "SNRPD1",
+   "cell_line": "A375",
+   "n_reached": 4,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.0,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "SNRPD1",
+   "cell_line": "HA1E",
+   "n_reached": 4,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.7378647873726218,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "SNRPD1",
+   "cell_line": "HAP1",
+   "n_reached": 4,
+   "n_fatal": 2,
+   "spearman_smgm_vs_lfc": 0.31622776601683794,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "SNRPD1",
+   "cell_line": "MELJUSO",
+   "n_reached": 4,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": 0.0,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "SNRPD1",
+   "cell_line": "OVCAR8",
+   "n_reached": 4,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": -0.8944271909999159,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TFRC",
+   "cell_line": "A375",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TFRC",
+   "cell_line": "HA1E",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TFRC",
+   "cell_line": "HAP1",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TFRC",
+   "cell_line": "MELJUSO",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TFRC",
+   "cell_line": "OVCAR8",
+   "n_reached": 1,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TNFSF10",
+   "cell_line": "A375",
+   "n_reached": 4,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TNFSF10",
+   "cell_line": "HA1E",
+   "n_reached": 4,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TNFSF10",
+   "cell_line": "HAP1",
+   "n_reached": 4,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TNFSF10",
+   "cell_line": "MELJUSO",
+   "n_reached": 4,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": -0.2581988897471611,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "TNFSF10",
+   "cell_line": "OVCAR8",
+   "n_reached": 4,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": null,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "YAP1",
+   "cell_line": "A375",
+   "n_reached": 10,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.27679962459076374,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "YAP1",
+   "cell_line": "HA1E",
+   "n_reached": 10,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": -0.3358607494706715,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "YAP1",
+   "cell_line": "HAP1",
+   "n_reached": 10,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.3113995776646092,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "YAP1",
+   "cell_line": "MELJUSO",
+   "n_reached": 10,
+   "n_fatal": 0,
+   "spearman_smgm_vs_lfc": 0.1556997888323046,
+   "scorable_min5_fatal": false
+  },
+  {
+   "gene": "YAP1",
+   "cell_line": "OVCAR8",
+   "n_reached": 10,
+   "n_fatal": 1,
+   "spearman_smgm_vs_lfc": -0.3906951575475159,
+   "scorable_min5_fatal": false
+  }
+ ],
+ "C_mean_rho_scorable_pairs": -0.06687775790155916,
+ "C_n_scorable_pairs": 19,
+ "C_largest_abs_rho_pair": {
+  "gene": "SNRPD1",
+  "cell_line": "OVCAR8",
+  "n_reached": 4,
+  "n_fatal": 0,
+  "spearman_smgm_vs_lfc": -0.8944271909999159,
+  "scorable_min5_fatal": false
+ },
+ "within_gene_sd_of_score": {
+  "ARNT": 0.03194,
+  "BAK1": 0.719,
+  "BAX": 0.29227,
+  "BCL2L1": 0.46602,
+  "BRCA2": 1.13523,
+  "CUL3": 0.47253,
+  "ERBB2": 0.11365,
+  "HRAS": 0.29066,
+  "KPNB1": 1.40869,
+  "MCL1": 0.28456,
+  "NF1": 0.0,
+  "PELP1": 0.54306,
+  "PIK3CA": 0.06037,
+  "POLR1C": 1.08023,
+  "PSMA6": 0.73547,
+  "RNH1": 0.03287,
+  "SF3B1": 0.71171,
+  "SNRPD1": 0.81332,
+  "TNFSF10": 0.0018,
+  "YAP1": 0.16463
+ },
+ "genes_with_constant_score_within_gene": [
+  "NF1"
+ ]
+}

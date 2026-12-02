@@ -1,0 +1,10 @@
+variant,plddt_floor,use_mobidb,use_rule_class,coverage_rows,n_rows_spoken,n_rows_total,fatal_rate_overall,fatal_rate_in_spoken,fatal_rate_in_abstained,mean_mcc_baseline_all_rows,mean_mcc_abstain_fixed_budget,mean_mcc_subset_only_FLATTERING,mean_precision_baseline,mean_precision_abstain,mean_recall_baseline,mean_recall_abstain,n_groups_scorable
+plddt_sweep,0.0,True,True,0.4735,7921,16729,0.1216,0.1074,0.1343,0.0879,0.0998,0.1199,0.2639,0.2571,0.2639,0.224,105
+plddt_sweep,50.0,True,True,0.3982,6661,16729,0.1216,0.1201,0.1226,0.0879,0.1023,0.1171,0.2639,0.2591,0.2639,0.2254,105
+plddt_sweep,70.0,True,True,0.3582,5993,16729,0.1216,0.1273,0.1184,0.0879,0.1029,0.1156,0.2639,0.2601,0.2639,0.2256,105
+plddt_sweep,90.0,True,True,0.2438,4079,16729,0.1216,0.1419,0.115,0.0879,0.0788,0.1577,0.2639,0.2397,0.2639,0.1944,105
+plddt_only,70.0,False,False,0.5278,8830,16729,0.1216,0.1254,0.1174,0.0879,0.0858,0.1134,0.2639,0.2515,0.2639,0.2362,105
+plddt_plus_disorder,70.0,True,False,0.5009,8380,16729,0.1216,0.129,0.1141,0.0879,0.1119,0.1197,0.2639,0.2682,0.2639,0.2373,105
+plddt_plus_disorder_plus_rule,70.0,True,True,0.3582,5993,16729,0.1216,0.1273,0.1184,0.0879,0.1029,0.1156,0.2639,0.2601,0.2639,0.2256,105
+no_floor_disorder_only,0.0,True,False,0.6528,10920,16729,0.1216,0.1118,0.14,0.0879,0.1038,0.1215,0.2639,0.2609,0.2639,0.2311,105
+no_abstention_at_all,0.0,False,False,0.8763,14659,16729,0.1216,0.101,0.2671,0.0879,0.0885,0.1048,0.2639,0.2533,0.2639,0.2388,105

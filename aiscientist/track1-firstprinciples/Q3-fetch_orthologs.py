@@ -55,12 +55,58 @@ RAW = os.path.join(OUT, "raw")
 ENDPOINT = ("https://rest.ensembl.org/homology/symbol/human/{gene}"
             "?type=orthologues;sequence=protein;aligned=1;"
             "content-type=application/json")
+ENDPOINT_ID = ("https://rest.ensembl.org/homology/id/homo_sapiens/{gid}"
+               "?type=orthologues;sequence=protein;aligned=1;"
+               "content-type=application/json")
+XREF = ("https://rest.ensembl.org/xrefs/symbol/homo_sapiens/{gene}"
+        "?object_type=gene;content-type=application/json")
+LOOKUP = "https://rest.ensembl.org/lookup/id/{gid}?content-type=application/json"
+# MEASURED, 2026-12-02: /homology/symbol/human/<SYMBOL> takes the FIRST cross-reference
+# match, which is not always the HGNC-exact gene. For FAS it returned FASN (fatty acid
+# synthase, 2,511 aa) and for SF3B1 it returned SF3B2 (895 aa). Both were caught only
+# because the human row is authenticated against the screen's own reference sequence.
+# Genes listed here are fetched by resolved Ensembl gene ID instead.
+SYMBOL_ENDPOINT_IS_WRONG = {"FAS", "SF3B1", "RNH1"}
 UA = "conservation-pipeline/1.0"          # generic by policy: no personal detail in headers
 PAUSE = 0.6                               # Ensembl asks for <=15 req/s; we use <2
 RETRIES = 3
 
 
+def resolve_gene_id(gene):
+    """The Ensembl gene whose display_name is EXACTLY this symbol. Returns None if
+    no exact match, which is itself reportable rather than silently substituted."""
+    got = _get(XREF.format(gene=gene))
+    if got is None:
+        return None
+    for e in json.loads(got):
+        gid = e.get("id", "")
+        if not gid.startswith("ENSG"):
+            continue
+        meta = _get(LOOKUP.format(gid=gid))
+        if meta and json.loads(meta).get("display_name") == gene:
+            return gid
+    return None
+
+
+def _get(url):
+    for attempt in range(RETRIES):
+        try:
+            req = urllib.request.Request(
+                url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=180) as fh:
+                return fh.read()
+        except Exception:                                       # noqa: BLE001
+            time.sleep(3 * (attempt + 1))
+    return None
+
+
 def fetch(gene):
+    if gene in SYMBOL_ENDPOINT_IS_WRONG:
+        gid = resolve_gene_id(gene)
+        if gid is None:
+            return None, "no_exact_symbol_match"
+        got = _get(ENDPOINT_ID.format(gid=gid))
+        return got if got is not None else (None, "id_endpoint_failed")
     url = ENDPOINT.format(gene=gene)
     last = None
     for attempt in range(RETRIES):

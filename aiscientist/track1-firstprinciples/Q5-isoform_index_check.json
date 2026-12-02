@@ -1,0 +1,561 @@
+{
+ "_measure": {
+  "what_is_checked": "sequence[canonical_position - 1] == ref_aa for every row of features/residue_annotation.csv belonging to the gene",
+  "read_method_sequences": "FULL (the fetched FASTA record, read in its entirety)",
+  "read_method_isoform_claim": "PART - features/isoform_resolution.json, the candidate blocks for these four genes; the claim is tested here, not inherited",
+  "labels_read": "none",
+  "what_this_does_not_cover": [
+   "it does not check the other 43 genes (D-300 reports 3,545 of 3,545 triples verified, read method SECONDHAND; this run does not re-open that)",
+   "it does not check positions absent from the screen table, so a prior built for an unscreened position is unverified at that position",
+   "agreement of ref_aa with a sequence does not prove the ALT allele, the codon or the guide assignment is right",
+   "a gene whose two candidate sequences are identical at all screened positions would pass both and the test would not discriminate"
+  ]
+ },
+ "genes": {
+  "BRCA1": {
+   "n_screen_rows": 1862,
+   "screen_numbering_is_canonical_column_values": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "V",
+    "W",
+    "Y"
+   ],
+   "cells": {
+    "claimed__screen_position": {
+     "n_positions_checked": 1862,
+     "n_match": 1862,
+     "frac_match": 1.0,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 1884,
+     "first_mismatches": [],
+     "accession_spec": "up:P38398-7",
+     "fasta_header": "sp|P38398-7|BRCA1_HUMAN Isoform 7 of Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1",
+     "source_url": "https://rest.uniprot.org/uniprotkb/P38398-7.fasta",
+     "index_column": "screen_position"
+    },
+    "claimed__canonical_position": {
+     "n_positions_checked": 1862,
+     "n_match": 1476,
+     "frac_match": 0.7927,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 1884,
+     "first_mismatches": [
+      {
+       "position": 1454,
+       "ref_aa": "V",
+       "seq_aa": "S"
+      },
+      {
+       "position": 1455,
+       "ref_aa": "L",
+       "seq_aa": "H"
+      },
+      {
+       "position": 1456,
+       "ref_aa": "T",
+       "seq_aa": "I"
+      },
+      {
+       "position": 1457,
+       "ref_aa": "S",
+       "seq_aa": "H"
+      },
+      {
+       "position": 1458,
+       "ref_aa": "Q",
+       "seq_aa": "G"
+      }
+     ],
+     "accession_spec": "up:P38398-7",
+     "fasta_header": "sp|P38398-7|BRCA1_HUMAN Isoform 7 of Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1",
+     "source_url": "https://rest.uniprot.org/uniprotkb/P38398-7.fasta",
+     "index_column": "canonical_position"
+    },
+    "control__screen_position": {
+     "n_positions_checked": 1862,
+     "n_match": 1474,
+     "frac_match": 0.7916,
+     "n_position_out_of_sequence_range": 21,
+     "sequence_length": 1863,
+     "first_mismatches": [
+      {
+       "position": 1475,
+       "ref_aa": "V",
+       "seq_aa": "D"
+      },
+      {
+       "position": 1476,
+       "ref_aa": "L",
+       "seq_aa": "K"
+      },
+      {
+       "position": 1477,
+       "ref_aa": "T",
+       "seq_aa": "F"
+      },
+      {
+       "position": 1478,
+       "ref_aa": "S",
+       "seq_aa": "E"
+      },
+      {
+       "position": 1479,
+       "ref_aa": "Q",
+       "seq_aa": "V"
+      }
+     ],
+     "accession_spec": "up:P38398",
+     "fasta_header": "sp|P38398|BRCA1_HUMAN Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1 PE=1 SV=2",
+     "source_url": "https://rest.uniprot.org/uniprotkb/P38398.fasta",
+     "index_column": "screen_position"
+    },
+    "control__canonical_position": {
+     "n_positions_checked": 1862,
+     "n_match": 1862,
+     "frac_match": 1.0,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 1863,
+     "first_mismatches": [],
+     "accession_spec": "up:P38398",
+     "fasta_header": "sp|P38398|BRCA1_HUMAN Breast cancer type 1 susceptibility protein OS=Homo sapiens OX=9606 GN=BRCA1 PE=1 SV=2",
+     "source_url": "https://rest.uniprot.org/uniprotkb/P38398.fasta",
+     "index_column": "canonical_position"
+    }
+   },
+   "pairing_rule": {
+    "screen_position": "up:P38398-7",
+    "canonical_position": "up:P38398"
+   },
+   "cost_of_mixing_the_two_indices": {
+    "claimed__canonical_position": 0.2073,
+    "control__screen_position": 0.2084
+   },
+   "verdict": "BOTH INDICES CONFIRMED and they are NOT interchangeable: screen `position` matches the isoform sequence at every screened residue, `canonical_position` matches the canonical sequence at every screened residue, and both cross pairings fail"
+  },
+  "HNRNPU": {
+   "n_screen_rows": 806,
+   "screen_numbering_is_canonical_column_values": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "V",
+    "W",
+    "Y"
+   ],
+   "cells": {
+    "claimed__screen_position": {
+     "n_positions_checked": 806,
+     "n_match": 806,
+     "frac_match": 1.0,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 806,
+     "first_mismatches": [],
+     "accession_spec": "up:Q00839-2",
+     "fasta_header": "sp|Q00839-2|HNRPU_HUMAN Isoform 2 of Heterogeneous nuclear ribonucleoprotein U OS=Homo sapiens OX=9606 GN=HNRNPU",
+     "source_url": "https://rest.uniprot.org/uniprotkb/Q00839-2.fasta",
+     "index_column": "screen_position"
+    },
+    "claimed__canonical_position": {
+     "n_positions_checked": 806,
+     "n_match": 262,
+     "frac_match": 0.3251,
+     "n_position_out_of_sequence_range": 19,
+     "sequence_length": 806,
+     "first_mismatches": [
+      {
+       "position": 231,
+       "ref_aa": "G",
+       "seq_aa": "R"
+      },
+      {
+       "position": 232,
+       "ref_aa": "D",
+       "seq_aa": "E"
+      },
+      {
+       "position": 233,
+       "ref_aa": "G",
+       "seq_aa": "D"
+      },
+      {
+       "position": 234,
+       "ref_aa": "K",
+       "seq_aa": "H"
+      },
+      {
+       "position": 235,
+       "ref_aa": "T",
+       "seq_aa": "G"
+      }
+     ],
+     "accession_spec": "up:Q00839-2",
+     "fasta_header": "sp|Q00839-2|HNRPU_HUMAN Isoform 2 of Heterogeneous nuclear ribonucleoprotein U OS=Homo sapiens OX=9606 GN=HNRNPU",
+     "source_url": "https://rest.uniprot.org/uniprotkb/Q00839-2.fasta",
+     "index_column": "canonical_position"
+    },
+    "control__screen_position": {
+     "n_positions_checked": 806,
+     "n_match": 268,
+     "frac_match": 0.3325,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 825,
+     "first_mismatches": [
+      {
+       "position": 213,
+       "ref_aa": "D",
+       "seq_aa": "K"
+      },
+      {
+       "position": 214,
+       "ref_aa": "G",
+       "seq_aa": "K"
+      },
+      {
+       "position": 216,
+       "ref_aa": "T",
+       "seq_aa": "A"
+      },
+      {
+       "position": 218,
+       "ref_aa": "Q",
+       "seq_aa": "G"
+      },
+      {
+       "position": 219,
+       "ref_aa": "K",
+       "seq_aa": "G"
+      }
+     ],
+     "accession_spec": "up:Q00839",
+     "fasta_header": "sp|Q00839|HNRPU_HUMAN Heterogeneous nuclear ribonucleoprotein U OS=Homo sapiens OX=9606 GN=HNRNPU PE=1 SV=6",
+     "source_url": "https://rest.uniprot.org/uniprotkb/Q00839.fasta",
+     "index_column": "screen_position"
+    },
+    "control__canonical_position": {
+     "n_positions_checked": 806,
+     "n_match": 806,
+     "frac_match": 1.0,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 825,
+     "first_mismatches": [],
+     "accession_spec": "up:Q00839",
+     "fasta_header": "sp|Q00839|HNRPU_HUMAN Heterogeneous nuclear ribonucleoprotein U OS=Homo sapiens OX=9606 GN=HNRNPU PE=1 SV=6",
+     "source_url": "https://rest.uniprot.org/uniprotkb/Q00839.fasta",
+     "index_column": "canonical_position"
+    }
+   },
+   "pairing_rule": {
+    "screen_position": "up:Q00839-2",
+    "canonical_position": "up:Q00839"
+   },
+   "cost_of_mixing_the_two_indices": {
+    "claimed__canonical_position": 0.6749,
+    "control__screen_position": 0.6675
+   },
+   "verdict": "BOTH INDICES CONFIRMED and they are NOT interchangeable: screen `position` matches the isoform sequence at every screened residue, `canonical_position` matches the canonical sequence at every screened residue, and both cross pairings fail"
+  },
+  "NF1": {
+   "n_screen_rows": 2818,
+   "screen_numbering_is_canonical_column_values": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "V",
+    "W",
+    "Y"
+   ],
+   "cells": {
+    "claimed__screen_position": {
+     "n_positions_checked": 2818,
+     "n_match": 2818,
+     "frac_match": 1.0,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 2818,
+     "first_mismatches": [],
+     "accession_spec": "up:P21359-2",
+     "fasta_header": "sp|P21359-2|NF1_HUMAN Isoform I of Neurofibromin OS=Homo sapiens OX=9606 GN=NF1",
+     "source_url": "https://rest.uniprot.org/uniprotkb/P21359-2.fasta",
+     "index_column": "screen_position"
+    },
+    "claimed__canonical_position": {
+     "n_positions_checked": 2818,
+     "n_match": 1448,
+     "frac_match": 0.5138,
+     "n_position_out_of_sequence_range": 21,
+     "sequence_length": 2818,
+     "first_mismatches": [
+      {
+       "position": 1392,
+       "ref_aa": "V",
+       "seq_aa": "F"
+      },
+      {
+       "position": 1393,
+       "ref_aa": "V",
+       "seq_aa": "I"
+      },
+      {
+       "position": 1394,
+       "ref_aa": "S",
+       "seq_aa": "N"
+      },
+      {
+       "position": 1395,
+       "ref_aa": "Q",
+       "seq_aa": "P"
+      },
+      {
+       "position": 1396,
+       "ref_aa": "R",
+       "seq_aa": "A"
+      }
+     ],
+     "accession_spec": "up:P21359-2",
+     "fasta_header": "sp|P21359-2|NF1_HUMAN Isoform I of Neurofibromin OS=Homo sapiens OX=9606 GN=NF1",
+     "source_url": "https://rest.uniprot.org/uniprotkb/P21359-2.fasta",
+     "index_column": "canonical_position"
+    },
+    "control__screen_position": {
+     "n_positions_checked": 2818,
+     "n_match": 1448,
+     "frac_match": 0.5138,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 2839,
+     "first_mismatches": [
+      {
+       "position": 1371,
+       "ref_aa": "V",
+       "seq_aa": "A"
+      },
+      {
+       "position": 1372,
+       "ref_aa": "V",
+       "seq_aa": "T"
+      },
+      {
+       "position": 1373,
+       "ref_aa": "S",
+       "seq_aa": "C"
+      },
+      {
+       "position": 1374,
+       "ref_aa": "Q",
+       "seq_aa": "H"
+      },
+      {
+       "position": 1375,
+       "ref_aa": "R",
+       "seq_aa": "S"
+      }
+     ],
+     "accession_spec": "up:P21359",
+     "fasta_header": "sp|P21359|NF1_HUMAN Neurofibromin OS=Homo sapiens OX=9606 GN=NF1 PE=1 SV=2",
+     "source_url": "https://rest.uniprot.org/uniprotkb/P21359.fasta",
+     "index_column": "screen_position"
+    },
+    "control__canonical_position": {
+     "n_positions_checked": 2818,
+     "n_match": 2818,
+     "frac_match": 1.0,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 2839,
+     "first_mismatches": [],
+     "accession_spec": "up:P21359",
+     "fasta_header": "sp|P21359|NF1_HUMAN Neurofibromin OS=Homo sapiens OX=9606 GN=NF1 PE=1 SV=2",
+     "source_url": "https://rest.uniprot.org/uniprotkb/P21359.fasta",
+     "index_column": "canonical_position"
+    }
+   },
+   "pairing_rule": {
+    "screen_position": "up:P21359-2",
+    "canonical_position": "up:P21359"
+   },
+   "cost_of_mixing_the_two_indices": {
+    "claimed__canonical_position": 0.4862,
+    "control__screen_position": 0.4862
+   },
+   "verdict": "BOTH INDICES CONFIRMED and they are NOT interchangeable: screen `position` matches the isoform sequence at every screened residue, `canonical_position` matches the canonical sequence at every screened residue, and both cross pairings fail"
+  },
+  "PELP1": {
+   "n_screen_rows": 1130,
+   "screen_numbering_is_canonical_column_values": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "V",
+    "W",
+    "Y"
+   ],
+   "cells": {
+    "claimed__screen_position": {
+     "n_positions_checked": 1130,
+     "n_match": 1130,
+     "frac_match": 1.0,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 1180,
+     "first_mismatches": [],
+     "accession_spec": "ens:ENSP00000301396",
+     "fasta_header": "ENSP00000301396.5",
+     "source_url": "https://rest.ensembl.org/sequence/id/ENSP00000301396?type=protein;content-type=text/x-fasta",
+     "index_column": "screen_position"
+    },
+    "claimed__canonical_position": {
+     "n_positions_checked": 1130,
+     "n_match": 140,
+     "frac_match": 0.1239,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 1180,
+     "first_mismatches": [
+      {
+       "position": 2,
+       "ref_aa": "A",
+       "seq_aa": "L"
+      },
+      {
+       "position": 3,
+       "ref_aa": "A",
+       "seq_aa": "L"
+      },
+      {
+       "position": 4,
+       "ref_aa": "A",
+       "seq_aa": "P"
+      },
+      {
+       "position": 5,
+       "ref_aa": "V",
+       "seq_aa": "S"
+      },
+      {
+       "position": 8,
+       "ref_aa": "G",
+       "seq_aa": "P"
+      }
+     ],
+     "accession_spec": "ens:ENSP00000301396",
+     "fasta_header": "ENSP00000301396.5",
+     "source_url": "https://rest.ensembl.org/sequence/id/ENSP00000301396?type=protein;content-type=text/x-fasta",
+     "index_column": "canonical_position"
+    },
+    "control__screen_position": {
+     "n_positions_checked": 1130,
+     "n_match": 132,
+     "frac_match": 0.1168,
+     "n_position_out_of_sequence_range": 50,
+     "sequence_length": 1130,
+     "first_mismatches": [
+      {
+       "position": 51,
+       "ref_aa": "M",
+       "seq_aa": "S"
+      },
+      {
+       "position": 53,
+       "ref_aa": "A",
+       "seq_aa": "V"
+      },
+      {
+       "position": 55,
+       "ref_aa": "V",
+       "seq_aa": "P"
+      },
+      {
+       "position": 56,
+       "ref_aa": "L",
+       "seq_aa": "V"
+      },
+      {
+       "position": 57,
+       "ref_aa": "S",
+       "seq_aa": "H"
+      }
+     ],
+     "accession_spec": "up:Q8IZL8",
+     "fasta_header": "sp|Q8IZL8|PELP1_HUMAN Proline-, glutamic acid- and leucine-rich protein 1 OS=Homo sapiens OX=9606 GN=PELP1 PE=1 SV=2",
+     "source_url": "https://rest.uniprot.org/uniprotkb/Q8IZL8.fasta",
+     "index_column": "screen_position"
+    },
+    "control__canonical_position": {
+     "n_positions_checked": 1130,
+     "n_match": 1130,
+     "frac_match": 1.0,
+     "n_position_out_of_sequence_range": 0,
+     "sequence_length": 1130,
+     "first_mismatches": [],
+     "accession_spec": "up:Q8IZL8",
+     "fasta_header": "sp|Q8IZL8|PELP1_HUMAN Proline-, glutamic acid- and leucine-rich protein 1 OS=Homo sapiens OX=9606 GN=PELP1 PE=1 SV=2",
+     "source_url": "https://rest.uniprot.org/uniprotkb/Q8IZL8.fasta",
+     "index_column": "canonical_position"
+    }
+   },
+   "pairing_rule": {
+    "screen_position": "ens:ENSP00000301396",
+    "canonical_position": "up:Q8IZL8"
+   },
+   "cost_of_mixing_the_two_indices": {
+    "claimed__canonical_position": 0.8761,
+    "control__screen_position": 0.8832
+   },
+   "verdict": "BOTH INDICES CONFIRMED and they are NOT interchangeable: screen `position` matches the isoform sequence at every screened residue, `canonical_position` matches the canonical sequence at every screened residue, and both cross pairings fail"
+  }
+ },
+ "every_gene_passes": true
+}

@@ -1,0 +1,56 @@
+{
+ "_measure": {
+  "source_table": "features/residue_features.csv",
+  "row_unit": "gene x position x ref->alt x editor x cell line",
+  "change_unit": "(gene, position) - one residue, pooled over editor and cell line",
+  "missense_filter": "is_stop_gain == False",
+  "labels_read": "NONE - no log fold change and no fatal call is read anywhere here"
+ },
+ "n_substitutions_total": 380,
+ "n_falsifiable_in_this_box": 28,
+ "n_unfalsifiable": 352,
+ "unfalsifiable_by_reason": {
+  "REACHABLE_BUT_ABSENT_FROM_LIBRARY": 4,
+  "UNREACHABLE_CHEMISTRY": 348
+ },
+ "reason_code_meanings": {
+  "UNREACHABLE_CHEMISTRY": "no cytosine-base-editor route exists at all, even allowing bystander editing of several cytosines inside one codon",
+  "REACHABLE_BUT_ABSENT_FROM_LIBRARY": "the chemistry allows it, but no guide in this panel's library produces it at any screened position - an absence of targeting, not of biology",
+  "FALSIFIABLE": "present in the panel with at least one measured row"
+ },
+ "total_missense_rows_covered": 19578,
+ "share_of_prediction_space_that_is_unfalsifiable": 0.9263,
+ "substitutions_too_thin_for_a_calibration_curve": {
+  "rule": "fewer than 11 distinct changes. 11 is not arbitrary: it is the number this project measured as the minimum needed for a per-gene zero fatal count to mean anything at the panel rate of 0.258 fatal per change (D-040, D-213, read method SECONDHAND). The same arithmetic applies to a per-substitution cell: below it, a flat calibration curve is indistinguishable from no data.",
+  "substitutions": [
+   "A->T"
+  ],
+  "n": 1
+ },
+ "substitutions_with_no_two_guide_change_at_all": {
+  "rule": "changes_with_2plus_guides == 0. Under the three-valued rule a `tolerated` label requires at least two guides, so for these substitutions the box can produce `fatal` and `undetermined` but never `tolerated`. Calibration on them is one-sided inside an already one-sided assay.",
+  "substitutions": [
+   "P->S",
+   "G->R",
+   "G->E",
+   "G->D",
+   "A->T"
+  ],
+  "n": 5
+ },
+ "two_sided_calibratable_substitutions": {
+  "rule": "at least 11 distinct changes AND at least one change with 2+ guides",
+  "n": 23,
+  "of_total_ordered_substitutions": 380
+ },
+ "guide_depth_overall": {
+  "frac_of_changes_with_2plus_guides": 0.1902,
+  "measure": "distinct (gene, position) changes, missense only, pooled over substitutions"
+ },
+ "what_this_table_cannot_support": [
+  "it cannot say a substitution is tolerated or fatal - no label is read",
+  "`changes_with_2plus_guides` is an upper bound on what is scorable, and under the three-valued rule a single-guide change can still carry a `fatal` label, so the scorable set remains entangled with measurement depth (D-051)",
+  "the row counts pool five cell lines and two editors; a substitution with 800 rows across 4 lines is not 800 independent measurements",
+  "it says nothing about whether the prior is any good - only about where a calibration measurement is possible at all"
+ ]
+}

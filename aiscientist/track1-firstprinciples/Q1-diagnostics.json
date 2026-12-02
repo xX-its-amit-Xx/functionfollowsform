@@ -1,0 +1,1049 @@
+{
+ "check1_gly_phi_histogram": {
+  "measure": "glycine-reference missense rows carrying a predicted phi, n=2900",
+  "bands": [
+   {
+    "phi_band": "(-180,-150]",
+    "gly_rows": 283
+   },
+   {
+    "phi_band": "(-150,-120]",
+    "gly_rows": 84
+   },
+   {
+    "phi_band": "(-120,-90]",
+    "gly_rows": 162
+   },
+   {
+    "phi_band": "(-90,-60]",
+    "gly_rows": 750
+   },
+   {
+    "phi_band": "(-60,-30]",
+    "gly_rows": 240
+   },
+   {
+    "phi_band": "(-30,0]",
+    "gly_rows": 0
+   },
+   {
+    "phi_band": "(0,15]",
+    "gly_rows": 0
+   },
+   {
+    "phi_band": "(15,30]",
+    "gly_rows": 0
+   },
+   {
+    "phi_band": "(30,45]",
+    "gly_rows": 0
+   },
+   {
+    "phi_band": "(45,60]",
+    "gly_rows": 60
+   },
+   {
+    "phi_band": "(60,75]",
+    "gly_rows": 228
+   },
+   {
+    "phi_band": "(75,90]",
+    "gly_rows": 342
+   },
+   {
+    "phi_band": "(90,120]",
+    "gly_rows": 324
+   },
+   {
+    "phi_band": "(120,180]",
+    "gly_rows": 427
+   }
+  ],
+  "rows_0_to_45_exclusive_of_0": 0,
+  "rows_45_to_90": 630,
+  "why_the_sweep_is_inert": "the positive-phi cut-off sweep over 0/+20/+30/+45 returns identical counts because this many rows sit in 0 < phi <= 45"
+ },
+ "check2_our_backbone_outlier_rate": {
+  "measure": "MolProbity Top8000 call for the REFERENCE residue at its own AlphaFold-PREDICTED phi/psi, over the 17490 missense rows that carry phi and psi",
+  "reference_library_outlier_rate_by_construction": "about 0.05% (1 in 2000), Williams 2018",
+  "all_rows": {
+   "n": 17490,
+   "favoured": 14009,
+   "allowed": 1628,
+   "outlier": 1853,
+   "pct_outlier": 10.595,
+   "pct_favoured": 80.1
+  },
+  "by_plddt_band": {
+   "0-50": {
+    "n": 6092,
+    "favoured": 3169,
+    "allowed": 1249,
+    "outlier": 1674,
+    "pct_outlier": 27.479,
+    "pct_favoured": 52.02
+   },
+   "50-70": {
+    "n": 1567,
+    "favoured": 1231,
+    "allowed": 163,
+    "outlier": 173,
+    "pct_outlier": 11.04,
+    "pct_favoured": 78.56
+   },
+   "70-90": {
+    "n": 3396,
+    "favoured": 3270,
+    "allowed": 120,
+    "outlier": 6,
+    "pct_outlier": 0.177,
+    "pct_favoured": 96.29
+   },
+   "90-101": {
+    "n": 6435,
+    "favoured": 6339,
+    "allowed": 96,
+    "outlier": 0,
+    "pct_outlier": 0.0,
+    "pct_favoured": 98.51
+   }
+  },
+  "by_experimental_ss": {
+   "no_experimental_ss": {
+    "n": 11929,
+    "favoured": 8646,
+    "allowed": 1496,
+    "outlier": 1787,
+    "pct_outlier": 14.98,
+    "pct_favoured": 72.48
+   },
+   "experimental_ss_present": {
+    "n": 5561,
+    "favoured": 5363,
+    "allowed": 132,
+    "outlier": 66,
+    "pct_outlier": 1.187,
+    "pct_favoured": 96.44
+   }
+  }
+ },
+ "check2b_all_annotated_positions": {
+  "measure": "every row of features/residue_annotation.csv carrying phi and psi, n=25465",
+  "all": {
+   "n": 25465,
+   "favoured": 21254,
+   "allowed": 2148,
+   "outlier": 2063,
+   "pct_outlier": 8.101,
+   "pct_favoured": 83.46
+  },
+  "by_plddt_band": {
+   "0-50": {
+    "n": 6813,
+    "favoured": 3332,
+    "allowed": 1569,
+    "outlier": 1912,
+    "pct_outlier": 28.064,
+    "pct_favoured": 48.91
+   },
+   "50-70": {
+    "n": 2125,
+    "favoured": 1713,
+    "allowed": 274,
+    "outlier": 138,
+    "pct_outlier": 6.494,
+    "pct_favoured": 80.61
+   },
+   "70-90": {
+    "n": 5107,
+    "favoured": 4951,
+    "allowed": 147,
+    "outlier": 9,
+    "pct_outlier": 0.176,
+    "pct_favoured": 96.95
+   },
+   "90-101": {
+    "n": 11420,
+    "favoured": 11258,
+    "allowed": 158,
+    "outlier": 4,
+    "pct_outlier": 0.035,
+    "pct_favoured": 98.58
+   }
+  }
+ },
+ "check3_contour_outliers_at_negative_phi": {
+  "measure": "glycine-loss rows whose replacement residue is a Ramachandran OUTLIER but whose predicted phi is <= 0",
+  "rows": 84,
+  "of_all_gly_loss_contour_outliers": 901,
+  "distinct_changes": 14,
+  "genes": {
+   "ARNT": 18,
+   "CUL3": 6,
+   "FOXA2": 6,
+   "HNRNPU": 12,
+   "MED12": 6,
+   "NFE2L2": 6,
+   "PELP1": 12,
+   "PIK3CA": 6,
+   "SLC25A28": 6,
+   "SOX10": 6
+  },
+  "types": {
+   "G>N": 18,
+   "G>K": 30,
+   "G>S": 30,
+   "G>D": 6
+  },
+  "phi_psi_examples": [
+   {
+    "gene": "ARNT",
+    "position": "485",
+    "alt": "N",
+    "phi": -86.6,
+    "psi": -150.7,
+    "plddt": 35.47,
+    "alt_density": "1.62422e-05"
+   },
+   {
+    "gene": "ARNT",
+    "position": "485",
+    "alt": "N",
+    "phi": -86.6,
+    "psi": -150.7,
+    "plddt": 35.47,
+    "alt_density": "1.62422e-05"
+   },
+   {
+    "gene": "ARNT",
+    "position": "485",
+    "alt": "N",
+    "phi": -86.6,
+    "psi": -150.7,
+    "plddt": 35.47,
+    "alt_density": "1.62422e-05"
+   },
+   {
+    "gene": "ARNT",
+    "position": "485",
+    "alt": "N",
+    "phi": -86.6,
+    "psi": -150.7,
+    "plddt": 35.47,
+    "alt_density": "1.62422e-05"
+   },
+   {
+    "gene": "ARNT",
+    "position": "485",
+    "alt": "N",
+    "phi": -86.6,
+    "psi": -150.7,
+    "plddt": 35.47,
+    "alt_density": "1.62422e-05"
+   },
+   {
+    "gene": "ARNT",
+    "position": "485",
+    "alt": "N",
+    "phi": -86.6,
+    "psi": -150.7,
+    "plddt": 35.47,
+    "alt_density": "1.62422e-05"
+   },
+   {
+    "gene": "ARNT",
+    "position": "535",
+    "alt": "K",
+    "phi": -95.2,
+    "psi": -143.9,
+    "plddt": 30.38,
+    "alt_density": "0"
+   },
+   {
+    "gene": "ARNT",
+    "position": "535",
+    "alt": "K",
+    "phi": -95.2,
+    "psi": -143.9,
+    "plddt": 30.38,
+    "alt_density": "0"
+   },
+   {
+    "gene": "ARNT",
+    "position": "535",
+    "alt": "K",
+    "phi": -95.2,
+    "psi": -143.9,
+    "plddt": 30.38,
+    "alt_density": "0"
+   },
+   {
+    "gene": "ARNT",
+    "position": "535",
+    "alt": "K",
+    "phi": -95.2,
+    "psi": -143.9,
+    "plddt": 30.38,
+    "alt_density": "0"
+   },
+   {
+    "gene": "ARNT",
+    "position": "535",
+    "alt": "K",
+    "phi": -95.2,
+    "psi": -143.9,
+    "plddt": 30.38,
+    "alt_density": "0"
+   },
+   {
+    "gene": "ARNT",
+    "position": "535",
+    "alt": "K",
+    "phi": -95.2,
+    "psi": -143.9,
+    "plddt": 30.38,
+    "alt_density": "0"
+   }
+  ],
+  "plddt_ge_70": 12
+ },
+ "check4_positive_phi_gly_in_experimental_strand": {
+  "measure": "glycine-reference rows whose UniProt feature list contains an EXPERIMENTAL 'Beta strand' annotation AND whose predicted phi > 0",
+  "rows": 120,
+  "genes": {
+   "ARNT": 6,
+   "BAK1": 6,
+   "CD33": 6,
+   "EEF2": 36,
+   "ERBB2": 18,
+   "FBXO42": 12,
+   "HPRT1": 6,
+   "ICAM1": 6,
+   "KPNB1": 6,
+   "POLR1C": 12,
+   "PSMA6": 6
+  },
+  "distinct_positions": 18,
+  "mean_plddt": 87.6585,
+  "note": "a UniProt secondary-structure feature is a RANGE; a position inside the range is not necessarily in the hydrogen-bonded core of the strand. Glycine is also the classic beta-bulge residue, where positive phi is real. This count is a flag, not a contradiction."
+ },
+ "check5_density_threshold_sweep": {
+  "measure": "glycine-loss rows, n=2900, classified by the replacement residue's contour density",
+  "molprobity_defaults": {
+   "favoured": 0.02,
+   "allowed_general": 0.0005,
+   "allowed_cispro": 0.002,
+   "allowed_other": 0.001
+  },
+  "sweep": [
+   {
+    "favoured_cut": 0.002,
+    "allowed_cut": 0.0002,
+    "alt_outlier_rows": 673,
+    "alt_outlier_frac_buried": 0.0713,
+    "alt_not_favoured_rows": 1129,
+    "alt_not_favoured_frac_buried": 0.1382
+   },
+   {
+    "favoured_cut": 0.002,
+    "allowed_cut": 0.0005,
+    "alt_outlier_rows": 883,
+    "alt_outlier_frac_buried": 0.1155,
+    "alt_not_favoured_rows": 1129,
+    "alt_not_favoured_frac_buried": 0.1382
+   },
+   {
+    "favoured_cut": 0.002,
+    "allowed_cut": 0.001,
+    "alt_outlier_rows": 991,
+    "alt_outlier_frac_buried": 0.1271,
+    "alt_not_favoured_rows": 1129,
+    "alt_not_favoured_frac_buried": 0.1382
+   },
+   {
+    "favoured_cut": 0.002,
+    "allowed_cut": 0.002,
+    "alt_outlier_rows": 1129,
+    "alt_outlier_frac_buried": 0.1382,
+    "alt_not_favoured_rows": 1129,
+    "alt_not_favoured_frac_buried": 0.1382
+   },
+   {
+    "favoured_cut": 0.01,
+    "allowed_cut": 0.0002,
+    "alt_outlier_rows": 673,
+    "alt_outlier_frac_buried": 0.0713,
+    "alt_not_favoured_rows": 1411,
+    "alt_not_favoured_frac_buried": 0.1573
+   },
+   {
+    "favoured_cut": 0.01,
+    "allowed_cut": 0.0005,
+    "alt_outlier_rows": 883,
+    "alt_outlier_frac_buried": 0.1155,
+    "alt_not_favoured_rows": 1411,
+    "alt_not_favoured_frac_buried": 0.1573
+   },
+   {
+    "favoured_cut": 0.01,
+    "allowed_cut": 0.001,
+    "alt_outlier_rows": 991,
+    "alt_outlier_frac_buried": 0.1271,
+    "alt_not_favoured_rows": 1411,
+    "alt_not_favoured_frac_buried": 0.1573
+   },
+   {
+    "favoured_cut": 0.01,
+    "allowed_cut": 0.002,
+    "alt_outlier_rows": 1129,
+    "alt_outlier_frac_buried": 0.1382,
+    "alt_not_favoured_rows": 1411,
+    "alt_not_favoured_frac_buried": 0.1573
+   },
+   {
+    "favoured_cut": 0.01,
+    "allowed_cut": 0.005,
+    "alt_outlier_rows": 1285,
+    "alt_outlier_frac_buried": 0.1447,
+    "alt_not_favoured_rows": 1411,
+    "alt_not_favoured_frac_buried": 0.1573
+   },
+   {
+    "favoured_cut": 0.02,
+    "allowed_cut": 0.0002,
+    "alt_outlier_rows": 673,
+    "alt_outlier_frac_buried": 0.0713,
+    "alt_not_favoured_rows": 1586,
+    "alt_not_favoured_frac_buried": 0.1551
+   },
+   {
+    "favoured_cut": 0.02,
+    "allowed_cut": 0.0005,
+    "alt_outlier_rows": 883,
+    "alt_outlier_frac_buried": 0.1155,
+    "alt_not_favoured_rows": 1586,
+    "alt_not_favoured_frac_buried": 0.1551
+   },
+   {
+    "favoured_cut": 0.02,
+    "allowed_cut": 0.001,
+    "alt_outlier_rows": 991,
+    "alt_outlier_frac_buried": 0.1271,
+    "alt_not_favoured_rows": 1586,
+    "alt_not_favoured_frac_buried": 0.1551
+   },
+   {
+    "favoured_cut": 0.02,
+    "allowed_cut": 0.002,
+    "alt_outlier_rows": 1129,
+    "alt_outlier_frac_buried": 0.1382,
+    "alt_not_favoured_rows": 1586,
+    "alt_not_favoured_frac_buried": 0.1551
+   },
+   {
+    "favoured_cut": 0.02,
+    "allowed_cut": 0.005,
+    "alt_outlier_rows": 1285,
+    "alt_outlier_frac_buried": 0.1447,
+    "alt_not_favoured_rows": 1586,
+    "alt_not_favoured_frac_buried": 0.1551
+   },
+   {
+    "favoured_cut": 0.05,
+    "allowed_cut": 0.0002,
+    "alt_outlier_rows": 673,
+    "alt_outlier_frac_buried": 0.0713,
+    "alt_not_favoured_rows": 1748,
+    "alt_not_favoured_frac_buried": 0.1682
+   },
+   {
+    "favoured_cut": 0.05,
+    "allowed_cut": 0.0005,
+    "alt_outlier_rows": 883,
+    "alt_outlier_frac_buried": 0.1155,
+    "alt_not_favoured_rows": 1748,
+    "alt_not_favoured_frac_buried": 0.1682
+   },
+   {
+    "favoured_cut": 0.05,
+    "allowed_cut": 0.001,
+    "alt_outlier_rows": 991,
+    "alt_outlier_frac_buried": 0.1271,
+    "alt_not_favoured_rows": 1748,
+    "alt_not_favoured_frac_buried": 0.1682
+   },
+   {
+    "favoured_cut": 0.05,
+    "allowed_cut": 0.002,
+    "alt_outlier_rows": 1129,
+    "alt_outlier_frac_buried": 0.1382,
+    "alt_not_favoured_rows": 1748,
+    "alt_not_favoured_frac_buried": 0.1682
+   },
+   {
+    "favoured_cut": 0.05,
+    "allowed_cut": 0.005,
+    "alt_outlier_rows": 1285,
+    "alt_outlier_frac_buried": 0.1447,
+    "alt_not_favoured_rows": 1748,
+    "alt_not_favoured_frac_buried": 0.1682
+   },
+   {
+    "favoured_cut": 0.1,
+    "allowed_cut": 0.0002,
+    "alt_outlier_rows": 673,
+    "alt_outlier_frac_buried": 0.0713,
+    "alt_not_favoured_rows": 1874,
+    "alt_not_favoured_frac_buried": 0.1889
+   },
+   {
+    "favoured_cut": 0.1,
+    "allowed_cut": 0.0005,
+    "alt_outlier_rows": 883,
+    "alt_outlier_frac_buried": 0.1155,
+    "alt_not_favoured_rows": 1874,
+    "alt_not_favoured_frac_buried": 0.1889
+   },
+   {
+    "favoured_cut": 0.1,
+    "allowed_cut": 0.001,
+    "alt_outlier_rows": 991,
+    "alt_outlier_frac_buried": 0.1271,
+    "alt_not_favoured_rows": 1874,
+    "alt_not_favoured_frac_buried": 0.1889
+   },
+   {
+    "favoured_cut": 0.1,
+    "allowed_cut": 0.002,
+    "alt_outlier_rows": 1129,
+    "alt_outlier_frac_buried": 0.1382,
+    "alt_not_favoured_rows": 1874,
+    "alt_not_favoured_frac_buried": 0.1889
+   },
+   {
+    "favoured_cut": 0.1,
+    "allowed_cut": 0.005,
+    "alt_outlier_rows": 1285,
+    "alt_outlier_frac_buried": 0.1447,
+    "alt_not_favoured_rows": 1874,
+    "alt_not_favoured_frac_buried": 0.1889
+   }
+  ]
+ },
+ "check6_discrimination_at_named_bins": {
+  "measure": "Top8000 contour density at one 2-degree bin, by the plot the residue belongs on",
+  "note": "next residue assumed NOT proline; a pre-proline context changes the plot used",
+  "bins": {
+   "left_handed_alpha_+61_+41": {
+    "phi": 61.0,
+    "psi": 41.0,
+    "G_reference": {
+     "call": "F",
+     "density": 0.9928209350796388,
+     "category": "glycine"
+    },
+    "C": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "D": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "E": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "F": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "H": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "I": {
+     "call": "A",
+     "density": 0.00205,
+     "category": "isoleucine or valine"
+    },
+    "K": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "L": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "M": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "N": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "Q": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "R": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "S": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "T": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "W": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    },
+    "Y": {
+     "call": "F",
+     "density": 0.145875,
+     "category": "general"
+    }
+   },
+   "gamma_turn_+75_-61": {
+    "phi": 75.0,
+    "psi": -61.0,
+    "G_reference": {
+     "call": "F",
+     "density": 0.02610880957894827,
+     "category": "glycine"
+    },
+    "C": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "D": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "E": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "F": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "H": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "I": {
+     "call": "A",
+     "density": 0.002573,
+     "category": "isoleucine or valine"
+    },
+    "K": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "L": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "M": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "N": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "Q": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "R": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "S": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "T": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "W": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    },
+    "Y": {
+     "call": "A",
+     "density": 0.004994,
+     "category": "general"
+    }
+   },
+   "right_handed_alpha_-61_-41": {
+    "phi": -61.0,
+    "psi": -41.0,
+    "G_reference": {
+     "call": "F",
+     "density": 0.9928209350796388,
+     "category": "glycine"
+    },
+    "C": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "D": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "E": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "F": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "H": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "I": {
+     "call": "F",
+     "density": 0.874592,
+     "category": "isoleucine or valine"
+    },
+    "K": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "L": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "M": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "N": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "Q": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "R": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "S": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "T": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "W": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    },
+    "Y": {
+     "call": "F",
+     "density": 0.956787,
+     "category": "general"
+    }
+   },
+   "beta_strand_-121_+131": {
+    "phi": -121.0,
+    "psi": 131.0,
+    "G_reference": {
+     "call": "F",
+     "density": 0.08470781977716595,
+     "category": "glycine"
+    },
+    "C": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "D": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "E": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "F": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "H": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "I": {
+     "call": "F",
+     "density": 0.741013,
+     "category": "isoleucine or valine"
+    },
+    "K": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "L": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "M": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "N": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "Q": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "R": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "S": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "T": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "W": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    },
+    "Y": {
+     "call": "F",
+     "density": 0.540246,
+     "category": "general"
+    }
+   },
+   "gly_bridge_+81_-171": {
+    "phi": 81.0,
+    "psi": -171.0,
+    "G_reference": {
+     "call": "F",
+     "density": 0.534990436490578,
+     "category": "glycine"
+    },
+    "C": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "D": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "E": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "F": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "H": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "I": {
+     "call": "O",
+     "density": 0.0,
+     "category": "isoleucine or valine"
+    },
+    "K": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "L": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "M": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "N": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "Q": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "R": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "S": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "T": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "W": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    },
+    "Y": {
+     "call": "O",
+     "density": 0.000325,
+     "category": "general"
+    }
+   }
+  }
+ },
+ "check7_confound_direction": {
+  "all_gly_loss": {
+   "rows": 2900,
+   "rows_with_rsa": 2900,
+   "buried_rows": 750,
+   "frac_buried": 0.2586,
+   "mean_plddt": 60.35,
+   "mean_protein_length": 893.8,
+   "genes": 43
+  },
+  "phi>0": {
+   "rows": 1381,
+   "rows_with_rsa": 1381,
+   "buried_rows": 264,
+   "frac_buried": 0.1912,
+   "mean_plddt": 58.46,
+   "mean_protein_length": 901.6,
+   "genes": 37
+  },
+  "phi>0_plddt>=70": {
+   "rows": 552,
+   "rows_with_rsa": 552,
+   "buried_rows": 252,
+   "frac_buried": 0.4565,
+   "mean_plddt": 89.49,
+   "mean_protein_length": 669.6,
+   "genes": 33
+  },
+  "alt_outlier": {
+   "rows": 901,
+   "rows_with_rsa": 901,
+   "buried_rows": 114,
+   "frac_buried": 0.1265,
+   "mean_plddt": 46.79,
+   "mean_protein_length": 968.6,
+   "genes": 27
+  },
+  "alt_outlier_plddt>=70": {
+   "rows": 174,
+   "rows_with_rsa": 174,
+   "buried_rows": 108,
+   "frac_buried": 0.6207,
+   "mean_plddt": 90.47,
+   "mean_protein_length": 748.2,
+   "genes": 17
+  },
+  "refF_altO_plddt>=70": {
+   "rows": 156,
+   "rows_with_rsa": 156,
+   "buried_rows": 90,
+   "frac_buried": 0.5769,
+   "mean_plddt": 90.43,
+   "mean_protein_length": 727.5,
+   "genes": 16
+  },
+  "all_missense_with_geometry": {
+   "rows": 17490,
+   "rows_with_rsa": 17490,
+   "buried_rows": 5237,
+   "frac_buried": 0.2994,
+   "mean_plddt": 69.16,
+   "mean_protein_length": 938.9,
+   "genes": 46
+  }
+ }
+}

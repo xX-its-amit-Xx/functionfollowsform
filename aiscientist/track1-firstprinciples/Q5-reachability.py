@@ -164,10 +164,16 @@ def main() -> None:
     out = []
     for a, b in PAIRS:
         d = min_nt_changes(a, b)
+        cbe_min = min_edits_under_chemistry(a, b, CBE_EDITS)
+        abe_min = min_edits_under_chemistry(a, b, ABE_EDITS)
         rec = {
             "ref_aa": a,
             "alt_aa": b,
             "min_nt_changes": d,
+            "cbe_min_edits_same_codon": cbe_min if cbe_min is not None else "",
+            "reachable_cbe_bystander": cbe_min is not None,
+            "abe_min_edits_same_codon": abe_min if abe_min is not None else "",
+            "reachable_abe_bystander": abe_min is not None,
             "reachable_cbe": (a, b) in cbe,
             "reachable_abe": (a, b) in abe,
             "reachable_be_either": (a, b) in be_either,
@@ -202,6 +208,12 @@ def main() -> None:
     n_snv = sum(r["reachable_single_nt"] for r in out)
     n_codon = sum(r["needs_codon_saturation"] for r in out)
 
+    cbe_bystander = {(r["ref_aa"], r["alt_aa"]) for r in out if r["reachable_cbe_bystander"]}
+    cbe_by_min = {
+        (r["ref_aa"], r["alt_aa"]): r["cbe_min_edits_same_codon"]
+        for r in out
+        if r["reachable_cbe_bystander"]
+    }
     obs_panel_pairs = {k for k, v in panel_rows.items() if v > 0}
     obs_guide_pairs = {k for k, v in guide_rows.items() if v > 0}
     summary = {
@@ -218,6 +230,34 @@ def main() -> None:
         "reachable_cbe_plus_abe": n_abe_added,
         "reachable_any_single_nt": n_snv,
         "needs_codon_saturation": n_codon,
+        "reachable_cbe_bystander_same_codon": len(cbe_bystander),
+        "reachable_cbe_bystander_beyond_single_edit": sorted(
+            f"{a}->{b}" for a, b in cbe_bystander - cbe
+        ),
+        "observed_pairs_needing_cbe_bystander_to_explain": sorted(
+            f"{a}->{b} ({cbe_by_min[(a, b)]} edits)"
+            for a, b in (obs_panel_pairs | obs_guide_pairs) - cbe
+            if (a, b) in cbe_bystander
+        ),
+        "observed_pairs_explained_by_no_cbe_chemistry_at_all": sorted(
+            f"{a}->{b}" for a, b in (obs_panel_pairs | obs_guide_pairs) - cbe_bystander
+        ),
+        "cbe_bystander_substitutions_never_observed_in_panel": sorted(
+            f"{a}->{b}" for a, b in cbe_bystander - obs_panel_pairs
+        ),
+        "unreachable_complement_by_measure": {
+            "380_minus_single_edit_arithmetic_26": len(PAIRS) - n_cbe,
+            "380_minus_cbe_chemistry_incl_bystander_32": len(PAIRS) - len(cbe_bystander),
+            "380_minus_observed_in_panel_28": len(PAIRS) - len(obs_panel_pairs),
+        },
+        "bystander_pair_row_counts": {
+            f"{a}->{b}": {
+                "panel_rows": panel_rows.get((a, b), 0),
+                "panel_distinct_changes": panel_changes.get((a, b), 0),
+                "guide_first_edit_rows": guide_rows.get((a, b), 0),
+            }
+            for a, b in sorted(cbe_bystander - cbe)
+        },
         "panel_missense_rows": n_missense,
         "panel_total_rows": n_total,
         "panel_distinct_substitutions_observed": len(obs_panel_pairs),

@@ -12,6 +12,64 @@
  "reachable_cbe_plus_abe": 52,
  "reachable_any_single_nt": 150,
  "needs_codon_saturation": 230,
+ "reachable_cbe_bystander_same_codon": 32,
+ "reachable_cbe_bystander_beyond_single_edit": [
+  "A->I",
+  "A->M",
+  "G->K",
+  "G->N",
+  "P->F",
+  "R->Y"
+ ],
+ "observed_pairs_needing_cbe_bystander_to_explain": [
+  "G->K (2 edits)",
+  "G->N (2 edits)",
+  "P->F (2 edits)"
+ ],
+ "observed_pairs_explained_by_no_cbe_chemistry_at_all": [],
+ "cbe_bystander_substitutions_never_observed_in_panel": [
+  "A->I",
+  "A->M",
+  "A->V",
+  "R->Y"
+ ],
+ "unreachable_complement_by_measure": {
+  "380_minus_single_edit_arithmetic_26": 354,
+  "380_minus_cbe_chemistry_incl_bystander_32": 348,
+  "380_minus_observed_in_panel_28": 352
+ },
+ "bystander_pair_row_counts": {
+  "A->I": {
+   "panel_rows": 0,
+   "panel_distinct_changes": 0,
+   "guide_first_edit_rows": 0
+  },
+  "A->M": {
+   "panel_rows": 0,
+   "panel_distinct_changes": 0,
+   "guide_first_edit_rows": 0
+  },
+  "G->K": {
+   "panel_rows": 889,
+   "panel_distinct_changes": 149,
+   "guide_first_edit_rows": 1105
+  },
+  "G->N": {
+   "panel_rows": 312,
+   "panel_distinct_changes": 52,
+   "guide_first_edit_rows": 414
+  },
+  "P->F": {
+   "panel_rows": 857,
+   "panel_distinct_changes": 143,
+   "guide_first_edit_rows": 1037
+  },
+  "R->Y": {
+   "panel_rows": 0,
+   "panel_distinct_changes": 0,
+   "guide_first_edit_rows": 0
+  }
+ },
  "panel_missense_rows": 19578,
  "panel_total_rows": 21900,
  "panel_distinct_substitutions_observed": 28,

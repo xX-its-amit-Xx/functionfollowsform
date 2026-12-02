@@ -1,0 +1,60 @@
+{
+ "second_measure_fixed_budget_within_pair_MCC": {
+  "tp": 58,
+  "fp": 159,
+  "fn": 159,
+  "tn": 553,
+  "mcc": 0.044,
+  "n": 929
+ },
+ "second_measure_random_null": {
+  "n_perm": 500,
+  "mean": 0.0731,
+  "sd": 0.0351,
+  "p2.5": 0.0019,
+  "p97.5": 0.1462
+ },
+ "second_measure_real_percentile_in_null": 0.224,
+ "third_measure_top_vs_bottom_half": {
+  "n_top": 621,
+  "n_fatal_top": 102,
+  "fatal_rate_top": 0.1643,
+  "n_bottom": 676,
+  "n_fatal_bottom": 115,
+  "fatal_rate_bottom": 0.1701,
+  "enrichment_top_over_bottom": 0.9655
+ },
+ "robustness": {
+  "max_over_partners__ours_preferred": [
+   0.0346,
+   1297
+  ],
+  "mean_over_partners__ours_preferred": [
+   0.048,
+   1297
+  ],
+  "max_over_partners__DepMap_only": [
+   0.0346,
+   1297
+  ],
+  "mean_over_partners__DepMap_only": [
+   0.048,
+   1297
+  ],
+  "n_partners_at_residue_only__no_essentiality": [
+   -0.0847,
+   1297
+  ]
+ },
+ "widening_domain_level": {
+  "coverage_residue_level_rows": 1297,
+  "coverage_domain_level_rows": 1877,
+  "coverage_denominator_rows": 13946,
+  "mean_within_gene_line_SD_residue_level": 0.4679,
+  "mean_within_gene_line_SD_domain_level": 0.39357,
+  "n_gene_line_groups_with_SD_zero_domain_level": 29,
+  "n_gene_line_groups_measured_domain_level": 110,
+  "within_gene_spearman_domain_level_vs_lfc": 0.0194,
+  "n_domain_level": 1877
+ }
+}
