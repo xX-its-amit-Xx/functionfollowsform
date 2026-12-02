@@ -40,6 +40,7 @@ THREE = {"A": "Ala", "R": "Arg", "N": "Asn", "D": "Asp", "C": "Cys", "Q": "Gln",
          "G": "Gly", "H": "His", "I": "Ile", "L": "Leu", "K": "Lys", "M": "Met", "F": "Phe",
          "P": "Pro", "S": "Ser", "T": "Thr", "W": "Trp", "Y": "Tyr", "V": "Val"}
 BATCH = 150
+PROT = {}   # filled from Ensembl for genes with no offset entry (they are canonical already)
 WANT = ("BRCA1", "HNRNPU")   # default; --genes overrides
 
 
@@ -91,7 +92,7 @@ def main():
             if c["gene"] in want and c.get("ref_aa") in THREE and c["alt_aa"] in THREE}
     print(f"{len(cases)} measurable changes; {len(todo)} are BRCA1 or HNRNPU missense")
     for g in want:
-        m = maps.get(g, {})
+        m = maps.get(g) or {}
         n = sum(1 for c in todo.values() if c["gene"] == g)
         print(f"  {g}: {n} changes, map = {m.get('rule')} "
               f"(verified {m.get('agrees')}/{m.get('tested')})")
@@ -103,7 +104,7 @@ def main():
 
     if a.dry_run:
         for cid, c in list(todo.items())[:8]:
-            m = maps[c["gene"]]
+            m = maps.get(c["gene"]) or {"protein": PROT.get(c["gene"])}
             cp = canonical(c["position"], m)
             print(f"  {cid}: ours {c['position']} -> canonical {cp}  "
                   f"{m['protein']}:p.{THREE[c['ref_aa']]}{cp}{THREE[c['alt_aa']]}")
@@ -121,7 +122,7 @@ def main():
         hgvs, back = [], {}
         for cid in chunk:
             c = todo[cid]
-            m = maps[c["gene"]]
+            m = maps.get(c["gene"]) or {"protein": PROT.get(c["gene"])}
             cp = canonical(c["position"], m)
             h = f'{m["protein"]}:p.{THREE[c["ref_aa"]]}{cp}{THREE[c["alt_aa"]]}'
             hgvs.append(h)

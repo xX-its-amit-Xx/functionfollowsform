@@ -2240,3 +2240,22 @@ Last tick I stopped guessing at `resolution` values. This tick I read BroadBox's
 | **ALL THREE** | **55** | +0.1450 | +0.2564 | **1.8x** |
 **So the honest result is 1.8x on 55 changes, not 19x on 344**, and the per-gene rows disagree: VEP wins EEF2, we win NF1. It is also the opposite direction from the test box, where matched the ratio was 2.0x in VEP's favour (D-116). **Both are small-n and neither settles anything**, which is the point of reporting them with their denominators rather than picking the flattering one.
 **The matched set is 55 of 346 validation changes**, because physics_verdict abstains on most of NF1 for want of structure (D-119) and VEP reaches EEF2 and FBXO42 thinly. The comparator exists now; it is still thin, and saying so is part of having it.
+
+## D-129 (2026-12-02, tick 66): VEP coverage widened from a labelled subset to the measurable set - and EEF2's VEP correlation REVERSED, from +0.3770 to -0.0705.
+Last tick I said the validation comparator was thin, 55 of 346, and named why. Diagnosed it rather than accepting it: **every change VEP had been asked about matched** (EEF2 24/24, FBXO42 11/11, NF1 163/163), so the limit was what the fetch requested, not the numbering guard. `score_vep_oracle.py` runs on `measurable_truth` - the **760 labelled** changes - while the comparator runs on `universe()`, the **2,885 measurable** ones.
+**FETCHED THE DIFFERENCE.** EEF2 and FBXO42: **+122 added, 0 discarded**. MED12: **+166 added, 0 discarded**. Cache 859 -> **1,147**. Coverage of measurable changes is now BRCA1 100%, FBXO42 96%, NF1 93%, HNRNPU 94%, EEF2 88%, MED12 ~56%.
+**AND THE WIDENING REVERSED A RESULT FROM LAST TICK.**
+| EEF2, VEP PolyPhen | n | Spearman |
+|---|---|---|
+| labelled changes only (tick 65) | 24 | **+0.3770** |
+| all measurable changes (now) | 75 | **-0.0705** |
+**The labelled subset inflates VEP, and D-078 says exactly why**: its two classes are held 0.5457 log units apart by construction, with the middle removed. A predictor only has to separate two well-separated groups. On the full measurable set, where most changes sit near zero, VEP's EEF2 signal is gone. **Last tick's "VEP wins EEF2 0.8x" was an artifact of the subset, and I reported it.**
+**THE VALIDATION BOX, matched and with abstention honoured, on 133 of 346 changes (was 55):**
+| set | n | VEP | ours | 95% on ours |
+|---|---|---|---|---|
+| EEF2 | 75 | -0.0705 | **+0.3737** | [+0.157, +0.560] |
+| NF1 | 28 | +0.1586 | +0.2461 | [-0.149, +0.561] |
+| FBXO42 | 30 | -0.0091 | +0.2666 | [-0.097, +0.581] |
+| **ALL THREE** | **133** | **-0.0119** | **+0.3114** | **[+0.149, +0.471]** |
+**Not a composition artifact this time** - ours exceeds VEP on all three genes individually, so the aggregate is not carried by the mix. **No ratios are quoted**, because a ratio against a denominator at zero is noise with a decimal point. Only EEF2's own interval excludes zero; NF1's and FBXO42's do not.
+**AND A LIMITATION THIS EXPOSES IN D-116.** That table compared BRCA1 and HNRNPU at full measurable coverage against **MED12 at 19%, labelled only** - mixed regimes, and we now know which direction that bias runs. MED12 is fetched now, but **I could not cleanly re-measure D-116**: the abstention filter from D-120 changed between then and now, so re-running alters coverage *and* convention at once, and the matched-and-committed n fell to 17 for BRCA1 and 19 for HNRNPU. Two changes in one comparison is uninterpretable and those n are too small to report. **Stated as unresolved rather than answered with a confounded table.**
