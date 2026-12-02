@@ -1,3 +1,45 @@
+> ## CORRECTION, added 2026-12-02 after this report was written
+>
+> **The headline below is reported in the units that flatter it, and two of its conclusions have since
+> been overturned by better measurements. Read this box first.**
+>
+> This report's central claim is that `physics_verdict` reaches **AUROC +0.572** over 760 *labelled*
+> changes - the first interval in the programme to exclude chance. That measurement is sound on its own
+> terms and is not withdrawn. But the labelled set it uses holds its two classes apart **by
+> construction**: `fatal` requires a pooled log fold change below -0.8547 and `tolerated` requires it at
+> or above -0.31 *and* at least two guides, so the two classes are separated by **0.5457 log units with
+> no labelled change in between**, and 18.4% of measurable changes sit in the excluded middle
+> (DECISIONS.md **D-078**). Any readout correlated with depletion separates two groups held half a log
+> unit apart almost perfectly - a cell line *outside the label* scores AUROC +0.989 on that task.
+>
+> Re-measured against the **continuous** pooled value over **all 2,885** measurable missense changes -
+> no threshold, no gap, nothing excluded, and the box's own stage-2 task (**D-079**):
+>
+> | signal | n | Spearman | 95% interval |
+> |---|---|---|---|
+> | `physics_verdict` | 2,885 | **+0.076** | [+0.044, +0.110] |
+> | VEP PolyPhen (a published 2010 tool) | 509 | **+0.141** | [+0.058, +0.229] |
+> | `evo_substitution_prior` | 2,869 | -0.012 | [-0.046, +0.021] |
+> | `evo_witness` | 2,623 | -0.008 | [-0.046, +0.030] |
+> | a non-label cell line, i.e. a *measurement* | 2,885 | +0.884 | [+0.874, +0.894] |
+>
+> **Three corrections follow.** (1) The effect size to quote is **+0.076**, not +0.572; the two
+> reconcile, since an AUROC of 0.572 is a rank correlation near +0.144, but the AUROC framing made a
+> weak effect sound strong. The signal is still real - its interval excludes zero and it survives the
+> bystander control (**D-070**, +0.584 against +0.581 on single-edit guides only). (2) Section 3's
+> reading that our skill is competitive with off-the-shelf predictors does not hold: **PolyPhen is
+> about twice as strong** on the honest target. (3) The gulf between our predictors (+0.08 to +0.14)
+> and a measurement of the same change in other cells (+0.88) is the real state of the problem.
+>
+> That gulf is an argument **for** this box rather than against it: if residue chemistry predicted
+> depletion well, the box would be a lookup exercise, and the premise that an agent must *spend* to find
+> out rests on the gap being large.
+>
+> Everything else in this report - ten of ten skills running, verified by execution; four
+> reimplementations agreeing; the adapter-contract failure; the abstention and budget conventions; the
+> silent-row negative control, which has since been reproduced and is now purchasable (**D-072**) -
+> stands as written.
+
 # The AI scientist: what was built, what it is worth, and what to do next
 
 Emperor's report, 2026-12-02. Three tracks, 3 kings, 18 queens, 10 workers, 10 independent verifiers, 3 cross-pollination lenses.

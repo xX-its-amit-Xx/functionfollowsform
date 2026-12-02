@@ -133,12 +133,23 @@ That last row is the one that matters for reading any score in this box. **About
 labels are editor-specific.** A model that disagrees with a label is sometimes right and the label
 wrong, and no metric computed against a single-editor label set can tell those apart.
 
-So the honest statement of where the field is: our best transferable predictor reaches **MCC +0.100**
-on held-out genes - 13% of the measured ceiling. The headroom is real, and larger than we had been
-assuming from an earlier pooled estimate of +0.441.
+So the honest statement of where the field is, and it is a humbling one. Our best transferable
+predictor reaches **MCC +0.100** on held-out genes, 13% of the measured ceiling. But that figure, like
+every binary score in this project, is measured on a set whose two classes are held apart by
+construction: `fatal` needs a pooled log fold change below -0.8547 and `tolerated` needs it at or above
+-0.31, so the classes are separated by 0.5457 log units with nothing in between. Scored instead against
+the **continuous** value over all 2,885 measurable missense changes - no threshold, no gap, and this
+box's own stage-2 task - the best predictor we built correlates with depletion at **Spearman +0.076**
+[+0.044, +0.110]. A published 2010 tool, PolyPhen, reaches **+0.141**. And simply measuring the same
+change in a cell line outside the label reaches **+0.884**.
+
+Those three numbers are the case for this box. Predicting lethality from a residue's chemistry is about
+a tenth as informative as measuring the same change somewhere else, so an agent cannot shortcut this
+task by knowing biochemistry - it has to spend, and what it chooses to buy is the evidence about its
+reasoning. If chemistry worked well, this would be a lookup exercise. The headroom is real
 
 
-## What version 5 adds
+## What version 5 added (kept for the record; see the version 6 section above)
 
 **Three-valued labels.** A change is `fatal`, `tolerated`, or **`undetermined`**. The third is not a
 hedge: a near-zero log fold change is genuinely ambiguous between "tolerated" and "never edited", at
