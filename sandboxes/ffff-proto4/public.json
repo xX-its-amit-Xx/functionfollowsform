@@ -1,0 +1,11 @@
+{
+ "mechanism_classes": [
+  "lost_interface",
+  "misfolding_or_destabilisation",
+  "mislocalisation",
+  "splicing_or_rna_level",
+  "dominant_negative_or_toxic_gain",
+  "all_partners_lost_normal_abundance",
+  "unexplained"
+ ]
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "evidence": "be_screen",
+  "gene": "BRCA1",
+  "position": 51,
+  "alt_aa": "F"
+ },
+ {
+  "evidence": "be_screen:HAP1",
+  "gene": "MED12",
+  "position": 11,
+  "alt_aa": "Y"
+ },
+ {
+  "evidence": "be_guide",
+  "gene": "HNRNPU",
+  "position": 24,
+  "alt_aa": "C"
+ },
+ {
+  "evidence": "assay:binding:BARD1",
+  "gene": "BRCA1",
+  "position": 64,
+  "alt_aa": "Y"
+ },
+ {
+  "evidence": "assay:abundance",
+  "gene": "HNRNPU",
+  "position": 24,
+  "alt_aa": "C"
+ }
+]

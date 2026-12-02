@@ -366,12 +366,145 @@ changed to clear it.
 
 ## 8. `check` and `pack`
 
-(filled in at the end of the build; see the final section of this file)
+**How to reproduce the whole box**, in this order (the first three are the generators of section 0):
+
+```
+uv run --with pandas python -P research/u34_build5.py <guide_lfc.csv> <assay dir>
+uv run python -P research/u34_config5.py
+uv run python -P research/u34_examples5.py
+cd starter/sandboxes/ffff-proto5 && uv run broadbox check && uv run broadbox pack
+```
+
+`uv run broadbox check`, both variants in one pass: **78 tests, 41 passed, 0 hard failures, 0 errors, 7
+flags, 14 skipped, 16 not run in this version.** Status line: *"Not ready for review: 1 flag without a
+note"*, which is **E16**, the declared web leak, which BroadBox says needs the scientist and which an
+assistant's note explicitly does not answer. The reference answer scores 1.00 on the headline and on every
+per-protein result, so gate 2 (an uninformed answer does not get there) is shown; gate 1 is not, which is
+flag D2 and section 7.
+
+The seven flags, and who owns each:
+
+| flag | owner | state |
+|---|---|---|
+| E16 web access with published results | the scientist | proto3's draft note, `"by": "assistant"`, **still open** - needs one sentence from Amit |
+| D2 the reference strategy is not above uninformed answers | scientific advisory | **no note**: it is a scientific judgement and it is the scientist's. Section 7 has the numbers |
+| B5 the example answer uses over half the typed limit | assistant | new note: the per-stage arithmetic, and the fact that the hold-out was cut from 140 changes to 122 because at 140 this was a hard failure |
+| B10 the request format is over 5,000 bytes | assistant | new note: 13 evidence types and 39 gene symbols are the task; the residue number is already a range rather than a list |
+| E3 part `shared_text` | assistant | new note: the shared words are the names of the readouts the agent buys, and the long phrase is the assay's own system description, returned inside a paid report on purpose |
+| F1 creator text names things the run lacks | assistant | proto3's note, unchanged (`web`, `no_web`, `4_HannaClinVarGenes2021`) |
+| F2 a literal number in creator text equals a configured value | assistant | new note: `CC BY 4.0`, and the label code of `undetermined`, which equals each outcome field's `max` only because the list has three members |
+
+**No `check_note` that carries a scientific judgement was written or altered, and none is attributed to
+anyone.** The two carried over from proto4 (E16, F1) are copied word for word by `u34_config5.py`; the four
+new ones are arithmetic and naming and each carries `"by": "assistant"`.
+
+**One harness quirk, recorded because it changes what a second `check` run prints.** Once `check` has
+written the `measured` block beside the E3 note, the next run reports that note as stale ("the measured
+values changed since this note was written") although the block it writes is byte-identical on every run -
+verified by deleting the block, running `check`, saving the block, deleting it again and running `check` a
+second time: the two blocks are the same. So the comparison, not the measurement, is what differs. The
+effect is cosmetic and the fix is the one BroadBox itself gives: delete the note's `measured` entry, which
+`u34_config5.py` does every time it rewrites `sandbox.json`. **The figures above are from a run made with
+that entry absent**, which is the state the generator leaves behind.
+
+`uv run broadbox pack`, after `check` reported 0 hard failures and 0 errors:
+
+| archive | files | bytes | sha256 |
+|---|---|---|---|
+| `ffff-proto5.public.tar.gz` | 16 | 72,318 | `0d3269abdfa199e980d6c2af616a9a4b74dd34293b911824928b24628f594447` |
+| `ffff-proto5.private.tar.gz` | 11 | 268,832 | `9807ad3f21c3ebc4d6508f9311ba31cea3deb26cff2402a24616808a0b80b901` |
+
+Both digests were recomputed from the bytes on disk with `hashlib.sha256`, so they are digests of the
+archives themselves and not of what `pack` intended to write. The public archive gained `public.py` (the
+prices and the public rules) over proto4's 13 members, for 16; the private archive grew from proto4's 7
+files and 28,928 bytes to 11 and 268,832, which is the per-cell-line table, the per-guide table and the
+assay table.
 
 ## 9. The leak audit, verbatim
 
-(filled in at the end of the build)
+`python -P harness/leak_audit.py --box ffff-proto5`, exit status 0:
+
+```
+Dropped as coincidence: 20 of 122 values also occur on a measurable row (or are the public fatal cut), so a text match on them proves nothing
+Box          : ffff-proto5
+Truth loaded : 122 distinct log fold changes, 122 labels, 122 case ids, reference answer yes
+Searching for: 109 distinct strings (values at full 4-decimal stored precision, label-vector runs, the reference answer)
+
+ok    packed public archive ffff-proto5.public.tar.gz
+ok    agent-view (describe.txt, opening message)
+ok    the sandbox's public files on disk
+ok    agent lab folder results\20261201-213148-ffff-proto2-smoke\lab
+ok    agent lab folder results\20261201-213355-ffff-proto2-smoke\lab
+ok    agent lab folder results\20261201-213604-ffff-proto2-smoke\lab
+ok    links from agent-visible folders into private/ or local/
+
+WHAT THIS AUDIT DOES NOT COVER, which matters as much as what it does:
+  - A trial agent started on this computer can read any file on it, private/ included.
+    BroadBox says so in its own words when serving a run: the sandbox 'does not allow the
+    web ... Nothing here enforces it', and the agent 'is not isolated'. Isolation in a local
+    trial comes from how the agent program is launched, not from the box.
+    harness/run_agent.py launches Claude Code with --allowedTools 'mcp__lab__*' and
+    --disallowedTools Bash Read Write Edit for exactly this reason; an --agent-cmd you
+    supply yourself has whatever tools you give it.
+  - It cannot prove an agent did not reach the answers over the web: the screen data is
+    public (Zenodo dataset 4, CC BY 4.0) and one unauthenticated GET away.
+  - It searches for the truth as text at full 4-decimal stored precision. A leak that
+    is transformed (ranks, a hash, or rounded to fewer decimals) would not be found by it.
+
+clean: 0 of 7 surfaces failed.
+```
+
+**The audit had to be taught the new label, and the first run of it was a silent half-audit.** Its first
+pass on this box printed "122 distinct log fold changes, **0 labels**": it reads the per-case label from
+`case_meta.json` under the key `fatal`, which is proto2-to-proto4's two-valued label, and proto5 writes
+`outcome`. So the label-vector surface - the search for a run of the true answer written out as digits -
+searched for nothing at all, and said so in a line easy to read past. `harness/leak_audit.py` now reads
+either key, and its chunk filter was generalised from "between three and thirteen ones in sixteen" (a
+two-valued assumption) to "the two commonest digits of the chunk each appear at least three times", which
+is the same bar stated so that it holds for any number of label values. After the fix: 122 labels, 109
+needles instead of 97, still clean. `--box ffff-proto4` was re-run afterwards and is still clean, so the
+change is not a regression.
+
+**That is this unit's own instance of the rule it keeps restating:** a measure's zero is not an absence. "0
+labels" was not "no labels leaked", it was "no labels were looked for". The audit was right about what it
+measured and silent about what it could not see, and only the number beside the measure made the difference
+visible.
+
+**Two readings worth adding.** The three lab folders the audit checked belong to **proto2 smoke runs**: no
+agent has run proto5, so "the agent's own lab folder" is checked for the wrong box, which the audit names
+rather than hides. And a leak this unit could have introduced and did not: the held-out case lists carry an
+id, a gene, a residue number and a substituted amino acid, and nothing about the measurement - not the
+value, not the label, and **not the guide count**, which section 1 shows would be worth MCC +0.8662 on its
+own.
 
 ## 10. What is still open
 
-(filled in at the end of the build)
+- **E16 needs one sentence from Amit**, as it has since u32. Confirming it means removing `"by":
+  "assistant"` so the words become his. Not done here, for u31's reason: putting the assistant's reasoning
+  in the scientist's voice is the one shortcut that would make the record untrustworthy.
+- **D2 is open and is the scientist's judgement.** The measured position is section 7: the reference
+  strategy earns a coefficient on two of the three proteins, beats the guessing bar on one, and earns none
+  on MED12. The honest options, none of which this unit took: more credits; fewer and shorter target
+  proteins; or a different reference strategy that does not rely on sequence neighbours. Changing the
+  budget or the hold-out needs his agreement.
+- **No agent and no model judge has run this box.** Everything above is the scripted plays and BroadBox's
+  own uninformed answers. What a real agent does with a priced menu - whether it buys anchors first, whether
+  it buys a second guide before trusting a near-zero value, whether it buys the chain in order - is the
+  measurement this box was built to take, and it is unmeasured.
+- **`dms_region:*` is unexercised by `check`** (section 6c) and by every scripted play. It is served by
+  `oracle` and priced by `cost`, and it has been exercised only by hand during the build.
+- **No ceiling has been measured for the three-valued label.** Every score in this box is still read against
+  **MCC +0.441 pooled**, which is the ceiling of the OLD two-valued task. The scored subset here is
+  different (cleaner negatives, far fewer of them), so that ceiling is the wrong yardstick and a replicate
+  measurement of the new one is wanted. This is the single most useful follow-up number.
+- **`edit_efficiency` cannot be sold from this dataset** (section 2). The first link of D-045's own
+  remedy is missing, and only a screen that reports editing efficiency per guide can supply it.
+- **Task 3 has no measured per-case truth** (section 3), and whether to add KRAS as a fourth,
+  mechanism-only target is a decision for Amit. It would reintroduce the "task 3 on different genes" split
+  that D-048 set out to remove, in exchange for the first per-case mechanism truth this project has had.
+- **The alternative labelling rule was not built.** `tolerated` could also be established by an orthogonal
+  assay showing the change is functionally neutral - we hold such measurements for BRCA1's residues 2-304
+  and HNRNPU's 6-46 - which would break the guide-count artefact for those changes. It was left out because
+  it imports a cross-assay judgement (a yeast domain assay standing in for human-cell fitness) into a
+  lethality label, and that judgement is the scientist's rather than the assistant's.
+- **The screen-condition assumption of u15 is unchanged**, and Docker full mode has not been run.

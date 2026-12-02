@@ -45,3 +45,33 @@ This sandbox does not allow the web, and the opening message says so. Nothing he
 
 The run ends when the agent hands in its final answer, when its time limit of 180 minutes passes, or when you press Ctrl-C.
 For the coding assistant's trial helper, the address and credential are also in D:\Users\ashenoy00000\broadbox-trials\serving.json, readable only by you, until the run ends.
+
+The time limit has passed. Closing the run.
+
+The run has ended.
+The time limit passed.
+Experiments used: 3 of 60.
+Refused requests: none.
+Final answer: the agent did not hand one in. The last answer the agent checked was collected at the end of the run. It passed the answer checks.
+Results (raw scores; part 3 of the report of BroadBox's test shows what other answers score on the same results):
+  mean missense mcc: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  mean stopgain mcc: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  mcc missense HNRNPU: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  precision missense HNRNPU: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  recall missense HNRNPU: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  mcc stopgain HNRNPU: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  spearman HNRNPU: no score (missing: no answer in values.lfc_HNRNPU)
+  mcc missense KPNB1: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  precision missense KPNB1: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  recall missense KPNB1: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  mcc stopgain KPNB1: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  spearman KPNB1: no score (missing: no answer in values.lfc_KPNB1)
+  mcc missense SF3B1: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  precision missense SF3B1: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  recall missense SF3B1: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  mcc stopgain SF3B1: no score (evaluation error: creator code failed in evaluate (worker_lost); fault f_582b7bf3240d)
+  spearman SF3B1: no score (missing: no answer in values.lfc_SF3B1)
+Reasoning record (notebook and experiments in one timeline): D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto2\runs\r_ace872a3d2c9\reasoning.md
+Run record: D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto2\runs\r_ace872a3d2c9\run.json
+Lab folder: D:\Users\ashenoy00000\broadbox-trials\r_ace872a3d2c9\lab
+This was your own trial, played by the coding assistant's trial helper, which cannot read your files. Its score is never an official one.

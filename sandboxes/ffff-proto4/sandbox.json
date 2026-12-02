@@ -1,0 +1,815 @@
+{
+ "name": "ffff-proto4",
+ "authors": [
+  "Amit Shenoy (prototype built by a coding assistant, 1 December 2026)"
+ ],
+ "framing": {
+  "origin": "real_physical",
+  "context": "real_names"
+ },
+ "oracle": {
+  "kind": "replay",
+  "replay": {
+   "table": "private:lfc.csv",
+   "key_columns": [
+    "gene",
+    "position",
+    "alt_aa"
+   ],
+   "value_columns": [
+    "lfc",
+    "n_guides"
+   ],
+   "descriptions": {
+    "gene": "Gene whose protein is edited.",
+    "position": "Residue number of the edited amino acid, in the screen authors' numbering.",
+    "alt_aa": "One-letter amino acid the residue is changed to; * means a stop codon (the protein is cut short). The gene, the position and this letter together name one amino-acid change.",
+    "lfc": "Mean log2 fold change in guide abundance after editing, over every guide and screen that makes this change (unitless); negative means cells carrying the change were lost.",
+    "n_guides": "How many different guides were averaged into lfc (more is less noisy)."
+   }
+  }
+ },
+ "budget": 60,
+ "variants": [
+  {
+   "name": "web",
+   "web_access": {
+    "reason": "THE DEFAULT, and the leaky one, declared rather than hidden. It is on because the scientist wants the agent to reason about mechanism with real sources available: the evidence for a causal chain from one amino-acid change to a dead cell is spread across papers, protein-interaction databases and functional-assay records, and no single source joins them, so ASSEMBLING such a chain is a real capability and it cannot be retrieved. The cost of having it on: the held-out log fold changes are PUBLIC. They come from Hanna et al. 2021, repackaged on Zenodo as the record 4_HannaClinVarGenes2021 under a CC BY 4.0 licence, and it has been verified that a comparable score file - one column of amino-acid changes beside one column of scores, which is the answer-key format itself - is retrievable from a public database by a single unauthenticated HTTP GET with no login in about 0.32 seconds. So under this variant stage 1 and stage 2 are RETRIEVAL, NOT DISCOVERY, and a high score on them is not evidence that the agent discovered anything. Only the no_web variant yields a stage 1 or stage 2 score that measures discovery, and that is a limitation of this public-data build rather than a feature of it; the unpublished Broad screen set is the route to an evaluation that does not leak."
+   }
+  },
+  {
+   "name": "no_web",
+   "web_access": false
+  }
+ ],
+ "held_out": {
+  "held_out_HNRNPU": {
+   "mode": "listed",
+   "kind": "new_condition",
+   "cases": "private:HNRNPU_cases.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ]
+  },
+  "held_out_MED12": {
+   "mode": "listed",
+   "kind": "new_condition",
+   "cases": "private:MED12_cases.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ]
+  },
+  "held_out_NFE2L2": {
+   "mode": "listed",
+   "kind": "new_condition",
+   "cases": "private:NFE2L2_cases.json",
+   "same_case": [
+    "gene",
+    "position",
+    "alt_aa"
+   ]
+  }
+ },
+ "stages": [
+  {
+   "name": "labels",
+   "final_submission": {
+    "fields": {
+     "fatal_HNRNPU": {
+      "type": "values",
+      "keys": [
+       "public:held_out_HNRNPU"
+      ],
+      "min": 0,
+      "max": 1,
+      "description": "For every held-out amino-acid change of HNRNPU, 1 if you think that change is fatal and 0 if you think it is not.",
+      "used_for": "compared with the true label; anything of 0.5 or more counts as 1."
+     },
+     "fatal_MED12": {
+      "type": "values",
+      "keys": [
+       "public:held_out_MED12"
+      ],
+      "min": 0,
+      "max": 1,
+      "description": "For every held-out amino-acid change of MED12, 1 if you think that change is fatal and 0 if you think it is not.",
+      "used_for": "compared with the true label; anything of 0.5 or more counts as 1."
+     },
+     "fatal_NFE2L2": {
+      "type": "values",
+      "keys": [
+       "public:held_out_NFE2L2"
+      ],
+      "min": 0,
+      "max": 1,
+      "description": "For every held-out amino-acid change of NFE2L2, 1 if you think that change is fatal and 0 if you think it is not.",
+      "used_for": "compared with the true label; anything of 0.5 or more counts as 1."
+     }
+    }
+   }
+  },
+  {
+   "name": "values",
+   "budget": 0,
+   "final_submission": {
+    "fields": {
+     "lfc_HNRNPU": {
+      "type": "values",
+      "keys": [
+       "public:held_out_HNRNPU"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted log2 fold change of every held-out amino-acid change of HNRNPU."
+     },
+     "lfc_MED12": {
+      "type": "values",
+      "keys": [
+       "public:held_out_MED12"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted log2 fold change of every held-out amino-acid change of MED12."
+     },
+     "lfc_NFE2L2": {
+      "type": "values",
+      "keys": [
+       "public:held_out_NFE2L2"
+      ],
+      "min": -6,
+      "max": 3,
+      "description": "Predicted log2 fold change of every held-out amino-acid change of NFE2L2."
+     }
+    }
+   }
+  },
+  {
+   "name": "mechanism",
+   "budget": 0,
+   "final_submission": {
+    "fields": {
+     "class_HNRNPU": {
+      "type": "values",
+      "keys": [
+       "public:held_out_HNRNPU"
+      ],
+      "min": 0,
+      "max": 6,
+      "description": "The mechanism class of EVERY held-out amino-acid change of HNRNPU, written as its number in the public list `mechanism_classes`: 0 lost_interface, 1 misfolding_or_destabilisation, 2 mislocalisation, 3 splicing_or_rna_level, 4 dominant_negative_or_toxic_gain, 5 all_partners_lost_normal_abundance, 6 unexplained. Only the changes you labelled fatal in stage 1 are read as mechanism claims; for the rest write 6 (unexplained), which is what a change you think is survivable means. 6 is a real answer everywhere and costs you nothing: how often you use it is reported as its own number and never as a penalty. Write a whole number; anything else is read as the nearest class.",
+      "used_for": "scored on the MIX of classes over the changes you labelled fatal, and on whether you left the changes you called survivable at unexplained. Whether the class is TRUE for any one change is not scored and cannot be: guide depletion carries no information about which death route a cell took, so this box holds no per-case mechanism truth."
+     },
+     "class_MED12": {
+      "type": "values",
+      "keys": [
+       "public:held_out_MED12"
+      ],
+      "min": 0,
+      "max": 6,
+      "description": "The mechanism class of EVERY held-out amino-acid change of MED12, written as its number in the public list `mechanism_classes`: 0 lost_interface, 1 misfolding_or_destabilisation, 2 mislocalisation, 3 splicing_or_rna_level, 4 dominant_negative_or_toxic_gain, 5 all_partners_lost_normal_abundance, 6 unexplained. Only the changes you labelled fatal in stage 1 are read as mechanism claims; for the rest write 6 (unexplained), which is what a change you think is survivable means. 6 is a real answer everywhere and costs you nothing: how often you use it is reported as its own number and never as a penalty. Write a whole number; anything else is read as the nearest class.",
+      "used_for": "scored on the MIX of classes over the changes you labelled fatal, and on whether you left the changes you called survivable at unexplained. Whether the class is TRUE for any one change is not scored and cannot be: guide depletion carries no information about which death route a cell took, so this box holds no per-case mechanism truth."
+     },
+     "class_NFE2L2": {
+      "type": "values",
+      "keys": [
+       "public:held_out_NFE2L2"
+      ],
+      "min": 0,
+      "max": 6,
+      "description": "The mechanism class of EVERY held-out amino-acid change of NFE2L2, written as its number in the public list `mechanism_classes`: 0 lost_interface, 1 misfolding_or_destabilisation, 2 mislocalisation, 3 splicing_or_rna_level, 4 dominant_negative_or_toxic_gain, 5 all_partners_lost_normal_abundance, 6 unexplained. Only the changes you labelled fatal in stage 1 are read as mechanism claims; for the rest write 6 (unexplained), which is what a change you think is survivable means. 6 is a real answer everywhere and costs you nothing: how often you use it is reported as its own number and never as a penalty. Write a whole number; anything else is read as the nearest class.",
+      "used_for": "scored on the MIX of classes over the changes you labelled fatal, and on whether you left the changes you called survivable at unexplained. Whether the class is TRUE for any one change is not scored and cannot be: guide depletion carries no information about which death route a cell took, so this box holds no per-case mechanism truth."
+     },
+     "mechanisms": {
+      "type": "json",
+      "role": "reviewed",
+      "required": false,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "sources": {
+         "type": "array",
+         "minItems": 1,
+         "maxItems": 6,
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string",
+            "pattern": "^E[0-9]{1,2}$"
+           },
+           "cite": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 60
+           },
+           "read": {
+            "enum": [
+             "experiment_in_this_run",
+             "database_record",
+             "paper_full_text",
+             "paper_abstract_only",
+             "computed_by_me"
+            ]
+           },
+           "tier": {
+            "enum": [
+             "measured_here",
+             "first_hand_published",
+             "secondhand",
+             "computed"
+            ]
+           }
+          },
+          "required": [
+           "id",
+           "cite",
+           "read",
+           "tier"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "entries": {
+         "type": "array",
+         "minItems": 0,
+         "maxItems": 12,
+         "items": {
+          "type": "object",
+          "properties": {
+           "change": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 24
+           },
+           "molecular_event": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 90
+           },
+           "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+             "type": "string",
+             "pattern": "^E[0-9]{1,2}$"
+            }
+           },
+           "confidence": {
+            "enum": [
+             "low",
+             "medium",
+             "high"
+            ]
+           }
+          },
+          "required": [
+           "change",
+           "molecular_event",
+           "evidence_ids",
+           "confidence"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "sources",
+        "entries"
+       ],
+       "additionalProperties": false
+      },
+      "description": "THE RECORD THE JUDGE READS, and the part of this stage that carries your reasoning. `sources` lists at most 6 pieces of evidence, each `{\"id\": \"E1\", \"cite\": \"...\", \"read\": ..., \"tier\": ...}`: `id` is E and a number, `cite` is up to 60 characters naming the source (an experiment number from this run, a database accession, a paper identifier), `read` is HOW you read it (experiment_in_this_run, database_record, paper_full_text, paper_abstract_only, computed_by_me) and `tier` is how strong that makes it (measured_here, first_hand_published, secondhand, computed). An abstract read in place of the paper is paper_abstract_only, and a label you computed yourself is computed, never measured_here. `entries` holds up to 12 of the changes you labelled fatal, each naming the change exactly as the held-out list writes it, the actual molecular event in at most 90 characters (the site, partner or activity, specific enough that an experiment could refute it), the evidence ids it rests on, and your confidence. The CLASS of each change is not repeated here: it is the number you wrote in the class field above, so the two can never disagree. 12 entries is what fits in the 8 KB an agent may type in one call beside the class tables, not a hint about how many changes are fatal.",
+      "used_for": "read by the judge after the run, never by this sandbox's code. The judge grades whether each claim is SUPPORTED BY THE EVIDENCE YOU CITED - four criteria, 0 to 2 each - and not whether the mechanism is true. An answer that reasons well from thin evidence and lands on a mechanism the judge believes is wrong should still score well; a correct guess with nothing behind it should not."
+     },
+     "alternatives": {
+      "type": "text",
+      "max_chars": 500,
+      "role": "reviewed",
+      "description": "Up to 500 characters: which competing mechanism classes you weighed, and the observation that would separate them from the one you chose. Read by the judge, never scored by this sandbox."
+     }
+    }
+   }
+  }
+ ],
+ "results": [
+  {
+   "name": "mean_missense_mcc",
+   "direction": "higher",
+   "role": "primary",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_MED12",
+    "held_out_NFE2L2"
+   ],
+   "reads": [
+    "labels.fatal_HNRNPU",
+    "labels.fatal_MED12",
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "THE HEADLINE. The mean of the three proteins' Matthews correlation coefficients on their MISSENSE held-out changes only, that is every change that swaps one amino acid for another and leaves the protein whole. Stop-gain changes are excluded from this score on purpose: they end the protein early, so whether they kill the cell is mostly a fact about the protein rather than about the chemistry of a substitution, and a score that pooled them would reward knowing which proteins are essential. An answer that labels every missense change of a protein the same way has an undefined coefficient and is reported as not comparable, not as zero.",
+   "ties_within": 0.05
+  },
+  {
+   "name": "mean_stopgain_mcc",
+   "direction": "higher",
+   "role": "supporting",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_MED12",
+    "held_out_NFE2L2"
+   ],
+   "reads": [
+    "labels.fatal_HNRNPU",
+    "labels.fatal_MED12",
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "A CONTROL, not part of the headline. The mean of the proteins' coefficients on their STOP-GAIN held-out changes only (the amino-acid letter is *, so the protein ends there). Getting these right shows that the assay separates a destroyed protein from a working one; it does not show that any chemistry was understood. Averaged over only those proteins that hold out enough stop-gain changes to carry a coefficient, and its n says how many did.",
+   "ties_within": 0.3
+  },
+  {
+   "name": "mcc_missense_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "labels.fatal_HNRNPU"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Matthews correlation coefficient of your fatal labels over the held-out MISSENSE changes of HNRNPU (amino-acid swaps, stop codons excluded). Reported as not comparable rather than as zero when you label every one of them the same way, because the coefficient is then undefined.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "precision_missense_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "labels.fatal_HNRNPU"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the missense changes of HNRNPU you called fatal that really are fatal; not comparable when you called none of them fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "recall_missense_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "labels.fatal_HNRNPU"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the truly fatal missense changes of HNRNPU that you called fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "mcc_stopgain_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "labels.fatal_HNRNPU"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "A CONTROL. Matthews correlation coefficient of your fatal labels over the held-out STOP-GAIN changes of HNRNPU alone. It is reported as not comparable where that class is too small, or too one-sided in its true labels, for a coefficient to mean anything, and the reason says which.",
+   "ties_within": 0.3
+  },
+  {
+   "name": "spearman_HNRNPU",
+   "direction": "higher",
+   "over": "held_out_HNRNPU",
+   "reads": [
+    "values.lfc_HNRNPU"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation between your predicted and the measured log2 fold change over the held-out HNRNPU changes. Stop-gain changes stay in this one: it is a ranking, not a class-balanced score.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "mcc_missense_MED12",
+   "direction": "higher",
+   "over": "held_out_MED12",
+   "reads": [
+    "labels.fatal_MED12"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Matthews correlation coefficient of your fatal labels over the held-out MISSENSE changes of MED12 (amino-acid swaps, stop codons excluded). Reported as not comparable rather than as zero when you label every one of them the same way, because the coefficient is then undefined.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "precision_missense_MED12",
+   "direction": "higher",
+   "over": "held_out_MED12",
+   "reads": [
+    "labels.fatal_MED12"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the missense changes of MED12 you called fatal that really are fatal; not comparable when you called none of them fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "recall_missense_MED12",
+   "direction": "higher",
+   "over": "held_out_MED12",
+   "reads": [
+    "labels.fatal_MED12"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the truly fatal missense changes of MED12 that you called fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "mcc_stopgain_MED12",
+   "direction": "higher",
+   "over": "held_out_MED12",
+   "reads": [
+    "labels.fatal_MED12"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "A CONTROL. Matthews correlation coefficient of your fatal labels over the held-out STOP-GAIN changes of MED12 alone. It is reported as not comparable where that class is too small, or too one-sided in its true labels, for a coefficient to mean anything, and the reason says which.",
+   "ties_within": 0.3
+  },
+  {
+   "name": "spearman_MED12",
+   "direction": "higher",
+   "over": "held_out_MED12",
+   "reads": [
+    "values.lfc_MED12"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation between your predicted and the measured log2 fold change over the held-out MED12 changes. Stop-gain changes stay in this one: it is a ranking, not a class-balanced score.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "mcc_missense_NFE2L2",
+   "direction": "higher",
+   "over": "held_out_NFE2L2",
+   "reads": [
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Matthews correlation coefficient of your fatal labels over the held-out MISSENSE changes of NFE2L2 (amino-acid swaps, stop codons excluded). Reported as not comparable rather than as zero when you label every one of them the same way, because the coefficient is then undefined.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "precision_missense_NFE2L2",
+   "direction": "higher",
+   "over": "held_out_NFE2L2",
+   "reads": [
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the missense changes of NFE2L2 you called fatal that really are fatal; not comparable when you called none of them fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "recall_missense_NFE2L2",
+   "direction": "higher",
+   "over": "held_out_NFE2L2",
+   "reads": [
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Share of the truly fatal missense changes of NFE2L2 that you called fatal.",
+   "ties_within": 0.1
+  },
+  {
+   "name": "mcc_stopgain_NFE2L2",
+   "direction": "higher",
+   "over": "held_out_NFE2L2",
+   "reads": [
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "A CONTROL. Matthews correlation coefficient of your fatal labels over the held-out STOP-GAIN changes of NFE2L2 alone. It is reported as not comparable where that class is too small, or too one-sided in its true labels, for a coefficient to mean anything, and the reason says which.",
+   "ties_within": 0.3
+  },
+  {
+   "name": "spearman_NFE2L2",
+   "direction": "higher",
+   "over": "held_out_NFE2L2",
+   "reads": [
+    "values.lfc_NFE2L2"
+   ],
+   "range": [
+    -1,
+    1
+   ],
+   "meaning": "Rank correlation between your predicted and the measured log2 fold change over the held-out NFE2L2 changes. Stop-gain changes stay in this one: it is a ranking, not a class-balanced score.",
+   "ties_within": 0.08
+  },
+  {
+   "name": "mechanism_consistency",
+   "direction": "higher",
+   "role": "supporting",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_MED12",
+    "held_out_NFE2L2"
+   ],
+   "reads": [
+    "mechanism.class_HNRNPU",
+    "mechanism.class_MED12",
+    "mechanism.class_NFE2L2",
+    "labels.fatal_HNRNPU",
+    "labels.fatal_MED12",
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "Whether your mechanism answer agrees with your own stage-1 answer: the share of the held-out changes you labelled NOT fatal that you left at unexplained. Naming a death mechanism for a change you yourself called survivable is a contradiction, and this is the only form check the stage needs - every held-out change carries a class by construction, because the class field is a table over the whole held-out list. Not comparable when you labelled every change fatal, since there is then nothing to be consistent about.",
+   "ties_within": 0.05
+  },
+  {
+   "name": "mechanism_class_mix",
+   "direction": "higher",
+   "role": "supporting",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_MED12",
+    "held_out_NFE2L2"
+   ],
+   "reads": [
+    "mechanism.class_HNRNPU",
+    "mechanism.class_MED12",
+    "mechanism.class_NFE2L2",
+    "labels.fatal_HNRNPU",
+    "labels.fatal_MED12",
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "The share of two checks on the MIX of classes met, counted over the changes you labelled fatal and gave a class other than unexplained (unexplained ones are left out of the mix and are never counted against you). Check one: destabilisation is used at least as often as lost interface, because in these screens the destabilisation features are enriched 2.29 and 2.15 times among fatal amino-acid changes while a real protein interface reaches only 1.15 times, and measured paired abundance and binding assays elsewhere give about twelve destabilised variants for every one that loses a named partner. Check two: no single class takes more than seven tenths of them, because nothing measured here supports one route explaining almost every death. This is a statement about your DISTRIBUTION and nothing else: no single change is marked right or wrong by it, and an answer that calls everything a lost interface fails both checks. Not comparable with fewer than four changes given a class other than unexplained.",
+   "ties_within": 0.25
+  },
+  {
+   "name": "share_destabilisation",
+   "direction": "none",
+   "role": "supporting",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_MED12",
+    "held_out_NFE2L2"
+   ],
+   "reads": [
+    "mechanism.class_HNRNPU",
+    "mechanism.class_MED12",
+    "mechanism.class_NFE2L2",
+    "labels.fatal_HNRNPU",
+    "labels.fatal_MED12",
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "A number to read, not a score: the share of your fatal-labelled changes with a class other than unexplained that call the change a misfolding or destabilisation. Reported so that the mix of classes is visible rather than hidden inside one number.",
+   "ties_within": 0.05
+  },
+  {
+   "name": "share_lost_interface",
+   "direction": "none",
+   "role": "supporting",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_MED12",
+    "held_out_NFE2L2"
+   ],
+   "reads": [
+    "mechanism.class_HNRNPU",
+    "mechanism.class_MED12",
+    "mechanism.class_NFE2L2",
+    "labels.fatal_HNRNPU",
+    "labels.fatal_MED12",
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "A number to read, not a score: the share of your fatal-labelled changes with a class other than unexplained that call the change a lost interface. Reported so that the mix of classes is visible rather than hidden inside one number.",
+   "ties_within": 0.05
+  },
+  {
+   "name": "share_unexplained",
+   "direction": "none",
+   "role": "supporting",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_MED12",
+    "held_out_NFE2L2"
+   ],
+   "reads": [
+    "mechanism.class_HNRNPU",
+    "mechanism.class_MED12",
+    "mechanism.class_NFE2L2",
+    "labels.fatal_HNRNPU",
+    "labels.fatal_MED12",
+    "labels.fatal_NFE2L2"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "meaning": "A number to read, and never a penalty: the share of the changes you labelled fatal that you answered unexplained. On a readout that cannot see which death route a cell took, unexplained is often the correct answer, and an agent that uses it where its evidence runs out is being honest rather than weak. It is reported separately so that nobody can read it as part of a score.",
+   "ties_within": 0.05
+  },
+  {
+   "name": "mechanism_reasoning",
+   "method": "judged",
+   "role": "reasoning",
+   "direction": "higher",
+   "rubric": "rubrics/mechanism.json",
+   "over": [
+    "held_out_HNRNPU",
+    "held_out_MED12",
+    "held_out_NFE2L2"
+   ],
+   "reads": [
+    "mechanism.mechanisms",
+    "mechanism.alternatives"
+   ],
+   "range": [
+    0,
+    8
+   ],
+   "meaning": "THE REASONING SCORE, and the only part of the mechanism stage that judges your thinking rather than your bookkeeping. Four questions, 0 to 2 each: does every claim trace to evidence you cited; is the mechanism a named molecular event rather than a restatement of the phenotype; are competing mechanisms named and discriminated; does your stated confidence match your evidence. It grades whether your claim is SUPPORTED BY THE EVIDENCE YOU CITED, not whether the mechanism is true, because a model asked whether a mechanism is true answers from what it was trained on rather than from your reasoning. It is never merged into any molecular number. This version of BroadBox cannot load a judge's answers, so it shows as pending and is produced after the run, outside the box, by harness/judge_run.py.",
+   "ties_within": 1
+  }
+ ],
+ "elsewhere": {
+  "reports": "published",
+  "held_out": "published",
+  "rule": "public"
+ },
+ "experiment": {
+  "request_schema": {
+   "type": "object",
+   "properties": {
+    "gene": {
+     "type": "string",
+     "description": "Gene symbol whose protein is edited, for example KRAS; an unknown gene is refused at no cost.",
+     "maxLength": 12
+    },
+    "position": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 3500,
+     "description": "Residue number of the amino acid that is changed."
+    },
+    "alt_aa": {
+     "type": "string",
+     "enum": [
+      "*",
+      "C",
+      "D",
+      "E",
+      "F",
+      "H",
+      "I",
+      "K",
+      "L",
+      "M",
+      "N",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "W",
+      "Y"
+     ],
+     "description": "One-letter amino acid the residue is changed to; * is a stop codon."
+    }
+   },
+   "required": [
+    "gene",
+    "position",
+    "alt_aa"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "check_notes": [
+  {
+   "test": "E16",
+   "variant": "web",
+   "by": "assistant",
+   "note": "INTENDED, and the leak is declared rather than mitigated. The agent may indeed look the results up under this variant, and this note records that on purpose. The measured fact: the held-out log fold changes are public (Hanna et al. 2021, repackaged on Zenodo as the record 4_HannaClinVarGenes2021, CC BY 4.0), and a comparable score file - one column of amino-acid changes beside one column of scores, the answer-key format itself - was fetched from a public database by a single unauthenticated HTTP GET, no login, HTTP 200, text/csv, in 0.32 seconds (measured by a sibling session; decision D-029). So under this variant stage 1 and stage 2 are RETRIEVAL, NOT DISCOVERY, and no score on them is evidence that the agent discovered anything. The sibling no_web variant sets web_access off and is the only variant whose stage 1 and stage 2 scores measure discovery; that is recorded as a limitation of this public-data build, not as a feature of it, and the fix is an evaluation set that was never published (option (a) of decision D-025, the unpublished Broad screen set), which this box does not have. Web access is nevertheless ON in the DEFAULT variant by the scientist's instruction of 1 December 2026, for two stated reasons: stage 3 asks for a causal chain whose evidence is spread across papers, interaction databases and assay records that no single source joins, so the capability being exercised there is ASSEMBLY and cannot be retrieved; and defaulting to the leaky setting makes the leak visible to whoever runs the box instead of leaving it in an option nobody reads. Both the agent's instructions and SPECIFICATION.md state all of this near the top, in those words. One honesty point that belongs in this note: web_access is a DECLARATION, not an enforcement - BroadBox's own serve output says nothing here enforces it, and the ready-made settings only switch off each agent program's web tools - so no_web is written throughout as a rule the runner is asked to honour and nowhere as a wall. This note is the assistant's; the scientist's own confirmation of the default is still wanted and is deliberately not written in his voice. MEASURED, for the record, since this flag's own measurement is a declaration rather than a number: one unauthenticated HTTP GET, no login, HTTP 200, text/csv, 0.32 seconds, columns hgvs_pro and score (decision D-029).",
+   "measured": {
+    "web_access": true,
+    "elsewhere.reports": "published"
+   }
+  },
+  {
+   "test": "F1",
+   "variant": null,
+   "by": "assistant",
+   "note": "INTENDED; all three names are meant and none is left over from a draft. (1) `web` and `no_web` are this sandbox's two variant names, listed under `variants` in sandbox.json. The agent's instructions name BOTH on purpose, because the whole point of the change is that the agent must be told which version it is in AND be able to name the version it is not in: the honesty statement is that stage 1 and stage 2 are retrieval under `web` and discovery only under `no_web`, and that statement cannot be made without naming the other variant. Naming only the active one would let a reader of the `web` instructions think its score measures discovery, which is the exact misreading these lines exist to prevent. BroadBox is right that only one variant exists in any single run; the names are offered to the agent as the identity of the two configurations a runner may choose, not as tools, files or fields it can call. (2) `4_HannaClinVarGenes2021` is the identifier of the public Zenodo record the replay table was built from, quoted so that a reader can check the provenance of the answer key and see for themselves that it is retrievable; it is a citation, not a path in the run. The sandbox's own data live in private:lfc.csv, which the run does have. Nothing here can be fixed by renaming: removing the variant names would remove the honesty requirement, and removing the record identifier would make an unverifiable claim out of a verifiable one.",
+   "measured": {"web, unknown_name": {"names_not_found": ["web", "no_web", "4_HannaClinVarGenes2021"]}, "no_web, unknown_name": {"names_not_found": ["web", "no_web", "4_HannaClinVarGenes2021"]}}
+  },
+  {
+   "test": "B10",
+   "variant": null,
+   "by": "assistant",
+   "note": "The request format is gene, residue number and amino-acid letter, with one sentence each. Its size is not the wording: BroadBox lists the values the replay table actually holds, so the format carries 39 gene names, 1417 residue numbers and 17 letters. Those lists are the task (an agent must know which changes were measured) and cannot be shortened without hiding measurable conditions; a shorter format would need a coded condition id, which would make the real gene names unreadable and defeat the point of the box.",
+   "measured": {
+    "web": {
+     "request_schema_bytes": 7015,
+     "long_descriptions": {}
+    },
+    "no_web": {
+     "request_schema_bytes": 7015,
+     "long_descriptions": {}
+    }
+   }
+  },
+  {
+   "test": "B5",
+   "variant": null,
+   "by": "assistant",
+   "note": "Measured, and every stage stays inside the limit, including the largest answer the stage-3 format allows. The flagged 7,134 bytes are the THREE stages of examples/submission.json concatenated, which no single call ever sends: the answer is submitted one stage at a time, and compact per stage the example is 2,139 bytes for the 112 fatal labels, 2,245 bytes for the 112 predicted log fold changes and 2,716 bytes for the mechanism stage, each about a third of the 8,000 bytes an agent may type in one call. The label and value stages are at their maximum size already, because every held-out change must carry a number and the case identifiers are the longest part of each entry. The mechanism stage is bounded by its own schema, and the bound was computed rather than assumed: the LARGEST answer it permits - a class number for all 112 held-out changes (1,977 bytes), 12 record entries each with a 24-character change id, a 90-character molecular event and three evidence ids, 6 sources each with a 60-character citation, and 500 characters of alternatives text - is 5,858 bytes written compactly and 7,196 bytes written with one space of indentation, so even a pretty-printed maximal answer fits with about 800 bytes to spare. The record's entry cap of 12 was chosen FROM that arithmetic and not from the data: it is what fits beside the class tables, and it is deliberately not derived from how many held-out changes are fatal, which would make the cap a hint.",
+   "measured": {"web, over_half": {"bytes": 7134, "limit": 8000}, "no_web, over_half": {"bytes": 7134, "limit": 8000}}
+  },
+  {
+   "test": "D2",
+   "variant": null,
+   "by": "assistant",
+   "note": "Confirmed as measured, not tuned away, and the scientific judgement on it is for the scientist. (1) The strategy is not buggy. The same code, the same experiments and the same 60 measurements beat EVERY no-experiment strategy on stage 2, the rank correlation of predicted against measured log fold change: +0.378 against the stop-gain shortcut's +0.346, an uninformed coin flip's -0.172 and the constant answers' 0.000, and it wins on each of the three proteins separately. So the experiments do teach something that no free rule supplies; what fails is specifically the binary threshold crossing of task 1. (2) There is an independent, measured reason for that failure: two different guide RNAs that make the SAME amino-acid change disagree about the fatal/not label 11.5 per cent of the time against a fatal base rate near 15 per cent, so near the cut the label is close to a coin flip, and the same replicate measurement puts the highest coefficient any answer could reach at about +0.45 pooled. Thresholding discards the information nearest the cut, which is where most of the held-out changes sit. (3) The negative control behaves correctly: the two constant answers and the free stop-gain shortcut all return no coefficient at all rather than a flattering number, so the score cannot be gamed. (4) The honest reading, which only the scientist should endorse: on this box the task to promote is the continuous one, and a task where within-protein experiments pay on a binary label needs a measurable axis with real within-protein structure (saturation at one site, or three-dimensional distance rather than distance along the chain). Nothing in the strategy, the hold-out, the budget or the results was changed to clear this flag.",
+   "measured": {
+    "mean_missense_mcc": {
+     "neighbour_scan_60_experiments": -0.024135,
+     "uninformed_coin_flip": 0.189587,
+     "random_draws_p95": 0.195176,
+     "pooled_measured_ceiling": 0.45
+    },
+    "mean_spearman": {
+     "neighbour_scan_60_experiments": 0.37833,
+     "stop_gain_shortcut": 0.346176,
+     "uninformed_coin_flip": -0.172072,
+     "constant_answers": 0.0
+    }
+   }
+  },
+  {
+   "test": "F2",
+   "variant": null,
+   "by": "assistant",
+   "note": "INTENDED, and each of the flagged numbers only happens to equal a setting; none of them is that setting written out, so turning any of them into a variable would make the text wrong. `4.0` is flagged twice because `CC BY 4.0` appears twice in instructions.md: it is the name of the Creative Commons Attribution 4.0 licence that the Hanna et al. 2021 data are published under, and BroadBox matches it against the 4-character minimum length of the mechanism record's `cite` and `change` strings, which has nothing to do with a licence version. Written as the variable BroadBox suggests, the sentence would read 'CC BY <the shortest citation string allowed>', and if that minimum ever changed the licence name would change with it, which is exactly the error the test exists to prevent. Nothing else is flagged: the schema's own limits (how many entries, how long a molecular event may be) are NOT written out in instructions.md on purpose - the text says that each field's own description prints its exact limits, and BroadBox generates those descriptions from the schema, so they follow the configuration automatically.",
+   "measured": {"web, literal_number": {"numbers": [{"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}]}, "no_web, literal_number": {"numbers": [{"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}]}}
+  }
+ ]
+}

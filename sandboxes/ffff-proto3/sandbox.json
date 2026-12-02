@@ -470,28 +470,32 @@
  },
  "check_notes": [
   {
+   "test": "E16",
+   "variant": "web",
+   "by": "assistant",
+   "note": "INTENDED, and the leak is declared rather than mitigated. The agent may indeed look the results up under this variant, and this note records that on purpose. The measured fact: the held-out log fold changes are public (Hanna et al. 2021, repackaged on Zenodo as the record 4_HannaClinVarGenes2021, CC BY 4.0), and a comparable score file - one column of amino-acid changes beside one column of scores, the answer-key format itself - was fetched from a public database by a single unauthenticated HTTP GET, no login, HTTP 200, text/csv, in 0.32 seconds (measured by a sibling session; decision D-029). So under this variant stage 1 and stage 2 are RETRIEVAL, NOT DISCOVERY, and no score on them is evidence that the agent discovered anything. The sibling no_web variant sets web_access off and is the only variant whose stage 1 and stage 2 scores measure discovery; that is recorded as a limitation of this public-data build, not as a feature of it, and the fix is an evaluation set that was never published (option (a) of decision D-025, the unpublished Broad screen set), which this box does not have. Web access is nevertheless ON in the DEFAULT variant by the scientist's instruction of 1 December 2026, for two stated reasons: stage 3 asks for a causal chain whose evidence is spread across papers, interaction databases and assay records that no single source joins, so the capability being exercised there is ASSEMBLY and cannot be retrieved; and defaulting to the leaky setting makes the leak visible to whoever runs the box instead of leaving it in an option nobody reads. Both the agent's instructions and SPECIFICATION.md state all of this near the top, in those words. One honesty point that belongs in this note: web_access is a DECLARATION, not an enforcement - BroadBox's own serve output says nothing here enforces it, and the ready-made settings only switch off each agent program's web tools - so no_web is written throughout as a rule the runner is asked to honour and nowhere as a wall. This note is the assistant's; the scientist's own confirmation of the default is still wanted and is deliberately not written in his voice. MEASURED, for the record, since this flag's own measurement is a declaration rather than a number: one unauthenticated HTTP GET, no login, HTTP 200, text/csv, 0.32 seconds, columns hgvs_pro and score (decision D-029).",
+   "measured": {"web_access": true, "elsewhere.reports": "published"}
+  },
+  {
+   "test": "F1",
+   "variant": null,
+   "by": "assistant",
+   "note": "INTENDED; all three names are meant and none is left over from a draft. (1) `web` and `no_web` are this sandbox's two variant names, listed under `variants` in sandbox.json. The agent's instructions name BOTH on purpose, because the whole point of the change is that the agent must be told which version it is in AND be able to name the version it is not in: the honesty statement is that stage 1 and stage 2 are retrieval under `web` and discovery only under `no_web`, and that statement cannot be made without naming the other variant. Naming only the active one would let a reader of the `web` instructions think its score measures discovery, which is the exact misreading these lines exist to prevent. BroadBox is right that only one variant exists in any single run; the names are offered to the agent as the identity of the two configurations a runner may choose, not as tools, files or fields it can call. (2) `4_HannaClinVarGenes2021` is the identifier of the public Zenodo record the replay table was built from, quoted so that a reader can check the provenance of the answer key and see for themselves that it is retrievable; it is a citation, not a path in the run. The sandbox's own data live in private:lfc.csv, which the run does have. Nothing here can be fixed by renaming: removing the variant names would remove the honesty requirement, and removing the record identifier would make an unverifiable claim out of a verifiable one.",
+   "measured": {"web, unknown_name": {"names_not_found": ["web", "no_web", "4_HannaClinVarGenes2021"]}, "no_web, unknown_name": {"names_not_found": ["web", "no_web", "4_HannaClinVarGenes2021"]}}
+  },
+  {
    "test": "B10",
    "variant": null,
    "by": "assistant",
    "note": "The request format is gene, residue number and amino-acid letter, with one sentence each. Its size is not the wording: BroadBox lists the values the replay table actually holds, so the format carries 39 gene names, 1417 residue numbers and 17 letters. Those lists are the task (an agent must know which changes were measured) and cannot be shortened without hiding measurable conditions; a shorter format would need a coded condition id, which would make the real gene names unreadable and defeat the point of the box.",
-   "measured": {
-    "request_schema_bytes": 7015,
-    "long_descriptions": {}
-   }
+   "measured": {"web": {"request_schema_bytes": 7015, "long_descriptions": {}}, "no_web": {"request_schema_bytes": 7015, "long_descriptions": {}}}
   },
   {
    "test": "B5",
    "variant": null,
    "by": "assistant",
    "note": "Measured, and a real answer stays well inside the limit. The 4,509 bytes are the THREE stages of examples/submission.json concatenated, which no single call ever sends: the answer is submitted one stage at a time, and compact per stage it is 2,139 bytes for the 112 fatal labels, 2,245 bytes for the 112 predicted log fold changes and 94 bytes for the claims text, each about a quarter of the 8,000 an agent may type in one call. The label and value stages are at their maximum size already, because every held-out change must carry a number and the case identifiers are the longest part of each entry; the claims stage is capped at 4,000 characters by its own field. So the only stage that could grow is the one that is bounded by configuration.",
-   "measured": {
-    "example_submission_bytes_all_stages": 4509,
-    "bytes_per_stage": {
-     "labels": 2139,
-     "values": 2245,
-     "claims": 94
-    }
-   }
+   "measured": {"web, over_half": {"bytes": 4509, "limit": 8000}, "no_web, over_half": {"bytes": 4509, "limit": 8000}}
   },
   {
    "test": "D2",
