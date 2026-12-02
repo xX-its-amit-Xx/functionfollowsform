@@ -122,11 +122,30 @@ def harvest(cases):
         if not best:
             print(f"  {name}: no convention answered")
             continue
+        # HONOUR THE SKILL'S OWN ABSTENTION (D-119). `number_of` returns a severity for a result
+        # whose verdict is UNDETERMINED just as readily as for one the skill committed to, and every
+        # continuous number this project reported before 2026-12-02 correlated the two together -
+        # scoring a skill's declining as though it were a prediction. `committed_number_of` is
+        # `number_of` with that check in front of it. The declined count is printed because a
+        # correlation over the changes a skill chose to answer is a different quantity from one over
+        # every change it was shown, and D-093 settled that both get stated, never one silently.
+        # Keep BOTH readings, because declining a verdict is not declining a ranking and the two
+        # skills that abstain most do it for opposite reasons - see committed_number_of's docstring.
+        # `<name>` is every number the skill produced; `<name> [committed]` is only where it stood
+        # behind the answer. Reporting one without the other misstates one skill or the other.
+        declined = 0
         for i, res in zip(ids, best[1]):
-            s = sc.number_of(res)
-            if s is not None:
-                feat[i][name] = s
-        print(f"  {name}: severity on {best[0]}/{len(ids)} via {best[2]}")
+            raw = sc.number_of(res)
+            if raw is not None:
+                feat[i][name] = raw
+            com = sc.committed_number_of(res)
+            if com is not None:
+                feat[i][name + " [committed]"] = com
+            elif raw is not None:
+                declined += 1
+        kept = sum(1 for i in ids if name in feat.get(i, {}))
+        print(f"  {name}: a number on {kept}/{len(ids)} via {best[2]}"
+              f"{f'; declined the verdict on {declined} of them' if declined else ''}")
     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     json.dump({"ids": ids, "feat": feat}, open(CACHE, "w", encoding="utf-8"))
     return feat
@@ -159,17 +178,21 @@ def main():
             if aa.split("/")[0] != c["ref_aa"] or s.get("protein_start") != c["position"]:
                 continue
             feat.setdefault(i, {})["VEP PolyPhen"] = float(s["polyphen"])
-    names = ["physics_verdict", "evo_substitution_prior", "evo_witness", "VEP PolyPhen",
+    names = ["physics_verdict", "physics_verdict [committed]",
+             "evo_substitution_prior", "evo_substitution_prior [committed]",
+             "evo_witness", "evo_witness [committed]", "VEP PolyPhen",
              "be_screen:A375", "be_screen:HA1E"]
     genes = sorted({c["gene"] for c in cases.values()})
-    hdr = f"{'signal':<26} {'n':>5} {'Spearman':>9}  {'95% interval':>18}  within-gene median"
+    total = len(cases)
+    hdr = (f"{'signal':<26} {'n':>5} {'cover':>7} {'Spearman':>9}  {'95% interval':>18}  "
+           f"within-gene median")
     print(hdr)
     print("-" * (len(hdr) + 8))
     for nm in names:
         xs = [feat[i][nm] for i in cases if nm in feat.get(i, {})]
         ys = [cases[i]["target"] for i in cases if nm in feat.get(i, {})]
-        if len(xs) < 60:
-            print(f"{nm:<26} {len(xs):>5}   too few")
+        if len(xs) < 40:
+            print(f"{nm:<26} {len(xs):>5} {100 * len(xs) / total:>6.0f}%   too few")
             continue
         r = spearman(xs, ys)
         lo, hi = boot_sp(xs, ys)
@@ -183,11 +206,17 @@ def main():
                     gs.append(v)
         gs.sort()
         med = f"{gs[len(gs) // 2]:+.3f} over {len(gs)} genes" if gs else "-"
-        print(f"{nm:<26} {len(xs):>5} {r:>+9.3f}  [{lo:+.3f}, {hi:+.3f}]  {med}")
+        print(f"{nm:<26} {len(xs):>5} {100 * len(xs) / total:>6.0f}% {r:>+9.3f}  "
+              f"[{lo:+.3f}, {hi:+.3f}]  {med}")
     print("-" * (len(hdr) + 8))
     print("The two be_screen lines are NOT predictors - they are measurements of the same quantity in")
     print("other cells, included to show the scale a correlated measurement reaches on an honest target.")
     print("A Spearman near 0 means no monotone relation with depletion at all.")
+    print()
+    print("COVER is the share of the " + str(total) + " measurable changes on which the signal COMMITTED")
+    print("to an answer. A skill that declines is not failing, and its correlation is computed only")
+    print("over what it answered - so a high correlation at low coverage is a narrower claim than the")
+    print("same number at high coverage, and the two columns have to be read together (D-093, D-119).")
     return 0
 
 

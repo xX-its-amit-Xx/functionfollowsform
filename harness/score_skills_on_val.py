@@ -215,6 +215,59 @@ def flat_numbers(obj, pre="", depth=0, out=None):
     return out
 
 
+# The forms a skill uses to say "I am not answering this one". Surveyed across all ten adapters on
+# 2026-12-02: physics_verdict writes verdict UNDETERMINED, propagate writes abstain true with an
+# abstain_reason, scorability writes verdict unknown_row, and two reason codes (abstain_plddt,
+# abstain_no_call) appear beside them. A skill that declines is doing the right thing; what is wrong
+# is scoring its declining as if it were a prediction, which is exactly what this project did to
+# physics_verdict for every continuous number it reported before D-119.
+ABSTAIN_VERDICTS = ("undetermined", "unknown_row", "no_call", "insufficient", "abstain")
+
+
+def committed(obj):
+    """Did the skill actually commit to an answer for this change?
+
+    False when it declined, by any of the forms above. This is NOT the same as `is_error`: an error is
+    the skill failing, an abstention is the skill working correctly and saying it does not know. Both
+    must be excluded from a correlation, for different reasons, and only the second should be counted
+    as coverage the skill chose to give up.
+    """
+    if not isinstance(obj, dict) or is_error(obj):
+        return False
+    if obj.get("abstain") is True or obj.get("abstained") is True:
+        return False
+    for key in ("verdict", "call", "status", "answer"):
+        v = obj.get(key)
+        if isinstance(v, str) and any(a in v.lower() for a in ABSTAIN_VERDICTS):
+            return False
+    return True
+
+
+def committed_number_of(obj):
+    """`number_of`, but None when the skill declined rather than answered.
+
+    USE IT ALONGSIDE `number_of`, NEVER INSTEAD OF IT, and this is not a style preference. Declining a
+    VERDICT is not the same as declining a RANKING, and the two skills that abstain most do it for
+    opposite reasons:
+
+      physics_verdict writes verdict UNDETERMINED when it has no structural input at all - no pLDDT,
+      no RSA. Its `score` there is computed without the thing it reasons from, and on the validation
+      genes those changes correlate at -0.03 against +0.41 for the ones it answered (D-119). Excluding
+      them is right: the number is not about the residue.
+
+      evo_substitution_prior writes verdict NO_CALL_BY_EVOLUTIONARY_PRIOR on every change, while
+      supplying a `score` with an explicit `score_direction` naming this module's own convention. It is
+      declining to call a change fatal or tolerated, not declining to order it. For a Spearman the
+      ordering is the whole of what is wanted, so excluding it discards a real measurement - and its
+      honest result, no signal, is the same either way.
+
+    So a caller that reports only the committed number will understate the second skill and a caller
+    that reports only the raw number will overstate the first. Report both with their coverage, which
+    is what D-093 settled for the binary case and D-119 extended to the continuous one.
+    """
+    return number_of(obj) if committed(obj) else None
+
+
 def number_of(obj):
     """The skill's own severity for this change, higher meaning more damaging, or None.
 
