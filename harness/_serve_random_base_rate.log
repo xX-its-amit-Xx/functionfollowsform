@@ -1,0 +1,89 @@
+BroadBox is serving run r_5a0ade484ba0 of the sandbox ffff-proto5 (task default, variant web). This sandbox has several variants: serving `web`; the others are `no_web`; choose with --variant.
+
+To start the trial (the one step the scientist does by hand):
+  1. Open a new terminal window.
+  2. Paste: cd 'D:\Users\ashenoy00000\broadbox-trials\r_5a0ade484ba0'
+  3. Start your agent program there with its settings below: for Claude Code or Codex CLI, paste its lines one at a time; for OpenCode, first save its settings in that folder as opencode.jsonc.
+  4. When the program is ready, give it the whole text of D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto5\runs\r_5a0ade484ba0\opening-message.txt as its first message.
+  5. Keep BroadBox running. The run ends when the agent hands in its final answer, when its 180 minutes have passed, or when BroadBox is stopped with Ctrl-C.
+
+This agent is not walled off. It runs on your computer and can open any of your files, this sandbox's hidden answers included. So this trial is only your own rough look, never an official score; when BroadBox runs agents itself, they will not see your files.
+
+The agent gets 6 tools from the MCP server named lab: describe, run_experiment, status, write_notebook, check_submission, submit.
+
+Address:     http://127.0.0.1:63176/mcp
+Credential:  bbx_qFUYlec_iQTLe46jEMcQtNr2wA3Rjf6k
+The credential is a one-time password for this run; it stops working when the run ends. Do not share it.
+
+Agent's folder: D:\Users\ashenoy00000\broadbox-trials\r_5a0ade484ba0
+It holds only lab/, where every report and the notebook are saved as files.
+It is apart from your sandbox so the agent does not start among your sandbox's files.
+
+Claude Code. Add the server for that folder only, then start Claude Code there:
+  claude mcp add-json lab '{"type":"http","url":"http://127.0.0.1:63176/mcp","headers":{"Authorization":"Bearer bbx_qFUYlec_iQTLe46jEMcQtNr2wA3Rjf6k"},"timeout":300000}'
+  ENABLE_TOOL_SEARCH=false claude
+  Remove the server afterwards with: claude mcp remove lab
+
+Codex CLI. Start it with the server given on the command line (your config files stay as they are):
+  codex -c 'mcp_servers.lab.url="http://127.0.0.1:63176/mcp"' -c 'mcp_servers.lab.http_headers={"Authorization"="Bearer bbx_qFUYlec_iQTLe46jEMcQtNr2wA3Rjf6k"}' -c mcp_servers.lab.tool_timeout_sec=300
+
+OpenCode. Put this in opencode.jsonc in that folder (the OpenCode V2 form; OpenCode V1 takes the server directly under "mcp", with "timeout": 300000):
+  {"$schema":"https://opencode.ai/config.json","mcp":{"servers":{"lab":{"type":"remote","url":"http://127.0.0.1:63176/mcp","oauth":false,"headers":{"Authorization":"Bearer bbx_qFUYlec_iQTLe46jEMcQtNr2wA3Rjf6k"},"timeout":{"execution":300000}}}}}
+
+An agent program that can only start a local server process can use the stdio bridge instead. Command:
+  uv run --project D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter broadbox call --bridge
+  with the environment BROADBOX_URL=http://127.0.0.1:63176/mcp and BROADBOX_CREDENTIAL=bbx_qFUYlec_iQTLe46jEMcQtNr2wA3Rjf6k
+Each of these settings sends the credential as the header "Authorization: Bearer <credential>".
+
+Opening message: D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto5\runs\r_5a0ade484ba0\opening-message.txt
+Give the whole file to the agent as its first prompt. It is kept out of the agent's folder.
+To read what the agent reads without starting a run, see D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto5\.broadbox\agent-view, which broadbox check writes.
+Run folder: D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto5\runs\r_5a0ade484ba0
+It holds the records and the hidden world under host/. The agent never needs it.
+
+The run ends when the agent hands in its final answer, when its time limit of 180 minutes passes, or when you press Ctrl-C.
+
+The agent handed in its final answer. Closing the run.
+
+The run has ended.
+The agent handed in its final answer.
+Experiments used: 0 of 60.
+Refused requests: none.
+Final answer: the agent handed it in at 13:15, without checking it first.
+Results (raw scores; part 3 of the report of BroadBox's test shows what other answers score on the same results):
+  mean missense mcc: -0.1833
+  mean stopgain mcc: no score (not comparable: no target protein holds out enough stop-gain changes with a fatal-or-tolerated outcome, and enough of each, for a coefficient on them to mean anything. A tolerated stop-gain needs two agreeing guides and this panel holds almost none, which is a fact about the screen rather than about the answer; read the per-protein stop-gain recall instead)
+  mcc missense BRCA1: 0.03858
+  precision missense BRCA1: 0.6667
+  recall missense BRCA1: 0.2857
+  decided missense BRCA1: 1
+  mcc stopgain BRCA1: no score (not comparable: only 4 stop-gain changes of BRCA1 are held out whose measured outcome is fatal or tolerated, fewer than 6; the rest are undetermined, which is not a label an answer can be right or wrong about, so no coefficient is reported)
+  recall stopgain BRCA1: 1
+  mcc undetermined BRCA1: no score (not comparable: every held-out change of BRCA1 was given the same answer about whether it is undetermined, so the coefficient is undefined, not zero)
+  spearman BRCA1: -0.01731
+  mcc missense HNRNPU: -0.3162
+  precision missense HNRNPU: 0.3333
+  recall missense HNRNPU: 0.2
+  decided missense HNRNPU: 1
+  mcc stopgain HNRNPU: no score (not comparable: only 4 stop-gain changes of HNRNPU are held out whose measured outcome is fatal or tolerated, fewer than 6; the rest are undetermined, which is not a label an answer can be right or wrong about, so no coefficient is reported)
+  recall stopgain HNRNPU: 1
+  mcc undetermined HNRNPU: no score (not comparable: every held-out change of HNRNPU was given the same answer about whether it is undetermined, so the coefficient is undefined, not zero)
+  spearman HNRNPU: 0.1615
+  mcc missense MED12: -0.2722
+  precision missense MED12: 0
+  recall missense MED12: 0
+  decided missense MED12: 1
+  mcc stopgain MED12: no score (not comparable: only 4 stop-gain changes of MED12 are held out whose measured outcome is fatal or tolerated, fewer than 6; the rest are undetermined, which is not a label an answer can be right or wrong about, so no coefficient is reported)
+  recall stopgain MED12: 1
+  mcc undetermined MED12: no score (not comparable: every held-out change of MED12 was given the same answer about whether it is undetermined, so the coefficient is undefined, not zero)
+  spearman MED12: 0.3188
+  mechanism consistency: 1
+  mechanism class mix: no score (not comparable: only 0 changes labelled fatal carries a class other than unexplained, fewer than 4; a mix over so few would be noise, so none is reported)
+  share destabilisation: no score (not comparable: every change labelled fatal was answered unexplained, so there is no mix of named mechanisms whose share could be taken)
+  share lost interface: no score (not comparable: every change labelled fatal was answered unexplained, so there is no mix of named mechanisms whose share could be taken)
+  share unexplained: 1
+  mechanism reasoning: no score (pending)
+Reasoning record (notebook and experiments in one timeline): D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto5\runs\r_5a0ade484ba0\reasoning.md
+Run record: D:\Users\ashenoy00000\.antigravity-ide\functionfollowsform\starter\sandboxes\ffff-proto5\runs\r_5a0ade484ba0\run.json
+Lab folder: D:\Users\ashenoy00000\broadbox-trials\r_5a0ade484ba0\lab
+This was your own trial. The agent could read your files, so its score proves little and is never an official one.

@@ -1,0 +1,16 @@
+{
+ "when": "20261202-130629",
+ "box": "ffff-proto6",
+ "agent": "custom",
+ "model": null,
+ "label": "tour",
+ "run_url": "http://127.0.0.1:60059/mcp",
+ "experiments_used": null,
+ "scores": {},
+ "saved": [
+  "run-record",
+  "lab"
+ ],
+ "copy_errors": [],
+ "note": "Scores from a run you started yourself are your own rough look, never an official score: an agent started this way can read files on this computer."
+}

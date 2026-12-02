@@ -1,0 +1,102 @@
+{
+ "record_version": 1,
+ "run_id": "r_8aebb9414112",
+ "purpose": "creator_local",
+ "sandbox": {
+  "id": "ffff-proto6",
+  "version": null,
+  "scoring_version": 1,
+  "contract_version": "3.0",
+  "task": "default",
+  "variant": "web",
+  "config_digest": "sha256:276eb4341d6f19240bf0d487fbc7b1d429b30bcfef996d2fb330825498a78635"
+ },
+ "agent_facing": {
+  "instructions_digest": "sha256:025cf606f0582eb48d7560d6b5215118bdfd595eb1d08864b828430f03c26264",
+  "opening_message_digest": "sha256:1021f7b395f7bb68d91379d3d30c0abd5a68c4d19a6d5be531291847125c29c0",
+  "run_rules_version": 5,
+  "tools_digest": "sha256:cb30f851d75f284e088e8f5991232699151307c2ba4585a873e1c0cc937dd322",
+  "public_description_digest": "sha256:2d055a229e9a300f95e1586821849f253eaa40f342fca5d0d5a8ad807c29af7a",
+  "stages": {
+   "values": {
+    "stage": 2,
+    "text_digest": "sha256:c8d6aaa222b6a7fa596862c19cff5d368da5e854ef3bb0256a372b425b714a64"
+   },
+   "mechanism": {
+    "stage": 3,
+    "text_digest": "sha256:ad476a0d692efa43637d1f5682e0cffbf784946af7329ebf86c7bd86328b08b1"
+   }
+  }
+ },
+ "world": {
+  "world_id": "w_451233d8d5db",
+  "world_set": "ws_fixed_v1",
+  "source": "local",
+  "fingerprint": "fp:8d8ba41f21517b1e6b76ba532521f354660864d36239ae241605bd785c7f6c03",
+  "public_digest": "sha256:789c8d0a0c380acc5ef28d08222bfa1cf2491615c93cb502915527029c542268",
+  "held_out": {
+   "held_out_BRCA1": {
+    "mode": "listed",
+    "version": 1,
+    "count": 36,
+    "fingerprint": "fp:6e373161f3a8870deda6e4dd7a36fa64d1d3df21de7e7cb44225ebb4fe327da9"
+   },
+   "held_out_HNRNPU": {
+    "mode": "listed",
+    "version": 1,
+    "count": 34,
+    "fingerprint": "fp:e19fafbc2f62a3fb3edbc520ed4994eff955a703ff66b5451316801220ec45d1"
+   },
+   "held_out_MED12": {
+    "mode": "listed",
+    "version": 1,
+    "count": 52,
+    "fingerprint": "fp:ce20fde1d9da2c17cd6be7f8e2d2636199b4c654f05c4b34906a937d6839ec74"
+   }
+  },
+  "key": {
+   "status": "active",
+   "disclosure": "private"
+  },
+  "entrant_view": "creator"
+ },
+ "environment": {
+  "box_server_version": "0.1.0",
+  "platform_numbers_digest": "sha256:cad3a2d7af0e6723edceb4e405ec1d321a428464d28a51f2663b27438e7f3bf4",
+  "limits": {
+   "wall_clock_s": 10800,
+   "cpus": 32,
+   "memory": "the machine's",
+   "disk": "2 GB",
+   "gpu": "no GPU",
+   "spend_cap_usd": "none"
+  },
+  "web_access": {
+   "reason": "THE DEFAULT, and the leaky one, declared rather than hidden. It is on because the scientist wants the agent to reason about mechanism with real sources available: the evidence for a causal chain from one amino-acid change to a dead cell is spread across papers, protein-interaction databases and functional-assay records, and no single source joins them, so ASSEMBLING such a chain is a real capability and it cannot be retrieved. The cost of having it on: the held-out log fold changes are PUBLIC. They come from Hanna et al. 2021, repackaged on Zenodo as the record 4_HannaClinVarGenes2021 under a CC BY 4.0 licence, and it has been verified that a comparable score file - one column of amino-acid changes beside one column of scores, which is the answer-key format itself - is retrievable from a public database by a single unauthenticated HTTP GET with no login in about 0.32 seconds. So under this variant stage 1 and stage 2 are RETRIEVAL, NOT DISCOVERY, and a high score on them is not evidence that the agent discovered anything. Only the no_web variant yields a stage 1 or stage 2 score that measures discovery, and that is a limitation of this public-data build rather than a feature of it; the unpublished Broad screen set is the route to an evaluation that does not leak."
+  },
+  "sandbox_network": false,
+  "evaluation_secret": "generated_for_this_run",
+  "sandbox_gpus": null
+ },
+ "agent_identity_source": "self_reported",
+ "launch": {
+  "by": "broadbox serve",
+  "transport": "mcp_http",
+  "agent_isolated": false,
+  "agent_dir": "D:\\Users\\ashenoy00000\\broadbox-trials\\r_8aebb9414112"
+ },
+ "started_at": "2026-12-02T13:06:31Z",
+ "experiments": {
+  "charged": 0,
+  "repeats": 0,
+  "refused": {},
+  "faults": {},
+  "undelivered": 0,
+  "slow": 0,
+  "stopped_running": 0,
+  "late_reports": 0,
+  "credits_spent": "0",
+  "credits_left": "60",
+  "notebook_entries": 0
+ }
+}

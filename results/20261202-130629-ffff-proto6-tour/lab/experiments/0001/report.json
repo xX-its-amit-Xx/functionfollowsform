@@ -1,0 +1,1 @@
+{"evidence":"base_rate","gene":"BRCA1","n_measurable_changes":142,"n_fatal":43,"fatal_share":0.3028,"fatal_cut":-0.8547,"scope":"the changes of this protein that you can measure, NOT the held-out ones. The two shares need not match, and this box does not tell you how far apart they are."}

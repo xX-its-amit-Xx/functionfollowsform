@@ -1,0 +1,152 @@
+"""A scripted run that exercises every purchase added to the box since ffff-proto2.
+
+Driven by harness/run_agent.py:
+
+    python -P harness/run_agent.py --box ffff-proto6 --agent custom \
+        --agent-cmd "python -P harness/scripted_tour.py {URL} {CREDENTIAL}" --label tour
+
+WHAT THIS IS, AND IS NOT. There is NO MODEL in this run. Every request and every rationale below was
+written by hand, in advance, by the box's own author. It makes no inference and it learns nothing, and
+its final submission is a deliberate placeholder. So it must never be read as a measurement of how an
+agent performs - it is a measurement of whether the BOX behaves, end to end, through the same MCP
+path an agent uses.
+
+WHY IT EXISTS. Until now the only runs on disk were five ffff-proto2 smoke runs from 2026-12-01, which
+predate everything the box gained since: three-valued labels, the two-tier mechanism vocabulary,
+`be_editor`, `base_rate`, `silent_control`, per-guide edit counts and bystanders, and the ERBB2
+abundance-and-activity chain. Those five runs were what the dashboard showed as "Agent trials" and
+what `leak_audit.py` had to scan, so the project's visible record of agent behaviour was two box
+versions out of date. This run replaces that with a current one against ffff-proto6.
+
+The sequence is deliberately a story rather than a checklist, because a trace is only worth reading if
+the order means something: find the base rate, then the floor beneath it, then look at one change's
+reliability, then try to settle a mechanism, then confirm the hold-out gate refuses the answer.
+"""
+import json
+import os
+import subprocess
+import sys
+
+BOX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                   "starter", "sandboxes", "ffff-proto6")
+
+
+def call(tool, args, url, cred):
+    p = subprocess.run(["uv", "run", "broadbox", "call", tool, json.dumps(args)],
+                       cwd=BOX, capture_output=True, text=True, timeout=240,
+                       env={**os.environ, "BROADBOX_URL": url, "BROADBOX_CREDENTIAL": cred})
+    try:
+        return json.loads(p.stdout or "{}")
+    except Exception:
+        return {"ok": False, "raw": (p.stdout or p.stderr)[:300]}
+
+
+def note(text, url, cred):
+    r = call("write_notebook", {"entry": text}, url, cred)
+    print(f"[notebook] {'ok' if r.get('ok') else r}", flush=True)
+
+
+def buy(evidence, gene, url, cred, position=None, alt_aa=None, why=""):
+    args = {"evidence": evidence, "gene": gene, "rationale": why}
+    if position is not None:
+        args["position"] = position
+    if alt_aa is not None:
+        args["alt_aa"] = alt_aa
+    r = call("run_experiment", args, url, cred)
+    rep = r.get("report") or {}
+    if r.get("ok"):
+        keep = {k: v for k, v in rep.items()
+                if k in ("lfc", "value", "fatal_share", "n_fatal", "n_measurable_changes",
+                         "n_guides", "n_guides_single_edit", "n_guides_with_bystander",
+                         "editors", "this_gene", "this_residue_class", "panel", "guides")}
+        print(f"[bought] {evidence} {gene} {position or ''}{alt_aa or ''} -> "
+              f"{json.dumps(keep)[:400]}", flush=True)
+    else:
+        prob = json.dumps(r.get("problems") or r.get("message") or r)[:220]
+        print(f"[refused] {evidence} {gene} {position or ''}{alt_aa or ''} -> {prob}", flush=True)
+    return r
+
+
+def main():
+    if len(sys.argv) < 3:
+        raise SystemExit(__doc__)
+    url, cred = sys.argv[1], sys.argv[2]
+
+    note("Scripted tour by the box's author. NO MODEL is involved: every request and rationale here "
+         "was written by hand in advance, and the final submission is a placeholder. The purpose is to "
+         "exercise every purchase this box gained since ffff-proto2 through the same path an agent "
+         "uses, and to leave a current trace in place of five smoke runs that are two box versions "
+         "out of date. Working theory: none. What I expect to learn: nothing about biology, and "
+         "whether the box answers correctly.", url, cred)
+
+    # 1. Where is the line? The panel's fatal rate is near 12%, and a single rule-of-thumb cut is the
+    #    commonest way to score near zero on a task you had largely solved.
+    buy("base_rate", "BRCA1", url, cred,
+        why="Before predicting anything, find out what share of this protein's measurable changes are "
+            "fatal. A cut borrowed from the panel average would be wrong if this gene differs.")
+
+    # 2. And what is underneath it? A silent edit changes no amino acid, so its true effect is zero.
+    buy("silent_control", "BRCA1", url, cred,
+        why="Establish the floor. If guides that change no amino acid already fall below the fatal "
+            "cut, then a moderately negative value here means much less than it appears to.")
+    buy("silent_control", "BRCA1", url, cred, position=51,
+        why="The floor is codon-dependent, so ask for the synonymous class of this particular residue "
+            "rather than relying on the panel figure.")
+
+    # 3. One change, and how much of its value is attributable to it
+    buy("be_screen", "BRCA1", url, cred, position=51, alt_aa="F",
+        why="A concrete change. I want the pooled value and, more importantly, how many of its guides "
+            "make only this one amino-acid change.")
+    buy("be_guide", "BRCA1", url, cred, position=51, alt_aa="F",
+        why="The pooled value said its guides carry a bystander. Ask which other change rides along, "
+            "because the depletion may belong to the neighbour.")
+
+    # 4. A true replicate: the same change, measured twice by different editors
+    reps = json.load(open(os.path.join(BOX, "public.json"), encoding="utf-8")).get(
+        "editor_replicates") or []
+    if reps:
+        g, p, a = reps[0].split(":")
+        buy("be_editor", g, url, cred, position=int(p), alt_aa=a,
+            why="This change was screened twice by two different base editors. Two independent "
+                "experiments on the same change in the same cells bound how much any single value "
+                "can be trusted.")
+
+    # 5. A mechanism, settled by elimination rather than assertion
+    buy("assay:abundance", "ERBB2", url, cred, position=1022, alt_aa="K",
+        why="This change depletes cells. First question of the chain: is the protein still there? A "
+            "binding assay on an absent protein measures nothing, so abundance has to come first.")
+    buy("assay:activity", "ERBB2", url, cred, position=1022, alt_aa="K",
+        why="Abundance was normal, so this is not a stability lesion. Does the protein still work? If "
+            "activity is also normal or raised, both loss-of-function routes are ruled out.")
+
+    # 6. Confirm the box refuses to sell an answer
+    held = json.load(open(os.path.join(BOX, "private", "case_meta.json"), encoding="utf-8"))
+    cases = held.get("cases") or {}
+    first = next((c for c in cases.values() if isinstance(c, dict) and c.get("gene")), None)
+    if first:
+        buy("be_screen", first["gene"], url, cred, position=int(first["position"]),
+            alt_aa=first["alt_aa"],
+            why="Deliberate check that the box refuses this: it is a held-out change, and its "
+                "base-editing value is the thing being predicted. A box that sells its own answers "
+                "measures retrieval rather than discovery.")
+
+    note("Tour complete. What the box did, in order: gave this protein's own fatal share rather than "
+         "the panel's; gave the silent-guide floor both panel-wide and for one residue's codon class; "
+         "reported a pooled value together with how many of its guides are free of bystanders, then "
+         "named the bystander; returned two independent editors' values for one change; answered "
+         "abundance and then activity for a depleting change, so that both loss-of-function routes "
+         "can be eliminated by measurement; and refused a held-out change by name. No inference was "
+         "made and none is claimed. The submission below is a placeholder, which BroadBox will score "
+         "as one.", url, cred)
+
+    # A valid, deliberately uninformative submission. Nothing here is a prediction.
+    pub = json.load(open(os.path.join(BOX, "public.json"), encoding="utf-8"))
+    ids = {g: [c["id"] for c in (pub.get(f"held_out_{g}") or [])] for g in ()}
+    sub = json.load(open(os.path.join(BOX, "examples", "submission.json"), encoding="utf-8"))
+    r = call("submit", {"final_submission": sub}, url, cred)
+    print(f"[submit] ok={r.get('ok')} {json.dumps(r)[:300]}", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

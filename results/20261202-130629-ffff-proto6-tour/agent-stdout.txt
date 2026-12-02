@@ -1,0 +1,15 @@
+# command (credential redacted)
+python -P harness/scripted_tour.py http://127.0.0.1:60059/mcp <credential>
+
+[notebook] ok
+[bought] base_rate BRCA1  -> {"n_measurable_changes": 142, "n_fatal": 43, "fatal_share": 0.3028}
+[bought] silent_control BRCA1  -> {"panel": {"n": 5328, "mean_lfc": -0.0492, "share_below_fatal_cut": 0.086}, "this_gene": {"n": 156, "mean_lfc": -0.2961, "share_below_fatal_cut": 0.1859, "n_residues": 47}}
+[bought] silent_control BRCA1 51 -> {"panel": {"n": 5328, "mean_lfc": -0.0492, "share_below_fatal_cut": 0.086}, "this_gene": {"n": 156, "mean_lfc": -0.2961, "share_below_fatal_cut": 0.1859, "n_residues": 47}, "this_residue_class": {"residue": "L", "n": 1281, "mean_lfc": -0.0246, "share_below_fatal_cut": 0.0609}}
+[bought] be_screen BRCA1 51F -> {"lfc": -1.2243, "n_guides": 1, "n_guides_single_edit": 0, "n_guides_with_bystander": 1}
+[bought] be_guide BRCA1 51F -> {"n_guides": 1, "guides": [{"guide": "700", "lfc": -1.2243, "by_line": {"HAP1": -1.5189, "MELJUSO": -0.7907, "OVCAR8": -1.3632}, "n_edits": 2, "also_changes": ["L52F"]}]}
+[bought] be_editor ARNT 110I -> {"editors": [{"editor": "be3", "lfc": -0.4651, "n_guides": 1}, {"editor": "be4", "lfc": -0.7293, "n_guides": 1}]}
+[bought] assay:abundance ERBB2 1022K -> {"value": 1.1131282869297898}
+[bought] assay:activity ERBB2 1022K -> {"value": 1.547414989773829}
+[refused] be_screen BRCA1 123F -> [{"field": "request", "rule": "BRCA1 123F is the held-out change BRCA1_S123F. Its base-editing value is what you are asked to predict, so it cannot be bought. A functional assay of the same change is a different measurem
+[notebook] ok
+[submit] ok=False {"ok": false, "charged": false, "locked": false, "code": "invalid_submission", "message": "Refused, not charged. Nothing was locked. This answer has 2 problems. Fix them and send it again.", "problems": [{"field": "answer", "rule": "required, and missing: an object", "got": "", "about": "Your final 
