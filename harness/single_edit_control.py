@@ -186,9 +186,19 @@ def main():
             print(f"{name:<24} {tag:<14} {len(pairs):>5} {a:>+7.3f}  [{lo:+.3f}, {hi:+.3f}]")
         if len(res) == 2:
             d = res["ONE edit only"] - res["all guides"]
-            verdict = ("holds" if res["ONE edit only"] > 0.53 else
-                       "COLLAPSES towards chance" if res["ONE edit only"] < 0.52 else "borderline")
-            print(f"{'':<24} {'change':<14} {'':>5} {d:>+7.3f}  <- {verdict} on one-edit rows")
+            # A skill that was never above chance cannot "collapse": saying so would credit it with a
+            # signal it never had, and the first version of this line did exactly that for the two
+            # evolutionary skills, which sit at +0.492 and +0.479 on ALL guides.
+            had = res["all guides"] > 0.53
+            if not had:
+                verdict = "was already at chance on all guides - nothing to lose"
+            elif res["ONE edit only"] > 0.53:
+                verdict = "HOLDS when every bystander edit is removed"
+            elif res["ONE edit only"] < 0.52:
+                verdict = "COLLAPSES towards chance - the signal was the editing, not the residue"
+            else:
+                verdict = "borderline"
+            print(f"{'':<24} {'change':<14} {'':>5} {d:>+7.3f}  <- {verdict}")
         print()
     print("-" * len(hdr))
     print("A signal that holds when every bystander edit is removed is about the amino acid. One that")
