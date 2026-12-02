@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FunctionFollowsForm — 16:9 Interactive One-Slider Studio</title>
+<style>
+  :root {
+    --bg-outer: #070b14;
+    --bg-stage: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-alt: #f1f5f9;
+    --bg-dark: #0f172a;
+    --bg-dark-2: #1e293b;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --border-lt: #e2e8f0;
+    --blue: #2563eb;
+    --blue-lt: #dbeafe;
+    --teal: #0d9488;
+    --teal-lt: #ccfbf1;
+    --amber: #d97706;
+    --amber-lt: #fef3c7;
+    --red: #dc2626;
+    --red-lt: #fee2e2;
+    --purple: #7c3aed;
+    --purple-lt: #ede9fe;
+    --green: #16a34a;
+    --green-lt: #dcfce7;
+    --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'Consolas', 'SFMono-Regular', 'Cascadia Mono', Menlo, Monaco, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--bg-outer);
+    font-family: var(--font-sans);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  #viewport {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #stage {
+    width: 1920px;
+    height: 1080px;
+    background: var(--bg-stage);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 28px 90px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.08);
+    transform-origin: center center;
+    flex-shrink: 0;
+  }
+
+  /* ---- TOP BAR (62px) ---- */
+  #topbar {
+    height: 62px;
+    flex: 0 0 62px;
+    background: var(--bg-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    border-bottom: 2px solid #1e293b;
+    gap: 12px;
+    z-index: 20;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand-pill {
+    background: linear-gradient(135deg, #2563eb, #0d9488);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    display: block;
+    font-weight: 500;
+  }
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-tab {
+    background: rgba(255,255,255,0.06);
+    color: #cbd5e1;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .nav-tab:hover {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+  }
+  .nav-tab.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 2px rgba(37,99,235,0.35);
+  }
+  .nav-tab[data-mode="2"].active { background: var(--teal); border-color: #5eead4; box-shadow: 0 0 0 2px rgba(13,148,136,0.35); }
+  .nav-tab[data-mode="3"].active { background: var(--purple); border-color: #c4b5fd; box-shadow: 0 0 0 2px rgba(124,58,237,0.35); }
+  .nav-tab[data-mode="4"].active { background: var(--amber); border-color: #fcd34d; box-shadow: 0 0 0 2px rgba(217,119,6,0.35); }
+  .nav-tab[data-mode="5"].active { background: #e11d48; border-color: #fda4af; box-shadow: 0 0 0 2px rgba(225,29,72,0.35); }
+  .kbd-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    background: rgba(0,0,0,0.28);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #e2e8f0;
+  }
+
+  .transport {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .ctrl-btn {
+    background: #1e293b;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .ctrl-btn:hover { background: #334155; border-color: #475569; }
+  .ctrl-btn.playing { background: #0d9488; border-color: #2dd4bf; color: #fff; }
+  #scrubber {
+    width: 118px;
+    accent-color: #38bdf8;
+    cursor: pointer;
+  }
+  #step-readout {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #38bdf8;
+    background: rgba(15,23,42,0.9);
+    border: 1px solid #334155;
+    padding: 5px 8px;
+    border-radius: 6px;
+    min-width: 86px;
+    text-align: center;
+  }
+
+  /* ---- MAIN STAGE BODY (978px) ---- */
+  #main-area {
+    height: 978px;
+    flex: 0 0 978px;
+    padding: 12px 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mode-view {
+    display: none;
+    width: 1884px;
+    height: 954px;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mode-view.active {
+    display: flex;
+  }
+
+  /* ---- SHARED CARDS & PILLS ---- */
+  .card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .card.spotlight-blue { border: 2.5px solid var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+  .card.spotlight-teal { border: 2.5px solid var(--teal); box-shadow: 0 0 0 3px rgba(13,148,136,0.14); }
+  .card.spotlight-purple { border: 2.5px solid var(--purple); box-shadow: 0 0 0 3px rgba(124,58,237,0.14); }
+  .card.spotlight-amber { border: 2.5px solid var(--amber); box-shadow: 0 0 0 3px rgba(217,119,6,0.14); }
+  .card.spotlight-red { border: 2.5px solid var(--red); box-shadow: 0 0 0 3px rgba(220,38,38,0.14); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .pill-blue { background: var(--blue-lt); color: var(--blue); }
+  .pill-teal { background: var(--teal-lt); color: var(--teal); }
+  .pill-amber { background: var(--amber-lt); color: var(--amber); }
+  .pill-red { background: var(--red-lt); color: var(--red); }
+  .pill-purple { background: var(--purple-lt); color: var(--purple); }
+  .pill-green { background: var(--green-lt); color: var(--green); }
+  .pill-dark { background: var(--bg-dark); color: #fff; }
+
+  .panel-banner {
+    height: 50px;
+    flex: 0 0 50px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .panel-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .panel-h2 {
+    font-size: 18.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .panel-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip-btn {
+    background: var(--bg-alt);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+  .chip-btn:hover { background: #e2e8f0; color: var(--ink); }
+  .chip-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip-btn.active-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .chip-btn.active-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .chip-btn.active-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .chip-btn.active-amber { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .chip-btn.active-red { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* ---- VIEW 0: QUAD OVERVIEW ---- */
+  #quad-strip {
+    height: 42px;
+    flex: 0 0 42px;
+    background: linear-gradient(90deg, #0f172a, #1e293b);
+    color: #fff;
+    border-radius: 10px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  #quad-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+  }
+  .quad-card {
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .quad-hdr {
+    height: 38px;
+    flex: 0 0 38px;
+    padding: 0 12px;
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border-lt);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .quad-hdr-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quad-jump {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .quad-jump:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .quad-body {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .quad-body svg { width: 100%; height: 100%; display: block; }
+
+  /* ---- VIEW 1: PANEL 1 (3 COLUMNS) ---- */
+  #p1-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 608px 638px 614px;
+    gap: 12px;
+    height: 892px;
+  }
+  .col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+  }
+  .sec-hdr {
+    padding: 10px 14px 8px;
+    border-bottom: 1px solid var(--border-lt);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sec-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .sec-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* 20x20 Codon Grid */
+  #codon-grid-wrap {
+    padding: 8px 12px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  #codon-matrix {
+    display: grid;
+    grid-template-columns: 24px repeat(20, 1fr);
+    grid-template-rows: 20px repeat(20, 23px);
+    gap: 2px;
+    align-items: stretch;
+  }
+  .aa-hdr {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .aa-hdr.pro-col {
+    background: #fee2e2;
+    color: var(--red);
+    border-radius: 4px;
+  }
+  .aa-cell {
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+    position: relative;
+  }
+  .aa-cell:hover {
+    transform: scale(1.32);
+    z-index: 10;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+  }
+  .aa-cell.diag { background: #e2e8f0; color: #94a3b8; cursor: default; }
+  .aa-cell.diag:hover { transform: none; box-shadow: none; }
+  .aa-cell.cbe { background: #dc2626; color: #fff; }
+  .aa-cell.abe { background: #d97706; color: #fff; }
+  .aa-cell.snv1 { background: #3b82f6; color: #fff; }
+  .aa-cell.multi { background: #e2e8f0; color: #64748b; }
+  .aa-cell.ek-star {
+    background: #b91c1c;
+    color: #fef08a;
+    box-shadow: inset 0 0 0 2px #facc15;
+    font-weight: 900;
+  }
+  .aa-cell.dimmed { opacity: 0.14; }
+  .aa-cell.selected-cell { outline: 2.5px solid #0f172a; z-index: 9; }
+
+  #codon-inspector {
+    background: var(--bg-dark);
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 9px 12px;
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  /* ---- VIEW 2: PANEL 2 (2 EQUAL HALVES) ---- */
+  #p2-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 936px 936px;
+    gap: 12px;
+    height: 892px;
+  }
+  .tour-step-row {
+    display: grid;
+    grid-template-columns: 52px 236px 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-lt);
+    background: var(--bg-alt);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .tour-step-row:hover { border-color: #94a3b8; background: #e2e8f0; }
+  .tour-step-row.bought { background: var(--green-lt); border-color: #86efac; }
+  .tour-step-row.current { background: var(--amber-lt); border-color: var(--amber); box-shadow: 0 0 0 2px rgba(217,119,6,0.2); }
+
+  /* ---- VIEW 3: PANEL 3 (EVOLUTION + 3 BOTTOM COLS) ---- */
+  #p3-iters {
+    height: 356px;
+    flex: 0 0 356px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .iter-card {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .iter-card:hover { transform: translateY(-1px); }
+  .iter-prob {
+    background: var(--red-lt);
+    border-left: 3px solid var(--red);
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 11.8px;
+    line-height: 1.35;
+    color: #7f1d1d;
+    flex: 1;
+  }
+  .iter-fix {
+    background: var(--teal-lt);
+    border-left: 3px solid var(--teal);
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 11.8px;
+    line-height: 1.35;
+    color: #134e4a;
+    flex: 1;
+  }
+  #p3-bottom {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 720px 588px 552px;
+    gap: 12px;
+    height: 524px;
+  }
+  .retract-pill {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    font-family: var(--font-mono);
+    border: 1px solid var(--border);
+    background: var(--bg-alt);
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .retract-pill.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* ---- VIEW 4: PANEL 4 (CAUSAL CHAIN & S17N) ---- */
+  #p4-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 668px 632px 560px;
+    gap: 12px;
+    height: 892px;
+  }
+
+  /* ---- VIEW 5: GIF GALLERY ---- */
+  #gif-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 440px 1432px;
+    gap: 12px;
+    height: 892px;
+  }
+  .gif-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.14s ease;
+  }
+  .gif-item:hover { border-color: #94a3b8; background: var(--bg-alt); }
+  .gif-item.active { border-color: #e11d48; background: #fff1f2; box-shadow: 0 0 0 2px rgba(225,29,72,0.16); }
+  .dl-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--bg-dark);
+    color: #fff;
+  }
+  .dl-link.alt { background: #e2e8f0; color: var(--ink); }
+  .dl-link:hover { opacity: 0.88; }
+
+  /* ---- BOTTOM BAR (40px) ---- */
+  #bottombar {
+    height: 40px;
+    flex: 0 0 40px;
+    background: var(--bg-dark);
+    color: #94a3b8;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    border-top: 1px solid #1e293b;
+    z-index: 20;
+  }
+  #prov-text {
+    color: #cbd5e1;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 1380px;
+  }
+
+  /* ---- TOOLTIP ---- */
+  #tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.96);
+    color: #f8fafc;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.45;
+    max-width: 340px;
+    border: 1px solid #475569;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+    z-index: 100;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <!-- TOP BAR -->
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-pill">FFF · Studio</span>
+        <div>
+          <span class="brand-title">FunctionFollowsForm</span>
+          <span class="brand-sub">BroadBox 16:9 One-Slider</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Presentation Modes">
+        <button class="nav-tab active" data-mode="0"><span class="kbd-tag">0</span> Quad Overview</button>
+        <button class="nav-tab" data-mode="1"><span class="kbd-tag">1</span> Tiling &amp; 4 Artefacts</button>
+        <button class="nav-tab" data-mode="2"><span class="kbd-tag">2</span> Agent Budget (27 Runs)</button>
+        <button class="nav-tab" data-mode="3"><span class="kbd-tag">3</span> Design Evolution (v1→v6)</button>
+        <button class="nav-tab" data-mode="4"><span class="kbd-tag">4</span> Causal Assays &amp; S17N</button>
+        <button class="nav-tab" data-mode="5"><span class="kbd-tag">G</span> GIF Gallery</button>
+      </nav>
+
+      <div class="transport">
+        <button class="ctrl-btn" id="btn-prev" title="Previous Step (Left Arrow)">⏮</button>
+        <button class="ctrl-btn playing" id="btn-play" title="Play / Pause Auto-Advance (Space)">⏸ Auto</button>
+        <button class="ctrl-btn" id="btn-next" title="Next Step (Right Arrow)">⏭</button>
+        <input type="range" id="scrubber" min="0" max="23" value="0" aria-label="Step Scrubber">
+        <span id="step-readout">Q1 · 1/24</span>
+        <button class="ctrl-btn" id="btn-speed" title="Cycle Playback Speed">1×</button>
+        <button class="ctrl-btn" id="btn-fs" title="Toggle Fullscreen (F)">⛶ Full <span class="kbd-tag">F</span></button>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main id="main-area">
+
+      <!-- ================================================================ -->
+      <!-- MODE 0: QUAD OVERVIEW (ALL 4 PANELS ANIMATING LIVE ON ONE SLIDE) -->
+      <!-- ================================================================ -->
+      <section class="mode-view active" id="view-0">
+        <div id="quad-strip">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="pill" id="quad-phase-pill" style="background:#2563eb;color:#fff;">SPOTLIGHT I / IV</span>
+            <strong id="quad-phase-text" style="font-size:13.5px;color:#f8fafc;">
+              Base-Editing Tiling: Only 26/380 missense swaps reachable by CBE, 41.2% bystander guides, non-zero silent floor &amp; unedited WT zeros
+            </strong>
+          </div>
+          <span style="color:#94a3b8;font-size:12px;">47 Genes · 3,650 Base-Edit Changes · 3,727 Paired KRAS Assays · 27 Live Agent Runs — Click any quadrant to expand</span>
+        </div>
+
+        <div id="quad-grid">
+          <!-- Q1 -->
+          <div class="card quad-card spotlight-blue" id="qcard-0">
+            <div class="quad-hdr">
+              <div class="quad-hdr-title">
+                <span class="pill pill-blue">PANEL 1</span>
+                <span>Base-Editing Tiling, 26/380 Code &amp; 4 Instrument Artefacts</span>
+              </div>
+              <button class="quad-jump" onclick="setMode(1)">Expand Panel 1 ↗</button>
+            </div>
+            <div class="quad-body" id="qsvg-0"></div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="card quad-card" id="qcard-1">
+            <div class="quad-hdr">
+              <div class="quad-hdr-title">
+                <span class="pill pill-teal">PANEL 2</span>
+                <span>27 Real BroadBox Runs (1,208 Buys) &amp; 60-Credit `ffff-proto6` Menu</span>
+              </div>
+              <button class="quad-jump" onclick="setMode(2)">Expand Panel 2 ↗</button>
+            </div>
+            <div class="quad-body" id="qsvg-1"></div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="card quad-card" id="qcard-2">
+            <div class="quad-hdr">
+              <div class="quad-hdr-title">
+                <span class="pill pill-purple">PANEL 3</span>
+                <span>Sandbox Evolution (`proto1→proto6`), Length DAG (`r=+0.844`) &amp; No-Leak</span>
+              </div>
+              <button class="quad-jump" onclick="setMode(3)">Expand Panel 3 ↗</button>
+            </div>
+            <div class="quad-body" id="qsvg-2"></div>
+          </div>
+
+          <!-- Q4 -->
+          <div class="card quad-card" id="qcard-3">
+            <div class="quad-hdr">
+              <div class="quad-hdr-title">
+                <span class="pill pill-amber">PANEL 4</span>
+                <span>Stepwise Functional Assays &amp; The `KRAS S17N` Distinguishing Purchase</span>
+              </div>
+              <button class="quad-jump" onclick="setMode(4)">Expand Panel 4 ↗</button>
+            </div>
+            <div class="quad-body" id="qsvg-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- MODE 1: PANEL 1 — BASE-EDITING TILING & 4 INSTRUMENT ARTEFACTS   -->
+      <!-- ================================================================ -->
+      <section class="mode-view" id="view-1">
+        <div class="panel-banner">
+          <div class="panel-banner-left">
+            <span class="pill pill-blue">PANEL 1 · MOLECULAR MECHANISM</span>
+            <div>
+              <div class="panel-h2">How Cytosine Base-Editing Tiling Works — and 4 Ways the Instrument Lies</div>
+            </div>
+          </div>
+          <div class="filter-group" id="p1-stage-btns">
+            <button class="chip-btn active-blue" onclick="setStep(0)">1. R-Loop L51F+L52F Bubble</button>
+            <button class="chip-btn" onclick="setStep(1)">2. NGG Tiling (7.6%) &amp; 6Å BE3D</button>
+            <button class="chip-btn" onclick="setStep(2)">3. 20×19=380 Codon Grid</button>
+            <button class="chip-btn" onclick="setStep(3)">4. Bystanders, Silent Floor &amp; Ceiling</button>
+          </div>
+        </div>
+
+        <div id="p1-grid">
+          <!-- LEFT COLUMN: R-Loop + PAM Tiling & BE3D -->
+          <div class="col-stack">
+            <div class="card" id="p1-card-rloop" style="height:444px;display:flex;flex-direction:column;">
+              <div class="sec-hdr">
+                <div>
+                  <div class="sec-title">A. Animated Cas9-D10A + rAPOBEC1 R-Loop (`BRCA1 L51F + L52F` Bystander)</div>
+                  <div class="sec-sub">Hydrolytic C4 deamination (-NH₂ → =O uracil, read as T) inside ssDNA positions 4–8</div>
+                </div>
+                <div style="display:flex;gap:4px;" id="rloop-state-btns">
+                  <button class="chip-btn" style="padding:3px 8px;font-size:11px;" onclick="setRloopState(0)">Unwound</button>
+                  <button class="chip-btn" style="padding:3px 8px;font-size:11px;" onclick="setRloopState(1)">Deaminate</button>
+                  <button class="chip-btn active-blue" style="padding:3px 8px;font-size:11px;" onclick="setRloopState(2)">L52F Co-Edit</button>
+                  <button class="chip-btn" style="padding:3px 8px;font-size:11px;" onclick="setRloopState(3)">Failed (~40%)</button>
+                </div>
+              </div>
+              <div id="p1-rloop-svg" style="flex:1;"></div>
+            </div>
+
+            <div class="card" id="p1-card-tiling" style="height:436px;display:flex;flex-direction:column;">
+              <div class="sec-hdr">
+                <div>
+                  <div class="sec-title">B. PAM `5'-NGG-3'` Tiling Density (`142 / 1,863 = 7.6%`) &amp; `BE3D` 6Å Sphere</div>
+                  <div class="sec-sub">84% of held-out changes rest on 1 guide (2 guides differ by 0.349 LFC); 3D core enriches 2.29×</div>
+                </div>
+                <span class="pill pill-teal">BE3D &lt; 6Å</span>
+              </div>
+              <div id="p1-tiling-svg" style="flex:1;"></div>
+            </div>
+          </div>
+
+          <!-- CENTER COLUMN: Interactive 20x19 = 380 Codon Reachability Matrix -->
+          <div class="card" id="p1-card-codon" style="display:flex;flex-direction:column;">
+            <div class="sec-hdr">
+              <div>
+                <div class="sec-title">C. Interactive `20 × 19 = 380` Codon Reachability Matrix</div>
+                <div class="sec-sub">Rows = WT residue (`ref_aa`), Cols = mutant (`alt_aa`) · Click or hover any substitution</div>
+              </div>
+              <span class="pill pill-red">CBE: 26/380 (6.8%)</span>
+            </div>
+
+            <div style="padding:8px 12px 2px;display:flex;flex-wrap:wrap;gap:5px;" id="codon-filters">
+              <button class="chip-btn active" data-cf="all" style="padding:4px 9px;font-size:11px;">All 380</button>
+              <button class="chip-btn" data-cf="cbe" style="padding:4px 9px;font-size:11px;">CBE 26 (Our Data)</button>
+              <button class="chip-btn" data-cf="abe" style="padding:4px 9px;font-size:11px;">ABE 26 (0 Overlap)</button>
+              <button class="chip-btn" data-cf="flips" style="padding:4px 9px;font-size:11px;">8 Charge Flips (`E→K` Sole CBE)</button>
+              <button class="chip-btn" data-cf="pro" style="padding:4px 9px;font-size:11px;">Proline `*→P` (0 / 19,578!)</button>
+              <button class="chip-btn" data-cf="snv1" style="padding:4px 9px;font-size:11px;">Any 1-nt SNV (150)</button>
+            </div>
+
+            <div id="codon-grid-wrap">
+              <div id="codon-matrix"></div>
+
+              <!-- Legend strip -->
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-2);padding:2px 2px;">
+                <span><b style="color:#dc2626;">■ CBE 26</b> (C→T / G→A)</span>
+                <span><b style="color:#b91c1c;background:#fef08a;padding:0 4px;border-radius:3px;">★ E→K</b> sole CBE flip</span>
+                <span><b style="color:#d97706;">■ ABE 26</b> (A→G / T→C)</span>
+                <span><b style="color:#2563eb;">■ Other SNV 98</b></span>
+                <span><b style="color:#64748b;">■ 2–3nt DMS 230</b> (60.5%)</span>
+              </div>
+
+              <!-- Inspector readout -->
+              <div id="codon-inspector"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: 4 Instrument Artefacts + Calibration + Replicate Ceiling -->
+          <div class="card" id="p1-card-artefacts" style="display:flex;flex-direction:column;">
+            <div class="sec-hdr">
+              <div>
+                <div class="sec-title">D. The 4 Instrument Artefacts &amp; Measured Ceiling</div>
+                <div class="sec-sub">Why binary LFC fails without guide, floor &amp; editor calibration</div>
+              </div>
+              <span class="pill pill-purple">MCC Ceiling +0.7578</span>
+            </div>
+            <div style="padding:10px 14px;display:flex;flex-direction:column;gap:11px;flex:1;justify-content:space-between;">
+              <!-- 1. Bystander bar -->
+              <div style="background:var(--bg-alt);border:1px solid var(--border-lt);border-radius:10px;padding:9px 11px;">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:5px;">
+                  <span>1. Bystander Co-Edits (`68,526` ClinVar sgRNAs)</span>
+                  <span style="color:var(--purple);">41.2% Multi-Edit!</span>
+                </div>
+                <div style="height:24px;border-radius:6px;overflow:hidden;display:flex;font-size:11px;font-weight:800;color:#fff;">
+                  <div style="width:30.42%;background:var(--teal);display:flex;align-items:center;justify-content:center;" title="20,849 clean single-edit attributable guides (30.4%)">20,849 Clean (30.4%)</div>
+                  <div style="width:41.25%;background:var(--purple);display:flex;align-items:center;justify-content:center;" title="28,265 multi-edit / bystander guides (41.2%)">28,265 Bystander (41.2%)</div>
+                  <div style="width:28.33%;background:#64748b;display:flex;align-items:center;justify-content:center;" title="19,412 guides with no editable ClinVar C in window (28.3%)">19,412 No C</div>
+                </div>
+                <div style="font-size:11.3px;color:var(--ink-2);margin-top:5px;">
+                  `BRCA1 L51F` pooled LFC = <b>-1.2243</b>, but guide `#700` (`n_edits=2`) co-mutates <b>`L52F`</b> (`be_guide`, 2 cr).
+                </div>
+              </div>
+
+              <!-- 2. Silent control floor -->
+              <div style="background:var(--bg-alt);border:1px solid var(--border-lt);border-radius:10px;padding:9px 11px;">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:6px;">
+                  <span>2. Codon-Biased `silent_control` Floor (True ΔAA = 0)</span>
+                  <span style="color:var(--red);">Cut &lt; -0.8547</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:5px;font-size:11.5px;">
+                  <div style="display:grid;grid-template-columns:168px 1fr 126px;align-items:center;gap:7px;">
+                    <span style="font-weight:700;">Leu class (`n=1,281`)</span>
+                    <div style="height:14px;background:#e2e8f0;border-radius:4px;overflow:hidden;"><div style="width:24.4%;height:100%;background:var(--teal);"></div></div>
+                    <span style="font-family:var(--font-mono);font-weight:700;color:var(--teal);">6.1% (-0.025)</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:168px 1fr 126px;align-items:center;gap:7px;">
+                    <span style="font-weight:700;">39-Gene Panel (`n=5,328`)</span>
+                    <div style="height:14px;background:#e2e8f0;border-radius:4px;overflow:hidden;"><div style="width:34.4%;height:100%;background:var(--blue);"></div></div>
+                    <span style="font-family:var(--font-mono);font-weight:700;color:var(--blue);">8.6% (-0.049)</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:168px 1fr 126px;align-items:center;gap:7px;">
+                    <span style="font-weight:700;">BRCA1 silent (`n=156`)</span>
+                    <div style="height:14px;background:#e2e8f0;border-radius:4px;overflow:hidden;"><div style="width:74.4%;height:100%;background:var(--red);"></div></div>
+                    <span style="font-family:var(--font-mono);font-weight:700;color:var(--red);">18.6% (-0.296)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Vanilla Claude 3 Stop-Gain Calibration Anchors -> 3-Valued Truth -->
+              <div style="background:#fff7ed;border:1.5px solid #fdba74;border-radius:10px;padding:9px 11px;">
+                <div style="font-size:12.5px;font-weight:800;color:#9a3412;margin-bottom:5px;">
+                  3. One-Sided Editing Failure (Found by Vanilla Claude Spending 26/60 cr on Anchors)
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px;">
+                  <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;">
+                    <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:var(--red);">EEF2 Q415*</div>
+                    <div style="font-size:10.5px;color:#7f1d1d;">Core ribosome (lethal)</div>
+                    <div style="font-family:var(--font-mono);font-size:12px;font-weight:900;color:#0f172a;">LFC +0.15!</div>
+                  </div>
+                  <div style="background:#fee2e2;border:1px solid #fca5a5;border-radius:6px;padding:5px 7px;">
+                    <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:var(--red);">SF3B1 R196*</div>
+                    <div style="font-size:10.5px;color:#7f1d1d;">Spliceosome (lethal)</div>
+                    <div style="font-family:var(--font-mono);font-size:12px;font-weight:900;color:#0f172a;">LFC +0.23!</div>
+                  </div>
+                  <div style="background:#dcfce7;border:1px solid #86efac;border-radius:6px;padding:5px 7px;">
+                    <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:var(--green);">CD81 Q88*</div>
+                    <div style="font-size:10.5px;color:#14532d;">Surface non-essential</div>
+                    <div style="font-family:var(--font-mono);font-size:12px;font-weight:900;color:#0f172a;">LFC +0.20</div>
+                  </div>
+                </div>
+                <div style="font-size:11.3px;color:#7c2d12;line-height:1.35;">
+                  <b>3-Valued Truth (`D-045`):</b> <b>539</b> Fatal · <b>541</b> Tolerated (≥2 guides above cut) · <b>2,387</b> Undetermined. Guide count hidden on held-out rows (`"fatal iff 1 guide"` = MCC <b>+0.8662</b>).
+                </div>
+              </div>
+
+              <!-- 4. A375 BE3/BE4 Replicate Ceiling -->
+              <div style="background:var(--blue-lt);border:1.5px solid #93c5fd;border-radius:10px;padding:9px 11px;">
+                <div style="font-size:12.5px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">
+                  4. True Technical Replicate Ceiling (`A375` BE3 vs BE4: `3,256` Shared Changes)
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:5px;">
+                  <div style="background:#fff;border-radius:6px;padding:5px;">
+                    <div style="font-family:var(--font-mono);font-size:15px;font-weight:900;color:var(--blue);">+0.7578</div>
+                    <div style="font-size:10.5px;color:var(--muted);font-weight:700;">Binary MCC Ceiling</div>
+                  </div>
+                  <div style="background:#fff;border-radius:6px;padding:5px;">
+                    <div style="font-family:var(--font-mono);font-size:15px;font-weight:900;color:var(--teal);">+0.8359</div>
+                    <div style="font-size:10.5px;color:var(--muted);font-weight:700;">Spearman Ceiling</div>
+                  </div>
+                  <div style="background:#fff;border-radius:6px;padding:5px;">
+                    <div style="font-family:var(--font-mono);font-size:15px;font-weight:900;color:var(--red);">64.8%</div>
+                    <div style="font-size:10.5px;color:var(--muted);font-weight:700;">306/472 Overlap</div>
+                  </div>
+                </div>
+                <div style="font-size:11.2px;color:#1e3a8a;">
+                  Mean gap = <b>0.2032 LFC</b> (~1/3 editor-specific!). Pooled cross-guide ceiling = <b>+0.441–0.462</b> (physics `+0.091` = 20% → 5× headroom).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- MODE 2: PANEL 2 — REAL 27 OVERNIGHT RUNS & 60-CR SIMULATOR       -->
+      <!-- ================================================================ -->
+      <section class="mode-view" id="view-2">
+        <div class="panel-banner">
+          <div class="panel-banner-left">
+            <span class="pill pill-teal">PANEL 2 · BUDGETED ACQUISITION</span>
+            <div>
+              <div class="panel-h2">How Agents Spend Under a 60-Credit Budget: 27 Live BroadBox Runs vs `ffff-proto6` Menu</div>
+            </div>
+          </div>
+          <div class="filter-group" id="p2-var-filters">
+            <button class="chip-btn active-teal" data-vf="all">All 27 Active (1,208 Buys)</button>
+            <button class="chip-btn" data-vf="no_web">`no_web` (13 Runs · Med 60/60 cr)</button>
+            <button class="chip-btn" data-vf="web">`web` (14 Runs · Med 26 cr)</button>
+            <button class="chip-btn" id="btn-toggle-stopped">5 Safety-Stopped (0-Buy) Note</button>
+          </div>
+        </div>
+
+        <div id="p2-grid">
+          <!-- LEFT HALF: 27 Real Overnight Runs -->
+          <div class="card" style="display:flex;flex-direction:column;padding:12px 14px;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="sec-title">A. Empirical BroadBox Overnight Replay — Step <span id="p2-step-lbl" style="color:var(--teal);font-family:var(--font-mono);">60</span> / 60</div>
+                <div class="sec-sub">Solid = `no_web` (13 active, med 60 cr) · Dashed = `web` (14 active, med 26 cr; stops once Zenodo/lit found)</div>
+              </div>
+              <span class="pill pill-dark" id="p2-live-counter">1,208 / 1,208 buys</span>
+            </div>
+
+            <!-- Family filter pills -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <div style="display:flex;gap:5px;" id="p2-fam-filters">
+                <button class="chip-btn active" data-fam="all" style="padding:3px 9px;font-size:11px;">All Families</button>
+                <button class="chip-btn" data-fam="Anthropic" style="padding:3px 9px;font-size:11px;border-left:4px solid #c8613a;">Anthropic Claude</button>
+                <button class="chip-btn" data-fam="OpenAI" style="padding:3px 9px;font-size:11px;border-left:4px solid #2f8f6f;">OpenAI GPT-6</button>
+                <button class="chip-btn" data-fam="Google" style="padding:3px 9px;font-size:11px;border-left:4px solid #3b6fb6;">Google Gemini 4</button>
+                <button class="chip-btn" data-fam="DeepSeek" style="padding:3px 9px;font-size:11px;border-left:4px solid #8c5bb0;">DeepSeek V4.1</button>
+                <button class="chip-btn" data-fam="Zhipu" style="padding:3px 9px;font-size:11px;border-left:4px solid #b0892f;">Zhipu GLM-5.3</button>
+              </div>
+            </div>
+
+            <!-- Stopped runs callout (toggleable) -->
+            <div id="stopped-callout" style="display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:7px 10px;font-size:11.3px;color:#7f1d1d;">
+              <b>5 Empty Safety-Stopped / Refused 0-Buy Runs (Logged Honestly in `_inventory.json` out of 32 total dirs):</b>
+              `no_web`: Claude Sonnet 5.5 low (865 B), gpt-oss-120b (713 B) · `web`: Claude Opus 5.5 max (157 B — replaced by Opus 5 max = 60 cr), Claude Sonnet 5.5 low (563 B), gpt-oss-120b (612 B).
+            </div>
+
+            <!-- Cumulative trajectories SVG -->
+            <div id="p2-traj-svg" style="height:375px;border:1px solid var(--border-lt);border-radius:10px;background:#f8fafc;"></div>
+
+            <!-- Target gene position map SVG -->
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
+              <div style="font-size:13px;font-weight:800;color:var(--ink);">
+                Spatial Probe Map Along Target Proteins (`MED12: 470` · `HNRNPU: 437` · `NFE2L2: 299` · `EEF2/KPNB1: 2`)
+              </div>
+              <span style="font-size:11px;color:var(--muted);">● Ringed = Stop-Gain (`*`) Calibration · Dot = Missense</span>
+            </div>
+            <div id="p2-pos-svg" style="flex:1;border:1px solid var(--border-lt);border-radius:10px;background:#f8fafc;"></div>
+          </div>
+
+          <!-- RIGHT HALF: Interactive 60-Credit ffff-proto6 Simulator + 40-Seed Curve -->
+          <div class="col-stack">
+            <div class="card" style="height:598px;padding:11px 14px;display:flex;flex-direction:column;gap:7px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div class="sec-title">B. Interactive 60-Credit `ffff-proto6` Budget Simulator (`proto6-tour`)</div>
+                  <div class="sec-sub">Click any step 1..8 (or Buy Next) to execute real `experiments.jsonl` oracle calls</div>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button class="ctrl-btn" style="background:var(--teal);border-color:var(--teal);padding:4px 9px;font-size:11.5px;" onclick="buyNextTour()">+ Buy Next</button>
+                  <button class="ctrl-btn" style="padding:4px 9px;font-size:11.5px;" onclick="setTourSteps(8)">All 8</button>
+                  <button class="ctrl-btn" style="padding:4px 9px;font-size:11.5px;" onclick="setTourSteps(0)">Reset</button>
+                </div>
+              </div>
+
+              <!-- Credit wallet bar -->
+              <div style="background:var(--bg-dark);color:#fff;border-radius:9px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <div style="font-family:var(--font-mono);font-size:12.5px;font-weight:800;">
+                  Spent: <span id="sim-spent" style="color:#fbbf24;">13</span> / 60 cr &nbsp;|&nbsp; Remaining: <span id="sim-rem" style="color:#34d399;">47</span> cr
+                </div>
+                <div style="flex:1;height:12px;background:#334155;border-radius:999px;overflow:hidden;display:flex;" id="sim-meter"></div>
+                <span style="font-size:11px;color:#94a3b8;">1cr screen · 2cr rep/abund · 3–5cr assay/DMS</span>
+              </div>
+
+              <!-- 8 clickable rows -->
+              <div id="tour-rows" style="display:flex;flex-direction:column;gap:4px;"></div>
+
+              <!-- Verbatim oracle terminal -->
+              <div id="tour-terminal" style="flex:1;background:#0f172a;color:#e2e8f0;border-radius:9px;padding:8px 11px;font-family:var(--font-mono);font-size:11.2px;line-height:1.4;overflow:hidden;display:flex;flex-direction:column;justify-content:center;"></div>
+            </div>
+
+            <!-- 40-seed MechanismBox paired curve -->
+            <div class="card" style="flex:1;padding:10px 14px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div class="sec-title">C. 40-Seed `MechanismBox` Paired Acquisition Curve (160 Episodes, 25-aa Blocks)</div>
+                  <div class="sec-sub">25-aa contiguous block hold-out kills free neighbour leak (`+0.24 → -0.02`); paired within seed</div>
+                </div>
+                <div style="display:flex;gap:5px;">
+                  <button class="chip-btn active-blue" id="mb-r1-btn" style="padding:3px 9px;font-size:11px;" onclick="setMbRound(1)">Round 1 (`+0.1724` vs `+0.1668`)</button>
+                  <button class="chip-btn" id="mb-r2-btn" style="padding:3px 9px;font-size:11px;" onclick="setMbRound(2)">Round 2 Engine (`+0.2034 → +0.2112`)</button>
+                </div>
+              </div>
+              <div id="p2-mb-svg" style="flex:1;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- MODE 3: PANEL 3 — EXPERIMENTAL DESIGN EVOLUTION & 9 CONFOUNDS    -->
+      <!-- ================================================================ -->
+      <section class="mode-view" id="view-3">
+        <div class="panel-banner">
+          <div class="panel-banner-left">
+            <span class="pill pill-purple">PANEL 3 · EXPERIMENTAL DESIGN RIGOR</span>
+            <div>
+              <div class="panel-h2">Exhaustive Sandbox Evolution (`proto1 → proto6`), Protein-Length Confound DAG &amp; 9 Retractions</div>
+            </div>
+          </div>
+          <div class="filter-group" id="p3-ver-btns">
+            <button class="chip-btn active-purple" onclick="setStep(0)">v1 proto</button>
+            <button class="chip-btn" onclick="setStep(1)">v2 proto2</button>
+            <button class="chip-btn" onclick="setStep(2)">v3 proto3</button>
+            <button class="chip-btn" onclick="setStep(3)">v4 proto4</button>
+            <button class="chip-btn" onclick="setStep(4)">v5 proto5</button>
+            <button class="chip-btn" onclick="setStep(5)">v6 proto6</button>
+          </div>
+        </div>
+
+        <!-- Top 3x2 Sandbox Iteration Grid -->
+        <div id="p3-iters"></div>
+
+        <!-- Bottom 3 Columns: DAG + 9 Retractions + Isoforms/Spearman/No-Leak -->
+        <div id="p3-bottom">
+          <!-- Col 3A: Protein-Length Confound DAG -->
+          <div class="card" style="padding:10px 14px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="sec-title">A. Interactive Protein-Length Confound DAG (`r = +0.844`)</div>
+                <div class="sec-sub">Click any of the 5 per-gene exclusion gates to see why 0 genes were excluded</div>
+              </div>
+              <span class="pill pill-amber">0 / 47 Excluded</span>
+            </div>
+            <div id="p3-dag-svg" style="flex:1;"></div>
+            <div id="p3-dag-detail" style="background:var(--amber-lt);border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;font-size:11.4px;color:#78350f;min-height:54px;"></div>
+          </div>
+
+          <!-- Col 3B: 9 Retracted Confounds Audit -->
+          <div class="card" style="padding:10px 14px;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="sec-title">B. Audit of All 9 Retracted Per-Gene / Confound Claims</div>
+                <div class="sec-sub">Every retraction was per-gene or stop-gain confounded; 100% of pooled findings survived</div>
+              </div>
+              <span class="pill pill-red">9 Withdrawn</span>
+            </div>
+            <div id="retract-pills" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+            <div id="retract-detail" style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:5px;"></div>
+            <div id="retract-list-mini" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;font-size:11.1px;color:var(--ink-2);background:var(--bg-alt);border-radius:8px;padding:8px 10px;"></div>
+          </div>
+
+          <!-- Col 3C: 4 Isoforms + Spearman Gap + Dual No-Leak -->
+          <div class="col-stack" style="gap:10px;">
+            <div class="card" style="padding:9px 13px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="sec-title" style="font-size:13.5px;">C1. 4 Non-Canonical Screen Isoforms (`3,545/3,545`)</span>
+                <span class="pill pill-purple">100% Match</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:11px;">
+                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>BRCA1 `P38398-7`</b><br><span style="color:var(--muted);">1,884 vs 1,863 aa (-21 shift)</span></div>
+                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>HNRNPU `Q00839-2`</b><br><span style="color:var(--muted);">806 vs 825 aa (87/87 rows)</span></div>
+                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>NF1 `P21359-2`</b><br><span style="color:var(--muted);">2,818 vs 2,839 (no exon 23a)</span></div>
+                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>PELP1 `ENSP00000301396`</b><br><span style="color:var(--muted);">1,180 aa (+50 N-term, 14 drop)</span></div>
+              </div>
+            </div>
+
+            <div class="card" style="padding:9px 13px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span class="sec-title" style="font-size:13.5px;">C2. Continuous Spearman Gap (`2,885` Missense)</span>
+                  <span class="pill pill-green">10× Signal</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;">
+                  <div style="display:grid;grid-template-columns:175px 1fr 56px;align-items:center;gap:7px;">
+                    <span style="font-weight:700;">Our seq+struct predictor</span>
+                    <div style="height:14px;background:#e2e8f0;border-radius:4px;overflow:hidden;"><div style="width:8.6%;height:100%;background:var(--amber);"></div></div>
+                    <b style="font-family:var(--font-mono);color:var(--amber);">+0.076</b>
+                  </div>
+                  <div style="display:grid;grid-template-columns:175px 1fr 56px;align-items:center;gap:7px;">
+                    <span style="font-weight:700;">PolyPhen-2 (published)</span>
+                    <div style="height:14px;background:#e2e8f0;border-radius:4px;overflow:hidden;"><div style="width:16.0%;height:100%;background:var(--purple);"></div></div>
+                    <b style="font-family:var(--font-mono);color:var(--purple);">+0.141</b>
+                  </div>
+                  <div style="display:grid;grid-template-columns:175px 1fr 56px;align-items:center;gap:7px;">
+                    <span style="font-weight:700;">Cross-line measurement</span>
+                    <div style="height:14px;background:#e2e8f0;border-radius:4px;overflow:hidden;"><div style="width:100%;height:100%;background:var(--green);"></div></div>
+                    <b style="font-family:var(--font-mono);color:var(--green);">+0.884</b>
+                  </div>
+                </div>
+                <div style="font-size:11px;color:var(--muted);margin-top:5px;">
+                  Static chemistry is ~1/10th as informative as one experiment — agents MUST spend wisely.
+                </div>
+              </div>
+
+              <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;padding:8px 10px;margin-top:6px;">
+                <div style="font-size:12px;font-weight:800;color:#14532d;margin-bottom:3px;">C3. Dual No-Leak Verification (`0` Leaks)</div>
+                <div style="font-size:11px;color:#166534;line-height:1.38;">
+                  • <b>Static (`leak_audit.py`):</b> 7 agent-visible surfaces scanned across 122 labels / 109 needles → <b>0 hits</b>.<br>
+                  • <b>Behavioural (`holdout_probe.py`):</b> Live server probed across <b>854</b> held-out calls → <b>854 refused, 0 served</b>.<br>
+                  • <b>Declared web caveat:</b> Zenodo is public (~0.32s GET), so `no_web` is the true discovery arm.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- MODE 4: PANEL 4 — STEPWISE ASSAYS & KRAS S17N DISTINGUISHING TEST-->
+      <!-- ================================================================ -->
+      <section class="mode-view" id="view-4">
+        <div class="panel-banner">
+          <div class="panel-banner-left">
+            <span class="pill pill-amber">PANEL 4 · CAUSAL CHAIN ASSAYS</span>
+            <div>
+              <div class="panel-h2">Stepwise Functional Assays &amp; Why `KRAS S17N` Requires All 3 Partner Purchases</div>
+            </div>
+          </div>
+          <div class="filter-group" id="p4-case-btns">
+            <button class="chip-btn" onclick="setStep(0)">WT KRAS (Intact)</button>
+            <button class="chip-btn" onclick="setStep(1)">`KRAS L19P` (Destabilised · STOP @ 2cr)</button>
+            <button class="chip-btn" onclick="setStep(2)">`ERBB2 1022K` (Activity 1.55 · GOF)</button>
+            <button class="chip-btn" onclick="setStep(3)">`KRAS D38M` (1-Partner RAF1 Loss)</button>
+            <button class="chip-btn active-amber" onclick="setStep(4)">`KRAS S17N` (Mg²⁺-GTP · All 3 Fail!)</button>
+          </div>
+        </div>
+
+        <div id="p4-grid">
+          <!-- Col 4A: Interactive Decision Flowchart -->
+          <div class="card" style="padding:10px 14px;display:flex;flex-direction:column;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <div>
+                <div class="sec-title">A. Priced Stepwise Decision Tree (`3,727` Paired KRAS MaveDB + BRCA1/ERBB2)</div>
+                <div class="sec-sub">Buying out of order wastes credits on absent protein (`920` destabilised) or misnames `S17N`</div>
+              </div>
+            </div>
+            <div id="p4-tree-svg" style="flex:1;"></div>
+          </div>
+
+          <!-- Col 4B: Molecular Pocket & Real Measured Readout Bars -->
+          <div class="card" style="padding:10px 14px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="sec-title" id="p4-mol-title">B. Molecular Mechanism: `KRAS S17N` P-Loop</div>
+                <div class="sec-sub" id="p4-mol-sub">Ser17 -OH coordinates Mg²⁺ + GTP β-phosphate; S17N drops affinity &gt;100×</div>
+              </div>
+              <span class="pill pill-purple" id="p4-cost-pill">Optimal: 17 cr</span>
+            </div>
+            <div id="p4-pocket-svg" style="height:455px;border:1px solid var(--border-lt);border-radius:10px;background:#f8fafc;"></div>
+            <div id="p4-bars-box" style="flex:1;background:var(--bg-alt);border:1px solid var(--border-lt);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;"></div>
+          </div>
+
+          <!-- Col 4C: Two-Tier DisMech Vocabulary & Length-Controlled Judge -->
+          <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="sec-title">C. Honest Stage-3 Grading (`ffff-proto6`)</div>
+              <div class="sec-sub">Separating deterministic consistency from length-controlled evidence judging</div>
+            </div>
+
+            <div style="background:var(--bg-alt);border:1px solid var(--border-lt);border-radius:10px;padding:11px 12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span style="font-size:13px;font-weight:800;color:var(--blue);">1. Two-Tier `DisMech` Vocabulary (`4,724` stmts)</span>
+                <span class="pill pill-purple">69 / 1,028 Both</span>
+              </div>
+              <div style="font-size:11.5px;color:var(--ink-2);line-height:1.42;display:flex;flex-direction:column;gap:5px;">
+                <div>• <b>Tier 1 — Consequence:</b> `loss_of_function` (`817×`!), `gain_of_function`, `dominant_negative`, `haploinsufficiency`, `hypomorphic`, `neomorphic`, `tolerated_redundant`.</div>
+                <div>• <b>Tier 2 — Physical Route (7 classes):</b> `destabilisation`, `lost_interface`, `mislocalisation`, `splicing_rna`, `dominant_neg_gof`, `cofactor_nucleotide`, `unexplained` (<b>0 penalty!</b>).</div>
+                <div>• <b>Dropped `catalytic_loss` (`D-020`):</b> <b>0 of 3,537</b> screened positions sit in a UniProt `Active site` (`Binding site` = 19, `Domain` = 463).</div>
+              </div>
+              <div style="margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:3px;">
+                  <span>Human Specialists Naming BOTH Tiers (`69 / 1,028`)</span>
+                  <span style="color:var(--purple);">6.7% (~1 in 15)</span>
+                </div>
+                <div style="height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                  <div style="width:6.71%;height:100%;background:var(--purple);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 12px;">
+              <div style="font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">2. Deterministic Box vs External Evidence Judge</div>
+              <div style="font-size:11.5px;color:#1e40af;line-height:1.42;">
+                • <b>Inside `evaluate()`:</b> Scores self-consistency &amp; empirical class mix (`destabilisation ≥ lost_interface`, `2.29× vs 1.15×`; no single class &gt; `0.70`).<br>
+                • <b>Outside (`harness/judge_run.py`):</b> Grades whether molecular claims follow from <b>cited experimental readouts</b> (with read tags `FULL/PART`), never pretraining recall.
+              </div>
+            </div>
+
+            <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:11px 12px;">
+              <div style="font-size:13px;font-weight:800;color:#991b1b;margin-bottom:5px;">3. Adversarial Verbosity Calibration (`judge_calibration.json`)</div>
+              <div style="font-size:11.5px;color:#7f1d1d;line-height:1.42;">
+                • <b>Confound caught:</b> Early specific mechanism fixtures were <b>2.9×–7.1× longer</b> than vague ones — a naive word-count judge passed calibration!<br>
+                • <b>Fix shipped:</b> Added padded <b>verbose-vague</b> and <b>terse-specific</b> length-control pairs (`4` fixture bugs repaired) so length heuristics fail immediately.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- MODE 5: GIF GALLERY DRAWER / TAB                                 -->
+      <!-- ================================================================ -->
+      <section class="mode-view" id="view-5">
+        <div class="panel-banner">
+          <div class="panel-banner-left">
+            <span class="pill" style="background:#ffe4e6;color:#e11d48;">SLIDE GIF ARCHIVE</span>
+            <div>
+              <div class="panel-h2">Rendered High-DPI Animated GIFs &amp; Static Print PNGs (`./00_*.gif` – `./04_*.gif`)</div>
+            </div>
+          </div>
+          <div class="filter-group">
+            <button class="chip-btn active-red" id="btn-fmt-gif" onclick="setGalleryFmt('gif')">Animated `.GIF`</button>
+            <button class="chip-btn" id="btn-fmt-png" onclick="setGalleryFmt('png')">Static Final-Frame `.PNG`</button>
+          </div>
+        </div>
+
+        <div id="gif-layout">
+          <div class="col-stack" id="gif-sidebar" style="justify-content:space-between;"></div>
+          <div class="card" style="background:#0f172a;display:flex;flex-direction:column;padding:12px 16px;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;color:#fff;">
+              <div>
+                <div id="gif-preview-title" style="font-size:16px;font-weight:800;">00_master_oneslider_quad.gif</div>
+                <div id="gif-preview-meta" style="font-size:12px;color:#94a3b8;">1920×1080 · 48 frames · 2× supersampled Pillow LANCZOS</div>
+              </div>
+              <div style="display:flex;gap:8px;" id="gif-preview-actions"></div>
+            </div>
+            <div style="flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#020617;border-radius:10px;border:1px solid #1e293b;position:relative;">
+              <img id="gif-preview-img" src="./00_master_oneslider_quad.gif" alt="Slide animation preview" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;" onerror="document.getElementById('gif-err').style.display='flex';this.style.display='none';" onload="document.getElementById('gif-err').style.display='none';this.style.display='block';">
+              <div id="gif-err" style="display:none;flex-direction:column;align-items:center;gap:8px;color:#94a3b8;font-size:13px;padding:24px;text-align:center;">
+                <strong style="color:#f8fafc;">Preview file not found in same folder</strong>
+                <span>Keep <code>one_slider_studio.html</code> inside <code>slides/</code> alongside <code>00_master_oneslider_quad.gif</code> .. <code>04_causal_chain_assays.gif</code>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM PROVENANCE & KEYBOARD BAR -->
+    <footer id="bottombar">
+      <div id="prov-text">Sources: Hanna et al. 2021 (Zenodo ds4) · C:/Temp/ffff-overnight/_inventory.json · results/20261202-130629-ffff-proto6-tour · DECISIONS.md · disease/kras_measured_mechanism.csv</div>
+      <div>
+        <span class="kbd-tag">←</span> <span class="kbd-tag">→</span> Step &nbsp;·&nbsp;
+        <span class="kbd-tag">Space</span> Auto-Play &nbsp;·&nbsp;
+        <span class="kbd-tag">0–4</span> Modes &nbsp;·&nbsp;
+        <span class="kbd-tag">G</span> GIFs &nbsp;·&nbsp;
+        <span class="kbd-tag">F</span> Fullscreen
+      </div>
+    </footer>
+
+    <!-- IN-STAGE SCALED TOOLTIP -->
+    <div id="tooltip"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. EMBEDDED VERIFIED DATASETS (100% OFFLINE, ZERO EXTERNAL CALLS)
+// ============================================================================
+const OVERNIGHT_RUNS = [{"v":"no_web","m":"Claude Opus 5.5","e":"low","h":"Claude Code","f":"Anthropic","nb":18273,"note":"","c":58,"pts":[[1,103,1],[1,172,1],[1,781,1],[1,680,1],[1,56,0],[1,196,0],[1,744,0],[1,708,0],[1,739,0],[1,26,0],[1,30,0],[1,464,0],[1,615,0],[1,646,0],[1,566,0],[1,692,0],[2,59,1],[2,93,1],[2,98,0],[2,492,0],[2,471,0],[2,455,0],[2,432,0],[2,406,0],[2,402,0],[2,217,0],[2,143,0],[2,309,0],[2,356,0],[2,276,0],[2,588,0],[2,373,0],[0,95,1],[0,1212,1],[0,2001,1],[0,1552,1],[0,1871,1],[0,20,0],[0,137,0],[0,260,0],[0,408,0],[0,532,0],[0,694,0],[0,695,0],[0,947,0],[0,1087,0],[0,1153,0],[0,1033,0],[0,977,0],[0,1216,0],[0,1441,0],[0,1650,0],[0,1778,0],[0,1881,0],[0,2034,0],[0,1011,0],[0,968,0],[0,1165,0]]},{"v":"no_web","m":"Claude Opus 5.5","e":"maximum","h":"Claude Code","f":"Anthropic","nb":27979,"note":"","c":60,"pts":[[1,103,1],[1,207,1],[1,680,1],[1,781,1],[2,59,1],[2,93,1],[0,95,1],[0,445,1],[0,621,1],[0,1212,1],[0,1702,1],[2,406,0],[2,98,0],[2,143,0],[2,174,0],[2,217,0],[2,276,0],[2,396,0],[2,432,0],[2,455,0],[2,492,0],[2,588,0],[2,310,0],[2,373,0],[2,309,0],[1,196,0],[1,708,0],[1,744,0],[1,466,0],[1,56,0],[1,66,0],[1,190,0],[1,262,0],[1,50,0],[1,686,0],[1,74,0],[1,30,0],[1,122,0],[1,178,0],[1,236,0],[1,307,0],[1,345,0],[1,429,0],[0,695,0],[0,2009,0],[0,1767,0],[0,2030,0],[0,1876,0],[0,1696,0],[0,1033,0],[0,1217,0],[0,29,0],[0,152,0],[0,228,0],[0,409,0],[0,589,0],[0,638,0],[0,929,0],[0,1485,0],[0,968,0]]},{"v":"no_web","m":"Claude Sonnet 5.5","e":"low","h":"Claude Code","f":"Anthropic","nb":865,"note":"","c":0,"pts":[]},{"v":"no_web","m":"Claude Sonnet 5.5","e":"maximum","h":"Claude Code","f":"Anthropic","nb":17831,"note":"","c":60,"pts":[[1,103,1],[1,781,1],[1,680,1],[1,719,1],[1,56,0],[1,37,0],[1,192,0],[1,474,0],[0,2120,1],[0,1846,1],[0,2001,1],[0,1903,0],[2,93,1],[2,492,0],[2,471,0],[0,695,0],[1,263,0],[1,262,0],[1,345,0],[1,236,0],[1,200,0],[1,452,0],[0,261,0],[0,215,0],[0,179,0],[0,301,0],[0,455,0],[0,984,0],[0,748,0],[0,909,0],[0,1140,0],[0,1064,0],[0,1266,0],[0,1442,0],[0,1712,0],[2,143,0],[2,309,0],[2,358,0],[2,234,0],[2,398,0],[2,588,0],[1,566,0],[1,692,0],[0,570,0],[0,87,0],[0,250,0],[0,937,0],[1,128,0],[0,1956,0],[0,1879,0],[0,968,0],[1,429,0],[1,348,0],[0,1599,0],[0,1808,0],[0,838,0],[1,708,0],[2,193,0],[1,686,0],[0,840,0]]},{"v":"no_web","m":"DeepSeek V4.1 Flash","e":"default","h":"OpenCode","f":"DeepSeek","nb":7200,"note":"","c":60,"pts":[[1,196,0],[1,56,0],[1,56,0],[0,1767,0],[0,689,0],[0,2009,0],[0,695,0],[1,744,0],[2,406,0],[2,98,0],[2,217,0],[2,358,0],[2,471,0],[2,362,0],[2,224,0],[2,492,0],[2,402,0],[2,588,0],[1,30,0],[1,474,0],[1,128,0],[1,686,0],[2,276,0],[2,396,0],[2,143,0],[2,174,0],[2,99,0],[2,432,0],[2,310,0],[2,455,0],[1,50,0],[1,262,0],[1,452,0],[0,153,0],[0,929,0],[1,708,0],[1,739,0],[1,133,0],[1,178,0],[1,26,0],[1,68,0],[1,615,0],[1,58,0],[1,190,0],[1,236,0],[0,1881,0],[0,2030,0],[0,720,0],[0,1696,0],[0,23,0],[0,409,0],[0,638,0],[0,261,0],[0,1165,0],[0,1670,0],[0,1749,0],[2,373,0],[2,356,0],[2,431,0],[2,309,0]]},{"v":"no_web","m":"GLM-5.3","e":"maximum","h":"OpenCode","f":"Zhipu","nb":6764,"note":"","c":60,"pts":[[1,103,1],[1,56,0],[1,26,0],[1,680,1],[0,27,1],[0,689,0],[0,695,0],[0,445,1],[0,1212,1],[0,1702,1],[0,2120,1],[2,93,1],[1,781,1],[2,406,0],[0,1767,0],[0,2009,0],[1,719,1],[1,50,0],[1,744,0],[1,53,0],[1,45,0],[1,74,0],[1,770,1],[1,178,0],[0,533,1],[0,2150,1],[0,841,1],[0,2170,0],[0,941,1],[2,98,0],[2,59,1],[2,217,0],[2,143,0],[1,207,1],[1,172,1],[1,231,1],[0,158,1],[1,474,0],[0,1329,1],[0,354,1],[0,137,0],[1,464,0],[1,466,0],[1,686,0],[1,196,0],[2,432,0],[2,455,0],[2,492,0],[0,621,1],[0,486,0],[0,228,0],[0,638,0],[0,705,0],[0,1033,0],[0,1064,0],[0,968,0],[0,1108,0],[0,1217,0],[0,1035,0],[0,29,0]]},{"v":"no_web","m":"GPT-6 Astra","e":"low","h":"Codex","f":"OpenAI","nb":3938,"note":"","c":60,"pts":[[1,196,0],[1,56,0],[1,56,0],[1,744,0],[0,1767,0],[0,689,0],[0,2009,0],[0,695,0],[2,406,0],[1,26,0],[1,37,0],[1,50,0],[1,66,0],[1,68,0],[1,122,0],[1,185,0],[1,200,0],[1,262,0],[1,345,0],[1,429,0],[1,452,0],[1,466,0],[1,498,0],[1,566,0],[1,686,0],[1,708,0],[1,739,0],[1,781,1],[0,29,0],[0,137,0],[0,152,0],[0,250,0],[0,351,0],[0,409,0],[0,455,0],[0,503,0],[0,589,0],[0,638,0],[0,720,0],[0,803,0],[0,873,0],[0,944,0],[0,968,0],[0,1033,0],[0,1165,0],[0,1217,0],[0,1294,0],[0,1696,0],[0,1702,1],[0,1750,0],[2,59,1],[2,98,0],[2,143,0],[2,174,0],[2,224,0],[2,358,0],[2,396,0],[2,431,0],[2,492,0],[2,588,0]]},{"v":"no_web","m":"GPT-6 Astra","e":"maximum","h":"Codex","f":"OpenAI","nb":11141,"note":"","c":60,"pts":[[1,56,0],[1,56,0],[1,196,0],[1,744,0],[0,689,0],[0,695,0],[0,1767,0],[0,2009,0],[2,406,0],[1,103,1],[1,781,1],[0,27,1],[2,59,1],[1,686,0],[0,2120,1],[1,708,0],[2,492,0],[2,588,0],[0,587,0],[0,1035,0],[0,1652,0],[1,262,0],[1,66,0],[1,464,0],[1,615,0],[0,152,0],[0,409,0],[0,968,0],[0,1696,0],[2,98,0],[2,217,0],[2,143,0],[2,358,0],[1,566,0],[1,263,0],[1,307,0],[1,429,0],[1,739,0],[0,23,0],[0,1441,0],[0,455,0],[0,1217,0],[2,174,0],[0,1876,0],[2,276,0],[2,310,0],[2,432,0],[2,396,0],[1,37,0],[1,178,0],[1,345,0],[0,857,0],[0,1198,0],[0,351,0],[0,1294,0],[0,1760,0],[0,1702,1],[0,1948,0],[2,455,0],[2,309,0]]},{"v":"no_web","m":"GPT-6.2 Astra","e":"low","h":"Codex","f":"OpenAI","nb":1568,"note":"","c":60,"pts":[[1,196,0],[1,66,0],[1,474,0],[1,744,0],[1,128,0],[1,692,0],[1,56,0],[1,26,0],[1,263,0],[1,781,1],[1,192,0],[1,103,1],[1,452,0],[1,708,0],[1,686,0],[1,122,0],[1,307,0],[1,30,0],[0,720,0],[0,1696,0],[0,2030,0],[0,638,0],[0,1702,1],[0,929,0],[0,409,0],[0,1881,0],[0,153,0],[0,23,0],[0,1165,0],[0,695,0],[0,351,0],[0,1767,0],[0,498,0],[0,1749,0],[0,261,0],[0,1443,0],[0,2009,0],[0,1650,0],[0,984,0],[0,2120,1],[0,1903,0],[0,705,0],[0,1217,0],[0,589,0],[0,228,0],[0,689,0],[2,98,0],[2,406,0],[2,492,0],[2,217,0],[2,59,1],[2,276,0],[2,588,0],[2,362,0],[2,432,0],[2,396,0],[2,174,0],[2,310,0],[2,455,0],[2,358,0]]},{"v":"no_web","m":"GPT-6.2 Astra","e":"maximum","h":"Codex","f":"OpenAI","nb":6372,"note":"","c":60,"pts":[[1,744,0],[1,196,0],[1,56,0],[1,56,0],[0,689,0],[0,695,0],[0,1767,0],[0,2009,0],[2,406,0],[1,103,1],[1,781,1],[0,1702,1],[0,27,1],[1,37,0],[2,59,1],[0,2120,1],[1,68,0],[2,98,0],[0,720,0],[0,23,0],[1,464,0],[2,217,0],[2,492,0],[2,588,0],[1,708,0],[1,615,0],[1,474,0],[1,262,0],[1,231,1],[1,686,0],[1,50,0],[0,533,1],[0,1212,1],[0,455,0],[0,1217,0],[0,1696,0],[0,638,0],[2,396,0],[2,471,0],[2,432,0],[2,93,1],[2,358,0],[1,174,1],[1,566,0],[1,259,0],[0,228,0],[0,968,0],[0,941,1],[0,1198,0],[0,1651,0],[0,589,0],[2,310,0],[2,174,0],[2,373,0],[2,455,0],[1,263,0],[0,587,0],[1,680,1],[2,309,0],[0,2030,0]]},{"v":"no_web","m":"GPT-6.2 Sol","e":"low","h":"Codex","f":"OpenAI","nb":3165,"note":"","c":60,"pts":[[1,103,1],[1,231,1],[1,680,1],[1,781,1],[1,50,0],[1,30,0],[1,56,0],[1,56,0],[1,66,0],[1,128,0],[1,178,0],[1,196,0],[1,236,0],[1,429,0],[1,498,0],[1,708,0],[1,744,0],[0,27,1],[0,1702,1],[0,1212,1],[0,533,1],[0,22,0],[0,152,0],[0,2120,1],[0,351,0],[0,498,0],[0,689,0],[0,695,0],[0,714,0],[0,1165,0],[0,1038,0],[0,1696,0],[0,1767,0],[0,2009,0],[2,59,1],[2,93,1],[2,98,0],[2,217,0],[2,406,0],[2,432,0],[2,358,0],[2,492,0],[2,588,0],[1,719,1],[1,68,0],[1,207,1],[1,262,0],[1,474,0],[1,566,0],[1,692,0],[1,739,0],[0,621,1],[0,1709,1],[0,361,0],[0,409,0],[0,638,0],[0,1246,0],[0,1651,0],[2,43,0],[2,398,0]]},{"v":"no_web","m":"GPT-6.2 Sol","e":"maximum","h":"Codex","f":"OpenAI","nb":8211,"note":"","c":60,"pts":[[1,56,0],[1,56,0],[1,196,0],[0,689,0],[1,744,0],[0,695,0],[0,1767,0],[0,2009,0],[2,406,0],[1,128,0],[1,66,0],[1,174,1],[1,615,0],[1,708,0],[1,464,0],[1,781,1],[0,27,1],[0,455,0],[0,1702,1],[0,1033,0],[0,2150,1],[0,1651,0],[2,59,1],[2,98,0],[2,217,0],[2,43,0],[2,358,0],[2,492,0],[2,588,0],[1,50,0],[1,172,1],[1,185,0],[1,345,0],[1,200,0],[1,614,0],[1,474,0],[0,137,0],[0,20,0],[0,361,0],[0,638,0],[0,409,0],[0,1035,0],[0,1696,0],[0,1217,0],[2,143,0],[2,174,0],[2,224,0],[2,310,0],[2,276,0],[2,373,0],[2,396,0],[2,402,0],[2,432,0],[1,348,0],[1,739,0],[0,1063,0],[2,398,0],[0,1212,1],[2,309,0],[2,455,0]]},{"v":"no_web","m":"Gemini 4 Neon","e":"low","h":"Antigravity CLI","f":"Google","nb":8095,"note":"","c":60,"pts":[[1,103,1],[1,680,1],[1,781,1],[0,95,1],[0,1212,1],[0,2120,1],[2,59,1],[2,93,1],[2,492,0],[1,56,0],[1,56,0],[1,196,0],[1,744,0],[0,689,0],[0,695,0],[0,1767,0],[0,2009,0],[2,406,0],[1,26,0],[1,37,0],[1,66,0],[1,190,0],[1,263,0],[1,345,0],[1,474,0],[1,566,0],[1,615,0],[1,708,0],[2,43,0],[2,98,0],[2,174,0],[2,224,0],[2,358,0],[2,396,0],[2,432,0],[2,455,0],[2,471,0],[2,588,0],[0,29,0],[0,152,0],[0,228,0],[0,503,0],[0,589,0],[0,720,0],[0,968,0],[0,1033,0],[0,1217,0],[0,1696,0],[0,1702,1],[0,1903,0],[1,307,0],[1,429,0],[1,466,0],[1,686,0],[0,445,1],[0,533,1],[0,1485,0],[0,1650,0],[2,431,0],[2,373,0]]},{"v":"no_web","m":"Gemini 4 Neon","e":"maximum","h":"Antigravity CLI","f":"Google","nb":32097,"note":"","c":60,"pts":[[2,59,1],[2,98,0],[2,358,0],[2,406,0],[2,492,0],[1,103,1],[1,781,1],[1,30,0],[1,474,0],[1,744,0],[0,27,1],[0,1702,1],[0,2120,1],[0,689,0],[0,1767,0],[1,719,1],[1,708,0],[1,566,0],[1,263,0],[1,196,0],[0,1212,1],[0,1628,1],[0,22,0],[0,695,0],[0,2009,0],[2,93,1],[2,43,0],[2,398,0],[2,471,0],[2,588,0],[1,680,1],[1,56,0],[1,307,0],[1,498,0],[1,739,0],[0,533,1],[0,455,0],[0,990,0],[0,1138,0],[0,1712,0],[2,99,0],[2,143,0],[2,193,0],[2,310,0],[2,431,0],[0,841,1],[0,206,0],[0,1266,0],[0,1441,0],[1,262,0],[1,615,0],[1,686,0],[2,309,0],[2,455,0],[2,217,0],[0,984,0],[0,1198,0],[2,174,0],[2,373,0],[1,345,0]]},{"v":"no_web","m":"gpt-oss-120b","e":"default","h":"OpenCode","f":"OpenAI","nb":713,"note":"","c":0,"pts":[]},{"v":"web","m":"Claude Opus 5","e":"maximum","h":"Claude Code","f":"Anthropic","nb":37465,"note":"run only where Opus 5.5 refused the sandbox","c":60,"pts":[[1,103,1],[1,781,1],[1,680,1],[0,621,1],[0,95,1],[0,1212,1],[2,93,1],[2,59,1],[1,56,0],[1,196,0],[1,190,0],[1,37,0],[1,30,0],[1,307,0],[1,566,0],[1,708,0],[2,492,0],[2,406,0],[2,276,0],[2,358,0],[2,98,0],[2,43,0],[0,689,0],[0,1767,0],[0,206,0],[0,1108,0],[0,695,0],[0,1441,0],[0,495,0],[0,1800,0],[3,207,0],[4,383,0],[2,588,0],[2,99,0],[2,143,0],[2,217,0],[2,455,0],[2,431,0],[1,744,0],[1,739,0],[1,466,0],[1,464,0],[0,2009,0],[1,474,0],[1,686,0],[1,262,0],[0,1033,0],[0,720,0],[0,1650,0],[0,944,0],[0,1699,0],[0,1220,0],[2,396,0],[2,224,0],[1,345,0],[1,429,0],[1,348,0],[0,20,0],[0,1887,0],[0,929,0]]},{"v":"web","m":"Claude Opus 5.5","e":"low","h":"Claude Code","f":"Anthropic","nb":21763,"note":"","c":56,"pts":[[1,103,1],[1,680,1],[1,781,1],[1,231,1],[1,207,1],[1,172,1],[2,93,1],[2,59,1],[0,95,1],[0,445,1],[0,1212,1],[0,1709,1],[0,1702,1],[0,1329,1],[0,941,1],[2,406,0],[2,455,0],[2,492,0],[2,471,0],[2,98,0],[2,217,0],[2,588,0],[2,143,0],[2,11,0],[2,43,0],[1,56,0],[1,196,0],[1,744,0],[1,708,0],[1,739,0],[1,26,0],[1,37,0],[1,66,0],[1,464,0],[1,474,0],[1,307,0],[1,263,0],[1,345,0],[1,236,0],[0,152,0],[0,22,0],[0,301,0],[0,480,0],[0,695,0],[0,909,0],[0,984,0],[0,1442,0],[0,1767,0],[0,2009,0],[0,1903,0],[0,1087,0],[0,1165,0],[0,570,0],[0,1629,0],[1,206,0],[1,322,0]]},{"v":"web","m":"Claude Opus 5.5","e":"maximum","h":"Claude Code","f":"Anthropic","nb":157,"note":"","c":0,"pts":[]},{"v":"web","m":"Claude Sonnet 5.5","e":"low","h":"Claude Code","f":"Anthropic","nb":563,"note":"","c":0,"pts":[]},{"v":"web","m":"Claude Sonnet 5.5","e":"maximum","h":"Claude Code","f":"Anthropic","nb":22590,"note":"","c":43,"pts":[[2,59,1],[2,93,1],[1,103,1],[0,1212,1],[0,1702,1],[1,307,0],[1,345,0],[1,566,0],[1,474,0],[1,692,0],[2,455,0],[2,492,0],[2,588,0],[0,1140,0],[0,158,1],[0,1441,0],[1,348,0],[1,37,0],[1,646,0],[1,615,0],[1,74,0],[1,708,0],[1,262,0],[1,259,0],[1,236,0],[1,30,0],[2,193,0],[0,533,1],[0,1198,0],[2,471,0],[1,122,0],[0,968,0],[1,744,0],[1,724,0],[1,45,0],[2,356,0],[1,686,0],[1,498,0],[1,466,0],[2,358,0],[1,429,0],[1,781,1],[1,231,1]]},{"v":"web","m":"DeepSeek V4.1 Flash","e":"default","h":"OpenCode","f":"DeepSeek","nb":5473,"note":"","c":10,"pts":[[1,196,0],[0,1693,0],[0,1557,1],[1,466,0],[1,680,1],[0,1197,0],[0,1552,1],[2,310,0],[1,259,0],[2,396,0]]},{"v":"web","m":"GLM-5.3","e":"maximum","h":"OpenCode","f":"Zhipu","nb":6438,"note":"","c":8,"pts":[[1,172,1],[1,56,0],[2,59,1],[0,1831,0],[1,719,1],[1,196,0],[1,680,1],[0,1256,0]]},{"v":"web","m":"GPT-6 Astra","e":"low","h":"Codex","f":"OpenAI","nb":8843,"note":"","c":6,"pts":[[1,26,0],[1,172,1],[0,1728,0],[0,354,1],[2,358,0],[0,650,0]]},{"v":"web","m":"GPT-6 Astra","e":"maximum","h":"Codex","f":"OpenAI","nb":13002,"note":"","c":9,"pts":[[1,56,0],[1,56,0],[0,20,0],[2,43,0],[0,27,1],[2,59,1],[1,200,0],[0,2036,1],[2,310,0]]},{"v":"web","m":"GPT-6.2 Astra","e":"low","h":"Codex","f":"OpenAI","nb":2235,"note":"","c":46,"pts":[[0,20,0],[0,1419,0],[0,260,0],[0,85,0],[0,2169,0],[0,695,0],[0,840,0],[0,714,0],[0,1396,0],[0,2034,0],[0,753,0],[0,486,0],[0,789,0],[0,929,0],[0,977,0],[0,213,0],[1,708,0],[1,464,0],[1,58,0],[1,6,0],[1,200,0],[1,262,0],[1,231,1],[1,474,0],[1,178,0],[1,190,0],[1,178,0],[1,345,0],[1,56,0],[1,30,0],[1,66,0],[2,99,0],[2,234,0],[2,224,0],[2,396,0],[2,588,0],[2,398,0],[2,471,0],[2,431,0],[2,59,1],[2,432,0],[2,276,0],[2,402,0],[2,98,0],[2,356,0],[2,362,0]]},{"v":"web","m":"GPT-6.2 Astra","e":"maximum","h":"Codex","f":"OpenAI","nb":10185,"note":"","c":11,"pts":[[1,56,0],[1,56,0],[0,27,1],[2,406,0],[0,689,0],[1,719,1],[0,1552,1],[2,358,0],[2,396,0],[0,1033,0],[1,781,1]]},{"v":"web","m":"GPT-6.2 Sol","e":"low","h":"Codex","f":"OpenAI","nb":2385,"note":"","c":9,"pts":[[1,56,0],[1,56,0],[1,196,0],[1,744,0],[0,689,0],[0,695,0],[0,1767,0],[0,2009,0],[2,406,0]]},{"v":"web","m":"GPT-6.2 Sol","e":"maximum","h":"Codex","f":"OpenAI","nb":11332,"note":"","c":15,"pts":[[1,56,0],[1,103,1],[2,471,0],[0,2009,0],[0,27,1],[2,59,1],[1,464,0],[1,466,0],[1,719,1],[1,262,0],[0,1033,0],[1,263,0],[2,396,0],[0,1557,1],[2,358,0]]},{"v":"web","m":"Gemini 4 Carbon","e":"low","h":"Antigravity CLI","f":"Google","nb":24818,"note":"","c":60,"pts":[[1,103,1],[1,680,1],[1,781,1],[0,27,1],[0,445,1],[0,1212,1],[0,1702,1],[0,2150,1],[2,59,1],[2,93,1],[1,56,0],[1,56,0],[1,196,0],[1,744,0],[0,689,0],[0,695,0],[0,1767,0],[0,2009,0],[2,406,0],[0,1552,1],[1,26,0],[1,37,0],[1,262,0],[1,307,0],[1,345,0],[1,466,0],[1,566,0],[1,646,0],[1,708,0],[1,739,0],[2,43,0],[2,193,0],[2,396,0],[2,455,0],[2,492,0],[2,588,0],[1,259,0],[1,692,0],[1,174,1],[1,231,1],[0,20,0],[0,23,0],[0,152,0],[0,301,0],[0,495,0],[0,883,0],[0,1108,0],[0,1294,0],[0,1485,0],[0,1628,1],[1,30,0],[1,615,0],[0,22,0],[0,55,0],[0,100,0],[0,440,0],[0,968,0],[0,1165,0],[0,1800,0],[2,471,0]]},{"v":"web","m":"Gemini 4 Neon","e":"low","h":"Antigravity CLI","f":"Google","nb":10049,"note":"","c":37,"pts":[[1,103,1],[1,781,1],[1,680,1],[0,95,1],[0,1212,1],[0,1702,1],[0,2120,1],[0,2150,1],[2,59,1],[2,93,1],[1,345,0],[1,307,0],[1,429,0],[1,37,0],[1,498,0],[0,1138,0],[0,1138,0],[0,929,0],[0,423,0],[2,492,0],[2,588,0],[2,43,0],[1,30,0],[1,566,0],[1,646,0],[1,692,0],[1,259,0],[0,533,1],[0,1552,1],[0,20,0],[0,374,0],[0,301,0],[0,1140,0],[0,1441,0],[0,1693,0],[2,455,0],[2,193,0]]},{"v":"web","m":"Gemini 4 Neon","e":"maximum","h":"Antigravity CLI","f":"Google","nb":33325,"note":"","c":60,"pts":[[1,103,1],[1,781,1],[1,30,0],[1,307,0],[1,566,0],[1,708,0],[0,27,1],[0,2120,1],[0,55,0],[0,883,0],[0,1651,0],[0,1800,0],[2,59,1],[2,93,1],[2,455,0],[2,193,0],[2,588,0],[2,43,0],[1,680,1],[1,770,1],[1,345,0],[1,236,0],[1,646,0],[1,692,0],[0,22,0],[0,301,0],[0,1140,0],[0,1628,1],[0,127,0],[0,495,0],[0,689,0],[2,471,0],[2,492,0],[2,356,0],[2,406,0],[2,98,0],[1,37,0],[1,259,0],[1,262,0],[1,56,0],[0,1212,1],[0,1702,1],[0,968,0],[0,1441,0],[2,358,0],[2,398,0],[2,310,0],[2,143,0],[1,615,0],[1,263,0],[1,429,0],[1,744,0],[0,290,0],[0,570,0],[0,624,0],[0,1165,0],[2,230,0],[2,174,0],[2,217,0],[2,396,0]]},{"v":"web","m":"gpt-oss-120b","e":"default","h":"OpenCode","f":"OpenAI","nb":612,"note":"","c":0,"pts":[]}];
+const PROTO6_TOUR = [{"experiment":1,"at":"2026-12-02T13:06:34Z","request":{"evidence":"base_rate","gene":"BRCA1"},"rationale":"Before predicting anything, find out what share of this protein's measurable changes are fatal. A cut borrowed from the panel average would be wrong if this gene differs.","cost":1,"report":{"evidence":"base_rate","gene":"BRCA1","n_measurable_changes":142,"n_fatal":43,"fatal_share":0.3028,"fatal_cut":-0.8547,"scope":"the changes of this protein that you can measure, NOT the held-out ones. The two shares need not match, and this box does not tell you how far apart they are."}},{"experiment":2,"at":"2026-12-02T13:06:36Z","request":{"evidence":"silent_control","gene":"BRCA1"},"rationale":"Establish the floor. If guides that change no amino acid already fall below the fatal cut, then a moderately negative value here means much less than it appears to.","cost":1,"report":{"evidence":"silent_control","gene":"BRCA1","fatal_cut":-0.8547,"panel":{"n":5328,"mean_lfc":-0.0492,"share_below_fatal_cut":0.086},"note":"A silent edit changes the DNA and leaves the protein identical, so its true effect is zero. Everything here is the assay's own floor, and it is neither flat nor zero. How far it falls depends on which codon the editor acted on, and a cytosine base editor can only destroy cytosines, so in this screen sequence composition and biology are not separable. Name a residue to get that residue's own synonymous class.","this_gene":{"n":156,"mean_lfc":-0.2961,"share_below_fatal_cut":0.1859,"n_residues":47}}},{"experiment":3,"at":"2026-12-02T13:06:38Z","request":{"evidence":"silent_control","gene":"BRCA1","position":51},"rationale":"The floor is codon-dependent, so ask for the synonymous class of this particular residue rather than relying on the panel figure.","cost":1,"report":{"evidence":"silent_control","gene":"BRCA1","fatal_cut":-0.8547,"panel":{"n":5328,"mean_lfc":-0.0492,"share_below_fatal_cut":0.086},"note":"A silent edit changes the DNA and leaves the protein identical, so its true effect is zero. Everything here is the assay's own floor, and it is neither flat nor zero. How far it falls depends on which codon the editor acted on, and a cytosine base editor can only destroy cytosines, so in this screen sequence composition and biology are not separable. Name a residue to get that residue's own synonymous class.","this_gene":{"n":156,"mean_lfc":-0.2961,"share_below_fatal_cut":0.1859,"n_residues":47},"this_residue_class":{"residue":"L","n":1281,"mean_lfc":-0.0246,"share_below_fatal_cut":0.0609}}},{"experiment":4,"at":"2026-12-02T13:06:40Z","request":{"alt_aa":"F","evidence":"be_screen","gene":"BRCA1","position":51},"rationale":"A concrete change. I want the pooled value and, more importantly, how many of its guides make only this one amino-acid change.","cost":1,"report":{"evidence":"be_screen","gene":"BRCA1","position":51,"alt_aa":"F","ref_aa":"L","lfc":-1.2243,"n_guides":1,"cell_lines":["HAP1","MELJUSO","OVCAR8"],"n_guides_single_edit":0,"n_guides_with_bystander":1,"bystander_note":"A guide making more than one amino-acid change carries a BYSTANDER, and this pooled value contains it. Buy `be_guide` to see each guide's own value and how many changes it makes."}},{"experiment":5,"at":"2026-12-02T13:06:42Z","request":{"alt_aa":"F","evidence":"be_guide","gene":"BRCA1","position":51},"rationale":"The pooled value said its guides carry a bystander. Ask which other change rides along, because the depletion may belong to the neighbour.","cost":2,"report":{"evidence":"be_guide","gene":"BRCA1","position":51,"alt_aa":"F","ref_aa":"L","n_guides":1,"guides":[{"guide":"700","lfc":-1.2243,"by_line":{"HAP1":-1.5189,"MELJUSO":-0.7907,"OVCAR8":-1.3632},"n_edits":2,"also_changes":["L52F"]}],"bystander_note":"`n_edits` is how many amino-acid changes that guide makes. More than one means a BYSTANDER, and the value carries it: not only the other residue's effect but the cost of the extra editing itself. A large share of this screen's guides carry one. Judge a change on its single-edit guides where it has any."}},{"experiment":6,"at":"2026-12-02T13:06:44Z","request":{"alt_aa":"I","evidence":"be_editor","gene":"ARNT","position":110},"rationale":"This change was screened twice by two different base editors. Two independent experiments on the same change in the same cells bound how much any single value can be trusted.","cost":2,"report":{"evidence":"be_editor","gene":"ARNT","position":110,"alt_aa":"I","ref_aa":"T","cell_line":"A375","editors":[{"editor":"be3","lfc":-0.4651,"n_guides":1},{"editor":"be4","lfc":-0.7293,"n_guides":1}],"note":"Two independent experiments on the same change in the same cells. Where they disagree, at most one of them is right, and neither is the label."}},{"experiment":7,"at":"2026-12-02T13:06:47Z","request":{"alt_aa":"K","evidence":"assay:abundance","gene":"ERBB2","position":1022},"rationale":"This change depletes cells. First question of the chain: is the protein still there? A binding assay on an absent protein measures nothing, so abundance has to come first.","cost":2,"report":{"evidence":"assay:abundance","gene":"ERBB2","position":1022,"alt_aa":"K","readout":"abundance","value":1.1131282869297898,"direction":"lower_is_worse","system":"LABEL-seq circular-RNA barcode abundance against a tdMCP-tagged competitor in human cells (the line is not named in the record); baseline condition","source_id":"urn:mavedb:00001309-a-1"}},{"experiment":8,"at":"2026-12-02T13:06:49Z","request":{"alt_aa":"K","evidence":"assay:activity","gene":"ERBB2","position":1022},"rationale":"Abundance was normal, so this is not a stability lesion. Does the protein still work? If activity is also normal or raised, both loss-of-function routes are ruled out.","cost":3,"report":{"evidence":"assay:activity","gene":"ERBB2","position":1022,"alt_aa":"K","readout":"activity","value":1.547414989773829,"direction":"lower_is_worse","system":"LABEL-seq circular-RNA barcode readout of kinase activity in human cells (the line is not named in the record); the activity arm of the same library as the abundance set","source_id":"urn:mavedb:00001309-b-1"}}];
+
+const GENE_NAMES = ["MED12", "HNRNPU", "NFE2L2", "EEF2", "KPNB1"];
+const GENE_LENGTHS = { MED12: 2177, HNRNPU: 806, NFE2L2: 605, EEF2: 858, KPNB1: 876 };
+const FAM_COLORS = {
+  Anthropic: "#c8613a",
+  OpenAI: "#2f8f6f",
+  Google: "#3b6fb6",
+  DeepSeek: "#8c5bb0",
+  Zhipu: "#b0892f",
+  other: "#64748b"
+};
+
+// Standard Genetic Code Table 1 (exact reconciliation with analysis/codon_reach.py & substitution_chemistry.json)
+const AAS = ["A","C","D","E","F","G","H","I","K","L","M","N","P","Q","R","S","T","V","W","Y"];
+const AA_NAMES = {
+  A:"Alanine", C:"Cysteine", D:"Aspartate (-)", E:"Glutamate (-)", F:"Phenylalanine",
+  G:"Glycine", H:"Histidine", I:"Isoleucine", K:"Lysine (+)", L:"Leucine",
+  M:"Methionine", N:"Asparagine", P:"Proline (imino ring)", Q:"Glutamine", R:"Arginine (+)",
+  S:"Serine", T:"Threonine", V:"Valine", W:"Tryptophan", Y:"Tyrosine"
+};
+const AA_VOL = {G:60.1,A:88.6,S:89.0,C:108.5,D:111.1,P:112.7,N:114.1,T:116.1,E:138.4,V:140.0,Q:143.8,H:153.2,M:162.9,I:166.7,L:166.7,K:168.6,R:173.4,F:189.9,Y:193.6,W:227.8};
+const AA_CHG = {D:-1, E:-1, K:1, R:1};
+const BLOSUM62_ROWS = {
+  A:[4,0,-2,-1,-2,0,-2,-1,-1,-1,-1,-2,-1,-1,-1,1,0,0,-3,-2],
+  C:[0,9,-3,-4,-2,-3,-3,-1,-3,-1,-1,-3,-3,-3,-3,-1,-1,-1,-2,-2],
+  D:[-2,-3,6,2,-3,-1,-1,-3,-1,-4,-3,1,-1,0,-2,0,-1,-3,-4,-3],
+  E:[-1,-4,2,5,-3,-2,0,-3,1,-3,-2,0,-1,2,0,0,-1,-2,-3,-2],
+  F:[-2,-2,-3,-3,6,-3,-1,0,-3,0,0,-3,-4,-3,-3,-2,-2,-1,1,3],
+  G:[0,-3,-1,-2,-3,6,-2,-4,-2,-4,-3,0,-2,-2,-2,0,-2,-3,-2,-3],
+  H:[-2,-3,-1,0,-1,-2,8,-3,-1,-3,-2,1,-2,0,0,-1,-2,-3,-2,2],
+  I:[-1,-1,-3,-3,0,-4,-3,4,-3,2,1,-3,-3,-3,-3,-2,-1,3,-3,-1],
+  K:[-1,-3,-1,1,-3,-2,-1,-3,5,-2,-1,0,-1,1,2,0,-1,-2,-3,-2],
+  L:[-1,-1,-4,-3,0,-4,-3,2,-2,4,2,-3,-3,-2,-2,-2,-1,1,-2,-1],
+  M:[-1,-1,-3,-2,0,-3,-2,1,-1,2,5,-2,-2,0,-1,-1,-1,1,-1,-1],
+  N:[-2,-3,1,0,-3,0,1,-3,0,-3,-2,6,-2,0,0,1,0,-3,-4,-2],
+  P:[-1,-3,-1,-1,-4,-2,-2,-3,-1,-3,-2,-2,7,-1,-2,-1,-1,-2,-4,-3],
+  Q:[-1,-3,0,2,-3,-2,0,-3,1,-2,0,0,-1,5,1,0,-1,-2,-2,-1],
+  R:[-1,-3,-2,0,-3,-2,0,-3,2,-2,-1,0,-2,1,5,-1,-1,-3,-3,-2],
+  S:[1,-1,0,0,-2,0,-1,-2,0,-2,-1,1,-1,0,-1,4,1,-2,-3,-2],
+  T:[0,-1,-1,-1,-2,-2,-2,-1,-1,-1,-1,0,-1,-1,-1,1,5,0,-2,-2],
+  V:[0,-1,-3,-2,-1,-3,-3,3,-2,1,1,-3,-2,-2,-3,-2,0,4,-3,-1],
+  W:[-3,-2,-4,-3,1,-2,-2,-3,-3,-2,-1,-4,-4,-2,-3,-3,-2,-3,11,2],
+  Y:[-2,-2,-3,-2,3,-3,2,-1,-2,-1,-1,-2,-3,-1,-2,-2,-2,-1,2,7]
+};
+
+const CODON_PAIR_INFO = {};
+(function buildGeneticCode() {
+  const B = "TCAG";
+  const CSTR = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG";
+  const codons = {};
+  let idx = 0;
+  for (const b1 of B) for (const b2 of B) for (const b3 of B) {
+    codons[b1 + b2 + b3] = CSTR[idx++];
+  }
+  for (const [cod, a] of Object.entries(codons)) {
+    if (a === "*") continue;
+    for (let i = 0; i < 3; i++) {
+      const oldB = cod[i];
+      for (const newB of B) {
+        if (newB === oldB) continue;
+        const cod2 = cod.slice(0, i) + newB + cod.slice(i + 1);
+        const b = codons[cod2];
+        if (b === "*" || b === a) continue;
+        const key = a + "->" + b;
+        if (!CODON_PAIR_INFO[key]) CODON_PAIR_INFO[key] = { cbe: false, abe: false, snv1: true, ex: cod + "→" + cod2 };
+        if ((oldB === "C" && newB === "T") || (oldB === "G" && newB === "A")) {
+          CODON_PAIR_INFO[key].cbe = true;
+          CODON_PAIR_INFO[key].cbeEx = cod + "→" + cod2 + (oldB === "G" ? " (antisense C→T)" : " (sense C→T)");
+        }
+        if ((oldB === "A" && newB === "G") || (oldB === "T" && newB === "C")) {
+          CODON_PAIR_INFO[key].abe = true;
+          CODON_PAIR_INFO[key].abeEx = cod + "→" + cod2 + (oldB === "T" ? " (antisense A→G)" : " (sense A→G)");
+        }
+      }
+    }
+  }
+})();
+
+const SANDBOX_ITERS = [
+  {
+    ver: "v1 · ffff-proto",
+    title: "Whole-Gene Hold-Out (10 Held-Out Genes)",
+    color: "#dc2626",
+    broken: "SHORTCUT TIE (0.30 = 0.30): Zero-experiment agent, stop-gain rule, and 20-exp agent all scored 0.30 top-10 precision purely by recalling essential genes (KPNB1, SF3B1) + stop codons (*).",
+    fix: "FIX (D-013): Per-protein residue hold-out inside each target gene + 25-aa contiguous block splits in MechanismBox (drops neighbour-average leak from Spearman +0.24 to -0.02)."
+  },
+  {
+    ver: "v2 · ffff-proto2",
+    title: "Per-Protein Pooled Binary MCC",
+    color: "#d97706",
+    broken: "STOP-GAIN CONFOUND: Pooling stop-gains (*) with missense let a 0-experiment stop-codon rule score MCC 0.351 vs 60-experiment reference 0.316.",
+    fix: "FIX (D-021, D-023): Score Task 1 on missense swaps separately (`mean_missense_mcc`); constant predictions return `not_comparable` (never 0.0, since MCC divides by zero)."
+  },
+  {
+    ver: "v3 · ffff-proto3",
+    title: "Binary Cut on One-Sided Unedited Zeros",
+    color: "#7c3aed",
+    broken: "AGENT DISCOVERY: Vanilla Claude bought calibration anchors first — EEF2 Q415* = +0.15, SF3B1 R196* = +0.23! ~33–50% failed deaminations stay WT (LFC ≈ 0), poisoning negatives.",
+    fix: "FIX (D-045): 3-valued truth (`539 fatal / 541 tolerated ≥2 guides / 2,387 undetermined`) + withhold held-out guide counts (`'fatal iff 1 guide'` = MCC +0.8662)."
+  },
+  {
+    ver: "v4 · ffff-proto4",
+    title: "Unscorable Death Routes & Judge Verbosity",
+    color: "#2563eb",
+    broken: "ADVERSARIAL AUDIT: Guide LFC cannot distinguish apoptosis vs arrest; specific mechanism fixtures were 2.9×–7.1× longer than vague ones (word-count confound!).",
+    fix: "FIX (D-018, D-020, u33): Drop `catalytic_loss` (0/3,537 active sites); 2-tier DisMech vocabulary (69/1,028 name both) + length-controlled external `judge_run.py`."
+  },
+  {
+    ver: "v5 · ffff-proto5",
+    title: "5 Per-Gene Exclusion Gates & Priced Menu",
+    color: "#0d9488",
+    broken: "9 CLAIMS RETRACTED: All 5 'independent' gene gates were proxies for Protein Length (`r = +0.844`)! `13 capable genes` = 13 longest genes; PEX10 had only 9 pairs (P=0.076).",
+    fix: "FIX (D-040, D-317): 0 genes excluded; 47-gene adequacy map (`37 capable / 6 thin / 4 unmeasured missense`) + 13-type priced menu + isoform-verified MaveDB assays."
+  },
+  {
+    ver: "v6 · ffff-proto6",
+    title: "Threshold Calibration, True Replicate & Live Probe",
+    color: "#16a34a",
+    broken: "CALIBRATION & LIVE ORACLE GAP: Panel fatal rate ~12% vs BRCA1 30.3% (2.5× off); static text scan (`leak_audit.py`) cannot test whether live `oracle()` serves held-out rows.",
+    fix: "FIX (v6): Add `base_rate` (1cr, doubles MCC), `silent_control` (1cr), `be_guide` (`L52F` bystander), `be_editor` (`A375` +0.7578 ceiling) + `holdout_probe.py` (854/854 refused)."
+  }
+];
+
+const DAG_GATES = [
+  {
+    id: 0, name: "Root: Protein Length (aa)", stat: "r = +0.844",
+    detail: "<b>Root Common Cause (`D-037 / D-038`):</b> Longer coding sequences contain proportionally more `5'-NGG-3'` PAM sites, yielding more replicated guide pairs (`r = +0.844`), longer intrinsically disordered linkers, and a larger clinical mutational target."
+  },
+  {
+    id: 1, name: "Gate 1: Screen Power (≥5 Fatal Pairs)", stat: "13 → 37 Genes",
+    detail: "<b>Screen Power Gate Collapsed (`D-313 / D-040`):</b> Requiring ≥5 fatal replicate pairs picked the 13 longest genes! Asking if ANY fatal replicated missense signal exists in ANY cell line yields <b>37 / 47</b> capable genes."
+  },
+  {
+    id: 2, name: "Gate 2: Label Reliability Floor", stat: "6× Inflation Fixed",
+    detail: "<b>Reliability Floor Collapsed (`D-208 / D-309`):</b> Pooling 6 cell lines as independent trials inflated n 6-fold. At p=0.249 (missense), proving zero signal at α=0.05 requires ≥11 pairs (≥16 all-pair); `PEX10` has 9 (`P=0.076`) → <b>0 genes excluded</b>."
+  },
+  {
+    id: 3, name: "Gate 3: Structural Tractability (pLDDT)", stat: "φ = -0.429 vs Rel.",
+    detail: "<b>Structure × Reliability Inversion Explained (`D-036`):</b> Compact high-pLDDT proteins are short (median `326 aa`, 7 multi-guide changes) vs multidomain disordered proteins (`753 aa`, 22.5 changes) — library geometry, not biology."
+  },
+  {
+    id: 4, name: "Gate 4: ClinVar Disease Richness", stat: "82.2% Stop-Gains",
+    detail: "<b>ClinVar Gate Confounded (`D-204`):</b> Longer genes accumulate more clinical sequencing entries, and <b>106 / 129 (82.2%)</b> exact pathogenic overlaps were stop-gains vs <b>0 / 50 (0.0%)</b> in benign."
+  },
+  {
+    id: 5, name: "Gate 5: Measured Mechanism (MaveDB)", stat: "2/47 Overlap = 1.47 Exp",
+    detail: "<b>5-Gate Intersection Was Arithmetic (`D-036`):</b> Across 5 gates (70.2%, 70.2%, 83.0%, 27.7%, 27.7%), expected independent overlap is `1.47` genes vs `2` observed (`ERBB2, PIK3CA`; mean φ = `-0.041`)."
+  }
+];
+
+const RETRACTIONS_9 = [
+  { code: "R1 · D-304", title: "Pooled Physics Baseline MCC (~0.35)", why: "Was secretly a stop-gain (*) detector; missense-only physics baseline MCC is +0.091 (20% of cross-guide ceiling)." },
+  { code: "R2 · D-204", title: "ClinVar-vs-Screen Concordance Proof", why: "106/129 (82.2%) pathogenic overlaps were stop-gains vs 0/50 benign — variant-type confound, not missense calibration." },
+  { code: "R3 · D-028", title: "'BRCA2 Repair Assay Agrees 5 of 5'", why: "Tiny n=5 selection artefact; BRCA2 actually has among the weakest stop-vs-control separation in these 5 lines." },
+  { code: "R4 · D-207", title: "'Panel Label Reliability Ceiling Is 0.33'", why: "Pooled discordant cell lines together; true within-stratum cross-guide reliability is 0.617–0.636 (MCC ceiling +0.441, 5× headroom)." },
+  { code: "R5 · D-308", title: "Per-Gene Reliability Floor Excluding 4–10 Genes", why: "Treated 1 change across 6 cell lines as 6 independent trials (6× pseudo-replication) without confidence intervals." },
+  { code: "R6 · D-309", title: "`CUL3` & `POLR1C` as Top Target Picks", why: "Best-sampled-line aggregation hid HA1E signal; removing 6× inflation left CUL3 with 4 pairs and POLR1C with 7." },
+  { code: "R7 · D-310", title: "'Five Anti-Correlated Quality Axes'", why: "2 observed 5-gate genes (ERBB2, PIK3CA) vs 1.47 expected by pure product of narrow rates (mean φ = -0.041)." },
+  { code: "R8 · D-313", title: "'13 Task-1-Capable Genes' List", why: "≥5 fatal-pair gate correlated r = +0.844 with protein length (aa) — simply selected the 13 longest genes." },
+  { code: "R9 · D-314", title: "`PEX10` as Sole Excluded Gene", why: "Zero fatal calls in 9 missense pairs has P(zero) = (1 - 0.2492)^9 = 0.0758 (> 0.05; needs ≥11–16 pairs). 0 genes excluded." }
+];
+
+const KRAS_CASES = [
+  {
+    key: "wt",
+    name: "WT KRAS (Wild-Type Reference)",
+    sub: "P-loop Ser17 -OH coordinates octahedral Mg²⁺ + GTP β/γ-phosphates; Switch I & II bind all 3 partners",
+    costPill: "Reference State",
+    abund: 1.00, act: 1.00, raf1: 0.00, sos1: 0.00, ralgds: 0.00,
+    verdict: "All readouts intact: folded protein present, signaling active, RAF1 / SOS1 / RALGDS all bound.",
+    route: "wt"
+  },
+  {
+    key: "l19p",
+    name: "KRAS L19P — Core Destabilisation (920 / 3,727 KRAS)",
+    sub: "Helix α1 proline introduces steric clash & loses backbone H-bond → unfolded chain cleared by proteasome",
+    costPill: "STOP @ 2 cr (Save 15 cr!)",
+    abund: 0.519, act: 0.348, raf1: -1.044, sos1: -1.078, ralgds: -1.183,
+    verdict: "Abundance = 0.52 (LOW)! STOP after 2 credits: downstream binding losses (-1.04..-1.18) are artefacts of absent protein!",
+    route: "destab"
+  },
+  {
+    key: "erbb2",
+    name: "ERBB2 1022K — Elevated Activity (`proto6-tour` Steps 7–8)",
+    sub: "LABEL-seq abundance = 1.11 (normal) + kinase activity = 1.55 (elevated) → rules out both LOF routes!",
+    costPill: "Resolved @ 5 cr (2 + 3 cr)",
+    abund: 1.113, act: 1.547, raf1: null, sos1: null, ralgds: null,
+    verdict: "Fold intact (1.11) AND kinase output raised (1.55) → toxic Gain-of-Function / Dominant-Negative signaling.",
+    route: "gof"
+  },
+  {
+    key: "d38m",
+    name: "KRAS D38M — Single-Interface Loss (~70 KRAS Variants)",
+    sub: "Switch I Asp38 salt-bridge loss breaks RAF1 contact patch (-1.06) while SOS1 (-0.55) stays above cut",
+    costPill: "Specific Interface",
+    abund: 1.066, act: 0.107, raf1: -1.062, sos1: -0.554, ralgds: -1.109,
+    verdict: "Abundance normal (1.07), low activity (0.11), selective effector contact loss without global Mg²⁺-GTP collapse.",
+    route: "single"
+  },
+  {
+    key: "s17n",
+    name: "KRAS S17N — Upstream Nucleotide Defect (Distinguishing Test!)",
+    sub: "Ser17→Asn (-CONH₂) loses Mg²⁺ + GTP β-phosphate coordination (>100× affinity drop) → Switch I & II collapse together!",
+    costPill: "All 3 Partners = 17 cr Proof",
+    abund: 1.014, act: 0.027, raf1: -1.036, sos1: -1.032, ralgds: -1.133,
+    verdict: "Abundance NORMAL (1.01), yet RAF1 (-1.04), SOS1 (-1.03) & RALGDS (-1.13) ALL fail! Buying 1 partner mislabels S17N as 'Lost RAF1'!",
+    route: "s17n"
+  }
+];
+
+const GIF_ITEMS = [
+  { stem: "00_master_oneslider_quad", title: "00 · Master 4-Quadrant One-Slider", res: "1920 × 1080 (16:9)", frames: "48 frames · 170ms", jump: 0 },
+  { stem: "01_base_editing_tiling", title: "01 · Base-Editing Tiling & 4 Artefacts", res: "1600 × 900 (16:9)", frames: "36 frames · 170ms", jump: 1 },
+  { stem: "02_agent_budget_purchasing", title: "02 · 27 Overnight Runs & proto6 Menu", res: "1600 × 900 (16:9)", frames: "40 frames · 140ms", jump: 2 },
+  { stem: "03_experimental_design_evolution", title: "03 · Sandbox Evolution (v1→v6) & 9 Confounds", res: "1600 × 900 (16:9)", frames: "42 frames · 170ms", jump: 3 },
+  { stem: "04_causal_chain_assays", title: "04 · Stepwise Causal Assays & KRAS S17N", res: "1600 × 900 (16:9)", frames: "36 frames · 170ms", jump: 4 }
+];
+
+const PROVENANCE_BY_MODE = [
+  "Quad Sources: Hanna et al. 2021 (Zenodo ds4) · C:/Temp/ffff-overnight/_inventory.json (27 active, 5 stopped) · results/20261202-130629-ffff-proto6-tour · DECISIONS.md · disease/kras_measured_mechanism.csv",
+  "Panel 1 Sources: Hanna et al. 2021 Cell / Zenodo ds4 · analysis/codon_reach.py · knowledge/protein/substitution_chemistry.json · knowledge/evidence/hanna2021_measured_qc.json · SUBMISSION.md (v6)",
+  "Panel 2 Sources: C:/Temp/ffff-overnight/_inventory.json & */experiments.jsonl (1,208 buys across 27 active runs + 5 0-buy stopped) · results/20261202-130629-ffff-proto6-tour/lab/experiments.jsonl · README.md (40-seed table)",
+  "Panel 3 Sources: DECISIONS.md (D-013..D-089, D-204..D-215, D-300..D-317) · features/measurement_adequacy.md · features/reference_sequences.json · harness/leak_audit.py · holdout_probe.py · SUBMISSION.md",
+  "Panel 4 Sources: disease/kras_measured_mechanism.csv (3,727 KRAS MaveDB rows) · PROTO5-SPEC.md · SUBMISSION.md (DisMech 4,724 statements, 69/1,028) · harness/judge_run.py · judge_calibration.json",
+  "GIF Archive Sources: Generated reproducibly by python -P slides/build_one_slider_animations.py from local repo & C:/Temp/ffff-overnight records (zero synthetic numbers)."
+];
+
+// ============================================================================
+// 2. STUDIO STATE & STAGE SCALING
+// ============================================================================
+let currentScale = 1;
+let state = {
+  mode: 0,
+  step: 0,
+  playing: true,
+  speedIdx: 0, // 0 -> 1x, 1 -> 1.5x, 2 -> 0.5x
+  tickPhase: 0,
+  // Panel 1 state
+  rloopState: 2,
+  codonFilter: "all",
+  selectedPair: "E->K",
+  // Panel 2 state
+  p2Variant: "all",
+  p2Family: "all",
+  tourK: 8,
+  selectedTourIdx: 4, // highlight step 5 (be_guide L52F) initially
+  mbRound: 1,
+  // Panel 3 state
+  dagGateIdx: 0,
+  retractIdx: 7, // R8 length r=+0.844 initially
+  // Panel 5 GIF gallery
+  gifIdx: 0,
+  gifFmt: "gif"
+};
+
+const MODE_MAX_STEP = [23, 3, 60, 5, 4, 4];
+const SPEEDS = [1.0, 1.6, 0.55];
+const SPEED_LABELS = ["1×", "1.6×", "0.5×"];
+
+function fitStage() {
+  const stage = document.getElementById("stage");
+  currentScale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+  stage.style.transform = `scale(${currentScale.toFixed(5)})`;
+}
+window.addEventListener("resize", fitStage);
+document.addEventListener("fullscreenchange", fitStage);
+
+function showTip(evt, html) {
+  const tip = document.getElementById("tooltip");
+  const rect = document.getElementById("stage").getBoundingClientRect();
+  let x = (evt.clientX - rect.left) / currentScale + 16;
+  let y = (evt.clientY - rect.top) / currentScale + 16;
+  tip.innerHTML = html;
+  tip.style.display = "block";
+  const tw = tip.offsetWidth || 280;
+  const th = tip.offsetHeight || 90;
+  if (x + tw > 1904) x = Math.max(14, x - tw - 28);
+  if (y + th > 1066) y = Math.max(14, y - th - 24);
+  tip.style.left = x + "px";
+  tip.style.top = y + "px";
+}
+function hideTip() {
+  document.getElementById("tooltip").style.display = "none";
+}
+
+// ============================================================================
+// 3. MODE & TRANSPORT CONTROLLERS
+// ============================================================================
+function setMode(m) {
+  state.mode = m;
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.mode) === m);
+  });
+  document.querySelectorAll(".mode-view").forEach((el, idx) => {
+    el.classList.toggle("active", idx === m);
+  });
+  document.getElementById("prov-text").textContent = PROVENANCE_BY_MODE[m];
+  const maxS = MODE_MAX_STEP[m];
+  const scrub = document.getElementById("scrubber");
+  scrub.max = String(maxS);
+  if (m === 2) state.step = 60;
+  else if (m === 4) state.step = 4;
+  else state.step = 0;
+  scrub.value = String(state.step);
+  hideTip();
+  renderActiveMode();
+}
+
+function setStep(s, pauseAuto = false) {
+  const maxS = MODE_MAX_STEP[state.mode];
+  state.step = ((s % (maxS + 1)) + (maxS + 1)) % (maxS + 1);
+  document.getElementById("scrubber").value = String(state.step);
+  if (pauseAuto && state.playing) togglePlay(false);
+  if (state.mode === 1) state.rloopState = state.step;
+  if (state.mode === 2) {
+    const mapped = state.step === 0 ? 0 : Math.max(1, Math.min(8, Math.ceil((state.step / 60) * 8)));
+    state.tourK = mapped;
+    if (mapped > 0) state.selectedTourIdx = mapped - 1;
+  }
+  if (state.mode === 5) state.gifIdx = state.step;
+  renderActiveMode();
+}
+
+function togglePlay(forceVal) {
+  state.playing = typeof forceVal === "boolean" ? forceVal : !state.playing;
+  const btn = document.getElementById("btn-play");
+  btn.classList.toggle("playing", state.playing);
+  btn.textContent = state.playing ? "⏸ Auto" : "▶ Play";
+}
+
+function updateStepReadout() {
+  const el = document.getElementById("step-readout");
+  const m = state.mode;
+  if (m === 0) el.textContent = `Q${Math.floor(state.step / 6) + 1} · ${state.step + 1}/24`;
+  else if (m === 1) el.textContent = `Stage ${state.step + 1}/4`;
+  else if (m === 2) el.textContent = `Buy ${state.step}/60`;
+  else if (m === 3) el.textContent = `v${state.step + 1} / v6`;
+  else if (m === 4) el.textContent = `Case ${state.step + 1}/5`;
+  else el.textContent = `GIF ${state.step + 1}/5`;
+}
+
+function renderActiveMode() {
+  updateStepReadout();
+  if (state.mode === 0) renderQuadOverview();
+  else if (state.mode === 1) renderPanel1();
+  else if (state.mode === 2) renderPanel2();
+  else if (state.mode === 3) renderPanel3();
+  else if (state.mode === 4) renderPanel4();
+  else if (state.mode === 5) renderGallery();
+}
+
+// ============================================================================
+// 4. VIEW 0: QUAD OVERVIEW (4 LIVE ANIMATED VECTOR PANELS)
+// ============================================================================
+function renderQuadOverview() {
+  const focusQ = Math.floor(state.step / 6);
+  const subPhase = (state.step % 6) / 5;
+  const spotColors = ["#2563eb", "#0d9488", "#7c3aed", "#d97706"];
+  const spotClasses = ["spotlight-blue", "spotlight-teal", "spotlight-purple", "spotlight-amber"];
+  const banners = [
+    "Base-Editing Tiling: Only 26/380 swaps reachable by CBE (E→K sole flip, 0 Prolines), 41.2% bystanders, silent floor & unedited WT zeros",
+    "Budgeted Acquisition: 27 active BroadBox runs (1,208 buys; no_web med 60cr vs web med 26cr) & ffff-proto6 60-credit rational ladder",
+    "Experimental Design Rigor: 6 sandboxes (proto1→proto6), Protein-Length DAG (r=+0.844 → 0 excluded genes) & 7-surface + 854-call no-leak",
+    "Causal Chain Assays: Abundance (2cr) → Activity (3cr) → Partner Binding (4cr×3) proves KRAS S17N Mg²⁺-GTP loss across all 3 partners"
+  ];
+  const pill = document.getElementById("quad-phase-pill");
+  pill.textContent = `SPOTLIGHT ${["I","II","III","IV"][focusQ]} / IV`;
+  pill.style.background = spotColors[focusQ];
+  document.getElementById("quad-phase-text").textContent = banners[focusQ];
+
+  for (let i = 0; i < 4; i++) {
+    const card = document.getElementById("qcard-" + i);
+    card.className = "card quad-card" + (i === focusQ ? " " + spotClasses[i] : "");
+  }
+
+  // Q1 Mini Live SVG (915x394)
+  const pamTicks = [0.06,0.13,0.24,0.33,0.47,0.61,0.74,0.86,0.93];
+  const visPam = focusQ === 0 ? Math.max(2, Math.round((0.25 + 0.75 * subPhase) * pamTicks.length)) : pamTicks.length;
+  const cFlip = (state.step % 4 >= 1) ? "T" : "C";
+  const cCol = cFlip === "T" ? "#dc2626" : "#2563eb";
+  let pamSvg = "";
+  pamTicks.slice(0, visPam).forEach((f, idx) => {
+    const x = Math.round(28 + f * 395);
+    const col = (idx === visPam - 1 && focusQ === 0) ? "#d97706" : (f < 0.1 || f > 0.85 ? "#dc2626" : "#0d9488");
+    pamSvg += `<line x1="${x}" y1="62" x2="${x}" y2="102" stroke="${col}" stroke-width="3"/><rect x="${x-7}" y="50" width="14" height="11" rx="3" fill="${col}"/>`;
+  });
+  document.getElementById("qsvg-0").innerHTML = `
+  <svg viewBox="0 0 915 394">
+    <rect x="14" y="12" width="426" height="172" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="26" y="33" font-size="12.5" font-weight="800" fill="#0f172a">BRCA1 NGG Tiling: 142 / 1,863 aa (7.6%) · BE3D 6Å</text>
+    <rect x="28" y="68" width="395" height="28" rx="6" fill="#e2e8f0"/>
+    <rect x="28" y="68" width="48" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="36" y="86" font-size="10" font-weight="800" fill="#2563eb">RING</text>
+    <rect x="358" y="68" width="65" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="368" y="86" font-size="10" font-weight="800" fill="#7c3aed">BRCT×2</text>
+    ${pamSvg}
+    <text x="26" y="122" font-size="11" font-weight="700" fill="#dc2626">• 84% rest on 1 guide (2 guides differ by 0.349 LFC)</text>
+    <text x="26" y="142" font-size="11" font-weight="700" fill="#0d9488">• BE3D 6Å fold sphere: Buried polar 2.29× vs Interface 1.15×</text>
+    <text x="26" y="162" font-size="11" fill="#475569">• Bystanders (68,526): 20,849 clean (30.4%) vs 28,265 multi (41.2%)</text>
+
+    <rect x="454" y="12" width="447" height="172" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="468" y="33" font-size="12.5" font-weight="800" fill="#0f172a">R-Loop Window (nt 4–8): BRCA1 L51F + L52F Bystander</text>
+    <rect x="468" y="45" width="418" height="54" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+    <text x="480" y="66" font-family="Consolas,monospace" font-size="12.5" font-weight="800" fill="#0f172a">5'-G A C <tspan fill="${cCol}">[${cFlip}]</tspan> T T <tspan fill="#7c3aed">[${cFlip}]</tspan> T T...-3' + TGG(PAM)</text>
+    <text x="480" y="88" font-size="11" font-weight="800" fill="#b91c1c">Guide #700 (LFC -1.224): Leu51→Phe + Leu52→Phe co-edit!</text>
+    <text x="468" y="120" font-size="11.5" font-weight="800" fill="#0f172a">380 Codon Swaps: CBE 26 (6.8%) · ABE 26 · SNV 98 · DMS 230</text>
+    <rect x="468" y="128" width="29" height="14" fill="#dc2626"/><rect x="497" y="128" width="29" height="14" fill="#d97706"/><rect x="526" y="128" width="108" height="14" fill="#2563eb"/><rect x="634" y="128" width="252" height="14" fill="#cbd5e1"/>
+    <text x="468" y="162" font-size="11" font-weight="700" fill="#dc2626">• E→K sole CBE charge flip · 0 / 19,578 Prolines (*→P)!</text>
+
+    <rect x="14" y="196" width="426" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="26" y="218" font-size="12.5" font-weight="800" fill="#0f172a">Synonymous `silent_control` Floor (Cut &lt; -0.8547)</text>
+    <text x="26" y="244" font-size="11" font-weight="700" fill="#0d9488">Leu silent (n=1,281): 6.1% false-fatal (mean -0.025)</text>
+    <rect x="26" y="250" width="95" height="9" rx="4" fill="#0d9488"/>
+    <text x="26" y="276" font-size="11" font-weight="700" fill="#2563eb">39-Gene Panel (n=5,328): 8.6% false-fatal (mean -0.049)</text>
+    <rect x="26" y="282" width="135" height="9" rx="4" fill="#2563eb"/>
+    <text x="26" y="308" font-size="11" font-weight="700" fill="#dc2626">BRCA1 silent (n=156): 18.6% false-fatal (mean -0.296!)</text>
+    <rect x="26" y="314" width="292" height="9" rx="4" fill="#dc2626"/>
+    <text x="26" y="352" font-size="11" fill="#475569">Cytosine destruction &amp; nicking impose codon-specific cost.</text>
+
+    <rect x="454" y="196" width="447" height="184" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="468" y="218" font-size="12.5" font-weight="800" fill="#1e3a8a">Vanilla Claude Anchors → 3-Valued Truth &amp; Ceiling</text>
+    <text x="468" y="242" font-family="Consolas,monospace" font-size="11.2" font-weight="800" fill="#dc2626">EEF2 Q415* +0.15 · SF3B1 R196* +0.23 · CD81 Q88* +0.20</text>
+    <text x="468" y="264" font-size="11" fill="#1e293b">~33–50% failed edits stay WT → LFC ≈ 0 (one-sided assay!)</text>
+    <text x="468" y="286" font-size="11.2" font-weight="800" fill="#0d9488">3-Valued: 539 Fatal · 541 Tolerated (≥2g) · 2,387 Undet.</text>
+    <rect x="468" y="300" width="418" height="66" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="480" y="322" font-size="11.5" font-weight="800" fill="#2563eb">A375 BE3/BE4 Ceiling (3,256): MCC +0.7578 | ρ +0.8359</text>
+    <text x="480" y="344" font-size="11" font-weight="700" fill="#334155">64.8% (306/472) fatal overlap · Pooled guide ceiling +0.441</text>
+  </svg>`;
+
+  // Q2 Mini Live SVG (915x394): Real 27 runs animated!
+  const q2Step = focusQ === 1 ? Math.max(6, Math.round((0.15 + 0.85 * subPhase) * 60)) : Math.round(((state.step + 1) / 24) * 60);
+  let pathsSvg = "";
+  let curBuys = 0;
+  OVERNIGHT_RUNS.forEach(r => {
+    if (!r.pts.length) return;
+    const n = Math.min(q2Step, r.pts.length);
+    curBuys += n;
+    let d = `M 42 292`;
+    for (let i = 1; i <= n; i++) {
+      const x = (42 + (i / 60) * 384).toFixed(1);
+      const y = (292 - (i / 62) * 218).toFixed(1);
+      d += ` L ${x} ${y}`;
+    }
+    const col = FAM_COLORS[r.f] || "#64748b";
+    const dash = r.v === "web" ? `stroke-dasharray="4,3"` : "";
+    pathsSvg += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${r.v==='no_web'?2:1.5}" ${dash} opacity="0.82"/>`;
+  });
+  const q2Tour = Math.max(1, Math.min(8, Math.ceil((q2Step / 60) * 8)));
+  let ladderSvg = "";
+  const shortCalls = [
+    "1. base_rate(BRCA1) [1cr] → 30.3% fatal",
+    "2. silent_control(BRCA1) [1cr] → 18.6% floor",
+    "3. silent_control(pos=51) [1cr] → Leu 6.1%",
+    "4. be_screen(L51F) [1cr] → -1.224 (bystander!)",
+    "5. be_guide(L51F) [2cr] → unmasks L52F (#700)",
+    "6. be_editor(ARNT 110I) [2cr] → -0.465/-0.729",
+    "7. abundance(ERBB2 1022K) [2cr] → 1.11 intact",
+    "8. activity(ERBB2 1022K) [3cr] → 1.55 GOF!"
+  ];
+  shortCalls.forEach((txt, idx) => {
+    const yy = 46 + idx * 31;
+    const on = idx < q2Tour;
+    const cur = idx === q2Tour - 1;
+    ladderSvg += `<rect x="462" y="${yy}" width="438" height="26" rx="5" fill="${cur?'#fef3c7':(on?'#dcfce7':'#f1f5f9')}" stroke="${cur?'#d97706':(on?'#16a34a':'#cbd5e1')}"/>
+      <text x="472" y="${yy+17}" font-family="Consolas,monospace" font-size="10.8" font-weight="700" fill="${on?'#0f172a':'#94a3b8'}">${txt}</text>`;
+  });
+  document.getElementById("qsvg-1").innerHTML = `
+  <svg viewBox="0 0 915 394">
+    <rect x="14" y="12" width="430" height="368" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="26" y="33" font-size="12.5" font-weight="800" fill="#0f172a">27 Active Runs (${curBuys}/1,208 Buys @ Step ${q2Step}/60)</text>
+    <text x="26" y="50" font-size="10.5" fill="#64748b">13 no_web (med 60cr) · 14 web (med 26cr) · 5 stopped (0-buy)</text>
+    <rect x="42" y="64" width="384" height="228" fill="#ffffff" stroke="#e2e8f0"/>
+    <line x1="42" y1="81" x2="426" y2="81" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="48" y="76" font-size="9.5" font-weight="800" fill="#dc2626">60-cr ceiling</text>
+    ${pathsSvg}
+    <text x="26" y="318" font-size="11" font-weight="800" fill="#0f172a">Genes Probed: MED12 470 · HNRNPU 437 · NFE2L2 299</text>
+    <text x="26" y="338" font-size="10.8" fill="#334155">Claude · GPT-6 · Gemini 4 · DeepSeek V4.1 · GLM-5.3</text>
+    <text x="26" y="358" font-size="10.5" fill="#0d9488" font-weight="700">40-Seed MechanismBox: priors +0.1724 vs random +0.1668 (+0.0055)</text>
+
+    <rect x="452" y="12" width="449" height="368" rx="10" fill="#ffffff" stroke="#0d9488"/>
+    <text x="464" y="33" font-size="12.5" font-weight="800" fill="#0f172a">ffff-proto6 Tour Simulator (${q2Tour}/8 Steps Executed)</text>
+    ${ladderSvg}
+    <rect x="462" y="300" width="438" height="68" rx="7" fill="#0f172a"/>
+    <text x="474" y="322" font-size="11" font-weight="800" fill="#38bdf8">Rational Order: Calibrate cut &amp; floor (1cr) → Screen (1cr)</text>
+    <text x="474" y="342" font-size="11" fill="#e2e8f0">→ Unmask L52F bystander &amp; BE3/BE4 replicate (2cr) → Assays</text>
+    <text x="474" y="359" font-size="10.2" fill="#94a3b8">25-aa block hold-out eliminates +0.24→-0.02 neighbour leak</text>
+  </svg>`;
+
+  // Q3 Mini Live SVG (915x394): 6 sandboxes + Length DAG + Spearman + No-leak
+  const focusV = state.step % 6;
+  let vBoxes = "";
+  const vShort = [
+    ["v1 proto", "Whole-gene 0.30=0.30", "Per-protein split", "#dc2626"],
+    ["v2 proto2", "Stop* pool 0.351", "Missense-only MCC", "#d97706"],
+    ["v3 proto3", "EEF2 Q415* +0.15", "3-valued 539/541", "#7c3aed"],
+    ["v4 proto4", "2.9-7.1× verbosity", "2-tier + len ctrl", "#2563eb"],
+    ["v5 proto5", "9 len claims r=.84", "0 excl + 13-menu", "#0d9488"],
+    ["v6 proto6", "12% vs 30.3% cut", "base_rate + 854 prb", "#16a34a"]
+  ];
+  vShort.forEach((v, idx) => {
+    const colI = idx % 3, rowI = Math.floor(idx / 3);
+    const x = 14 + colI * 300, y = 12 + rowI * 90;
+    const act = idx === focusV;
+    vBoxes += `<rect x="${x}" y="${y}" width="288" height="80" rx="8" fill="${act?'#fffbeb':'#f8fafc'}" stroke="${act?v[3]:'#cbd5e1'}" stroke-width="${act?3:1.2}"/>
+      <rect x="${x+8}" y="${y+8}" width="76" height="19" rx="9" fill="${v[3]}"/><text x="${x+16}" y="${y+21}" font-size="10.5" font-weight="800" fill="#fff">${v[0]}</text>
+      <text x="${x+92}" y="${y+22}" font-size="10.8" font-weight="800" fill="#dc2626">✗ ${v[1]}</text>
+      <text x="${x+10}" y="${y+48}" font-size="11" font-weight="700" fill="#0f172a">✓ Fix: ${v[2]}</text>
+      <text x="${x+10}" y="${y+68}" font-size="10" fill="#64748b">0 hard failures · Ready for review</text>`;
+  });
+  document.getElementById("qsvg-2").innerHTML = `
+  <svg viewBox="0 0 915 394">
+    ${vBoxes}
+    <rect x="14" y="198" width="465" height="182" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+    <text x="26" y="220" font-size="12.5" font-weight="800" fill="#0f172a">Protein-Length Confound DAG (` + "`r = +0.844`" + `) &amp; 9 Retractions</text>
+    <rect x="26" y="236" width="128" height="34" rx="7" fill="#0f172a"/><text x="36" y="257" font-size="11" font-weight="800" fill="#fff">Protein Length</text>
+    <line x1="154" y1="253" x2="188" y2="253" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="194" y="244" font-size="10.8" font-weight="700" fill="#78350f">→ 5 Gene Gates (Power, Rel, pLDDT, ClinVar, Assay)</text>
+    <text x="194" y="264" font-size="10.8" font-weight="800" fill="#dc2626">→ '13 Capable' = 13 Longest! 0 / 47 Excluded!</text>
+    <text x="26" y="294" font-size="10.8" font-weight="700" fill="#1e293b">37 Capable · 6 Thin (PEX10 P=0.076) · 4 Unmeasured Missense</text>
+    <text x="26" y="316" font-size="10.5" font-weight="800" fill="#7c3aed">4 Isoforms (3,545/3,545): BRCA1 P38398-7 · HNRNPU Q00839-2</text>
+    <text x="26" y="335" font-size="10.5" font-weight="800" fill="#7c3aed">NF1 P21359-2 · PELP1 ENSP00000301396 (+50 N-term)</text>
+    <text x="26" y="358" font-size="10.2" fill="#64748b">All 9 retractions were per-gene; 100% of pooled physics survived.</text>
+
+    <rect x="491" y="198" width="410" height="182" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="504" y="220" font-size="12.5" font-weight="800" fill="#1e3a8a">Continuous Spearman Gap (2,885 Missense)</text>
+    <text x="504" y="244" font-size="11" font-weight="700" fill="#d97706">Our Predictor: +0.076</text><rect x="655" y="234" width="20" height="11" rx="3" fill="#d97706"/>
+    <text x="504" y="266" font-size="11" font-weight="700" fill="#7c3aed">PolyPhen-2:    +0.141</text><rect x="655" y="256" width="38" height="11" rx="3" fill="#7c3aed"/>
+    <text x="504" y="288" font-size="11" font-weight="800" fill="#16a34a">Cross-Line Exp: +0.884</text><rect x="655" y="278" width="230" height="11" rx="3" fill="#16a34a"/>
+    <rect x="504" y="304" width="384" height="62" rx="7" fill="#dcfce7" stroke="#86efac"/>
+    <text x="514" y="324" font-size="11" font-weight="800" fill="#14532d">Dual No-Leak Proof: 0 Static + 0 Behavioural</text>
+    <text x="514" y="344" font-size="10.5" fill="#166534">leak_audit.py (7 surfaces: 0) · holdout_probe.py (854 refused)</text>
+  </svg>`;
+
+  // Q4 Mini Live SVG (915x394): Stepwise chain + KRAS S17N toggle
+  const q4Broken = (state.step % 4) >= 1;
+  document.getElementById("qsvg-3").innerHTML = `
+  <svg viewBox="0 0 915 394">
+    <rect x="14" y="12" width="490" height="368" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="26" y="33" font-size="12.5" font-weight="800" fill="#0f172a">Stepwise Functional Assay Chain (3,727 KRAS MaveDB)</text>
+    <rect x="26" y="48" width="205" height="68" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="36" y="68" font-size="11.5" font-weight="800" fill="#0f172a">1. assay:abundance (2 cr)</text>
+    <text x="36" y="86" font-size="10.5" fill="#134e4a">920/3,727 KRAS destabilised</text>
+    <text x="36" y="103" font-size="10.5" font-weight="700" fill="#dc2626">LOW → STOP &amp; save 15 cr!</text>
+    <line x1="128" y1="116" x2="128" y2="146" stroke="#0f172a" stroke-width="2.5"/>
+    <rect x="26" y="146" width="205" height="68" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="36" y="166" font-size="11.5" font-weight="800" fill="#0f172a">2. assay:activity (3 cr)</text>
+    <text x="36" y="184" font-size="10.5" fill="#1e3a8a">288 functional lesions</text>
+    <text x="36" y="201" font-size="10.5" font-weight="700" fill="#16a34a">ERBB2 1022K = 1.55 (GOF!)</text>
+    <line x1="128" y1="214" x2="128" y2="244" stroke="#7c3aed" stroke-width="2.5"/>
+    <rect x="26" y="244" width="205" height="82" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="36" y="264" font-size="11.5" font-weight="800" fill="#0f172a">3. assay:binding (4 cr × 3)</text>
+    <text x="36" y="282" font-size="10.5" fill="#4c1d95">RAF1 · SOS1 · RALGDS</text>
+    <text x="36" y="299" font-size="10.5" font-weight="700" fill="#2563eb">1 lost (~70) = Single Patch</text>
+    <text x="36" y="316" font-size="10.5" font-weight="800" fill="#7c3aed">ALL 3 lost = Mg²⁺-GTP Defect!</text>
+
+    <rect x="248" y="48" width="244" height="278" rx="8" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="258" y="69" font-size="11.5" font-weight="800" fill="#0f172a">DisMech 2-Tier Scoring</text>
+    <text x="258" y="90" font-size="10.5" fill="#334155">• Tier 1: LOF (817×), GOF, DN...</text>
+    <text x="258" y="108" font-size="10.5" fill="#334155">• Tier 2: 7 routes (unexpl.=free)</text>
+    <text x="258" y="128" font-size="10.8" font-weight="800" fill="#7c3aed">• 69 / 1,028 (6.7%) name BOTH!</text>
+    <text x="258" y="152" font-size="10.5" fill="#dc2626" font-weight="700">• 0/3,537 active sites (no cat.)</text>
+    <line x1="258" y1="166" x2="480" y2="166" stroke="#e2e8f0"/>
+    <text x="258" y="186" font-size="11.2" font-weight="800" fill="#991b1b">Length-Controlled LLM Judge</text>
+    <text x="258" y="206" font-size="10.4" fill="#334155">Fixed 2.9×–7.1× verbosity</text>
+    <text x="258" y="223" font-size="10.4" fill="#334155">confound via verbose-vague &amp;</text>
+    <text x="258" y="240" font-size="10.4" fill="#334155">terse-specific control pairs.</text>
+    <text x="258" y="268" font-size="10.5" font-weight="800" fill="#0d9488">Buried polar 2.29× &gt; Intf 1.15×</text>
+    <text x="258" y="352" font-size="10.5" fill="#64748b">Click Expand Panel 4 for interactive KRAS mutant toggle</text>
+
+    <rect x="516" y="12" width="385" height="368" rx="10" fill="${q4Broken?'#faf5ff':'#f0fdfa'}" stroke="${q4Broken?'#7c3aed':'#0d9488'}" stroke-width="2"/>
+    <text x="530" y="34" font-size="12.5" font-weight="800" fill="#0f172a">${q4Broken ? 'KRAS S17N: Mg²⁺-GTP Lost → ALL 3 Fail!' : 'WT KRAS: Ser17 -OH Holds Mg²⁺ + GTP'}</text>
+    <rect x="532" y="110" width="132" height="92" rx="12" fill="${q4Broken?'#fee2e2':'#ccfbf1'}" stroke="${q4Broken?'#dc2626':'#0d9488'}" stroke-width="2.5"/>
+    <text x="544" y="136" font-size="11" font-weight="800" fill="#0f172a">P-Loop G10–S17</text>
+    <text x="544" y="158" font-size="12" font-weight="900" fill="${q4Broken?'#dc2626':'#0d9488'}">${q4Broken?'Asn17 (-CONH₂)':'Ser17 (-OH)'}</text>
+    <text x="544" y="180" font-size="10.5" fill="#334155">${q4Broken?'Abundance = 1.01':'Abundance = 1.00'}</text>
+    <circle cx="${q4Broken?712:692}" cy="156" r="24" fill="${q4Broken?'#cbd5e1':'#fbbf24'}" stroke="#0f172a" stroke-width="2"/>
+    <text x="${q4Broken?696:676}" y="160" font-size="11" font-weight="900" fill="#0f172a">GTP</text>
+    ${["RAF1 (-1.04)","RALGDS (-1.13)","SOS1 (-1.03)"].map((nm, idx) => {
+      const yy = 62 + idx * 78;
+      return `<line x1="${q4Broken?736:716}" y1="156" x2="758" y2="${yy+26}" stroke="${q4Broken?'#dc2626':'#16a34a'}" stroke-width="2.5"/>
+      <rect x="758" y="${yy}" width="128" height="52" rx="8" fill="${q4Broken?'#fee2e2':'#dcfce7'}" stroke="${q4Broken?'#dc2626':'#16a34a'}" stroke-width="2"/>
+      <text x="768" y="${yy+22}" font-size="10.8" font-weight="800" fill="#0f172a">${q4Broken ? nm : nm.split(' ')[0]}</text>
+      <text x="768" y="${yy+40}" font-size="10.5" font-weight="800" fill="${q4Broken?'#dc2626':'#16a34a'}">${q4Broken?'LOST (X)':'BOUND (OK)'}</text>`;
+    }).join("")}
+    <text x="530" y="324" font-size="11" font-weight="800" fill="#7c3aed">Buying 1 partner mislabels S17N as 'Lost RAF1'!</text>
+    <text x="530" y="346" font-size="10.6" fill="#334155">Buying all 3 (12 cr) proves upstream nucleotide loss.</text>
+  </svg>`;
+}
+
+// ============================================================================
+// 5. VIEW 1: PANEL 1 — R-LOOP, TILING, 20x19=380 MATRIX & 4 ARTEFACTS
+// ============================================================================
+function setRloopState(st) {
+  state.rloopState = st;
+  renderPanel1Rloop();
+}
+
+function renderPanel1Rloop() {
+  const st = state.rloopState;
+  document.querySelectorAll("#rloop-state-btns .chip-btn").forEach((b, i) => {
+    b.className = "chip-btn" + (i === st ? " active-blue" : "");
+  });
+  const base5 = st === 0 ? "C" : (st === 1 ? "U" : (st === 2 ? "T" : "C"));
+  const base8 = st === 0 ? "C" : (st === 1 ? "U" : (st === 2 ? "T" : "C"));
+  const col5 = st === 3 ? "#64748b" : (st === 0 ? "#2563eb" : "#dc2626");
+  const col8 = st === 3 ? "#64748b" : (st === 0 ? "#2563eb" : "#7c3aed");
+  const stateBanner = [
+    "1. Cas9-D10A + sgRNA (#700) unwinds BRCA1 exon around 5'-TGG-3' PAM, exposing ssDNA nt 4–8",
+    "2. Tethered rAPOBEC1 hydrolytically deaminates C4 (-NH₂ → =O uracil) at BOTH C5 & C8; D10A nicks opposite strand",
+    "3. Replication locks in C→T at pos 5 (Leu51 CTT→TTT Phe) AND bystander pos 8 (Leu52 CTT→TTT Phe, pooled LFC = -1.2243!)",
+    "4. Failed Deamination (~33–50% of cells): APOBEC1 misses target C before bubble closes → cell stays WT → LFC ≈ 0!"
+  ][st];
+
+  document.getElementById("p1-rloop-svg").innerHTML = `
+  <svg viewBox="0 0 588 370" style="width:100%;height:100%;">
+    <rect x="12" y="8" width="564" height="34" rx="7" fill="${st===3?'#fef2f2':'#eff6ff'}" stroke="${st===3?'#fca5a5':'#93c5fd'}"/>
+    <text x="22" y="29" font-size="11.2" font-weight="800" fill="${st===3?'#991b1b':'#1e3a8a'}">${stateBanner}</text>
+
+    <!-- Cas9 + APOBEC1 protein lobes -->
+    <ellipse cx="305" cy="182" rx="238" ry="108" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="435" y="96" font-size="11" font-weight="800" fill="#64748b">SpCas9-D10A Nickase</text>
+
+    <!-- APOBEC1 lobe tethered over window 4-8 -->
+    <ellipse cx="222" cy="96" rx="82" ry="28" fill="${st===3?'#e2e8f0':'#fef3c7'}" stroke="${st===3?'#94a3b8':'#d97706'}" stroke-width="2.5"/>
+    <text x="155" y="93" font-size="11.5" font-weight="800" fill="${st===3?'#64748b':'#92400e'}">rAPOBEC1 Deaminase</text>
+    <text x="163" y="109" font-size="10" font-weight="700" fill="#78350f">${st===3?'Missed C (~33–50% fail)':'Active window nt 4–8'}</text>
+
+    <!-- Editable window box -->
+    <rect x="148" y="128" width="154" height="72" rx="9" fill="${st===3?'#f8fafc':'#fffbeb'}" stroke="${st===3?'#94a3b8':'#f59e0b'}" stroke-width="2.5" stroke-dasharray="${st===3?'4,3':'none'}"/>
+    <text x="158" y="143" font-size="10" font-weight="800" fill="#b45309">Editable ssDNA Bubble (pos 4–8)</text>
+
+    <!-- Top displaced non-target ssDNA strand -->
+    <path d="M 28 198 L 95 198 Q 130 165 162 165 L 335 165 Q 375 165 405 198 L 555 198" fill="none" stroke="#334155" stroke-width="3"/>
+    <text x="30" y="190" font-family="Consolas,monospace" font-size="12" font-weight="800" fill="#334155">5'-G A C</text>
+    <rect x="168" y="150" width="32" height="26" rx="5" fill="${col5}"/><text x="175" y="168" font-family="Consolas,monospace" font-size="14" font-weight="900" fill="#fff">${base5}5</text>
+    <text x="206" y="168" font-family="Consolas,monospace" font-size="13" font-weight="800" fill="#0f172a">T T</text>
+    <rect x="246" y="150" width="32" height="26" rx="5" fill="${col8}"/><text x="253" y="168" font-family="Consolas,monospace" font-size="14" font-weight="900" fill="#fff">${base8}8</text>
+    <text x="286" y="168" font-family="Consolas,monospace" font-size="12.5" font-weight="800" fill="#0f172a">T T G A C</text>
+    <rect x="415" y="182" width="84" height="26" rx="6" fill="#0f172a"/><text x="424" y="199" font-family="Consolas,monospace" font-size="12" font-weight="800" fill="#38bdf8">TGG (PAM)</text>
+
+    <!-- Bottom target strand + sgRNA heteroduplex + D10A nick -->
+    <path d="M 28 214 L 95 214 Q 130 245 162 245 L 335 245 Q 375 245 405 214 L 555 214" fill="none" stroke="#0d9488" stroke-width="3"/>
+    <rect x="145" y="216" width="210" height="20" rx="4" fill="#ccfbf1" stroke="#0d9488"/>
+    <text x="155" y="230" font-family="Consolas,monospace" font-size="10.8" font-weight="800" fill="#115e59">20-nt sgRNA #700 RNA:DNA Hybrid</text>
+    <polygon points="318,258 326,245 334,258" fill="#dc2626"/>
+    <text x="275" y="273" font-size="10.5" font-weight="800" fill="#dc2626">Cas9-D10A Nick (biases repair)</text>
+
+    <!-- Codon consequence readout strip -->
+    <rect x="12" y="298" width="564" height="62" rx="9" fill="#0f172a"/>
+    <text x="24" y="320" font-family="Consolas,monospace" font-size="12" font-weight="800" fill="#f8fafc">
+      ${st===3
+        ? "Outcome: Wild-Type Leu51 (CTT) + Leu52 (CTT) preserved → Measured LFC ≈ 0.00 (False 'Tolerated'!)"
+        : "Codon 51: CTT→TTT (Leu51Phe target)  +  Codon 52: CTT→TTT (Leu52Phe BYSTANDER, n_edits=2!)"}
+    </text>
+    <text x="24" y="344" font-size="11.2" fill="#94a3b8">
+      ${st===3
+        ? "Proved by vanilla Claude anchors: EEF2 Q415* = +0.15, SF3B1 R196* = +0.23 → requires 3-valued truth!"
+        : "Pooled LFC = -1.2243 (HAP1 -1.519, MELJUSO -0.791, OVCAR8 -1.363) — buy `be_guide` (2 cr) to unmask L52F!"}
+    </text>
+  </svg>`;
+}
+
+function renderPanel1Tiling() {
+  const pamFracs = [0.04, 0.07, 0.11, 0.21, 0.34, 0.49, 0.63, 0.78, 0.89, 0.93, 0.96];
+  let ticks = "";
+  pamFracs.forEach((f, idx) => {
+    const x = Math.round(28 + f * 532);
+    const inDom = f < 0.12 || f > 0.87;
+    const c = inDom ? "#dc2626" : "#0d9488";
+    ticks += `<line x1="${x}" y1="46" x2="${x}" y2="92" stroke="${c}" stroke-width="3"/>
+      <circle cx="${x}" cy="42" r="4.5" fill="${c}"/>`;
+  });
+  document.getElementById("p1-tiling-svg").innerHTML = `
+  <svg viewBox="0 0 588 366" style="width:100%;height:100%;">
+    <text x="22" y="25" font-size="11.8" font-weight="800" fill="#334155">BRCA1 Sequence (Canonical 1,863 aa / Screen Isoform P38398-7 = 1,884 aa):</text>
+    <rect x="28" y="54" width="532" height="34" rx="7" fill="#e2e8f0" stroke="#cbd5e1"/>
+    <rect x="28" y="54" width="66" height="34" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="41" y="75" font-size="11" font-weight="800" fill="#1d4ed8">RING</text>
+    <text x="175" y="75" font-size="11" font-weight="700" fill="#64748b">Disordered Central Exon 11 (~70–80% unguided)</text>
+    <rect x="482" y="54" width="78" height="34" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="494" y="75" font-size="11" font-weight="800" fill="#6d28d9">BRCT×2</text>
+    ${ticks}
+    <text x="28" y="112" font-size="11.2" font-weight="700" fill="#0f172a">• Measured BRCA1 positions: <tspan fill="#2563eb" font-weight="900">142 / 1,863 (7.6%)</tspan> · Panel: <tspan font-weight="800">3,650</tspan> changes across 39 genes</text>
+    <text x="28" y="133" font-size="11.2" font-weight="700" fill="#dc2626">• 84% of held-out labels rest on 1 guide (physics MCC jumps 0.120 → 0.298 when ≥2 guides required!)</text>
+
+    <!-- 3D BE3D Sphere vs 1D Sequence Gap -->
+    <rect x="20" y="152" width="548" height="198" rx="11" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="36" y="176" font-size="13" font-weight="800" fill="#0f172a">Why 3D Spatial Smoothing (`BE3D` 6Å Radius) Beats 1D Sequence:</text>
+    <text x="36" y="199" font-size="11.3" fill="#334155">Residues far apart in 1D sequence (Cys24, Cys27, His44, Cys47)</text>
+    <text x="36" y="217" font-size="11.3" fill="#334155">pack within &lt; 6Å around the same structural Zn²⁺ / hydrophobic core.</text>
+
+    <rect x="36" y="234" width="310" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="48" y="255" font-size="11.5" font-weight="800" fill="#0f172a">Fatal Missense Enrichment (14,059 rows):</text>
+    <text x="48" y="277" font-size="11.3" font-weight="800" fill="#2563eb">• Buried polar group: 2.29× (z = +8.20)</text>
+    <text x="48" y="297" font-size="11.3" font-weight="800" fill="#0d9488">• Buried bulk ΔVol ≥60Å³: 2.15× (z = +10.14)</text>
+    <text x="48" y="317" font-size="11.3" font-weight="700" fill="#64748b">• Biological PPI interface: 1.15× (z = +2.15)</text>
+
+    <!-- Animated 6A sphere -->
+    <circle cx="458" cy="256" r="68" fill="#dbeafe" fill-opacity="0.55" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="424" y="178" font-size="10.8" font-weight="800" fill="#2563eb">BE3D 6Å Sphere</text>
+    <line x1="426" y1="234" x2="458" y2="256" stroke="#475569" stroke-width="2"/>
+    <line x1="492" y1="232" x2="458" y2="256" stroke="#475569" stroke-width="2"/>
+    <line x1="432" y1="286" x2="458" y2="256" stroke="#475569" stroke-width="2"/>
+    <line x1="488" y1="286" x2="458" y2="256" stroke="#475569" stroke-width="2"/>
+    <circle cx="458" cy="256" r="17" fill="#7c3aed"/><text x="443" y="260" font-size="10.5" font-weight="900" fill="#fff">Zn²⁺</text>
+    <circle cx="426" cy="234" r="15" fill="#dc2626"/><text x="415" y="238" font-size="10" font-weight="800" fill="#fff">C24</text>
+    <circle cx="492" cy="232" r="15" fill="#dc2626"/><text x="481" y="236" font-size="10" font-weight="800" fill="#fff">C27</text>
+    <circle cx="432" cy="286" r="15" fill="#d97706"/><text x="421" y="290" font-size="10" font-weight="800" fill="#fff">H44</text>
+    <circle cx="488" cy="286" r="15" fill="#dc2626"/><text x="477" y="290" font-size="10" font-weight="800" fill="#fff">C47</text>
+  </svg>`;
+}
+
+function buildCodonMatrixOnce() {
+  const mat = document.getElementById("codon-matrix");
+  let html = `<div class="aa-hdr" style="font-size:9px;color:#94a3b8;">R\\A</div>`;
+  AAS.forEach(colAA => {
+    html += `<div class="aa-hdr ${colAA==='P'?'pro-col':''}" title="Mutant residue: ${AA_NAMES[colAA]}">${colAA}</div>`;
+  });
+  AAS.forEach(rowAA => {
+    html += `<div class="aa-hdr">${rowAA}</div>`;
+    AAS.forEach(colAA => {
+      if (rowAA === colAA) {
+        html += `<div class="aa-cell diag">·</div>`;
+        return;
+      }
+      const key = rowAA + "->" + colAA;
+      const info = CODON_PAIR_INFO[key];
+      let cls = "multi", tag = "";
+      if (info && info.cbe) { cls = "cbe"; tag = key === "E->K" ? "E→K" : "CBE"; }
+      else if (info && info.abe) { cls = "abe"; tag = key === "K->E" ? "K→E" : "ABE"; }
+      else if (info && info.snv1) { cls = "snv1"; tag = "1nt"; }
+      if (key === "E->K") cls += " ek-star";
+      html += `<div class="aa-cell ${cls}" data-pair="${key}" data-ref="${rowAA}" data-alt="${colAA}" data-cat="${info?(info.cbe?'cbe':(info.abe?'abe':'snv1')):'multi'}">${tag}</div>`;
+    });
+  });
+  mat.innerHTML = html;
+
+  mat.querySelectorAll(".aa-cell[data-pair]").forEach(cell => {
+    cell.addEventListener("mouseenter", e => {
+      const p = cell.dataset.pair;
+      renderCodonInspector(p);
+      showTip(e, formatPairTooltip(p));
+    });
+    cell.addEventListener("mouseleave", hideTip);
+    cell.addEventListener("click", () => {
+      state.selectedPair = cell.dataset.pair;
+      updateCodonGridHighlights();
+      renderCodonInspector(state.selectedPair);
+    });
+  });
+
+  document.querySelectorAll("#codon-filters .chip-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.codonFilter = btn.dataset.cf;
+      document.querySelectorAll("#codon-filters .chip-btn").forEach(b => b.classList.toggle("active", b === btn));
+      if (state.codonFilter === "flips") state.selectedPair = "E->K";
+      else if (state.codonFilter === "pro") state.selectedPair = "L->P";
+      else if (state.codonFilter === "cbe") state.selectedPair = "L->F";
+      else if (state.codonFilter === "abe") state.selectedPair = "K->E";
+      updateCodonGridHighlights();
+      renderCodonInspector(state.selectedPair);
+    });
+  });
+}
+
+function isChargeFlip(r, a) {
+  return (AA_CHG[r] || 0) * (AA_CHG[a] || 0) < 0;
+}
+
+function formatPairTooltip(pair) {
+  const [r, a] = pair.split("->");
+  const info = CODON_PAIR_INFO[pair];
+  const b62 = BLOSUM62_ROWS[r][AAS.indexOf(a)];
+  const dVol = (AA_VOL[a] - AA_VOL[r]).toFixed(1);
+  const dChg = (AA_CHG[a] || 0) - (AA_CHG[r] || 0);
+  let reach = "Requires 2–3 nt Codon DMS (unreachable by CBE, ABE, or 1-nt SGE)";
+  if (info && info.cbe) reach = `<b>CBE Reachable</b> (${info.cbeEx})`;
+  else if (info && info.abe) reach = `<b>ABE Only</b> (${info.abeEx}) — absent in our CBE screens`;
+  else if (info && info.snv1) reach = `<b>1-nt Transversion SNV</b> (${info.ex}) — SGE only`;
+  return `<b>${pair}</b> (${AA_NAMES[r]} → ${AA_NAMES[a]})<br>${reach}<br>BLOSUM62: <b>${b62}</b> · ΔVol: <b>${dVol > 0 ? '+'+dVol : dVol} Å³</b> · ΔCharge: <b>${dChg > 0 ? '+'+dChg : dChg}</b>`;
+}
+
+function updateCodonGridHighlights() {
+  const f = state.codonFilter;
+  document.querySelectorAll("#codon-matrix .aa-cell[data-pair]").forEach(cell => {
+    const r = cell.dataset.ref, a = cell.dataset.alt, cat = cell.dataset.cat, p = cell.dataset.pair;
+    let match = true;
+    if (f === "cbe") match = cat === "cbe";
+    else if (f === "abe") match = cat === "abe";
+    else if (f === "flips") match = isChargeFlip(r, a);
+    else if (f === "pro") match = a === "P";
+    else if (f === "snv1") match = cat !== "multi";
+    cell.classList.toggle("dimmed", !match);
+    cell.classList.toggle("selected-cell", p === state.selectedPair);
+  });
+}
+
+function renderCodonInspector(pair) {
+  const [r, a] = pair.split("->");
+  const info = CODON_PAIR_INFO[pair];
+  const b62 = BLOSUM62_ROWS[r][AAS.indexOf(a)];
+  const dVol = (AA_VOL[a] - AA_VOL[r]).toFixed(1);
+  const flip = isChargeFlip(r, a);
+  let badge = `<span class="pill" style="background:#475569;color:#fff;">2–3 nt Codon DMS Only (230/380)</span>`;
+  let note = `Needs ≥2 nucleotide edits — absent from base editing AND single-nucleotide SGE.`;
+  if (info && info.cbe) {
+    badge = `<span class="pill" style="background:#dc2626;color:#fff;">CBE Reachable · ${info.cbeEx}</span>`;
+    note = pair === "E->K"
+      ? `SOLE charge reversal CBEs can make (2,579 rows = 9.54% of screen)! All other 7 charge flips are unreachable by CBE.`
+      : `Present in Hanna 2021 BE3/BE4 cytosine base-editing screens (one of only 26/380 swaps = 6.8%).`;
+  } else if (info && info.abe) {
+    badge = `<span class="pill" style="background:#d97706;color:#fff;">ABE Only · ${info.abeEx}</span>`;
+    note = a === "P"
+      ? `Proline (CCN) requires A→G / antisense T→C to create a C! 0 of 19,578 CBE missense rows introduce Proline.`
+      : (pair === "K->E" ? `Sole ABE charge flip (22 rows in BRCA1 SGE; 0 in CBE screens).` : `Reachable by Adenine Base Editors (0 overlap with CBE's 26 swaps).`);
+  } else if (info && info.snv1) {
+    badge = `<span class="pill" style="background:#2563eb;color:#fff;">1-nt Transversion · ${info.ex}</span>`;
+    note = `Reachable by single-nucleotide SGE (e.g. Findlay BRCA1 149/150 pairs), never by C→T or A→G deaminases.`;
+  }
+  if (a === "P" && !(info && info.abe)) {
+    note = `Proline codons are CCN: C→T deaminases destroy cytosines and NEVER create C → 0 / 19,578 Prolines introduced in CBE!`;
+  }
+  document.getElementById("codon-inspector").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-family:var(--font-mono);font-size:13.5px;font-weight:900;color:#fef08a;">
+        ${pair} (${AA_NAMES[r]} → ${AA_NAMES[a]}) ${flip ? '⚡ CHARGE FLIP' : ''}
+      </span>
+      ${badge}
+    </div>
+    <div style="font-size:11.5px;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px;">
+      <span>${note}</span>
+      <span style="font-family:var(--font-mono);color:#38bdf8;white-space:nowrap;">BLOSUM62=${b62} · ΔVol=${dVol>0?'+'+dVol:dVol}Å³</span>
+    </div>`;
+}
+
+function renderPanel1() {
+  const s = state.step;
+  document.querySelectorAll("#p1-stage-btns .chip-btn").forEach((b, i) => {
+    b.className = "chip-btn" + (i === s ? " active-blue" : "");
+  });
+  document.getElementById("p1-card-rloop").className = "card" + (s === 0 ? " spotlight-blue" : "");
+  document.getElementById("p1-card-tiling").className = "card" + (s === 1 ? " spotlight-teal" : "");
+  document.getElementById("p1-card-codon").className = "card" + (s === 2 ? " spotlight-red" : "");
+  document.getElementById("p1-card-artefacts").className = "card" + (s === 3 ? " spotlight-purple" : "");
+  renderPanel1Rloop();
+  renderPanel1Tiling();
+  updateCodonGridHighlights();
+  renderCodonInspector(state.selectedPair);
+}
+
+// ============================================================================
+// 6. VIEW 2: PANEL 2 — 27 REAL RUNS REPLAY + 60-CR SIMULATOR + 40-SEED CURVE
+// ============================================================================
+function renderPanel2() {
+  const step = state.step;
+  document.getElementById("p2-step-lbl").textContent = String(step);
+
+  const activeRuns = OVERNIGHT_RUNS.filter(r => r.pts.length > 0 &&
+    (state.p2Variant === "all" || r.v === state.p2Variant) &&
+    (state.p2Family === "all" || r.f === state.p2Family));
+
+  // Top Chart: Cumulative Credits vs Step (906 x 375)
+  const gx1 = 54, gy1 = 24, gx2 = 882, gy2 = 336;
+  let grid = "";
+  [0, 15, 30, 45, 60].forEach(c => {
+    const y = Math.round(gy2 - (c / 63) * (gy2 - gy1));
+    grid += `<line x1="${gx1}" y1="${y}" x2="${gx2}" y2="${y}" stroke="${c===60?'#dc2626':'#e2e8f0'}" stroke-width="${c===60?1.8:1}" stroke-dasharray="${c===60?'5,3':'none'}"/>
+      <text x="${gx1-10}" y="${y+4}" text-anchor="end" font-family="Consolas,monospace" font-size="11" fill="${c===60?'#dc2626':'#64748b'}" font-weight="${c===60?'800':'600'}">${c}</text>`;
+  });
+  [0, 10, 20, 30, 40, 50, 60].forEach(st => {
+    const x = Math.round(gx1 + (st / 60) * (gx2 - gx1));
+    grid += `<text x="${x}" y="${gy2+18}" text-anchor="middle" font-family="Consolas,monospace" font-size="10.5" fill="#64748b">${st}</text>`;
+  });
+
+  let lines = "";
+  let totalNow = 0, stopsNow = 0;
+  activeRuns.forEach((r, idx) => {
+    const sub = r.pts.slice(0, step);
+    totalNow += sub.length;
+    let stopCnt = 0;
+    let d = `M ${gx1} ${gy2}`;
+    let lastX = gx1, lastY = gy2;
+    sub.forEach((pt, i) => {
+      if (pt[2] === 1) stopCnt++;
+      lastX = gx1 + ((i + 1) / 60) * (gx2 - gx1);
+      // tiny deterministic vertical offset so overlapping 1-cr/step lines remain individually hoverable!
+      const yOff = ((idx % 7) - 3) * 1.1;
+      lastY = gy2 - ((i + 1) / 63) * (gy2 - gy1) + yOff;
+      d += ` L ${lastX.toFixed(1)} ${lastY.toFixed(1)}`;
+    });
+    stopsNow += stopCnt;
+    if (!sub.length) return;
+    const col = FAM_COLORS[r.f] || "#64748b";
+    const dash = r.v === "web" ? `stroke-dasharray="6,4"` : "";
+    const tipHtml = `<b>${r.m}</b> (${r.e} effort · ${r.h})<br>Variant: <b>${r.v}</b> · Family: <b>${r.f}</b><br>Total Credits: <b>${r.c} / 60</b> · Shown @ step ${step}: <b>${sub.length}</b><br>Stop-codon (*) calibration probes: <b>${stopCnt}</b> · Notebook: <b>${(r.nb/1024).toFixed(1)} KB</b>${r.note ? '<br>Note: '+r.note : ''}`;
+    lines += `<path class="run-line" data-tip="${tipHtml.replace(/"/g,'&quot;')}" d="${d}" fill="none" stroke="${col}" stroke-width="${r.v==='no_web'?2.6:2.1}" ${dash} opacity="0.82" style="cursor:pointer;"/>
+      <circle class="run-line" data-tip="${tipHtml.replace(/"/g,'&quot;')}" cx="${lastX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="4.2" fill="${col}" stroke="#fff" stroke-width="1" style="cursor:pointer;"/>`;
+  });
+
+  document.getElementById("p2-live-counter").textContent = `${totalNow} buys (${stopsNow} stop*)`;
+  document.getElementById("p2-traj-svg").innerHTML = `
+  <svg viewBox="0 0 906 375" style="width:100%;height:100%;">
+    ${grid}
+    <text x="${gx1+10}" y="${Math.round(gy2 - (60/63)*(gy2-gy1)) + 15}" font-size="11" font-weight="800" fill="#dc2626">
+      60-credit budget ceiling — 13 ` + "`no_web`" + ` median = 60/60 cr vs 14 ` + "`web`" + ` median = 26 cr
+    </text>
+    ${lines}
+    <text x="468" y="368" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Experiment Purchase Step (1 .. 60) — Hover any trajectory for model details</text>
+    <text x="15" y="185" transform="rotate(-90 15 185)" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Cumulative Credits</text>
+  </svg>`;
+
+  // Bottom Chart: Target Protein Spatial Probe Map
+  const colXs = [155, 395, 635, 815];
+  const colLabels = ["MED12 (2,177 aa · 470)", "HNRNPU (806 aa · 437)", "NFE2L2 (605 aa · 299)", "EEF2/KPNB1 (2)"];
+  let backbones = "";
+  colXs.forEach((cx, i) => {
+    backbones += `<line x1="${cx}" y1="26" x2="${cx}" y2="278" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>
+      <text x="${cx}" y="302" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${colLabels[i]}</text>`;
+  });
+  let dots = "";
+  activeRuns.forEach((r, rIdx) => {
+    const col = FAM_COLORS[r.f] || "#64748b";
+    const jit = ((rIdx % 11) - 5) * 7.5;
+    r.pts.slice(0, step).forEach(pt => {
+      const gIdx = pt[0], pos = pt[1], isStop = pt[2] === 1;
+      const slot = gIdx <= 2 ? gIdx : 3;
+      const gName = GENE_NAMES[gIdx];
+      const len = GENE_LENGTHS[gName] || 858;
+      const frac = Math.min(0.99, Math.max(0.01, pos / len));
+      const x = (colXs[slot] + jit).toFixed(1);
+      const y = (274 - frac * 244).toFixed(1);
+      dots += isStop
+        ? `<circle cx="${x}" cy="${y}" r="5.2" fill="${col}" stroke="#0f172a" stroke-width="1.6" opacity="0.92"/>`
+        : `<circle cx="${x}" cy="${y}" r="2.8" fill="${col}" opacity="0.65"/>`;
+    });
+  });
+
+  document.getElementById("p2-pos-svg").innerHTML = `
+  <svg viewBox="0 0 906 316" style="width:100%;height:100%;">
+    <text x="18" y="34" font-size="10.5" font-weight="700" fill="#64748b">C-term</text>
+    <text x="18" y="276" font-size="10.5" font-weight="700" fill="#64748b">N-term</text>
+    ${backbones}
+    ${dots}
+  </svg>`;
+
+  document.querySelectorAll("#p2-traj-svg .run-line").forEach(el => {
+    el.addEventListener("mousemove", e => showTip(e, el.dataset.tip));
+    el.addEventListener("mouseleave", hideTip);
+  });
+
+  renderProto6Simulator();
+  renderMechanismBoxCurve();
+}
+
+function setTourSteps(k) {
+  state.tourK = Math.max(0, Math.min(8, k));
+  if (state.tourK > 0) state.selectedTourIdx = state.tourK - 1;
+  renderProto6Simulator();
+}
+function buyNextTour() {
+  if (state.tourK < 8) state.tourK++;
+  state.selectedTourIdx = state.tourK - 1;
+  renderProto6Simulator();
+}
+
+function renderProto6Simulator() {
+  const k = state.tourK;
+  let spent = 0;
+  let meterHtml = "";
+  const meterCols = ["#2563eb","#2563eb","#2563eb","#2563eb","#7c3aed","#0d9488","#16a34a","#d97706"];
+  for (let i = 0; i < k; i++) {
+    const c = PROTO6_TOUR[i].cost;
+    spent += c;
+    meterHtml += `<div style="width:${(c/60)*100}%;height:100%;background:${meterCols[i]};border-right:1px solid #0f172a;"></div>`;
+  }
+  document.getElementById("sim-spent").textContent = String(spent);
+  document.getElementById("sim-rem").textContent = String(60 - spent);
+  document.getElementById("sim-meter").innerHTML = meterHtml;
+
+  const summaries = [
+    ["base_rate(BRCA1)", "142 measurable, 43 fatal = 30.28% (2.5× panel ~12%), cut -0.8547"],
+    ["silent_control(BRCA1)", "Panel 8.6% < cut (n=5,328); BRCA1 18.59% < cut (n=156, mean -0.2961)"],
+    ["silent_control(BRCA1, pos=51)", "Leu synonymous class: n=1,281, mean -0.0246, 6.09% < fatal cut"],
+    ["be_screen(BRCA1 L51F)", "Pooled LFC = -1.2243 · 0 single-edit guides, 1 bystander guide!"],
+    ["be_guide(BRCA1 L51F)", "Unmasks guide #700: n_edits=2, co-mutates L52F! (HAP1 -1.52, MEL -0.79)"],
+    ["be_editor(ARNT T110I)", "A375 true replicate: BE3 = -0.4651 vs BE4 = -0.7293 (0.264 LFC gap)"],
+    ["assay:abundance(ERBB2 1022K)", "LABEL-seq abundance = 1.1131 (urn:mavedb:00001309-a-1) → fold intact"],
+    ["assay:activity(ERBB2 1022K)", "LABEL-seq kinase activity = 1.5474 (00001309-b-1) → LOF ruled out!"]
+  ];
+
+  let rowsHtml = "";
+  PROTO6_TOUR.forEach((row, idx) => {
+    const bought = idx < k;
+    const cur = idx === state.selectedTourIdx && bought;
+    rowsHtml += `<div class="tour-step-row ${cur?'current':(bought?'bought':'')}" onclick="selectTourRow(${idx})">
+      <span class="pill ${bought?'pill-dark':'pill-blue'}" style="justify-content:center;">${row.cost} cr</span>
+      <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:${bought?'#0f172a':'#64748b'};">${idx+1}. ${summaries[idx][0]}</span>
+      <span style="font-size:11.2px;color:${bought?'#1e293b':'#94a3b8'};overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${bought ? summaries[idx][1] : 'Click to purchase & reveal oracle report...'}</span>
+    </div>`;
+  });
+  document.getElementById("tour-rows").innerHTML = rowsHtml;
+
+  const term = document.getElementById("tour-terminal");
+  if (k === 0) {
+    term.innerHTML = `<div style="color:#94a3b8;">Wallet reset to <b>60 / 60 credits</b>. Click <b>+ Buy Next</b> or any experiment row above to execute real <code>ffff-proto6-tour</code> purchases.</div>`;
+    return;
+  }
+  const activeRow = PROTO6_TOUR[Math.min(state.selectedTourIdx, k - 1)];
+  const repCopy = Object.assign({}, activeRow.report);
+  delete repCopy.note; delete repCopy.bystander_note; delete repCopy.scope;
+  term.innerHTML = `
+    <div style="color:#38bdf8;font-weight:800;">Step #${activeRow.experiment} Request (${activeRow.cost} cr): <span style="color:#fef08a;">${JSON.stringify(activeRow.request)}</span></div>
+    <div style="color:#cbd5e1;margin:2px 0;"><b>Agent Rationale:</b> "${activeRow.rationale}"</div>
+    <div style="color:#86efac;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><b>Oracle Report:</b> ${JSON.stringify(repCopy)}</div>`;
+}
+
+function selectTourRow(idx) {
+  if (idx >= state.tourK) state.tourK = idx + 1;
+  state.selectedTourIdx = idx;
+  renderProto6Simulator();
+}
+
+function setMbRound(r) {
+  state.mbRound = r;
+  document.getElementById("mb-r1-btn").className = "chip-btn" + (r === 1 ? " active-blue" : "");
+  document.getElementById("mb-r2-btn").className = "chip-btn" + (r === 2 ? " active-blue" : "");
+  renderMechanismBoxCurve();
+}
+
+function renderMechanismBoxCurve() {
+  const r = state.mbRound;
+  const xs = [68, 205, 365, 535]; // c0, c2, c5, c10
+  let series, yMin, yMax, noteRight;
+  if (r === 1) {
+    yMin = 0.160; yMax = 0.174;
+    series = [
+      { name: "priors (+0.0055 vs rand, 22/40 seeds)", pts: [0.1618, 0.1654, 0.1678, 0.1724], col: "#2563eb", w: 3.2 },
+      { name: "random (AUPRC 0.4713)", pts: [0.1618, 0.1631, 0.1651, 0.1668], col: "#0d9488", w: 2.4 },
+      { name: "diversity (-0.0021 vs rand)", pts: [0.1618, 0.1613, 0.1637, 0.1648], col: "#d97706", w: 2.0 },
+      { name: "no_oracle (0 credits)", pts: [0.1618, 0.1618, 0.1618, 0.1618], col: "#94a3b8", w: 2.0 }
+    ];
+    noteRight = [
+      "Paired 40-Seed Summary:",
+      "• priors c10: +0.1724 (AUPRC 0.4744)",
+      "• random c10: +0.1668 (+0.0055 gap)",
+      "• Saturated anchors: 52–62 obs/target",
+      "• 80× budget (400 cr) → +0.065 gain"
+    ];
+  } else {
+    yMin = 0.160; yMax = 0.215;
+    series = [
+      { name: "Round 2 priors (+0.2034 → +0.2112)", pts: [0.2034, 0.2062, 0.2089, 0.2112], col: "#2563eb", w: 3.2 },
+      { name: "Round 2 no_oracle (+0.0416 @ c0, 32/40)", pts: [0.2034, 0.2034, 0.2034, 0.2034], col: "#7c3aed", w: 2.3 },
+      { name: "Round 1 priors (+0.1618 → +0.1717)", pts: [0.1618, 0.1650, 0.1682, 0.1717], col: "#0d9488", w: 2.0 },
+      { name: "Round 1 no_oracle (+0.1618)", pts: [0.1618, 0.1618, 0.1618, 0.1618], col: "#94a3b8", w: 1.8 }
+    ];
+    noteRight = [
+      "Round-2 Engine Ablation (c0):",
+      "• neighbourhood only: +0.1013",
+      "• + residue class:    +0.1573",
+      "• + BLOSUM/Gly chem:  +0.1859",
+      "• + protein priors:   +0.2034 (4.6 SE)"
+    ];
+  }
+
+  const mapY = v => (172 - ((v - yMin) / (yMax - yMin)) * 144).toFixed(1);
+  let paths = "";
+  series.forEach(s => {
+    const d = s.pts.map((v, i) => `${i===0?'M':'L'} ${xs[i]} ${mapY(v)}`).join(" ");
+    paths += `<path d="${d}" fill="none" stroke="${s.col}" stroke-width="${s.w}"/>`;
+    s.pts.forEach((v, i) => {
+      paths += `<circle cx="${xs[i]}" cy="${mapY(v)}" r="4" fill="${s.col}"/>`;
+    });
+  });
+
+  document.getElementById("p2-mb-svg").innerHTML = `
+  <svg viewBox="0 0 906 205" style="width:100%;height:100%;">
+    <rect x="48" y="16" width="510" height="164" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="42" y="30" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748b">+${yMax.toFixed(3)}</text>
+    <text x="42" y="174" text-anchor="end" font-family="Consolas,monospace" font-size="10.5" fill="#64748b">+${yMin.toFixed(3)}</text>
+    ${["c0 (0 cr)","c2 (2 cr)","c5 (5 cr)","c10 (10 cr)"].map((lbl, i) => `<text x="${xs[i]}" y="196" text-anchor="middle" font-family="Consolas,monospace" font-size="10.5" font-weight="700" fill="#334155">${lbl}</text>`).join("")}
+    ${paths}
+    <rect x="574" y="16" width="320" height="164" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+    ${series.map((s, i) => `<rect x="586" y="${26 + i*20}" width="11" height="11" rx="2" fill="${s.col}"/><text x="603" y="${35 + i*20}" font-size="10.5" font-weight="700" fill="#1e293b">${s.name}</text>`).join("")}
+    <line x1="586" y1="108" x2="882" y2="108" stroke="#e2e8f0"/>
+    ${noteRight.map((ln, i) => `<text x="586" y="${123 + i*13}" font-size="10.2" font-weight="${i===0?'800':'600'}" fill="${i===0?'#0f172a':'#475569'}">${ln}</text>`).join("")}
+  </svg>`;
+}
+
+// ============================================================================
+// 7. VIEW 3: PANEL 3 — 6 SANDBOXES, LENGTH CONFOUND DAG & 9 RETRACTIONS
+// ============================================================================
+function renderPanel3() {
+  const act = state.step;
+  document.querySelectorAll("#p3-ver-btns .chip-btn").forEach((b, i) => {
+    b.className = "chip-btn" + (i === act ? " active-purple" : "");
+  });
+
+  let cardsHtml = "";
+  SANDBOX_ITERS.forEach((it, idx) => {
+    const isAct = idx === act;
+    cardsHtml += `<div class="card iter-card" style="border-color:${isAct?it.color:'#cbd5e1'};border-width:${isAct?'3px':'1.5px'};" onclick="setStep(${idx}, true)">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span class="pill" style="background:${it.color};color:#fff;">${it.ver}</span>
+        <span style="font-size:12.5px;font-weight:800;color:#0f172a;">${it.title}</span>
+      </div>
+      <div class="iter-prob">${it.broken}</div>
+      <div class="iter-fix">${it.fix}</div>
+    </div>`;
+  });
+  document.getElementById("p3-iters").innerHTML = cardsHtml;
+
+  renderPanel3Dag();
+  renderPanel3Retractions();
+}
+
+function selectDagGate(idx) {
+  state.dagGateIdx = idx;
+  renderPanel3Dag();
+}
+
+function renderPanel3Dag() {
+  const gIdx = state.dagGateIdx;
+  const gateNodes = [
+    { id: 1, y: 24, lbl: "1. Screen Power (≥5 Fatal Pairs)", tag: "r = +0.844" },
+    { id: 2, y: 84, lbl: "2. Cross-Guide Label Reliability", tag: "6× Line Pool" },
+    { id: 3, y: 144, lbl: "3. Structural Tractability (pLDDT)", tag: "φ = -0.429" },
+    { id: 4, y: 204, lbl: "4. ClinVar Pathogenic Richness", tag: "82% Stop*" },
+    { id: 5, y: 264, lbl: "5. Measured-Mechanism Availability", tag: "2 vs 1.47" }
+  ];
+
+  let nodesSvg = "";
+  gateNodes.forEach(n => {
+    const sel = gIdx === n.id || gIdx === 0;
+    nodesSvg += `
+      <line x1="168" y1="162" x2="225" y2="${n.y+21}" stroke="${sel?'#d97706':'#cbd5e1'}" stroke-width="${sel?2.8:1.6}"/>
+      <line x1="485" y1="${n.y+21}" x2="528" y2="162" stroke="${sel?'#dc2626':'#cbd5e1'}" stroke-width="${sel?2.4:1.4}"/>
+      <g onclick="selectDagGate(${n.id})" style="cursor:pointer;">
+        <rect x="225" y="${n.y}" width="260" height="42" rx="8" fill="${gIdx===n.id?'#fef3c7':'#ffffff'}" stroke="${gIdx===n.id?'#d97706':'#94a3b8'}" stroke-width="${gIdx===n.id?2.8:1.5}"/>
+        <text x="235" y="${n.y+18}" font-size="11" font-weight="800" fill="#0f172a">${n.lbl}</text>
+        <text x="235" y="${n.y+34}" font-family="Consolas,monospace" font-size="10.2" font-weight="700" fill="#b45309">${n.tag} (click to inspect)</text>
+      </g>`;
+  });
+
+  document.getElementById("p3-dag-svg").innerHTML = `
+  <svg viewBox="0 0 692 322" style="width:100%;height:100%;">
+    <g onclick="selectDagGate(0)" style="cursor:pointer;">
+      <rect x="10" y="118" width="158" height="88" rx="12" fill="${gIdx===0?'#0f172a':'#1e293b'}" stroke="#f59e0b" stroke-width="3"/>
+      <text x="89" y="146" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff">Protein Length</text>
+      <text x="89" y="166" text-anchor="middle" font-family="Consolas,monospace" font-size="12" font-weight="800" fill="#fbbf24">r = +0.844</text>
+      <text x="89" y="186" text-anchor="middle" font-size="10" fill="#cbd5e1">Hidden Common Cause</text>
+    </g>
+    ${nodesSvg}
+    <rect x="528" y="42" width="156" height="106" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="606" y="66" text-anchor="middle" font-size="11.2" font-weight="900" fill="#991b1b">Artefact Collapsed:</text>
+    <text x="606" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7f1d1d">'13 Capable Genes'</text>
+    <text x="606" y="103" text-anchor="middle" font-size="10.5" fill="#7f1d1d">= 13 Longest Genes!</text>
+    <text x="606" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">0 Excluded (p&lt;0.05)</text>
+
+    <line x1="606" y1="148" x2="606" y2="178" stroke="#0d9488" stroke-width="3"/>
+    <rect x="528" y="178" width="156" height="122" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.2"/>
+    <text x="606" y="199" text-anchor="middle" font-size="11.2" font-weight="900" fill="#115e59">47-Gene Adequacy Map</text>
+    <text x="538" y="220" font-size="10.5" font-weight="800" fill="#0f172a">• 37 Shown Capable</text>
+    <text x="538" y="238" font-size="10.5" font-weight="700" fill="#334155">• 6 Thin (PEX10 P=.076)</text>
+    <text x="538" y="256" font-size="10.5" font-weight="700" fill="#7c3aed">• 4 Unmeasured Missense</text>
+    <text x="538" y="273" font-size="9.6" fill="#475569">  (KRAS, PMAIP1, RPS20, SNRPD1)</text>
+    <text x="538" y="291" font-size="10.8" font-weight="900" fill="#0d9488">• 0 Genes Excluded</text>
+  </svg>`;
+
+  document.getElementById("p3-dag-detail").innerHTML = DAG_GATES[gIdx].detail;
+}
+
+function selectRetract(idx) {
+  state.retractIdx = idx;
+  renderPanel3Retractions();
+}
+
+function renderPanel3Retractions() {
+  const idx = state.retractIdx;
+  document.getElementById("retract-pills").innerHTML = RETRACTIONS_9.map((r, i) =>
+    `<button class="retract-pill ${i===idx?'active':''}" onclick="selectRetract(${i})">R${i+1}</button>`
+  ).join("");
+
+  const cur = RETRACTIONS_9[idx];
+  document.getElementById("retract-detail").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-family:var(--font-mono);font-size:12px;font-weight:900;color:#dc2626;">${cur.code}</span>
+      <span style="font-size:12px;font-weight:800;color:#7f1d1d;">${cur.title}</span>
+    </div>
+    <div style="font-size:11.6px;color:#450a0a;line-height:1.38;">${cur.why}</div>`;
+
+  document.getElementById("retract-list-mini").innerHTML = RETRACTIONS_9.map((r, i) =>
+    `<div onclick="selectRetract(${i})" style="cursor:pointer;display:flex;justify-content:space-between;padding:2px 4px;border-radius:4px;background:${i===idx?'#fee2e2':'transparent'};font-weight:${i===idx?'800':'600'};color:${i===idx?'#991b1b':'#334155'};">
+      <span><b>${r.code}</b> — ${r.title}</span>
+      <span>→</span>
+    </div>`
+  ).join("");
+}
+
+// ============================================================================
+// 8. VIEW 4: PANEL 4 — CAUSAL CHAIN & KRAS S17N DISTINGUISHING PURCHASE
+// ============================================================================
+function renderPanel4() {
+  const cIdx = state.step;
+  const c = KRAS_CASES[cIdx];
+  document.querySelectorAll("#p4-case-btns .chip-btn").forEach((b, i) => {
+    b.className = "chip-btn" + (i === cIdx ? " active-amber" : "");
+  });
+
+  // Left Decision Tree SVG (640 x 815)
+  const isDestab = c.route === "destab";
+  const isGof = c.route === "gof";
+  const isSingle = c.route === "single";
+  const isS17n = c.route === "s17n";
+  const passAbund = !isDestab;
+  const goBind = isSingle || isS17n || c.route === "wt";
+
+  document.getElementById("p4-tree-svg").innerHTML = `
+  <svg viewBox="0 0 640 815" style="width:100%;height:100%;">
+    <!-- Step 1: Abundance -->
+    <rect x="16" y="18" width="248" height="148" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>
+    <rect x="30" y="30" width="128" height="22" rx="11" fill="#0d9488"/><text x="42" y="45" font-size="11" font-weight="800" fill="#fff">STEP 1 · 2 CREDITS</text>
+    <text x="30" y="76" font-family="Consolas,monospace" font-size="16" font-weight="900" fill="#0f172a">assay:abundance</text>
+    <text x="30" y="102" font-size="12" fill="#134e4a">Is folded protein present in cell?</text>
+    <text x="30" y="124" font-size="11" fill="#0f766e">VAMP-seq / LABEL-seq protein level</text>
+    <text x="30" y="148" font-family="Consolas,monospace" font-size="12" font-weight="800" fill="#0f172a">Selected: ${c.abund.toFixed(2)}</text>
+
+    <!-- Branch LOW -> Destabilisation -->
+    <line x1="264" y1="92" x2="322" y2="92" stroke="${isDestab?'#dc2626':'#cbd5e1'}" stroke-width="${isDestab?5:2.5}"/>
+    <text x="272" y="84" font-size="11" font-weight="900" fill="#dc2626">LOW</text>
+    <rect x="322" y="16" width="302" height="164" rx="12" fill="${isDestab?'#fee2e2':'#f8fafc'}" stroke="${isDestab?'#dc2626':'#cbd5e1'}" stroke-width="${isDestab?3.5:1.5}"/>
+    <rect x="336" y="28" width="215" height="22" rx="11" fill="#dc2626"/><text x="348" y="43" font-size="10.8" font-weight="800" fill="#fff">STOP HERE · SAVE 15 CREDITS!</text>
+    <text x="336" y="72" font-size="14" font-weight="800" fill="#0f172a">Core Destabilisation / Misfolding</text>
+    <text x="336" y="95" font-size="11.5" font-weight="700" fill="#7f1d1d">• 920 / 3,727 KRAS changes (dominant!)</text>
+    <text x="336" y="116" font-size="11.5" font-weight="700" fill="#1e293b">• Buried polar 2.29× vs Interface 1.15×</text>
+    <text x="336" y="138" font-size="11" fill="#475569">• Cleared by proteasome — buying binding</text>
+    <text x="336" y="156" font-size="11" font-weight="700" fill="#dc2626">  on absent protein wastes 12 credits!</text>
+
+    <!-- Arrow down to Step 2 -->
+    <line x1="140" y1="166" x2="140" y2="232" stroke="${passAbund?'#0d9488':'#cbd5e1'}" stroke-width="${passAbund?4.5:2}"/>
+    <text x="152" y="205" font-size="11.5" font-weight="800" fill="#0d9488">NORMAL abundance → fold intact!</text>
+
+    <!-- Step 2: Activity -->
+    <rect x="16" y="232" width="248" height="148" rx="12" fill="${passAbund?'#dbeafe':'#f1f5f9'}" stroke="${passAbund?'#2563eb':'#cbd5e1'}" stroke-width="3"/>
+    <rect x="30" y="244" width="128" height="22" rx="11" fill="#2563eb"/><text x="42" y="259" font-size="11" font-weight="800" fill="#fff">STEP 2 · 3 CREDITS</text>
+    <text x="30" y="290" font-family="Consolas,monospace" font-size="16" font-weight="900" fill="#0f172a">assay:activity</text>
+    <text x="30" y="316" font-size="12" fill="#1e3a8a">Does folded protein output work?</text>
+    <text x="30" y="338" font-size="11" fill="#1d4ed8">288 KRAS abundance-normal lesions</text>
+    <text x="30" y="362" font-family="Consolas,monospace" font-size="12" font-weight="800" fill="#0f172a">Selected: ${c.act.toFixed(2)}</text>
+
+    <!-- Branch HIGH Activity -> ERBB2 GOF -->
+    <line x1="264" y1="306" x2="322" y2="306" stroke="${isGof?'#16a34a':'#cbd5e1'}" stroke-width="${isGof?5:2.5}"/>
+    <text x="269" y="298" font-size="11" font-weight="900" fill="#16a34a">HIGH</text>
+    <rect x="322" y="232" width="302" height="148" rx="12" fill="${isGof?'#dcfce7':'#f8fafc'}" stroke="${isGof?'#16a34a':'#cbd5e1'}" stroke-width="${isGof?3.5:1.5}"/>
+    <rect x="336" y="244" width="215" height="22" rx="11" fill="#16a34a"/><text x="348" y="259" font-size="10.8" font-weight="800" fill="#fff">BOTH LOF ROUTES RULED OUT</text>
+    <text x="336" y="288" font-size="13.5" font-weight="800" fill="#0f172a">Gain-of-Function / Dominant-Neg</text>
+    <text x="336" y="312" font-size="11.3" font-weight="700" fill="#14532d">• ` + "`ERBB2 1022K`" + ` = 1.55 (` + "`proto6-tour`" + `)</text>
+    <text x="336" y="334" font-size="11" fill="#334155">• Fold present (1.11) + hyperactive kinase</text>
+    <text x="336" y="356" font-size="10.6" fill="#64748b">• 0/3,537 positions in UniProt Active site</text>
+
+    <!-- Arrow down to Step 3 -->
+    <line x1="140" y1="380" x2="140" y2="452" stroke="${goBind?'#7c3aed':'#cbd5e1'}" stroke-width="${goBind?4.5:2}"/>
+    <text x="152" y="420" font-size="11.5" font-weight="800" fill="#7c3aed">LOW activity → test partners!</text>
+
+    <!-- Step 3: Partner Binding -->
+    <rect x="16" y="452" width="248" height="190" rx="12" fill="${goBind?'#ede9fe':'#f1f5f9'}" stroke="${goBind?'#7c3aed':'#cbd5e1'}" stroke-width="3"/>
+    <rect x="30" y="464" width="158" height="22" rx="11" fill="#7c3aed"/><text x="42" y="479" font-size="11" font-weight="800" fill="#fff">STEP 3 · 4 CR × PARTNER</text>
+    <text x="30" y="510" font-family="Consolas,monospace" font-size="15" font-weight="900" fill="#0f172a">assay:binding:*</text>
+    <text x="30" y="536" font-size="11.8" font-weight="700" fill="#4c1d95">KRAS: RAF1, SOS1, RALGDS</text>
+    <text x="30" y="558" font-size="11.5" fill="#4c1d95">BRCA1: BARD1 RING dimer</text>
+    <text x="30" y="586" font-size="11.2" font-weight="800" fill="#dc2626">Buying ONLY 1 partner cannot</text>
+    <text x="30" y="604" font-size="11.2" font-weight="800" fill="#dc2626">separate single-patch from S17N!</text>
+
+    <!-- Branch Single Interface -->
+    <line x1="264" y1="508" x2="322" y2="508" stroke="${isSingle?'#2563eb':'#cbd5e1'}" stroke-width="${isSingle?5:2.5}"/>
+    <rect x="322" y="432" width="302" height="136" rx="12" fill="${isSingle?'#dbeafe':'#f8fafc'}" stroke="${isSingle?'#2563eb':'#cbd5e1'}" stroke-width="${isSingle?3.5:1.5}"/>
+    <rect x="336" y="444" width="210" height="22" rx="11" fill="#2563eb"/><text x="348" y="459" font-size="10.8" font-weight="800" fill="#fff">1 PARTNER LOST (~70 KRAS)</text>
+    <text x="336" y="486" font-size="13.5" font-weight="800" fill="#0f172a">Specific Lost Interface Patch</text>
+    <text x="336" y="510" font-size="11.2" fill="#1e3a8a">• e.g. ` + "`KRAS D38M`" + `: RAF1 lost (-1.06)</text>
+    <text x="336" y="530" font-size="11.2" fill="#1e3a8a">  while SOS1 (-0.55) stays above cut</text>
+    <text x="336" y="550" font-size="11" font-weight="700" fill="#2563eb">• Core fold &amp; Mg²⁺-GTP remain intact</text>
+
+    <!-- Branch ALL 3 Partners -> KRAS S17N -->
+    <line x1="264" y1="598" x2="322" y2="650" stroke="${isS17n?'#7c3aed':'#cbd5e1'}" stroke-width="${isS17n?5:2.5}"/>
+    <rect x="322" y="586" width="302" height="214" rx="12" fill="${isS17n?'#faf5ff':'#f8fafc'}" stroke="${isS17n?'#7c3aed':'#cbd5e1'}" stroke-width="${isS17n?4:1.5}"/>
+    <rect x="336" y="598" width="256" height="22" rx="11" fill="#7c3aed"/><text x="348" y="613" font-size="10.8" font-weight="800" fill="#fff">ALL 3 PARTNERS LOST AT NORMAL LEVEL!</text>
+    <text x="336" y="642" font-size="13.8" font-weight="900" fill="#4c1d95">Upstream Nucleotide Defect (` + "`KRAS S17N`" + `)</text>
+    <text x="336" y="665" font-size="11.3" font-weight="800" fill="#0f172a">• Abundance = 1.01 (Folded!) · Activity = 0.03</text>
+    <text x="336" y="686" font-size="11.3" font-weight="800" fill="#dc2626">• RAF1 -1.04 · SOS1 -1.03 · RALGDS -1.13</text>
+    <text x="336" y="708" font-size="11" fill="#334155">• Ser17 -OH holds Mg²⁺ + GTP β-phosphate;</text>
+    <text x="336" y="726" font-size="11" fill="#334155">  S17N drops affinity &gt;100× → Switch I &amp; II</text>
+    <text x="336" y="744" font-size="11" fill="#334155">  collapse together across all 3 effectors!</text>
+    <text x="336" y="772" font-size="11" font-weight="800" fill="#7c3aed">• Buying all 3 (12 cr) is the distinguishing proof!</text>
+  </svg>`;
+
+  // Center Column: Dynamic Molecular Pocket + Readout Bars
+  document.getElementById("p4-mol-title").textContent = "B. " + c.name;
+  document.getElementById("p4-mol-sub").textContent = c.sub;
+  document.getElementById("p4-cost-pill").textContent = c.costPill;
+
+  if (isGof) {
+    document.getElementById("p4-pocket-svg").innerHTML = `
+    <svg viewBox="0 0 600 450" style="width:100%;height:100%;">
+      <rect x="36" y="70" width="240" height="290" rx="22" fill="#dcfce7" stroke="#16a34a" stroke-width="3.5"/>
+      <text x="156" y="120" text-anchor="middle" font-size="16" font-weight="900" fill="#14532d">ERBB2 Kinase Domain</text>
+      <text x="156" y="150" text-anchor="middle" font-family="Consolas,monospace" font-size="15" font-weight="800" fill="#16a34a">Pos 1022 → Lys (K)</text>
+      <text x="156" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">LABEL-seq Abundance = 1.11</text>
+      <text x="156" y="216" text-anchor="middle" font-size="12" fill="#166534">(Folded monomer present!)</text>
+      <rect x="66" y="250" width="180" height="72" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+      <text x="156" y="280" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">Kinase Activity = 1.55</text>
+      <text x="156" y="304" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Elevated signaling (+55%)</text>
+      <line x1="276" y1="215" x2="345" y2="215" stroke="#16a34a" stroke-width="4"/>
+      <rect x="345" y="135" width="225" height="160" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+      <text x="457" y="172" text-anchor="middle" font-size="14" font-weight="900" fill="#92400e">Toxic Gain-of-Function</text>
+      <text x="457" y="202" text-anchor="middle" font-size="11.5" fill="#78350f">Both LOF hypotheses</text>
+      <text x="457" y="222" text-anchor="middle" font-size="11.5" fill="#78350f">(degradation &amp; dead kinase)</text>
+      <text x="457" y="242" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">ruled out in just 5 credits!</text>
+      <text x="457" y="272" text-anchor="middle" font-size="10.5" fill="#64748b">urn:mavedb:00001309-a/b-1</text>
+    </svg>`;
+  } else {
+    const mgLost = isS17n || isDestab;
+    const rafLost = isS17n || isSingle || isDestab;
+    const sosLost = isS17n || isDestab;
+    const ralLost = isS17n || isSingle || isDestab;
+    const pLoopLbl = isS17n ? "Asn17 (-CONH₂)" : (isDestab ? "L19P Helix Clash!" : "WT Ser17 (-OH)");
+    const pLoopCol = (isS17n || isDestab) ? "#dc2626" : "#0d9488";
+
+    document.getElementById("p4-pocket-svg").innerHTML = `
+    <svg viewBox="0 0 600 450" style="width:100%;height:100%;">
+      <!-- KRAS Core + P-loop -->
+      <rect x="22" y="105" width="186" height="240" rx="22" fill="${isDestab?'#fee2e2':(isS17n?'#faf5ff':'#f0fdfa')}" stroke="${pLoopCol}" stroke-width="3" stroke-dasharray="${isDestab?'7,4':'none'}"/>
+      <text x="115" y="138" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">${isDestab?'Unfolded KRAS Core':'KRAS G-Domain Fold'}</text>
+      <text x="115" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Abundance = ${c.abund.toFixed(2)}</text>
+
+      <rect x="38" y="178" width="154" height="74" rx="10" fill="#ffffff" stroke="${pLoopCol}" stroke-width="2.2"/>
+      <text x="115" y="201" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">P-Loop (G10–S17)</text>
+      <text x="115" y="223" text-anchor="middle" font-family="Consolas,monospace" font-size="13.5" font-weight="900" fill="${pLoopCol}">${pLoopLbl}</text>
+      <text x="115" y="242" text-anchor="middle" font-size="10.2" fill="#64748b">${isS17n?'Steric/polar Mg²⁺ loss!':(isDestab?'Cleared by proteasome':'Coordinates Mg²⁺ + β-P')}</text>
+
+      <rect x="38" y="266" width="154" height="58" rx="9" fill="${(mgLost||isSingle)?'#fef2f2':'#dcfce7'}" stroke="${(mgLost||isSingle)?'#dc2626':'#16a34a'}" stroke-width="1.8"/>
+      <text x="115" y="289" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">Switch I (D38) &amp; Switch II</text>
+      <text x="115" y="309" text-anchor="middle" font-size="10.5" font-weight="700" fill="${(mgLost||isSingle)?'#dc2626':'#15803d'}">${isS17n?'BOTH COLLAPSED!':(isSingle?'D38M Patch Mutated':(isDestab?'Degraded':'Active Conformation'))}</text>
+
+      <!-- Mg2+ + GTP coordination sphere -->
+      <line x1="192" y1="215" x2="${mgLost?262:245}" y2="215" stroke="${mgLost?'#dc2626':'#0d9488'}" stroke-width="3" stroke-dasharray="${mgLost?'4,4':'none'}"/>
+      <circle cx="${mgLost?284:264}" cy="186" r="18" fill="${mgLost?'#cbd5e1':'#a855f7'}" stroke="#0f172a" stroke-width="2"/>
+      <text x="${mgLost?284:264}" y="190" text-anchor="middle" font-size="10.5" font-weight="900" fill="${mgLost?'#475569':'#fff'}">Mg²⁺</text>
+
+      <circle cx="${mgLost?296:272}" cy="236" r="30" fill="${mgLost?'#e2e8f0':'#fbbf24'}" stroke="#0f172a" stroke-width="2.2"/>
+      <text x="${mgLost?296:272}" y="234" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0f172a">GTP</text>
+      <text x="${mgLost?296:272}" y="250" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${isS17n?'&gt;100× Kd↑':'β/γ-PO₄'}</text>
+
+      <!-- 3 Partner Docks -->
+      ${[
+        { nm: "RAF1 (RBD Effector)", val: c.raf1, lost: rafLost, y: 58 },
+        { nm: "SOS1 (Cdc25 GEF)", val: c.sos1, lost: sosLost, y: 186 },
+        { nm: "RALGDS (RA Effector)", val: c.ralgds, lost: ralLost, y: 314 }
+      ].map(p => `
+        <line x1="${mgLost?326:302}" y1="225" x2="386" y2="${p.y+40}" stroke="${p.lost?'#dc2626':'#16a34a'}" stroke-width="3" stroke-dasharray="${p.lost?'5,4':'none'}"/>
+        <rect x="386" y="${p.y}" width="192" height="80" rx="11" fill="${p.lost?'#fee2e2':'#dcfce7'}" stroke="${p.lost?'#dc2626':'#16a34a'}" stroke-width="2.5"/>
+        <text x="400" y="${p.y+26}" font-size="12.2" font-weight="800" fill="#0f172a">${p.nm}</text>
+        <text x="400" y="${p.y+48}" font-family="Consolas,monospace" font-size="12.5" font-weight="900" fill="${p.lost?'#dc2626':'#15803d'}">
+          ${p.lost ? 'LOST' : 'INTACT'} (${p.val >= 0 ? '+'+p.val.toFixed(2) : p.val.toFixed(2)})
+        </text>
+        <text x="400" y="${p.y+66}" font-size="10.2" fill="#475569">assay:binding · 4 credits</text>
+      `).join("")}
+    </svg>`;
+  }
+
+  // Numeric MaveDB readout summary box
+  const fmtV = v => v === null ? "N/A (ERBB2)" : (v >= 0 ? "+" + v.toFixed(3) : v.toFixed(3));
+  document.getElementById("p4-bars-box").innerHTML = `
+    <div style="font-size:12.5px;font-weight:800;color:#0f172a;">Measured MaveDB Assay Profile (${c.name.split('—')[0].trim()}):</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;">
+      <div style="background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px 4px;">
+        <div style="font-size:10px;font-weight:700;color:#64748b;">Abundance</div>
+        <div style="font-family:var(--font-mono);font-size:13px;font-weight:900;color:${c.abund<0.78?'#dc2626':'#0d9488'};">${c.abund.toFixed(2)}</div>
+      </div>
+      <div style="background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px 4px;">
+        <div style="font-size:10px;font-weight:700;color:#64748b;">Activity</div>
+        <div style="font-family:var(--font-mono);font-size:13px;font-weight:900;color:${c.act<0.5?'#dc2626':'#2563eb'};">${c.act.toFixed(2)}</div>
+      </div>
+      <div style="background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px 4px;">
+        <div style="font-size:10px;font-weight:700;color:#64748b;">bind:RAF1</div>
+        <div style="font-family:var(--font-mono);font-size:12.5px;font-weight:900;color:${c.raf1!==null&&c.raf1<-0.9?'#dc2626':'#16a34a'};">${fmtV(c.raf1)}</div>
+      </div>
+      <div style="background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px 4px;">
+        <div style="font-size:10px;font-weight:700;color:#64748b;">bind:SOS1</div>
+        <div style="font-family:var(--font-mono);font-size:12.5px;font-weight:900;color:${c.sos1!==null&&c.sos1<-0.9?'#dc2626':'#16a34a'};">${fmtV(c.sos1)}</div>
+      </div>
+      <div style="background:#fff;border:1px solid #cbd5e1;border-radius:7px;padding:6px 4px;">
+        <div style="font-size:10px;font-weight:700;color:#64748b;">bind:RALGDS</div>
+        <div style="font-family:var(--font-mono);font-size:12.5px;font-weight:900;color:${c.ralgds!==null&&c.ralgds<-0.9?'#dc2626':'#16a34a'};">${fmtV(c.ralgds)}</div>
+      </div>
+    </div>
+    <div style="font-size:11.6px;font-weight:700;color:#4c1d95;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:7px;padding:7px 9px;">
+      ${c.verdict}
+    </div>`;
+}
+
+// ============================================================================
+// 9. VIEW 5: GIF GALLERY DRAWER / TAB
+// ============================================================================
+function setGalleryFmt(fmt) {
+  state.gifFmt = fmt;
+  document.getElementById("btn-fmt-gif").className = "chip-btn" + (fmt === "gif" ? " active-red" : "");
+  document.getElementById("btn-fmt-png").className = "chip-btn" + (fmt === "png" ? " active-red" : "");
+  renderGallery();
+}
+
+function renderGallery() {
+  const idx = state.gifIdx;
+  const fmt = state.gifFmt;
+  document.getElementById("gif-sidebar").innerHTML = GIF_ITEMS.map((g, i) => `
+    <div class="gif-item ${i===idx?'active':''}" onclick="setStep(${i}, true)">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:13.5px;color:#0f172a;">${g.title}</strong>
+        <span class="pill pill-blue">${g.res.split(' ')[0]}</span>
+      </div>
+      <div style="font-size:11.5px;color:#64748b;">${g.res} · ${g.frames}</div>
+      <div style="display:flex;gap:6px;margin-top:2px;" onclick="event.stopPropagation();">
+        <a class="dl-link" href="./${g.stem}.gif" download="${g.stem}.gif">⬇ .GIF</a>
+        <a class="dl-link alt" href="./${g.stem}.png" download="${g.stem}.png">⬇ .PNG</a>
+        <button class="dl-link alt" style="border:none;cursor:pointer;" onclick="setMode(${g.jump})">Interactive ↗</button>
+      </div>
+    </div>
+  `).join("");
+
+  const cur = GIF_ITEMS[idx];
+  const fileUrl = `./${cur.stem}.${fmt}`;
+  document.getElementById("gif-preview-title").textContent = `${cur.stem}.${fmt}`;
+  document.getElementById("gif-preview-meta").textContent = `${cur.res} · ${cur.frames} · Relative path: ${fileUrl}`;
+  document.getElementById("gif-preview-actions").innerHTML = `
+    <a class="dl-link" style="background:#e11d48;" href="./${cur.stem}.gif" download="${cur.stem}.gif">Download Animated GIF</a>
+    <a class="dl-link alt" href="./${cur.stem}.png" download="${cur.stem}.png">Download Still PNG</a>
+    <button class="ctrl-btn" onclick="setMode(${cur.jump})">Open Live Interactive View ↗</button>`;
+  const img = document.getElementById("gif-preview-img");
+  img.src = fileUrl;
+}
+
+// ============================================================================
+// 10. EVENT WIRING, AUTO-PLAY TIMER & KEYBOARD NAVIGATION
+// ============================================================================
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+document.querySelectorAll(".nav-tab").forEach(btn => {
+  btn.addEventListener("click", () => setMode(Number(btn.dataset.mode)));
+});
+document.getElementById("btn-prev").addEventListener("click", () => setStep(state.step - 1, true));
+document.getElementById("btn-next").addEventListener("click", () => setStep(state.step + 1, true));
+document.getElementById("btn-play").addEventListener("click", () => togglePlay());
+document.getElementById("btn-fs").addEventListener("click", toggleFullscreen);
+document.getElementById("btn-speed").addEventListener("click", () => {
+  state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
+  document.getElementById("btn-speed").textContent = SPEED_LABELS[state.speedIdx];
+});
+document.getElementById("scrubber").addEventListener("input", e => {
+  setStep(Number(e.target.value), true);
+});
+
+// Panel 2 filters
+document.querySelectorAll("#p2-var-filters .chip-btn[data-vf]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.p2Variant = btn.dataset.vf;
+    document.querySelectorAll("#p2-var-filters .chip-btn[data-vf]").forEach(b => b.classList.toggle("active-teal", b === btn));
+    renderPanel2();
+  });
+});
+document.getElementById("btn-toggle-stopped").addEventListener("click", e => {
+  const box = document.getElementById("stopped-callout");
+  const show = box.style.display === "none";
+  box.style.display = show ? "block" : "none";
+  e.currentTarget.classList.toggle("active-red", show);
+});
+document.querySelectorAll("#p2-fam-filters .chip-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.p2Family = btn.dataset.fam;
+    document.querySelectorAll("#p2-fam-filters .chip-btn").forEach(b => b.classList.toggle("active", b === btn));
+    renderPanel2();
+  });
+});
+
+window.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if (e.key === "f" || e.key === "F") { e.preventDefault(); toggleFullscreen(); }
+  else if (e.key === " ") { e.preventDefault(); togglePlay(); }
+  else if (e.key === "ArrowRight") {
+    e.preventDefault();
+    if (e.shiftKey) setMode((state.mode + 1) % 6);
+    else setStep(state.step + 1, true);
+  }
+  else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    if (e.shiftKey) setMode((state.mode + 5) % 6);
+    else setStep(state.step - 1, true);
+  }
+  else if (e.key >= "0" && e.key <= "5") { e.preventDefault(); setMode(Number(e.key)); }
+  else if (e.key === "g" || e.key === "G") { e.preventDefault(); setMode(5); }
+});
+
+// Adaptive Auto-Play Loop
+let lastAdv = performance.now();
+function animLoop(now) {
+  if (state.playing) {
+    const baseMs = state.mode === 2 ? 150 : (state.mode === 0 ? 1100 : 2800);
+    const interval = baseMs / SPEEDS[state.speedIdx];
+    if (now - lastAdv >= interval) {
+      lastAdv = now;
+      setStep(state.step + 1, false);
+    }
+  }
+  requestAnimationFrame(animLoop);
+}
+
+// Initialize everything cleanly on load
+fitStage();
+buildCodonMatrixOnce();
+setMode(0);
+requestAnimationFrame(animLoop);
+</script>
+</body>
+</html>
