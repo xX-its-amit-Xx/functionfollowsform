@@ -182,37 +182,61 @@ def _batch(f, chs, wrap=lambda l: l):
            [(_flatten(_try(f, args=(wrap([c]),)), 1) or [None])[0] for c in chs]
 
 
+# Field names that are the skill's OWN severity estimate, in the order we prefer them. A name is
+# matched at any nesting depth. The list was built by reading what the ten adapters actually return
+# (tick 12), not guessed: an earlier version looked only at top-level keys called "score" and
+# concluded that one adapter of ten emitted a number, when six do and most of them nest it.
+SEVERITY_KEYS = (
+    "score", "severity", "penalty", "damage",
+    "subst_logodds_bits", "prior_log2_odds", "jsd_bits", "llr",
+)
+# Fields that must never be used as a severity: they are metadata, or the skill's own validation
+# metrics reported alongside its answer, which say nothing about THIS change.
+NOT_SEVERITY = ("position", "canonical_position", "n_", "cut", "validation", "panel_rows",
+                "confidence_detail", "_count", "fatal_rate", "auroc", "deg", "plddt")
+
+
+def flat_numbers(obj, pre="", depth=0, out=None):
+    """Every numeric field in a returned result, flattened to dotted names."""
+    if out is None:
+        out = {}
+    if depth > 3:
+        return out
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(v, bool):
+                out[pre + k] = 1.0 if v else 0.0
+            elif isinstance(v, (int, float)):
+                out[pre + k] = float(v)
+            elif isinstance(v, (dict, list)):
+                flat_numbers(v, pre + k + ".", depth + 1, out)
+    elif isinstance(obj, list) and obj:
+        flat_numbers(obj[0], pre + "0.", depth + 1, out)
+    return out
+
+
 def number_of(obj):
-    """A numeric severity from the result, if the adapter offers one. Higher must mean more damaging.
+    """The skill's own severity for this change, higher meaning more damaging, or None.
 
-    This exists because of what the first run showed. physics_verdict called 21 of 27 changes
-    `tolerated` on a held-out set where 18 of those 27 are fatal, and scored MCC -0.102 - worse than
-    not answering. The cause is not that it cannot tell residues apart: ffff-val's held-out set is
-    stratified 2:1 towards fatal by construction (D-061), while these proteins' MEASURABLE fatal rates
-    are 11.6 to 24.4 per cent. A skill whose threshold is calibrated to the real prior must call most
-    things tolerated, and on this set that looks like being wrong about everything.
-
-    So a binary call is the wrong instrument for judging a skill here. AUROC on whatever continuous
-    score the skill already computes is threshold-free: it asks only whether the skill ORDERS fatal
-    above tolerated, which is the part a box can calibrate afterwards and the part D-056 showed is
-    worth a doubling. A skill with no numeric output simply has no AUROC, and that is reported.
+    Why a threshold-free measure is the one that matters here: ffff-val's held-out set is stratified
+    2:1 towards fatal (D-061) while these proteins' MEASURABLE fatal rates are 11.6 to 24.4 per cent,
+    so a skill whose cut is calibrated to the real prior must call most changes tolerated and its
+    binary coefficient understates it. AUROC asks only whether the skill ORDERS fatal above tolerated.
+    A box can fix a threshold afterwards; it cannot fix an ordering.
     """
     if not isinstance(obj, dict):
         return None
-    for k in ("score", "severity", "penalty", "damage", "llr", "confidence_score"):
-        v = obj.get(k)
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
-            return float(v)
-    for k in ("results", "result", "answer", "report"):
-        v = obj.get(k)
-        if isinstance(v, dict):
-            got = number_of(v)
-            if got is not None:
-                return got
-        if isinstance(v, list) and v:
-            got = number_of(v[0])
-            if got is not None:
-                return got
+    nums = flat_numbers(obj)
+    for want in SEVERITY_KEYS:
+        for k, v in nums.items():
+            leaf = k.split(".")[-1].lower()
+            if leaf != want:
+                continue
+            if any(bad in k.lower() for bad in NOT_SEVERITY):
+                continue
+            # log-odds of TOLERANCE run the other way; a prior in favour of a substitution being
+            # ordinary is evidence AGAINST it being fatal, so the sign is flipped.
+            return -v if leaf in ("prior_log2_odds", "subst_logodds_bits") else v
     return None
 
 
