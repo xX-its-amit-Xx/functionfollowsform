@@ -555,6 +555,25 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
         </g>
       </svg>
     </div>
+    <details><summary>Why MED12 defeats every method, and HNRNPU defeats none</summary>
+      <div class="body"><p>The per-gene spread is not about difficulty in any interesting sense. It is
+      about how much the measurement moves at all.</p>
+      <p><b>HNRNPU</b> — 52 measurable changes, log fold change SD <b>0.758</b>, interquartile range
+      0.858, and <b>19.2%</b> of changes crossing the fatal cut.<br>
+      <b>BRCA1</b> — 89 changes, SD <b>0.612</b>, IQR 0.925, <b>25.8%</b> fatal.<br>
+      <b>MED12</b> — 231 changes, SD <b>0.466</b>, IQR 0.576, <b>8.7%</b> fatal.</p>
+      <p>A correlation is bounded by how much its target varies. MED12's measurable changes spread
+      <b>a third less</b> than HNRNPU's and cross the fatal line less than half as often, so most of
+      them sit near zero — and for VEP the ordering is exact: the gene with the widest spread is the
+      gene it predicts best (0.758 → ρ 0.576), then BRCA1 (0.612 → 0.226), then MED12 (0.466 → 0.067).</p>
+      <p>And near zero is precisely where this assay cannot speak. A base editor that misses its target
+      leaves two wild-type copies and the screen records about zero — indistinguishable from a change
+      that was made and tolerated. <b>MED12 has the most of those.</b> So it is not that MED12's biology
+      is deeper; it is that most of its measurable changes did not measurably do anything, and no
+      predictor can order noise.</p>
+      <p>One exception worth keeping honest: our own skill does <i>better</i> on MED12 (ρ 0.249) than on
+      BRCA1 (0.108), so variance explains VEP's ordering cleanly and ours only partly.</p></div>
+    </details>
     <details><summary>What we do have, and why it is worth more than a leaderboard place</summary>
       <div class="body"><p>A measured account of <b>why this task resists being solved</b>: the 8.6%
       silent-guide floor, 37.3% of guides carrying bystanders, 64.8% fatal replication, and the
