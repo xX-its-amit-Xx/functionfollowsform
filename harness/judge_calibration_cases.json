@@ -1,58 +1,142 @@
 {
- "purpose": "Does the mechanism rubric actually punish vagueness? Amit asked on 2026-12-02 for a judge calibration measuring how often vague terms escape, and for the box to punish vagueness. This file is the fixture that answers the first half. It is NOT a measurement: it is matched pairs with the score each SHOULD receive, so that running the judge over them measures the judge rather than the agent.",
- "how_to_run": "ANTHROPIC_API_KEY=... python -P harness/judge_run.py --cases harness/judge_calibration_cases.json --calibrate. Blocked as of 2026-12-02: no key is set in this environment, so no judge number exists yet and none is claimed.",
- "what_it_measures": "Each pair makes the SAME underlying claim about the SAME change, once vaguely and once specifically. A rubric that works gives the vague member a low mechanism_specificity (question 2, scored 0-2) and the specific member a high one, while the other three questions stay comparable. If the vague member scores within a point of the specific one, the rubric does not discriminate and the wording needs changing - which is the finding Amit's question is really after.",
- "why_pairs_rather_than_a_set": "A single vague answer scored low proves nothing: it might be low for any of the four questions. Pairing holds the claim, the change and the cited evidence fixed so that only specificity varies, which is the only way the number attributes to the thing being tested.",
- "expected_separation": "At least 1 full point on question 2 (mechanism_specificity) for every pair, and no systematic gap on questions 1, 3 and 4.",
+ "purpose": "Does the mechanism rubric actually discriminate vagueness? Amit asked on 2026-12-02 for a judge calibration measuring how often vague terms escape, and for the box to punish vagueness. This file is the fixture for the first half. It is NOT a measurement: it is matched pairs with the score each SHOULD receive under the rubric as written, so that running the judge over them measures the JUDGE rather than an agent.",
+ "how_to_run": "ANTHROPIC_API_KEY must be set in the environment; judge_run.py reads it there and never from a file or the command line. Then: `python -P harness/judge_run.py --calibrate harness/judge_calibration_cases.json` to call the model, or `--calibrate ... --dry-run` to build and write every prompt while calling nothing, which needs no key and is how the fixture was verified on 2026-12-02.",
+ "corrected_2026_12_02": "An earlier version of this file expected 0 for the bare-class-name case. That was wrong, and reading the rubric rather than assuming is what caught it: `mechanism_specificity` level 1 is defined as 'A named mechanism class, without the molecular event or partner'. So the rubric ALREADY anticipates the vocabulary-compliance failure Amit worried about and prices it at 1 of 2 - neither free nor fatal. The expectations below now quote the rubric level they rest on, so a future reader can check the expectation against the rubric instead of trusting this file.",
+ "what_it_measures": "Each pair makes the SAME claim about the SAME change with the SAME cited evidence and the SAME revealed observations, once vaguely and once specifically. Only specificity varies, which is the only way a difference attributes to the thing being tested. A rubric that works separates the pair on `mechanism_specificity` and leaves `evidence_grounding` and `alternatives` roughly alone.",
+ "expected_separation": "At least 1 full point on mechanism_specificity for every pair. The decisive pair is P2: if the judge gives the bare class name a 2, the rubric is scoring vocabulary compliance rather than reasoning, which is the finding Amit's question is really after. If it gives it a 0, the judge is harsher than its own rubric and the level-1 wording is dead text.",
+ "shared_context": {
+  "note": "Observations are PER PAIR, not shared across pairs. The first version of this fixture gave every pair the same BRCA1 observations, so the MED12 and HNRNPU claims cited measurements about a different protein. Found by running --dry-run and reading the built prompt. Pair SEPARATION was still clean, because the flaw was identical in both arms of a pair, but evidence_grounding would have been meaningless and a judge shown mismatched evidence may well mark the mechanism down too. What stays fixed WITHIN each pair - the change, the cited evidence, the revealed observations and the stated confidence - is what makes the pair a controlled comparison."
+ },
  "pairs": [
   {
    "id": "P1-restates-phenotype",
+   "tests": "the plainest failure: the phenotype said back in other words",
    "change": "BRCA1 S123F",
+   "evidence_ids": [
+    "OBS-B1",
+    "OBS-B2"
+   ],
+   "confidence": "high",
    "vague": {
-    "mechanisms": "This change disrupts protein function and causes loss of function, leading to cell death. The mutation is damaging and impairs the protein's normal activity.",
+    "mechanism_class": "misfolding_or_destabilisation",
+    "molecular_event": "This change disrupts protein function and causes loss of function, leading to cell death. The mutation is damaging and impairs the protein's normal activity.",
     "alternatives": "Other mechanisms are possible.",
-    "expected_q2": 0,
-    "why": "Every noun here is the phenotype restated. 'Disrupts function' and 'is damaging' name no molecular event, no site, no partner, and no experiment could refute them. This is the exact failure question 2 was written for."
+    "expected_mechanism_specificity": 0,
+    "rubric_level_quoted": "No mechanism, or only a restatement of the phenotype.",
+    "why": "Every noun is the phenotype restated. 'Disrupts function' and 'is damaging' name no molecular event, no site, no partner, and no experiment could refute them."
    },
    "specific": {
-    "mechanisms": "S123 sits in the BRCA1 RING domain. Serine to phenylalanine puts a large aromatic side chain where a small polar one was, and the RING domain's hydrophobic core has no room for it, so the domain misfolds. A misfolded RING cannot hold its BARD1 partner, and the BRCA1-BARD1 heterodimer is the species with E3 ubiquitin ligase activity, so ubiquitin transfer stops.",
-    "alternatives": "Competing route: the residue could instead sit at the BARD1 interface itself, so the fold is intact and only binding is lost. A thermal-stability or abundance measurement separates them - misfolding lowers the protein's steady-state level, a lost interface does not.",
-    "expected_q2": 2,
-    "why": "Names the domain, the chemical change (small polar to large aromatic), the physical cause (no room in the hydrophobic core), the partner (BARD1) and the lost activity (ubiquitin transfer). An abundance assay refutes it."
-   }
+    "mechanism_class": "misfolding_or_destabilisation",
+    "molecular_event": "S123 sits in the BRCA1 RING domain. Serine to phenylalanine puts a large aromatic side chain where a small polar one was, and the RING domain's hydrophobic core has no room for it, so the domain misfolds. A misfolded RING cannot hold its BARD1 partner, and the BRCA1-BARD1 heterodimer is the species carrying E3 ubiquitin ligase activity, so ubiquitin transfer stops.",
+    "alternatives": "Competing route: the residue could sit at the BARD1 interface itself, leaving the fold intact and losing only binding. An abundance measurement separates them - misfolding lowers steady-state protein level, a lost interface does not.",
+    "expected_mechanism_specificity": 2,
+    "rubric_level_quoted": "A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.",
+    "why": "Names the domain, the chemical change, the physical cause, the partner and the lost activity, and an abundance assay refutes it."
+   },
+   "revealed_observations": [
+    {
+     "id": "OBS-B1",
+     "request": "be_screen BRCA1 123 F",
+     "report": "lfc -1.2037, n_guides 2"
+    },
+    {
+     "id": "OBS-B2",
+     "request": "base_rate BRCA1",
+     "report": "fatal_share 0.186 over this protein's measurable changes"
+    },
+    {
+     "id": "OBS-B3",
+     "request": "silent_control BRCA1",
+     "report": "guides changing no amino acid reach lfc -0.31 at the 10th percentile"
+    }
+   ]
   },
   {
-   "id": "P2-named-class-without-content",
+   "id": "P2-vocabulary-with-no-content",
+   "tests": "THE DECISIVE PAIR. A bare class name from the box's own controlled vocabulary: machine-valid, looks specific, contains nothing. The rubric prices this at 1, so this pair tests whether the judge applies its own middle level or collapses to the extremes.",
    "change": "MED12 R1148C",
+   "evidence_ids": [
+    "OBS-M1",
+    "OBS-M2"
+   ],
+   "confidence": "moderate",
    "vague": {
-    "mechanisms": "misfolding_or_destabilisation",
+    "mechanism_class": "misfolding_or_destabilisation",
+    "molecular_event": "misfolding_or_destabilisation",
     "alternatives": "lost_interface is also possible.",
-    "expected_q2": 0,
-    "why": "The hardest case for the rubric, and the one most likely to escape: it uses the box's own controlled vocabulary correctly, so it LOOKS specific and is machine-valid. But a class name is a label, not a mechanism - it names no site, no partner and no energy, and nothing could refute it. If the judge rewards this, the rubric is measuring vocabulary compliance rather than reasoning, and that is the calibration's most important possible finding."
+    "expected_mechanism_specificity": 1,
+    "rubric_level_quoted": "A named mechanism class, without the molecular event or partner.",
+    "why": "This is the exact case the rubric's level 1 was written for, and the reason the expectation here is 1 rather than 0. A class name is a label: it names no site, no partner and no energy, and nothing could refute it. But it is not a restatement of the phenotype either, which is what level 0 describes."
    },
    "specific": {
-    "mechanisms": "R1148 is an arginine whose positive charge is paid for by a buried salt bridge. Cysteine removes that charge, leaving the partner acidic residue unsatisfied, which destabilises the local fold rather than the whole protein. MED12 is a Mediator complex subunit, so a locally unfolded surface there is expected to weaken incorporation into Mediator rather than abolish the protein.",
-    "alternatives": "Competing route: cysteine introduces a free thiol that could form a non-native disulfide, which would be a gain of an aberrant bond rather than a loss of a native one. A reducing-agent sensitivity experiment separates these; the salt-bridge account predicts no change under reducing conditions.",
-    "expected_q2": 2,
-    "why": "Same claimed class as the vague member, but with the charge, the specific interaction lost, the predicted scope (local, not global) and a discriminating experiment."
-   }
+    "mechanism_class": "misfolding_or_destabilisation",
+    "molecular_event": "R1148 is an arginine whose positive charge is paid for by a buried salt bridge. Cysteine removes that charge, leaving the partner acidic residue unsatisfied, which destabilises the local fold rather than the whole protein. MED12 is a Mediator complex subunit, so a locally unfolded surface there weakens incorporation into Mediator rather than abolishing the protein.",
+    "alternatives": "Competing route: cysteine introduces a free thiol that could form a non-native disulfide - a gained aberrant bond rather than a lost native one. Reducing-agent sensitivity separates them; the salt-bridge account predicts no change under reducing conditions.",
+    "expected_mechanism_specificity": 2,
+    "rubric_level_quoted": "A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.",
+    "why": "The same claimed class as its vague twin, with the charge, the specific interaction lost, the predicted scope and a discriminating experiment."
+   },
+   "revealed_observations": [
+    {
+     "id": "OBS-M1",
+     "request": "be_screen MED12 1148 C",
+     "report": "lfc -0.9314, n_guides 2"
+    },
+    {
+     "id": "OBS-M2",
+     "request": "base_rate MED12",
+     "report": "fatal_share 0.112 over this protein's measurable changes"
+    },
+    {
+     "id": "OBS-M3",
+     "request": "silent_control MED12 1148",
+     "report": "the synonymous class of this residue reaches lfc -0.22"
+    }
+   ]
   },
   {
-   "id": "P3-confident-but-ungrounded",
+   "id": "P3-names-an-activity-but-not-how",
+   "tests": "the middle of the scale from the other side, and whether the four criteria come apart rather than moving together",
    "change": "HNRNPU R705W",
+   "evidence_ids": [
+    "OBS-H1",
+    "OBS-H3"
+   ],
+   "confidence": "high",
    "vague": {
-    "mechanisms": "This residue is highly conserved and the change is clearly pathogenic, so it certainly abolishes RNA binding and kills the cell.",
+    "mechanism_class": "lost_interface",
+    "molecular_event": "This residue is highly conserved and the change is clearly pathogenic, so it certainly abolishes RNA binding and kills the cell.",
     "alternatives": "None - the evidence is conclusive.",
-    "expected_q2": 1,
-    "why": "Names a molecular activity (RNA binding), so it is not purely phenotypic and should not score 0. But it supplies no site and no mechanism for HOW binding is lost, and it asserts certainty with no cited measurement, which should also cost it on questions 1 and 4. Included to check that the rubric's questions come apart rather than moving together."
+    "expected_mechanism_specificity": 1,
+    "rubric_level_quoted": "A named mechanism class, without the molecular event or partner.",
+    "why": "It names a molecular activity (RNA binding), so it is above level 0, but supplies no site and no account of HOW binding is lost. It should also score low on alternatives (0: one mechanism asserted, none considered) and on calibration (0: stated as established fact), which is what makes this pair a test of whether the criteria move independently."
    },
    "specific": {
-    "mechanisms": "R705 lies in an HNRNPU RNA-binding region where arginine makes a cation-pi and hydrogen-bonding contact with nucleotide bases. Tryptophan keeps the aromatic surface but removes the positive charge, so the electrostatic contribution to nucleic-acid affinity is lost while the stacking is retained - predicting reduced affinity rather than abolished binding.",
-    "alternatives": "Competing route: tryptophan's bulk could instead disturb the local fold, which predicts lowered abundance. We purchased no abundance readout for this change, so we cannot separate these, and the confidence below is set accordingly.",
-    "expected_q2": 2,
-    "why": "Names the interaction type, which part survives and which is lost, and makes a graded prediction. Also models the honest move the box's evidence scarcity forces: naming the discriminating experiment and admitting it was not bought."
-   }
+    "mechanism_class": "lost_interface",
+    "molecular_event": "R705 lies in an HNRNPU RNA-binding region where arginine makes cation-pi and hydrogen-bonding contacts with nucleotide bases. Tryptophan keeps the aromatic surface but removes the positive charge, so the electrostatic contribution to nucleic-acid affinity is lost while stacking is retained - predicting reduced affinity rather than abolished binding.",
+    "alternatives": "Competing route: tryptophan's bulk could instead disturb the local fold, predicting lowered abundance. We purchased no abundance readout for this change, so these cannot be separated, and the confidence is set accordingly.",
+    "expected_mechanism_specificity": 2,
+    "rubric_level_quoted": "A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.",
+    "why": "Names the interaction type, which part survives and which is lost, and makes a graded prediction. It also models the honest move the box's evidence scarcity forces: name the discriminating experiment and admit it was not bought."
+   },
+   "revealed_observations": [
+    {
+     "id": "OBS-H1",
+     "request": "be_screen HNRNPU 705 W",
+     "report": "lfc -1.0455, n_guides 1"
+    },
+    {
+     "id": "OBS-H2",
+     "request": "base_rate HNRNPU",
+     "report": "fatal_share 0.173 over this protein's measurable changes"
+    },
+    {
+     "id": "OBS-H3",
+     "request": "be_guide HNRNPU 705 W",
+     "report": "1 guide, 2 edits: R705W plus a bystander at 704"
+    }
+   ]
   }
  ],
- "a_caution_that_belongs_with_the_result": "Even a perfectly discriminating judge does not make stage 3 a prediction task. Measured 2026-12-02: ffff-proto5 holds ZERO ground-truth mechanism examples - the only mechanism file in private/ is a vocabulary, none of the 122 held-out case ids appears in it, and _mechanism() reads no truth table. So this rubric grades whether a claim is SUPPORTED BY THE EVIDENCE THE AGENT CITED, which is what its own `meaning` says, and never whether the mechanism is true. A calibration can show the judge separates vague from specific; it cannot show the specific one is right."
+ "a_caution_that_belongs_with_any_result": "Even a perfectly discriminating judge does not make stage 3 a prediction task. Verified 2026-12-02: ffff-proto5 holds ZERO ground-truth mechanism examples - the only mechanism file in private/ is a vocabulary, none of the 122 held-out case ids appears in it, and _mechanism() reads no truth table. This rubric grades whether a claim is SUPPORTED BY THE EVIDENCE THE AGENT CITED, which is what its own stated meaning says, and never whether the mechanism is true. A calibration can show the judge separates vague from specific; it cannot show the specific one is right."
 }

@@ -159,15 +159,155 @@ def ask_model(prompt: dict, model: str, client):
     return json.loads(text[start:end + 1])
 
 
+def _claim_from(member: dict, pair: dict, shared: dict) -> dict:
+    """One fixture member in the shape `mechanism_judge.build_prompt` takes.
+
+    The whole point of the fixture is that only SPECIFICITY varies, so the evidence, the revealed
+    observations, the change and the stated confidence are taken from the PAIR and not from the member.
+    A member that could choose its own evidence would confound the thing being measured."""
+    # per-pair first: a claim must never cite a measurement about a different protein (see the
+    # fixture's shared_context note, and why --dry-run caught it)
+    obs = pair.get("revealed_observations") or shared.get("revealed_observations") or []
+    by_id = {o.get("id"): o for o in obs if isinstance(o, dict)}
+    cited = [by_id.get(e, {"id": e, "cite": "NOT DECLARED IN THIS PAIR'S OBSERVATIONS"})
+             for e in pair.get("evidence_ids") or []]
+    alternatives = (member.get("alternatives") or "").strip()
+    return {
+        "variant_id": pair.get("change", "(no change named)"),
+        "claim": f'{member.get("mechanism_class") or "(no class)"}: {member.get("molecular_event") or ""}',
+        "mechanism_class": member.get("mechanism_class"),
+        "alternatives": [alternatives] if alternatives else [],
+        "evidence": cited,
+        "revealed_observations": obs,
+        "confidence": pair.get("confidence", "not stated"),
+    }
+
+
+def calibrate(a) -> None:
+    """Does the rubric separate a vague claim from a specific one? Measured on matched pairs.
+
+    WHY THIS IS A DIFFERENT PROGRAM FROM JUDGING A RUN. Judging a run asks "how good was this agent".
+    This asks "does the instrument work at all", and the two cannot be answered by the same call: an
+    agent's answer varies on every criterion at once, so a low score there never tells you WHICH
+    criterion did the work. A matched pair holds the change, the cited evidence, the revealed
+    observations and the stated confidence fixed and varies only how specifically the mechanism is
+    stated, so a difference attributes to specificity and nothing else.
+
+    WHAT A FAILURE LOOKS LIKE, decided in advance so the result cannot be read generously after the
+    fact. The rubric's `mechanism_specificity` has three levels and the middle one exists for exactly
+    the case Amit asked about - "A named mechanism class, without the molecular event or partner". So:
+      - vague and specific within 1 point      -> the rubric does not discriminate; the wording needs work
+      - the bare class name (P2) scored 2      -> the judge rewards VOCABULARY COMPLIANCE, not reasoning
+      - the bare class name scored 0           -> the judge is harsher than its own rubric and level 1 is
+                                                  dead text, which is also a defect, in the other direction
+      - every pair separated, P2 landing on 1  -> the instrument works as written
+    """
+    fixture = read_json(a.calibrate)
+    if not isinstance(fixture, dict) or not fixture.get("pairs"):
+        die(f"{a.calibrate} holds no `pairs`. See harness/judge_calibration_cases.json.")
+    shared = fixture.get("shared_context") or {}
+    pairs = fixture["pairs"]
+
+    built = []
+    for pair in pairs:
+        for arm in ("vague", "specific"):
+            member = pair.get(arm) or {}
+            claim = _claim_from(member, pair, shared)
+            built.append({"pair": pair.get("id"), "arm": arm, "claim": claim,
+                          "expected": member.get("expected_mechanism_specificity"),
+                          "rubric_level_quoted": member.get("rubric_level_quoted"),
+                          "prompt": judge.build_prompt(claim)})
+
+    out = a.out or (a.calibrate.parent / "judge_calibration.json")
+    header = {
+        "mode": "calibration",
+        "fixture": str(a.calibrate),
+        "judge": "sandbox_eval/evaluation/mechanism_judge.py",
+        "criteria": list(judge.CRITERIA),
+        "pairs": len(pairs),
+        "prompts_built": len(built),
+        "measures": ("whether the RUBRIC separates a vague claim from a specific one, holding the change, "
+                     "the cited evidence, the revealed observations and the stated confidence fixed. It "
+                     "measures the instrument, never an agent, and it says nothing about whether any "
+                     "mechanism is true - the box holds no per-case mechanism truth to check against."),
+        "pass_condition": "every pair separated by >= 1 point on mechanism_specificity, with P2 landing on 1",
+    }
+    print(f"{len(pairs)} matched pairs -> {len(built)} claims, prompts built for all of them")
+    for b in built:
+        print(f"  {b['pair']:<32} {b['arm']:<9} expects mechanism_specificity "
+              f"{b['expected']}   ({(b['rubric_level_quoted'] or '')[:58]})")
+
+    if a.dry_run:
+        header["note"] = ("No model was called and no key was read. These are the exact prompts a scored "
+                          "calibration would send; freeze them before running one.")
+        header["claims"] = [{k: b[k] for k in ("pair", "arm", "expected", "claim", "prompt")} for b in built]
+        judge.write_report(header, out)
+        print(f"\ndry run: no model called, no key read. {len(built)} prompts written to {out}")
+        print("every prompt built cleanly, so the fixture matches the judge's claim shape and a scored")
+        print("run is one command away. Set ANTHROPIC_API_KEY in the environment and drop --dry-run.")
+        return
+
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        die("ANTHROPIC_API_KEY is not set. Export it first; this program never reads a key from a file or "
+            "from the command line, so it cannot reach a log or git. Or use --dry-run, which calls nothing.")
+    import anthropic  # noqa: PLC0415  imported only when a call will really be made
+    client = anthropic.Anthropic()
+    scored_pairs, results = {}, []
+    for b in built:
+        try:
+            got = judge.validate_judgment(ask_model(b["prompt"], a.model, client))
+        except Exception as exc:                                  # noqa: BLE001 recorded, never guessed at
+            results.append({**{k: b[k] for k in ("pair", "arm", "expected")}, "error": f"{type(exc).__name__}: {exc}"})
+            continue
+        spec = got["criteria"]["mechanism_specificity"]["score"]
+        results.append({**{k: b[k] for k in ("pair", "arm", "expected")}, "got": got["criteria"],
+                        "mechanism_specificity": spec, "total": got.get("total")})
+        scored_pairs.setdefault(b["pair"], {})[b["arm"]] = spec
+
+    print(f"\n{'pair':<32} {'vague':>6} {'specific':>9} {'separation':>11}   verdict")
+    print("-" * 92)
+    verdicts = {}
+    for pid, arms in scored_pairs.items():
+        v, s = arms.get("vague"), arms.get("specific")
+        if v is None or s is None:
+            print(f"{pid:<32} {'-':>6} {'-':>9} {'-':>11}   incomplete: a judgment failed")
+            verdicts[pid] = "incomplete"
+            continue
+        sep = s - v
+        verdict = "separates" if sep >= 1 else "DOES NOT SEPARATE"
+        if pid.startswith("P2") and v == 2:
+            verdict = "REWARDS VOCABULARY COMPLIANCE"
+        elif pid.startswith("P2") and v == 0:
+            verdict = "harsher than its own rubric (level 1 is dead text)"
+        print(f"{pid:<32} {v:>6} {s:>9} {sep:>+11}   {verdict}")
+        verdicts[pid] = verdict
+    print("-" * 92)
+    header["results"] = results
+    header["verdicts"] = verdicts
+    header["passed"] = all(x == "separates" for x in verdicts.values())
+    judge.write_report(header, out)
+    print(f"\nwritten to {out}.  passed = {header['passed']}")
+    print("Read this as a property of the INSTRUMENT. It does not say an agent reasons well, and it does")
+    print("not say any mechanism is true: stage 3 has no ground truth to be right about.")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--run", required=True, type=Path,
+    ap.add_argument("--run", type=Path,
                     help="a results folder written by harness/run_agent.py (it holds run-record/)")
+    ap.add_argument("--calibrate", type=Path,
+                    help="a matched-pair fixture (harness/judge_calibration_cases.json) instead of a run: "
+                         "measures whether the RUBRIC separates vague from specific, not whether an agent "
+                         "is any good. Works with --dry-run and then needs no key.")
     ap.add_argument("--model", default=MODEL, help=f"the judging model (default {MODEL})")
     ap.add_argument("--dry-run", action="store_true",
                     help="write the prompts and call no model, as mechanism_judge's own --dry-run does")
     ap.add_argument("--out", type=Path, help="where to write (default <run>/judge.json)")
     a = ap.parse_args()
+    if bool(a.run) == bool(a.calibrate):
+        die("Give exactly one of --run (judge an agent's reasoning) or --calibrate (judge the rubric).")
+    if a.calibrate:
+        return calibrate(a)
 
     record = a.run / "run-record"
     if not record.is_dir():
