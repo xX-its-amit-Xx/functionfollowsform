@@ -13,8 +13,7 @@ elsewhere in the project.** A document is read alone.
 
 1. **It runs.** 35 of 35 of the specification's acceptance tests pass; the adapter's 10 of 10
    pass; and the project's own `harness/score_skills_on_val.py` scores it on the real validation
-   box.
-   Commands and real output are in §7.
+   box. Commands and real output are in §7.
 2. **The score is a negative result, and that is the finding.** On the real validation box
    `ffff-val`, through the project's own scorer, the prior's ordering reaches **AUROC +0.483** over
    **50** labelled held-out missense changes (32 fatal, 18 tolerated) against a chance value of
