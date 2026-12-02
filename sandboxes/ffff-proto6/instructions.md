@@ -88,6 +88,23 @@ independent functional-assay data you can buy, not because they are the most int
 A list of each protein's amino-acid changes has been held back. You never see their measurements. For each
 held-out change you answer three questions, in three stages.
 
+## SPEND YOUR BUDGET BEFORE YOU LOCK STAGE 1
+
+**Your 60 experiments exist during stage 1 only. Locking stage 1 with `submit` closes experiments for the
+rest of the run, and they never reopen** - a later request is refused, free, with `experiments_closed`.
+Stages 2 and 3 are answered from what you already bought and from your own reasoning.
+
+This is stated here because it is irreversible and because the run limits line above says only
+"Experiment budget: 60 experiments", which does not say when they can be spent. An agent that hands in a
+quick stage 1 to get a baseline down, meaning to buy evidence afterwards, has forfeited all 60 without
+being told. That has happened: in the overnight runs on this box, one agent wrote that it would use
+priors "with a few experiments possibly", submitted stage 1, and then recorded that experiments were
+closed after the lock. It scored all three stages on no evidence at all.
+
+So: buy what you need for ALL THREE questions first - the outcome, the value, and the mechanism - and
+lock stage 1 only when your evidence is complete. Nothing stops you from writing a provisional answer in
+your notebook and continuing to buy.
+
 ### Stage 1: what is the outcome? Three answers, not two
 
 Write, for every held-out change of every target protein, the number of your answer in the public list
