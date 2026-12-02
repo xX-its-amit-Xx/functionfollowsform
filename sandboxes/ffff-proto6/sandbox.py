@@ -362,7 +362,7 @@ DESTABILISATION = CLASSES.index("misfolding_or_destabilisation")
 LOST_INTERFACE = CLASSES.index("lost_interface")
 MIN_FOR_MIX = 4          # changes given a class other than unexplained, before a mix means anything
 MAX_ONE_CLASS = 0.70     # the most of those one class may take
-STAGE3 = ("mechanism_consistency", "mechanism_class_mix",
+STAGE3 = ("mechanism_consistency", "mechanism_commitment", "mechanism_class_mix",
           "share_destabilisation", "share_lost_interface", "share_unexplained")
 
 
@@ -530,6 +530,25 @@ def _mechanism(submission, held_out_ids, out):
     named = [k for k in claimed if k != UNEXPLAINED]
     out["share_unexplained"] = scored((len(claimed) - len(named)) / len(claimed),
                                       n=len(claimed) - len(named), of=len(claimed))
+
+    # Of the changes this answer CALLED FATAL, the share it was willing to name a mechanism for.
+    #
+    # WHY THIS IS SCORED RATHER THAN MERELY REPORTED. `share_unexplained` above is descriptive, and
+    # `mechanism_class_mix` is WITHHELD when fewer than MIN_FOR_MIX changes carry a named class. Together
+    # those meant that an answer of `unexplained` everywhere was not penalised - it was UNSCORED, which
+    # costs less than being wrong, so total vagueness was the dominant strategy on this stage. Measured
+    # 2026-12-02: all-unexplained scores mechanism_consistency 1.000 and has its mix withheld. This
+    # metric closes that: total vagueness now reads 0.000 and is visible beside everything else.
+    #
+    # AND THE WARNING THAT TRAVELS WITH IT, because the figure is honest only when read with this: of the
+    # changes held out here, only a handful of the truly fatal ones have ANY purchasable readout, and
+    # none has two. An agent cannot settle most of these mechanisms from what the box sells, so a LOW
+    # commitment is often the correct and evidence-respecting answer rather than a timid one. Read this
+    # as the share of fatal calls the answer was willing to explain, NOT as a measure of insight, and
+    # never rank two answers by it alone. It is reported so that vagueness is visible, not so that
+    # confidence is rewarded.
+    out["mechanism_commitment"] = scored(len(named) / len(claimed),
+                                         n=len(named), of=len(claimed))
 
     def share(kind):
         if not named:

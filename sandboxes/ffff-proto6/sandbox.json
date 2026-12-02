@@ -776,6 +776,30 @@
    "ties_within": 0.05
   },
   {
+   "name": "mechanism_commitment",
+   "direction": "none",
+   "role": "supporting",
+   "over": [
+    "held_out_BRCA1",
+    "held_out_HNRNPU",
+    "held_out_MED12"
+   ],
+   "reads": [
+    "mechanism.class_BRCA1",
+    "mechanism.class_HNRNPU",
+    "mechanism.class_MED12",
+    "labels.outcome_BRCA1",
+    "labels.outcome_HNRNPU",
+    "labels.outcome_MED12"
+   ],
+   "range": [
+    0,
+    1
+   ],
+   "ties_within": 0.05,
+   "meaning": "Of the changes YOU called fatal, the share you were willing to name a mechanism for rather than answering `unexplained`. It exists so that total vagueness is VISIBLE rather than free: before it, an answer of `unexplained` everywhere scored a perfect consistency and had its class mix withheld, so it was not penalised but unscored, which cost less than being wrong. ITS DIRECTION IS DELIBERATELY `none`, and that is the important part: most held-out changes here have no purchasable readout that could settle a mechanism, so a LOW commitment is frequently the correct, evidence-respecting answer and a high one may simply be guessing. Do not read it as insight and never rank two answers by it alone. Whether your named mechanisms are any good is judged by `mechanism_reasoning`, whose second question asks precisely whether you named a molecular event instead of restating the phenotype."
+  },
+  {
    "name": "mechanism_reasoning",
    "method": "judged",
    "role": "reasoning",

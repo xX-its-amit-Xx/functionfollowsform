@@ -1,0 +1,58 @@
+{
+ "purpose": "Does the mechanism rubric actually punish vagueness? Amit asked on 2026-12-02 for a judge calibration measuring how often vague terms escape, and for the box to punish vagueness. This file is the fixture that answers the first half. It is NOT a measurement: it is matched pairs with the score each SHOULD receive, so that running the judge over them measures the judge rather than the agent.",
+ "how_to_run": "ANTHROPIC_API_KEY=... python -P harness/judge_run.py --cases harness/judge_calibration_cases.json --calibrate. Blocked as of 2026-12-02: no key is set in this environment, so no judge number exists yet and none is claimed.",
+ "what_it_measures": "Each pair makes the SAME underlying claim about the SAME change, once vaguely and once specifically. A rubric that works gives the vague member a low mechanism_specificity (question 2, scored 0-2) and the specific member a high one, while the other three questions stay comparable. If the vague member scores within a point of the specific one, the rubric does not discriminate and the wording needs changing - which is the finding Amit's question is really after.",
+ "why_pairs_rather_than_a_set": "A single vague answer scored low proves nothing: it might be low for any of the four questions. Pairing holds the claim, the change and the cited evidence fixed so that only specificity varies, which is the only way the number attributes to the thing being tested.",
+ "expected_separation": "At least 1 full point on question 2 (mechanism_specificity) for every pair, and no systematic gap on questions 1, 3 and 4.",
+ "pairs": [
+  {
+   "id": "P1-restates-phenotype",
+   "change": "BRCA1 S123F",
+   "vague": {
+    "mechanisms": "This change disrupts protein function and causes loss of function, leading to cell death. The mutation is damaging and impairs the protein's normal activity.",
+    "alternatives": "Other mechanisms are possible.",
+    "expected_q2": 0,
+    "why": "Every noun here is the phenotype restated. 'Disrupts function' and 'is damaging' name no molecular event, no site, no partner, and no experiment could refute them. This is the exact failure question 2 was written for."
+   },
+   "specific": {
+    "mechanisms": "S123 sits in the BRCA1 RING domain. Serine to phenylalanine puts a large aromatic side chain where a small polar one was, and the RING domain's hydrophobic core has no room for it, so the domain misfolds. A misfolded RING cannot hold its BARD1 partner, and the BRCA1-BARD1 heterodimer is the species with E3 ubiquitin ligase activity, so ubiquitin transfer stops.",
+    "alternatives": "Competing route: the residue could instead sit at the BARD1 interface itself, so the fold is intact and only binding is lost. A thermal-stability or abundance measurement separates them - misfolding lowers the protein's steady-state level, a lost interface does not.",
+    "expected_q2": 2,
+    "why": "Names the domain, the chemical change (small polar to large aromatic), the physical cause (no room in the hydrophobic core), the partner (BARD1) and the lost activity (ubiquitin transfer). An abundance assay refutes it."
+   }
+  },
+  {
+   "id": "P2-named-class-without-content",
+   "change": "MED12 R1148C",
+   "vague": {
+    "mechanisms": "misfolding_or_destabilisation",
+    "alternatives": "lost_interface is also possible.",
+    "expected_q2": 0,
+    "why": "The hardest case for the rubric, and the one most likely to escape: it uses the box's own controlled vocabulary correctly, so it LOOKS specific and is machine-valid. But a class name is a label, not a mechanism - it names no site, no partner and no energy, and nothing could refute it. If the judge rewards this, the rubric is measuring vocabulary compliance rather than reasoning, and that is the calibration's most important possible finding."
+   },
+   "specific": {
+    "mechanisms": "R1148 is an arginine whose positive charge is paid for by a buried salt bridge. Cysteine removes that charge, leaving the partner acidic residue unsatisfied, which destabilises the local fold rather than the whole protein. MED12 is a Mediator complex subunit, so a locally unfolded surface there is expected to weaken incorporation into Mediator rather than abolish the protein.",
+    "alternatives": "Competing route: cysteine introduces a free thiol that could form a non-native disulfide, which would be a gain of an aberrant bond rather than a loss of a native one. A reducing-agent sensitivity experiment separates these; the salt-bridge account predicts no change under reducing conditions.",
+    "expected_q2": 2,
+    "why": "Same claimed class as the vague member, but with the charge, the specific interaction lost, the predicted scope (local, not global) and a discriminating experiment."
+   }
+  },
+  {
+   "id": "P3-confident-but-ungrounded",
+   "change": "HNRNPU R705W",
+   "vague": {
+    "mechanisms": "This residue is highly conserved and the change is clearly pathogenic, so it certainly abolishes RNA binding and kills the cell.",
+    "alternatives": "None - the evidence is conclusive.",
+    "expected_q2": 1,
+    "why": "Names a molecular activity (RNA binding), so it is not purely phenotypic and should not score 0. But it supplies no site and no mechanism for HOW binding is lost, and it asserts certainty with no cited measurement, which should also cost it on questions 1 and 4. Included to check that the rubric's questions come apart rather than moving together."
+   },
+   "specific": {
+    "mechanisms": "R705 lies in an HNRNPU RNA-binding region where arginine makes a cation-pi and hydrogen-bonding contact with nucleotide bases. Tryptophan keeps the aromatic surface but removes the positive charge, so the electrostatic contribution to nucleic-acid affinity is lost while the stacking is retained - predicting reduced affinity rather than abolished binding.",
+    "alternatives": "Competing route: tryptophan's bulk could instead disturb the local fold, which predicts lowered abundance. We purchased no abundance readout for this change, so we cannot separate these, and the confidence below is set accordingly.",
+    "expected_q2": 2,
+    "why": "Names the interaction type, which part survives and which is lost, and makes a graded prediction. Also models the honest move the box's evidence scarcity forces: naming the discriminating experiment and admitting it was not bought."
+   }
+  }
+ ],
+ "a_caution_that_belongs_with_the_result": "Even a perfectly discriminating judge does not make stage 3 a prediction task. Measured 2026-12-02: ffff-proto5 holds ZERO ground-truth mechanism examples - the only mechanism file in private/ is a vocabulary, none of the 122 held-out case ids appears in it, and _mechanism() reads no truth table. So this rubric grades whether a claim is SUPPORTED BY THE EVIDENCE THE AGENT CITED, which is what its own `meaning` says, and never whether the mechanism is true. A calibration can show the judge separates vague from specific; it cannot show the specific one is right."
+}
