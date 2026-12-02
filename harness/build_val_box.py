@@ -228,11 +228,27 @@ def build():
             reqs.insert(3, {"evidence": "be_editor", "gene": reps[0]["gene"],
                             "position": int(reps[0]["position"]), "alt_aa": reps[0]["alt_aa"]})
         json.dump(reqs, open(os.path.join(ex, "request.json"), "w", encoding="utf-8"), indent=1)
-        # report.json must be what the oracle really returns for the FIRST request, or H2 fails
-        json.dump({"evidence": "be_screen", "gene": a["gene"], "position": int(a["position"]),
-                   "alt_aa": a["alt_aa"], "ref_aa": a["ref_aa"], "lfc": float(a["lfc"]),
-                   "n_guides": int(a["n_guides"]), "cell_lines": ["HAP1", "MELJUSO", "OVCAR8"]},
-                  open(os.path.join(ex, "report.json"), "w", encoding="utf-8"), indent=1)
+        # report.json must match what the oracle NOW returns, which gained bystander fields in
+        # D-074. A hand-written shape goes stale every time the box learns to say something new, so
+        # it is rebuilt from the box's own guide_edits table by the same rule the oracle uses.
+        ge = os.path.join(priv, "guide_edits.csv")
+        clean = total = 0
+        if os.path.isfile(ge):
+            for r in csv.DictReader(open(ge, encoding="utf-8")):
+                g, p_, al = r["change"].split(":")
+                if (g, int(p_), al) == (a["gene"], int(a["position"]), a["alt_aa"]):
+                    total += 1
+                    if int(r["n_edits"]) == 1:
+                        clean += 1
+        rep = {"evidence": "be_screen", "gene": a["gene"], "position": int(a["position"]),
+               "alt_aa": a["alt_aa"], "ref_aa": a["ref_aa"], "lfc": float(a["lfc"]),
+               "n_guides": int(a["n_guides"]), "cell_lines": ["HAP1", "MELJUSO", "OVCAR8"],
+               "n_guides_single_edit": clean, "n_guides_with_bystander": total - clean,
+               "bystander_note": (None if total == clean else
+                                  "A guide making more than one amino-acid change carries a "
+                                  "BYSTANDER, and this pooled value contains it. Buy `be_guide` to "
+                                  "see each guide's own value and how many changes it makes.")}
+        json.dump(rep, open(os.path.join(ex, "report.json"), "w", encoding="utf-8"), indent=1)
         # the SPECIFICATION's example must agree with examples/request.json, or H2 fails on the prose
         sp_md = os.path.join(VAL_BOX, "SPECIFICATION.md")
         t = open(sp_md, encoding="utf-8").read()
@@ -288,6 +304,20 @@ def build():
     # the box's own wiring: its name, which proteins are held out, and which it scores
     d = json.load(open(os.path.join(VAL_BOX, "sandbox.json"), encoding="utf-8"))
     d["name"] = "ffff-val"
+    # Every `measured` block in check_notes records what `check` measured ON THE TEST BOX - byte
+    # counts, literal numbers, label vectors. Carried into a box with different targets and a
+    # different reference answer they are stale by construction, and one of them tripped E3 by
+    # containing a run of digits that coincides with this box's own reference labels. The notes'
+    # reasoning still applies; their measurements do not, so the measurements go.
+    stripped = 0
+    for n in d.get("check_notes", []):
+        if "measured" in n:
+            del n["measured"]
+            stripped += 1
+        n["note"] = n.get("note", "").rstrip() + (
+            " [Carried from the test box by harness/build_val_box.py; its measured figures were "
+            "stripped because they were taken on a different box.]")
+    print(f"check_notes: stripped {stripped} inherited measured blocks")
     template = next(iter(d["held_out"].values()))
     d["held_out"] = {f"held_out_{g}": {**template, "cases": f"private:{g}_cases.json"}
                      for g in VAL_TARGETS}

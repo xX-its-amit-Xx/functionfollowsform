@@ -13,6 +13,8 @@ CREDITS = {
     "be_guide": 2,           # every individual guide's own value for one change, and how many there are
     "be_editor": 2,          # the same change under the OTHER base editor: a true technical replicate
     "base_rate": 1,          # what share of this protein's measurable changes are fatal
+    "silent_control": 1,     # what guides that change NO amino acid did - the assay's own floor
+    "mechanism_prior": 1,    # what has been PUBLISHED about how this gene's variants cause disease
     "assay:abundance": 2,    # is the protein still there
     "assay:activity": 3,     # with normal abundance, does it still work
     "assay:binding": 4,      # binding to one named partner
@@ -31,6 +33,8 @@ PRICES = {
     "be_guide": CREDITS["be_guide"],
     "be_editor": CREDITS["be_editor"],
     "base_rate": CREDITS["base_rate"],
+    "silent_control": CREDITS["silent_control"],
+    "mechanism_prior": CREDITS["mechanism_prior"],
     "assay:abundance": CREDITS["assay:abundance"],
     "assay:activity": CREDITS["assay:activity"],
     "assay:binding:BARD1": CREDITS["assay:binding"],
@@ -43,7 +47,8 @@ BASE_EDITING = tuple(e for e in PRICES if e.startswith("be_"))
 WHOLE_POSITION = tuple(e for e in PRICES if e.startswith("dms_region"))
 # A whole-protein summary: it names no residue, so it takes neither `position` nor `alt_aa`, and the
 # hold-out gate does not apply to it because it reports nothing about any single change.
-WHOLE_PROTEIN = tuple(e for e in PRICES if e.startswith("base_rate"))
+WHOLE_PROTEIN = tuple(e for e in PRICES
+                      if e.startswith(("base_rate", "silent_control", "mechanism_prior")))
 
 
 def cost(request, public):
@@ -58,7 +63,13 @@ def cost(request, public):
                                     OVCAR8). Essentiality is line-specific, and the pooled value hides
                                     whether an effect is general or one line's biology. Two of those five
                                     lines, A375 and HA1E, are NOT part of the label: buying them tells you
-                                    about generality and nothing about the answer.
+                                    about generality - and a great deal that is correlated with the
+                                    answer, which is not the same as nothing. Measured: the five lines
+                                    agree with each other at Pearson 0.79 to 0.89 on log fold change,
+                                    with a mean absolute difference of about a fifth of a log unit. So
+                                    a non-label line cannot BE the answer and is still strongly
+                                    informative about it. An earlier version of this line said "and
+                                    nothing about the answer", which was false.
       2  be_guide                   every individual guide's own value for one change, in each label line,
                                     and how many guides there are. This is the reliability purchase: most
                                     changes in this screen rest on a single guide, and two guides that make
@@ -81,6 +92,27 @@ def cost(request, public):
                                     zero on a task you had largely solved, and this is the cheapest fix
                                     for it. The share among the changes you can measure is not the share
                                     among the held-out ones, and nothing here says it is.
+      1  silent_control             what happened to guides that edited the DNA but left the amino-acid
+                                    sequence UNCHANGED - synonymous, or silent, edits. Their true effect
+                                    on the protein is exactly zero, so whatever they show is the assay
+                                    and not the biology. This is the floor your predictions sit on, and
+                                    it is NOT flat and NOT zero: a meaningful share of silent guides
+                                    fall below the very cut used to label the answers, and how far they
+                                    fall depends on which codon the editor acted on. A cytosine base
+                                    editor can only destroy cytosines, so sequence composition and
+                                    biology are not separable in this screen. The figures are what you
+                                    are buying, so they are not printed here. Buy it for the protein in
+                                    front of you before deciding what a moderately negative value means.
+      1  mechanism_prior            what has been PUBLISHED about how this GENE's variants cause
+                                    disease, from a curated table of mechanism-linked disease variants
+                                    (the Monarch Initiative's DisMech, CC-BY 4.0), with the classes
+                                    those statements suggest in both tiers of the vocabulary. Read the
+                                    limits in the answer before you lean on it: it is about the GENE
+                                    and not about your change, it covers a small minority of this
+                                    panel, it overlaps NONE of the held-out changes, and the source is
+                                    AI-drafted with human review, so it is secondhand. It is a PRIOR -
+                                    a place to start and a hypothesis to test with a purchase that
+                                    measures something - never evidence about a particular change.
       2  assay:abundance            is the protein still there. A low value means it is destabilised or
                                     degraded, and the causal chain ends there.
       3  assay:activity             does the protein still work. Normal abundance with low activity means a

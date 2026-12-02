@@ -44,3 +44,37 @@ if git diff --cached --quiet; then echo "nothing to commit"; else
   git commit -q -m "${1:-sync: dashboard, decisions and ground truth}"
   git push -q origin HEAD && echo "pushed"
 fi
+
+# ---------------------------------------------------------------- validation-box drift guard
+# ffff-val exists so a skill can be tuned without touching the test box. That only works while it
+# MIRRORS the test box's structure. On 2026-12-02 it had silently fallen six changes behind: it was
+# missing `silent_control` and `mechanism_prior` entirely and had no guide_edits.csv, so the bystander
+# fields did not exist there either - three of the box's most informative purchases, absent from the
+# only box a skill is allowed to be tuned on. Nothing failed; it just quietly validated against a
+# different box. So every sync now says so.
+python -P - <<'PYDRIFT'
+import json, os, sys
+test = "starter/sandboxes/ffff-proto6"
+val = "starter/sandboxes/ffff-val"
+if not (os.path.isdir(test) and os.path.isdir(val)):
+    sys.exit(0)
+def ev(p):
+    d = json.load(open(os.path.join(p, "sandbox.json"), encoding="utf-8"))
+    return set(d["experiment"]["request_schema"]["properties"]["evidence"]["enum"])
+def files(p):
+    d = os.path.join(p, "private")
+    return set(os.listdir(d)) if os.path.isdir(d) else set()
+missing_ev = ev(test) - ev(val)
+# the test box's own target case lists are SUPPOSED to be absent from the validation box
+own = {f for f in files(test) if f.endswith("_cases.json")}
+missing_f = (files(test) - files(val)) - own
+if missing_ev or missing_f:
+    print("  DRIFT: ffff-val is behind ffff-proto6 and must be rebuilt before any tuning.")
+    if missing_ev:
+        print(f"    evidence types the validation box does NOT sell: {sorted(missing_ev)}")
+    if missing_f:
+        print(f"    private tables it does not have: {sorted(missing_f)}")
+    print("    fix: python -P harness/build_val_box.py")
+else:
+    print("  ffff-val mirrors ffff-proto6's purchases and tables.")
+PYDRIFT

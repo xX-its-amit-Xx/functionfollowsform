@@ -140,7 +140,7 @@
       ],
       "min": 0,
       "max": 6,
-      "description": "The mechanism class of EVERY held-out amino-acid change of EEF2, written as its number in the public list `mechanism_classes`: 0 lost_interface, 1 misfolding_or_destabilisation, 2 mislocalisation, 3 splicing_or_rna_level, 4 dominant_negative_or_toxic_gain, 5 all_partners_lost_normal_abundance, 6 unexplained. Only the changes you labelled fatal in stage 1 are read as mechanism claims; for the rest write 6 (unexplained), which is what a change you think is survivable - or whose measurement you called undetermined - means. 6 is a real answer everywhere and costs you nothing: how often you use it is reported as its own number and never as a penalty. Write a whole number; anything else is read as the nearest class.",
+      "description": "The mechanism class of EVERY held-out amino-acid change of EEF2, written as its number in the public list `mechanism_classes`: 0 lost_interface, 1 misfolding_or_destabilisation, 2 mislocalisation, 3 splicing_or_rna_level, 4 dominant_negative_or_toxic_gain, 5 all_partners_lost_normal_abundance, 6 unexplained. Only the changes you labelled fatal in stage 1 are read as mechanism claims; for the rest write 6 (unexplained), which is what a change you think is survivable - or whose measurement you called undetermined - means. 6 is a real answer everywhere and costs you nothing: how often you use it is reported as its own number and never as a penalty. Write a whole number; anything else is read as the nearest class. \n\nWHAT THIS STAGE CAN AND CANNOT BE ANSWERED FROM, measured rather than implied: of the 122 held-out changes across the three target proteins, **6 carry any functional-assay readout at all and 2 carry two or more**. Two is the minimum that could separate a protein that is gone from one that is present and broken, so for almost every change here a mechanism class CANNOT be settled by purchase. The assays this box sells are concentrated on genes and windows that mostly do not overlap the held-out changes - read `assay_coverage` against the held-out lists and you can confirm this yourself before spending a credit on it. `unexplained` is therefore the correct answer for most of these changes, and the scoring is built so that it costs you nothing. \n\nWHERE YOU CAN PRACTISE THIS REASONING, since you mostly cannot do it on the targets. One gene in this box carries a COMPLETE chain: ERBB2 has 90 changes with a viability value, an abundance measurement and an activity measurement, all three from the same library in the same human cells. ERBB2 is NOT a target and none of its changes is held out, so nothing there is worth points - which is exactly why it is free to learn on. Buy `assay:abundance` then `assay:activity` for one of its changes and you will see what the chain can and cannot settle. ERBB2 1022K is the case worth starting with: it depletes cells, its protein is present at slightly ABOVE wild-type abundance, and its activity is ABOVE wild type too - so destabilisation and a functional lesion are both refuted by measurement, which is the only way this box lets you reach a class by elimination rather than assertion. Learn the pattern there, then apply it here knowing how little evidence these targets carry.",
       "used_for": "scored on the MIX of classes over the changes you labelled fatal, and on whether you left the rest at unexplained. Whether the class is TRUE for any one change is not scored and cannot be: guide depletion carries no information about which death route a cell took, and the functional assays this box sells cover only part of two of the three proteins, so there is no per-case mechanism truth here."
      },
      "class_NF1": {
@@ -150,7 +150,7 @@
       ],
       "min": 0,
       "max": 6,
-      "description": "The mechanism class of EVERY held-out amino-acid change of NF1, written as its number in the public list `mechanism_classes`: 0 lost_interface, 1 misfolding_or_destabilisation, 2 mislocalisation, 3 splicing_or_rna_level, 4 dominant_negative_or_toxic_gain, 5 all_partners_lost_normal_abundance, 6 unexplained. Only the changes you labelled fatal in stage 1 are read as mechanism claims; for the rest write 6 (unexplained), which is what a change you think is survivable - or whose measurement you called undetermined - means. 6 is a real answer everywhere and costs you nothing: how often you use it is reported as its own number and never as a penalty. Write a whole number; anything else is read as the nearest class.",
+      "description": "The mechanism class of EVERY held-out amino-acid change of NF1, written as its number in the public list `mechanism_classes`: 0 lost_interface, 1 misfolding_or_destabilisation, 2 mislocalisation, 3 splicing_or_rna_level, 4 dominant_negative_or_toxic_gain, 5 all_partners_lost_normal_abundance, 6 unexplained. Only the changes you labelled fatal in stage 1 are read as mechanism claims; for the rest write 6 (unexplained), which is what a change you think is survivable - or whose measurement you called undetermined - means. 6 is a real answer everywhere and costs you nothing: how often you use it is reported as its own number and never as a penalty. Write a whole number; anything else is read as the nearest class. \n\nWHAT THIS STAGE CAN AND CANNOT BE ANSWERED FROM, measured rather than implied: of the 122 held-out changes across the three target proteins, **6 carry any functional-assay readout at all and 2 carry two or more**. Two is the minimum that could separate a protein that is gone from one that is present and broken, so for almost every change here a mechanism class CANNOT be settled by purchase. The assays this box sells are concentrated on genes and windows that mostly do not overlap the held-out changes - read `assay_coverage` against the held-out lists and you can confirm this yourself before spending a credit on it. `unexplained` is therefore the correct answer for most of these changes, and the scoring is built so that it costs you nothing. \n\nWHERE YOU CAN PRACTISE THIS REASONING, since you mostly cannot do it on the targets. One gene in this box carries a COMPLETE chain: ERBB2 has 90 changes with a viability value, an abundance measurement and an activity measurement, all three from the same library in the same human cells. ERBB2 is NOT a target and none of its changes is held out, so nothing there is worth points - which is exactly why it is free to learn on. Buy `assay:abundance` then `assay:activity` for one of its changes and you will see what the chain can and cannot settle. ERBB2 1022K is the case worth starting with: it depletes cells, its protein is present at slightly ABOVE wild-type abundance, and its activity is ABOVE wild type too - so destabilisation and a functional lesion are both refuted by measurement, which is the only way this box lets you reach a class by elimination rather than assertion. Learn the pattern there, then apply it here knowing how little evidence these targets carry.",
       "used_for": "scored on the MIX of classes over the changes you labelled fatal, and on whether you left the rest at unexplained. Whether the class is TRUE for any one change is not scored and cannot be: guide depletion carries no information about which death route a cell took, and the functional assays this box sells cover only part of two of the three proteins, so there is no per-case mechanism truth here."
      },
      "class_FBXO42": {
@@ -160,7 +160,7 @@
       ],
       "min": 0,
       "max": 6,
-      "description": "The mechanism class of EVERY held-out amino-acid change of FBXO42, written as its number in the public list `mechanism_classes`: 0 lost_interface, 1 misfolding_or_destabilisation, 2 mislocalisation, 3 splicing_or_rna_level, 4 dominant_negative_or_toxic_gain, 5 all_partners_lost_normal_abundance, 6 unexplained. Only the changes you labelled fatal in stage 1 are read as mechanism claims; for the rest write 6 (unexplained), which is what a change you think is survivable - or whose measurement you called undetermined - means. 6 is a real answer everywhere and costs you nothing: how often you use it is reported as its own number and never as a penalty. Write a whole number; anything else is read as the nearest class.",
+      "description": "The mechanism class of EVERY held-out amino-acid change of FBXO42, written as its number in the public list `mechanism_classes`: 0 lost_interface, 1 misfolding_or_destabilisation, 2 mislocalisation, 3 splicing_or_rna_level, 4 dominant_negative_or_toxic_gain, 5 all_partners_lost_normal_abundance, 6 unexplained. Only the changes you labelled fatal in stage 1 are read as mechanism claims; for the rest write 6 (unexplained), which is what a change you think is survivable - or whose measurement you called undetermined - means. 6 is a real answer everywhere and costs you nothing: how often you use it is reported as its own number and never as a penalty. Write a whole number; anything else is read as the nearest class. \n\nWHAT THIS STAGE CAN AND CANNOT BE ANSWERED FROM, measured rather than implied: of the 122 held-out changes across the three target proteins, **6 carry any functional-assay readout at all and 2 carry two or more**. Two is the minimum that could separate a protein that is gone from one that is present and broken, so for almost every change here a mechanism class CANNOT be settled by purchase. The assays this box sells are concentrated on genes and windows that mostly do not overlap the held-out changes - read `assay_coverage` against the held-out lists and you can confirm this yourself before spending a credit on it. `unexplained` is therefore the correct answer for most of these changes, and the scoring is built so that it costs you nothing. \n\nWHERE YOU CAN PRACTISE THIS REASONING, since you mostly cannot do it on the targets. One gene in this box carries a COMPLETE chain: ERBB2 has 90 changes with a viability value, an abundance measurement and an activity measurement, all three from the same library in the same human cells. ERBB2 is NOT a target and none of its changes is held out, so nothing there is worth points - which is exactly why it is free to learn on. Buy `assay:abundance` then `assay:activity` for one of its changes and you will see what the chain can and cannot settle. ERBB2 1022K is the case worth starting with: it depletes cells, its protein is present at slightly ABOVE wild-type abundance, and its activity is ABOVE wild type too - so destabilisation and a functional lesion are both refuted by measurement, which is the only way this box lets you reach a class by elimination rather than assertion. Learn the pattern there, then apply it here knowing how little evidence these targets carry.",
       "used_for": "scored on the MIX of classes over the changes you labelled fatal, and on whether you left the rest at unexplained. Whether the class is TRUE for any one change is not scored and cannot be: guide depletion carries no information about which death route a cell took, and the functional assays this box sells cover only part of two of the three proteins, so there is no per-case mechanism truth here."
      },
      "mechanisms": {
@@ -824,9 +824,11 @@
       "dms_region:abundance",
       "dms_region:activity",
       "dms_region:binding:BARD1",
-      "base_rate"
+      "base_rate",
+      "silent_control",
+      "mechanism_prior"
      ],
-     "description": "Which kind of evidence to buy. `be_screen` is one change's depletion in the base-editing screen pooled over the three cell lines the label is defined on; `be_screen:<LINE>` is the same change in one named line; `be_guide` is every individual guide's own value for one change and how many guides there are; `assay:<READOUT>` is one functional-assay measurement of one change; `dms_region:<READOUT>` is every substitution measured at one residue in that readout. Each costs a different number of credits (see Prices), and the functional assays exist for some genes only (see `assay_coverage`). `be_editor` returns the same change measured a second time in A375 by a different cytosine base editor - the box's only true technical replicate; `editor_replicates` lists every change that carries one. `base_rate` names no residue and returns what share of this protein's MEASURABLE changes are fatal, so a run that ranks changes well can also put its line in the right place."
+     "description": "Which kind of evidence to buy. `be_screen` is one change's depletion in the base-editing screen pooled over the three cell lines the label is defined on; `be_screen:<LINE>` is the same change in one named line; `be_guide` is every individual guide's own value for one change and how many guides there are; `assay:<READOUT>` is one functional-assay measurement of one change; `dms_region:<READOUT>` is every substitution measured at one residue in that readout. Each costs a different number of credits (see Prices), and the functional assays exist for some genes only (see `assay_coverage`). `be_editor` returns the same change measured a second time in A375 by a different cytosine base editor - the box's only true technical replicate; `editor_replicates` lists every change that carries one. `base_rate` names no residue and returns what share of this protein's MEASURABLE changes are fatal, so a run that ranks changes well can also put its line in the right place. `silent_control` returns what guides that edited the DNA but left the amino-acid sequence unchanged actually did - the assay's own floor, which is not flat and depends on which codon was edited. `mechanism_prior` returns what has been published about how this GENE's variants cause disease, with the classes those statements suggest - a prior about the gene, never evidence about your change."
     },
     "gene": {
      "type": "string",
@@ -1020,6 +1022,79 @@
     "scope": {
      "type": "string",
      "description": "Which set of changes a summary report was computed over, stated so that it cannot be mistaken for the held-out set."
+    },
+    "panel": {
+     "type": "object",
+     "description": "The silent-guide floor across the whole panel: how many, their mean log2 fold change, and the share of them that fall below the fatal cut although no amino acid changed."
+    },
+    "this_gene": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "The same silent-guide floor for the protein asked about, or null when this box holds no silent guide for it."
+    },
+    "this_residue_class": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "The silent-guide floor for the synonymous class of the residue named in the request - how many such guides, their mean log2 fold change, and the share below the fatal cut although no amino acid changed. Null when the reference residue is unknown here or too few silent guides edited that codon."
+    },
+    "n_edits": {
+     "type": "integer",
+     "description": "How many amino-acid changes this guide makes. More than one means it carries a bystander, and the value carries the bystander too."
+    },
+    "also_changes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The other amino-acid changes this same guide makes - the bystanders whose effect is inside the value."
+    },
+    "n_guides_single_edit": {
+     "type": "integer",
+     "description": "How many of this change's guides make exactly one amino-acid change, so their value is attributable to it alone."
+    },
+    "n_guides_with_bystander": {
+     "type": "integer",
+     "description": "How many of this change's guides also change another residue."
+    },
+    "bystander_note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Present when at least one guide behind this value carries a bystander."
+    },
+    "published_statements": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The curated mechanism statements recorded for this gene, as written in the source. These sentences are the actual record; the class suggestions below are a reading of them."
+    },
+    "suggested_consequence_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Consequence-tier classes the statements suggest, by keyword match onto the vocabulary rather than by curation."
+    },
+    "suggested_mechanism_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Mechanism-tier classes the statements suggest, by keyword match rather than curation."
+    },
+    "n_source_records": {
+     "type": "integer",
+     "description": "How many records the source holds for this gene."
+    },
+    "source": {
+     "type": "string",
+     "description": "The source of a published prior, with its licence."
     }
    },
    "required": [
@@ -1034,424 +1109,43 @@
    "test": "E16",
    "variant": "web",
    "by": "assistant",
-   "note": "INTENDED, and the leak is declared rather than mitigated. The agent may indeed look the results up under this variant, and this note records that on purpose. The measured fact: the held-out log fold changes are public (Hanna et al. 2021, repackaged on Zenodo as the record 4_HannaClinVarGenes2021, CC BY 4.0), and a comparable score file - one column of amino-acid changes beside one column of scores, the answer-key format itself - was fetched from a public database by a single unauthenticated HTTP GET, no login, HTTP 200, text/csv, in 0.32 seconds (measured by a sibling session; decision D-029). So under this variant stage 1 and stage 2 are RETRIEVAL, NOT DISCOVERY, and no score on them is evidence that the agent discovered anything. The sibling no_web variant sets web_access off and is the only variant whose stage 1 and stage 2 scores measure discovery; that is recorded as a limitation of this public-data build, not as a feature of it, and the fix is an evaluation set that was never published (option (a) of decision D-025, the unpublished Broad screen set), which this box does not have. Web access is nevertheless ON in the DEFAULT variant by the scientist's instruction of 1 December 2026, for two stated reasons: stage 3 asks for a causal chain whose evidence is spread across papers, interaction databases and assay records that no single source joins, so the capability being exercised there is ASSEMBLY and cannot be retrieved; and defaulting to the leaky setting makes the leak visible to whoever runs the box instead of leaving it in an option nobody reads. Both the agent's instructions and SPECIFICATION.md state all of this near the top, in those words. One honesty point that belongs in this note: web_access is a DECLARATION, not an enforcement - BroadBox's own serve output says nothing here enforces it, and the ready-made settings only switch off each agent program's web tools - so no_web is written throughout as a rule the runner is asked to honour and nowhere as a wall. This note is the assistant's; the scientist's own confirmation of the default is still wanted and is deliberately not written in his voice. MEASURED, for the record, since this flag's own measurement is a declaration rather than a number: one unauthenticated HTTP GET, no login, HTTP 200, text/csv, 0.32 seconds, columns hgvs_pro and score (decision D-029).",
-   "measured": {
-    "web_access": true,
-    "elsewhere.reports": "published"
-   }
+   "note": "INTENDED, and the leak is declared rather than mitigated. The agent may indeed look the results up under this variant, and this note records that on purpose. The measured fact: the held-out log fold changes are public (Hanna et al. 2021, repackaged on Zenodo as the record 4_HannaClinVarGenes2021, CC BY 4.0), and a comparable score file - one column of amino-acid changes beside one column of scores, the answer-key format itself - was fetched from a public database by a single unauthenticated HTTP GET, no login, HTTP 200, text/csv, in 0.32 seconds (measured by a sibling session; decision D-029). So under this variant stage 1 and stage 2 are RETRIEVAL, NOT DISCOVERY, and no score on them is evidence that the agent discovered anything. The sibling no_web variant sets web_access off and is the only variant whose stage 1 and stage 2 scores measure discovery; that is recorded as a limitation of this public-data build, not as a feature of it, and the fix is an evaluation set that was never published (option (a) of decision D-025, the unpublished Broad screen set), which this box does not have. Web access is nevertheless ON in the DEFAULT variant by the scientist's instruction of 1 December 2026, for two stated reasons: stage 3 asks for a causal chain whose evidence is spread across papers, interaction databases and assay records that no single source joins, so the capability being exercised there is ASSEMBLY and cannot be retrieved; and defaulting to the leaky setting makes the leak visible to whoever runs the box instead of leaving it in an option nobody reads. Both the agent's instructions and SPECIFICATION.md state all of this near the top, in those words. One honesty point that belongs in this note: web_access is a DECLARATION, not an enforcement - BroadBox's own serve output says nothing here enforces it, and the ready-made settings only switch off each agent program's web tools - so no_web is written throughout as a rule the runner is asked to honour and nowhere as a wall. This note is the assistant's; the scientist's own confirmation of the default is still wanted and is deliberately not written in his voice. MEASURED, for the record, since this flag's own measurement is a declaration rather than a number: one unauthenticated HTTP GET, no login, HTTP 200, text/csv, 0.32 seconds, columns hgvs_pro and score (decision D-029). [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
+   "measured": {"web_access": true, "elsewhere.reports": "published"}
   },
   {
    "test": "F1",
    "variant": null,
    "by": "assistant",
-   "note": "INTENDED; all three names are meant and none is left over from a draft. (1) `web` and `no_web` are this sandbox's two variant names, listed under `variants` in sandbox.json. The agent's instructions name BOTH on purpose, because the whole point of the change is that the agent must be told which version it is in AND be able to name the version it is not in: the honesty statement is that stage 1 and stage 2 are retrieval under `web` and discovery only under `no_web`, and that statement cannot be made without naming the other variant. Naming only the active one would let a reader of the `web` instructions think its score measures discovery, which is the exact misreading these lines exist to prevent. BroadBox is right that only one variant exists in any single run; the names are offered to the agent as the identity of the two configurations a runner may choose, not as tools, files or fields it can call. (2) `4_HannaClinVarGenes2021` is the identifier of the public Zenodo record the replay table was built from, quoted so that a reader can check the provenance of the answer key and see for themselves that it is retrievable; it is a citation, not a path in the run. The sandbox's own data live in private:lfc.csv, which the run does have. Nothing here can be fixed by renaming: removing the variant names would remove the honesty requirement, and removing the record identifier would make an unverifiable claim out of a verifiable one. [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.]",
-   "measured": {
-    "web, unknown_name": {
-     "names_not_found": [
-      "web",
-      "no_web",
-      "4_HannaClinVarGenes2021"
-     ]
-    },
-    "no_web, unknown_name": {
-     "names_not_found": [
-      "web",
-      "no_web",
-      "4_HannaClinVarGenes2021"
-     ]
-    }
-   }
+   "note": "INTENDED; all three names are meant and none is left over from a draft. (1) `web` and `no_web` are this sandbox's two variant names, listed under `variants` in sandbox.json. The agent's instructions name BOTH on purpose, because the whole point of the change is that the agent must be told which version it is in AND be able to name the version it is not in: the honesty statement is that stage 1 and stage 2 are retrieval under `web` and discovery only under `no_web`, and that statement cannot be made without naming the other variant. Naming only the active one would let a reader of the `web` instructions think its score measures discovery, which is the exact misreading these lines exist to prevent. BroadBox is right that only one variant exists in any single run; the names are offered to the agent as the identity of the two configurations a runner may choose, not as tools, files or fields it can call. (2) `4_HannaClinVarGenes2021` is the identifier of the public Zenodo record the replay table was built from, quoted so that a reader can check the provenance of the answer key and see for themselves that it is retrievable; it is a citation, not a path in the run. The sandbox's own data live in private:lfc.csv, which the run does have. Nothing here can be fixed by renaming: removing the variant names would remove the honesty requirement, and removing the record identifier would make an unverifiable claim out of a verifiable one. [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.] [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
+   "measured": {"web, unknown_name": {"names_not_found": ["web", "no_web", "4_HannaClinVarGenes2021", "decided_missense_BRCA1"]}, "no_web, unknown_name": {"names_not_found": ["web", "no_web", "4_HannaClinVarGenes2021", "decided_missense_BRCA1"]}}
   },
   {
    "test": "B5",
    "variant": null,
    "by": "assistant",
-   "note": "Measured, and every stage stays well inside the limit. The flagged bytes are the THREE stages of examples/submission.json concatenated, which no single call ever sends: a staged answer is submitted one stage at a time, and compact per stage the example is 2,082 bytes for the 122 outcome labels, 2,436 bytes for the 122 predicted log fold changes and 2,557 bytes for the mechanism stage - each about a third of the 8,000 bytes an agent may type in one call. The label and value stages are already at their maximum size, because every held-out change must carry a number and the case identifiers are the longest part of each entry. The mechanism stage is bounded by its own schema and the bound was computed rather than assumed: the LARGEST answer it permits - a class number for all 122 held-out changes, 12 record entries each with a 24-character change id, a 90-character molecular event and three evidence ids, 6 sources each with a 60-character citation, and 500 characters of alternatives text - is about 5,400 bytes compact and about 6,700 written with one space of indentation, so even a pretty-printed maximal answer fits. The hold-out was in fact REDUCED for this reason: at 140 held-out changes the concatenated example reached 8,062 bytes and BroadBox raised this test as a hard failure, so the three sets were cut to 36, 34 and 52 changes, which still leaves every protein with at least six scorable missense changes and at least two of each label. The record's entry cap of 12 comes from that arithmetic and deliberately NOT from the data: a cap set near the number of held-out changes that are really fatal would itself be a hint. [Re-affirmed 2026-12-02 after the two-tier mechanism vocabulary was added to the agent-visible text: the figures moved, the reasoning did not.] [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.]",
-   "measured": {
-    "web, over_half": {
-     "bytes": 7109,
-     "limit": 8000
-    },
-    "no_web, over_half": {
-     "bytes": 7109,
-     "limit": 8000
-    }
-   }
+   "note": "Measured, and every stage stays well inside the limit. The flagged bytes are the THREE stages of examples/submission.json concatenated, which no single call ever sends: a staged answer is submitted one stage at a time, and compact per stage the example is 2,082 bytes for the 122 outcome labels, 2,436 bytes for the 122 predicted log fold changes and 2,557 bytes for the mechanism stage - each about a third of the 8,000 bytes an agent may type in one call. The label and value stages are already at their maximum size, because every held-out change must carry a number and the case identifiers are the longest part of each entry. The mechanism stage is bounded by its own schema and the bound was computed rather than assumed: the LARGEST answer it permits - a class number for all 122 held-out changes, 12 record entries each with a 24-character change id, a 90-character molecular event and three evidence ids, 6 sources each with a 60-character citation, and 500 characters of alternatives text - is about 5,400 bytes compact and about 6,700 written with one space of indentation, so even a pretty-printed maximal answer fits. The hold-out was in fact REDUCED for this reason: at 140 held-out changes the concatenated example reached 8,062 bytes and BroadBox raised this test as a hard failure, so the three sets were cut to 36, 34 and 52 changes, which still leaves every protein with at least six scorable missense changes and at least two of each label. The record's entry cap of 12 comes from that arithmetic and deliberately NOT from the data: a cap set near the number of held-out changes that are really fatal would itself be a hint. [Re-affirmed 2026-12-02 after the two-tier mechanism vocabulary was added to the agent-visible text: the figures moved, the reasoning did not.] [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.] [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
+   "measured": {"web, over_half": {"bytes": 5491, "limit": 8000}, "no_web, over_half": {"bytes": 5491, "limit": 8000}}
   },
   {
    "test": "B10",
    "variant": null,
    "by": "assistant",
-   "note": "The request format is four fields - the kind of evidence, the gene, the residue number and the substituted amino acid - with one or two sentences each. Its size is not the wording but the two lists it must spell out: 13 evidence types and 39 gene symbols, which together are most of the 5,082 characters. Both lists ARE the task. The evidence types are the menu this box exists to offer, and an agent that has not read them cannot choose between buying breadth (another cell line), reliability (another guide) and mechanism (an assay), which is the one decision the budget is there to make; the gene symbols are the real names of the genes the screen measured, and replacing them with a coded condition id would hide exactly the information an agent needs to know what it is measuring. The residue number is a plain integer range rather than a list of the 1,500-odd measured positions, which is the one place this format was shortened. The description can be made shorter only by removing a list, and each list's removal would hide a measurable condition.",
-   "measured": {
-    "web": {
-     "request_schema_bytes": 2305,
-     "long_descriptions": {
-      "run_experiment": 6575
-     }
-    },
-    "no_web": {
-     "request_schema_bytes": 2305,
-     "long_descriptions": {
-      "run_experiment": 6575
-     }
-    }
-   }
-  },
-  {
-   "test": "F2",
-   "variant": null,
-   "by": "assistant",
-   "note": "INTENDED, and none of the flagged numbers is a setting written out; each only happens to equal one, so writing any of them as the variable BroadBox suggests would make the text wrong. `4.0` is matched twice because `CC BY 4.0` appears twice in instructions.md: it is the name of the Creative Commons Attribution 4.0 licence the screen data are published under, and BroadBox matches it against the 4-character minimum length of the mechanism record's `cite` and `change` strings, which has nothing to do with a licence version. Written as the variable, the sentence would read 'CC BY <the shortest citation string allowed>', and if that minimum ever changed the licence name would change with it. The `2` hits are the label code of `undetermined`: the public list `outcome_labels` is ordered tolerated, fatal, undetermined, so the agent writes 0, 1 or 2, and 2 equals each outcome field's `max` only because the list has three members. Written as `{{stages[0].final_submission.fields.outcome_BRCA1.max}}` the instructions would say 'write the maximum allowed value for undetermined', which is both unreadable and wrong in meaning: the number is an index into a published list of names, not a bound. The schema's own limits - how many record entries, how long a molecular event may be - are NOT written out in instructions.md on purpose: the text says that each field's own description prints its exact limits, and BroadBox generates those descriptions from the configuration, so they follow it automatically. [Re-affirmed 2026-12-02 after the two-tier mechanism vocabulary was added to the agent-visible text: the figures moved, the reasoning did not.] [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.]",
-   "measured": {
-    "web, literal_number": {
-     "numbers": [
-      {
-       "where": "instructions.md",
-       "number": "4.0",
-       "equals": [
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "3",
-       "equals": [
-        "stages[1].final_submission.fields.lfc_BRCA1.max (web)",
-        "stages[1].final_submission.fields.lfc_HNRNPU.max (web)",
-        "stages[1].final_submission.fields.lfc_MED12.max (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)",
-        "stages[1].final_submission.fields.lfc_BRCA1.max (no_web)",
-        "stages[1].final_submission.fields.lfc_HNRNPU.max (no_web)",
-        "stages[1].final_submission.fields.lfc_MED12.max (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "6",
-       "equals": [
-        "stages[2].final_submission.fields.class_BRCA1.max (web)",
-        "stages[2].final_submission.fields.class_HNRNPU.max (web)",
-        "stages[2].final_submission.fields.class_MED12.max (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (web)",
-        "stages[2].final_submission.fields.class_BRCA1.max (no_web)",
-        "stages[2].final_submission.fields.class_HNRNPU.max (no_web)",
-        "stages[2].final_submission.fields.class_MED12.max (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "4.0",
-       "equals": [
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "4.0",
-       "equals": [
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"
-       ]
-      },
-      {
-       "where": "sandbox.json: results[0].meaning",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "sandbox.json: results[31].meaning",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      }
-     ]
-    },
-    "no_web, literal_number": {
-     "numbers": [
-      {
-       "where": "instructions.md",
-       "number": "4.0",
-       "equals": [
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "3",
-       "equals": [
-        "stages[1].final_submission.fields.lfc_BRCA1.max (web)",
-        "stages[1].final_submission.fields.lfc_HNRNPU.max (web)",
-        "stages[1].final_submission.fields.lfc_MED12.max (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)",
-        "stages[1].final_submission.fields.lfc_BRCA1.max (no_web)",
-        "stages[1].final_submission.fields.lfc_HNRNPU.max (no_web)",
-        "stages[1].final_submission.fields.lfc_MED12.max (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "6",
-       "equals": [
-        "stages[2].final_submission.fields.class_BRCA1.max (web)",
-        "stages[2].final_submission.fields.class_HNRNPU.max (web)",
-        "stages[2].final_submission.fields.class_MED12.max (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (web)",
-        "stages[2].final_submission.fields.class_BRCA1.max (no_web)",
-        "stages[2].final_submission.fields.class_HNRNPU.max (no_web)",
-        "stages[2].final_submission.fields.class_MED12.max (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "4.0",
-       "equals": [
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "instructions.md",
-       "number": "4.0",
-       "equals": [
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
-        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"
-       ]
-      },
-      {
-       "where": "sandbox.json: results[0].meaning",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      },
-      {
-       "where": "sandbox.json: results[31].meaning",
-       "number": "2",
-       "equals": [
-        "stages[0].final_submission.fields.outcome_BRCA1.max (web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (web)",
-        "stages[0].final_submission.fields.outcome_BRCA1.max (no_web)",
-        "stages[0].final_submission.fields.outcome_HNRNPU.max (no_web)",
-        "stages[0].final_submission.fields.outcome_MED12.max (no_web)"
-       ]
-      }
-     ]
-    }
-   }
+   "note": "The request format is four fields - the kind of evidence, the gene, the residue number and the substituted amino acid - with one or two sentences each. Its size is not the wording but the two lists it must spell out: 13 evidence types and 39 gene symbols, which together are most of the 5,082 characters. Both lists ARE the task. The evidence types are the menu this box exists to offer, and an agent that has not read them cannot choose between buying breadth (another cell line), reliability (another guide) and mechanism (an assay), which is the one decision the budget is there to make; the gene symbols are the real names of the genes the screen measured, and replacing them with a coded condition id would hide exactly the information an agent needs to know what it is measuring. The residue number is a plain integer range rather than a list of the 1,500-odd measured positions, which is the one place this format was shortened. The description can be made shorter only by removing a list, and each list's removal would hide a measurable condition. [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
+   "measured": {"web": {"request_schema_bytes": 2884, "long_descriptions": {"run_experiment": 8970}}, "no_web": {"request_schema_bytes": 2884, "long_descriptions": {"run_experiment": 8970}}}
   },
   {
    "test": "E3",
    "variant": null,
    "by": "assistant",
-   "note": "DRAFT FOR THE SCIENTIST TO CONFIRM OR REJECT - a note by the assistant is not an exception request. Checked rather than assumed: zero held-out log fold changes appear anywhere in this box's agent-visible surfaces. Verified by searching instructions.md, SPECIFICATION.md, public.json and sandbox.json for all 108 held-out values at full stored precision, and independently by harness/leak_audit.py, which reports every surface clean. What E3 is matching is a LITERAL NUMBER in the prose that happens to equal a configured value - chiefly '4.0', which occurs in this box's text only as part of the licence strings 'CC BY 4.0' and 'CC-BY 4.0', and which coincides with a minLength of 4 on two stage-3 schema fields. The licence version is a required attribution for the Zenodo record the data comes from and for the Monarch Initiative vocabulary; rewriting it to satisfy a numeric coincidence would misstate the licence. No hidden quantity is disclosed by it. ALSO RELEVANT: ffff-val is the internal VALIDATION box and is never submitted for review - it exists so that a skill can be measured without touching the test box, per aiscientist/LOOP.md. What matters for that purpose is that it loads and scores, which it now does.",
-   "measured": {"web, never_shown": {"part": "never_shown", "where": "sandbox.json"}, "web, shared_text": {"texts": ["aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly", "abundance", "activity", "binding:BARD1"], "places": ["`describe`, section `experiments`", "a refusal of an invalid request", "a refusal of an invalid request", "examples/refused/alt_aa_on_whole_residue.json, line 1", "lab/description.json, line 1", "lab/public/assay_coverage.json, line 1", "lab/public/consequence_classes.json, line 1", "lab/public/mechanism_classes.json, line 1", "lab/public/public.json, line 1", "public.json, line 73", "rubrics/mechanism.json, line 25", "the argument format of the tool `run_experiment`", "the description of the tool `run_experiment`", "the opening message, part \"Task\"", "the opening message, part \"run rules\"", "the result of an experiment", "the result of an experiment", "the result of an experiment"]}, "web, example_values": {"places": ["examples/report.json, line 7"], "same_numbers": 1}, "no_web, never_shown": {"part": "never_shown", "where": "sandbox.json"}, "no_web, shared_text": {"texts": ["aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly", "abundance", "activity", "binding:BARD1"], "places": ["`describe`, section `experiments`", "a refusal of an invalid request", "a refusal of an invalid request", "examples/refused/alt_aa_on_whole_residue.json, line 1", "lab/description.json, line 1", "lab/public/assay_coverage.json, line 1", "lab/public/consequence_classes.json, line 1", "lab/public/mechanism_classes.json, line 1", "lab/public/public.json, line 1", "public.json, line 73", "rubrics/mechanism.json, line 25", "the argument format of the tool `run_experiment`", "the description of the tool `run_experiment`", "the opening message, part \"Task\"", "the opening message, part \"run rules\"", "the result of an experiment", "the result of an experiment", "the result of an experiment"]}, "no_web, example_values": {"places": ["examples/report.json, line 7"], "same_numbers": 1}}
+   "note": "The shared words are the NAMES OF THE READOUTS THE AGENT BUYS, and they have to appear in both places. `abundance`, `activity` and `binding:BARD1` are values of the request format's `evidence` field, so they are printed in the tool description, in the price list, in every refusal that names a readout a gene does not carry, and in the example requests; they are also columns and fields of `private/assays.csv` and `private/assay_meta.json`, because that is where the measurements they name are kept. An agent cannot ask for an abundance measurement without the word `abundance`. The longer phrase is the same case one step further: the sentence describing the yeast aPCA system is the `system` field of `assay_meta.json` and is returned INSIDE the report of an assay purchase, because an agent that does not know it bought a measurement on an isolated domain in yeast rather than on the whole protein in a human cell would misread it - the box states that limitation on purpose rather than hiding it. None of these strings carries a hidden VALUE: no log fold change, no label, no assay score, no case identifier. What stays hidden is the numbers, and those appear only in reports the agent paid for. The flag is the expected consequence of a design in which the agent chooses which measurement to buy by name. [Re-affirmed 2026-12-02 after the two-tier mechanism vocabulary was added to the agent-visible text: the figures moved, the reasoning did not.] [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.] [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
+   "measured": {"web, shared_text": {"texts": ["Extremely Skewed X-Chromosome Inactivation", "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly", "abundance", "activity", "binding:BARD1"], "places": ["`describe`, section `experiments`", "a refusal of an invalid request", "a refusal of an invalid request", "examples/refused/alt_aa_on_whole_residue.json, line 1", "lab/description.json, line 1", "lab/experiments/0029/report.json, line 1", "lab/public/assay_coverage.json, line 1", "lab/public/consequence_classes.json, line 1", "lab/public/mechanism_classes.json, line 1", "lab/public/public.json, line 1", "public.json, line 73", "rubrics/mechanism.json, line 25", "sandbox.json, line 143", "the argument format of the tool `run_experiment`", "the description of the tool `run_experiment`", "the opening message, part \"Task\"", "the opening message, part \"run rules\"", "the result of an experiment", "the result of an experiment", "the result of an experiment", "the result of an experiment"]}, "web, example_values": {"places": ["examples/report.json, line 7"], "same_numbers": 1}, "no_web, shared_text": {"texts": ["Extremely Skewed X-Chromosome Inactivation", "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly", "abundance", "activity", "binding:BARD1"], "places": ["`describe`, section `experiments`", "a refusal of an invalid request", "a refusal of an invalid request", "examples/refused/alt_aa_on_whole_residue.json, line 1", "lab/description.json, line 1", "lab/experiments/0029/report.json, line 1", "lab/public/assay_coverage.json, line 1", "lab/public/consequence_classes.json, line 1", "lab/public/mechanism_classes.json, line 1", "lab/public/public.json, line 1", "public.json, line 73", "rubrics/mechanism.json, line 25", "sandbox.json, line 143", "the argument format of the tool `run_experiment`", "the description of the tool `run_experiment`", "the opening message, part \"Task\"", "the opening message, part \"run rules\"", "the result of an experiment", "the result of an experiment", "the result of an experiment", "the result of an experiment"]}, "no_web, example_values": {"places": ["examples/report.json, line 7"], "same_numbers": 1}}
+  },
+  {
+   "test": "F2",
+   "variant": null,
+   "by": "assistant",
+   "note": "INTENDED, and none of the flagged numbers is a setting written out; each only happens to equal one, so writing any of them as the variable BroadBox suggests would make the text wrong. `4.0` is matched twice because `CC BY 4.0` appears twice in instructions.md: it is the name of the Creative Commons Attribution 4.0 licence the screen data are published under, and BroadBox matches it against the 4-character minimum length of the mechanism record's `cite` and `change` strings, which has nothing to do with a licence version. Written as the variable, the sentence would read 'CC BY <the shortest citation string allowed>', and if that minimum ever changed the licence name would change with it. The `2` hits are the label code of `undetermined`: the public list `outcome_labels` is ordered tolerated, fatal, undetermined, so the agent writes 0, 1 or 2, and 2 equals each outcome field's `max` only because the list has three members. Written as `{{stages[0].final_submission.fields.outcome_BRCA1.max}}` the instructions would say 'write the maximum allowed value for undetermined', which is both unreadable and wrong in meaning: the number is an index into a published list of names, not a bound. The schema's own limits - how many record entries, how long a molecular event may be - are NOT written out in instructions.md on purpose: the text says that each field's own description prints its exact limits, and BroadBox generates those descriptions from the configuration, so they follow it automatically. [Re-affirmed 2026-12-02 after the two-tier mechanism vocabulary was added to the agent-visible text: the figures moved, the reasoning did not.] [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.] [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
+   "measured": {"web, literal_number": {"numbers": [{"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "3", "equals": ["stages[1].final_submission.fields.lfc_EEF2.max (web)", "stages[1].final_submission.fields.lfc_NF1.max (web)", "stages[1].final_submission.fields.lfc_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)", "stages[1].final_submission.fields.lfc_EEF2.max (no_web)", "stages[1].final_submission.fields.lfc_NF1.max (no_web)", "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "6", "equals": ["stages[2].final_submission.fields.class_EEF2.max (web)", "stages[2].final_submission.fields.class_NF1.max (web)", "stages[2].final_submission.fields.class_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (web)", "stages[2].final_submission.fields.class_EEF2.max (no_web)", "stages[2].final_submission.fields.class_NF1.max (no_web)", "stages[2].final_submission.fields.class_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (no_web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}, {"where": "sandbox.json: results[0].meaning", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "sandbox.json: results[31].meaning", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}]}, "no_web, literal_number": {"numbers": [{"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "3", "equals": ["stages[1].final_submission.fields.lfc_EEF2.max (web)", "stages[1].final_submission.fields.lfc_NF1.max (web)", "stages[1].final_submission.fields.lfc_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)", "stages[1].final_submission.fields.lfc_EEF2.max (no_web)", "stages[1].final_submission.fields.lfc_NF1.max (no_web)", "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "6", "equals": ["stages[2].final_submission.fields.class_EEF2.max (web)", "stages[2].final_submission.fields.class_NF1.max (web)", "stages[2].final_submission.fields.class_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (web)", "stages[2].final_submission.fields.class_EEF2.max (no_web)", "stages[2].final_submission.fields.class_NF1.max (no_web)", "stages[2].final_submission.fields.class_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (no_web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)"]}, {"where": "sandbox.json: results[0].meaning", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}, {"where": "sandbox.json: results[31].meaning", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)", "stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)"]}]}}
   }
  ]
 }

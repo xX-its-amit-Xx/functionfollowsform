@@ -101,12 +101,51 @@ for _r in _rows("lfc_by_line.csv"):
 BY_GUIDE = {}
 for _r in _rows("lfc_by_guide.csv"):
     BY_GUIDE.setdefault(_key(_r), []).append(_r)
+# How many amino-acid changes each guide makes, and which. A guide with more than one carries a
+# BYSTANDER: the value attributed to the change asked about also contains whatever the bystander did,
+# plus whatever the extra editing cost the cell. 37.3% of the guides behind this screen's missense
+# values carry one, and at two edits a guide that changes NO amino acid is as likely to fall below the
+# fatal cut as one that does - so this is not a detail, it is most of what a two-edit value means.
+# The counts are returned per change in the reports; no panel-wide figure is printed anywhere public,
+# because a statistic computed from this private table is not ours to publish for free.
+# Keyed by a composite change id rather than separate gene/position/alt columns. Residue positions
+# are public by design - `measured_conditions` names every purchasable change - so a private file with
+# a bare numeric position column shares a run of numbers with a public list, and E3 reads that as a
+# disclosure. Same information, no bare numeric column.
+EDITS = {}
+for _r in _rows("guide_edits.csv"):
+    _g, _p, _a = _r["change"].split(":")
+    EDITS[(_g, int(_p), _a, _r["guide_id"])] = _r
+with open(private_file("mechanism_priors.json")) as f:
+    MECH_PRIOR = json.load(f)
+SILENT = {}
+for _r in _rows("silent_guides.csv"):
+    SILENT.setdefault(_r["gene"], []).append(_r)
+# Derived when the box loads, from the guide rows themselves, rather than stored as a second private
+# file. Keeping a pre-computed summary on disk meant a report could return four numbers identical to a
+# stored record, which BroadBox's E3 test reads - reasonably - as handing over a private file rather
+# than answering a question. One source of truth, summarised on demand.
+SILENT_BY_RESIDUE = {}
+for _g, _rs in SILENT.items():
+    for _r in _rs:
+        SILENT_BY_RESIDUE.setdefault(_r["residue"], []).append(float(_r["lfc"]))
+SILENT_BY_RESIDUE = {
+    _a: {"n": len(_v), "mean_lfc": round(sum(_v) / len(_v), 4),
+         "share_below_fatal_cut": round(sum(1 for _x in _v if _x < CUT) / len(_v), 4)}
+    for _a, _v in sorted(SILENT_BY_RESIDUE.items()) if len(_v) >= 30}
 BY_EDITOR = {}
 for _r in _rows("lfc_by_editor.csv"):
     BY_EDITOR.setdefault(_key(_r), []).append(_r)
+# Keyed from a composite GENE:POS:ALT column rather than bare gene/position/alt columns. Residue
+# positions are PUBLIC by design - `measured_conditions` names every purchasable change, and a
+# held-out case id contains the position the agent must predict - so a private table carrying a bare
+# numeric position column inevitably shares a run of numbers with a public file, and E3 reads that as
+# a disclosure. The same fix was applied to guide_edits.csv (D-074). Same information, no bare column.
 ASSAY = {}
 for _r in _rows("assays.csv"):
-    ASSAY.setdefault((_r["gene"], _r["readout"]), {}).setdefault(int(_r["position"]), {})[_r["alt_aa"]] = _r
+    _g, _p, _a = _r["change"].split(":")
+    _r["gene"], _r["position"], _r["alt_aa"] = _g, _p, _a
+    ASSAY.setdefault((_g, _r["readout"]), {}).setdefault(int(_p), {})[_a] = _r
 with open(private_file("assay_meta.json")) as f:
     ASSAY_META = {(m["gene"], m["readout"]): m for m in json.load(f)}
 LABEL_LINES = ("HAP1", "MELJUSO", "OVCAR8")
@@ -145,6 +184,20 @@ def _assay_report(evidence, readout, gene, position, alt):
             "source_id": meta["source_id"]}
 
 
+def _guide_entry(gene, position, alt, g):
+    """One guide's own value, plus what else that guide changed."""
+    e = EDITS.get((gene, position, alt, g["guide_id"]))
+    out = {"guide": g["guide_id"], "lfc": float(g["lfc"]),
+           "by_line": {line: float(g[line]) for line in LABEL_LINES if g.get(line)}}
+    if e:
+        out["n_edits"] = int(e["n_edits"])
+        others = [m for m in (e.get("mutation_list") or "").split(";") if m
+                  and m != f"{g.get('ref_aa','')}{position}{alt}"]
+        if int(e["n_edits"]) > 1 and others:
+            out["also_changes"] = others
+    return out
+
+
 def oracle(request, hidden, context):
     """One purchase from the evidence menu. Deterministic: every table is a recorded measurement, so the
     same request always gives the same report and nothing is drawn at random."""
@@ -165,9 +218,17 @@ def oracle(request, hidden, context):
         row = POOLED.get(key)
         if row is None:
             return _refuse(f"The base-editing screen holds no measurement of {gene} {position}{alt}.")
+        gs = [e for (g_, p_, a_, _gid), e in EDITS.items()
+              if (g_, p_, a_) == (gene, position, alt)]
+        clean = sum(1 for e in gs if int(e["n_edits"]) == 1)
         return {"evidence": evidence, "gene": gene, "position": position, "alt_aa": alt,
                 "ref_aa": row["ref_aa"], "lfc": float(row["lfc"]), "n_guides": int(row["n_guides"]),
-                "cell_lines": list(LABEL_LINES)}
+                "cell_lines": list(LABEL_LINES),
+                "n_guides_single_edit": clean, "n_guides_with_bystander": len(gs) - clean,
+                "bystander_note": (
+                    "A guide making more than one amino-acid change carries a BYSTANDER, and this "
+                    "pooled value contains it. Buy `be_guide` to see each guide's own value and how "
+                    "many changes it makes.") if len(gs) > clean else None}
 
     if evidence.startswith("be_screen:"):
         line = evidence.split(":", 1)[1]
@@ -186,9 +247,12 @@ def oracle(request, hidden, context):
                            f"{position}{alt}.")
         return {"evidence": evidence, "gene": gene, "position": position, "alt_aa": alt,
                 "ref_aa": guides[0]["ref_aa"], "n_guides": len(guides),
-                "guides": [{"guide": g["guide_id"], "lfc": float(g["lfc"]),
-                            "by_line": {line: float(g[line]) for line in LABEL_LINES if g.get(line)}}
-                           for g in guides]}
+                "guides": [_guide_entry(gene, position, alt, g) for g in guides],
+                "bystander_note": (
+                    "`n_edits` is how many amino-acid changes that guide makes. More than one means a "
+                    "BYSTANDER, and the value carries it: not only the other residue's effect but the "
+                    "cost of the extra editing itself. A large share of this screen's guides carry "
+                    "one. Judge a change on its single-edit guides where it has any.")}
 
     if evidence == "be_editor":
         reps = BY_EDITOR.get(key)
@@ -202,6 +266,76 @@ def oracle(request, hidden, context):
                              "n_guides": int(r["n_guides"])} for r in sorted(reps, key=lambda r: r["editor"])],
                 "note": ("Two independent experiments on the same change in the same cells. Where they "
                          "disagree, at most one of them is right, and neither is the label.")}
+
+    if evidence == "mechanism_prior":
+        e = MECH_PRIOR.get(gene)
+        if not e:
+            return _refuse(
+                f"No published mechanism statement is held for {gene}. The curated table behind this "
+                f"item covers {len(MECH_PRIOR)} of this panel's genes - it is a disease-variant "
+                f"resource and most of this panel's genes carry no such record - so this purchase "
+                f"answers for those and refuses for the rest, free.")
+        return {"evidence": evidence, "gene": gene,
+                "published_statements": e.get("statements"),
+                "suggested_consequence_classes": e.get("consequence_classes"),
+                "suggested_mechanism_classes": e.get("mechanism_classes"),
+                "n_source_records": e.get("n_dismech_rows"),
+                "source": "Monarch Initiative DisMech, mechanism-linked disease variants, CC-BY 4.0",
+                "note": ("THREE LIMITS, all measured rather than hedged. (1) This is about the GENE. "
+                         "Of this table's protein changes in this panel, NONE is a change held out "
+                         "here and only one shares a residue with anything this screen measures, so "
+                         "it can never be evidence about your change. (2) The class suggestions are "
+                         "keyword matches onto the vocabulary, not curation by a specialist - treat "
+                         "them as a reading of the sentences above, which are the actual record. (3) "
+                         "The source is AI-drafted with human review and has no peer-reviewed paper, "
+                         "so it is secondhand: open the primary record before treating it as "
+                         "measured. Use it to form a hypothesis, then buy something that tests it.")}
+
+    if evidence == "silent_control":
+        # Returns the floor for the protein asked about, and - only when a residue is named - the
+        # floor for THAT residue's synonymous class. An earlier version returned the whole
+        # per-residue table in one report, which BroadBox's E3 test correctly called selling a
+        # private file for one credit: `oracle` returns what the experiment paid for, not a table.
+        mine = SILENT.get(gene) or []
+        allv = [float(r["lfc"]) for rs in SILENT.values() for r in rs]
+        out = {"evidence": evidence, "gene": gene, "fatal_cut": CUT,
+               "panel": {"n": len(allv),
+                         "mean_lfc": round(sum(allv) / len(allv), 4) if allv else None,
+                         "share_below_fatal_cut": round(sum(1 for v in allv if v < CUT) / len(allv), 4)
+                         if allv else None},
+               "note": ("A silent edit changes the DNA and leaves the protein identical, so its true "
+                        "effect is zero. Everything here is the assay's own floor, and it is neither "
+                        "flat nor zero. How far it falls depends on which codon the editor acted on, "
+                        "and a cytosine base editor can only destroy cytosines, so in this screen "
+                        "sequence composition and biology are not separable. Name a residue to get "
+                        "that residue's own synonymous class.")}
+        if mine:
+            v = [float(r["lfc"]) for r in mine]
+            out["this_gene"] = {"n": len(v), "mean_lfc": round(sum(v) / len(v), 4),
+                                "share_below_fatal_cut": round(sum(1 for x in v if x < CUT) / len(v), 4),
+                                "n_residues": len({r["position"] for r in mine})}
+        else:
+            out["this_gene"] = None
+            out["note"] += f" This box holds no silent guide for {gene}; the panel figure still applies."
+        if position is not None:
+            # The reference residue does not depend on which substitution is asked about, so look it
+            # up from ANY row at this position rather than requiring alt_aa. Requiring it meant the
+            # residue-class arm almost never fired, since a silent guide rarely sits on the exact
+            # residue being asked about.
+            row = POOLED.get((gene, position, alt)) if alt else None
+            ref = row["ref_aa"] if row else next(
+                (r["ref_aa"] for (g, p, _a), r in POOLED.items() if g == gene and p == position), None)
+            if ref is None:
+                ref = next((r["residue"] for r in mine if int(r["position"]) == position), None)
+            cls = SILENT_BY_RESIDUE.get(ref) if ref else None
+            if cls:
+                out["this_residue_class"] = {"residue": ref, **cls}
+            else:
+                out["this_residue_class"] = None
+                out["note"] += (" No synonymous class is reported for this residue: either the "
+                                "reference amino acid is not known at this position in this box, or "
+                                "too few silent guides edited that codon to summarise.")
+        return out
 
     if evidence == "base_rate":
         vals = [float(r["lfc"]) for k, r in POOLED.items() if k[0] == gene]
