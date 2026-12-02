@@ -24,6 +24,7 @@ WHAT A NUMBER HERE MEANS. AUROC 0.500 is chance. The interval printed is a boots
 order fatal above tolerated at all. Per protein as well as pooled, because pooling across proteins of
 different fatal rates can manufacture a signal from the gene effect alone (D-038).
 """
+import argparse
 import csv
 import json
 import math
@@ -35,6 +36,7 @@ import importlib.util
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VAL = os.path.join(ROOT, "starter", "sandboxes", "ffff-val")
 CACHE = os.path.join(ROOT, "aiscientist", "skills", "data", "power_test_features.json")
+TEST_BOX = os.path.join(ROOT, "starter", "sandboxes", "ffff-proto6")
 
 spec = importlib.util.spec_from_file_location("sc", os.path.join(ROOT, "harness",
                                                                  "score_skills_on_val.py"))
@@ -71,20 +73,34 @@ def boot(pairs, n=400, seed=7):
     return (out[int(0.025 * len(out))], out[int(0.975 * len(out)) - 1])
 
 
-def measurable_truth():
-    """Every measurable missense change of the three validation proteins, with its outcome.
+def measurable_truth(all_genes=False):
+    """Every measurable labelled missense change, with its outcome.
 
-    Measurable means the box will sell its value, so these labels are ones an agent can obtain. The
-    label rule is the box's own, recovered in D-061 and exact on its 122 test-box cases.
+    Measurable means the box will sell its value, so these labels are ones an agent can obtain by
+    spending budget. The label rule is the box's own, recovered in D-061 and exact on its 122
+    test-box cases.
+
+    With all_genes, the whole 39-gene panel instead of the validation box's three proteins. That is
+    legitimate and it is the point: a measurable change's value is sold to ANY agent that asks, so
+    only HELD-OUT truth is off limits. Restricting a power test to three proteins left 75 labelled
+    changes and could not separate 0.58 from 0.50 (D-066); the panel leaves 760.
+
+    BOTH boxes' held-out sets are excluded, the test box's above all. Using a ffff-proto6 held-out
+    label to tune anything would be tuning against the box we are scored on, which LOOP.md forbids
+    and which no later disclaimer could undo.
     """
     m = json.load(open(os.path.join(VAL, "private", "case_meta.json"), encoding="utf-8"))
     cut = m["cut"]
     held = {(c["gene"], int(c["position"]), c["alt_aa"]) for c in m["cases"].values()}
-    targets = {c["gene"] for c in m["cases"].values()}
+    t6 = os.path.join(TEST_BOX, "private", "case_meta.json")
+    if os.path.isfile(t6):
+        m6 = json.load(open(t6, encoding="utf-8"))
+        held |= {(c["gene"], int(c["position"]), c["alt_aa"]) for c in m6["cases"].values()}
+    targets = None if all_genes else {c["gene"] for c in m["cases"].values()}
     rows = csv.DictReader(open(os.path.join(VAL, "private", "lfc.csv"), encoding="utf-8"))
     out = {}
     for r in rows:
-        if r["gene"] not in targets or r["alt_aa"] == "*":
+        if (targets is not None and r["gene"] not in targets) or r["alt_aa"] == "*":
             continue
         key = (r["gene"], int(r["position"]), r["alt_aa"])
         if key in held:
@@ -146,12 +162,20 @@ def harvest(cases):
 
 
 def main():
-    cases = measurable_truth()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--all-genes", action="store_true",
+                    help="the whole 39-gene panel, not just the validation box's three proteins")
+    a = ap.parse_args()
+    global CACHE
+    if a.all_genes:
+        CACHE = CACHE.replace(".json", "-allgenes.json")
+    cases = measurable_truth(a.all_genes)
     if len(cases) < 60:
         raise SystemExit(f"only {len(cases)} measurable labelled changes; not worth the run")
     nf = sum(1 for c in cases.values() if c["outcome"] == 1)
     genes = sorted({c["gene"] for c in cases.values()})
-    print(f"MEASURABLE labelled missense changes of {', '.join(genes)}: {len(cases)} "
+    where = f"the {len(genes)}-gene panel" if a.all_genes else ", ".join(genes)
+    print(f"MEASURABLE labelled missense changes of {where}: {len(cases)} "
           f"({nf} fatal, {len(cases) - nf} tolerated)")
     print("These are labels an agent can buy. No held-out truth is used, and the test box is "
           "untouched.\n")
@@ -171,13 +195,29 @@ def main():
         a = auroc(pairs)
         lo, hi = boot(pairs)
         per = []
-        for g in genes:
+        for g in (genes if len(genes) <= 4 else []):
             gp = [(feat[i][f"{s}.severity"], cases[i]["outcome"] == 1)
                   for i in cases if cases[i]["gene"] == g and f"{s}.severity" in feat[i]]
             ga = auroc(gp) if len(gp) >= 20 else float("nan")
             per.append(f"{g} {ga:+.3f}" if ga == ga else f"{g} -")
         rows.append((s, a))
-        print(f"{s:<26} {len(pairs):>5} {a:>+7.3f}  [{lo:+.3f}, {hi:+.3f}]  {'  '.join(per)}")
+        extra = "  ".join(per)
+        if not per:
+            # with many genes, the honest summary is the WITHIN-GENE spread: a pooled AUROC can be
+            # manufactured out of the gene effect alone (D-038), so per-gene values are reported as a
+            # median and a range over the genes with enough labelled changes to measure.
+            gs = []
+            for g in genes:
+                gp = [(feat[i][f"{s}.severity"], cases[i]["outcome"] == 1)
+                      for i in cases if cases[i]["gene"] == g and f"{s}.severity" in feat[i]]
+                ga = auroc(gp) if len(gp) >= 20 else float("nan")
+                if ga == ga:
+                    gs.append(ga)
+            gs.sort()
+            if gs:
+                extra = (f"within-gene median {gs[len(gs) // 2]:+.3f} over {len(gs)} genes "
+                         f"[{gs[0]:+.3f}, {gs[-1]:+.3f}]")
+        print(f"{s:<26} {len(pairs):>5} {a:>+7.3f}  [{lo:+.3f}, {hi:+.3f}]  {extra}")
     # the composer: z-score each skill's severity and average the ones a change has
     if len(skills) >= 2:
         stats = {}
