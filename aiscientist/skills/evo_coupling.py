@@ -155,10 +155,12 @@ def _degree_index(path):
     if key in _CACHE:
         return _CACHE[key]
     rows = _read_csv(path)
+    if rows is None:                 # the file is absent. NOT the same as "present and empty":
+        _CACHE[key] = None           # an absent table must raise table_missing, never default to
+        return None                  # "no coupling here", which would look like a real answer.
     idx = {}
-    if rows:
-        for r in rows:
-            idx[(r["gene"], int(r["canonical_position"]))] = r
+    for r in rows:
+        idx[(r["gene"], int(r["canonical_position"]))] = r
     _CACHE[key] = idx
     return idx
 
@@ -392,12 +394,13 @@ def _confidence(row, n_above):
 # ------------------------------------------------------------------- CLI ----
 def _self_test():
     """Exercise every branch of the verdict space and print the result. Returns an exit code."""
+    deg = _degree_index(PRIMARY_DEGREE)
+    have = deg is not None
     cases = [
-        ("ZZZNOTAGENE", 10, "gene_not_in_panel"),
+        ("ZZZNOTAGENE", 10, "gene_not_in_panel" if have else "table_missing"),
         ("BAX", 999999, None),
         ("BAX", 1, None),
     ]
-    deg = _degree_index(PRIMARY_DEGREE)
     if deg:
         g, p = sorted(deg)[0]
         cases.append((g, p, None))

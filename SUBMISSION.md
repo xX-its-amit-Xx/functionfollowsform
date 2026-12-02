@@ -1,9 +1,9 @@
 # FunctionFollowsForm — a science sandbox for *why* a mutation kills a cell
 
-*Version 5. Supersedes the `ffff-proto4` submission.*
+*Version 6. Supersedes `ffff-proto5`.*
 
 BroadBox Science Hackathon, Broad Institute, 1–2 December 2026.
-Sandbox submitted: **`ffff-proto5`**. Repository: <https://github.com/xX-its-amit-Xx/functionfollowsform>
+Sandbox submitted: **`ffff-proto6`**. Repository: <https://github.com/xX-its-amit-Xx/functionfollowsform>
 
 ---
 
@@ -77,6 +77,39 @@ and **+0.462**.
 public archive, the files BroadBox writes for the agent, every public file on disk, agent lab folders
 from real runs, and links into `private/`. **Clean on all seven.** It also prints what it cannot
 prove, which matters as much.
+
+
+## What version 6 adds: a replicate you can buy, and a line you can calibrate
+
+**`be_editor`, 2 credits — the only true replicate in the box.** One of the five cell lines, A375, was
+screened twice over, by two different cytosine base editors. For any change in the published
+`editor_replicates` list - 3,023 of them, across 39 genes - an agent can buy both experiments and see
+the disagreement itself rather than taking our word for it. On ARNT T110I the two editors return
+**-0.4651 and -0.7293**: the same change, the same cells, a quarter of a log unit apart.
+
+This is a different kind of purchase from everything else on the menu. `be_guide` buys more of the
+same measurement; `be_editor` buys an *independent* one. A375 is not one of the three lines the fatal
+label is defined on, so it buys reliability and never the answer.
+
+**`base_rate`, 1 credit — where to put the line.** It names no residue and returns what share of one
+protein's *measurable* changes are fatal, with the counts and the public cut. We measured that this
+matters more than it sounds: moving from a naive base-rate cut to a cut learned on other genes doubles
+mean MCC, and 71% of that gain transfers. The reason it matters is visible in the numbers the purchase
+returns - BRCA1 has **142 measurable changes, 43 of them fatal, a share of 0.3028**, against a
+panel-wide rate near 12%. An agent applying one rule-of-thumb cut is wrong for this protein by a
+factor of two and a half. Ranking changes correctly and still calling the wrong number of them fatal
+is the commonest way to score near zero on a task you had largely solved.
+
+**The measured ceiling, in the agent-visible text.** Not an estimate: +0.7578 MCC and +0.8359
+Spearman, from the replicate above, with the 64.8% figure and what it means stated plainly.
+
+### How both audits run before a pack
+
+`leak_audit.py` asks whether the answer is **sitting** anywhere an agent can read. It cannot ask
+whether the box would **hand it over**, because a box that computes an answer on request writes
+nothing down. So `holdout_probe.py` serves the box and asks it, for every held-out change, under every
+base-editing purchase. On ffff-proto5: **854 of 976 requests refused as held out, none served.** The
+remaining 122 were `be_editor`, which proto5 did not have. proto6 is being probed with it in the list.
 
 
 ## The ceiling is measured, not estimated: MCC +0.7578

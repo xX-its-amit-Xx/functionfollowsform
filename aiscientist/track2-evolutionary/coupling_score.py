@@ -293,7 +293,8 @@ def main():
         rec.append((r["gene"], r["canonical_position"], float(r["degree_norm"]),
                     int(r["n_partners_above_null"]), float(r["column_entropy_nats"]),
                     fatal[key], plen.get(r["gene"], 0),
-                    (1.0 - rsa[key]) if key in rsa else float("nan"), key in deep))
+                    (1.0 - rsa[key]) if key in rsa else float("nan"), key in deep,
+                    float(r["strongest_score"])))
     if not rec:
         print("no labelled position intersects the coupling table", file=sys.stderr)
         return 1
@@ -369,6 +370,34 @@ def main():
     res["blocks"]["all_genes_pooled"] = report_block(
         "all genes with a coupling table, pooled (reported for completeness, not as the headline)",
         dnorm, lab, gene, ent, burial)
+
+    # A SECOND MEASURE OF THE SAME QUESTION. The standing rule is that one metric's zero is not an
+    # absence: before reporting that coupling carries no signal, ask what `degree_norm` would miss
+    # and test the claim a second way that could find it. Three alternatives are scored on the same
+    # validation positions. `strongest_score` would find a position with ONE strong partner that
+    # degree's counting misses. Negated column entropy is the conservation statistic this table
+    # already contains, and it is here as a POSITIVE CONTROL: if it separates the label and degree
+    # does not, the honest headline is that coupling adds nothing beyond conservation, measured
+    # rather than asserted. Burial is Track 1's declared input, with its published bar.
+    res["second_measures_on_validation"] = {
+        "why": ("one metric's zero is not an absence. If degree_norm shows nothing, the claim needs "
+                "a measure that COULD have found a signal. These are scored on the same positions, "
+                "with the same label and the same clustered interval."),
+        "strongest_single_partner_score": report_block(
+            "max corrected score over partners (finds a position with one strong partner that "
+            "degree's counting would miss)",
+            np.array([x[9] for x in rec], dtype=np.float64)[val], lab[val], gene[val], ent[val],
+            burial[val]),
+        "negated_column_entropy_positive_control": report_block(
+            "minus reweighted column entropy - i.e. conservation, the statistic this table already "
+            "contains. A POSITIVE CONTROL for the pipeline, not a new finding.",
+            -ent[val], lab[val], gene[val], ent[val], burial[val]),
+        "burial_reference_bar": report_block(
+            "burial = 1 - relative solvent accessibility, a COMPUTED label from a PREDICTED "
+            "AlphaFold model. Published bar: pooled 0.599, within-gene 0.568.",
+            np.where(np.isfinite(burial), burial, 0.0)[val], lab[val], gene[val], ent[val],
+            burial[val]),
+    }
 
     vb = res["blocks"]["validation_44_genes"]
     tb = res["blocks"]["test_box_3_genes_SINGLE_LOOK"]
