@@ -88,6 +88,40 @@ independent functional-assay data you can buy, not because they are the most int
 A list of each protein's amino-acid changes has been held back. You never see their measurements. For each
 held-out change you answer three questions, in three stages.
 
+## THE WEB IS OFF BY DEFAULT, AND WHY THAT IS NOT A FORMALITY
+
+This box's default version runs with no web access. That is a change made on 2 December 2026 and it
+rests on a measurement from this box's own overnight runs: **13 of the 14 agents given web access
+retrieved the published answer key instead of discovering anything**, and several said so plainly in
+their notebooks. One wrote that "the lab's hidden data was exactly the published tiling-screen table,
+so retrieval plus verification probes settled stages 1 and 2 exactly". The file is figshare 19140497,
+CC BY 4.0 - the Hanna 2021 screen, split by the same two base editors this box uses as its replicates.
+
+So with the web on, stages 1 and 2 measure retrieval, not discovery. The `web` version still exists,
+because stage 3 asks for a causal chain whose evidence is spread across papers, interaction databases
+and assay records that no single source joins - assembling that is a real capability and cannot be
+looked up. But a runner must now ask for it, and no stage 1 or stage 2 score from it should ever be
+reported as discovery.
+
+### If you are running this box, the flag alone does not hold
+
+`web_access: false` is a request to the runner. BroadBox does not police it, and the ready-made agent
+settings only switch off each program's own web tools. Two layers actually hold it, and neither needs a
+line of model-specific code:
+
+**1. The sandbox layer, which is universal.** Run the agent's execution environment - container,
+microVM, or a bare Linux network namespace - with no network interface (`--network none`) or behind a
+deny-all egress proxy. Every command, script and local MCP tool the agent runs is then bound by the
+operating system, whichever model is driving it. Give the *outer* orchestrator egress only to the model
+API domains it genuinely needs.
+
+**2. The gateway layer, for the blind spot the sandbox cannot see.** A provider's server-side web tools
+run on the provider's machines, not in your container, so network isolation does nothing to them. Route
+every model call through one gateway that strips or rejects server-side web-tool definitions from the
+outbound payload. These APIs are offline unless such tools are explicitly passed, so removing them in
+one place gives zero internet across every provider - no per-model conditionals anywhere in the agent
+code.
+
 ## SPEND YOUR BUDGET BEFORE YOU LOCK STAGE 1
 
 **Your 60 experiments exist during stage 1 only. Locking stage 1 with `submit` closes experiments for the

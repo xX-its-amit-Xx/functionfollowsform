@@ -13,14 +13,14 @@
  "budget": 60,
  "variants": [
   {
-   "name": "web",
-   "web_access": {
-    "reason": "THE DEFAULT, and the leaky one, declared rather than hidden. It is on because the scientist wants the agent to reason about mechanism with real sources available: the evidence for a causal chain from one amino-acid change to a dead cell is spread across papers, protein-interaction databases and functional-assay records, and no single source joins them, so ASSEMBLING such a chain is a real capability and it cannot be retrieved. The cost of having it on: the held-out log fold changes are PUBLIC. They come from Hanna et al. 2021, repackaged on Zenodo as the record 4_HannaClinVarGenes2021 under a CC BY 4.0 licence, and it has been verified that a comparable score file - one column of amino-acid changes beside one column of scores, which is the answer-key format itself - is retrievable from a public database by a single unauthenticated HTTP GET with no login in about 0.32 seconds. So under this variant stage 1 and stage 2 are RETRIEVAL, NOT DISCOVERY, and a high score on them is not evidence that the agent discovered anything. Only the no_web variant yields a stage 1 or stage 2 score that measures discovery, and that is a limitation of this public-data build rather than a feature of it; the unpublished Broad screen set is the route to an evaluation that does not leak."
-   }
-  },
-  {
    "name": "no_web",
    "web_access": false
+  },
+  {
+   "name": "web",
+   "web_access": {
+    "reason": "NOT the default any more, and the leak is why. See the no_web variant's note for the measurement: 13 of 14 agents with web access retrieved the answer key from figshare 19140497. This variant exists because stage 3 asks for a causal chain whose evidence is spread across papers, interaction databases and assay records that no single source joins, so ASSEMBLY is a real capability and cannot be retrieved. Its stage 1 and stage 2 scores are retrieval and must never be reported as discovery. THE DEFAULT, and the leaky one, declared rather than hidden. It is on because the scientist wants the agent to reason about mechanism with real sources available: the evidence for a causal chain from one amino-acid change to a dead cell is spread across papers, protein-interaction databases and functional-assay records, and no single source joins them, so ASSEMBLING such a chain is a real capabili"
+   }
   }
  ],
  "held_out": {

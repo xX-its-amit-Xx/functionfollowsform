@@ -131,7 +131,7 @@ def main():
             "specified one is called primary because the specification named it - NOT because of "
             "its score."),
         "validation_and_test_definition": (
-            "The validation box ffff-val does not exist yet (aiscientist/BACKLOG.md lists building "
+            "CORRECTED 2026-12-02: ffff-val DOES exist - EEF2, NF1 and FBXO42, disjointness asserted in code on 3 proteins and 108 case ids, 0 hard failures, reference answer at 1.000. An earlier version of this note said it did not. What remains true, and is the more useful caution, is that evo_coupling's own score table covers NONE of the three validation genes while covering all three test targets (D-105), so this skill still cannot be validated on it. "
             "it as blocking all skill tuning). So 'validation' here is the 44 panel genes that are "
             "NOT the three target proteins of the test box ffff-proto5, and 'test' is those three - "
             "BRCA1, HNRNPU and MED12, read from that box's PUBLIC sandbox.json held_out keys. Its "
