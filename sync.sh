@@ -41,7 +41,18 @@ python -P dashboard/build_status.py
 ( cd dashboard && npx wrangler deploy | tail -2 )
 git add -A
 if git diff --cached --quiet; then echo "nothing to commit"; else
-  git commit -q -m "${1:-sync: dashboard, decisions and ground truth}"
+  # A message FILE wins over an argument, for two reasons found the hard way.
+  # 1. A message passed through the shell loses anything inside backticks: bash evaluates it. That has
+  #    silently eaten a code expression, the word "unexplained", and "measured" twice.
+  # 2. On 2026-12-02 this script ran BEFORE the loop's own `git commit -F`, staged everything, committed
+  #    it under the default message above, and left the real tick record - what was attempted and what is
+  #    still open - with nothing to commit. The content was safe; the record was lost.
+  # So: export SYNC_COMMIT_MSG_FILE=<path> and the tick's own message is what lands.
+  if [ -n "${SYNC_COMMIT_MSG_FILE:-}" ] && [ -f "${SYNC_COMMIT_MSG_FILE}" ]; then
+    git -c core.safecrlf=false commit -q -F "${SYNC_COMMIT_MSG_FILE}"
+  else
+    git commit -q -m "${1:-sync: dashboard, decisions and ground truth}"
+  fi
   git push -q origin HEAD && echo "pushed"
 fi
 
