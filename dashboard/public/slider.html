@@ -3,362 +3,531 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FunctionFollowsForm — the sandbox, in one scroll</title>
+<title>FunctionFollowsForm — one slide</title>
 <style>
-  :root{
-    --bg:#0e1116; --panel:#161b22; --line:#273040; --ink:#e6edf3; --dim:#9aa7b5;
-    --accent:#6fb3ff; --warn:#ffb86b; --good:#7ee2a8; --bad:#ff8a7a;
-    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  }
-  @media (prefers-color-scheme: light){
-    :root{ --bg:#f7f9fc; --panel:#fff; --line:#dde3ec; --ink:#121823; --dim:#5b6673; --accent:#1d5fbf; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-       font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;}
-  header{padding:min(9vh,80px) 6vw 40px;border-bottom:1px solid var(--line)}
-  h1{font-size:clamp(28px,4.6vw,52px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
-  .sub{color:var(--dim);font-size:clamp(15px,1.8vw,20px);max-width:62ch}
-  section{padding:56px 6vw;border-bottom:1px solid var(--line);scroll-margin-top:60px}
-  h2{font-size:clamp(21px,2.7vw,32px);margin:0 0 6px;letter-spacing:-.01em}
-  h2 .n{color:var(--accent);font-family:var(--mono);font-size:.6em;margin-right:.6em;opacity:.85}
-  .lede{color:var(--dim);max-width:70ch;margin:0 0 26px}
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:18px 0}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .card h3{margin:0 0 8px;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--accent)}
-  .card p{margin:0;color:var(--dim);font-size:14.5px}
-  .big{font-size:clamp(26px,3.4vw,40px);font-weight:650;letter-spacing:-.02em;color:var(--ink);
-       font-variant-numeric:tabular-nums}
-  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
-  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--accent);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
-  td.c{font-family:var(--mono);white-space:nowrap}
-  .src{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:10px;
-       padding-top:9px;border-top:1px dashed var(--line);word-break:break-word}
-  .src b{color:var(--ink);font-weight:600}
-  .flag{border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);
-        padding:13px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:15px}
-  .flag.bad{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
-  .flag b{color:var(--ink)}
-  code{font-family:var(--mono);font-size:.9em;background:color-mix(in srgb,var(--accent) 12%,transparent);
-       padding:1px 5px;border-radius:4px}
-  nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);
-      backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:9px 6vw;z-index:9;
-      display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
-  nav a{color:var(--dim);text-decoration:none}
-  nav a:hover{color:var(--accent)}
-  .ladder{display:flex;flex-direction:column;gap:7px;margin:14px 0}
-  .step{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;
-        background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 13px}
-  .step .cr{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:17px}
-  .step .d{font-size:14px;color:var(--dim)}
-  .step .d b{color:var(--ink);font-weight:600}
-  footer{padding:40px 6vw 70px;color:var(--dim);font-size:13.5px}
-  .bar{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}
-  .bar i{display:block;height:100%;background:var(--accent)}
-  details{background:var(--panel);border:1px solid var(--line);border-radius:11px;margin:12px 0;
-          overflow:hidden}
-  details[open]{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-  summary{cursor:pointer;padding:13px 17px;font-size:14.5px;font-weight:600;list-style:none;
-          display:flex;align-items:center;gap:10px;user-select:none}
-  summary::-webkit-details-marker{display:none}
-  summary::before{content:"+";font-family:var(--mono);color:var(--accent);font-weight:700;
-                  font-size:17px;width:14px;flex:none;transition:transform .18s}
-  details[open] summary::before{content:"\2212"}
-  summary:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
-  summary .tag{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--dim);
-               font-weight:400;text-transform:uppercase;letter-spacing:.05em}
-  .body{padding:0 17px 16px;color:var(--dim);font-size:14.5px;border-top:1px solid var(--line);
-        padding-top:14px}
-  .body b,.body strong{color:var(--ink)}
-  .body p{margin:0 0 11px} .body p:last-child{margin-bottom:0}
-  .body ul{margin:0 0 11px;padding-left:19px} .body li{margin:4px 0}
-  .card.clickable{cursor:pointer;transition:border-color .15s,transform .1s}
-  .card.clickable:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+:root{
+  --bg:#0b0e13; --stage:#11161f; --line:#232c3b; --ink:#e9eff6; --dim:#8c9aab;
+  --accent:#63b3ff; --good:#5fd39a; --bad:#ff7b6b; --warn:#ffc46b;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;}
+
+/* ---- the frame that never moves ---- */
+.chrome{position:fixed;inset:0;pointer-events:none;z-index:40}
+.topbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;
+  gap:14px;padding:0 22px;background:linear-gradient(to bottom,rgba(11,14,19,.96),rgba(11,14,19,0));
+  pointer-events:auto}
+.topbar .mark{font-weight:700;letter-spacing:-.01em;font-size:15px}
+.topbar .mark span{color:var(--accent)}
+.topbar .where{color:var(--dim);font-size:13px;font-family:var(--mono)}
+.dots{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;
+  flex-direction:column;gap:11px;pointer-events:auto}
+.dots b{width:9px;height:9px;border-radius:50%;background:#2b3545;display:block;
+  cursor:pointer;transition:all .25s;border:0;padding:0}
+.dots b.on{background:var(--accent);transform:scale(1.5)}
+.rail{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:0;
+  transition:width .15s linear}
+
+/* ---- the stage that stays put while content scrolls into it ---- */
+.deck{position:relative}
+.step{min-height:100vh;display:grid;grid-template-columns:1fr;align-items:center}
+.sticky{position:sticky;top:0;height:100vh;display:grid;place-items:center;padding:66px 22px 26px}
+.panel{position:absolute;inset:66px 22px 26px;display:grid;grid-template-rows:auto 1fr auto;
+  gap:14px;opacity:0;transform:translateY(26px) scale(.985);
+  transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.khead{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
+.kn{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:.1em}
+h2{margin:0;font-size:clamp(20px,2.9vw,34px);letter-spacing:-.02em;line-height:1.12}
+.ksub{color:var(--dim);font-size:clamp(13px,1.5vw,16px);max-width:76ch;margin:0}
+.fig{display:grid;place-items:center;min-height:0;overflow:hidden}
+.fig svg,.fig img{max-width:100%;max-height:100%;height:auto;display:block}
+.fig img{border-radius:10px;border:1px solid var(--line)}
+.foot{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.src{font-family:var(--mono);font-size:11px;color:var(--dim);max-width:92ch}
+.src b{color:#b9c6d4}
+details{background:var(--stage);border:1px solid var(--line);border-radius:10px;max-width:74ch}
+summary{cursor:pointer;padding:9px 14px;font-size:13px;font-weight:600;list-style:none;
+  display:flex;gap:9px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-family:var(--mono);color:var(--accent);font-weight:700}
+details[open] summary::before{content:"\2212"}
+.body{padding:0 14px 13px;font-size:13.5px;color:var(--dim);border-top:1px solid var(--line);
+  padding-top:11px;max-height:34vh;overflow:auto}
+.body b{color:var(--ink)} .body p{margin:0 0 9px} .body p:last-child{margin:0}
+
+/* ---- figure primitives ---- */
+.stat{display:flex;gap:min(5vw,46px);flex-wrap:wrap;justify-content:center}
+.stat div{text-align:center}
+.stat .v{font-size:clamp(30px,6vw,68px);font-weight:700;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;line-height:1}
+.stat .l{color:var(--dim);font-size:12.5px;margin-top:7px;max-width:19ch}
+.v.good{color:var(--good)} .v.bad{color:var(--bad)} .v.acc{color:var(--accent)} .v.warn{color:var(--warn)}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
+.lbl{fill:#8c9aab;font-size:12px} .lbl2{fill:#e9eff6;font-size:13px;font-weight:600}
+.mono{font-family:var(--mono);font-size:11px;fill:#8c9aab}
+@media (max-width:760px){ .panel{inset:60px 13px 18px} .dots{display:none} }
+@media (prefers-reduced-motion:reduce){ .panel{transition:none} }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>One amino acid changes.<br>Does the cell die — and why?</h1>
-  <p class="sub">FunctionFollowsForm is a BroadBox science sandbox. An agent is given a protein, a
-  budget, and a menu of experiments it can buy. It must predict which single–residue changes kill a
-  human cell, how strongly, and by what molecular route. This page is the whole setup in one scroll.</p>
-</header>
-
-<nav>
-  <a href="#oracle">1 · The oracle</a>
-  <a href="#specimen">2 · The specimen</a>
-  <a href="#assay">3 · The assay</a>
-  <a href="#menu">4 · What the agent can buy</a>
-  <a href="#tasks">5 · The three tasks</a>
-  <a href="#agents">6 · What 32 agents did</a>
-  <a href="#scientist">7 · Our AI scientist</a>
-  <a href="#prior">8 · Can a plain LLM already do this?</a>
-</nav>
-
-<section id="oracle">
-  <h2><span class="n">01</span>The oracle — what actually answers the questions</h2>
-  <p class="lede">Every number the sandbox returns is a real measurement from a published base-editing
-  screen. Nothing is simulated. The agent is buying rows out of a real experiment.</p>
-  <div class="grid">
-    <div class="card"><h3>Source screen</h3><p><b>Hanna et al. 2021</b> — a base-editing screen across
-      ClinVar genes, repackaged on Zenodo as record <code>4_HannaClinVarGenes2021</code> under a
-      CC BY 4.0 licence.</p></div>
-    <div class="card"><h3>What one row is</h3><p>One amino-acid change, with the log<sub>2</sub> fold
-      change of the cells carrying it and the number of guide RNAs behind that value.</p></div>
-    <div class="card"><h3>Why a fold change</h3><p>Cells carrying a guide are counted at the start and
-      after growth. If they are depleted, the edit cost the cell fitness. Negative means fewer cells.</p></div>
+<div class="chrome">
+  <div class="topbar">
+    <div class="mark">Function<span>Follows</span>Form</div>
+    <div class="where" id="where">01 / 08</div>
   </div>
-  <div class="flag bad"><b>A leak we declare rather than hide.</b> The held-out answers are public.
-  A score file in the answer-key format — one column of amino-acid changes beside one column of
-  scores — was fetched from a public database by a single unauthenticated HTTP GET, no login,
-  HTTP&nbsp;200, <b>0.32&nbsp;seconds</b>. So in the <code>web</code> variant, tasks 1 and 2 are
-  <b>retrieval, not discovery</b>, and a high score there is not evidence the agent discovered anything.
-  Only the <code>no_web</code> variant measures discovery. This is written at the top of the agent's own
-  instructions, not buried in an option.</div>
-  <details>
-    <summary>How a log fold change becomes a verdict, molecule by molecule<span class="tag">mechanism</span></summary>
-    <div class="body"><p>A pooled screen does not watch one cell. A library of guide RNAs is delivered so that each cell receives roughly one, the population is grown for a set number of divisions, and then the DNA of the whole pool is sequenced. What is counted is <b>how many copies of each guide</b> are present at the end against the start.</p><p>If the edit a guide makes is harmless, its cells divide at the same rate as everyone else and its count holds steady: log<sub>2</sub> fold change near zero. If the edit breaks a protein the cell needs to divide, those cells fall behind and their guide is diluted out of the pool: the log fold change goes negative. So the number is <b>a race</b>, not a measurement of the protein.</p><p>That matters for what can be concluded. Depletion tells you the cell was harmed; it carries no information about <i>how</i>. A protein that misfolded, one that stayed folded but lost its partner, and one that was never made all produce the same falling curve. This is exactly why task 3 has no ground truth to score against — the assay cannot distinguish the routes.</p></div>
-  </details>
-  <p class="src"><b>Source:</b> starter/sandboxes/ffff-proto6/sandbox.json (provenance + leak note,
-  decision D-029) · DECISIONS.md</p>
-</section>
+  <div class="dots" id="dots"></div>
+  <div class="rail" id="rail"></div>
+</div>
 
-<section id="specimen">
-  <h2><span class="n">02</span>The specimen — a protein, and one residue in it</h2>
-  <p class="lede">The unit of study is a single amino-acid substitution in a named human protein: not a
-  gene knockout, not a knockdown. That distinction is the whole point. A knockout removes the protein;
-  a base edit changes one letter and leaves everything else in place.</p>
-  <div class="grid">
-    <div class="card"><h3>Proteins with data</h3><div class="big">39</div>
-      <p>genes carrying change-level measurements in the box.</p></div>
-    <div class="card"><h3>Held-out targets</h3><div class="big">3</div>
-      <p>BRCA1, HNRNPU, MED12 — the proteins the agent is scored on.</p></div>
-    <div class="card"><h3>Held-out changes</h3><div class="big">122</div>
-      <p>28 fatal, 14 tolerated, 80 undetermined.</p></div>
-    <div class="card"><h3>Scored on</h3><div class="big">30</div>
-      <p>missense changes whose truth is decided — the real denominator of task 1.</p></div>
-  </div>
-  <div class="flag"><b>That last number is the one to remember.</b> Task 1's headline metric is a mean
-  correlation computed over 30 changes. At that sample size a coin flip scores
-  <b>0.000 with 95% of trials falling between −0.389 and +0.380</b>. Any reported skill has to clear
-  that band before it means anything.</div>
-  <details>
-    <summary>Why one changed letter is a harder question than deleting the gene<span class="tag">concept</span></summary>
-    <div class="body"><p>A knockout deletes the protein. Nearly any essential protein, removed, kills the cell — so a knockout screen mostly rediscovers which genes are essential, which is already known.</p><p>A single substitution leaves the protein present and almost entirely intact. Whether the cell notices depends on whether that one residue was doing something: holding a fold together, touching a partner, carrying a charge, sitting in an active site. Most substitutions do nothing measurable. The question is which ones do, and that is a question about <b>structure and chemistry at one point</b>, not about the gene's importance.</p><p>The same principle appears far outside biology: deleting a component tells you whether a system needs it, while perturbing one parameter tells you how the system is built. The second is harder and more informative, and it is why a knockout screen is the wrong teacher for a base-editing screen.</p></div>
-  </details>
-  <p class="src"><b>Source:</b> starter/sandboxes/ffff-proto6/private/lfc.csv ·
-  private/case_meta.json · harness/task_baselines.py (chance bands, 4,000 simulated runs)</p>
-</section>
+<div class="sticky">
+  <!-- 01 -->
+  <section class="panel" data-k="1">
+    <div class="khead"><span class="kn">01 — THE QUESTION</span></div>
+    <div class="fig">
+      <svg viewBox="0 0 900 330" width="900">
+        <defs><marker id="ar" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+          <polygon points="0 0, 9 3.5, 0 7" fill="#63b3ff"/></marker></defs>
+        <text x="450" y="30" text-anchor="middle" class="lbl2" font-size="17">
+          One letter in one protein changes. Does the cell die — and why?</text>
+        <g>
+          <rect x="60" y="86" width="330" height="40" rx="20" fill="#1b2433" stroke="#2c3a4e"/>
+          <circle cx="100" cy="106" r="11" fill="#39506e"/><circle cx="140" cy="106" r="11" fill="#39506e"/>
+          <circle cx="180" cy="106" r="11" fill="#39506e"/>
+          <circle cx="220" cy="106" r="13" fill="#5fd39a"/>
+          <circle cx="260" cy="106" r="11" fill="#39506e"/><circle cx="300" cy="106" r="11" fill="#39506e"/>
+          <circle cx="340" cy="106" r="11" fill="#39506e"/>
+          <text x="220" y="76" text-anchor="middle" class="mono" fill="#5fd39a">Ser 123</text>
+          <text x="225" y="152" text-anchor="middle" class="lbl">wild-type protein</text>
+        </g>
+        <line x1="408" y1="106" x2="470" y2="106" stroke="#63b3ff" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="439" y="94" text-anchor="middle" class="mono" fill="#63b3ff">C→T</text>
+        <g>
+          <rect x="490" y="86" width="330" height="40" rx="20" fill="#1b2433" stroke="#2c3a4e"/>
+          <circle cx="530" cy="106" r="11" fill="#39506e"/><circle cx="570" cy="106" r="11" fill="#39506e"/>
+          <circle cx="610" cy="106" r="11" fill="#39506e"/>
+          <circle cx="650" cy="106" r="15" fill="#ff7b6b"/>
+          <circle cx="690" cy="106" r="11" fill="#39506e"/><circle cx="730" cy="106" r="11" fill="#39506e"/>
+          <circle cx="770" cy="106" r="11" fill="#39506e"/>
+          <text x="650" y="76" text-anchor="middle" class="mono" fill="#ff7b6b">Phe 123</text>
+          <text x="655" y="152" text-anchor="middle" class="lbl">one residue different</text>
+        </g>
+        <g transform="translate(0,196)">
+          <rect x="60" y="0" width="760" height="86" rx="11" fill="#11161f" stroke="#232c3b"/>
+          <text x="86" y="30" class="lbl2">An agent gets a protein, 60 credits, and a menu of experiments.</text>
+          <text x="86" y="55" class="lbl">It must predict which changes kill the cell, how strongly, and by what molecular route.</text>
+          <text x="86" y="75" class="lbl">It never sees the answers. Everything it buys is a real measurement.</text>
+        </g>
+      </svg>
+    </div>
+    <div class="foot"><p class="src"><b>Source:</b> starter/sandboxes/ffff-proto6/ — sandbox.json, public.py</p></div>
+  </section>
 
-<section id="assay">
-  <h2><span class="n">03</span>The assay — cytosine base editing, tiled across a protein</h2>
-  <p class="lede">A cytosine base editor (CBE) is a Cas9 that no longer cuts. It is fused to an enzyme
-  that chemically converts cytosine (C) to uracil, which the cell then reads as thymine (T). So the
-  editor rewrites one DNA letter, C→T, without ever breaking the double helix.</p>
-  <div class="grid">
-    <div class="card"><h3>How a residue is reached</h3><p>A guide RNA walks the editor to a stretch of
-      DNA. Any C inside a small window gets converted. If that changes a codon, the protein's amino acid
-      changes at that position.</p></div>
-    <div class="card"><h3>Tiling</h3><p>Guides are designed along the whole coding sequence, so the
-      protein is scanned residue by residue rather than tested one mutation at a time.</p></div>
-    <div class="card"><h3>Bystanders — the catch</h3><p>The window often contains more than one C. One
-      guide can therefore make <b>two or more</b> amino-acid changes, and the measured fitness effect
-      belongs to the combination, not to the change you wanted.</p></div>
-    <div class="card"><h3>The silent-guide floor</h3><p>Some guides change no amino acid at all. Their
-      true effect is zero, so whatever depletion they show is the noise floor every real signal must
-      beat.</p></div>
-  </div>
-  <details>
-    <summary>The chemistry of the edit, and the three ways it misleads you<span class="tag">mechanism</span></summary>
-    <div class="body"><p><b>The edit itself.</b> A cytosine deaminase strips an amino group (-NH<sub>2</sub>) from cytosine, turning it into uracil. Uracil pairs like thymine, so when the cell copies or repairs that strand it writes T where C was. The Cas9 is catalytically dead — it only holds the editor in place while the guide RNA finds the matching DNA — so no double-strand break is made and the cell's break-repair machinery is never invoked. That is why base editing is cleaner than cutting.</p><p><b>Misleading one: bystanders.</b> The deaminase acts on a window of roughly five bases, not on one. Every C in that window is a candidate. 37.3% of guides in this screen make more than one amino-acid change, so the depletion you measure may belong to the neighbour.</p><p><b>Misleading two: the floor.</b> Guides that change no amino acid still deplete slightly — 8.6% of them score as fatal, and 18.6% for BRCA1. Cutting, delivery and growth all cost something.</p><p><b>Misleading three: the floor and the signal converge.</b> At two edits per guide, the silent and missense fatal rates are 11.7% and 11.8% — indistinguishable. Beyond one edit the assay stops telling you about the amino acid at all.</p></div>
-  </details>
-  <p class="src"><b>Source:</b> starter/sandboxes/ffff-proto6/public.py (menu documentation) ·
-  private/lfc_by_guide.csv (per-guide edits and bystanders) · DECISIONS.md</p>
-</section>
+  <!-- 02 -->
+  <section class="panel" data-k="2">
+    <div class="khead"><span class="kn">02 — THE ORACLE</span></div>
+    <h2>Every number is a real measurement, and the answer key is public</h2>
+    <div class="fig">
+      <svg viewBox="0 0 900 300" width="900">
+        <text x="40" y="26" class="lbl">A pooled screen is a race, not a measurement of the protein</text>
+        <g transform="translate(40,44)">
+          <rect x="0" y="0" width="250" height="118" rx="9" fill="#11161f" stroke="#232c3b"/>
+          <text x="125" y="24" text-anchor="middle" class="lbl2" font-size="13">start of the experiment</text>
+          <g fill="#5fd39a">
+            <circle cx="46" cy="58" r="8"/><circle cx="76" cy="58" r="8"/><circle cx="106" cy="58" r="8"/>
+            <circle cx="136" cy="58" r="8"/><circle cx="166" cy="58" r="8"/><circle cx="196" cy="58" r="8"/>
+          </g>
+          <g fill="#ff7b6b">
+            <circle cx="46" cy="86" r="8"/><circle cx="76" cy="86" r="8"/><circle cx="106" cy="86" r="8"/>
+            <circle cx="136" cy="86" r="8"/><circle cx="166" cy="86" r="8"/><circle cx="196" cy="86" r="8"/>
+          </g>
+          <text x="214" y="62" class="mono" fill="#5fd39a">harmless edit</text>
+          <text x="214" y="90" class="mono" fill="#ff7b6b">damaging edit</text>
+        </g>
+        <line x1="330" y1="104" x2="392" y2="104" stroke="#63b3ff" stroke-width="2" marker-end="url(#ar)"/>
+        <text x="361" y="94" text-anchor="middle" class="mono" fill="#63b3ff">grow</text>
+        <g transform="translate(410,44)">
+          <rect x="0" y="0" width="250" height="118" rx="9" fill="#11161f" stroke="#232c3b"/>
+          <text x="125" y="24" text-anchor="middle" class="lbl2" font-size="13">after several divisions</text>
+          <g fill="#5fd39a">
+            <circle cx="46" cy="58" r="8"/><circle cx="76" cy="58" r="8"/><circle cx="106" cy="58" r="8"/>
+            <circle cx="136" cy="58" r="8"/><circle cx="166" cy="58" r="8"/><circle cx="196" cy="58" r="8"/>
+          </g>
+          <g fill="#ff7b6b"><circle cx="46" cy="86" r="8"/><circle cx="76" cy="86" r="8"/></g>
+          <text x="214" y="62" class="mono" fill="#5fd39a">count holds</text>
+          <text x="214" y="90" class="mono" fill="#ff7b6b">depleted</text>
+        </g>
+        <text x="700" y="88" class="lbl2" font-size="15">log₂ fold change</text>
+        <text x="700" y="112" class="mono" fill="#ff7b6b">negative = fewer cells</text>
+        <text x="700" y="132" class="mono" fill="#8c9aab">= the edit cost fitness</text>
+        <g transform="translate(40,188)">
+          <rect x="0" y="0" width="820" height="86" rx="10" fill="#2a1518" stroke="#5a2b2b"/>
+          <text x="20" y="28" class="lbl2" fill="#ff7b6b">A leak we declare rather than hide</text>
+          <text x="20" y="52" class="lbl">The held-out answers are public. A file in the answer-key format was fetched from a public</text>
+          <text x="20" y="71" class="lbl">database, unauthenticated, no login, HTTP 200 — in 0.32 seconds.</text>
+        </g>
+      </svg>
+    </div>
+    <details><summary>What that means for any score on this box</summary>
+      <div class="body"><p>In the <b>web</b> variant, tasks 1 and 2 are <b>retrieval, not discovery</b>, and a
+      high score there is not evidence the agent discovered anything. Only <b>no_web</b> measures
+      discovery. This is written at the top of the agent's own instructions, not buried in an option.</p>
+      <p>We also found our own runner could never reach <code>no_web</code>: <code>run_agent.py</code>
+      never passed <code>--variant</code>, so every run we made used the leaky default. Fixed 2 Dec.</p></div>
+    </details>
+    <div class="foot"><p class="src"><b>Source:</b> Hanna et al. 2021, Zenodo record
+      <b>4_HannaClinVarGenes2021</b>, CC BY 4.0 · sandbox.json provenance note · DECISIONS.md D-029, D-101</p></div>
+  </section>
 
-<section id="menu">
-  <h2><span class="n">04</span>What the agent can buy — 17 experiments, 60 credits</h2>
-  <p class="lede">The menu is priced cheap-and-early before expensive-and-late, so a run that asks the
-  first question first and stops when the answer arrives spends less than a run that buys everything.</p>
-  <div class="ladder">
-    <div class="step"><span class="cr">1</span><span class="d"><b>be_screen</b> — one change's log fold
-      change, pooled over the three cell lines the label is defined on.</span></div>
-    <div class="step"><span class="cr">1</span><span class="d"><b>be_screen:&lt;CELL LINE&gt;</b>
-      (A375, HA1E, HAP1, MELJUSO, OVCAR8) — the same change in one named line. Essentiality is
-      line-specific, and the pooled value hides whether an effect is general or one line's biology.</span></div>
-    <div class="step"><span class="cr">1</span><span class="d"><b>base_rate</b> — this protein's own
-      share of fatal changes. Borrowing the panel average is the commonest way to lose a task you had
-      nearly solved.</span></div>
-    <div class="step"><span class="cr">1</span><span class="d"><b>silent_control</b> — the floor from
-      guides that change no amino acid.</span></div>
-    <div class="step"><span class="cr">1</span><span class="d"><b>mechanism_prior</b> — what is known
-      about this protein's residue classes, for the mechanism stage.</span></div>
-    <div class="step"><span class="cr">2</span><span class="d"><b>be_guide</b> — the individual guides
-      behind a value, including which bystander edits ride along.</span></div>
-    <div class="step"><span class="cr">2</span><span class="d"><b>be_editor</b> — the same change
-      measured by a second base editor. The project's only true technical replicate.</span></div>
-    <div class="step"><span class="cr">2</span><span class="d"><b>assay:abundance</b> — is the protein
-      still there? A binding assay on an absent protein measures nothing, so this comes first.</span></div>
-    <div class="step"><span class="cr">3</span><span class="d"><b>assay:activity</b> — does the protein
-      still work?</span></div>
-    <div class="step"><span class="cr">4</span><span class="d"><b>assay:binding:BARD1</b> — does it
-      still hold its partner?</span></div>
-    <div class="step"><span class="cr">5</span><span class="d"><b>dms_region:{abundance, activity,
-      binding}</b> — a whole region profiled at once, by deep mutational scanning.</span></div>
-  </div>
-  <details>
-    <summary>Why the menu is ordered this way, and the trap in buying everything<span class="tag">design</span></summary>
-    <div class="body"><p>The prices encode an argument about experimental design. The cheapest purchases are the ones that tell you what a number <i>means</i> before you have one: this protein's own fatal rate (<code>base_rate</code>) and the floor beneath it (<code>silent_control</code>). A value of −0.9 is damning against a floor of −0.1 and unremarkable against a floor of −0.8.</p><p>The expensive purchases answer mechanism, and they are ordered by logical dependence rather than by cost alone: abundance before activity before binding. A binding assay on a protein that is no longer there measures nothing, so paying 4 credits for binding before paying 2 for abundance is wasted money whatever it returns.</p><p>The trap is that 60 credits buys 60 cheap screens, which feels productive and leaves you with 60 numbers you cannot calibrate. Every agent in the overnight set fell into a version of this: not one bought a replicate or an assay, because in that box version those purchases did not exist yet.</p></div>
-  </details>
-  <p class="src"><b>Source:</b> starter/sandboxes/ffff-proto6/public.py <code>PRICES</code> (17 entries,
-  read programmatically) · sandbox.json <code>budget: 60</code></p>
-</section>
+  <!-- 03 -->
+  <section class="panel" data-k="3">
+    <div class="khead"><span class="kn">03 — THE SPECIMEN</span></div>
+    <h2>39 proteins in. Thirty scored changes out.</h2>
+    <div class="fig">
+      <svg viewBox="0 0 900 290" width="900">
+        <g transform="translate(30,20)">
+          <rect x="0" y="0" width="170" height="74" rx="9" fill="#1b2433" stroke="#2c3a4e"/>
+          <text x="85" y="34" text-anchor="middle" class="v" style="font-size:30px" fill="#e9eff6">39</text>
+          <text x="85" y="58" text-anchor="middle" class="lbl">genes with data</text>
+          <path d="M178 37 H212" stroke="#3b4a60" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="218" y="0" width="170" height="74" rx="9" fill="#1b2433" stroke="#2c3a4e"/>
+          <text x="303" y="34" text-anchor="middle" class="v" style="font-size:30px" fill="#e9eff6">3</text>
+          <text x="303" y="58" text-anchor="middle" class="lbl">held-out targets</text>
+          <path d="M396 37 H430" stroke="#3b4a60" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="436" y="0" width="170" height="74" rx="9" fill="#1b2433" stroke="#2c3a4e"/>
+          <text x="521" y="34" text-anchor="middle" class="v" style="font-size:30px" fill="#e9eff6">122</text>
+          <text x="521" y="58" text-anchor="middle" class="lbl">held-out changes</text>
+          <path d="M614 37 H648" stroke="#3b4a60" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="654" y="0" width="170" height="74" rx="9" fill="#23303f" stroke="#63b3ff"/>
+          <text x="739" y="34" text-anchor="middle" class="v" style="font-size:30px" fill="#63b3ff">30</text>
+          <text x="739" y="58" text-anchor="middle" class="lbl">actually scored</text>
+        </g>
+        <g transform="translate(30,124)">
+          <text x="0" y="0" class="lbl">BRCA1 · HNRNPU · MED12 — the three proteins the agent is graded on</text>
+          <text x="0" y="22" class="lbl">of the 122: 28 fatal, 14 tolerated, 80 undetermined — only decided missense changes score</text>
+        </g>
+        <g transform="translate(30,172)">
+          <rect x="0" y="0" width="824" height="96" rx="10" fill="#2a2416" stroke="#5a4a2b"/>
+          <text x="20" y="28" class="lbl2" fill="#ffc46b">The number to remember</text>
+          <text x="20" y="52" class="lbl">Task 1's headline metric is a correlation over 30 changes. At that size, a coin flip scores</text>
+          <text x="20" y="72" class="lbl2" font-size="15">0.000, with 95% of trials landing between −0.389 and +0.380.</text>
+          <text x="20" y="90" class="lbl">Any claimed skill has to clear that band before it means anything.</text>
+        </g>
+      </svg>
+    </div>
+    <div class="foot"><p class="src"><b>Source:</b> private/lfc.csv · private/case_meta.json ·
+      harness/task_baselines.py (4,000 simulated runs per strategy) · DECISIONS.md D-096</p></div>
+  </section>
 
-<section id="tasks">
-  <h2><span class="n">05</span>The three tasks, and what counts as chance on each</h2>
-  <table>
-    <tr><th>Stage</th><th>What is asked</th><th>Metric</th><th>Chance</th></tr>
-    <tr><td class="c">1 · labels</td><td>Is each held-out change tolerated, fatal, or undetermined?</td>
-        <td class="c">mean missense MCC</td>
-        <td class="c">0.000<br><span style="color:var(--dim)">95%: −0.389…+0.380</span></td></tr>
-    <tr><td class="c">2 · values</td><td>Predict the log fold change itself.</td>
-        <td class="c">correlation, per protein</td>
-        <td class="c">0.000<br><span style="color:var(--dim)">95%: −0.169…+0.180</span></td></tr>
-    <tr><td class="c">3 · mechanism</td><td>By what molecular route does a fatal change kill the cell?</td>
-        <td class="c">consistency, class mix,<br>+ a judged 0–8 rubric</td>
-        <td class="c">no ground truth<br><span style="color:var(--dim)">0 labelled examples</span></td></tr>
-  </table>
-  <div class="flag"><b>Two things people get wrong about these baselines.</b>
-  Guessing the mean log fold change scores <b>exactly 0.0000</b> on task 2 — regression to the mean is
-  optimal under squared error and worthless under correlation, which is what is scored. And task 3 has
-  <b>zero</b> ground-truth examples: it grades whether a claim is supported by the evidence the agent
-  cited, never whether the mechanism is true.</div>
-  <details>
-    <summary>What each metric rewards, and the degenerate strategy it blocks<span class="tag">measurement</span></summary>
-    <div class="body"><p><b>Task 1 uses a correlation, not accuracy, and that choice matters.</b> About 12% of changes are fatal, so answering 'tolerated' to everything is ~88% accurate and worth nothing. Matthews' correlation coefficient returns <i>undefined</i> for a single-label answer — there is no denominator — so the box withholds the score rather than printing a flattering number.</p><p><b>Abstention is allowed but cannot be a strategy.</b> Answering 'undetermined' is never counted as a wrong label, and how often it was used is reported separately. But abstain too often and the coefficient is withheld entirely, so there is no way to protect a score by refusing to answer.</p><p><b>Task 3 scores you against yourself.</b> With no mechanism ground truth, what can still be checked is consistency: naming a death route for a change you did not call fatal is incoherent whatever the biology. The judged rubric then grades whether each claim is supported by the evidence the agent actually cited — never whether the mechanism is true.</p></div>
-  </details>
-  <p class="src"><b>Source:</b> harness/task_baselines.py (4,000 simulations per strategy) ·
-  starter/sandboxes/ffff-proto6/sandbox.py <code>evaluate()</code> ·
-  private/mechanism_vocabulary.json (a vocabulary, not an answer key — verified: none of the 122
-  held-out case ids appears in it)</p>
-</section>
+  <!-- 04 -->
+  <section class="panel" data-k="4">
+    <div class="khead"><span class="kn">04 — THE ASSAY</span></div>
+    <h2>Cytosine base editing, and its three ways of misleading you</h2>
+    <div class="fig">
+      <svg viewBox="0 0 900 300" width="900">
+        <g transform="translate(26,14)">
+          <text x="0" y="0" class="lbl">A dead Cas9 carries a deaminase to one spot. No cut is made.</text>
+          <rect x="0" y="14" width="400" height="46" rx="7" fill="#11161f" stroke="#232c3b"/>
+          <g class="mono" font-size="15" fill="#8c9aab">
+            <text x="22" y="44">A</text><text x="58" y="44">G</text>
+            <text x="94" y="44" fill="#63b3ff">C</text><text x="130" y="44" fill="#63b3ff">C</text>
+            <text x="166" y="44">T</text><text x="202" y="44" fill="#63b3ff">C</text>
+            <text x="238" y="44">A</text><text x="274" y="44">G</text><text x="310" y="44">T</text>
+            <text x="346" y="44">A</text>
+          </g>
+          <rect x="84" y="18" width="134" height="38" rx="6" fill="none" stroke="#63b3ff"
+                stroke-dasharray="4 3"/>
+          <text x="151" y="76" text-anchor="middle" class="mono" fill="#63b3ff">editing window ≈ 5 bases</text>
+          <path d="M410 40 H452" stroke="#63b3ff" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="431" y="30" text-anchor="middle" class="mono" fill="#63b3ff">−NH₂</text>
+          <rect x="462" y="14" width="400" height="46" rx="7" fill="#11161f" stroke="#232c3b"/>
+          <g class="mono" font-size="15" fill="#8c9aab">
+            <text x="484" y="44">A</text><text x="520" y="44">G</text>
+            <text x="556" y="44" fill="#ff7b6b">T</text><text x="592" y="44" fill="#ff7b6b">T</text>
+            <text x="628" y="44">T</text><text x="664" y="44" fill="#8c9aab">C</text>
+            <text x="700" y="44">A</text><text x="736" y="44">G</text><text x="772" y="44">T</text>
+            <text x="808" y="44">A</text>
+          </g>
+          <text x="613" y="76" text-anchor="middle" class="mono" fill="#ff7b6b">two C→T, not one</text>
+        </g>
+        <g transform="translate(26,112)">
+          <rect x="0" y="0" width="272" height="86" rx="9" fill="#11161f" stroke="#232c3b"/>
+          <text x="18" y="27" class="lbl2" fill="#ff7b6b">1 · Bystanders</text>
+          <text x="18" y="50" class="v" style="font-size:25px" fill="#e9eff6">37.3%</text>
+          <text x="18" y="72" class="lbl">of guides change more than one residue</text>
+          <rect x="288" y="0" width="272" height="86" rx="9" fill="#11161f" stroke="#232c3b"/>
+          <text x="306" y="27" class="lbl2" fill="#ffc46b">2 · The floor</text>
+          <text x="306" y="50" class="v" style="font-size:25px" fill="#e9eff6">8.6%</text>
+          <text x="306" y="72" class="lbl">of silent guides score as fatal anyway</text>
+          <rect x="576" y="0" width="272" height="86" rx="9" fill="#11161f" stroke="#232c3b"/>
+          <text x="594" y="27" class="lbl2" fill="#ff7b6b">3 · Convergence</text>
+          <text x="594" y="50" class="v" style="font-size:25px" fill="#e9eff6">11.7 / 11.8</text>
+          <text x="594" y="72" class="lbl">silent vs missense, at two edits</text>
+        </g>
+        <text x="26" y="228" class="lbl">At two edits per guide the silent and missense fatal rates are indistinguishable:</text>
+        <text x="26" y="250" class="lbl2">beyond one edit, the assay has stopped telling you about the amino acid at all.</text>
+        <text x="26" y="276" class="lbl">This is the ceiling every method on this box is fighting — and it is a property of the data, not of the method.</text>
+      </svg>
+    </div>
+    <details><summary>The chemistry, step by step</summary>
+      <div class="body"><p>A cytosine deaminase strips an amino group (−NH₂) from cytosine, making
+      uracil. Uracil pairs like thymine, so when the cell next copies or repairs that strand it writes
+      <b>T</b> where <b>C</b> was. The Cas9 is catalytically dead — it only holds the editor in place
+      while the guide RNA finds the matching DNA — so no double-strand break occurs and the cell's
+      break-repair machinery is never invoked. That is why base editing is cleaner than cutting.</p>
+      <p>The deaminase acts on a <b>window</b>, not a point. Every C inside it is a candidate, which is
+      where bystanders come from, and why a measured effect may belong to the neighbour.</p></div>
+    </details>
+    <div class="foot"><p class="src"><b>Source:</b> private/lfc_by_guide.csv (per-guide edits) ·
+      public.py menu documentation · DECISIONS.md</p></div>
+  </section>
 
-<section id="agents">
-  <h2><span class="n">06</span>What 32 agents actually did with 60 credits</h2>
-  <p class="lede">The organizers ran 32 overnight agent runs on this sandbox — five model families, two
-  harness variants, two effort levels. Every request has exactly three fields: gene, position, and the
-  amino acid to change it to. 1,208 experiments were bought in total.</p>
-  <div class="grid">
-    <div class="card"><h3>Runs that bought something</h3><div class="big">27 <span style="font-size:.5em;color:var(--dim)">of 32</span></div>
-      <p>5 bought nothing at all — a safety filter stopped them. An empty run is a stopped run, not a
-      frugal agent.</p></div>
-    <div class="card"><h3>Repeat purchases</h3><div class="big">0%</div>
-      <p>Not one agent ever re-bought a variant it already had. Budget was never wasted on duplication.</p></div>
-    <div class="card"><h3>Stop-gain probes</h3><div class="big">0 – 50%</div>
-      <p>The real strategy difference. A stop codon early in a protein asks "does truncating this kill
-      at all" — pure calibration. DeepSeek used none; GLM-5.3 used half.</p></div>
-    <div class="card"><h3>Reached the full budget</h3><div class="big">12 / 13</div>
-      <p><code>no_web</code> runs that spent all 60 credits.<div class="bar"><i style="width:92%"></i></div></p></div>
-    <div class="card"><h3>…versus with web access</h3><div class="big">3 / 14</div>
-      <p><code>web</code> runs still buying at credit 60. Most collapsed early — at 6, 8, 9, 10, 11, 15
-      purchases.<div class="bar"><i style="width:21%;background:var(--bad)"></i></div></p></div>
-  </div>
-  <div class="flag"><b>The sharpest result in the set, and we did not go looking for it.</b> Giving an
-  agent web access made it far more likely to stop early. 12 of 13 <code>no_web</code> runs spent the
-  whole budget; only 3 of 14 <code>web</code> runs did. Why is not yet established — this is an
-  observation about run completion, not about answer quality.</div>
-  <div class="flag bad"><b>No score is shown anywhere on this page for those runs.</b> The organizers'
-  bundle contains no scores — their README places them in the team's Google Doc. So this section shows
-  <b>where the budget went, never how well it was spent.</b></div>
-  <details>
-    <summary>Reading the search pattern: what a stop-gain probe is really asking<span class="tag">strategy</span></summary>
-    <div class="body"><p>A stop codon (<code>alt_aa = *</code>) truncates the protein from that residue onward. Placed early, it is close to a knockout; placed late, it removes only a tail. So a spread of stop-gains along a protein is a <b>calibration experiment</b>: it asks whether losing this protein kills the cell at all, and where along the chain it stops mattering. Only then does a missense result have a scale to be read against.</p><p>That is why the stop-gain fraction, ranging from 0% to 50% across runs, is the clearest strategic signal available in this data. An agent spending nothing on truncations is predicting missense effects with no idea of the protein's dynamic range.</p><p><b>What we cannot say.</b> Nothing here ranks answer quality — the bundle contains no scores. And the web-versus-no_web completion gap is an observation about runs stopping, not about reasoning: the cause could be the model, the harness, tool errors, or a safety filter, and the data in hand cannot separate those.</p></div>
-  </details>
-  <p class="src"><b>Source:</b> "BroadBox overnight runs - FunctionalFollowsForm", 32 folders, one
-  <code>experiments.jsonl</code> each · harness/overnight_inventory.py ·
-  harness/figure_search_tree_animation.py</p>
-</section>
+  <!-- 05 -->
+  <section class="panel" data-k="5">
+    <div class="khead"><span class="kn">05 — THE MENU</span></div>
+    <h2>17 experiments, 60 credits, priced by what you should ask first</h2>
+    <div class="fig">
+      <svg viewBox="0 0 900 300" width="900">
+        <g transform="translate(20,10)">
+          <text x="0" y="0" class="lbl">credits</text>
+          <g>
+            <rect x="52" y="8" width="60" height="26" rx="5" fill="#1d3a2c" stroke="#2f6f4f"/>
+            <text x="82" y="26" text-anchor="middle" class="mono" fill="#5fd39a" font-size="13">1</text>
+            <text x="126" y="26" class="lbl2" font-size="13">be_screen · be_screen:&lt;CELL LINE&gt; · base_rate · silent_control · mechanism_prior</text>
+            <text x="126" y="43" class="lbl">calibration and the raw value — ask what a number MEANS before you have one</text>
+          </g>
+          <g transform="translate(0,58)">
+            <rect x="52" y="8" width="60" height="26" rx="5" fill="#223a4d" stroke="#3b6fb6"/>
+            <text x="82" y="26" text-anchor="middle" class="mono" fill="#63b3ff" font-size="13">2</text>
+            <text x="126" y="26" class="lbl2" font-size="13">be_guide · be_editor · assay:abundance</text>
+            <text x="126" y="43" class="lbl">which bystander rides along · a true replicate · is the protein still there?</text>
+          </g>
+          <g transform="translate(0,116)">
+            <rect x="52" y="8" width="60" height="26" rx="5" fill="#3a3220" stroke="#8a6f2f"/>
+            <text x="82" y="26" text-anchor="middle" class="mono" fill="#ffc46b" font-size="13">3–4</text>
+            <text x="126" y="26" class="lbl2" font-size="13">assay:activity · assay:binding:BARD1</text>
+            <text x="126" y="43" class="lbl">does it still work? does it still hold its partner?</text>
+          </g>
+          <g transform="translate(0,174)">
+            <rect x="52" y="8" width="60" height="26" rx="5" fill="#3d2230" stroke="#8a3f60"/>
+            <text x="82" y="26" text-anchor="middle" class="mono" fill="#ff8fc0" font-size="13">5</text>
+            <text x="126" y="26" class="lbl2" font-size="13">dms_region:{abundance, activity, binding}</text>
+            <text x="126" y="43" class="lbl">a whole region at once, by deep mutational scanning</text>
+          </g>
+          <g transform="translate(0,232)">
+            <rect x="0" y="0" width="860" height="46" rx="8" fill="#11161f" stroke="#232c3b"/>
+            <text x="18" y="28" class="lbl">The trap: 60 credits buys 60 cheap screens, which feels productive and leaves you 60 numbers you cannot calibrate.</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <details><summary>Why abundance must be bought before binding</summary>
+      <div class="body"><p>The expensive purchases are ordered by <b>logical dependence</b>, not by cost.
+      A binding assay run on a protein that is no longer present measures nothing — so paying 4 credits
+      for binding before paying 2 for abundance is wasted money whatever it returns. Abundance first,
+      then activity, then binding: each one only becomes interpretable once the previous answer is in.</p></div>
+    </details>
+    <div class="foot"><p class="src"><b>Source:</b> public.py <code>PRICES</code>, 17 entries read
+      programmatically · sandbox.json <code>budget: 60</code></p></div>
+  </section>
 
-<section id="scientist">
-  <h2><span class="n">07</span>Our AI scientist — what we built, and what it measured</h2>
-  <p class="lede">We built a set of skills that score a substitution from first principles — backbone
-  geometry, side-chain environment, evolutionary conservation and coupling, and a physics verdict — and
-  a harness that scores each one on a held-out validation box built from different proteins.</p>
-  <table>
-    <tr><th>What we tried</th><th>What it measured</th></tr>
-    <tr><td>physics_verdict, our best skill, on 2,885 changes</td>
-        <td class="c">Spearman <b>+0.076</b> [+0.044, +0.110]</td></tr>
-    <tr><td>Removing every bystander edit (is it an artifact?)</td>
-        <td class="c">+0.584 → +0.581 · survives</td></tr>
-    <tr><td>Off-the-shelf VEP PolyPhen, same labels</td>
-        <td class="c"><b>+0.141</b> — better than ours</td></tr>
-    <tr><td>Ensembling two signals</td><td class="c">+0.007 · no gain</td></tr>
-    <tr><td>Per-gene skill selection</td><td class="c">−0.0955 · worse</td></tr>
-    <tr><td>Fixing the weaker signal's definition</td><td class="c">no change</td></tr>
-  </table>
-  <div class="flag bad"><b>There is no breakthrough to report, and saying otherwise would be the one
-  thing this project refuses to do.</b> Our best skill is weakly real and a free public tool beats it.
-  Three separate routes to improvement were tried and each was measured at roughly zero. And on this
-  box's own metric, with 30 scored changes, chance itself spans ±0.38 — so every number in the table
-  above sits inside the noise band of the task it was built for.</div>
-  <p class="lede" style="margin-top:22px">What we do have is the harder and more durable result: a
-  careful account of <b>why this task resists being solved</b> — the 8.6% silent-guide floor, the 37.3%
-  of guides carrying bystanders, the 64.8% fatal-replication rate, and the fact that at two edits the
-  silent and missense fatal rates are indistinguishable (11.7% versus 11.8%). Those numbers tell you
-  what any method is fighting, and they do not depend on our skills being good.</p>
-  <details>
-    <summary>Why three plausible improvements each measured zero<span class="tag">result</span></summary>
-    <div class="body"><p><b>Ensembling (+0.007).</b> Averaging two signals helps when their errors are independent. These two are both computed from the same structure and the same alignment, so they fail on the same residues and averaging buys almost nothing.</p><p><b>Per-gene selection (−0.0955).</b> Picking the best skill per protein looks like free performance. It is overfitting: with a few dozen changes per protein, the 'best' skill is usually the luckiest one, and the choice does not transfer.</p><p><b>Redefining the weaker signal (no change).</b> The definition was not what limited it.</p><p><b>The honest conclusion.</b> On this box's own metric, with 30 scored changes, chance spans ±0.38. Every number we have sits inside that band. The useful output of this project is therefore not a better predictor — it is a measured account of what defeats one, and a sandbox whose leaks, floors and sample sizes are written down instead of discovered later by whoever trusts the score.</p></div>
-  </details>
-  <p class="src"><b>Source:</b> DECISIONS.md D-065 – D-100 (append-only record) ·
-  harness/score_skills_on_val.py · harness/score_vep_oracle.py · harness/power_test_skills.py ·
-  harness/task_baselines.py</p>
-</section>
+  <!-- 06 -->
+  <section class="panel" data-k="6">
+    <div class="khead"><span class="kn">06 — THE THREE TASKS</span></div>
+    <h2>And what counts as chance on each</h2>
+    <div class="fig">
+      <svg viewBox="0 0 900 300" width="900">
+        <g transform="translate(20,10)">
+          <rect x="0" y="0" width="276" height="150" rx="10" fill="#11161f" stroke="#232c3b"/>
+          <text x="20" y="30" class="lbl2" fill="#63b3ff">TASK 1 · labels</text>
+          <text x="20" y="54" class="lbl">tolerated, fatal, or undetermined?</text>
+          <text x="20" y="84" class="mono" fill="#8c9aab">mean missense MCC</text>
+          <text x="20" y="116" class="v" style="font-size:26px" fill="#e9eff6">0.000</text>
+          <text x="20" y="138" class="lbl">chance · 95% span −0.389 … +0.380</text>
 
-<section id="prior">
-  <h2><span class="n">08</span>Can a plain language model already rank variants?</h2>
-  <p class="lede">Largely yes — and the best published measurement of this also tests, and mostly rules
-  out, the obvious objection that the models are just remembering their training data.</p>
-  <div class="grid">
-    <div class="card"><h3>The benchmark</h3><p><b>PG-LLM</b> — 276 protein-variant ranking tasks. The
-      model is given <b>only</b> the wild-type sequence and a description of the assay: no tools, no
-      multiple-sequence alignments, no structures.</p></div>
-    <div class="card"><h3>Best plain LLMs</h3><div class="big">ρ 0.406</div>
-      <p>Claude Opus 5 (Max). GPT 5.6 Sol (Max) at ρ&nbsp;=&nbsp;0.402.</p></div>
-    <div class="card"><h3>Against specialists</h3><p>Opus 5 beats <b>49 of 95</b> published protein
-      predictors, including <b>41 of 46</b> sequence-only methods, and approaches ESM2-650M
-      (ρ&nbsp;=&nbsp;0.411) — but stays below the leader VenusREM at ρ&nbsp;=&nbsp;0.523.</p></div>
-    <div class="card"><h3>Test-time compute</h3><p>Ranking improves with more thinking across GPT,
-      Claude and Gemini — but the gains <b>taper before closing the gap</b> to specialist predictors.</p></div>
-  </div>
-  <div class="flag"><b>On the memorisation question, the paper is the opposite of hand-waving.</b> The
-  authors built a temporally held-out set of 59 assays from 19 studies <b>whose scores first became
-  public after January 2026</b>, and report the same performance and the same compute-scaling trend on
-  it. That is evidence <i>against</i> the idea that this is mostly contamination — which is worth
-  stating plainly, because it is the reading our own setup would otherwise invite.</div>
-  <div class="flag bad"><b>Where contamination is real is right here, in our box.</b> Our held-out
-  answers <i>are</i> public and retrievable in 0.32 seconds (section 1). So the honest position is the
-  reverse of the usual one: the published benchmark controlled for leakage and still saw the signal,
-  while <b>our</b> <code>web</code> variant does not control for it at all. That is precisely why the
-  <code>no_web</code> variant is the only one whose task 1 and task 2 scores mean anything.</div>
-  <details>
-    <summary>What this does and does not license us to conclude<span class="tag">caution</span></summary>
-    <div class="body"><p>PG-LLM measures variant ranking on protein assays with a Spearman correlation. Our task 2 also uses a correlation on variant effects, which makes the numbers <i>look</i> comparable. They are not: different proteins, different assays, different held-out sets. ρ&nbsp;=&nbsp;0.406 there and +0.076 here cannot be placed on one axis.</p><p>What transfers is the shape of the finding. A plain language model, with no tools and no alignment, already carries real variant-effect signal — enough to beat most sequence-only predictors. So a sandbox that rewards variant ranking is partly measuring what the model arrived with, and a fair evaluation has to say which part it is testing.</p><p>That is the argument for the mechanism stage. Assembling a causal chain from one amino-acid change to a dead cell requires joining evidence that no single source holds, which is a capability that cannot be retrieved or recalled — whatever is in the pretraining data.</p></div>
-  </details>
-  <p class="src"><b>Source:</b> Arora RK, Chen LT, Du M, Marks D, Church G. “PG-LLM: Benchmarking
-  General-Purpose Language Models for Protein Variant Ranking.” bioRxiv, 28 July 2026, v1, CC BY.
-  doi:10.64898/2026.07.27.741045 — <b>read method: ABSTRACT</b>, retrieved through the bioRxiv API; the
-  full text was not opened, so every figure here is one the abstract states. <b>This is a preprint and
-  has not been peer-reviewed.</b></p>
-</section>
+          <rect x="292" y="0" width="276" height="150" rx="10" fill="#11161f" stroke="#232c3b"/>
+          <text x="312" y="30" class="lbl2" fill="#63b3ff">TASK 2 · values</text>
+          <text x="312" y="54" class="lbl">predict the log fold change</text>
+          <text x="312" y="84" class="mono" fill="#8c9aab">correlation, per protein</text>
+          <text x="312" y="116" class="v" style="font-size:26px" fill="#e9eff6">0.000</text>
+          <text x="312" y="138" class="lbl">chance · 95% span −0.169 … +0.180</text>
 
-<footer>
-  <p>Every figure on this page traces to a file in the repository, named beneath it. Where a number could
-  not be sourced, it is absent rather than estimated.</p>
-  <p>Generated 2 December 2026 · FunctionFollowsForm, BroadBox Science Hackathon.</p>
-</footer>
+          <rect x="584" y="0" width="276" height="150" rx="10" fill="#11161f" stroke="#232c3b"/>
+          <text x="604" y="30" class="lbl2" fill="#63b3ff">TASK 3 · mechanism</text>
+          <text x="604" y="54" class="lbl">by what molecular route?</text>
+          <text x="604" y="84" class="mono" fill="#8c9aab">consistency + judged 0–8 rubric</text>
+          <text x="604" y="116" class="v" style="font-size:26px" fill="#ffc46b">no truth</text>
+          <text x="604" y="138" class="lbl">0 ground-truth examples exist</text>
+        </g>
+        <g transform="translate(20,180)">
+          <rect x="0" y="0" width="860" height="104" rx="10" fill="#2a2416" stroke="#5a4a2b"/>
+          <text x="20" y="28" class="lbl2" fill="#ffc46b">Two things people get wrong here</text>
+          <text x="20" y="54" class="lbl">Guessing the mean log fold change scores <tspan font-weight="700" fill="#e9eff6">exactly 0.0000</tspan> on task 2. Regression to the mean is optimal</text>
+          <text x="20" y="73" class="lbl">under squared error and worthless under correlation — which is what is scored.</text>
+          <text x="20" y="94" class="lbl">And task 3 grades whether a claim is supported by the evidence cited, never whether the mechanism is true.</text>
+        </g>
+      </svg>
+    </div>
+    <details><summary>The degenerate strategies the metrics block</summary>
+      <div class="body"><p>About 12% of changes are fatal, so answering "tolerated" to everything is
+      ~88% accurate and worth nothing. MCC returns <b>undefined</b> for a single-label answer — there is
+      no denominator — so the box withholds the score rather than printing a flattering number.</p>
+      <p>Abstention is allowed but cannot be a strategy: "undetermined" is never counted wrong, and how
+      often it was used is reported separately — but abstain too often and the coefficient is withheld
+      entirely.</p></div>
+    </details>
+    <div class="foot"><p class="src"><b>Source:</b> harness/task_baselines.py · sandbox.py
+      <code>evaluate()</code> · private/mechanism_vocabulary.json — verified: <b>none</b> of the 122
+      held-out ids appears in it, so it is a vocabulary, not an answer key</p></div>
+  </section>
 
+  <!-- 07 -->
+  <section class="panel" data-k="7">
+    <div class="khead"><span class="kn">07 — 32 AGENTS, 60 CREDITS EACH</span></div>
+    <h2>Where the budget actually went</h2>
+    <div class="fig">
+      <img src="/figures/search_tree_budget.gif" alt="Animated: 27 agent runs filling the search space
+        across MED12, HNRNPU and NFE2L2, with a survival curve showing web runs collapsing early">
+    </div>
+    <div class="foot">
+      <div class="stat" style="justify-content:flex-start">
+        <div><div class="v acc">1,208</div><div class="l">experiments bought</div></div>
+        <div><div class="v good">0%</div><div class="l">were repeat purchases</div></div>
+        <div><div class="v good">12/13</div><div class="l">no_web runs spent the full budget</div></div>
+        <div><div class="v bad">3/14</div><div class="l">web runs did</div></div>
+      </div>
+      <p class="src"><b>Source:</b> "BroadBox overnight runs − FunctionalFollowsForm", 32 folders,
+        one experiments.jsonl each · harness/overnight_inventory.py ·
+        harness/figure_search_tree_animation.py. <b>No score is shown:</b> the bundle contains none —
+        its README places them in the team's Google Doc. This is where budget went, not how well it
+        was spent.</p>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="panel" data-k="8">
+    <div class="khead"><span class="kn">08 — WHERE WE ACTUALLY STAND</span></div>
+    <h2>A plain language model already carries real signal. Ours does not beat it.</h2>
+    <div class="fig">
+      <svg viewBox="0 0 900 290" width="900">
+        <g transform="translate(30,16)">
+          <text x="0" y="0" class="lbl">Spearman correlation — NOTE: different datasets, not one axis</text>
+          <g transform="translate(0,18)">
+            <text x="0" y="16" class="lbl2" font-size="13">VenusREM (best specialist)</text>
+            <rect x="220" y="2" width="330" height="18" rx="4" fill="#2f6f4f"/>
+            <text x="560" y="16" class="mono" fill="#5fd39a">0.523</text>
+            <text x="620" y="16" class="mono" fill="#8c9aab">PG-LLM benchmark</text>
+          </g>
+          <g transform="translate(0,48)">
+            <text x="0" y="16" class="lbl2" font-size="13">ESM2-650M</text>
+            <rect x="220" y="2" width="259" height="18" rx="4" fill="#3b6fb6"/>
+            <text x="489" y="16" class="mono" fill="#63b3ff">0.411</text>
+          </g>
+          <g transform="translate(0,78)">
+            <text x="0" y="16" class="lbl2" font-size="13">Claude Opus 5 — no tools at all</text>
+            <rect x="220" y="2" width="256" height="18" rx="4" fill="#63b3ff"/>
+            <text x="486" y="16" class="mono" fill="#63b3ff">0.406</text>
+          </g>
+          <g transform="translate(0,108)">
+            <text x="0" y="16" class="lbl2" font-size="13">GPT 5.6 Sol — no tools at all</text>
+            <rect x="220" y="2" width="253" height="18" rx="4" fill="#63b3ff"/>
+            <text x="483" y="16" class="mono" fill="#63b3ff">0.402</text>
+          </g>
+          <line x1="215" y1="140" x2="860" y2="140" stroke="#232c3b"/>
+          <g transform="translate(0,150)">
+            <text x="0" y="16" class="lbl2" font-size="13">VEP PolyPhen (free, public)</text>
+            <rect x="220" y="2" width="89" height="18" rx="4" fill="#8a6f2f"/>
+            <text x="319" y="16" class="mono" fill="#ffc46b">0.141</text>
+            <text x="620" y="16" class="mono" fill="#8c9aab">our validation box</text>
+          </g>
+          <g transform="translate(0,180)">
+            <text x="0" y="16" class="lbl2" font-size="13">physics_verdict — our best skill</text>
+            <rect x="220" y="2" width="48" height="18" rx="4" fill="#8a3f3f"/>
+            <text x="278" y="16" class="mono" fill="#ff7b6b">0.076</text>
+          </g>
+        </g>
+        <g transform="translate(30,246)">
+          <text x="0" y="0" class="lbl">Ensembling +0.007 · per-gene selection −0.0955 · redefining the weaker signal, no change.</text>
+          <text x="0" y="20" class="lbl2" fill="#ff7b6b">There is no breakthrough to report, and saying otherwise is the one thing this project refuses to do.</text>
+        </g>
+      </svg>
+    </div>
+    <details><summary>What we do have, and why it is worth more than a leaderboard place</summary>
+      <div class="body"><p>A measured account of <b>why this task resists being solved</b>: the 8.6%
+      silent-guide floor, 37.3% of guides carrying bystanders, 64.8% fatal replication, and the
+      convergence of silent and missense fatal rates at two edits. Those numbers say what any method is
+      fighting, and they do not depend on our skills being good.</p>
+      <p><b>On pretraining contamination:</b> PG-LLM tested it directly, with 59 assays whose scores
+      became public only after January 2026, and found the same performance and compute-scaling. That is
+      evidence <i>against</i> contamination explaining the result. Where contamination is real is here —
+      our answers <i>are</i> public, which is exactly why <code>no_web</code> is the only honest variant.</p></div>
+    </details>
+    <div class="foot"><p class="src"><b>Source:</b> Arora RK, Chen LT, Du M, Marks D, Church G,
+      "PG-LLM: Benchmarking General-Purpose Language Models for Protein Variant Ranking", bioRxiv,
+      28 Jul 2026, doi 10.64898/2026.07.27.741045 — <b>read method: ABSTRACT</b> via the bioRxiv API,
+      full text not opened, <b>preprint, not peer-reviewed</b> · our figures: DECISIONS.md D-065–D-103,
+      harness/score_vep_oracle.py, harness/score_skills_on_val.py</p></div>
+  </section>
+</div>
+
+<div class="deck" id="deck"></div>
+
+<script>
+(function(){
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var deck = document.getElementById('deck');
+  var dots = document.getElementById('dots');
+  var where = document.getElementById('where');
+  var rail = document.getElementById('rail');
+
+  // one scroll-step per panel: the stage stays put, the steps scroll past it
+  panels.forEach(function(p,i){
+    var s = document.createElement('section');
+    s.className = 'step'; s.dataset.k = String(i+1);
+    deck.appendChild(s);
+    var b = document.createElement('button');
+    b.setAttribute('aria-label','Go to panel '+(i+1));
+    if(i===0) b.className='on';
+    b.onclick = function(){ s.scrollIntoView({behavior:'smooth'}); };
+    dots.appendChild(b);
+  });
+  var steps = Array.prototype.slice.call(deck.children);
+  var bullets = Array.prototype.slice.call(dots.children);
+
+  function show(i){
+    panels.forEach(function(p,j){ p.classList.toggle('on', j===i); });
+    bullets.forEach(function(b,j){ b.classList.toggle('on', j===i); });
+    where.textContent = String(i+1).padStart(2,'0') + ' / ' + String(panels.length).padStart(2,'0');
+  }
+  show(0);
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting) show(steps.indexOf(e.target));
+      });
+    }, {threshold:0.55});
+    steps.forEach(function(s){ io.observe(s); });
+  } else {
+    panels.forEach(function(p){ p.classList.add('on'); p.style.position='relative'; p.style.inset='auto'; });
+    document.querySelector('.sticky').style.cssText='position:static;height:auto';
+  }
+
+  addEventListener('scroll', function(){
+    var h = document.body.scrollHeight - innerHeight;
+    rail.style.width = (h>0 ? (scrollY/h*100) : 0) + '%';
+  }, {passive:true});
+
+  addEventListener('keydown', function(e){
+    var cur = bullets.findIndex(function(b){ return b.classList.contains('on'); });
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ if(steps[cur+1]) steps[cur+1].scrollIntoView({behavior:'smooth'}); }
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){ if(steps[cur-1]) steps[cur-1].scrollIntoView({behavior:'smooth'}); }
+  });
+})();
+</script>
 </body>
 </html>
