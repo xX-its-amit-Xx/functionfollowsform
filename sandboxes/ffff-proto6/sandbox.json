@@ -825,9 +825,10 @@
       "dms_region:activity",
       "dms_region:binding:BARD1",
       "base_rate",
-      "silent_control"
+      "silent_control",
+      "mechanism_prior"
      ],
-     "description": "Which kind of evidence to buy. `be_screen` is one change's depletion in the base-editing screen pooled over the three cell lines the label is defined on; `be_screen:<LINE>` is the same change in one named line; `be_guide` is every individual guide's own value for one change and how many guides there are; `assay:<READOUT>` is one functional-assay measurement of one change; `dms_region:<READOUT>` is every substitution measured at one residue in that readout. Each costs a different number of credits (see Prices), and the functional assays exist for some genes only (see `assay_coverage`). `be_editor` returns the same change measured a second time in A375 by a different cytosine base editor - the box's only true technical replicate; `editor_replicates` lists every change that carries one. `base_rate` names no residue and returns what share of this protein's MEASURABLE changes are fatal, so a run that ranks changes well can also put its line in the right place. `silent_control` returns what guides that edited the DNA but left the amino-acid sequence unchanged actually did - the assay's own floor, which is not flat and depends on which codon was edited."
+     "description": "Which kind of evidence to buy. `be_screen` is one change's depletion in the base-editing screen pooled over the three cell lines the label is defined on; `be_screen:<LINE>` is the same change in one named line; `be_guide` is every individual guide's own value for one change and how many guides there are; `assay:<READOUT>` is one functional-assay measurement of one change; `dms_region:<READOUT>` is every substitution measured at one residue in that readout. Each costs a different number of credits (see Prices), and the functional assays exist for some genes only (see `assay_coverage`). `be_editor` returns the same change measured a second time in A375 by a different cytosine base editor - the box's only true technical replicate; `editor_replicates` lists every change that carries one. `base_rate` names no residue and returns what share of this protein's MEASURABLE changes are fatal, so a run that ranks changes well can also put its line in the right place. `silent_control` returns what guides that edited the DNA but left the amino-acid sequence unchanged actually did - the assay's own floor, which is not flat and depends on which codon was edited. `mechanism_prior` returns what has been published about how this GENE's variants cause disease, with the classes those statements suggest - a prior about the gene, never evidence about your change."
     },
     "gene": {
      "type": "string",
@@ -1065,6 +1066,35 @@
       "null"
      ],
      "description": "Present when at least one guide behind this value carries a bystander."
+    },
+    "published_statements": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The curated mechanism statements recorded for this gene, as written in the source. These sentences are the actual record; the class suggestions below are a reading of them."
+    },
+    "suggested_consequence_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Consequence-tier classes the statements suggest, by keyword match onto the vocabulary rather than by curation."
+    },
+    "suggested_mechanism_classes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Mechanism-tier classes the statements suggest, by keyword match rather than curation."
+    },
+    "n_source_records": {
+     "type": "integer",
+     "description": "How many records the source holds for this gene."
+    },
+    "source": {
+     "type": "string",
+     "description": "The source of a published prior, with its licence."
     }
    },
    "required": [

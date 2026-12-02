@@ -1,0 +1,60 @@
+{
+ "CUL3": {
+  "n_dismech_rows": 7,
+  "statements": [
+   "CUL3 Exon 9 Skipping",
+   "Cullin-3 Haploinsufficiency and Reduced CRL3 Ligase Capacity",
+   "Heterozygous CUL3 Loss-of-Function Variant"
+  ],
+  "consequence_classes": [
+   "haploinsufficiency",
+   "loss_of_function"
+  ],
+  "mechanism_classes": [
+   "lost_interface",
+   "splicing_or_rna_level"
+  ]
+ },
+ "MED12": {
+  "n_dismech_rows": 3,
+  "statements": [
+   "Extremely Skewed X-Chromosome Inactivation",
+   "MED12 Truncating Loss of Function",
+   "Reduced MED12 Dosage in the Mediator Kinase Module",
+   "MED12 p.Arg961Trp Alters CDK8 Kinase Module Function"
+  ],
+  "consequence_classes": [
+   "haploinsufficiency",
+   "loss_of_function"
+  ],
+  "mechanism_classes": [
+   "lost_interface"
+  ]
+ },
+ "TFRC": {
+  "n_dismech_rows": 2,
+  "statements": [
+   "TFRC Internalization Motif Variant"
+  ],
+  "consequence_classes": [],
+  "mechanism_classes": [
+   "mislocalisation"
+  ]
+ },
+ "YAP1": {
+  "n_dismech_rows": 1,
+  "statements": [
+   "Alternative Transcription Start Site Modulation of Phenotype Severity",
+   "Pleiotropic YAP1 Requirement Across Eye, Ear, Palate, and Kidney Primordia",
+   "Reduced YAP-TEAD Transcriptional Output in the Hippo Pathway",
+   "YAP1 Haploinsufficiency"
+  ],
+  "consequence_classes": [
+   "haploinsufficiency",
+   "loss_of_function"
+  ],
+  "mechanism_classes": [
+   "splicing_or_rna_level"
+  ]
+ }
+}

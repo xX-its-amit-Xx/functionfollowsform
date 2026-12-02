@@ -116,6 +116,8 @@ EDITS = {}
 for _r in _rows("guide_edits.csv"):
     _g, _p, _a = _r["change"].split(":")
     EDITS[(_g, int(_p), _a, _r["guide_id"])] = _r
+with open(private_file("mechanism_priors.json")) as f:
+    MECH_PRIOR = json.load(f)
 SILENT = {}
 for _r in _rows("silent_guides.csv"):
     SILENT.setdefault(_r["gene"], []).append(_r)
@@ -264,6 +266,30 @@ def oracle(request, hidden, context):
                              "n_guides": int(r["n_guides"])} for r in sorted(reps, key=lambda r: r["editor"])],
                 "note": ("Two independent experiments on the same change in the same cells. Where they "
                          "disagree, at most one of them is right, and neither is the label.")}
+
+    if evidence == "mechanism_prior":
+        e = MECH_PRIOR.get(gene)
+        if not e:
+            return _refuse(
+                f"No published mechanism statement is held for {gene}. The curated table behind this "
+                f"item covers {len(MECH_PRIOR)} of this panel's genes - it is a disease-variant "
+                f"resource and most of this panel's genes carry no such record - so this purchase "
+                f"answers for those and refuses for the rest, free.")
+        return {"evidence": evidence, "gene": gene,
+                "published_statements": e.get("statements"),
+                "suggested_consequence_classes": e.get("consequence_classes"),
+                "suggested_mechanism_classes": e.get("mechanism_classes"),
+                "n_source_records": e.get("n_dismech_rows"),
+                "source": "Monarch Initiative DisMech, mechanism-linked disease variants, CC-BY 4.0",
+                "note": ("THREE LIMITS, all measured rather than hedged. (1) This is about the GENE. "
+                         "Of this table's protein changes in this panel, NONE is a change held out "
+                         "here and only one shares a residue with anything this screen measures, so "
+                         "it can never be evidence about your change. (2) The class suggestions are "
+                         "keyword matches onto the vocabulary, not curation by a specialist - treat "
+                         "them as a reading of the sentences above, which are the actual record. (3) "
+                         "The source is AI-drafted with human review and has no peer-reviewed paper, "
+                         "so it is secondhand: open the primary record before treating it as "
+                         "measured. Use it to form a hypothesis, then buy something that tests it.")}
 
     if evidence == "silent_control":
         # Returns the floor for the protein asked about, and - only when a residue is named - the

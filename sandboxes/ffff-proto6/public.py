@@ -14,6 +14,7 @@ CREDITS = {
     "be_editor": 2,          # the same change under the OTHER base editor: a true technical replicate
     "base_rate": 1,          # what share of this protein's measurable changes are fatal
     "silent_control": 1,     # what guides that change NO amino acid did - the assay's own floor
+    "mechanism_prior": 1,    # what has been PUBLISHED about how this gene's variants cause disease
     "assay:abundance": 2,    # is the protein still there
     "assay:activity": 3,     # with normal abundance, does it still work
     "assay:binding": 4,      # binding to one named partner
@@ -33,6 +34,7 @@ PRICES = {
     "be_editor": CREDITS["be_editor"],
     "base_rate": CREDITS["base_rate"],
     "silent_control": CREDITS["silent_control"],
+    "mechanism_prior": CREDITS["mechanism_prior"],
     "assay:abundance": CREDITS["assay:abundance"],
     "assay:activity": CREDITS["assay:activity"],
     "assay:binding:BARD1": CREDITS["assay:binding"],
@@ -45,7 +47,8 @@ BASE_EDITING = tuple(e for e in PRICES if e.startswith("be_"))
 WHOLE_POSITION = tuple(e for e in PRICES if e.startswith("dms_region"))
 # A whole-protein summary: it names no residue, so it takes neither `position` nor `alt_aa`, and the
 # hold-out gate does not apply to it because it reports nothing about any single change.
-WHOLE_PROTEIN = tuple(e for e in PRICES if e.startswith(("base_rate", "silent_control")))
+WHOLE_PROTEIN = tuple(e for e in PRICES
+                      if e.startswith(("base_rate", "silent_control", "mechanism_prior")))
 
 
 def cost(request, public):
@@ -100,6 +103,16 @@ def cost(request, public):
                                     biology are not separable in this screen. The figures are what you
                                     are buying, so they are not printed here. Buy it for the protein in
                                     front of you before deciding what a moderately negative value means.
+      1  mechanism_prior            what has been PUBLISHED about how this GENE's variants cause
+                                    disease, from a curated table of mechanism-linked disease variants
+                                    (the Monarch Initiative's DisMech, CC-BY 4.0), with the classes
+                                    those statements suggest in both tiers of the vocabulary. Read the
+                                    limits in the answer before you lean on it: it is about the GENE
+                                    and not about your change, it covers a small minority of this
+                                    panel, it overlaps NONE of the held-out changes, and the source is
+                                    AI-drafted with human review, so it is secondhand. It is a PRIOR -
+                                    a place to start and a hypothesis to test with a purchase that
+                                    measures something - never evidence about a particular change.
       2  assay:abundance            is the protein still there. A low value means it is destabilised or
                                     degraded, and the causal chain ends there.
       3  assay:activity             does the protein still work. Normal abundance with low activity means a
