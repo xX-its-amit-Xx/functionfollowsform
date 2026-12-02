@@ -544,6 +544,64 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
       aiscientist/skills/evo_{conservation,coupling,substitution_prior,witness} ·
       alignments from Ensembl Compara, see aiscientist/track1-firstprinciples/Q2-fetch_compara.py</p></div>
   </section>
+
+  <!-- 10 -->
+  <section class="panel" data-k="10">
+    <div class="khead"><span class="kn">10 — WHAT WE ACTUALLY USED</span></div>
+    <h2>Every external resource this project leaned on, with the evidence</h2>
+    <div class="fig">
+      <svg viewBox="0 0 900 300" width="900">
+        <text x="30" y="18" class="lbl">Each row names where it is used in the repository, so the claim is checkable rather than decorative</text>
+        <g transform="translate(30,30)">
+          <g><rect x="0" y="0" width="420" height="24" rx="5" fill="#1b2433" stroke="#2c3a4e"/>
+             <text x="12" y="17" class="lbl2" font-size="12">Ensembl — Compara orthologues, REST, VEP</text>
+             <text x="436" y="17" class="mono" fill="#8c9aab">Q2-fetch_compara.py · score_vep_oracle.py</text></g>
+          <g transform="translate(0,30)"><rect x="0" y="0" width="420" height="24" rx="5" fill="#1b2433" stroke="#2c3a4e"/>
+             <text x="12" y="17" class="lbl2" font-size="12">figshare — the Hanna screen data (our oracle)</text>
+             <text x="436" y="17" class="mono" fill="#8c9aab">accession 19140497, CC BY 4.0</text></g>
+          <g transform="translate(0,60)"><rect x="0" y="0" width="420" height="24" rx="5" fill="#1b2433" stroke="#2c3a4e"/>
+             <text x="12" y="17" class="lbl2" font-size="12">Zenodo — the repackaged replay table</text>
+             <text x="436" y="17" class="mono" fill="#8c9aab">4_HannaClinVarGenes2021</text></g>
+          <g transform="translate(0,90)"><rect x="0" y="0" width="420" height="24" rx="5" fill="#1b2433" stroke="#2c3a4e"/>
+             <text x="12" y="17" class="lbl2" font-size="12">MaveDB — ERBB2 abundance, 9,457 changes</text>
+             <text x="436" y="17" class="mono" fill="#8c9aab">urn:mavedb:00001309-a-1</text></g>
+          <g transform="translate(0,120)"><rect x="0" y="0" width="420" height="24" rx="5" fill="#1b2433" stroke="#2c3a4e"/>
+             <text x="12" y="17" class="lbl2" font-size="12">UniProt — canonical sequences and isoforms</text>
+             <text x="436" y="17" class="mono" fill="#8c9aab">numbering offsets, research/</text></g>
+          <g transform="translate(0,150)"><rect x="0" y="0" width="420" height="24" rx="5" fill="#1b2433" stroke="#2c3a4e"/>
+             <text x="12" y="17" class="lbl2" font-size="12">PubMed and bioRxiv APIs — sourced facts</text>
+             <text x="436" y="17" class="mono" fill="#8c9aab">read method recorded per claim</text></g>
+          <g transform="translate(0,180)"><rect x="0" y="0" width="420" height="24" rx="5" fill="#223a4d" stroke="#3b6fb6"/>
+             <text x="12" y="17" class="lbl2" font-size="12">Claude Code — the sandbox and this analysis</text>
+             <text x="436" y="17" class="mono" fill="#63b3ff">93 of 116 commits</text></g>
+          <g transform="translate(0,210)"><rect x="0" y="0" width="420" height="24" rx="5" fill="#1b2433" stroke="#2c3a4e"/>
+             <text x="12" y="17" class="lbl2" font-size="12">Cloudflare Workers — this page</text>
+             <text x="436" y="17" class="mono" fill="#8c9aab">dashboard/wrangler.jsonc</text></g>
+        </g>
+        <g transform="translate(30,272)">
+          <rect x="0" y="0" width="840" height="24" rx="5" fill="#2a2416" stroke="#5a4a2b"/>
+          <text x="12" y="17" class="lbl" fill="#ffc46b">Sponsor names are deliberately absent: three organizer documents name none. See the note below.</text>
+        </g>
+      </svg>
+    </div>
+    <details><summary>Why no sponsor logos are on this slide yet</summary>
+      <div class="body"><p>We checked three documents published by the organizers — the hackathon page
+      at sandboxes.broadinstitute.org, the event flyer PDF, and the sponsorship one-pager PDF — and
+      <b>none of them names a single sponsor.</b> The one-pager is a solicitation, not an
+      acknowledgement: it offers Bronze at $2,000, Silver at $5,000 and Gold at $10,000, and welcomes
+      in-kind "model/API credits, GPU or cloud resources, developer tools".</p>
+      <p>One third-party listing (MassBio) did name sponsors, but it was read only as a search snippet
+      and the page now returns <b>404</b>, so it cannot be verified. Putting unverified names on a
+      sponsor acknowledgement slide is exactly the wrong place to guess, so the slot is held open until
+      the organizers' own acknowledgement list is in hand.</p>
+      <p><b>Devin</b> is listed nowhere above for the same reason: there is no Devin-authored commit,
+      branch or output in this repository. Every commit is from one of the four team members. If Devin
+      did work that lives elsewhere, it belongs here once someone can point at it.</p></div>
+    </details>
+    <div class="foot"><p class="src"><b>Source:</b> git log (116 commits, 4 authors) · the files named
+      in each row · sandboxes.broadinstitute.org/hackathon/ and its two PDFs, read 2 Dec 2026 ·
+      BroadBox preprint, arXiv 2608.30165</p></div>
+  </section>
 </div>
 
 <div class="deck" id="deck"></div>
