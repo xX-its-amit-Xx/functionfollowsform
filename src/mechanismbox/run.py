@@ -30,11 +30,13 @@ import shutil
 import statistics as st
 from pathlib import Path
 
+from mechanismbox.audit import flatlined, voi_trace
 from mechanismbox.dataset import Dataset, Pair, write_truth
 from mechanismbox.engine import Engine, EngineConfig, PublicView, default_config
-from mechanismbox.oracle import BUDGET, Oracle
+from mechanismbox.oracle import REPLICATE_PRICE, BUDGET, Oracle
 from mechanismbox.policies import POLICIES
 from mechanismbox.splits import Split, write_sealed_pairs
+from mechanismbox.submission import RunRecord, Submission, TerminalStatus, freeze
 
 CHECKPOINTS = (0, 2, 5, 10)
 ATTEMPT_CAP = 4 * BUDGET
@@ -58,28 +60,46 @@ def run_episode(
     seed: int,
     run_dir: Path,
     config: EngineConfig | None = None,
+    replicate_price: int = REPLICATE_PRICE,
 ) -> dict[str, object]:
     if policy_name not in POLICIES:
         raise ValueError(f"unknown policy {policy_name}; have {sorted(POLICIES)}")
     run_dir.mkdir(parents=True, exist_ok=True)
     view = build_view(dataset, split)
-    oracle = Oracle.for_split(dataset, split, run_dir)
+    oracle = Oracle.for_split(dataset, split, run_dir, replicate_price=replicate_price)
     engine = Engine(view, config if config is not None else default_config())
     policy = POLICIES[policy_name]()
     rng = random.Random(seed)
+    run_id = f"{policy_name}-s{seed}-split{split.seed}"
 
+    # Entry 1 before any data, then the zero-evidence submission, then the budget opens.
+    # The prior has to be frozen before the first reveal or the delta is not a delta.
+    oracle.open_notebook(
+        f"policy {policy_name}, seed {seed}, split {split.seed}: "
+        f"{len(split.anchor)} anchor pairs visible, {len(split.sealed)} sealed targets, "
+        f"budget {BUDGET}. Predictions below are formed from public evidence only."
+    )
     snapshots: dict[int, Path] = {}
     _snapshot(engine, split.sealed, run_dir, 0, snapshots)
+    prior = _submission(engine, split.sealed, run_id, "prior", 0)
+    freeze(prior, run_dir)
+    vectors: list[dict[str, float]] = [dict(prior.predictions)]
     purchases: list[dict[str, object]] = []
+    status = TerminalStatus.COMPLETED
+    detail = ""
 
     # A refusal costs no credit, so a policy that keeps asking for sealed or invalid
     # pairs would never reduce `remaining`. The cap bounds that rather than trusting
     # the policy, which starts to matter once `choose` is an LLM.
     for _ in range(ATTEMPT_CAP):
         if oracle.remaining <= 0:
+            status = TerminalStatus.BUDGET_EXHAUSTED
             break
         choice = policy.choose(view, engine, oracle.remaining, rng)
         if choice is None:
+            if oracle.spent == 0:
+                status = TerminalStatus.ABSTAINED
+                detail = "policy declined to spend any credit"
             break
         result = oracle.purchase(
             choice.pair, list(choice.hypothesis_ids), choice.rationale
@@ -102,9 +122,25 @@ def run_episode(
                 "gates": list(choice.gates),
             }
         )
-        if result.charge and oracle.spent in CHECKPOINTS:
-            _snapshot(engine, split.sealed, run_dir, oracle.spent, snapshots)
+        if result.charge:
+            vectors.append(_predict_vector(engine, split.sealed))
+            if oracle.spent in CHECKPOINTS:
+                _snapshot(engine, split.sealed, run_dir, oracle.spent, snapshots)
     oracle.finalize(f"{policy_name}: spent {oracle.spent} of {BUDGET} credits")
+
+    posterior = _submission(engine, split.sealed, run_id, "posterior", oracle.spent)
+    freeze(posterior, run_dir)
+    steps = voi_trace(vectors)
+    flat, flat_reason = flatlined(steps, window=min(5, max(1, len(steps))))
+    record = RunRecord(
+        run_id=run_id,
+        status=status,
+        credits_spent=oracle.spent,
+        budget=BUDGET,
+        prior_digest=prior.digest,
+        posterior_digest=posterior.digest,
+        detail=detail,
+    )
 
     for credits in CHECKPOINTS:
         if credits not in snapshots:  # a policy that spent less carries the last one forward
@@ -121,6 +157,12 @@ def run_episode(
         "split_seed": split.seed,
         "budget": BUDGET,
         "credits_spent": oracle.spent,
+        "run": record.to_dict(),
+        "value_of_information": {
+            "movement_per_credit": [round(s.movement, 8) for s in steps],
+            "flatlined": flat,
+            "reason": flat_reason,
+        },
         "pairs": {
             "anchor": len(split.anchor),
             "menu": len(split.query),
@@ -139,6 +181,32 @@ def run_episode(
     }
     (run_dir / "episode.json").write_text(json.dumps(episode, indent=2) + "\n", encoding="utf-8")
     return episode
+
+
+def _predict_vector(engine: Engine, sealed: tuple[Pair, ...]) -> dict[str, float]:
+    """The held-out probability vector, keyed for the submission and the VOI trace."""
+    return {
+        f"{variant_id}|{assay_id}": engine.judge(variant_id, assay_id).disruption_probability
+        for variant_id, assay_id in sorted(sealed)
+    }
+
+
+def _submission(
+    engine: Engine, sealed: tuple[Pair, ...], run_id: str, stage: str, spent: int
+) -> Submission:
+    """Build the frozen, hashed artifact the run is graded on.
+
+    Without this the trace records every action and none of the answers, which is how 13 of
+    15 runs in the audited archive became permanently unscoreable.
+    """
+    predictions = _predict_vector(engine, sealed)
+    return Submission.build(
+        run_id=run_id,
+        stage=stage,
+        predictions=predictions,
+        labels={k: (1 if v >= 0.5 else 0) for k, v in predictions.items()},
+        credits_spent=spent,
+    )
 
 
 def _median_support(engine: Engine, sealed: tuple[Pair, ...]) -> float:
