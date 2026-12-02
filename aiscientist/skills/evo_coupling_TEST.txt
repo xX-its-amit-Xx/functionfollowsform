@@ -1,0 +1,101 @@
+evo_coupling - the tests that were actually run, with their real output.
+Captured 2026-12-02 08:05:22 local on the shared Windows box, python 3.14.2, numpy 2.5.3.
+Resource guard at capture time:
+  WARN ram_free=25.3GB (20%) cpu=32% commit=88% c_free=24.8GB d_free=3.7GB claude_procs=57
+
+================================================================================
+$ python -P aiscientist/skills/evo_coupling.py --self-test
+================================================================================
+  ZZZNOTAGENE:10 -> verdict=gene_not_in_panel degree=None partners=0 null_p95=None
+  BAX:999999 -> verdict=position_not_measured_in_alignment degree=None partners=0 null_p95=None
+  BAX:1 -> verdict=below_depth_floor degree=None partners=0 null_p95=None
+  BAK1:24 -> verdict=coupling_above_null degree=0.05050505 partners=5 null_p95=0.20586674
+  BRCA2:2714 -> verdict=coupling_above_null degree=0.13987405 partners=5 null_p95=0.23922671
+SELF TEST PASS
+
+================================================================================
+$ python -P aiscientist/skills/adapters/evo_coupling_adapter.py --self-test
+================================================================================
+  ZZZNOTAGENE:5 -> gene_not_in_panel degree=None
+  BAX:1 -> below_depth_floor degree=None
+  BRCA2:2723 -> position_not_measured_in_alignment degree=None
+ADAPTER SELF TEST PASS
+
+================================================================================
+$ echo '{"gene":"BRCA2","position":2714,"alt_aa":"K"}' | python -P aiscientist/skills/adapters/evo_coupling_adapter.py
+(a position WITH a number - exit code and the first 60 lines of the JSON)
+================================================================================
+{
+ "skill": "evo_coupling",
+ "gene": "BRCA2",
+ "position": 2714,
+ "position_numbering": "screen canonical numbering, which for this gene equals the UniProt canonical numbering",
+ "coupling_degree": 0.13987405,
+ "coupling_degree_raw_partner_count": 422,
+ "top_partners": [
+  {
+   "partner_position": 3160,
+   "mi_apc_bits": 0.46664572,
+   "null_p95_bits": 0.23922671,
+   "survives_null": true
+  },
+  {
+   "partner_position": 2641,
+   "mi_apc_bits": 0.46392339,
+   "null_p95_bits": 0.20307848,
+   "survives_null": true
+  },
+  {
+   "partner_position": 3133,
+   "mi_apc_bits": 0.4445141,
+   "null_p95_bits": 0.16955426,
+   "survives_null": true
+  },
+  {
+   "partner_position": 2855,
+   "mi_apc_bits": 0.43902898,
+   "null_p95_bits": 0.16955426,
+   "survives_null": true
+  },
+  {
+   "partner_position": 2696,
+   "mi_apc_bits": 0.43071055,
+   "null_p95_bits": 0.24823864,
+   "survives_null": true
+  }
+ ],
+ "null_p95": 0.23922671,
+ "survives_null": true,
+ "cannot_separate": "CANNOT SEPARATE THREE CAUSES. A high corrected mutual information between two alignment columns has three possible causes and this number cannot tell them apart. (1) DIRECT: the two side chains interact - the clearest case is a salt bridge, where a negatively charged carboxylate and a positively charged ammonium or guanidinium group attract each other across a few angstroms and are worth a kilocalorie or two of folding stability, so a lineage that flips one charge must flip the other or lose the fold. This is the only cause anyone wants. (2) TRANSITIVE: both columns are coupled to some third column, so they move together while never touching - two clocks set from the same radio signal agree to the second and are connected to nothing but the transmitter. Mutual information with average product correction has no model of the other L-2 columns, so it cannot remove this at all, and NO permutation null can, because transitive dependence is a real dependence in the real alignment. Only a fitted direct-coupling model bounds it, and that arm DID NOT RUN here: 0 of 131 Pfam domain windows cleared its gates. So the transitive cause is UNBOUNDED in this number. (3) PHYLOGENETIC: both columns changed on the same branch of the species tree once, and every descendant of that branch carries both changes, so one historical accident reads as coupling. The published measurement of the correction applied here says it mostly removes column entropy, not phylogeny, and that entropy noise is about twice phylogenetic noise (Vorberg, Seemayer and Soding 2018, read FULL by Q4 and SECONDHAND by this skill). The within-clade permutation null bounds WITHIN-clade coupling only and leaves the tree's deep shape untouched; the tree-preserving generative null that would bound the rest was NOT run. Four partial bounds are not a decomposition, and the residual after all of them is a mixture.",
+ "verdict": "coupling_above_null",
+ "verdict_meanings": {
+  "coupling_above_null": "at least one partner clears every null that ran",
+  "no_coupling_evidence": "the position was scored and NO partner clears the nulls; this is the common case and it is a measurement, not a failure",
+  "below_depth_floor": "the alignment at this position is too shallow for the statistic to mean anything, so no number is returned - by construction",
+  "position_not_measured_in_alignment": "the position has no alignment column at all",
+  "gene_not_in_panel": "no alignment was built for this gene",
+  "table_missing": "the curated table is not on disk; nothing was defaulted"
+ },
+ "nulls_applied": "N1+N3",
+ "nulls_not_run": [
+  "N2, clade-balanced subsampling. Not run, and it would NOT have been a phylogenetic control if it had been: the primary record states the noise sources cannot be modified independently by subsampling (Vorberg et al. 2018, Introduction, read FULL by Q4).",
+  "N4, the tree-preserving generative null. NOT RUN. It is the only null that cleanly isolates what the species tree alone produces, so the phylogenetic cause is bounded here by N1's within-clade floor and nothing else.",
+  "Arm B, pseudolikelihood direct coupling analysis. NOT RUN, so the transitive cause is unbounded. 0 of 131 Pfam domain windows cleared all three gates; the binding gate was a median realised effective sequence count of 48.0 against a floor of 250."
+ ],
+ "headline_result": "SHIPPED NULL RESULT. Coupling degree - mutual information with average product correction over orthologue alignments, judged against a within-clade permutation null and an entropy-matched pair null - does not separate fatal from non-fatal positions above the bar fixed before the statistic was computed. primary gate (the specified effective-sequence-count floor): validation pooled AUROC 0.5128, missense MCC at equal budget -0.0508; sensitivity gate (at least 20 species in the column): validation pooled AUROC 0.4566, missense MCC at equal budget -0.0364. The pre-registered minimum detectable pooled AUROC on the clustered effective sample is 0.611; protein length ALONE, a score with no residue-level information in it at all, reaches 0.585; burial reaches 0.599. Compare the MCC against the physics baseline's +0.091 missense MCC and the +0.441 POOLED estimated label-noise ceiling, and against the +0.7578 ceiling later measured from a true replicate (D-057). THIS DESIGN COULD NOT HAVE DETECTED A POOLED AUROC BELOW 0.611, so a result in that range is an absence of power, not an absence of effect.",
+ "box": {
+  "tuned_on": "no sandbox. The statistic was built from alignments only; the only label-touching step is coupling_score.py. 'Validation' means the 44 panel genes that are not the test box's three target proteins; the validation box ffff-val does not exist yet (aiscientist/BACKLOG.md).",
+...
+
+================================================================================
+$ echo '{"gene":"KRAS","position":12}' | python -P aiscientist/skills/adapters/evo_coupling_adapter.py
+(a position BELOW the depth floor - the skill returns NO number, on purpose)
+================================================================================
+gene: "KRAS"
+position: 12
+verdict: "below_depth_floor"
+coupling_degree: null
+top_partners: []
+null_p95: null
+survives_null: false
+why_nothing: "This position does not clear the depth floor the specification names: Q2's `depth_ok`, a floor on the reweighted effective number of sequences in the column. Measured over the panel that floor retains 8,184 of 31,272 positions (26.2%) and leaves 37 of 47 genes with zero retained columns. So NOTHING is returned here, which is the skill's stated limit and not an error. A SECOND MEASURE EXISTS AND DISAGREES WITH THE FIRST: Q3 measured that this effective count correlates +0.8852 with an independent conservation statistic and only +0.1519 with protein length, so a floor on it deletes the most conserved proteins (KRAS, NRAS, SF3B1, RPS20, SNRPD1) from scoring, and recommends a floor of at least 20 species in the column instead. That second gate IS built, and this position IS in it. Its degree is deliberately not returned here, because the specification's floor is the effective-count one and 

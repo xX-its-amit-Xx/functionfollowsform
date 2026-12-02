@@ -1,0 +1,861 @@
+{
+ "_meta": {
+  "gate": "species",
+  "tag": "species.t0.8.R30.C16",
+  "generated": "2026-12-02",
+  "n_genes_with_a_coupling_table": 46,
+  "n_labelled_positions_intersecting": 2448,
+  "box_used_for_development": "NONE of the sandboxes. Development used the curated panel in features/residue_features.csv. The validation box ffff-val does not exist yet (aiscientist/BACKLOG.md), so 'validation' here means the 44 panel genes that are NOT the test box's three target proteins, and 'test' means those three. ffff-proto5/private/ was never read.",
+  "test_box_target_genes": [
+   "BRCA1",
+   "HNRNPU",
+   "MED12"
+  ],
+  "label": "fatal if any missense change at the position has lfc_mean below the 5th percentile of non-targeting control guides for the same editor and cell line; stop-gains excluded. Thresholds re-used from features/baseline.py control_thresholds(), not re-derived.",
+  "control_thresholds": {
+   "be3/A375": -0.88244,
+   "be3/HA1E": -0.63979,
+   "be3/HAP1": -0.8359,
+   "be3/MELJUSO": -0.83232,
+   "be3/OVCAR8": -0.89146,
+   "be4/A375": -0.93165
+  },
+  "pre_registered_bars": {
+   "min_detectable_pooled_auroc": 0.611,
+   "protein_length_pooled_auroc": 0.585,
+   "burial_pooled_auroc": 0.599,
+   "burial_within_gene_auroc": 0.568,
+   "physics_baseline_missense_mcc": 0.091,
+   "pooled_label_noise_ceiling_mcc": 0.441,
+   "replicate_measured_ceiling_mcc": 0.7578
+  },
+  "nulls_applied": "N1 (within-clade column permutation, estimated) + N3 (entropy-matched pair null, analytic). N2 and N4 NOT run.",
+  "pair_survival_fraction": {
+   "both_nulls_median_over_genes": 0.03968,
+   "n1_only_median_over_genes": 0.07009,
+   "n3_only_median_over_genes": 0.05019,
+   "nominal_rate_of_a_95th_percentile_null": 0.05,
+   "reading": "a 95th-percentile null passes 5% of pairs BY CONSTRUCTION when there is no signal. A survival fraction at or below 0.05 therefore means no measurable excess of coupled pairs over the matched null, which is a property of the statistic and the alignment depth, not of the label."
+  }
+ },
+ "degree_versus_protein_length": {
+  "spearman_degree_raw_vs_length": 0.615,
+  "spearman_degree_norm_vs_length": 0.0307,
+  "spearman_degree_norm_vs_column_entropy": -0.34,
+  "why": "every per-gene criterion this project built turned out to be downstream of protein length at rho +0.844 (D-038), and nine conclusions were retracted as selection or composition artefacts. If degree_norm still tracks length, the finding is a length finding."
+ },
+ "blocks": {
+  "validation_44_genes": {
+   "name": "validation (panel minus the test box's three target proteins)",
+   "n_positions": 2122,
+   "n_fatal": 404,
+   "n_genes": 42,
+   "fatal_rate": 0.1904,
+   "pooled_auroc": 0.4566,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3871,
+    0.525
+   ],
+   "bootstrap_replicates_used": 2000,
+   "within_gene_auroc_count_weighted": 0.4843,
+   "within_gene_n_genes_scored": 40,
+   "within_gene_genes_not_scorable_one_class": [
+    [
+     "CD81",
+     21,
+     0
+    ],
+    [
+     "RPS20",
+     1,
+     0
+    ]
+   ],
+   "pooled_minus_within_gene": -0.0277,
+   "partial_auroc_controlling_column_entropy": 0.4706,
+   "n_positions_for_entropy_control": 2122,
+   "partial_auroc_controlling_burial": 0.4162,
+   "n_positions_for_burial_control": 1882,
+   "missense_mcc_at_equal_budget_pooled": -0.0364,
+   "verdict_against_bars": "pooled AUROC 0.4566 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "validation_44_genes_deepest_windows": {
+   "name": "validation, positions inside a Pfam window with raw-seqs-over-length upper bound >= 100",
+   "n_positions": 554,
+   "n_fatal": 118,
+   "n_genes": 38,
+   "fatal_rate": 0.213,
+   "pooled_auroc": 0.3943,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3166,
+    0.4633
+   ],
+   "bootstrap_replicates_used": 2000,
+   "within_gene_auroc_count_weighted": 0.4542,
+   "within_gene_n_genes_scored": 26,
+   "within_gene_genes_not_scorable_one_class": [
+    [
+     "CD81",
+     20,
+     0
+    ],
+    [
+     "FAS",
+     4,
+     0
+    ],
+    [
+     "FOXA2",
+     1,
+     0
+    ],
+    [
+     "ICAM1",
+     17,
+     0
+    ],
+    [
+     "MCL1",
+     5,
+     0
+    ],
+    [
+     "PAX8",
+     5,
+     0
+    ],
+    [
+     "PEX10",
+     4,
+     0
+    ],
+    [
+     "RNH1",
+     17,
+     0
+    ],
+    [
+     "RPS20",
+     1,
+     0
+    ],
+    [
+     "SF3B1",
+     1,
+     1
+    ],
+    [
+     "SNRPD1",
+     2,
+     2
+    ],
+    [
+     "SOX10",
+     2,
+     2
+    ]
+   ],
+   "pooled_minus_within_gene": -0.06,
+   "partial_auroc_controlling_column_entropy": 0.4523,
+   "n_positions_for_entropy_control": 554,
+   "partial_auroc_controlling_burial": 0.3831,
+   "n_positions_for_burial_control": 534,
+   "missense_mcc_at_equal_budget_pooled": -0.0768,
+   "verdict_against_bars": "pooled AUROC 0.3943 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "test_box_3_genes_SINGLE_LOOK": {
+   "name": "test box target proteins BRCA1, HNRNPU, MED12 - scored ONCE, nothing tuned on them",
+   "n_positions": 326,
+   "n_fatal": 68,
+   "n_genes": 3,
+   "fatal_rate": 0.2086,
+   "pooled_auroc": 0.4763,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3146,
+    0.5366
+   ],
+   "bootstrap_replicates_used": 2000,
+   "within_gene_auroc_count_weighted": 0.4761,
+   "within_gene_n_genes_scored": 3,
+   "within_gene_genes_not_scorable_one_class": [],
+   "pooled_minus_within_gene": 0.0001,
+   "partial_auroc_controlling_column_entropy": 0.455,
+   "n_positions_for_entropy_control": 326,
+   "partial_auroc_controlling_burial": 0.4765,
+   "n_positions_for_burial_control": 326,
+   "missense_mcc_at_equal_budget_pooled": -0.0406,
+   "verdict_against_bars": "pooled AUROC 0.4763 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "all_genes_pooled": {
+   "name": "all genes with a coupling table, pooled (reported for completeness, not as the headline)",
+   "n_positions": 2448,
+   "n_fatal": 472,
+   "n_genes": 45,
+   "fatal_rate": 0.1928,
+   "pooled_auroc": 0.4594,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3959,
+    0.5182
+   ],
+   "bootstrap_replicates_used": 2000,
+   "within_gene_auroc_count_weighted": 0.4832,
+   "within_gene_n_genes_scored": 43,
+   "within_gene_genes_not_scorable_one_class": [
+    [
+     "CD81",
+     21,
+     0
+    ],
+    [
+     "RPS20",
+     1,
+     0
+    ]
+   ],
+   "pooled_minus_within_gene": -0.0238,
+   "partial_auroc_controlling_column_entropy": 0.4614,
+   "n_positions_for_entropy_control": 2448,
+   "partial_auroc_controlling_burial": 0.4273,
+   "n_positions_for_burial_control": 2208,
+   "missense_mcc_at_equal_budget_pooled": -0.0341,
+   "verdict_against_bars": "pooled AUROC 0.4594 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  }
+ },
+ "second_measures_on_validation": {
+  "why": "one metric's zero is not an absence. If degree_norm shows nothing, the claim needs a measure that COULD have found a signal. These are scored on the same positions, with the same label and the same clustered interval.",
+  "strongest_single_partner_score": {
+   "name": "max corrected score over partners (finds a position with one strong partner that degree's counting would miss)",
+   "n_positions": 2122,
+   "n_fatal": 404,
+   "n_genes": 42,
+   "fatal_rate": 0.1904,
+   "pooled_auroc": 0.4646,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3348,
+    0.5978
+   ],
+   "bootstrap_replicates_used": 2000,
+   "within_gene_auroc_count_weighted": 0.5084,
+   "within_gene_n_genes_scored": 40,
+   "within_gene_genes_not_scorable_one_class": [
+    [
+     "CD81",
+     21,
+     0
+    ],
+    [
+     "RPS20",
+     1,
+     0
+    ]
+   ],
+   "pooled_minus_within_gene": -0.0438,
+   "partial_auroc_controlling_column_entropy": 0.506,
+   "n_positions_for_entropy_control": 2122,
+   "partial_auroc_controlling_burial": 0.3736,
+   "n_positions_for_burial_control": 1882,
+   "missense_mcc_at_equal_budget_pooled": 0.0522,
+   "verdict_against_bars": "pooled AUROC 0.4646 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "negated_column_entropy_positive_control": {
+   "name": "minus reweighted column entropy - i.e. conservation, the statistic this table already contains. A POSITIVE CONTROL for the pipeline, not a new finding.",
+   "n_positions": 2122,
+   "n_fatal": 404,
+   "n_genes": 42,
+   "fatal_rate": 0.1904,
+   "pooled_auroc": 0.4557,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3379,
+    0.5771
+   ],
+   "bootstrap_replicates_used": 2000,
+   "within_gene_auroc_count_weighted": 0.522,
+   "within_gene_n_genes_scored": 40,
+   "within_gene_genes_not_scorable_one_class": [
+    [
+     "CD81",
+     21,
+     0
+    ],
+    [
+     "RPS20",
+     1,
+     0
+    ]
+   ],
+   "pooled_minus_within_gene": -0.0663,
+   "partial_auroc_controlling_column_entropy": 0.5443,
+   "n_positions_for_entropy_control": 2122,
+   "partial_auroc_controlling_burial": 0.3609,
+   "n_positions_for_burial_control": 1882,
+   "missense_mcc_at_equal_budget_pooled": 0.04,
+   "verdict_against_bars": "pooled AUROC 0.4557 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "protein_length_alone_reference_bar": {
+   "name": "the gene's protein length, identical for every position in the gene - a score with NO residue-level information in it at all. Published bar on the full labelled set: pooled 0.585. Recomputing it HERE is the point: if it does not reproduce, the published pooled bars are not comparable on this subset.",
+   "n_positions": 2122,
+   "n_fatal": 404,
+   "n_genes": 42,
+   "fatal_rate": 0.1904,
+   "pooled_auroc": 0.5934,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.4735,
+    0.6837
+   ],
+   "bootstrap_replicates_used": 2000,
+   "within_gene_auroc_count_weighted": 0.5,
+   "within_gene_n_genes_scored": 40,
+   "within_gene_genes_not_scorable_one_class": [
+    [
+     "CD81",
+     21,
+     0
+    ],
+    [
+     "RPS20",
+     1,
+     0
+    ]
+   ],
+   "pooled_minus_within_gene": 0.0934,
+   "partial_auroc_controlling_column_entropy": 0.5943,
+   "n_positions_for_entropy_control": 2122,
+   "partial_auroc_controlling_burial": 0.5166,
+   "n_positions_for_burial_control": 1882,
+   "missense_mcc_at_equal_budget_pooled": 0.1806,
+   "verdict_against_bars": "pooled AUROC 0.5934 is below the detection floor of 0.611 and NOT distinguishable from protein length (0.585). Not a finding."
+  },
+  "burial_reference_bar": {
+   "name": "burial = 1 - relative solvent accessibility, a COMPUTED label from a PREDICTED AlphaFold model. Published bar: pooled 0.599, within-gene 0.568.",
+   "n_positions": 2122,
+   "n_fatal": 404,
+   "n_genes": 42,
+   "fatal_rate": 0.1904,
+   "pooled_auroc": 0.4963,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3763,
+    0.6314
+   ],
+   "bootstrap_replicates_used": 2000,
+   "within_gene_auroc_count_weighted": 0.5561,
+   "within_gene_n_genes_scored": 40,
+   "within_gene_genes_not_scorable_one_class": [
+    [
+     "CD81",
+     21,
+     0
+    ],
+    [
+     "RPS20",
+     1,
+     0
+    ]
+   ],
+   "pooled_minus_within_gene": -0.0598,
+   "partial_auroc_controlling_column_entropy": 0.4966,
+   "n_positions_for_entropy_control": 2122,
+   "partial_auroc_controlling_burial": 0.3956,
+   "n_positions_for_burial_control": 1882,
+   "missense_mcc_at_equal_budget_pooled": 0.0553,
+   "verdict_against_bars": "pooled AUROC 0.4963 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  }
+ },
+ "validation_minus_test_gap": -0.0197,
+ "per_gene": [
+  {
+   "gene": "MED12",
+   "n_positions": 197,
+   "n_fatal": 26,
+   "n_retained_columns": 1617,
+   "neff": 1.9898,
+   "n_sequences": 173,
+   "frac_pairs_surviving": 0.03847808,
+   "auroc": 0.5233,
+   "is_test_box_gene": true
+  },
+  {
+   "gene": "ERBB2",
+   "n_positions": 167,
+   "n_fatal": 13,
+   "n_retained_columns": 1052,
+   "neff": 17.3696,
+   "n_sequences": 177,
+   "frac_pairs_surviving": 0.03900866,
+   "auroc": 0.3894,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "PELP1",
+   "n_positions": 159,
+   "n_fatal": 20,
+   "n_retained_columns": 923,
+   "neff": 20.7192,
+   "n_sequences": 113,
+   "frac_pairs_surviving": 0.04763304,
+   "auroc": 0.4372,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "PEX6",
+   "n_positions": 158,
+   "n_fatal": 11,
+   "n_retained_columns": 925,
+   "neff": 45.7975,
+   "n_sequences": 186,
+   "frac_pairs_surviving": 0.044095,
+   "auroc": 0.2789,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "BRCA2",
+   "n_positions": 144,
+   "n_fatal": 72,
+   "n_retained_columns": 3021,
+   "neff": 80.1069,
+   "n_sequences": 169,
+   "frac_pairs_surviving": 0.04985872,
+   "auroc": 0.5409,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "NF1",
+   "n_positions": 130,
+   "n_fatal": 31,
+   "n_retained_columns": 1614,
+   "neff": 5.023,
+   "n_sequences": 169,
+   "frac_pairs_surviving": 0.0309313,
+   "auroc": 0.5314,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "EEF2",
+   "n_positions": 89,
+   "n_fatal": 29,
+   "n_retained_columns": 646,
+   "neff": 3.9436,
+   "n_sequences": 149,
+   "frac_pairs_surviving": 0.04151487,
+   "auroc": 0.3851,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "FBXO42",
+   "n_positions": 86,
+   "n_fatal": 17,
+   "n_retained_columns": 560,
+   "neff": 5.2948,
+   "n_sequences": 180,
+   "frac_pairs_surviving": 0.02529389,
+   "auroc": 0.465,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "ARNT",
+   "n_positions": 84,
+   "n_fatal": 8,
+   "n_retained_columns": 682,
+   "neff": 9.6724,
+   "n_sequences": 180,
+   "frac_pairs_surviving": 0.03811886,
+   "auroc": 0.3709,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "ICAM1",
+   "n_positions": 83,
+   "n_fatal": 3,
+   "n_retained_columns": 483,
+   "neff": 34.7877,
+   "n_sequences": 79,
+   "frac_pairs_surviving": 0.04849531,
+   "auroc": 0.6521,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "BRCA1",
+   "n_positions": 79,
+   "n_fatal": 25,
+   "n_retained_columns": 1313,
+   "neff": 67.793,
+   "n_sequences": 171,
+   "frac_pairs_surviving": 0.04889891,
+   "auroc": 0.4607,
+   "is_test_box_gene": true
+  },
+  {
+   "gene": "SF3B1",
+   "n_positions": 69,
+   "n_fatal": 24,
+   "n_retained_columns": 862,
+   "neff": 2.5083,
+   "n_sequences": 181,
+   "frac_pairs_surviving": 0.00502033,
+   "auroc": 0.5287,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "KPNB1",
+   "n_positions": 65,
+   "n_fatal": 25,
+   "n_retained_columns": 789,
+   "neff": 6.0037,
+   "n_sequences": 177,
+   "frac_pairs_surviving": 0.02183899,
+   "auroc": 0.5165,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "RNH1",
+   "n_positions": 59,
+   "n_fatal": 2,
+   "n_retained_columns": 429,
+   "neff": 26.9118,
+   "n_sequences": 112,
+   "frac_pairs_surviving": 0.05012744,
+   "auroc": 0.6711,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "STEAP3",
+   "n_positions": 57,
+   "n_fatal": 3,
+   "n_retained_columns": 440,
+   "neff": 27.3834,
+   "n_sequences": 170,
+   "frac_pairs_surviving": 0.04145786,
+   "auroc": 0.8426,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "PAX8",
+   "n_positions": 54,
+   "n_fatal": 5,
+   "n_retained_columns": 351,
+   "neff": 5.0234,
+   "n_sequences": 146,
+   "frac_pairs_surviving": 0.04687017,
+   "auroc": 0.6551,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "FOXA2",
+   "n_positions": 51,
+   "n_fatal": 4,
+   "n_retained_columns": 356,
+   "neff": 8.0908,
+   "n_sequences": 133,
+   "frac_pairs_surviving": 0.03138155,
+   "auroc": 0.4441,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "SOX10",
+   "n_positions": 51,
+   "n_fatal": 5,
+   "n_retained_columns": 342,
+   "neff": 3.7437,
+   "n_sequences": 132,
+   "frac_pairs_surviving": 0.02325462,
+   "auroc": 0.2761,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "YAP1",
+   "n_positions": 51,
+   "n_fatal": 4,
+   "n_retained_columns": 372,
+   "neff": 4.2074,
+   "n_sequences": 178,
+   "frac_pairs_surviving": 0.030664,
+   "auroc": 0.3404,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "HNRNPU",
+   "n_positions": 50,
+   "n_fatal": 17,
+   "n_retained_columns": 569,
+   "neff": 4.9135,
+   "n_sequences": 165,
+   "frac_pairs_surviving": 0.03093517,
+   "auroc": 0.3146,
+   "is_test_box_gene": true
+  },
+  {
+   "gene": "NF2",
+   "n_positions": 47,
+   "n_fatal": 7,
+   "n_retained_columns": 554,
+   "neff": 7.3784,
+   "n_sequences": 190,
+   "frac_pairs_surviving": 0.03170759,
+   "auroc": 0.3964,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "PEX10",
+   "n_positions": 45,
+   "n_fatal": 3,
+   "n_retained_columns": 325,
+   "neff": 53.941,
+   "n_sequences": 190,
+   "frac_pairs_surviving": 0.04786325,
+   "auroc": 0.7381,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "NFE2L2",
+   "n_positions": 43,
+   "n_fatal": 14,
+   "n_retained_columns": 526,
+   "neff": 36.1439,
+   "n_sequences": 182,
+   "frac_pairs_surviving": 0.03915988,
+   "auroc": 0.5012,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "PIK3CA",
+   "n_positions": 41,
+   "n_fatal": 14,
+   "n_retained_columns": 655,
+   "neff": 2.0082,
+   "n_sequences": 179,
+   "frac_pairs_surviving": 0.00510307,
+   "auroc": 0.422,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "TFRC",
+   "n_positions": 41,
+   "n_fatal": 13,
+   "n_retained_columns": 702,
+   "neff": 29.4769,
+   "n_sequences": 125,
+   "frac_pairs_surviving": 0.04479559,
+   "auroc": 0.7582,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "POLR1C",
+   "n_positions": 37,
+   "n_fatal": 12,
+   "n_retained_columns": 314,
+   "neff": 13.652,
+   "n_sequences": 181,
+   "frac_pairs_surviving": 0.04312082,
+   "auroc": 0.455,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "SLC25A28",
+   "n_positions": 36,
+   "n_fatal": 9,
+   "n_retained_columns": 245,
+   "neff": 3.375,
+   "n_sequences": 136,
+   "frac_pairs_surviving": 0.03302108,
+   "auroc": 0.5844,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "MCL1",
+   "n_positions": 30,
+   "n_fatal": 1,
+   "n_retained_columns": 221,
+   "neff": 37.9624,
+   "n_sequences": 148,
+   "frac_pairs_surviving": 0.04668861,
+   "auroc": 0.1897,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "CUL3",
+   "n_positions": 28,
+   "n_fatal": 12,
+   "n_retained_columns": 516,
+   "neff": 4.0,
+   "n_sequences": 133,
+   "frac_pairs_surviving": 0.01172575,
+   "auroc": 0.5964,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "BAX",
+   "n_positions": 27,
+   "n_fatal": 5,
+   "n_retained_columns": 171,
+   "neff": 20.2923,
+   "n_sequences": 145,
+   "frac_pairs_surviving": 0.04334365,
+   "auroc": 0.6,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "HRAS",
+   "n_positions": 23,
+   "n_fatal": 1,
+   "n_retained_columns": 143,
+   "neff": 2.5286,
+   "n_sequences": 160,
+   "frac_pairs_surviving": 0.02038806,
+   "auroc": 0.3409,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "BAK1",
+   "n_positions": 21,
+   "n_fatal": 3,
+   "n_retained_columns": 201,
+   "neff": 28.898,
+   "n_sequences": 113,
+   "frac_pairs_surviving": 0.0460199,
+   "auroc": 0.463,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "CD81",
+   "n_positions": 21,
+   "n_fatal": 0,
+   "n_retained_columns": 215,
+   "neff": 12.0725,
+   "n_sequences": 128,
+   "frac_pairs_surviving": 0.04020865,
+   "auroc": null,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "BCL2L1",
+   "n_positions": 20,
+   "n_fatal": 2,
+   "n_retained_columns": 182,
+   "neff": 12.8651,
+   "n_sequences": 122,
+   "frac_pairs_surviving": 0.04079898,
+   "auroc": 0.3194,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "FAS",
+   "n_positions": 18,
+   "n_fatal": 3,
+   "n_retained_columns": 300,
+   "neff": 105.7353,
+   "n_sequences": 167,
+   "frac_pairs_surviving": 0.0496767,
+   "auroc": 0.7222,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "TNFSF10",
+   "n_positions": 16,
+   "n_fatal": 2,
+   "n_retained_columns": 256,
+   "neff": 37.9539,
+   "n_sequences": 135,
+   "frac_pairs_surviving": 0.04384191,
+   "auroc": 0.7679,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "BCL2L2",
+   "n_positions": 15,
+   "n_fatal": 3,
+   "n_retained_columns": 123,
+   "neff": 3.0094,
+   "n_sequences": 58,
+   "frac_pairs_surviving": 0.01919232,
+   "auroc": 0.375,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "HPRT1",
+   "n_positions": 15,
+   "n_fatal": 6,
+   "n_retained_columns": 173,
+   "neff": 4.1269,
+   "n_sequences": 153,
+   "frac_pairs_surviving": 0.02473451,
+   "auroc": 0.9352,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "NUDT5",
+   "n_positions": 10,
+   "n_fatal": 5,
+   "n_retained_columns": 191,
+   "neff": 16.6689,
+   "n_sequences": 178,
+   "frac_pairs_surviving": 0.04359328,
+   "auroc": 0.52,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "ELOF1",
+   "n_positions": 9,
+   "n_fatal": 3,
+   "n_retained_columns": 75,
+   "neff": 6.7134,
+   "n_sequences": 129,
+   "frac_pairs_surviving": 0.03675676,
+   "auroc": 0.2778,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "PSMA6",
+   "n_positions": 7,
+   "n_fatal": 4,
+   "n_retained_columns": 217,
+   "neff": 3.7713,
+   "n_sequences": 140,
+   "frac_pairs_surviving": 0.01442226,
+   "auroc": 0.4167,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "NRAS",
+   "n_positions": 6,
+   "n_fatal": 2,
+   "n_retained_columns": 93,
+   "neff": 1.027,
+   "n_sequences": 118,
+   "frac_pairs_surviving": 0.04651706,
+   "auroc": 0.5,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "PMAIP1",
+   "n_positions": 4,
+   "n_fatal": 1,
+   "n_retained_columns": 44,
+   "neff": 8.9869,
+   "n_sequences": 49,
+   "frac_pairs_surviving": 0.04122622,
+   "auroc": 0.5,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "SNRPD1",
+   "n_positions": 4,
+   "n_fatal": 3,
+   "n_retained_columns": 104,
+   "neff": 2.2298,
+   "n_sequences": 180,
+   "frac_pairs_surviving": 0.00242718,
+   "auroc": 0.5,
+   "is_test_box_gene": false
+  },
+  {
+   "gene": "RPS20",
+   "n_positions": 1,
+   "n_fatal": 0,
+   "n_retained_columns": 106,
+   "neff": 3.2615,
+   "n_sequences": 146,
+   "frac_pairs_surviving": 0.01060198,
+   "auroc": null,
+   "is_test_box_gene": false
+  }
+ ]
+}

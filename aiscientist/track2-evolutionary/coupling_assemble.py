@@ -51,6 +51,20 @@ def main():
         print(f"no shards for tag {tag}", file=sys.stderr)
         return 1
 
+    # n_eff_pair is a specified column (section 6): min of the two columns' effective sequence
+    # counts. The build's reweighting is global to the alignment, so the PER-COLUMN effective count
+    # comes from Q2's alignment_depth.csv, which is a different quantity from the build's Neff and
+    # is labelled as such in the header. Using the global Neff for both columns would have made the
+    # column constant within a gene and therefore useless, which is why it is filled here instead.
+    neff_by = {}
+    dpath_in = os.path.join(HERE, "alignment_depth.csv")
+    if os.path.exists(dpath_in):
+        with open(dpath_in, newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["source"] != "A" or not r["canonical_position"].strip():
+                    continue
+                neff_by[(r["gene"], int(r["canonical_position"]))] = r["n_eff"]
+
     deg_rows, pair_rows, metas = [], [], {}
     for f in files:
         d = json.load(open(f, encoding="utf-8"))
@@ -70,7 +84,14 @@ def main():
             lst.sort(key=lambda r: -r["mi_apc"])
             for p in lst[:a.top_k]:
                 keep[(p["pos_i"], p["pos_j"])] = p
-        pair_rows.extend(list(keep.values()) + sample)
+        for p in list(keep.values()) + sample:
+            a_ = neff_by.get((p["gene"], p["pos_i"]))
+            b_ = neff_by.get((p["gene"], p["pos_j"]))
+            try:
+                p["n_eff_pair"] = round(min(float(a_), float(b_)), 4)
+            except (TypeError, ValueError):
+                p["n_eff_pair"] = ""
+            pair_rows.append(p)
 
     suffix = "" if a.gate == "species" else f".{a.gate}"
     dpath = os.path.join(HERE, f"coupling_degree{suffix}.csv")
@@ -95,6 +116,10 @@ def main():
                  f"regenerable from them. pos_i < pos_j, both in SCREEN CANONICAL numbering.\n")
         fh.write("# dca_score_or_null is empty for every row: Arm B (pseudolikelihood direct "
                  "coupling analysis) did not run. See coupling_armb_census.json.\n")
+        fh.write("# n_eff_pair is min over the pair of Q2's PER-COLUMN reweighted effective "
+                 "sequence count (alignment_depth.csv, source A). It is NOT the build's own "
+                 "alignment-wide Neff, which is a different quantity and is in the shard metadata "
+                 "and in coupling_degree*.csv's provenance.\n")
         wr = csv.DictWriter(fh, fieldnames=PAIR_COLS, extrasaction="ignore")
         wr.writeheader()
         wr.writerows(pair_rows)

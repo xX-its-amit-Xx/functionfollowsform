@@ -4,6 +4,7 @@
   "model": "lg",
   "score_kind": "log2_p_alt_over_background",
   "source": "A",
+  "alpha_kind": "n_eff_minus_1",
   "n_eff_floor": 20.0,
   "n_species_floor": 20,
   "max_gap_frac": 1.0
@@ -29,12 +30,16 @@
    "A",
    "B",
    "AB"
+  ],
+  "alpha_kind": [
+   "n_eff_minus_1",
+   "n_species_minus_1"
   ]
  },
- "n_positions": 31200,
+ "n_positions": 31272,
  "n_genes": 47,
  "aa_order": "ACDEFGHIKLMNPQRSTVWY",
- "dense_table_rows_avoided": 11856000,
+ "dense_table_rows_avoided": 11883360,
  "index_columns_chosen": {
   "ARNT/A": "position",
   "ARNT/B": "position",
@@ -316,8 +321,8 @@
    "chosen": "position",
    "detail": {
     "position": {
-     "n_checked": 1862,
-     "n_match": 1862,
+     "n_checked": 1884,
+     "n_match": 1884,
      "frac_match": 1.0,
      "n_out_of_range": 0
     },
@@ -325,7 +330,7 @@
      "n_checked": 1862,
      "n_match": 1476,
      "frac_match": 0.7927,
-     "n_out_of_range": 0
+     "n_out_of_range": 22
     }
    },
    "header": "ENSP00000350283|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
@@ -334,8 +339,8 @@
    "chosen": "position",
    "detail": {
     "position": {
-     "n_checked": 1862,
-     "n_match": 1862,
+     "n_checked": 1884,
+     "n_match": 1884,
      "frac_match": 1.0,
      "n_out_of_range": 0
     },
@@ -343,7 +348,7 @@
      "n_checked": 1862,
      "n_match": 1476,
      "frac_match": 0.7927,
-     "n_out_of_range": 0
+     "n_out_of_range": 22
     }
    },
    "header": "SCREEN_REFERENCE|P38398-7"
@@ -1216,8 +1221,8 @@
    "chosen": "position",
    "detail": {
     "position": {
-     "n_checked": 1130,
-     "n_match": 1130,
+     "n_checked": 1180,
+     "n_match": 1180,
      "frac_match": 1.0,
      "n_out_of_range": 0
     },
@@ -1225,7 +1230,7 @@
      "n_checked": 1130,
      "n_match": 140,
      "frac_match": 0.1239,
-     "n_out_of_range": 0
+     "n_out_of_range": 50
     }
    },
    "header": "ENSP00000460300|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
@@ -1234,8 +1239,8 @@
    "chosen": "position",
    "detail": {
     "position": {
-     "n_checked": 1130,
-     "n_match": 1130,
+     "n_checked": 1180,
+     "n_match": 1180,
      "frac_match": 1.0,
      "n_out_of_range": 0
     },
@@ -1243,7 +1248,7 @@
      "n_checked": 1130,
      "n_match": 140,
      "frac_match": 0.1239,
-     "n_out_of_range": 0
+     "n_out_of_range": 50
     }
    },
    "header": "SCREEN_REFERENCE|ENSP00000301396"
@@ -1843,5 +1848,12 @@
   "whether the orthologue sets are the right ones (Q2's problem; the /homology/symbol/human/ endpoint silently returned FASN for FAS and SF3B2 for SF3B1, and only human-row authentication caught it)",
   "any position with no alignment column: 0.29% of positions for source A and 56.50% for source B, which return score=None and never 0.0",
   "the 352 of 380 substitutions with no measured row in this panel: the vectors answer for them, the calibration does not"
- ]
+ ],
+ "coverage": {
+  "n_positions": 31272,
+  "n_covered_A": 31182,
+  "n_covered_B": 13603,
+  "frac_covered_A": 0.9971,
+  "frac_covered_B": 0.435
+ }
 }

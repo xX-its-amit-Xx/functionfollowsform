@@ -253,8 +253,13 @@ def apc_from_mi(MI):
 
     FORMULA PROVENANCE: taken from Q4-SPEC-coupling.md section 2.3, which states it was built from
     the prose of Dunn, Wahl & Gloor 2008 section 2 (read PART) and NOT from that paper's Equation 5,
-    which is rendered as an image on the publisher's page. The PDF was NOT opened by this worker
-    either: read method NOT-OPENED. So the formula is SECONDHAND and the risk is a constant factor
+    which is rendered as an image on the publisher's page. The spec told the worker to verify it
+    against the PDF before shipping. THE VERIFICATION WAS ATTEMPTED AND FAILED, and this is what
+    was done: the paper was found in PubMed (PMID 18057019, Bioinformatics 24(3):333-40, DOI
+    10.1093/bioinformatics/btm604), and a PubMed-Central identifier lookup for that PMID returned
+    NO PMC record, so there is no open full text to read and the publisher's page is where the
+    equation is an image. No further copy was hunted for, per the standing rule. Read method stays
+    NOT-OPENED. So the formula is SECONDHAND and the risk is a constant factor
     in APC, which would move the subtraction's scale but not the ranking of pairs within a gene,
     because every pair's APC is the same monotone function of the two row means. Any claim about the
     ABSOLUTE size of MI_APC is therefore unverified; the ranking and the null comparison are not.

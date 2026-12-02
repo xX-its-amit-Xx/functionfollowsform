@@ -1,9 +1,29 @@
 #!/usr/bin/env python
 """evo_coupling - what the protein's own evolutionary record says about one position's PARTNERS.
 
-    python -P aiscientist/skills/evo_coupling.py --gene BRCA2 --position 2723
+    python -P aiscientist/skills/evo_coupling.py --gene BRCA2 --position 2714
     python -P aiscientist/skills/evo_coupling.py --self-test
     python -P aiscientist/skills/evo_coupling.py --score
+
+THE TEST THAT WAS ACTUALLY RUN, with its real output, is `evo_coupling_TEST.txt` beside this file
+(captured 2026-12-02 08:05 local, python 3.14.2, numpy 2.5.3, resource guard WARN). Its headline:
+
+    $ python -P aiscientist/skills/evo_coupling.py --self-test
+      ZZZNOTAGENE:10 -> verdict=gene_not_in_panel degree=None partners=0 null_p95=None
+      BAX:999999     -> verdict=position_not_measured_in_alignment degree=None partners=0
+      BAX:1          -> verdict=below_depth_floor degree=None partners=0 null_p95=None
+      BAK1:24        -> verdict=coupling_above_null degree=0.05050505 partners=5 null_p95=0.20586674
+      BRCA2:2714     -> verdict=coupling_above_null degree=0.13987405 partners=5 null_p95=0.23922671
+    SELF TEST PASS
+
+    $ python -P aiscientist/skills/adapters/evo_coupling_adapter.py --self-test
+    ADAPTER SELF TEST PASS
+
+The transcript also shows KRAS position 12 - the most famous oncogenic residue in the panel -
+returning `coupling_degree: null`, `top_partners: []` and a `why_nothing` paragraph, because KRAS's
+164 orthologues have an effective sequence count of 1.0048: every one of them is more than 80%
+identical to every other, so the alignment holds one witness and a pair statistic cannot learn a
+pair relationship from one sequence. That refusal is the skill working, not failing.
 
 WHAT IT DOES, in one paragraph
   For one residue of one panel protein it reports how many OTHER residues of the same protein change

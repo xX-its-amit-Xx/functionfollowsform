@@ -1,0 +1,29 @@
+{
+ "gate": "neff",
+ "tag": "neff.t0.8.R30.C16",
+ "n_genes": 11,
+ "n_degree_rows": 7480,
+ "n_pair_rows_in_repository": 31452,
+ "top_k_surviving_partners_per_position": 5,
+ "total_pairs_computed": 6147343,
+ "total_pairs_surviving": 301289,
+ "retained_columns_total": 7480,
+ "files": {
+  "degree": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_degree.neff.csv",
+  "pairs": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_pairs.neff.csv",
+  "skipped": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_skipped.csv"
+ },
+ "per_gene_wall_s": {
+  "BAK1": 1.92,
+  "BRCA1": 44.61,
+  "BRCA2": 147.06,
+  "FAS": 8.57,
+  "ICAM1": 8.32,
+  "MCL1": 4.24,
+  "NFE2L2": 14.5,
+  "PEX10": 10.7,
+  "PEX6": 32.8,
+  "TFRC": 3.46,
+  "TNFSF10": 4.84
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "skill": "evo_coupling",
+ "generated": "2026-12-02",
+ "headline_for_a_consuming_agent": "SHIPPED NULL RESULT. Coupling degree - mutual information with average product correction over orthologue alignments, judged against a within-clade permutation null and an entropy-matched pair null - does not separate fatal from non-fatal positions above the bar fixed before the statistic was computed. primary gate (the specified effective-sequence-count floor): validation pooled AUROC 0.5128, missense MCC at equal budget -0.0508; sensitivity gate (at least 20 species in the column): validation pooled AUROC 0.4566, missense MCC at equal budget -0.0364. The pre-registered minimum detectable pooled AUROC on the clustered effective sample is 0.611; protein length ALONE, a score with no residue-level information in it at all, reaches 0.585; burial reaches 0.599. Compare the MCC against the physics baseline's +0.091 missense MCC and the +0.441 POOLED estimated label-noise ceiling, and against the +0.7578 ceiling later measured from a true replicate (D-057). THIS DESIGN COULD NOT HAVE DETECTED A POOLED AUROC BELOW 0.611, so a result in that range is an absence of power, not an absence of effect.",
+ "pre_registered_bars": {
+  "min_detectable_pooled_auroc_clustered": 0.611,
+  "protein_length_alone_pooled_auroc": 0.585,
+  "burial_pooled_auroc": 0.599,
+  "burial_within_gene_auroc": 0.568,
+  "physics_baseline_missense_mcc_pooled": 0.091,
+  "estimated_pooled_label_noise_ceiling_mcc": 0.441,
+  "measured_replicate_ceiling_mcc": 0.7578
+ },
+ "bars_provenance": "Q4-SPEC-coupling.md section 7, which took them from Q4-coupling-power.json, Q4-coupling-realised_n.json and Q4-coupling-confound_bar.json. Every bar was computed and written down BEFORE any coupling statistic existed.",
+ "primary_gate_as_specified": {
+  "n_genes_with_a_coupling_table": 11,
+  "n_labelled_positions_intersecting": 613,
+  "validation_44_genes": {
+   "n_positions": 539,
+   "n_fatal": 110,
+   "n_genes": 10,
+   "fatal_rate": 0.2041,
+   "pooled_auroc": 0.5128,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3595,
+    0.5801
+   ],
+   "within_gene_auroc_count_weighted": 0.4853,
+   "pooled_minus_within_gene": 0.0274,
+   "partial_auroc_controlling_column_entropy": 0.5098,
+   "partial_auroc_controlling_burial": 0.4383,
+   "missense_mcc_at_equal_budget_pooled": -0.0508,
+   "verdict_against_bars": "pooled AUROC 0.5128 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "validation_deepest_pfam_windows": {
+   "n_positions": 94,
+   "n_fatal": 7,
+   "n_genes": 9,
+   "fatal_rate": 0.0745,
+   "pooled_auroc": 0.1527,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.0873,
+    0.2445
+   ],
+   "within_gene_auroc_count_weighted": 0.1785,
+   "pooled_minus_within_gene": -0.0258,
+   "partial_auroc_controlling_column_entropy": 0.1544,
+   "partial_auroc_controlling_burial": 0.1494,
+   "missense_mcc_at_equal_budget_pooled": -0.0805,
+   "verdict_against_bars": "pooled AUROC 0.1527 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "test_box_3_genes_single_look": {
+   "n_positions": 74,
+   "n_fatal": 22,
+   "n_genes": 1,
+   "fatal_rate": 0.2973,
+   "pooled_auroc": 0.4987,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.4987,
+    0.4987
+   ],
+   "within_gene_auroc_count_weighted": 0.4987,
+   "pooled_minus_within_gene": 0.0,
+   "partial_auroc_controlling_column_entropy": 0.5026,
+   "partial_auroc_controlling_burial": 0.507,
+   "missense_mcc_at_equal_budget_pooled": -0.0997,
+   "verdict_against_bars": "pooled AUROC 0.4987 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "all_genes_pooled": {
+   "n_positions": 613,
+   "n_fatal": 132,
+   "n_genes": 11,
+   "fatal_rate": 0.2153,
+   "pooled_auroc": 0.5105,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3944,
+    0.5597
+   ],
+   "within_gene_auroc_count_weighted": 0.487,
+   "pooled_minus_within_gene": 0.0235,
+   "partial_auroc_controlling_column_entropy": 0.508,
+   "partial_auroc_controlling_burial": 0.4675,
+   "missense_mcc_at_equal_budget_pooled": -0.0717,
+   "verdict_against_bars": "pooled AUROC 0.5105 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "validation_minus_test_pooled_auroc_gap": 0.0141,
+  "degree_versus_protein_length": {
+   "spearman_degree_raw_vs_length": 0.865,
+   "spearman_degree_norm_vs_length": 0.0393,
+   "spearman_degree_norm_vs_column_entropy": -0.0691,
+   "why": "every per-gene criterion this project built turned out to be downstream of protein length at rho +0.844 (D-038), and nine conclusions were retracted as selection or composition artefacts. If degree_norm still tracks length, the finding is a length finding."
+  },
+  "pair_survival_fraction": {
+   "both_nulls_median_over_genes": 0.04685,
+   "n1_only_median_over_genes": 0.09071,
+   "n3_only_median_over_genes": 0.0501,
+   "nominal_rate_of_a_95th_percentile_null": 0.05,
+   "reading": "a 95th-percentile null passes 5% of pairs BY CONSTRUCTION when there is no signal. A survival fraction at or below 0.05 therefore means no measurable excess of coupled pairs over the matched null, which is a property of the statistic and the alignment depth, not of the label."
+  }
+ },
+ "sensitivity_gate_q3_recommended": {
+  "n_genes_with_a_coupling_table": 46,
+  "n_labelled_positions_intersecting": 2448,
+  "validation_44_genes": {
+   "n_positions": 2122,
+   "n_fatal": 404,
+   "n_genes": 42,
+   "fatal_rate": 0.1904,
+   "pooled_auroc": 0.4566,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3871,
+    0.525
+   ],
+   "within_gene_auroc_count_weighted": 0.4843,
+   "pooled_minus_within_gene": -0.0277,
+   "partial_auroc_controlling_column_entropy": 0.4706,
+   "partial_auroc_controlling_burial": 0.4162,
+   "missense_mcc_at_equal_budget_pooled": -0.0364,
+   "verdict_against_bars": "pooled AUROC 0.4566 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "validation_deepest_pfam_windows": {
+   "n_positions": 554,
+   "n_fatal": 118,
+   "n_genes": 38,
+   "fatal_rate": 0.213,
+   "pooled_auroc": 0.3943,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3166,
+    0.4633
+   ],
+   "within_gene_auroc_count_weighted": 0.4542,
+   "pooled_minus_within_gene": -0.06,
+   "partial_auroc_controlling_column_entropy": 0.4523,
+   "partial_auroc_controlling_burial": 0.3831,
+   "missense_mcc_at_equal_budget_pooled": -0.0768,
+   "verdict_against_bars": "pooled AUROC 0.3943 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "test_box_3_genes_single_look": {
+   "n_positions": 326,
+   "n_fatal": 68,
+   "n_genes": 3,
+   "fatal_rate": 0.2086,
+   "pooled_auroc": 0.4763,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3146,
+    0.5366
+   ],
+   "within_gene_auroc_count_weighted": 0.4761,
+   "pooled_minus_within_gene": 0.0001,
+   "partial_auroc_controlling_column_entropy": 0.455,
+   "partial_auroc_controlling_burial": 0.4765,
+   "missense_mcc_at_equal_budget_pooled": -0.0406,
+   "verdict_against_bars": "pooled AUROC 0.4763 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "all_genes_pooled": {
+   "n_positions": 2448,
+   "n_fatal": 472,
+   "n_genes": 45,
+   "fatal_rate": 0.1928,
+   "pooled_auroc": 0.4594,
+   "pooled_auroc_ci95_clustered_by_gene": [
+    0.3959,
+    0.5182
+   ],
+   "within_gene_auroc_count_weighted": 0.4832,
+   "pooled_minus_within_gene": -0.0238,
+   "partial_auroc_controlling_column_entropy": 0.4614,
+   "partial_auroc_controlling_burial": 0.4273,
+   "missense_mcc_at_equal_budget_pooled": -0.0341,
+   "verdict_against_bars": "pooled AUROC 0.4594 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+  },
+  "validation_minus_test_pooled_auroc_gap": -0.0197,
+  "degree_versus_protein_length": {
+   "spearman_degree_raw_vs_length": 0.615,
+   "spearman_degree_norm_vs_length": 0.0307,
+   "spearman_degree_norm_vs_column_entropy": -0.34,
+   "why": "every per-gene criterion this project built turned out to be downstream of protein length at rho +0.844 (D-038), and nine conclusions were retracted as selection or composition artefacts. If degree_norm still tracks length, the finding is a length finding."
+  },
+  "pair_survival_fraction": {
+   "both_nulls_median_over_genes": 0.03968,
+   "n1_only_median_over_genes": 0.07009,
+   "n3_only_median_over_genes": 0.05019,
+   "nominal_rate_of_a_95th_percentile_null": 0.05,
+   "reading": "a 95th-percentile null passes 5% of pairs BY CONSTRUCTION when there is no signal. A survival fraction at or below 0.05 therefore means no measurable excess of coupled pairs over the matched null, which is a property of the statistic and the alignment depth, not of the label."
+  }
+ },
+ "validation": {
+  "n_positions": 539,
+  "n_fatal": 110,
+  "n_genes": 10,
+  "fatal_rate": 0.2041,
+  "pooled_auroc": 0.5128,
+  "pooled_auroc_ci95_clustered_by_gene": [
+   0.3595,
+   0.5801
+  ],
+  "within_gene_auroc_count_weighted": 0.4853,
+  "pooled_minus_within_gene": 0.0274,
+  "partial_auroc_controlling_column_entropy": 0.5098,
+  "partial_auroc_controlling_burial": 0.4383,
+  "missense_mcc_at_equal_budget_pooled": -0.0508,
+  "verdict_against_bars": "pooled AUROC 0.5128 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+ },
+ "test_single_look": {
+  "n_positions": 74,
+  "n_fatal": 22,
+  "n_genes": 1,
+  "fatal_rate": 0.2973,
+  "pooled_auroc": 0.4987,
+  "pooled_auroc_ci95_clustered_by_gene": [
+   0.4987,
+   0.4987
+  ],
+  "within_gene_auroc_count_weighted": 0.4987,
+  "pooled_minus_within_gene": 0.0,
+  "partial_auroc_controlling_column_entropy": 0.5026,
+  "partial_auroc_controlling_burial": 0.507,
+  "missense_mcc_at_equal_budget_pooled": -0.0997,
+  "verdict_against_bars": "pooled AUROC 0.4987 is BELOW the detection floor of 0.611 AND at or below the 0.585 that protein length alone reaches. Not a finding. This design could not have detected an AUROC below 0.611, so a result in that range is an absence of power, not an absence of effect."
+ },
+ "why_two_gates": "The specification excludes any column whose reweighted effective sequence count fails Q2's depth_ok. Measured over the panel that retains 8,184 of 31,272 positions (26.2%) and leaves 37 of 47 genes with ZERO retained columns, including every short conserved protein. Q3 measured the cause: that effective count correlates +0.8852 with an independent conservation statistic and only +0.1519 with protein length, so a floor on it deletes the most conserved proteins (KRAS, NRAS, SF3B1, RPS20, SNRPD1) from scoring, and Q3 recommends a floor of at least 20 species in the column instead (rho -0.1701 with the same measure). Both gates are run, both are reported, and the specified one is called primary because the specification named it - NOT because of its score.",
+ "validation_and_test_definition": "The validation box ffff-val does not exist yet (aiscientist/BACKLOG.md lists building it as blocking all skill tuning). So 'validation' here is the 44 panel genes that are NOT the three target proteins of the test box ffff-proto5, and 'test' is those three - BRCA1, HNRNPU and MED12, read from that box's PUBLIC sandbox.json held_out keys. Its private/ was never read. Nothing was tuned on the three, and their number was computed once.",
+ "what_the_score_does_not_cover": [
+  "It does not cover whether the statistic would work at greater alignment depth. Q2's orthologue alignments have a median of 155 sequences per position but a median EFFECTIVE count of 6.673 after near-identical rows are down-weighted, and the depth guidance this track relies on reports an effective count of about 250 as sufficient for high true-positive rates (Morcos et al. 2011, read PART by Q4). So this is a measurement of coevolution at an effective depth roughly fortyfold below that figure. A null at this depth is not a null at that depth.",
+  "It does not cover the transitive cause at all. Arm B, the only arm that bounds it, did not run: 0 of 131 Pfam domain windows cleared all three gates.",
+  "It does not cover the phylogenetic cause beyond a within-clade floor. The tree-preserving generative null, the only one that cleanly isolates what the species tree alone produces, was not run.",
+  "It does not cover label contamination. The assay is one-sided: a near-zero log fold change is ambiguous between tolerated and never edited, at an editing-failure rate of roughly a third (D-045). Every AUROC here is measured against a contaminated negative class and is biased towards 0.5 by an unknown amount, so a low AUROC is DOUBLY uninformative - it could be no signal, no power, or label noise.",
+  "It does not cover the absolute scale of the corrected score. The average product correction formula was taken from the specification's prose rendering of Dunn, Wahl and Gloor 2008 section 2; that paper's Equation 5 is an image on the publisher's page and was NOT opened by Q4 or by this worker (read method NOT-OPENED). A wrong constant there would move the subtraction's scale without changing the ranking of pairs within a gene, so the ranking and the null comparison stand and any claim about the absolute size of a score does not.",
+  "It does not cover stop-gains, which were excluded (D-023), or any substitution the cytosine base editors cannot make - 354 of 380 ordered substitutions, proline never (D-015, D-306).",
+  "It does not cover the N1 null at the specification's R=200 full recomputation. N1 was estimated from 30 within-clade permutations, each contributing the mutual information between every retained column and 16 randomly drawn reference columns, pooled into entropy strata. The direction of the resulting bias in the null's 95th percentile was NOT measured."
+ ],
+ "files": {
+  "primary_gate_full_report": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_score.neff.json",
+  "sensitivity_gate_full_report": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_score.species.json",
+  "degree_table_primary": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_degree.neff.csv",
+  "degree_table_sensitivity": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_degree.csv",
+  "arm_b_census": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_armb_census.json",
+  "sweep": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_sweep.md"
+ }
+}

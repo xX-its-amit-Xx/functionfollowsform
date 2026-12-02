@@ -242,6 +242,24 @@ def report_block(name, score, label, gene, entropy, burial, extra=None):
     out["n_positions_for_burial_control"] = nbu
     out["missense_mcc_at_equal_budget_pooled"] = round(float(mcc_at_budget(score, label)), 4)
     out["verdict_against_bars"] = verdict(a)
+    # Two ways this cell can be uninterpretable, each stated rather than left for a reader to spot.
+    warn = []
+    ng = out["n_genes"]
+    if ng < 3:
+        warn.append(f"the 95% interval is DEGENERATE: it is a bootstrap over genes and this cell "
+                    f"has only {ng}, so resampling genes returns the same positions every time and "
+                    f"the interval collapses onto the point estimate. It is not an interval.")
+    if int(label.sum()) < 30:
+        warn.append(f"only {int(label.sum())} fatal positions. The pre-registered floor of 0.611 "
+                    f"was computed for an effective sample of 298 to 372 positions; this cell is "
+                    f"far below that, so its AUROC is noise whichever direction it points. It is "
+                    f"reported because the specification asks for it, not because it means "
+                    f"anything.")
+    if len(label) - int(label.sum()) < 30:
+        warn.append(f"only {len(label) - int(label.sum())} non-fatal positions, same problem in "
+                    f"the other class.")
+    if warn:
+        out["DO_NOT_INTERPRET"] = warn
     if extra:
         out.update(extra)
     return out
@@ -392,6 +410,12 @@ def main():
             "minus reweighted column entropy - i.e. conservation, the statistic this table already "
             "contains. A POSITIVE CONTROL for the pipeline, not a new finding.",
             -ent[val], lab[val], gene[val], ent[val], burial[val]),
+        "protein_length_alone_reference_bar": report_block(
+            "the gene's protein length, identical for every position in the gene - a score with NO "
+            "residue-level information in it at all. Published bar on the full labelled set: "
+            "pooled 0.585. Recomputing it HERE is the point: if it does not reproduce, the "
+            "published pooled bars are not comparable on this subset.",
+            length[val], lab[val], gene[val], ent[val], burial[val]),
         "burial_reference_bar": report_block(
             "burial = 1 - relative solvent accessibility, a COMPUTED label from a PREDICTED "
             "AlphaFold model. Published bar: pooled 0.599, within-gene 0.568.",

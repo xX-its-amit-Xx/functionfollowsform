@@ -197,7 +197,19 @@ def main():
     if a.run:
         runs = [a.run]
     else:
-        runs = sorted(glob.glob(os.path.join(ROOT, "results", "*", "lab")))[-3:]
+        # ONLY runs of the box being audited. A run folder is named <stamp>-<box>-<tag>, and auditing
+        # one box's truth against another box's lab folder produces false positives that look exactly
+        # like leaks: on 2026-12-02 an ffff-val audit failed because a proto2 agent had legitimately
+        # BOUGHT FBXO42 S443N - a change proto2 did not hold out - and recorded its value -0.1045 in
+        # its notebook, while ffff-val holds that same change out. The agent did nothing wrong and
+        # ffff-val leaked nothing; the audit was comparing unrelated things. Without this filter every
+        # new box inherits a false leak from the history of every older one.
+        runs = sorted(p for p in glob.glob(os.path.join(ROOT, "results", "*", "lab"))
+                      if f"-{a.box}-" in os.path.basename(os.path.dirname(p))
+                      or os.path.basename(os.path.dirname(p)).endswith(f"-{a.box}"))[-3:]
+        if not runs:
+            print(f"(no run folders for {a.box} under results/; the surfaces below are the static ones. "
+                  f"Runs of OTHER boxes are deliberately not scanned - see the comment here.)\n")
     for r in runs:
         if not os.path.isdir(r):
             continue

@@ -348,14 +348,22 @@ def calibratable(sub: tuple[str, str], denoms: dict) -> bool:
 
 
 def load_residue_annotation() -> dict:
-    """gene -> list of (position, canonical_position, ref_aa)."""
+    """gene -> list of (position, canonical_position, ref_aa).
+
+    72 of 31,272 screened residues have NO canonical_position - 50 in PELP1 and 22 in
+    BRCA1 - because they are isoform-specific residues that do not exist in the UniProt
+    canonical sequence (D-300). They are KEPT, with canonical_position = -1, because the
+    screen measures them and alignment A is indexed by screen position anyway. Dropping
+    them would make the prior answer POSITION_NOT_SCREENED for 72 positions that ARE
+    screened, which is a false statement about the data rather than a missing one.
+    """
     path = os.path.join(FEATURES, "residue_annotation.csv")
     out = defaultdict(list)
-    with open(path, newline="", encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            if not r["position"] or not r["canonical_position"] or r["ref_aa"] not in AA_IDX:
-                continue
-            out[r["gene"]].append((int(r["position"]), int(r["canonical_position"]), r["ref_aa"]))
+    for r in csv.DictReader(open(path, newline="", encoding="utf-8")):
+        if not r["position"] or r["ref_aa"] not in AA_IDX:
+            continue
+        cpos = int(r["canonical_position"]) if r["canonical_position"] else -1
+        out[r["gene"]].append((int(r["position"]), cpos, r["ref_aa"]))
     return dict(out)
 
 
@@ -626,6 +634,81 @@ def build(verbose: bool = True) -> dict:
     json.dump(cfg, open(os.path.join(PRIOR_DIR, "prior_config.json"), "w", encoding="utf-8"),
               indent=1)
 
+    n_cov_A = int((D_A[:, 0] > 0).sum())
+    n_cov_B = int((D_B[:, 0] > 0).sum())
+    with open(os.path.join(PRIOR_DIR, "PRIOR-NOTES.md"), "w", encoding="utf-8") as fh:
+        fh.write(
+            "# PRIOR-NOTES.md - what this prior was built on and tuned on\n\n"
+            "Written by `aiscientist/skills/evo_substitution_prior.py --build`. Do not edit "
+            "by hand;\nrerun the build.\n\n"
+            "## Which box\n\n"
+            "- **Built on**: nothing box-specific. The alignments are public orthologue and "
+            "Pfam data and\n  the matrix is published; no label is read by the build.\n"
+            "- **Tuned and scored on**: the **validation split** only - the %d panel genes "
+            "that are NOT\n  ffff-proto5's three held-out targets (%s). Disjointness is "
+            "asserted in code\n  (`score_on_validation`), not promised.\n"
+            "- **Never read**: `sandboxes/ffff-proto5/private/`. No code path in the skill "
+            "or its adapter\n  opens a file under any sandbox; `--selftest` greps both "
+            "deliverables for a line that names\n  proto5 and opens anything, and requires "
+            "the list to be empty.\n"
+            "- **ffff-val as a built box does not exist yet** (`aiscientist/BACKLOG.md`). "
+            "This split is the\n  mechanically disjoint substitute, and the difference "
+            "matters: a built `ffff-val` would have\n  its own label-reliability ceiling, "
+            "while this split borrows the panel-pooled one.\n\n"
+            "## What is in here\n\n"
+            "| file | what it is |\n|---|---|\n"
+            "| `prior_vectors.npy` | float16 (%d, 20), the DEFAULT config's probability "
+            "vectors, columns in the order `%s` |\n"
+            "| `prior_counts.npz` | the Henikoff-reweighted counts and per-position depth "
+            "for sources A and B, so any grid point is recomputable without re-reading the "
+            "alignments |\n"
+            "| `prior_index.csv` | one row per screened position: gene, both index columns, "
+            "which one was used, and the depth per source |\n"
+            "| `prior_matrix.json` | the pi vector and the 380 `p_alt_given_ref` values "
+            "actually used, per model |\n"
+            "| `prior_config.json` | every constant, the swept grid, the index check per "
+            "gene per source, and the n_eff agreement with Q2 |\n"
+            "| `validation_score.json` | the validation-split score, written by the "
+            "adapter's `--refresh-measured-value` |\n"
+            "| `sweep.json` | the whole constant grid, written by `--sweep` |\n\n"
+            "## Coverage, stated as numbers with their measure\n\n"
+            "- positions: **%d** screened residues over **%d** genes.\n"
+            "- alignment A (Ensembl Compara one-to-one orthologues): **%d** of %d positions "
+            "have a column, %.2f%%.\n"
+            "- alignment B (Pfam domain family, per family): **%d** of %d, %.2f%% - a Pfam "
+            "alignment exists only inside a domain, so this is a property of where domains "
+            "are, not of the data's quality.\n"
+            "- the dense 380-per-position table this replaces would be **%s** rows; it is "
+            "never materialised.\n\n"
+            "## Two conventions copied from Q2 rather than chosen here\n\n"
+            "1. The alignment's own human row is **excluded** from the counts. Including the "
+            "query sequence\n   biases every column toward the residue the prior is being "
+            "asked about.\n"
+            "2. Source B is computed **within each Pfam family**, and each column credited "
+            "to the family with\n   the most residues in it. A gene's B file packs several "
+            "families side by side, so pooling\n   them reports an occupied domain column as "
+            "mostly gaps.\n\n"
+            "The build **asserts** that these reproduce Q2's published per-position `n_eff` "
+            "in\n`alignment_depth.csv` to within 1e-3, and exits non-zero otherwise, so a "
+            "second quantity\ncalled `n_eff` cannot start circulating in the project. "
+            "Measured agreement this build:\nsource A max|diff| %s over %s positions; "
+            "source B max|diff| %s over %s. That agreement\nconfirms the IMPLEMENTATION and "
+            "nothing else - it is the same method on the same file, so it\nis one estimate "
+            "and not two agreeing ones (D-034).\n"
+            % (47 - len([g for g in TEST_BOX_TARGETS if g in genes]),
+               ", ".join(TEST_BOX_TARGETS), N, AA, N, len(genes),
+               n_cov_A, N, 100.0 * n_cov_A / N, n_cov_B, N, 100.0 * n_cov_B / N,
+               f"{N * 380:,}",
+               cfg["n_eff_agreement_with_Q2_alignment_depth_csv"]["A"]["max_abs_diff"],
+               cfg["n_eff_agreement_with_Q2_alignment_depth_csv"]["A"]["n_compared"],
+               cfg["n_eff_agreement_with_Q2_alignment_depth_csv"]["B"]["max_abs_diff"],
+               cfg["n_eff_agreement_with_Q2_alignment_depth_csv"]["B"]["n_compared"]))
+    cfg["coverage"] = {"n_positions": N, "n_covered_A": n_cov_A, "n_covered_B": n_cov_B,
+                       "frac_covered_A": round(n_cov_A / N, 4),
+                       "frac_covered_B": round(n_cov_B / N, 4)}
+    json.dump(cfg, open(os.path.join(PRIOR_DIR, "prior_config.json"), "w",
+                        encoding="utf-8"), indent=1)
+
     # The convention match is ENFORCED, not merely reported. If this file's n_eff drifts
     # from Q2's published alignment_depth.csv, two different quantities called n_eff would
     # circulate in the project and a reader could not tell which a number came from.
@@ -744,8 +827,35 @@ class Prior:
                                self.config["alpha_kind"])
         if key not in self._p_cache:
             C, ne, ns = self._source_counts()
+            # each matrix is 31,200 x 20 float64 = 5 MB; keep two, not the whole sweep,
+            # because the machine is shared
+            while len(self._p_cache) >= 2:
+                self._p_cache.pop(next(iter(self._p_cache)))
             self._p_cache[key] = p_vectors(C, ne, self.exch, self.config, n_species=ns)
         return self._p_cache[key]
+
+    def score_only(self, gene: str, position: int, ref_aa: str, alt_aa: str):
+        """The fast path used by the scoring loop: (score, n_eff) or (None, n_eff), with
+        the reference-residue assertion kept and the prose dropped. Returns exactly the
+        same number call() does; it builds no dict and formats no string, which matters
+        when the sweep asks 180 times for 16,633 rows."""
+        k = self._row.get((gene, int(position)))
+        if k is None:
+            return None, 0.0
+        if AA[int(self.ref_code[k])] != ref_aa:
+            raise ValueError("ref_aa mismatch at %s %d: screen has %s, asked about %s"
+                             % (gene, position, AA[int(self.ref_code[k])], ref_aa))
+        C, ne_all, _ = self._source_counts()
+        n_eff = float(ne_all[k])
+        if C[k].sum() <= 0:
+            return None, n_eff
+        p = self.p_matrix()[k]
+        i, j = AA_IDX[ref_aa], AA_IDX[alt_aa]
+        eps = 1e-12
+        if self.config["score_kind"] == "log2_p_alt_over_p_ref":
+            return round(math.log2(max(p[j], eps) / max(p[i], eps)), 4), n_eff
+        pi = self.exch[self.config["model"]]["pi"]
+        return round(math.log2(max(p[j], eps) / pi[j]), 4), n_eff
 
     # -- the answer ---------------------------------------------------------
     def call(self, gene: str, position: int, ref_aa: str, alt_aa: str) -> dict:
@@ -808,13 +918,18 @@ class Prior:
                 "project (D-300, D-036 to D-040)." % (gene, position, obs_ref, ref_aa))
 
         src = self.config["source"]
-        dsrc = "A" if src in ("A", "AB") else "B"
-        n_seqs = int(self.depth[dsrc][k, 0])
-        C, ne_all, _ns_all = self._source_counts()
+        C, ne_all, ns_all = self._source_counts()
         n_eff = float(ne_all[k])
+        n_seqs = int(ns_all[k])
         out["n_seqs"] = n_seqs
         out["n_eff"] = round(n_eff, 4)
-        out["gap_frac"] = round(float(self.depth[dsrc][k, 2]), 4)
+        # gap_frac is a per-alignment quantity, so for the pooled arm the two are reported
+        # rather than averaged: an average of two different denominators means nothing.
+        if src == "AB":
+            out["gap_frac"] = {"A": round(float(self.depth["A"][k, 2]), 4),
+                               "B": round(float(self.depth["B"][k, 2]), 4)}
+        else:
+            out["gap_frac"] = round(float(self.depth[src][k, 2]), 4)
         out["detection_floor"] = round(float(detection_floor(np.array([n_eff]))[0]), 5)
         out["depth_ok"] = bool(n_eff >= float(self.config["n_eff_floor"]))
 
@@ -934,6 +1049,26 @@ def _spearman(x: list[float], y: list[float]) -> float | None:
     return round(num / den, 4) if den else None
 
 
+_SCORING_INPUTS: dict | None = None
+
+
+def _scoring_inputs() -> dict:
+    """Load the baseline module, the per-(editor, cell line) control thresholds and the
+    feature table ONCE per process. Without this the sweep re-imports the baseline and
+    re-reads a 24 MB guide table at every one of its 180 grid points, which turned a
+    6-minute sweep into a 45-minute one on a shared machine."""
+    global _SCORING_INPUTS
+    if _SCORING_INPUTS is None:
+        bl = load_baseline_module()
+        _SCORING_INPUTS = {
+            "bl": bl,
+            "thr": bl.control_thresholds(),
+            "rows": list(csv.DictReader(open(os.path.join(FEATURES, "residue_features.csv"),
+                                             newline="", encoding="utf-8"))),
+        }
+    return _SCORING_INPUTS
+
+
 def score_on_validation(prior: Prior | None = None, config: dict | None = None,
                         verbose: bool = True) -> dict:
     """Score the prior the way features/baseline.py scores the physics baseline, on the
@@ -958,11 +1093,9 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
     scores them +3.0 by fiat, which would make the comparison a comparison of that fiat
     (D-023).
     """
-    bl = load_baseline_module()
+    inp = _scoring_inputs()
+    bl, thr, rows = inp["bl"], inp["thr"], inp["rows"]
     prior = prior or Prior(config)
-    thr = bl.control_thresholds()
-    rows = list(csv.DictReader(open(os.path.join(FEATURES, "residue_features.csv"),
-                                    newline="", encoding="utf-8")))
 
     all_genes = sorted({r["gene"] for r in rows})
     val_genes = sorted(g for g in all_genes if g not in TEST_BOX_TARGETS)
@@ -983,7 +1116,7 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
 
     per_pair, prior_mccs, phys_mccs = [], [], []
     n_no_column = n_scored_rows = 0
-    pooled_prior, pooled_phys, pooled_truth, pooled_rsa = [], [], [], []
+    pooled_prior, pooled_phys, pooled_truth, pooled_rsa, pooled_neff = [], [], [], [], []
     bin_edges = [-99, -3, -2, -1, 0, 1, 99]
     bins: dict[int, dict] = {i: {"n": 0, "n_fatal": 0, "n_2plus_guides": 0,
                                  "n_distinct_changes": set()} for i in range(len(bin_edges) - 1)}
@@ -995,13 +1128,14 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
         if not t:
             continue
         cut = t["threshold_lfc"]
-        keep, pscore, fscore, truth, rsas = [], [], [], [], []
+        keep, pscore, fscore, truth, rsas, neffs = [], [], [], [], [], []
         for r in grp:
             try:
-                a = prior.call(gene, int(r["position"]), r["ref_aa"], r["alt_aa"])
+                sc, n_eff = prior.score_only(gene, int(r["position"]), r["ref_aa"],
+                                             r["alt_aa"])
             except ValueError:
                 continue
-            if a["score"] is None:
+            if sc is None:
                 n_no_column += 1
                 continue
             lfc = bl.f(r, "lfc_mean")
@@ -1010,18 +1144,19 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
             keep.append(r)
             # a MORE NEGATIVE prior means the family avoids this amino acid here, so the
             # fatality score is the negated prior: evaluate() calls the top n_fatal.
-            pscore.append(-a["score"])
+            pscore.append(-sc)
             fscore.append(bl.score_physics(r)[0])
             truth.append(lfc < cut)
             rsas.append(bl.f(r, "rsa"))
+            neffs.append(n_eff)
             sub = "%s->%s" % (r["ref_aa"], r["alt_aa"])
             per_sub[sub]["n"] += 1
-            per_sub[sub]["scores"].append(a["score"])
+            per_sub[sub]["scores"].append(sc)
             if lfc < cut:
                 per_sub[sub]["n_fatal"] += 1
-                per_sub[sub]["fatal_scores"].append(a["score"])
+                per_sub[sub]["fatal_scores"].append(sc)
             for bi in range(len(bin_edges) - 1):
-                if bin_edges[bi] <= a["score"] < bin_edges[bi + 1]:
+                if bin_edges[bi] <= sc < bin_edges[bi + 1]:
                     bins[bi]["n"] += 1
                     bins[bi]["n_fatal"] += int(lfc < cut)
                     bins[bi]["n_distinct_changes"].add((gene, r["position"], r["alt_aa"]))
@@ -1050,9 +1185,33 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
             pooled_phys += fscore
             pooled_truth += truth
             pooled_rsa += rsas
+            pooled_neff += neffs
 
     def mean(v):
         return round(sum(v) / len(v), 4) if v else None
+
+    # --- the second measure. A single near-zero MCC is one measure's answer, and one
+    # metric's zero is not an absence: the thing most likely to hide signal here is that
+    # Henikoff reweighting collapses a deeply sampled but redundant column to n_eff near 1,
+    # so the mixture weight alpha = n_eff - 1 is ~0 and the column contributes nothing.
+    # If the prior works only where a column has real independent depth, THIS is where it
+    # shows, and a pooled number would never reveal it. Reported with the row count,
+    # because a band with 200 rows and a band with 8,000 are not the same evidence.
+    depth_bands = {}
+    for name, lo, hi in (("n_eff_lt_2", 0.0, 2.0), ("n_eff_2_to_10", 2.0, 10.0),
+                         ("n_eff_10_to_20", 10.0, 20.0), ("n_eff_ge_20", 20.0, 1e9)):
+        idx = [i for i, v in enumerate(pooled_neff) if lo <= v < hi]
+        tr = [pooled_truth[i] for i in idx]
+        if len(idx) < 40 or not (0 < sum(tr) < len(tr)):
+            depth_bands[name] = {"n": len(idx), "n_fatal": sum(tr), "mcc_prior": None,
+                                 "mcc_physics": None,
+                                 "note": "fewer than 40 rows, or no variation in the label"}
+            continue
+        ep = bl.evaluate([pooled_prior[i] for i in idx], tr)
+        ef = bl.evaluate([pooled_phys[i] for i in idx], tr)
+        depth_bands[name] = {"n": len(idx), "n_fatal": sum(tr),
+                             "mcc_prior": ep and ep.get("mcc"),
+                             "mcc_physics": ef and ef.get("mcc")}
 
     # --- confound check 3: burial. If the prior adds nothing INSIDE a burial band it has
     # re-expressed Track 1's input and the two tracks are one witness, not two.
@@ -1143,6 +1302,13 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
                     "decide WHICH pairs clear the gate, which is what this correlation "
                     "looks for.",
             },
+            "alignment_depth_bands": depth_bands,
+            "alignment_depth_note": "the SECOND measure, because one metric's zero is not "
+                "an absence. alpha = n_eff - 1, so a column with n_eff near 1 contributes "
+                "nothing and the pooled score is dominated by rows where the prior is "
+                "effectively just the published matrix. If the prior has any signal it is "
+                "in the deep bands; if the deep bands are also near zero, the pooled zero "
+                "is a property of the prior and not of the mixture weight.",
             "burial_bands": burial,
             "burial_note": "if the prior's MCC inside a burial band is near zero while its "
                            "pooled MCC is not, the prior has re-expressed Track 1's burial "
@@ -1201,9 +1367,14 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
               % out["confounds"]["spearman_prior_vs_physics_same_rows"])
         print("  prior vs predicted rsa : %s"
               % out["confounds"]["spearman_prior_vs_rsa"])
+        for name, v in depth_bands.items():
+            print("  depth  %-22s n=%-6s fatal=%-5s mcc_prior=%-9s mcc_physics=%s"
+                  % (name, v["n"], v.get("n_fatal"), v.get("mcc_prior"),
+                     v.get("mcc_physics")))
         for name, v in burial.items():
-            print("  burial %-22s n=%s mcc_prior=%s mcc_physics=%s"
-                  % (name, v["n"], v.get("mcc_prior"), v.get("mcc_physics")))
+            print("  burial %-22s n=%-6s fatal=%-5s mcc_prior=%-9s mcc_physics=%s"
+                  % (name, v["n"], v.get("n_fatal"), v.get("mcc_prior"),
+                     v.get("mcc_physics")))
         print("  calibration by bin (score, n, fatal fraction, distinct changes):")
         for b in out["calibration_by_score_bin"]:
             print("    %-12s n=%-6s fatal=%-7s distinct=%s"
