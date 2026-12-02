@@ -1039,6 +1039,32 @@
       "null"
      ],
      "description": "The silent-guide floor for the synonymous class of the residue named in the request - how many such guides, their mean log2 fold change, and the share below the fatal cut although no amino acid changed. Null when the reference residue is unknown here or too few silent guides edited that codon."
+    },
+    "n_edits": {
+     "type": "integer",
+     "description": "How many amino-acid changes this guide makes. More than one means it carries a bystander, and the value carries the bystander too."
+    },
+    "also_changes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "The other amino-acid changes this same guide makes - the bystanders whose effect is inside the value."
+    },
+    "n_guides_single_edit": {
+     "type": "integer",
+     "description": "How many of this change's guides make exactly one amino-acid change, so their value is attributable to it alone."
+    },
+    "n_guides_with_bystander": {
+     "type": "integer",
+     "description": "How many of this change's guides also change another residue."
+    },
+    "bystander_note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Present when at least one guide behind this value carries a bystander."
     }
    },
    "required": [

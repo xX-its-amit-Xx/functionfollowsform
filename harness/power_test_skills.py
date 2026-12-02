@@ -140,12 +140,19 @@ def harvest(cases):
         best = None
         for label, fn in sc.as_call(mod):
             got = fn(changes)
-            if isinstance(got, list) and len(got) == len(changes):
-                n = sum(1 for r in got if r is not None)
-                if best is None or n > best[0]:
-                    best = (n, got, label)
-                if n == len(changes):
-                    break
+            if not isinstance(got, list) or len(got) != len(changes):
+                continue
+            # An adapter handed the wrong argument shape returns {"error": ...} per change. Counting
+            # those as answers is what made backbone_geometry look like it answered nothing for two
+            # ticks (D-073), so a shape that returns nothing but errors is skipped, and the shape that
+            # yields the most SEVERITIES wins rather than the most non-None objects.
+            if all(sc.is_error(r) for r in got):
+                continue
+            n = sum(1 for r in got if sc.number_of(r) is not None)
+            if best is None or n > best[0]:
+                best = (n, got, label)
+            if n == len(changes):
+                break
         if best is None:
             print(f"  {name}: no convention answered")
             continue

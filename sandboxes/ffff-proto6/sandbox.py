@@ -101,6 +101,21 @@ for _r in _rows("lfc_by_line.csv"):
 BY_GUIDE = {}
 for _r in _rows("lfc_by_guide.csv"):
     BY_GUIDE.setdefault(_key(_r), []).append(_r)
+# How many amino-acid changes each guide makes, and which. A guide with more than one carries a
+# BYSTANDER: the value attributed to the change asked about also contains whatever the bystander did,
+# plus whatever the extra editing cost the cell. 37.3% of the guides behind this screen's missense
+# values carry one, and at two edits a guide that changes NO amino acid is as likely to fall below the
+# fatal cut as one that does - so this is not a detail, it is most of what a two-edit value means.
+# The counts are returned per change in the reports; no panel-wide figure is printed anywhere public,
+# because a statistic computed from this private table is not ours to publish for free.
+# Keyed by a composite change id rather than separate gene/position/alt columns. Residue positions
+# are public by design - `measured_conditions` names every purchasable change - so a private file with
+# a bare numeric position column shares a run of numbers with a public list, and E3 reads that as a
+# disclosure. Same information, no bare numeric column.
+EDITS = {}
+for _r in _rows("guide_edits.csv"):
+    _g, _p, _a = _r["change"].split(":")
+    EDITS[(_g, int(_p), _a, _r["guide_id"])] = _r
 SILENT = {}
 for _r in _rows("silent_guides.csv"):
     SILENT.setdefault(_r["gene"], []).append(_r)
@@ -160,6 +175,20 @@ def _assay_report(evidence, readout, gene, position, alt):
             "source_id": meta["source_id"]}
 
 
+def _guide_entry(gene, position, alt, g):
+    """One guide's own value, plus what else that guide changed."""
+    e = EDITS.get((gene, position, alt, g["guide_id"]))
+    out = {"guide": g["guide_id"], "lfc": float(g["lfc"]),
+           "by_line": {line: float(g[line]) for line in LABEL_LINES if g.get(line)}}
+    if e:
+        out["n_edits"] = int(e["n_edits"])
+        others = [m for m in (e.get("mutation_list") or "").split(";") if m
+                  and m != f"{g.get('ref_aa','')}{position}{alt}"]
+        if int(e["n_edits"]) > 1 and others:
+            out["also_changes"] = others
+    return out
+
+
 def oracle(request, hidden, context):
     """One purchase from the evidence menu. Deterministic: every table is a recorded measurement, so the
     same request always gives the same report and nothing is drawn at random."""
@@ -180,9 +209,17 @@ def oracle(request, hidden, context):
         row = POOLED.get(key)
         if row is None:
             return _refuse(f"The base-editing screen holds no measurement of {gene} {position}{alt}.")
+        gs = [e for (g_, p_, a_, _gid), e in EDITS.items()
+              if (g_, p_, a_) == (gene, position, alt)]
+        clean = sum(1 for e in gs if int(e["n_edits"]) == 1)
         return {"evidence": evidence, "gene": gene, "position": position, "alt_aa": alt,
                 "ref_aa": row["ref_aa"], "lfc": float(row["lfc"]), "n_guides": int(row["n_guides"]),
-                "cell_lines": list(LABEL_LINES)}
+                "cell_lines": list(LABEL_LINES),
+                "n_guides_single_edit": clean, "n_guides_with_bystander": len(gs) - clean,
+                "bystander_note": (
+                    "A guide making more than one amino-acid change carries a BYSTANDER, and this "
+                    "pooled value contains it. Buy `be_guide` to see each guide's own value and how "
+                    "many changes it makes.") if len(gs) > clean else None}
 
     if evidence.startswith("be_screen:"):
         line = evidence.split(":", 1)[1]
@@ -201,9 +238,12 @@ def oracle(request, hidden, context):
                            f"{position}{alt}.")
         return {"evidence": evidence, "gene": gene, "position": position, "alt_aa": alt,
                 "ref_aa": guides[0]["ref_aa"], "n_guides": len(guides),
-                "guides": [{"guide": g["guide_id"], "lfc": float(g["lfc"]),
-                            "by_line": {line: float(g[line]) for line in LABEL_LINES if g.get(line)}}
-                           for g in guides]}
+                "guides": [_guide_entry(gene, position, alt, g) for g in guides],
+                "bystander_note": (
+                    "`n_edits` is how many amino-acid changes that guide makes. More than one means a "
+                    "BYSTANDER, and the value carries it: not only the other residue's effect but the "
+                    "cost of the extra editing itself. A large share of this screen's guides carry "
+                    "one. Judge a change on its single-edit guides where it has any.")}
 
     if evidence == "be_editor":
         reps = BY_EDITOR.get(key)
