@@ -89,48 +89,86 @@ def main():
     ids = list(cases)
     changes = [{"gene": cases[i]["gene"], "position": cases[i]["position"],
                 "ref_aa": cases[i].get("ref_aa"), "alt_aa": cases[i]["alt_aa"]} for i in ids]
-    mod = sc.load(os.path.join(sc.SKILLS, sc.ADAPTERS["physics_verdict"]))
-    got = None
-    for _label, fn in sc.as_call(mod):
-        r = fn(changes)
-        if isinstance(r, list) and len(r) == len(changes) and not all(sc.is_error(x) for x in r):
-            got = r
-            break
-    if got is None:
-        raise SystemExit("physics_verdict returned nothing usable")
+    def severities(adapter_name):
+        rel = sc.ADAPTERS.get(adapter_name)
+        if not rel:
+            return None
+        path = os.path.join(sc.SKILLS, rel)
+        if not os.path.isfile(path):
+            path = os.path.join(sc.SKILLS, "adapters", os.path.basename(rel))
+        try:
+            mod = sc.load(path)
+        except Exception:                                             # noqa: BLE001
+            return None
+        for _label, fn in sc.as_call(mod):
+            try:
+                r = fn(changes)
+            except Exception:                                         # noqa: BLE001
+                continue
+            if isinstance(r, list) and len(r) == len(changes) and not all(sc.is_error(x) for x in r):
+                return r
+        return None
 
-    rows = []
-    for cid, res in zip(ids, got):
-        sev = sc.number_of(res)
-        y = cases[cid].get("target")   # negated lfc: higher = more damaging, same sense as severity
-        if sev is None or y is None:
-            continue
-        rows.append((cases[cid]["gene"], float(sev), float(y)))
+    def vep_severities():
+        """PolyPhen from the cache. It is the control that matters: an external tool, built by people
+        who never saw this project, so if IT is also weaker on our three target proteins then the
+        proteins are harder and the weakness is not ours."""
+        import json as _json
+        cp = os.path.join(ROOT, "aiscientist", "skills", "data", "vep_scores.json")
+        if not os.path.isfile(cp):
+            return None
+        cache = _json.load(open(cp, encoding="utf-8"))
+        out = []
+        for cid in ids:
+            c = cases[cid]
+            key = next((k for k in (cid, f'{c["gene"]}_{c["ref_aa"]}{c["position"]}{c["alt_aa"]}')
+                        if k in cache), None)
+            e = cache.get(key) if key else None
+            pp = (e or {}).get("polyphen")
+            # the numbering guard from score_vep_oracle: VEP's own reference residue must equal ours
+            aa = (e or {}).get("amino_acids") or ""
+            ref = aa.split("/")[0] if "/" in aa else None
+            ok = e and pp is not None and ref == c.get("ref_aa") and e.get("protein_start") == c["position"]
+            out.append({"severity": float(pp)} if ok else {"error": "no verified VEP score"})
+        return out
 
-    allr = [(s, y) for _, s, y in rows]
-    outr = [(s, y) for g, s, y in rows if g not in TEST_TARGETS]
-    inr = [(s, y) for g, s, y in rows if g in TEST_TARGETS]
+    SIGNALS = [("physics_verdict", severities("physics_verdict")),
+               ("evo_substitution_prior", severities("evo_substitution_prior")),
+               ("evo_witness", severities("evo_witness")),
+               ("VEP PolyPhen (external)", vep_severities())]
 
-    print(f"usable changes with a severity and a measured value: {len(rows)}")
-    print(f"  in the test box's target proteins (BRCA1, HNRNPU, MED12): {len(inr)}")
-    print(f"  everywhere else:                                          {len(outr)}\n")
-
-    hdr = f"{'set':<42}{'n':>7}{'Spearman':>11}   95% interval"
+    hdr = (f"{'signal':<26}{'all':>9}{'n':>6}   {'TARGETS ONLY':>13}{'n':>5}   "
+           f"{'targets removed':>16}{'n':>6}")
     print(hdr)
-    print("-" * (len(hdr) + 6))
-    for name, pairs in (("all measurable changes (as reported)", allr),
-                        ("TEST TARGET PROTEINS ONLY", inr),
-                        ("test target proteins REMOVED", outr)):
-        if len(pairs) < 8:
-            print(f"{name:<42}{len(pairs):>7}   too few")
+    print("-" * (len(hdr) + 2))
+    for name, got in SIGNALS:
+        if got is None:
+            print(f"{name:<26}   unavailable")
             continue
-        v = spearman([a for a, _ in pairs], [b for _, b in pairs])
-        lo, hi = boot(pairs)
-        print(f"{name:<42}{len(pairs):>7}{v:>+11.4f}   [{lo:+.4f}, {hi:+.4f}]")
-    print("-" * (len(hdr) + 6))
-    print("\nRead the intervals, not just the point estimates: a smaller set widens the interval, which")
-    print("is not the same thing as an effect disappearing. The question is whether the interval with")
-    print("the target proteins removed still excludes zero.")
+        rows = []
+        for cid, res in zip(ids, got):
+            sev = sc.number_of(res)
+            y = cases[cid].get("target")
+            if sev is None or y is None:
+                continue
+            rows.append((cases[cid]["gene"], float(sev), float(y)))
+        allr = [(s_, y) for _, s_, y in rows]
+        inr = [(s_, y) for g, s_, y in rows if g in TEST_TARGETS]
+        outr = [(s_, y) for g, s_, y in rows if g not in TEST_TARGETS]
+        def fmt(pairs):
+            if len(pairs) < 8:
+                return "   too few", len(pairs)
+            v = spearman([a for a, _ in pairs], [b for _, b in pairs])
+            return f"{v:>+9.4f}", len(pairs)
+        a_, na = fmt(allr); i_, ni = fmt(inr); o_, no = fmt(outr)
+        print(f"{name:<26}{a_}{na:>6}   {i_:>13}{ni:>5}   {o_:>16}{no:>6}")
+    print("-" * (len(hdr) + 2))
+    print()
+    print("TEST_TARGETS are BRCA1, HNRNPU and MED12 - the proteins the box scores. VEP PolyPhen")
+    print("excludes BRCA1 and HNRNPU by design (their screen numbering is not canonical), so its")
+    print("TARGETS column is MED12 only; that is stated rather than hidden because it weakens it as")
+    print("a control without destroying it.")
+
     return 0
 
 
