@@ -2259,3 +2259,22 @@ Last tick I said the validation comparator was thin, 55 of 346, and named why. D
 | **ALL THREE** | **133** | **-0.0119** | **+0.3114** | **[+0.149, +0.471]** |
 **Not a composition artifact this time** - ours exceeds VEP on all three genes individually, so the aggregate is not carried by the mix. **No ratios are quoted**, because a ratio against a denominator at zero is noise with a decimal point. Only EEF2's own interval excludes zero; NF1's and FBXO42's do not.
 **AND A LIMITATION THIS EXPOSES IN D-116.** That table compared BRCA1 and HNRNPU at full measurable coverage against **MED12 at 19%, labelled only** - mixed regimes, and we now know which direction that bias runs. MED12 is fetched now, but **I could not cleanly re-measure D-116**: the abstention filter from D-120 changed between then and now, so re-running alters coverage *and* convention at once, and the matched-and-committed n fell to 17 for BRCA1 and 19 for HNRNPU. Two changes in one comparison is uninterpretable and those n are too small to report. **Stated as unresolved rather than answered with a confounded table.**
+
+## D-130 (2026-12-02, tick 67): D-116's PER-GENE conclusions survive; its AGGREGATE does not. The "VEP is 2x better" headline was weighted by a coverage accident.
+Tick 66 changed two things at once and I refused to read the result. This tick isolates them, after first **reproducing D-116's conditions exactly** - MED12 restricted to labelled changes, `number_of` with abstentions included - which returns +0.3354 against +0.1645 on 182 changes and every per-gene row matching. The reconstruction is sound, so B and C can be trusted.
+| | MED12 coverage | convention | ALL n | VEP | ours |
+|---|---|---|---|---|---|
+| **A** D-116 reproduced | labelled only | abstentions in | 182 | **+0.3354** | **+0.1645** |
+| **B** one change: coverage | **full** | abstentions in | **348** | **+0.0821** | +0.0526 |
+| **C** one change: convention | labelled only | **committed only** | **56** | +0.4254 | +0.0894 |
+| D both (tick 66) | full | committed only | 121 | +0.0265 | +0.1125 |
+**B IS THE WELL-MOTIVATED SINGLE CHANGE and it dismantles the headline.** D-116 said VEP beat our skill 2.0x on the test box. With MED12 at full coverage that becomes **+0.0821 against +0.0526** - both close to zero. The 2.0x was real arithmetic on the set it was computed over, and that set gave MED12 a **24% weight (44 of 182)** when its true share is **60% (210 of 348)**. MED12 is the hardest of the three (D-117), so under-weighting it flattered both tools and VEP more.
+**THE PER-GENE ROWS, WHICH ARE WHAT SURVIVE:**
+| gene | VEP | ours | |
+|---|---|---|---|
+| BRCA1 (n=89) | +0.2259 | +0.1082 | VEP 2.1x - unchanged from D-116 |
+| HNRNPU (n=49) | +0.5759 | +0.3387 | VEP 1.7x - unchanged from D-116 |
+| **MED12 (n=210)** | **-0.0390** | **+0.0521** | **ours better; was +0.0673 on 44 labelled** |
+So D-116's per-gene story stands on two of three genes and MED12's VEP figure corrects downward, in the same direction and for the same reason as EEF2's reversal in D-129: **a labelled subset holds its classes 0.5457 log units apart by construction, and a predictor measured only there is measured on an easier problem.**
+**C SHOWS WHY THE CONVENTION CHANGE MUST NOT BE FOLDED IN.** Honouring abstention cuts the matched set from 182 to **56** - physics_verdict commits on under a third of the test targets - and the numbers move erratically at that size: HNRNPU swings to **-0.2597 on n=19**, BRCA1's VEP to +0.8191 on n=17. Those are not findings, they are small samples. **The test-box comparison should be read at B, not at C or D.**
+**AND THE GENERAL LESSON, which is the fifth variation on the same theme this session.** An aggregate over heterogeneous groups is a weighted average, and the weights are set by whatever happened to be measured. D-116's weights came from how far an old fetch had got, not from anything about the biology. **Per-gene rows with their n beside them cannot do this; aggregates can and did.**
