@@ -191,6 +191,22 @@ DEFAULT_CONFIG = {
 # score_kind = log2(p_alt/p_ref) positive for almost everything at low alpha, and that
 # score_kind must not be read as a conservation score at low n_eff. The default
 # score_kind, log2(p_alt/pi_alt), does not have this problem.
+#
+# A THIRD score_kind, log2_p_alt_over_p_consensus, added 2026-12-02. It exists because of the SAME
+# missing diagonal, approached from the other side. The emperor's report of that date proposed either
+# giving P a diagonal - which means inventing a stay-probability, a free parameter nobody can set from
+# the data - or scoring the alternative residue against the COLUMN'S OWN CONSENSUS instead of the
+# global background. The second is parameter-free: p.max() is whichever residue this column most
+# expects, so log2(p_alt / p_consensus) asks "how much less likely is this substitution than the thing
+# this position actually wants", and it never touches p[ref], which is the quantity the absent diagonal
+# corrupts. It is NOT the default and does not replace anything: the delivered object stays the
+# specified object, and a score definition changed because validation preferred it would be validation
+# tuning rather than a correction.
+#
+# DIRECTION, fixed before measuring and not after: all three kinds are log-odds in favour of the
+# substitution, so a HIGHER score means the column tolerates it MORE, which means LESS damaging. A
+# severity must therefore be the NEGATED score. That is stated here so that nobody later picks the
+# sign that scores better.
 SIZE_LIMIT_BYTES = 5 * 1024 * 1024
 
 
@@ -609,7 +625,8 @@ def build(verbose: bool = True) -> dict:
         "default": DEFAULT_CONFIG,
         "swept_grid": {"B": [1, 3, 10, 30, 100],
                        "model": ["lg", "wag", "dayhoff_paml"],
-                       "score_kind": ["log2_p_alt_over_background", "log2_p_alt_over_p_ref"],
+                       "score_kind": ["log2_p_alt_over_background", "log2_p_alt_over_p_ref",
+                                      "log2_p_alt_over_p_consensus"],
                        "source": ["A", "B", "AB"],
                        "alpha_kind": ["n_eff_minus_1", "n_species_minus_1"]},
         "n_positions": N,
@@ -874,6 +891,8 @@ class Prior:
         eps = 1e-12
         if self.config["score_kind"] == "log2_p_alt_over_p_ref":
             return round(math.log2(max(p[j], eps) / max(p[i], eps)), 4), n_eff
+        if self.config["score_kind"] == "log2_p_alt_over_p_consensus":
+            return round(math.log2(max(p[j], eps) / max(float(p.max()), eps)), 4), n_eff
         pi = self.exch[self.config["model"]]["pi"]
         return round(math.log2(max(p[j], eps) / pi[j]), 4), n_eff
 
@@ -969,6 +988,10 @@ class Prior:
         eps = 1e-12
         if self.config["score_kind"] == "log2_p_alt_over_p_ref":
             out["score"] = round(math.log2(max(p[j], eps) / max(p[i], eps)), 4)
+        elif self.config["score_kind"] == "log2_p_alt_over_p_consensus":
+            out["score"] = round(math.log2(max(p[j], eps) / max(float(p.max()), eps)), 4)
+            out["p_consensus"] = round(float(p.max()), 6)
+            out["consensus_aa"] = AA[int(p.argmax())]
         else:
             out["score"] = round(math.log2(max(p[j], eps) / pi[j]), 4)
         out["p_alt"] = round(float(p[j]), 6)
