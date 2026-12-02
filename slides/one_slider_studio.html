@@ -33,6 +33,18 @@
     --font-mono: 'Consolas', 'SFMono-Regular', 'Cascadia Mono', Menlo, Monaco, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background: rgba(15, 23, 42, 0.075);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .chip-btn[class*="active"] code, .nav-tab.active code {
+    background: rgba(255, 255, 255, 0.2);
+    color: inherit;
+  }
   html, body {
     width: 100vw;
     height: 100vh;
@@ -699,7 +711,7 @@
             <div class="quad-hdr">
               <div class="quad-hdr-title">
                 <span class="pill pill-teal">PANEL 2</span>
-                <span>27 Real BroadBox Runs (1,208 Buys) &amp; 60-Credit `ffff-proto6` Menu</span>
+                <span>27 Real BroadBox Runs (1,208 Buys) &amp; 60-Credit <code>ffff-proto6</code> Menu</span>
               </div>
               <button class="quad-jump" onclick="setMode(2)">Expand Panel 2 ↗</button>
             </div>
@@ -711,7 +723,7 @@
             <div class="quad-hdr">
               <div class="quad-hdr-title">
                 <span class="pill pill-purple">PANEL 3</span>
-                <span>Sandbox Evolution (`proto1→proto6`), Length DAG (`r=+0.844`) &amp; No-Leak</span>
+                <span>Sandbox Evolution (<code>proto1→proto6</code>), Length DAG (<code>r=+0.844</code>) &amp; No-Leak</span>
               </div>
               <button class="quad-jump" onclick="setMode(3)">Expand Panel 3 ↗</button>
             </div>
@@ -723,7 +735,7 @@
             <div class="quad-hdr">
               <div class="quad-hdr-title">
                 <span class="pill pill-amber">PANEL 4</span>
-                <span>Stepwise Functional Assays &amp; The `KRAS S17N` Distinguishing Purchase</span>
+                <span>Stepwise Functional Assays &amp; The <code>KRAS S17N</code> Distinguishing Purchase</span>
               </div>
               <button class="quad-jump" onclick="setMode(4)">Expand Panel 4 ↗</button>
             </div>
@@ -757,7 +769,7 @@
             <div class="card" id="p1-card-rloop" style="height:444px;display:flex;flex-direction:column;">
               <div class="sec-hdr">
                 <div>
-                  <div class="sec-title">A. Animated Cas9-D10A + rAPOBEC1 R-Loop (`BRCA1 L51F + L52F` Bystander)</div>
+                  <div class="sec-title">A. Animated Cas9-D10A + rAPOBEC1 R-Loop (<code>BRCA1 L51F + L52F</code> Bystander)</div>
                   <div class="sec-sub">Hydrolytic C4 deamination (-NH₂ → =O uracil, read as T) inside ssDNA positions 4–8</div>
                 </div>
                 <div style="display:flex;gap:4px;" id="rloop-state-btns">
@@ -773,7 +785,7 @@
             <div class="card" id="p1-card-tiling" style="height:436px;display:flex;flex-direction:column;">
               <div class="sec-hdr">
                 <div>
-                  <div class="sec-title">B. PAM `5'-NGG-3'` Tiling Density (`142 / 1,863 = 7.6%`) &amp; `BE3D` 6Å Sphere</div>
+                  <div class="sec-title">B. PAM <code>5'-NGG-3'</code> Tiling Density (<code>142 / 1,863 = 7.6%</code>) &amp; <code>BE3D</code> 6Å Sphere</div>
                   <div class="sec-sub">84% of held-out changes rest on 1 guide (2 guides differ by 0.349 LFC); 3D core enriches 2.29×</div>
                 </div>
                 <span class="pill pill-teal">BE3D &lt; 6Å</span>
@@ -786,8 +798,8 @@
           <div class="card" id="p1-card-codon" style="display:flex;flex-direction:column;">
             <div class="sec-hdr">
               <div>
-                <div class="sec-title">C. Interactive `20 × 19 = 380` Codon Reachability Matrix</div>
-                <div class="sec-sub">Rows = WT residue (`ref_aa`), Cols = mutant (`alt_aa`) · Click or hover any substitution</div>
+                <div class="sec-title">C. Interactive <code>20 × 19 = 380</code> Codon Reachability Matrix</div>
+                <div class="sec-sub">Rows = WT residue (<code>ref_aa</code>), Cols = mutant (<code>alt_aa</code>) · Click or hover any substitution</div>
               </div>
               <span class="pill pill-red">CBE: 26/380 (6.8%)</span>
             </div>
@@ -796,8 +808,8 @@
               <button class="chip-btn active" data-cf="all" style="padding:4px 9px;font-size:11px;">All 380</button>
               <button class="chip-btn" data-cf="cbe" style="padding:4px 9px;font-size:11px;">CBE 26 (Our Data)</button>
               <button class="chip-btn" data-cf="abe" style="padding:4px 9px;font-size:11px;">ABE 26 (0 Overlap)</button>
-              <button class="chip-btn" data-cf="flips" style="padding:4px 9px;font-size:11px;">8 Charge Flips (`E→K` Sole CBE)</button>
-              <button class="chip-btn" data-cf="pro" style="padding:4px 9px;font-size:11px;">Proline `*→P` (0 / 19,578!)</button>
+              <button class="chip-btn" data-cf="flips" style="padding:4px 9px;font-size:11px;">8 Charge Flips (<code>E→K</code> Sole CBE)</button>
+              <button class="chip-btn" data-cf="pro" style="padding:4px 9px;font-size:11px;">Proline <code>*→P</code> (0 / 19,578!)</button>
               <button class="chip-btn" data-cf="snv1" style="padding:4px 9px;font-size:11px;">Any 1-nt SNV (150)</button>
             </div>
 
@@ -831,7 +843,7 @@
               <!-- 1. Bystander bar -->
               <div style="background:var(--bg-alt);border:1px solid var(--border-lt);border-radius:10px;padding:9px 11px;">
                 <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:5px;">
-                  <span>1. Bystander Co-Edits (`68,526` ClinVar sgRNAs)</span>
+                  <span>1. Bystander Co-Edits (<code>68,526</code> ClinVar sgRNAs)</span>
                   <span style="color:var(--purple);">41.2% Multi-Edit!</span>
                 </div>
                 <div style="height:24px;border-radius:6px;overflow:hidden;display:flex;font-size:11px;font-weight:800;color:#fff;">
@@ -840,29 +852,29 @@
                   <div style="width:28.33%;background:#64748b;display:flex;align-items:center;justify-content:center;" title="19,412 guides with no editable ClinVar C in window (28.3%)">19,412 No C</div>
                 </div>
                 <div style="font-size:11.3px;color:var(--ink-2);margin-top:5px;">
-                  `BRCA1 L51F` pooled LFC = <b>-1.2243</b>, but guide `#700` (`n_edits=2`) co-mutates <b>`L52F`</b> (`be_guide`, 2 cr).
+                  <code>BRCA1 L51F</code> pooled LFC = <b>-1.2243</b>, but guide <code>#700</code> (<code>n_edits=2</code>) co-mutates <b><code>L52F</code></b> (<code>be_guide</code>, 2 cr).
                 </div>
               </div>
 
               <!-- 2. Silent control floor -->
               <div style="background:var(--bg-alt);border:1px solid var(--border-lt);border-radius:10px;padding:9px 11px;">
                 <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:6px;">
-                  <span>2. Codon-Biased `silent_control` Floor (True ΔAA = 0)</span>
+                  <span>2. Codon-Biased <code>silent_control</code> Floor (True ΔAA = 0)</span>
                   <span style="color:var(--red);">Cut &lt; -0.8547</span>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:5px;font-size:11.5px;">
                   <div style="display:grid;grid-template-columns:168px 1fr 126px;align-items:center;gap:7px;">
-                    <span style="font-weight:700;">Leu class (`n=1,281`)</span>
+                    <span style="font-weight:700;">Leu class (<code>n=1,281</code>)</span>
                     <div style="height:14px;background:#e2e8f0;border-radius:4px;overflow:hidden;"><div style="width:24.4%;height:100%;background:var(--teal);"></div></div>
                     <span style="font-family:var(--font-mono);font-weight:700;color:var(--teal);">6.1% (-0.025)</span>
                   </div>
                   <div style="display:grid;grid-template-columns:168px 1fr 126px;align-items:center;gap:7px;">
-                    <span style="font-weight:700;">39-Gene Panel (`n=5,328`)</span>
+                    <span style="font-weight:700;">39-Gene Panel (<code>n=5,328</code>)</span>
                     <div style="height:14px;background:#e2e8f0;border-radius:4px;overflow:hidden;"><div style="width:34.4%;height:100%;background:var(--blue);"></div></div>
                     <span style="font-family:var(--font-mono);font-weight:700;color:var(--blue);">8.6% (-0.049)</span>
                   </div>
                   <div style="display:grid;grid-template-columns:168px 1fr 126px;align-items:center;gap:7px;">
-                    <span style="font-weight:700;">BRCA1 silent (`n=156`)</span>
+                    <span style="font-weight:700;">BRCA1 silent (<code>n=156</code>)</span>
                     <div style="height:14px;background:#e2e8f0;border-radius:4px;overflow:hidden;"><div style="width:74.4%;height:100%;background:var(--red);"></div></div>
                     <span style="font-family:var(--font-mono);font-weight:700;color:var(--red);">18.6% (-0.296)</span>
                   </div>
@@ -892,14 +904,14 @@
                   </div>
                 </div>
                 <div style="font-size:11.3px;color:#7c2d12;line-height:1.35;">
-                  <b>3-Valued Truth (`D-045`):</b> <b>539</b> Fatal · <b>541</b> Tolerated (≥2 guides above cut) · <b>2,387</b> Undetermined. Guide count hidden on held-out rows (`"fatal iff 1 guide"` = MCC <b>+0.8662</b>).
+                  <b>3-Valued Truth (<code>D-045</code>):</b> <b>539</b> Fatal · <b>541</b> Tolerated (≥2 guides above cut) · <b>2,387</b> Undetermined. Guide count hidden on held-out rows (<code>"fatal iff 1 guide"</code> = MCC <b>+0.8662</b>).
                 </div>
               </div>
 
               <!-- 4. A375 BE3/BE4 Replicate Ceiling -->
               <div style="background:var(--blue-lt);border:1.5px solid #93c5fd;border-radius:10px;padding:9px 11px;">
                 <div style="font-size:12.5px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">
-                  4. True Technical Replicate Ceiling (`A375` BE3 vs BE4: `3,256` Shared Changes)
+                  4. True Technical Replicate Ceiling (<code>A375</code> BE3 vs BE4: <code>3,256</code> Shared Changes)
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:5px;">
                   <div style="background:#fff;border-radius:6px;padding:5px;">
@@ -916,7 +928,7 @@
                   </div>
                 </div>
                 <div style="font-size:11.2px;color:#1e3a8a;">
-                  Mean gap = <b>0.2032 LFC</b> (~1/3 editor-specific!). Pooled cross-guide ceiling = <b>+0.441–0.462</b> (physics `+0.091` = 20% → 5× headroom).
+                  Mean gap = <b>0.2032 LFC</b> (~1/3 editor-specific!). Pooled cross-guide ceiling = <b>+0.441–0.462</b> (physics <code>+0.091</code> = 20% → 5× headroom).
                 </div>
               </div>
             </div>
@@ -932,13 +944,13 @@
           <div class="panel-banner-left">
             <span class="pill pill-teal">PANEL 2 · BUDGETED ACQUISITION</span>
             <div>
-              <div class="panel-h2">How Agents Spend Under a 60-Credit Budget: 27 Live BroadBox Runs vs `ffff-proto6` Menu</div>
+              <div class="panel-h2">How Agents Spend Under a 60-Credit Budget: 27 Live BroadBox Runs vs <code>ffff-proto6</code> Menu</div>
             </div>
           </div>
           <div class="filter-group" id="p2-var-filters">
             <button class="chip-btn active-teal" data-vf="all">All 27 Active (1,208 Buys)</button>
-            <button class="chip-btn" data-vf="no_web">`no_web` (13 Runs · Med 60/60 cr)</button>
-            <button class="chip-btn" data-vf="web">`web` (14 Runs · Med 26 cr)</button>
+            <button class="chip-btn" data-vf="no_web"><code>no_web</code> (13 Runs · Med 60/60 cr)</button>
+            <button class="chip-btn" data-vf="web"><code>web</code> (14 Runs · Med 26 cr)</button>
             <button class="chip-btn" id="btn-toggle-stopped">5 Safety-Stopped (0-Buy) Note</button>
           </div>
         </div>
@@ -949,7 +961,7 @@
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <div>
                 <div class="sec-title">A. Empirical BroadBox Overnight Replay — Step <span id="p2-step-lbl" style="color:var(--teal);font-family:var(--font-mono);">60</span> / 60</div>
-                <div class="sec-sub">Solid = `no_web` (13 active, med 60 cr) · Dashed = `web` (14 active, med 26 cr; stops once Zenodo/lit found)</div>
+                <div class="sec-sub">Solid = <code>no_web</code> (13 active, med 60 cr) · Dashed = <code>web</code> (14 active, med 26 cr; stops once Zenodo/lit found)</div>
               </div>
               <span class="pill pill-dark" id="p2-live-counter">1,208 / 1,208 buys</span>
             </div>
@@ -968,8 +980,8 @@
 
             <!-- Stopped runs callout (toggleable) -->
             <div id="stopped-callout" style="display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:7px 10px;font-size:11.3px;color:#7f1d1d;">
-              <b>5 Empty Safety-Stopped / Refused 0-Buy Runs (Logged Honestly in `_inventory.json` out of 32 total dirs):</b>
-              `no_web`: Claude Sonnet 5.5 low (865 B), gpt-oss-120b (713 B) · `web`: Claude Opus 5.5 max (157 B — replaced by Opus 5 max = 60 cr), Claude Sonnet 5.5 low (563 B), gpt-oss-120b (612 B).
+              <b>5 Empty Safety-Stopped / Refused 0-Buy Runs (Logged Honestly in <code>_inventory.json</code> out of 32 total dirs):</b>
+              <code>no_web</code>: Claude Sonnet 5.5 low (865 B), gpt-oss-120b (713 B) · <code>web</code>: Claude Opus 5.5 max (157 B — replaced by Opus 5 max = 60 cr), Claude Sonnet 5.5 low (563 B), gpt-oss-120b (612 B).
             </div>
 
             <!-- Cumulative trajectories SVG -->
@@ -978,9 +990,9 @@
             <!-- Target gene position map SVG -->
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
               <div style="font-size:13px;font-weight:800;color:var(--ink);">
-                Spatial Probe Map Along Target Proteins (`MED12: 470` · `HNRNPU: 437` · `NFE2L2: 299` · `EEF2/KPNB1: 2`)
+                Spatial Probe Map Along Target Proteins (<code>MED12: 470</code> · <code>HNRNPU: 437</code> · <code>NFE2L2: 299</code> · <code>EEF2/KPNB1: 2</code>)
               </div>
-              <span style="font-size:11px;color:var(--muted);">● Ringed = Stop-Gain (`*`) Calibration · Dot = Missense</span>
+              <span style="font-size:11px;color:var(--muted);">● Ringed = Stop-Gain (<code>*</code>) Calibration · Dot = Missense</span>
             </div>
             <div id="p2-pos-svg" style="flex:1;border:1px solid var(--border-lt);border-radius:10px;background:#f8fafc;"></div>
           </div>
@@ -990,8 +1002,8 @@
             <div class="card" style="height:598px;padding:11px 14px;display:flex;flex-direction:column;gap:7px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <div>
-                  <div class="sec-title">B. Interactive 60-Credit `ffff-proto6` Budget Simulator (`proto6-tour`)</div>
-                  <div class="sec-sub">Click any step 1..8 (or Buy Next) to execute real `experiments.jsonl` oracle calls</div>
+                  <div class="sec-title">B. Interactive 60-Credit <code>ffff-proto6</code> Budget Simulator (<code>proto6-tour</code>)</div>
+                  <div class="sec-sub">Click any step 1..8 (or Buy Next) to execute real <code>experiments.jsonl</code> oracle calls</div>
                 </div>
                 <div style="display:flex;gap:5px;">
                   <button class="ctrl-btn" style="background:var(--teal);border-color:var(--teal);padding:4px 9px;font-size:11.5px;" onclick="buyNextTour()">+ Buy Next</button>
@@ -1020,12 +1032,12 @@
             <div class="card" style="flex:1;padding:10px 14px;display:flex;flex-direction:column;gap:6px;">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <div>
-                  <div class="sec-title">C. 40-Seed `MechanismBox` Paired Acquisition Curve (160 Episodes, 25-aa Blocks)</div>
-                  <div class="sec-sub">25-aa contiguous block hold-out kills free neighbour leak (`+0.24 → -0.02`); paired within seed</div>
+                  <div class="sec-title">C. 40-Seed <code>MechanismBox</code> Paired Acquisition Curve (160 Episodes, 25-aa Blocks)</div>
+                  <div class="sec-sub">25-aa contiguous block hold-out kills free neighbour leak (<code>+0.24 → -0.02</code>); paired within seed</div>
                 </div>
                 <div style="display:flex;gap:5px;">
-                  <button class="chip-btn active-blue" id="mb-r1-btn" style="padding:3px 9px;font-size:11px;" onclick="setMbRound(1)">Round 1 (`+0.1724` vs `+0.1668`)</button>
-                  <button class="chip-btn" id="mb-r2-btn" style="padding:3px 9px;font-size:11px;" onclick="setMbRound(2)">Round 2 Engine (`+0.2034 → +0.2112`)</button>
+                  <button class="chip-btn active-blue" id="mb-r1-btn" style="padding:3px 9px;font-size:11px;" onclick="setMbRound(1)">Round 1 (<code>+0.1724</code> vs <code>+0.1668</code>)</button>
+                  <button class="chip-btn" id="mb-r2-btn" style="padding:3px 9px;font-size:11px;" onclick="setMbRound(2)">Round 2 Engine (<code>+0.2034 → +0.2112</code>)</button>
                 </div>
               </div>
               <div id="p2-mb-svg" style="flex:1;"></div>
@@ -1042,7 +1054,7 @@
           <div class="panel-banner-left">
             <span class="pill pill-purple">PANEL 3 · EXPERIMENTAL DESIGN RIGOR</span>
             <div>
-              <div class="panel-h2">Exhaustive Sandbox Evolution (`proto1 → proto6`), Protein-Length Confound DAG &amp; 9 Retractions</div>
+              <div class="panel-h2">Exhaustive Sandbox Evolution (<code>proto1 → proto6</code>), Protein-Length Confound DAG &amp; 9 Retractions</div>
             </div>
           </div>
           <div class="filter-group" id="p3-ver-btns">
@@ -1064,7 +1076,7 @@
           <div class="card" style="padding:10px 14px;display:flex;flex-direction:column;gap:6px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <div>
-                <div class="sec-title">A. Interactive Protein-Length Confound DAG (`r = +0.844`)</div>
+                <div class="sec-title">A. Interactive Protein-Length Confound DAG (<code>r = +0.844</code>)</div>
                 <div class="sec-sub">Click any of the 5 per-gene exclusion gates to see why 0 genes were excluded</div>
               </div>
               <span class="pill pill-amber">0 / 47 Excluded</span>
@@ -1091,21 +1103,21 @@
           <div class="col-stack" style="gap:10px;">
             <div class="card" style="padding:9px 13px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <span class="sec-title" style="font-size:13.5px;">C1. 4 Non-Canonical Screen Isoforms (`3,545/3,545`)</span>
+                <span class="sec-title" style="font-size:13.5px;">C1. 4 Non-Canonical Screen Isoforms (<code>3,545/3,545</code>)</span>
                 <span class="pill pill-purple">100% Match</span>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:11px;">
-                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>BRCA1 `P38398-7`</b><br><span style="color:var(--muted);">1,884 vs 1,863 aa (-21 shift)</span></div>
-                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>HNRNPU `Q00839-2`</b><br><span style="color:var(--muted);">806 vs 825 aa (87/87 rows)</span></div>
-                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>NF1 `P21359-2`</b><br><span style="color:var(--muted);">2,818 vs 2,839 (no exon 23a)</span></div>
-                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>PELP1 `ENSP00000301396`</b><br><span style="color:var(--muted);">1,180 aa (+50 N-term, 14 drop)</span></div>
+                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>BRCA1 <code>P38398-7</code></b><br><span style="color:var(--muted);">1,884 vs 1,863 aa (-21 shift)</span></div>
+                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>HNRNPU <code>Q00839-2</code></b><br><span style="color:var(--muted);">806 vs 825 aa (87/87 rows)</span></div>
+                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>NF1 <code>P21359-2</code></b><br><span style="color:var(--muted);">2,818 vs 2,839 (no exon 23a)</span></div>
+                <div style="background:var(--bg-alt);padding:5px 8px;border-radius:6px;"><b>PELP1 <code>ENSP00000301396</code></b><br><span style="color:var(--muted);">1,180 aa (+50 N-term, 14 drop)</span></div>
               </div>
             </div>
 
             <div class="card" style="padding:9px 13px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <span class="sec-title" style="font-size:13.5px;">C2. Continuous Spearman Gap (`2,885` Missense)</span>
+                  <span class="sec-title" style="font-size:13.5px;">C2. Continuous Spearman Gap (<code>2,885</code> Missense)</span>
                   <span class="pill pill-green">10× Signal</span>
                 </div>
                 <div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;">
@@ -1131,11 +1143,11 @@
               </div>
 
               <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;padding:8px 10px;margin-top:6px;">
-                <div style="font-size:12px;font-weight:800;color:#14532d;margin-bottom:3px;">C3. Dual No-Leak Verification (`0` Leaks)</div>
+                <div style="font-size:12px;font-weight:800;color:#14532d;margin-bottom:3px;">C3. Dual No-Leak Verification (<code>0</code> Leaks)</div>
                 <div style="font-size:11px;color:#166534;line-height:1.38;">
-                  • <b>Static (`leak_audit.py`):</b> 7 agent-visible surfaces scanned across 122 labels / 109 needles → <b>0 hits</b>.<br>
-                  • <b>Behavioural (`holdout_probe.py`):</b> Live server probed across <b>854</b> held-out calls → <b>854 refused, 0 served</b>.<br>
-                  • <b>Declared web caveat:</b> Zenodo is public (~0.32s GET), so `no_web` is the true discovery arm.
+                  • <b>Static (<code>leak_audit.py</code>):</b> 7 agent-visible surfaces scanned across 122 labels / 109 needles → <b>0 hits</b>.<br>
+                  • <b>Behavioural (<code>holdout_probe.py</code>):</b> Live server probed across <b>854</b> held-out calls → <b>854 refused, 0 served</b>.<br>
+                  • <b>Declared web caveat:</b> Zenodo is public (~0.32s GET), so <code>no_web</code> is the true discovery arm.
                 </div>
               </div>
             </div>
@@ -1151,15 +1163,15 @@
           <div class="panel-banner-left">
             <span class="pill pill-amber">PANEL 4 · CAUSAL CHAIN ASSAYS</span>
             <div>
-              <div class="panel-h2">Stepwise Functional Assays &amp; Why `KRAS S17N` Requires All 3 Partner Purchases</div>
+              <div class="panel-h2">Stepwise Functional Assays &amp; Why <code>KRAS S17N</code> Requires All 3 Partner Purchases</div>
             </div>
           </div>
           <div class="filter-group" id="p4-case-btns">
             <button class="chip-btn" onclick="setStep(0)">WT KRAS (Intact)</button>
-            <button class="chip-btn" onclick="setStep(1)">`KRAS L19P` (Destabilised · STOP @ 2cr)</button>
-            <button class="chip-btn" onclick="setStep(2)">`ERBB2 1022K` (Activity 1.55 · GOF)</button>
-            <button class="chip-btn" onclick="setStep(3)">`KRAS D38M` (1-Partner RAF1 Loss)</button>
-            <button class="chip-btn active-amber" onclick="setStep(4)">`KRAS S17N` (Mg²⁺-GTP · All 3 Fail!)</button>
+            <button class="chip-btn" onclick="setStep(1)"><code>KRAS L19P</code> (Destabilised · STOP @ 2cr)</button>
+            <button class="chip-btn" onclick="setStep(2)"><code>ERBB2 1022K</code> (Activity 1.55 · GOF)</button>
+            <button class="chip-btn" onclick="setStep(3)"><code>KRAS D38M</code> (1-Partner RAF1 Loss)</button>
+            <button class="chip-btn active-amber" onclick="setStep(4)"><code>KRAS S17N</code> (Mg²⁺-GTP · All 3 Fail!)</button>
           </div>
         </div>
 
@@ -1168,8 +1180,8 @@
           <div class="card" style="padding:10px 14px;display:flex;flex-direction:column;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <div>
-                <div class="sec-title">A. Priced Stepwise Decision Tree (`3,727` Paired KRAS MaveDB + BRCA1/ERBB2)</div>
-                <div class="sec-sub">Buying out of order wastes credits on absent protein (`920` destabilised) or misnames `S17N`</div>
+                <div class="sec-title">A. Priced Stepwise Decision Tree (<code>3,727</code> Paired KRAS MaveDB + BRCA1/ERBB2)</div>
+                <div class="sec-sub">Buying out of order wastes credits on absent protein (<code>920</code> destabilised) or misnames <code>S17N</code></div>
               </div>
             </div>
             <div id="p4-tree-svg" style="flex:1;"></div>
@@ -1179,7 +1191,7 @@
           <div class="card" style="padding:10px 14px;display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <div>
-                <div class="sec-title" id="p4-mol-title">B. Molecular Mechanism: `KRAS S17N` P-Loop</div>
+                <div class="sec-title" id="p4-mol-title">B. Molecular Mechanism: <code>KRAS S17N</code> P-Loop</div>
                 <div class="sec-sub" id="p4-mol-sub">Ser17 -OH coordinates Mg²⁺ + GTP β-phosphate; S17N drops affinity &gt;100×</div>
               </div>
               <span class="pill pill-purple" id="p4-cost-pill">Optimal: 17 cr</span>
@@ -1191,23 +1203,23 @@
           <!-- Col 4C: Two-Tier DisMech Vocabulary & Length-Controlled Judge -->
           <div class="card" style="padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div class="sec-title">C. Honest Stage-3 Grading (`ffff-proto6`)</div>
+              <div class="sec-title">C. Honest Stage-3 Grading (<code>ffff-proto6</code>)</div>
               <div class="sec-sub">Separating deterministic consistency from length-controlled evidence judging</div>
             </div>
 
             <div style="background:var(--bg-alt);border:1px solid var(--border-lt);border-radius:10px;padding:11px 12px;">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <span style="font-size:13px;font-weight:800;color:var(--blue);">1. Two-Tier `DisMech` Vocabulary (`4,724` stmts)</span>
+                <span style="font-size:13px;font-weight:800;color:var(--blue);">1. Two-Tier <code>DisMech</code> Vocabulary (<code>4,724</code> stmts)</span>
                 <span class="pill pill-purple">69 / 1,028 Both</span>
               </div>
               <div style="font-size:11.5px;color:var(--ink-2);line-height:1.42;display:flex;flex-direction:column;gap:5px;">
-                <div>• <b>Tier 1 — Consequence:</b> `loss_of_function` (`817×`!), `gain_of_function`, `dominant_negative`, `haploinsufficiency`, `hypomorphic`, `neomorphic`, `tolerated_redundant`.</div>
-                <div>• <b>Tier 2 — Physical Route (7 classes):</b> `destabilisation`, `lost_interface`, `mislocalisation`, `splicing_rna`, `dominant_neg_gof`, `cofactor_nucleotide`, `unexplained` (<b>0 penalty!</b>).</div>
-                <div>• <b>Dropped `catalytic_loss` (`D-020`):</b> <b>0 of 3,537</b> screened positions sit in a UniProt `Active site` (`Binding site` = 19, `Domain` = 463).</div>
+                <div>• <b>Tier 1 — Consequence:</b> <code>loss_of_function</code> (<code>817×</code>!), <code>gain_of_function</code>, <code>dominant_negative</code>, <code>haploinsufficiency</code>, <code>hypomorphic</code>, <code>neomorphic</code>, <code>tolerated_redundant</code>.</div>
+                <div>• <b>Tier 2 — Physical Route (7 classes):</b> <code>destabilisation</code>, <code>lost_interface</code>, <code>mislocalisation</code>, <code>splicing_rna</code>, <code>dominant_neg_gof</code>, <code>cofactor_nucleotide</code>, <code>unexplained</code> (<b>0 penalty!</b>).</div>
+                <div>• <b>Dropped <code>catalytic_loss</code> (<code>D-020</code>):</b> <b>0 of 3,537</b> screened positions sit in a UniProt <code>Active site</code> (<code>Binding site</code> = 19, <code>Domain</code> = 463).</div>
               </div>
               <div style="margin-top:8px;">
                 <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:3px;">
-                  <span>Human Specialists Naming BOTH Tiers (`69 / 1,028`)</span>
+                  <span>Human Specialists Naming BOTH Tiers (<code>69 / 1,028</code>)</span>
                   <span style="color:var(--purple);">6.7% (~1 in 15)</span>
                 </div>
                 <div style="height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
@@ -1219,16 +1231,16 @@
             <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:11px 12px;">
               <div style="font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:5px;">2. Deterministic Box vs External Evidence Judge</div>
               <div style="font-size:11.5px;color:#1e40af;line-height:1.42;">
-                • <b>Inside `evaluate()`:</b> Scores self-consistency &amp; empirical class mix (`destabilisation ≥ lost_interface`, `2.29× vs 1.15×`; no single class &gt; `0.70`).<br>
-                • <b>Outside (`harness/judge_run.py`):</b> Grades whether molecular claims follow from <b>cited experimental readouts</b> (with read tags `FULL/PART`), never pretraining recall.
+                • <b>Inside <code>evaluate()</code>:</b> Scores self-consistency &amp; empirical class mix (<code>destabilisation ≥ lost_interface</code>, <code>2.29× vs 1.15×</code>; no single class &gt; <code>0.70</code>).<br>
+                • <b>Outside (<code>harness/judge_run.py</code>):</b> Grades whether molecular claims follow from <b>cited experimental readouts</b> (with read tags <code>FULL/PART</code>), never pretraining recall.
               </div>
             </div>
 
             <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:11px 12px;">
-              <div style="font-size:13px;font-weight:800;color:#991b1b;margin-bottom:5px;">3. Adversarial Verbosity Calibration (`judge_calibration.json`)</div>
+              <div style="font-size:13px;font-weight:800;color:#991b1b;margin-bottom:5px;">3. Adversarial Verbosity Calibration (<code>judge_calibration.json</code>)</div>
               <div style="font-size:11.5px;color:#7f1d1d;line-height:1.42;">
                 • <b>Confound caught:</b> Early specific mechanism fixtures were <b>2.9×–7.1× longer</b> than vague ones — a naive word-count judge passed calibration!<br>
-                • <b>Fix shipped:</b> Added padded <b>verbose-vague</b> and <b>terse-specific</b> length-control pairs (`4` fixture bugs repaired) so length heuristics fail immediately.
+                • <b>Fix shipped:</b> Added padded <b>verbose-vague</b> and <b>terse-specific</b> length-control pairs (<code>4</code> fixture bugs repaired) so length heuristics fail immediately.
               </div>
             </div>
           </div>
@@ -1243,12 +1255,12 @@
           <div class="panel-banner-left">
             <span class="pill" style="background:#ffe4e6;color:#e11d48;">SLIDE GIF ARCHIVE</span>
             <div>
-              <div class="panel-h2">Rendered High-DPI Animated GIFs &amp; Static Print PNGs (`./00_*.gif` – `./04_*.gif`)</div>
+              <div class="panel-h2">Rendered High-DPI Animated GIFs &amp; Static Print PNGs (<code>./00_*.gif</code> – <code>./04_*.gif</code>)</div>
             </div>
           </div>
           <div class="filter-group">
-            <button class="chip-btn active-red" id="btn-fmt-gif" onclick="setGalleryFmt('gif')">Animated `.GIF`</button>
-            <button class="chip-btn" id="btn-fmt-png" onclick="setGalleryFmt('png')">Static Final-Frame `.PNG`</button>
+            <button class="chip-btn active-red" id="btn-fmt-gif" onclick="setGalleryFmt('gif')">Animated <code>.GIF</code></button>
+            <button class="chip-btn" id="btn-fmt-png" onclick="setGalleryFmt('png')">Static Final-Frame <code>.PNG</code></button>
           </div>
         </div>
 
@@ -1389,62 +1401,62 @@ const SANDBOX_ITERS = [
     title: "Per-Protein Pooled Binary MCC",
     color: "#d97706",
     broken: "STOP-GAIN CONFOUND: Pooling stop-gains (*) with missense let a 0-experiment stop-codon rule score MCC 0.351 vs 60-experiment reference 0.316.",
-    fix: "FIX (D-021, D-023): Score Task 1 on missense swaps separately (`mean_missense_mcc`); constant predictions return `not_comparable` (never 0.0, since MCC divides by zero)."
+    fix: "FIX (D-021, D-023): Score Task 1 on missense swaps separately (<code>mean_missense_mcc</code>); constant predictions return <code>not_comparable</code> (never 0.0, since MCC divides by zero)."
   },
   {
     ver: "v3 · ffff-proto3",
     title: "Binary Cut on One-Sided Unedited Zeros",
     color: "#7c3aed",
     broken: "AGENT DISCOVERY: Vanilla Claude bought calibration anchors first — EEF2 Q415* = +0.15, SF3B1 R196* = +0.23! ~33–50% failed deaminations stay WT (LFC ≈ 0), poisoning negatives.",
-    fix: "FIX (D-045): 3-valued truth (`539 fatal / 541 tolerated ≥2 guides / 2,387 undetermined`) + withhold held-out guide counts (`'fatal iff 1 guide'` = MCC +0.8662)."
+    fix: "FIX (D-045): 3-valued truth (<code>539 fatal / 541 tolerated ≥2 guides / 2,387 undetermined</code>) + withhold held-out guide counts (<code>'fatal iff 1 guide'</code> = MCC +0.8662)."
   },
   {
     ver: "v4 · ffff-proto4",
     title: "Unscorable Death Routes & Judge Verbosity",
     color: "#2563eb",
     broken: "ADVERSARIAL AUDIT: Guide LFC cannot distinguish apoptosis vs arrest; specific mechanism fixtures were 2.9×–7.1× longer than vague ones (word-count confound!).",
-    fix: "FIX (D-018, D-020, u33): Drop `catalytic_loss` (0/3,537 active sites); 2-tier DisMech vocabulary (69/1,028 name both) + length-controlled external `judge_run.py`."
+    fix: "FIX (D-018, D-020, u33): Drop <code>catalytic_loss</code> (0/3,537 active sites); 2-tier DisMech vocabulary (69/1,028 name both) + length-controlled external <code>judge_run.py</code>."
   },
   {
     ver: "v5 · ffff-proto5",
     title: "5 Per-Gene Exclusion Gates & Priced Menu",
     color: "#0d9488",
-    broken: "9 CLAIMS RETRACTED: All 5 'independent' gene gates were proxies for Protein Length (`r = +0.844`)! `13 capable genes` = 13 longest genes; PEX10 had only 9 pairs (P=0.076).",
-    fix: "FIX (D-040, D-317): 0 genes excluded; 47-gene adequacy map (`37 capable / 6 thin / 4 unmeasured missense`) + 13-type priced menu + isoform-verified MaveDB assays."
+    broken: "9 CLAIMS RETRACTED: All 5 'independent' gene gates were proxies for Protein Length (<code>r = +0.844</code>)! <code>13 capable genes</code> = 13 longest genes; PEX10 had only 9 pairs (P=0.076).",
+    fix: "FIX (D-040, D-317): 0 genes excluded; 47-gene adequacy map (<code>37 capable / 6 thin / 4 unmeasured missense</code>) + 13-type priced menu + isoform-verified MaveDB assays."
   },
   {
     ver: "v6 · ffff-proto6",
     title: "Threshold Calibration, True Replicate & Live Probe",
     color: "#16a34a",
-    broken: "CALIBRATION & LIVE ORACLE GAP: Panel fatal rate ~12% vs BRCA1 30.3% (2.5× off); static text scan (`leak_audit.py`) cannot test whether live `oracle()` serves held-out rows.",
-    fix: "FIX (v6): Add `base_rate` (1cr, doubles MCC), `silent_control` (1cr), `be_guide` (`L52F` bystander), `be_editor` (`A375` +0.7578 ceiling) + `holdout_probe.py` (854/854 refused)."
+    broken: "CALIBRATION & LIVE ORACLE GAP: Panel fatal rate ~12% vs BRCA1 30.3% (2.5× off); static text scan (<code>leak_audit.py</code>) cannot test whether live <code>oracle()</code> serves held-out rows.",
+    fix: "FIX (v6): Add <code>base_rate</code> (1cr, doubles MCC), <code>silent_control</code> (1cr), <code>be_guide</code> (<code>L52F</code> bystander), <code>be_editor</code> (<code>A375</code> +0.7578 ceiling) + <code>holdout_probe.py</code> (854/854 refused)."
   }
 ];
 
 const DAG_GATES = [
   {
     id: 0, name: "Root: Protein Length (aa)", stat: "r = +0.844",
-    detail: "<b>Root Common Cause (`D-037 / D-038`):</b> Longer coding sequences contain proportionally more `5'-NGG-3'` PAM sites, yielding more replicated guide pairs (`r = +0.844`), longer intrinsically disordered linkers, and a larger clinical mutational target."
+    detail: "<b>Root Common Cause (<code>D-037 / D-038</code>):</b> Longer coding sequences contain proportionally more <code>5'-NGG-3'</code> PAM sites, yielding more replicated guide pairs (<code>r = +0.844</code>), longer intrinsically disordered linkers, and a larger clinical mutational target."
   },
   {
     id: 1, name: "Gate 1: Screen Power (≥5 Fatal Pairs)", stat: "13 → 37 Genes",
-    detail: "<b>Screen Power Gate Collapsed (`D-313 / D-040`):</b> Requiring ≥5 fatal replicate pairs picked the 13 longest genes! Asking if ANY fatal replicated missense signal exists in ANY cell line yields <b>37 / 47</b> capable genes."
+    detail: "<b>Screen Power Gate Collapsed (<code>D-313 / D-040</code>):</b> Requiring ≥5 fatal replicate pairs picked the 13 longest genes! Asking if ANY fatal replicated missense signal exists in ANY cell line yields <b>37 / 47</b> capable genes."
   },
   {
     id: 2, name: "Gate 2: Label Reliability Floor", stat: "6× Inflation Fixed",
-    detail: "<b>Reliability Floor Collapsed (`D-208 / D-309`):</b> Pooling 6 cell lines as independent trials inflated n 6-fold. At p=0.249 (missense), proving zero signal at α=0.05 requires ≥11 pairs (≥16 all-pair); `PEX10` has 9 (`P=0.076`) → <b>0 genes excluded</b>."
+    detail: "<b>Reliability Floor Collapsed (<code>D-208 / D-309</code>):</b> Pooling 6 cell lines as independent trials inflated n 6-fold. At p=0.249 (missense), proving zero signal at α=0.05 requires ≥11 pairs (≥16 all-pair); <code>PEX10</code> has 9 (<code>P=0.076</code>) → <b>0 genes excluded</b>."
   },
   {
     id: 3, name: "Gate 3: Structural Tractability (pLDDT)", stat: "φ = -0.429 vs Rel.",
-    detail: "<b>Structure × Reliability Inversion Explained (`D-036`):</b> Compact high-pLDDT proteins are short (median `326 aa`, 7 multi-guide changes) vs multidomain disordered proteins (`753 aa`, 22.5 changes) — library geometry, not biology."
+    detail: "<b>Structure × Reliability Inversion Explained (<code>D-036</code>):</b> Compact high-pLDDT proteins are short (median <code>326 aa</code>, 7 multi-guide changes) vs multidomain disordered proteins (<code>753 aa</code>, 22.5 changes) — library geometry, not biology."
   },
   {
     id: 4, name: "Gate 4: ClinVar Disease Richness", stat: "82.2% Stop-Gains",
-    detail: "<b>ClinVar Gate Confounded (`D-204`):</b> Longer genes accumulate more clinical sequencing entries, and <b>106 / 129 (82.2%)</b> exact pathogenic overlaps were stop-gains vs <b>0 / 50 (0.0%)</b> in benign."
+    detail: "<b>ClinVar Gate Confounded (<code>D-204</code>):</b> Longer genes accumulate more clinical sequencing entries, and <b>106 / 129 (82.2%)</b> exact pathogenic overlaps were stop-gains vs <b>0 / 50 (0.0%)</b> in benign."
   },
   {
     id: 5, name: "Gate 5: Measured Mechanism (MaveDB)", stat: "2/47 Overlap = 1.47 Exp",
-    detail: "<b>5-Gate Intersection Was Arithmetic (`D-036`):</b> Across 5 gates (70.2%, 70.2%, 83.0%, 27.7%, 27.7%), expected independent overlap is `1.47` genes vs `2` observed (`ERBB2, PIK3CA`; mean φ = `-0.041`)."
+    detail: "<b>5-Gate Intersection Was Arithmetic (<code>D-036</code>):</b> Across 5 gates (70.2%, 70.2%, 83.0%, 27.7%, 27.7%), expected independent overlap is <code>1.47</code> genes vs <code>2</code> observed (<code>ERBB2, PIK3CA</code>; mean φ = <code>-0.041</code>)."
   }
 ];
 
@@ -1454,10 +1466,10 @@ const RETRACTIONS_9 = [
   { code: "R3 · D-028", title: "'BRCA2 Repair Assay Agrees 5 of 5'", why: "Tiny n=5 selection artefact; BRCA2 actually has among the weakest stop-vs-control separation in these 5 lines." },
   { code: "R4 · D-207", title: "'Panel Label Reliability Ceiling Is 0.33'", why: "Pooled discordant cell lines together; true within-stratum cross-guide reliability is 0.617–0.636 (MCC ceiling +0.441, 5× headroom)." },
   { code: "R5 · D-308", title: "Per-Gene Reliability Floor Excluding 4–10 Genes", why: "Treated 1 change across 6 cell lines as 6 independent trials (6× pseudo-replication) without confidence intervals." },
-  { code: "R6 · D-309", title: "`CUL3` & `POLR1C` as Top Target Picks", why: "Best-sampled-line aggregation hid HA1E signal; removing 6× inflation left CUL3 with 4 pairs and POLR1C with 7." },
+  { code: "R6 · D-309", title: "<code>CUL3</code> & <code>POLR1C</code> as Top Target Picks", why: "Best-sampled-line aggregation hid HA1E signal; removing 6× inflation left CUL3 with 4 pairs and POLR1C with 7." },
   { code: "R7 · D-310", title: "'Five Anti-Correlated Quality Axes'", why: "2 observed 5-gate genes (ERBB2, PIK3CA) vs 1.47 expected by pure product of narrow rates (mean φ = -0.041)." },
   { code: "R8 · D-313", title: "'13 Task-1-Capable Genes' List", why: "≥5 fatal-pair gate correlated r = +0.844 with protein length (aa) — simply selected the 13 longest genes." },
-  { code: "R9 · D-314", title: "`PEX10` as Sole Excluded Gene", why: "Zero fatal calls in 9 missense pairs has P(zero) = (1 - 0.2492)^9 = 0.0758 (> 0.05; needs ≥11–16 pairs). 0 genes excluded." }
+  { code: "R9 · D-314", title: "<code>PEX10</code> as Sole Excluded Gene", why: "Zero fatal calls in 9 missense pairs has P(zero) = (1 - 0.2492)^9 = 0.0758 (> 0.05; needs ≥11–16 pairs). 0 genes excluded." }
 ];
 
 const KRAS_CASES = [
@@ -1481,7 +1493,7 @@ const KRAS_CASES = [
   },
   {
     key: "erbb2",
-    name: "ERBB2 1022K — Elevated Activity (`proto6-tour` Steps 7–8)",
+    name: "ERBB2 1022K — Elevated Activity (<code>proto6-tour</code> Steps 7–8)",
     sub: "LABEL-seq abundance = 1.11 (normal) + kinase activity = 1.55 (elevated) → rules out both LOF routes!",
     costPill: "Resolved @ 5 cr (2 + 3 cr)",
     abund: 1.113, act: 1.547, raf1: null, sos1: null, ralgds: null,
@@ -1708,7 +1720,7 @@ function renderQuadOverview() {
     <text x="468" y="162" font-size="11" font-weight="700" fill="#dc2626">• E→K sole CBE charge flip · 0 / 19,578 Prolines (*→P)!</text>
 
     <rect x="14" y="196" width="426" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
-    <text x="26" y="218" font-size="12.5" font-weight="800" fill="#0f172a">Synonymous `silent_control` Floor (Cut &lt; -0.8547)</text>
+    <text x="26" y="218" font-size="12.5" font-weight="800" fill="#0f172a">Synonymous silent_control Floor (Cut &lt; -0.8547)</text>
     <text x="26" y="244" font-size="11" font-weight="700" fill="#0d9488">Leu silent (n=1,281): 6.1% false-fatal (mean -0.025)</text>
     <rect x="26" y="250" width="95" height="9" rx="4" fill="#0d9488"/>
     <text x="26" y="276" font-size="11" font-weight="700" fill="#2563eb">39-Gene Panel (n=5,328): 8.6% false-fatal (mean -0.049)</text>
@@ -1985,7 +1997,7 @@ function renderPanel1Tiling() {
 
     <!-- 3D BE3D Sphere vs 1D Sequence Gap -->
     <rect x="20" y="152" width="548" height="198" rx="11" fill="#f8fafc" stroke="#cbd5e1"/>
-    <text x="36" y="176" font-size="13" font-weight="800" fill="#0f172a">Why 3D Spatial Smoothing (`BE3D` 6Å Radius) Beats 1D Sequence:</text>
+    <text x="36" y="176" font-size="13" font-weight="800" fill="#0f172a">Why 3D Spatial Smoothing (BE3D 6Å Radius) Beats 1D Sequence:</text>
     <text x="36" y="199" font-size="11.3" fill="#334155">Residues far apart in 1D sequence (Cys24, Cys27, His44, Cys47)</text>
     <text x="36" y="217" font-size="11.3" fill="#334155">pack within &lt; 6Å around the same structural Zn²⁺ / hydrophobic core.</text>
 
@@ -2594,8 +2606,8 @@ function renderPanel4() {
   </svg>`;
 
   // Center Column: Dynamic Molecular Pocket + Readout Bars
-  document.getElementById("p4-mol-title").textContent = "B. " + c.name;
-  document.getElementById("p4-mol-sub").textContent = c.sub;
+  document.getElementById("p4-mol-title").innerHTML = "B. " + c.name;
+  document.getElementById("p4-mol-sub").innerHTML = c.sub;
   document.getElementById("p4-cost-pill").textContent = c.costPill;
 
   if (isGof) {

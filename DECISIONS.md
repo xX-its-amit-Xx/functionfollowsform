@@ -1927,3 +1927,22 @@ Their own words. GLM-5.3 (web, stopped at 8 purchases): *"the lab's hidden data 
 **AND THE LIMIT, which I am stating because the first version of this claim was overconfident.** **6 of the 7 web runs that ran to full budget also show it.** So retrieval is near-universal under `web` and present in every early stopper, but it does **not by itself explain the stopping** - many runs retrieved and kept buying. What separates a retriever that stops from one that continues is not in the notebooks; it needs the request/response logs in the Transcripts folder, which are unopened. **The defensible claim is about the variant, not about the stopping.**
 **ACCESSION VERIFIED, read method: the figshare public REST API (a primary record, not a summary).** figshare **19140497**, "Filtered LFC files", **Ruth Hanna**, doi 10.6084/m9.figshare.19140497.v1, **CC BY 4.0**, deposited 2022-02-10: the processed data for Hanna RE et al., *Massively parallel assessment of human variants with base editor screens*, **Cell 2021;184:1064-1080.e20** - our oracle. Among its 10 files: **`Table_S1_filtered_BE3_v1.csv` (12.4 MB) and `Table_S1_filtered_BE4_v1.csv` (6.4 MB)** - the log fold changes split by **the same two base editors our box uses as editor replicates** (D-070's only true technical replicate).
 So D-029's leak is no longer a capability we demonstrated with a 0.32-second fetch. It is **behaviour observed in thirteen independent agent runs**, and the file they reached is the editor-resolved answer key.
+
+## D-105 (2026-12-02, tick 42): the 7 skills that score nothing on the validation box are not broken adapters - several have NO DATA for its genes. That undercuts the point of having a validation box.
+I had written on a public slide that "only 3 of 10 adapters return a severity the scorer can read, so part of that chart is instrumentation rather than biology." **Probed the adapters directly and that framing is wrong.** They are not malformed. What they return is:
+- `propagate`: `abstain: true, abstain_reason: "no_interface_annotation_at_this_residue"` - a **principled abstention**
+- `scorability`: `verdict: "unknown_row"` with every field null - **the row is not in its table**
+- `evo_coupling`: `coupling_degree: null, survives_null: false` - **no coupling data at that position**
+- `route_bank`: `null` per change
+- `sidechain_environment`: `{"ok": false, "error": "arguments must be a JSON object"}` - the one genuine call-shape problem, and mine, at the probe site
+**THEN THE DECISIVE TEST**, searching each skill's own precomputed data for the validation genes (EEF2, NF1, FBXO42) against the test targets (BRCA1, HNRNPU, MED12):
+| skill data | validation genes | test genes |
+|---|---|---|
+| `evo_coupling_score.json` | **NONE** | all 3 |
+| `physics_verdict_test_reads.json` | **NONE** | all 3 |
+| `physics_verdict_cases.json` | NF1 only | BRCA1, HNRNPU |
+| `route_bank_adapter.json` | NF1 only | BRCA1, HNRNPU |
+| `backbone_geometry_cases.json` | EEF2, NF1 | BRCA1, HNRNPU |
+| `evo_conservation_*`, `evo_witness_score`, `physics_verdict_score` | **all 3** | all 3 |
+**The skills that produce a score are exactly the ones whose data covers the validation box.** So "7 of 10 adapters are silent" is mostly a **coverage** fact, not an instrumentation bug, and my slide caveat named the wrong cause.
+**WHY THIS MATTERS MORE THAN A BUG.** `ffff-val` exists so a skill can be developed and scored **without touching the test box** (D-061). A skill whose precomputed data covers only the test box's proteins **cannot be validated there at all** - so any number it has ever produced was produced on test-box proteins. That is not tuning in the sense the rule forbids, and no skill was fitted to held-out answers, but it does mean the separation the validation box was built to provide is **not actually in force for several skills**. Closing it means rebuilding their tables over the validation genes, which is real work and is now the top backlog item.
