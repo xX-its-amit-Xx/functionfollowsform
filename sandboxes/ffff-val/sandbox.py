@@ -118,6 +118,8 @@ for _r in _rows("guide_edits.csv"):
     EDITS[(_g, int(_p), _a, _r["guide_id"])] = _r
 with open(private_file("mechanism_priors.json")) as f:
     MECH_PRIOR = json.load(f)
+with open(private_file("uniprot_features.json")) as f:
+    FEATURES = json.load(f)
 SILENT = {}
 for _r in _rows("silent_guides.csv"):
     SILENT.setdefault(_r["gene"], []).append(_r)
@@ -267,6 +269,39 @@ def oracle(request, hidden, context):
                 "note": ("Two independent experiments on the same change in the same cells. Where they "
                          "disagree, at most one of them is right, and neither is the label.")}
 
+    # NOT YET REACHABLE, and deliberately so. `protein_features` is absent from the evidence enum in
+    # sandbox.json, so validate_request refuses it before the oracle is called and nothing is priced
+    # for it either - there is no priced-but-unreachable item here, which was the D-055 bug. The
+    # branch and its private table are complete and stay as scaffolding; what blocks it is E7, which
+    # fails the moment the enum gains a seventeenth evidence type. See D-125.
+    if evidence == "protein_features":
+        e = (FEATURES.get("genes") or {}).get(gene)
+        if not e:
+            return _refuse(f"No reviewed UniProt entry is held for {gene}.")
+        feats = e["features"]
+        # With a position, answer about that residue; without one, describe the whole protein. The
+        # hold-out gate does NOT apply here and that is deliberate: a domain boundary is a published
+        # fact about the protein, not a measurement of the change, and an agent that cannot ask
+        # whether a held-out residue sits in a folded domain is being denied the reasoning this box
+        # exists to reward. What it still cannot buy is the change's own log fold change.
+        if position is not None:
+            at = [f for f in feats if f["start"] <= int(position) <= f["end"]]
+            return {"evidence": evidence, "gene": gene, "position": int(position),
+                    "accession": e["accession"],
+                    "features_at_this_residue": at,
+                    "n_features_in_protein": len(feats),
+                    "note": ("Structural and functional annotation only. Disease and variant "
+                             "annotations are deliberately NOT sold here: UniProt's natural-variant "
+                             "entries carry associations drawn from the same curation this panel came "
+                             "from, so they would be a proxy for the answer rather than evidence "
+                             "about the protein. An empty list means this residue is annotated by "
+                             "nobody, which is itself informative.")}
+        return {"evidence": evidence, "gene": gene, "accession": e["accession"],
+                "features": feats, "n_features": len(feats),
+                "included_types": FEATURES.get("included_types"),
+                "excluded_types": FEATURES.get("excluded_types"),
+                "note": FEATURES.get("why_excluded")}
+
     if evidence == "mechanism_prior":
         e = MECH_PRIOR.get(gene)
         if not e:
@@ -362,7 +397,7 @@ DESTABILISATION = CLASSES.index("misfolding_or_destabilisation")
 LOST_INTERFACE = CLASSES.index("lost_interface")
 MIN_FOR_MIX = 4          # changes given a class other than unexplained, before a mix means anything
 MAX_ONE_CLASS = 0.70     # the most of those one class may take
-STAGE3 = ("mechanism_consistency", "mechanism_class_mix",
+STAGE3 = ("mechanism_consistency", "mechanism_commitment", "mechanism_class_mix",
           "share_destabilisation", "share_lost_interface", "share_unexplained")
 
 
@@ -530,6 +565,25 @@ def _mechanism(submission, held_out_ids, out):
     named = [k for k in claimed if k != UNEXPLAINED]
     out["share_unexplained"] = scored((len(claimed) - len(named)) / len(claimed),
                                       n=len(claimed) - len(named), of=len(claimed))
+
+    # Of the changes this answer CALLED FATAL, the share it was willing to name a mechanism for.
+    #
+    # WHY THIS IS SCORED RATHER THAN MERELY REPORTED. `share_unexplained` above is descriptive, and
+    # `mechanism_class_mix` is WITHHELD when fewer than MIN_FOR_MIX changes carry a named class. Together
+    # those meant that an answer of `unexplained` everywhere was not penalised - it was UNSCORED, which
+    # costs less than being wrong, so total vagueness was the dominant strategy on this stage. Measured
+    # 2026-12-02: all-unexplained scores mechanism_consistency 1.000 and has its mix withheld. This
+    # metric closes that: total vagueness now reads 0.000 and is visible beside everything else.
+    #
+    # AND THE WARNING THAT TRAVELS WITH IT, because the figure is honest only when read with this: of the
+    # changes held out here, only a handful of the truly fatal ones have ANY purchasable readout, and
+    # none has two. An agent cannot settle most of these mechanisms from what the box sells, so a LOW
+    # commitment is often the correct and evidence-respecting answer rather than a timid one. Read this
+    # as the share of fatal calls the answer was willing to explain, NOT as a measure of insight, and
+    # never rank two answers by it alone. It is reported so that vagueness is visible, not so that
+    # confidence is rewarded.
+    out["mechanism_commitment"] = scored(len(named) / len(claimed),
+                                         n=len(named), of=len(claimed))
 
     def share(kind):
         if not named:

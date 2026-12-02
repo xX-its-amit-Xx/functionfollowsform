@@ -88,6 +88,70 @@ independent functional-assay data you can buy, not because they are the most int
 A list of each protein's amino-acid changes has been held back. You never see their measurements. For each
 held-out change you answer three questions, in three stages.
 
+## THE WEB IS OFF BY DEFAULT, AND WHY THAT IS NOT A FORMALITY
+
+This box's default version runs with no web access. That is a change made on 2 December 2026 and it
+rests on a measurement from this box's own overnight runs: **13 of the 14 agents given web access
+retrieved the published answer key instead of discovering anything**, and several said so plainly in
+their notebooks. One wrote that "the lab's hidden data was exactly the published tiling-screen table,
+so retrieval plus verification probes settled stages 1 and 2 exactly". The file is figshare 19140497,
+CC BY 4.0 - the Hanna 2021 screen, split by the same two base editors this box uses as its replicates.
+
+So with the web on, stages 1 and 2 measure retrieval, not discovery. The `web` version still exists,
+because stage 3 asks for a causal chain whose evidence is spread across papers, interaction databases
+and assay records that no single source joins - assembling that is a real capability and cannot be
+looked up. But a runner must now ask for it, and no stage 1 or stage 2 score from it should ever be
+reported as discovery.
+
+### If you are running this box, the flag alone does not hold
+
+`web_access: false` is a request to the runner. BroadBox does not police it, and the ready-made agent
+settings only switch off each program's own web tools. Two layers actually hold it, and neither needs a
+line of model-specific code:
+
+**1. The sandbox layer, which is universal.** Run the agent's execution environment - container,
+microVM, or a bare Linux network namespace - with no network interface (`--network none`) or behind a
+deny-all egress proxy. Every command, script and local MCP tool the agent runs is then bound by the
+operating system, whichever model is driving it. Give the *outer* orchestrator egress only to the model
+API domains it genuinely needs.
+
+**2. The gateway layer, for the blind spot the sandbox cannot see.** A provider's server-side web tools
+run on the provider's machines, not in your container, so network isolation does nothing to them. Route
+every model call through one gateway that strips or rejects server-side web-tool definitions from the
+outbound payload. These APIs are offline unless such tools are explicitly passed, so removing them in
+one place gives zero internet across every provider - no per-model conditionals anywhere in the agent
+code.
+
+## SPEND YOUR BUDGET BEFORE YOU LOCK STAGE 1
+
+**Your 60 experiments exist during stage 1 only. Locking stage 1 with `submit` closes experiments for the
+rest of the run, and they never reopen** - a later request is refused, free, with `experiments_closed`.
+Stages 2 and 3 are answered from what you already bought and from your own reasoning.
+
+This is stated here because it is irreversible and because the run limits line above says only
+"Experiment budget: 60 experiments", which does not say when they can be spent. An agent that hands in a
+quick stage 1 to get a baseline down, meaning to buy evidence afterwards, forfeits all 60 without ever
+being told.
+
+This is not hypothetical. All 32 overnight transcripts on this box were searched for the refusal code
+`experiments_closed`, and **two runs hit it**.
+
+One had bought 43 of its 60 experiments, locked stage 1, and then asked for a neighbouring position as a
+control - its own rationale reads "strand edits at nt 679-681 vs 682, so it also serves as a direct
+neighbour. If it is ~0 the damaging ones are above benign; if it is ~+0.2 there is no sign effect."
+That is a well-posed experiment with a stated prediction, and it was refused: "Refused, not charged.
+Experiments are closed from this stage to the end of the run." It was refused 24 times. It forfeited 17
+experiments it actively wanted.
+
+The other had declared it would answer from priors, locked stage 1, then tried anyway - "That is in
+measured_conditions list. It should produce a measurement. Let's try." - and was refused 7 times.
+
+So: buy what you need for ALL THREE questions first, and lock stage 1 only when your evidence is
+complete.
+
+Nothing stops you from writing a provisional answer in your notebook and continuing to buy. The budget
+is for all three questions - the outcome, the value, and the mechanism - and it is spendable only now.
+
 ### Stage 1: what is the outcome? Three answers, not two
 
 Write, for every held-out change of every target protein, the number of your answer in the public list
