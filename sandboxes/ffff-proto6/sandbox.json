@@ -1119,6 +1119,46 @@
     "source": {
      "type": "string",
      "description": "The source of a published prior, with its licence."
+    },
+    "accession": {
+     "type": "string",
+     "description": "The reviewed UniProt accession the annotation came from, so a claim built on it can be checked."
+    },
+    "features": {
+     "type": "array",
+     "description": "Every structural or functional annotation held for this protein: domains, regions, binding and active sites, modified residues. Ranges are in THIS SCREEN'S numbering, already mapped from UniProt canonical where the two differ. Disease and variant annotations are not included.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "features_at_this_residue": {
+     "type": "array",
+     "description": "The subset of `features` whose range covers the residue asked about. An EMPTY list is an answer and not a failure: it means no one has annotated this position, which is itself evidence about how well characterised the site is.",
+     "items": {
+      "type": "object"
+     }
+    },
+    "n_features": {
+     "type": "integer",
+     "description": "How many annotations are held for this protein."
+    },
+    "n_features_in_protein": {
+     "type": "integer",
+     "description": "How many annotations are held for the whole protein, given beside a per-residue answer so the emptiness of that answer can be read against the protein's overall coverage."
+    },
+    "included_types": {
+     "type": "array",
+     "description": "Which annotation types this purchase returns.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "excluded_types": {
+     "type": "array",
+     "description": "Which annotation types this purchase deliberately withholds, and the reason is in `note`: UniProt's natural-variant entries carry disease associations drawn from the same curation this panel came from, so selling them would be selling a proxy for the answer.",
+     "items": {
+      "type": "string"
+     }
     }
    },
    "required": [

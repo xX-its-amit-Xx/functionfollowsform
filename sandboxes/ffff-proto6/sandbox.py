@@ -118,6 +118,8 @@ for _r in _rows("guide_edits.csv"):
     EDITS[(_g, int(_p), _a, _r["guide_id"])] = _r
 with open(private_file("mechanism_priors.json")) as f:
     MECH_PRIOR = json.load(f)
+with open(private_file("uniprot_features.json")) as f:
+    FEATURES = json.load(f)
 SILENT = {}
 for _r in _rows("silent_guides.csv"):
     SILENT.setdefault(_r["gene"], []).append(_r)
@@ -266,6 +268,39 @@ def oracle(request, hidden, context):
                              "n_guides": int(r["n_guides"])} for r in sorted(reps, key=lambda r: r["editor"])],
                 "note": ("Two independent experiments on the same change in the same cells. Where they "
                          "disagree, at most one of them is right, and neither is the label.")}
+
+    # NOT YET REACHABLE, and deliberately so. `protein_features` is absent from the evidence enum in
+    # sandbox.json, so validate_request refuses it before the oracle is called and nothing is priced
+    # for it either - there is no priced-but-unreachable item here, which was the D-055 bug. The
+    # branch and its private table are complete and stay as scaffolding; what blocks it is E7, which
+    # fails the moment the enum gains a seventeenth evidence type. See D-125.
+    if evidence == "protein_features":
+        e = (FEATURES.get("genes") or {}).get(gene)
+        if not e:
+            return _refuse(f"No reviewed UniProt entry is held for {gene}.")
+        feats = e["features"]
+        # With a position, answer about that residue; without one, describe the whole protein. The
+        # hold-out gate does NOT apply here and that is deliberate: a domain boundary is a published
+        # fact about the protein, not a measurement of the change, and an agent that cannot ask
+        # whether a held-out residue sits in a folded domain is being denied the reasoning this box
+        # exists to reward. What it still cannot buy is the change's own log fold change.
+        if position is not None:
+            at = [f for f in feats if f["start"] <= int(position) <= f["end"]]
+            return {"evidence": evidence, "gene": gene, "position": int(position),
+                    "accession": e["accession"],
+                    "features_at_this_residue": at,
+                    "n_features_in_protein": len(feats),
+                    "note": ("Structural and functional annotation only. Disease and variant "
+                             "annotations are deliberately NOT sold here: UniProt's natural-variant "
+                             "entries carry associations drawn from the same curation this panel came "
+                             "from, so they would be a proxy for the answer rather than evidence "
+                             "about the protein. An empty list means this residue is annotated by "
+                             "nobody, which is itself informative.")}
+        return {"evidence": evidence, "gene": gene, "accession": e["accession"],
+                "features": feats, "n_features": len(feats),
+                "included_types": FEATURES.get("included_types"),
+                "excluded_types": FEATURES.get("excluded_types"),
+                "note": FEATURES.get("why_excluded")}
 
     if evidence == "mechanism_prior":
         e = MECH_PRIOR.get(gene)
