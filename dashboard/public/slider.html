@@ -472,6 +472,78 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
       full text not opened, <b>preprint, not peer-reviewed</b> · our figures: DECISIONS.md D-065–D-103,
       harness/score_vep_oracle.py, harness/score_skills_on_val.py</p></div>
   </section>
+
+  <!-- 09 -->
+  <section class="panel" data-k="9">
+    <div class="khead"><span class="kn">09 — EVOLUTION AS A PREDICTOR</span></div>
+    <h2>We built the classic phylogenetic signal. On our validation box it does not separate.</h2>
+    <div class="fig">
+      <svg viewBox="0 0 900 300" width="900">
+        <text x="30" y="20" class="lbl">What we built: the standard comparative-genomics stack, from orthologues upward</text>
+        <g transform="translate(30,34)">
+          <rect x="0" y="0" width="196" height="62" rx="8" fill="#1b2433" stroke="#2c3a4e"/>
+          <text x="16" y="24" class="lbl2" font-size="12.5">Ensembl Compara</text>
+          <text x="16" y="44" class="lbl">orthologues — the same gene in other species</text>
+          <path d="M204 31 H232" stroke="#3b4a60" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="238" y="0" width="196" height="62" rx="8" fill="#1b2433" stroke="#2c3a4e"/>
+          <text x="254" y="24" class="lbl2" font-size="12.5">multiple alignment</text>
+          <text x="254" y="44" class="lbl">one column per residue, across species</text>
+          <path d="M442 31 H470" stroke="#3b4a60" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="476" y="0" width="196" height="62" rx="8" fill="#1b2433" stroke="#2c3a4e"/>
+          <text x="492" y="24" class="lbl2" font-size="12.5">conservation + coupling</text>
+          <text x="492" y="44" class="lbl">who never changes, and who co-varies</text>
+          <path d="M680 31 H708" stroke="#3b4a60" stroke-width="2" marker-end="url(#ar)"/>
+          <rect x="714" y="0" width="156" height="62" rx="8" fill="#1b2433" stroke="#2c3a4e"/>
+          <text x="730" y="24" class="lbl2" font-size="12.5">a severity per change</text>
+          <text x="730" y="44" class="lbl">four skills, scored blind</text>
+        </g>
+        <text x="30" y="128" class="lbl">AUROC on the validation box — 0.500 is chance, and it asks only whether fatal changes are ordered above tolerated ones</text>
+        <g transform="translate(30,142)">
+          <line x1="250" y1="0" x2="250" y2="118" stroke="#4a5568" stroke-dasharray="4 3"/>
+          <text x="250" y="-2" text-anchor="middle" class="mono" fill="#8c9aab">0.500 = chance</text>
+          <g><text x="0" y="18" class="lbl2" font-size="12.5">physics_verdict (not phylo)</text>
+             <rect x="250" y="6" width="47" height="15" rx="3" fill="#3b6fb6"/>
+             <text x="305" y="19" class="mono" fill="#63b3ff">0.547</text></g>
+          <g><text x="0" y="46" class="lbl2" font-size="12.5">evo_substitution_prior</text>
+             <rect x="233" y="34" width="17" height="15" rx="3" fill="#8a3f3f"/>
+             <text x="305" y="47" class="mono" fill="#ff7b6b">0.483</text></g>
+          <g><text x="0" y="74" class="lbl2" font-size="12.5">evo_witness</text>
+             <rect x="215" y="62" width="35" height="15" rx="3" fill="#8a3f3f"/>
+             <text x="305" y="75" class="mono" fill="#ff7b6b">0.465</text></g>
+          <g><text x="0" y="102" class="lbl2" font-size="12.5">evo_conservation</text>
+             <text x="258" y="103" class="mono" fill="#8c9aab">100% coverage, but no usable ordering</text></g>
+        </g>
+        <g transform="translate(430,142)">
+          <rect x="0" y="0" width="440" height="118" rx="10" fill="#2a2416" stroke="#5a4a2b"/>
+          <text x="18" y="26" class="lbl2" fill="#ffc46b">Read this with its caveat</text>
+          <text x="18" y="50" class="lbl">Only 3 of our 10 skill adapters currently return a per-change</text>
+          <text x="18" y="68" class="lbl">severity the scorer can read. So part of what this chart shows is</text>
+          <text x="18" y="86" class="lbl">instrumentation, not biology — an unscored skill is not a failed one.</text>
+          <text x="18" y="108" class="lbl">Fixing the adapter contract is open work, not a result.</text>
+        </g>
+      </svg>
+    </div>
+    <details><summary>Why conservation can fail on exactly this task</summary>
+      <div class="body"><p>Conservation asks: has this column stayed the same across species? A column
+      that never changes is presumed to matter. That reasoning is strong for <b>whether a residue is
+      functionally important</b> and much weaker for <b>whether one particular substitution kills a human
+      cancer cell line in culture over two weeks</b>. Those are different questions, and this box asks
+      the second.</p>
+      <p>Two concrete reasons the signal thins here. First, the screen's fatal label is defined by guide
+      depletion in immortalised lines, where many genes that are deeply conserved across vertebrates are
+      simply not required for growth in a dish. Second, and measured in section 04: at two edits per
+      guide the silent and missense fatal rates are indistinguishable, so for a large share of changes
+      the label carries no residue-specific information for conservation to correlate with.</p>
+      <p>The general principle, which transfers well beyond this project: a predictor inherits the
+      question its training signal was built from. Conservation is trained by evolution on
+      organism-level fitness over millions of years; the label here is proliferation in a flask. When a
+      strong predictor underperforms, ask first whether it is answering the question you asked.</p></div>
+    </details>
+    <div class="foot"><p class="src"><b>Source:</b> harness/score_skills_on_val.py run against
+      <code>ffff-val</code> (EEF2, NF1, FBXO42 — disjoint from the test box, asserted in code) ·
+      aiscientist/skills/evo_{conservation,coupling,substitution_prior,witness} ·
+      alignments from Ensembl Compara, see aiscientist/track1-firstprinciples/Q2-fetch_compara.py</p></div>
+  </section>
 </div>
 
 <div class="deck" id="deck"></div>
