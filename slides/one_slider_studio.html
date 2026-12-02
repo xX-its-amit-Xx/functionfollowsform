@@ -1823,7 +1823,7 @@ function renderQuadOverview() {
   <svg viewBox="0 0 915 394">
     ${vBoxes}
     <rect x="14" y="198" width="465" height="182" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
-    <text x="26" y="220" font-size="12.5" font-weight="800" fill="#0f172a">Protein-Length Confound DAG (` + "`r = +0.844`" + `) &amp; 9 Retractions</text>
+    <text x="26" y="220" font-size="12.5" font-weight="800" fill="#0f172a">Protein-Length Confound DAG (r = +0.844) &amp; 9 Retractions</text>
     <rect x="26" y="236" width="128" height="34" rx="7" fill="#0f172a"/><text x="36" y="257" font-size="11" font-weight="800" fill="#fff">Protein Length</text>
     <line x1="154" y1="253" x2="188" y2="253" stroke="#0f172a" stroke-width="2.5"/>
     <text x="194" y="244" font-size="10.8" font-weight="700" fill="#78350f">→ 5 Gene Gates (Power, Rel, pLDDT, ClinVar, Assay)</text>
@@ -1967,7 +1967,7 @@ function renderPanel1Rloop() {
     <text x="24" y="344" font-size="11.2" fill="#94a3b8">
       ${st===3
         ? "Proved by vanilla Claude anchors: EEF2 Q415* = +0.15, SF3B1 R196* = +0.23 → requires 3-valued truth!"
-        : "Pooled LFC = -1.2243 (HAP1 -1.519, MELJUSO -0.791, OVCAR8 -1.363) — buy `be_guide` (2 cr) to unmask L52F!"}
+        : "Pooled LFC = -1.2243 (HAP1 -1.519, MELJUSO -0.791, OVCAR8 -1.363) — buy be_guide (2 cr) to unmask L52F!"}
     </text>
   </svg>`;
 }
@@ -2214,7 +2214,7 @@ function renderPanel2() {
   <svg viewBox="0 0 906 375" style="width:100%;height:100%;">
     ${grid}
     <text x="${gx1+10}" y="${Math.round(gy2 - (60/63)*(gy2-gy1)) + 15}" font-size="11" font-weight="800" fill="#dc2626">
-      60-credit budget ceiling — 13 ` + "`no_web`" + ` median = 60/60 cr vs 14 ` + "`web`" + ` median = 26 cr
+      60-credit budget ceiling — 13 no_web median = 60/60 cr vs 14 web median = 26 cr
     </text>
     ${lines}
     <text x="468" y="368" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Experiment Purchase Step (1 .. 60) — Hover any trajectory for model details</text>
@@ -2566,7 +2566,7 @@ function renderPanel4() {
     <rect x="322" y="232" width="302" height="148" rx="12" fill="${isGof?'#dcfce7':'#f8fafc'}" stroke="${isGof?'#16a34a':'#cbd5e1'}" stroke-width="${isGof?3.5:1.5}"/>
     <rect x="336" y="244" width="215" height="22" rx="11" fill="#16a34a"/><text x="348" y="259" font-size="10.8" font-weight="800" fill="#fff">BOTH LOF ROUTES RULED OUT</text>
     <text x="336" y="288" font-size="13.5" font-weight="800" fill="#0f172a">Gain-of-Function / Dominant-Neg</text>
-    <text x="336" y="312" font-size="11.3" font-weight="700" fill="#14532d">• ` + "`ERBB2 1022K`" + ` = 1.55 (` + "`proto6-tour`" + `)</text>
+    <text x="336" y="312" font-size="11.3" font-weight="700" fill="#14532d">• ERBB2 1022K = 1.55 (proto6-tour)</text>
     <text x="336" y="334" font-size="11" fill="#334155">• Fold present (1.11) + hyperactive kinase</text>
     <text x="336" y="356" font-size="10.6" fill="#64748b">• 0/3,537 positions in UniProt Active site</text>
 
@@ -2588,7 +2588,7 @@ function renderPanel4() {
     <rect x="322" y="432" width="302" height="136" rx="12" fill="${isSingle?'#dbeafe':'#f8fafc'}" stroke="${isSingle?'#2563eb':'#cbd5e1'}" stroke-width="${isSingle?3.5:1.5}"/>
     <rect x="336" y="444" width="210" height="22" rx="11" fill="#2563eb"/><text x="348" y="459" font-size="10.8" font-weight="800" fill="#fff">1 PARTNER LOST (~70 KRAS)</text>
     <text x="336" y="486" font-size="13.5" font-weight="800" fill="#0f172a">Specific Lost Interface Patch</text>
-    <text x="336" y="510" font-size="11.2" fill="#1e3a8a">• e.g. ` + "`KRAS D38M`" + `: RAF1 lost (-1.06)</text>
+    <text x="336" y="510" font-size="11.2" fill="#1e3a8a">• e.g. KRAS D38M: RAF1 lost (-1.06)</text>
     <text x="336" y="530" font-size="11.2" fill="#1e3a8a">  while SOS1 (-0.55) stays above cut</text>
     <text x="336" y="550" font-size="11" font-weight="700" fill="#2563eb">• Core fold &amp; Mg²⁺-GTP remain intact</text>
 
@@ -2596,7 +2596,7 @@ function renderPanel4() {
     <line x1="264" y1="598" x2="322" y2="650" stroke="${isS17n?'#7c3aed':'#cbd5e1'}" stroke-width="${isS17n?5:2.5}"/>
     <rect x="322" y="586" width="302" height="214" rx="12" fill="${isS17n?'#faf5ff':'#f8fafc'}" stroke="${isS17n?'#7c3aed':'#cbd5e1'}" stroke-width="${isS17n?4:1.5}"/>
     <rect x="336" y="598" width="256" height="22" rx="11" fill="#7c3aed"/><text x="348" y="613" font-size="10.8" font-weight="800" fill="#fff">ALL 3 PARTNERS LOST AT NORMAL LEVEL!</text>
-    <text x="336" y="642" font-size="13.8" font-weight="900" fill="#4c1d95">Upstream Nucleotide Defect (` + "`KRAS S17N`" + `)</text>
+    <text x="336" y="642" font-size="13.8" font-weight="900" fill="#4c1d95">Upstream Nucleotide Defect (KRAS S17N)</text>
     <text x="336" y="665" font-size="11.3" font-weight="800" fill="#0f172a">• Abundance = 1.01 (Folded!) · Activity = 0.03</text>
     <text x="336" y="686" font-size="11.3" font-weight="800" fill="#dc2626">• RAF1 -1.04 · SOS1 -1.03 · RALGDS -1.13</text>
     <text x="336" y="708" font-size="11" fill="#334155">• Ser17 -OH holds Mg²⁺ + GTP β-phosphate;</text>

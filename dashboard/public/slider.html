@@ -709,6 +709,78 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
       in each row · sandboxes.broadinstitute.org/hackathon/ and its two PDFs, read 2 Dec 2026 ·
       BroadBox preprint, arXiv 2608.30165</p></div>
   </section>
+
+  <!-- 11 -->
+  <section class="panel" data-k="11">
+    <div class="khead"><span class="kn">11 — WHY VENUSREM WINS</span></div>
+    <h2>Retrieval. The same word that broke our own benchmark.</h2>
+    <div class="fig">
+      <svg viewBox="0 0 960 300" width="960">
+        <text x="30" y="20" class="lbl">What each system is allowed to look at before it answers — this, not raw model quality, is most of the gap</text>
+        <g transform="translate(30,34)">
+          <rect x="0" y="0" width="300" height="130" rx="10" fill="#11161f" stroke="#2c3a4e"/>
+          <text x="18" y="26" class="lbl2" font-size="13">A plain LLM, in PG-LLM</text>
+          <text x="18" y="52" class="lbl">✓ the wild-type sequence</text>
+          <text x="18" y="72" class="lbl">✓ a description of the assay</text>
+          <text x="18" y="94" class="lbl" fill="#ff7b6b">✗ no tools</text>
+          <text x="18" y="112" class="lbl" fill="#ff7b6b">✗ no alignments · ✗ no structure</text>
+          <text x="150" y="150" text-anchor="middle" class="mono" fill="#63b3ff" font-size="15">ρ 0.406</text>
+
+          <rect x="330" y="0" width="300" height="130" rx="10" fill="#172a22" stroke="#2f6f4f"/>
+          <text x="348" y="26" class="lbl2" font-size="13">VenusREM</text>
+          <text x="348" y="52" class="lbl">✓ the sequence</text>
+          <text x="348" y="72" class="lbl" fill="#5fd39a">✓ RETRIEVES homologues — the MSA</text>
+          <text x="348" y="94" class="lbl" fill="#5fd39a">✓ RETRIEVES the structure</text>
+          <text x="348" y="112" class="lbl">→ local interactions, spatial and temporal</text>
+          <text x="480" y="150" text-anchor="middle" class="mono" fill="#5fd39a" font-size="15">ρ 0.523</text>
+
+          <rect x="660" y="0" width="270" height="130" rx="10" fill="#2a1518" stroke="#5a2b2b"/>
+          <text x="678" y="26" class="lbl2" font-size="13" fill="#ff7b6b">Our web-variant agents</text>
+          <text x="678" y="52" class="lbl">✓ the sequence</text>
+          <text x="678" y="72" class="lbl" fill="#ff7b6b">✓ RETRIEVED the answer key</text>
+          <text x="678" y="94" class="lbl">figshare 19140497, CC BY 4.0</text>
+          <text x="678" y="112" class="lbl">13 of 14 runs, in their own words</text>
+          <text x="795" y="150" text-anchor="middle" class="mono" fill="#ff7b6b" font-size="13">not a score at all</text>
+        </g>
+        <g transform="translate(30,200)">
+          <rect x="0" y="0" width="900" height="92" rx="10" fill="#11161f" stroke="#2c3a4e"/>
+          <text x="20" y="28" class="lbl2" font-size="14">The same mechanism, opposite scientific value.</text>
+          <text x="20" y="52" class="lbl">VenusREM retrieves EVOLUTION AND GEOMETRY — facts about the protein that exist independently of the</text>
+          <text x="20" y="70" class="lbl">answer. Our agents retrieved THE ANSWER. The first is the method working; the second is the benchmark failing.</text>
+          <text x="20" y="88" class="lbl" fill="#8c9aab">Which is why a leaderboard number means nothing until you say what the system was allowed to look at.</text>
+        </g>
+      </svg>
+    </div>
+    <details><summary>What "retrieval-enhanced" actually means here, and why it helps so much</summary>
+      <div class="body"><p>A protein language model trained on sequences carries a general sense of which
+      residues tolerate change. <b>Retrieval</b> means that at prediction time the model is additionally
+      handed material about <i>this</i> protein: its homologues across species, lined up column by column
+      (the multiple sequence alignment), and its three-dimensional structure.</p>
+      <p>The paper describes VenusREM as capturing local amino acid interactions on <b>spatial and
+      temporal scales</b>, and both halves earn their place. <b>Spatial</b> is the structure: two residues
+      far apart in the sequence can be touching in the folded protein, so a substitution at one can
+      disrupt the other — invisible to anything reading sequence alone. <b>Temporal</b> is evolution: a
+      column that has never changed across hundreds of millions of years of divergence is one where
+      change was selected against, and a pair of columns that change <i>together</i> marks two residues
+      whose interaction must be preserved.</p>
+      <p>So the comparison in PG-LLM is not "model A is smarter than model B". The LLMs were deliberately
+      denied the exact inputs VenusREM is built to exploit — the benchmark says so in its own design: the
+      model gets the wild-type sequence and an assay description, <b>with no access to tools, multiple
+      sequence alignments, or protein structures</b>. That a tool-free model still reaches 0.406 and
+      beats 41 of 46 sequence-only predictors is the surprising part; losing to a retrieval model by
+      0.117 is the expected part.</p>
+      <p>The general principle, and it is the one worth carrying out of this project: <b>most of what
+      looks like model capability is access.</b> Before comparing two systems, ask what each was allowed
+      to see. We learned that the expensive way — our own box's web variant handed agents a route to the
+      answer key, and thirteen of fourteen took it.</p></div>
+    </details>
+    <div class="foot"><p class="src"><b>Source:</b> According to PubMed — Tan Y, Wang R, Wu B, Hong L,
+      Zhou B. "From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction
+      with a retrieval-enhanced model." <i>Bioinformatics</i> 41(1):i401–i409, Jul 2025.
+      <a href="https://doi.org/10.1093/bioinformatics/btaf189" style="color:var(--accent)">doi:10.1093/bioinformatics/btaf189</a>
+      — <b>read method: ABSTRACT</b> via the PubMed API, full text not opened. ρ values for the LLMs from
+      PG-LLM, doi 10.64898/2026.07.27.741045 (preprint). Our own retrieval finding: DECISIONS.md D-104.</p></div>
+  </section>
 </div>
 
 <div class="deck" id="deck"></div>
