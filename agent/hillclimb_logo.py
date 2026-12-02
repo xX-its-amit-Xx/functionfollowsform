@@ -31,6 +31,7 @@ from analyse_probe import CUT, chem  # noqa: E402
 CHEM = "/Users/hoangdang/Documents/ai-coscientist/knowledge/protein/substitution_chemistry.json"
 TARGETS = ("HNRNPU", "KPNB1", "SF3B1")
 HELD = 28
+HELD_N = {"HNRNPU": 28, "KPNB1": 26, "SF3B1": 28}   # the box's own held-out sizes; 28 elsewhere
 BUDGET = 18
 FEATURES = ("plddt", "contacts", "am", "blosum", "grantham", "dhydro", "dvol", "dcharge",
             "gly_out", "pro_in", "plddt_win", "contacts_win", "pos")
@@ -98,7 +99,7 @@ class Gene:
         self.lfc = np.array([r["lfc"] for r in self.rows])
         self.fatal = np.array([r["fatal"] for r in self.rows])
         rng = random.Random(seed)
-        self.k = min(HELD, n - BUDGET)
+        self.k = min(HELD_N.get(gene, HELD), n - BUDGET)
         self.draws = [np.array(rng.sample(range(n), self.k)) for _ in range(draws)]
         self._nb = {}
 
@@ -191,7 +192,10 @@ def main():
             usable.append(g)
     print(f"{len(rows)} open missense rows over {len(names)} genes; usable for scoring: "
           f"{len(usable)} {usable}", flush=True)
-    genes = {g: Gene(g, rows, a.draws, 100 + a.seed) for g in usable}
+    # Selection and evaluation draws come from disjoint seed families, so no configuration is read
+    # on the draws that chose it (hillclimb.py does the same; this script did not before).
+    sel_genes = {g: Gene(g, rows, a.draws, 100 + a.seed) for g in usable}
+    genes = {g: Gene(g, rows, 2 * a.draws, 5000 + a.seed) for g in usable}   # reads only
     others = [g for g in usable if g not in TARGETS]
     rng = random.Random(a.seed)
 
@@ -199,7 +203,7 @@ def main():
     for name, cfg in (("v4", V4), ("am_only", AM_ONLY)):
         rep["baselines"][name] = {g: genes[g].score(cfg) for g in usable}
     # (1) the target test: choose on non-target genes only, read on the three targets
-    best, sv = climb([genes[g] for g in others], V4, a.iters, rng)
+    best, sv = climb([sel_genes[g] for g in others], V4, a.iters, rng)
     tgt = {g: genes[g].score(best) for g in TARGETS if g in genes}
     rep["target_test"] = {"cfg": best, "select_score": sv, "targets": tgt,
                           "targets_mean": float(np.mean(list(tgt.values()))),
@@ -211,7 +215,7 @@ def main():
     # (2) leave-one-gene-out over the non-target genes
     logo = {}
     for g in others:
-        b, _ = climb([genes[o] for o in others if o != g], V4, a.iters // 3, rng)
+        b, _ = climb([sel_genes[o] for o in others if o != g], V4, a.iters // 3, rng)
         logo[g] = genes[g].score(b)
     rep["logo"] = logo
     rep["logo_mean"] = float(np.mean(list(logo.values())))
