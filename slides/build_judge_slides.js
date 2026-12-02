@@ -77,7 +77,7 @@ const finds = [
   ["The benchmark leaked, and we watched it happen.", "The held-out answers are public — figshare 19140497, CC BY 4.0, the Hanna screen split by the same two editors we use. 13 of 14 web-variant runs retrieved them. Only the no-web variant measures discovery."],
   ["37% of the offered budget was never bought — and our box locked one agent out.", "712 experiments of 1,920 went unspent; 17 of 32 runs ended with credits left. Mostly they did not need them, having retrieved the answers. But Sonnet 5.5 bought 43, locked stage 1, then asked for a neighbour control and our own box refused it 24 times: experiments are closed from this stage to the end of the run."],
   ["One “empty” run is our best control.", "Sonnet 5.5 wrote “I will not use the web or spend experiments; answers are priors only”, submitted all three stages, finished in 39 seconds. A declared prior-only arm — which we had wrongly excluded as a failure."],
-  ["A free public tool beats our best skill.", "physics_verdict reaches Spearman +0.076; VEP PolyPhen reaches +0.141. Ensembling gained +0.007, per-gene selection lost 0.0955. We report this rather than a breakthrough we do not have."],
+  ["Our skill and a free public tool are now level, and the earlier gap was ours to explain.", "Measured matched — same changes, both tools scoring — our skill reaches Spearman +0.1204 and VEP PolyPhen +0.0850 over 1,098 changes, intervals overlapping. We reported the reverse until VEP's coverage was completed: its earlier +0.141 came from a fifth of the changes, weighted toward the labelled ones whose classes sit 0.55 log units apart by construction."],
 ];
 let fy = 3.98;
 finds.forEach((f) => {
