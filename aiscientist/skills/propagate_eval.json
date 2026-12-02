@@ -1,0 +1,150 @@
+{
+ "seed": 20261202,
+ "perms": 500,
+ "pooled_ceiling_used": 0.7578,
+ "scored_set": "44 non-test genes of our own panel; ffff-val does not exist yet",
+ "fatal_cut_per_line": {
+  "HAP1": -0.836,
+  "MELJUSO": -0.832,
+  "OVCAR8": -0.892,
+  "HA1E": -0.64,
+  "A375": -0.93
+ },
+ "n_scored": 13946,
+ "n_reached": 1297,
+ "abstention_rate_scored": 0.9069984224867346,
+ "n_fatal_reached": 217,
+ "guard_uncentred_score_vs_protein_length_spearman": 0.1332127398857938,
+ "guard_uncentred_score_vs_lfc_spearman": -0.13148523167424372,
+ "T1": {
+  "rho": 0.04030701510409244,
+  "n": 1297,
+  "bar": 0.0777,
+  "pass": false
+ },
+ "T1_guarded": {
+  "rho": 0.04001898931400173,
+  "n": 1128,
+  "note": "constant-within-(gene,line) groups withheld by the shipped build"
+ },
+ "T2": {
+  "real": 0.04030701510409244,
+  "null_mean": 0.0027448870201984485,
+  "null_p2_5": -0.04695604399382632,
+  "null_p97_5": 0.05244172753490027,
+  "percentile": 0.936,
+  "n_perms": 500,
+  "pass": false
+ },
+ "T3": {
+  "real": 0.03795370993631233,
+  "confusion": {
+   "tp": 57,
+   "fp": 160,
+   "tn": 552,
+   "fn": 160
+  },
+  "null_mean": 0.07694063584114327,
+  "null_p2_5": 0.013902552684720137,
+  "null_p97_5": 0.1341583389426811,
+  "percentile": 0.102,
+  "pass": false,
+  "not_commensurable_with": "the whole-panel missense MCC baseline +0.091 or the pooled ceiling +0.7578"
+ },
+ "T4": {
+  "n_pairs": 100,
+  "n_pairs_ge5_fatal": 19,
+  "mean_rho_all": -0.06335375989846367,
+  "mean_rho_ge5_fatal": -0.06687775790155916,
+  "largest_abs_rho": [
+   {
+    "gene": "SNRPD1",
+    "cell_line": "OVCAR8",
+    "n": 4,
+    "n_fatal": 0,
+    "rho": -0.8944271909999159
+   },
+   {
+    "gene": "MCL1",
+    "cell_line": "HA1E",
+    "n": 6,
+    "n_fatal": 0,
+    "rho": -0.8451542547285165
+   },
+   {
+    "gene": "MCL1",
+    "cell_line": "HAP1",
+    "n": 6,
+    "n_fatal": 0,
+    "rho": -0.8451542547285165
+   },
+   {
+    "gene": "MCL1",
+    "cell_line": "A375",
+    "n": 6,
+    "n_fatal": 0,
+    "rho": -0.7775419143502353
+   },
+   {
+    "gene": "SNRPD1",
+    "cell_line": "HA1E",
+    "n": 4,
+    "n_fatal": 0,
+    "rho": -0.7378647873726218
+   }
+  ]
+ },
+ "T5": {
+  "count_measure::cnt_human_mentions": {
+   "label": "named HUMAN partner MENTIONS (the queen's measure, duplicates kept)",
+   "rho_centred_vs_lfc": -0.08469509266872366,
+   "n": 1297
+  },
+  "count_measure::cnt_human_dedup": {
+   "label": "distinct human partner ACCESSIONS",
+   "rho_centred_vs_lfc": -0.08469509266872366,
+   "n": 1297
+  },
+  "count_measure::n_named_partners_at_residue": {
+   "label": "all named partner mentions, human or not (the table's own column)",
+   "rho_centred_vs_lfc": -0.12339974018555966,
+   "n": 1297
+  },
+  "reached rows only (the queen's measure, n=1,297)": {
+   "rho_no_controls": -0.08469509266872366,
+   "rho_ctrl_length": -0.07328134097994841,
+   "rho_ctrl_rsa": -0.08878063913093504,
+   "rho_ctrl_plddt": -0.10362621825072062,
+   "rho_ctrl_rsa_and_plddt": -0.10187778054881938,
+   "n": 1232,
+   "rsa_vs_lfc": 0.13394447358116127,
+   "count_vs_rsa": 0.01080417295372787,
+   "fraction_of_size_retained": 1.2028770184750146,
+   "verdict": "SURVIVES: negative and above the detection limit",
+   "structures_are": "PREDICTED (AlphaFold), not experimental"
+  },
+  "all scored rows (abstained rows included, count 0 for most)": {
+   "rho_no_controls": 0.047318802507003,
+   "rho_ctrl_length": 0.028201453118670367,
+   "rho_ctrl_rsa": 0.048340645819779385,
+   "rho_ctrl_plddt": 0.04745643639556838,
+   "rho_ctrl_rsa_and_plddt": 0.04808830759411166,
+   "n": 12221,
+   "rsa_vs_lfc": 0.12420723838581114,
+   "count_vs_rsa": -0.01830695364874767,
+   "fraction_of_size_retained": 1.016262142031062,
+   "verdict": "WRONG SIGN after controls",
+   "structures_are": "PREDICTED (AlphaFold), not experimental"
+  },
+  "fixed_budget": {
+   "mcc": 0.10409439237819086,
+   "null_mean": 0.07694063584114327,
+   "null_p97_5": 0.1341583389426811,
+   "percentile": 0.748,
+   "pass": false
+  },
+  "note": "the sign of this statistic depends on whether abstained rows are included; the reached set is selected on the predictor itself"
+ },
+ "ships_as": "mechanism_annotator_and_cell_2_veto",
+ "kill_criterion": "fired (T1, T2 and T3 all fail)"
+}

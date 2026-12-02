@@ -1,0 +1,1847 @@
+{
+ "default": {
+  "B": 10.0,
+  "model": "lg",
+  "score_kind": "log2_p_alt_over_background",
+  "source": "A",
+  "n_eff_floor": 20.0,
+  "n_species_floor": 20,
+  "max_gap_frac": 1.0
+ },
+ "swept_grid": {
+  "B": [
+   1,
+   3,
+   10,
+   30,
+   100
+  ],
+  "model": [
+   "lg",
+   "wag",
+   "dayhoff_paml"
+  ],
+  "score_kind": [
+   "log2_p_alt_over_background",
+   "log2_p_alt_over_p_ref"
+  ],
+  "source": [
+   "A",
+   "B",
+   "AB"
+  ]
+ },
+ "n_positions": 31200,
+ "n_genes": 47,
+ "aa_order": "ACDEFGHIKLMNPQRSTVWY",
+ "dense_table_rows_avoided": 11856000,
+ "index_columns_chosen": {
+  "ARNT/A": "position",
+  "ARNT/B": "position",
+  "BAK1/A": "position",
+  "BAK1/B": "position",
+  "BAX/A": "position",
+  "BAX/B": "position",
+  "BCL2L1/A": "position",
+  "BCL2L1/B": "position",
+  "BCL2L2/A": "position",
+  "BCL2L2/B": "position",
+  "BRCA1/A": "position",
+  "BRCA1/B": "position",
+  "BRCA2/A": "position",
+  "BRCA2/B": "position",
+  "CD33/A": "position",
+  "CD33/B": "position",
+  "CD81/A": "position",
+  "CD81/B": "position",
+  "CUL3/A": "position",
+  "CUL3/B": "position",
+  "EEF2/A": "position",
+  "EEF2/B": "position",
+  "ELOF1/A": "position",
+  "ELOF1/B": "position",
+  "ERBB2/A": "position",
+  "ERBB2/B": "position",
+  "FAS/A": "position",
+  "FAS/B": "position",
+  "FBXO42/A": "position",
+  "FBXO42/B": "position",
+  "FOXA2/A": "position",
+  "FOXA2/B": "position",
+  "HNRNPU/A": "position",
+  "HNRNPU/B": "position",
+  "HPRT1/A": "position",
+  "HPRT1/B": "position",
+  "HRAS/A": "position",
+  "HRAS/B": "position",
+  "ICAM1/A": "position",
+  "ICAM1/B": "position",
+  "KPNB1/A": "position",
+  "KPNB1/B": "position",
+  "KRAS/A": "position",
+  "KRAS/B": "position",
+  "MCL1/A": "position",
+  "MCL1/B": "position",
+  "MED12/A": "position",
+  "MED12/B": "position",
+  "NF1/A": "position",
+  "NF1/B": "position",
+  "NF2/A": "position",
+  "NF2/B": "position",
+  "NFE2L2/A": "position",
+  "NFE2L2/B": "position",
+  "NRAS/A": "position",
+  "NRAS/B": "position",
+  "NUDT5/A": "position",
+  "NUDT5/B": "position",
+  "PAX8/A": "position",
+  "PAX8/B": "position",
+  "PELP1/A": "position",
+  "PELP1/B": "position",
+  "PEX10/A": "position",
+  "PEX10/B": "position",
+  "PEX6/A": "position",
+  "PEX6/B": "position",
+  "PIK3CA/A": "position",
+  "PIK3CA/B": "position",
+  "PMAIP1/A": "position",
+  "PMAIP1/B": "position",
+  "POLR1C/A": "position",
+  "POLR1C/B": "position",
+  "PSMA6/A": "position",
+  "PSMA6/B": "position",
+  "RNH1/A": "position",
+  "RNH1/B": "position",
+  "RPS20/A": "position",
+  "RPS20/B": "position",
+  "SF3B1/A": "position",
+  "SF3B1/B": "position",
+  "SLC25A28/A": "position",
+  "SLC25A28/B": "position",
+  "SNRPD1/A": "position",
+  "SNRPD1/B": "position",
+  "SOX10/A": "position",
+  "SOX10/B": "position",
+  "STEAP3/A": "position",
+  "STEAP3/B": "position",
+  "TFRC/A": "position",
+  "TFRC/B": "position",
+  "TNFSF10/A": "position",
+  "TNFSF10/B": "position",
+  "YAP1/A": "position",
+  "YAP1/B": "position"
+ },
+ "index_check": {
+  "ARNT/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 789,
+     "n_match": 789,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 789,
+     "n_match": 789,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000351407|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "ARNT/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 789,
+     "n_match": 789,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 789,
+     "n_match": 789,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P27540"
+  },
+  "BAK1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 211,
+     "n_match": 211,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 211,
+     "n_match": 211,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000363591|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "BAK1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 211,
+     "n_match": 211,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 211,
+     "n_match": 211,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q16611"
+  },
+  "BAX/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 192,
+     "n_match": 192,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 192,
+     "n_match": 192,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000263262|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "BAX/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 192,
+     "n_match": 192,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 192,
+     "n_match": 192,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q07812"
+  },
+  "BCL2L1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 233,
+     "n_match": 233,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 233,
+     "n_match": 233,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000302564|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "BCL2L1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 233,
+     "n_match": 233,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 233,
+     "n_match": 233,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q07817"
+  },
+  "BCL2L2/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 193,
+     "n_match": 193,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 193,
+     "n_match": 193,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000250405|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "BCL2L2/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 193,
+     "n_match": 193,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 193,
+     "n_match": 193,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q92843"
+  },
+  "BRCA1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1862,
+     "n_match": 1862,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1862,
+     "n_match": 1476,
+     "frac_match": 0.7927,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000350283|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "BRCA1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1862,
+     "n_match": 1862,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1862,
+     "n_match": 1476,
+     "frac_match": 0.7927,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P38398-7"
+  },
+  "BRCA2/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 3418,
+     "n_match": 3418,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 3418,
+     "n_match": 3418,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000369497|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "BRCA2/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 3418,
+     "n_match": 3418,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 3418,
+     "n_match": 3418,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P51587"
+  },
+  "CD33/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 364,
+     "n_match": 364,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 364,
+     "n_match": 364,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000262262|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "CD33/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 364,
+     "n_match": 364,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 364,
+     "n_match": 364,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P20138"
+  },
+  "CD81/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 236,
+     "n_match": 236,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 236,
+     "n_match": 236,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000263645|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "CD81/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 236,
+     "n_match": 236,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 236,
+     "n_match": 236,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P60033"
+  },
+  "CUL3/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 768,
+     "n_match": 768,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 768,
+     "n_match": 768,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000264414|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "CUL3/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 768,
+     "n_match": 768,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 768,
+     "n_match": 768,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q13618"
+  },
+  "EEF2/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 858,
+     "n_match": 858,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 858,
+     "n_match": 858,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000307940|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "EEF2/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 858,
+     "n_match": 858,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 858,
+     "n_match": 858,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P13639"
+  },
+  "ELOF1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 83,
+     "n_match": 83,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 83,
+     "n_match": 83,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000252445|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "ELOF1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 83,
+     "n_match": 83,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 83,
+     "n_match": 83,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P60002"
+  },
+  "ERBB2/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1255,
+     "n_match": 1255,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1255,
+     "n_match": 1255,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000269571|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "ERBB2/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1255,
+     "n_match": 1255,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1255,
+     "n_match": 1255,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P04626"
+  },
+  "FAS/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 335,
+     "n_match": 335,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 335,
+     "n_match": 335,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000498466|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "FAS/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 335,
+     "n_match": 335,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 335,
+     "n_match": 335,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P25445"
+  },
+  "FBXO42/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 717,
+     "n_match": 717,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 717,
+     "n_match": 717,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000364742|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "FBXO42/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 717,
+     "n_match": 717,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 717,
+     "n_match": 717,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q6P3S6"
+  },
+  "FOXA2/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 457,
+     "n_match": 457,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 457,
+     "n_match": 457,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000400341|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "FOXA2/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 457,
+     "n_match": 457,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 457,
+     "n_match": 457,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q9Y261"
+  },
+  "HNRNPU/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 806,
+     "n_match": 806,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 787,
+     "n_match": 262,
+     "frac_match": 0.3329,
+     "n_out_of_range": 19
+    }
+   },
+   "header": "ENSP00000491215|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "HNRNPU/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 806,
+     "n_match": 806,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 787,
+     "n_match": 262,
+     "frac_match": 0.3329,
+     "n_out_of_range": 19
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q00839-2"
+  },
+  "HPRT1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 218,
+     "n_match": 218,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 218,
+     "n_match": 218,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000298556|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "HPRT1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 218,
+     "n_match": 218,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 218,
+     "n_match": 218,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P00492"
+  },
+  "HRAS/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000309845|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "HRAS/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P01112"
+  },
+  "ICAM1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 532,
+     "n_match": 532,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 532,
+     "n_match": 532,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000264832|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "ICAM1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 532,
+     "n_match": 532,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 532,
+     "n_match": 532,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P05362"
+  },
+  "KPNB1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 876,
+     "n_match": 876,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 876,
+     "n_match": 876,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000290158|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "KPNB1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 876,
+     "n_match": 876,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 876,
+     "n_match": 876,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q14974"
+  },
+  "KRAS/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000308495|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "KRAS/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P01116"
+  },
+  "MCL1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 350,
+     "n_match": 350,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 350,
+     "n_match": 350,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000358022|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "MCL1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 350,
+     "n_match": 350,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 350,
+     "n_match": 350,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q07820"
+  },
+  "MED12/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 2177,
+     "n_match": 2177,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 2177,
+     "n_match": 2177,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000363193|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "MED12/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 2177,
+     "n_match": 2177,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 2177,
+     "n_match": 2177,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q93074"
+  },
+  "NF1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 2818,
+     "n_match": 2818,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 2797,
+     "n_match": 1448,
+     "frac_match": 0.5177,
+     "n_out_of_range": 21
+    }
+   },
+   "header": "ENSP00000351015|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "NF1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 2818,
+     "n_match": 2818,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 2797,
+     "n_match": 1448,
+     "frac_match": 0.5177,
+     "n_out_of_range": 21
+    }
+   },
+   "header": "SCREEN_REFERENCE|P21359-2"
+  },
+  "NF2/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 595,
+     "n_match": 595,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 595,
+     "n_match": 595,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000344666|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "NF2/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 595,
+     "n_match": 595,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 595,
+     "n_match": 595,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P35240"
+  },
+  "NFE2L2/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 605,
+     "n_match": 605,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 605,
+     "n_match": 605,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000380252|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "NFE2L2/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 605,
+     "n_match": 605,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 605,
+     "n_match": 605,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q16236"
+  },
+  "NRAS/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000358548|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "NRAS/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 189,
+     "n_match": 189,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P01111"
+  },
+  "NUDT5/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 219,
+     "n_match": 219,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 219,
+     "n_match": 219,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000419628|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "NUDT5/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 219,
+     "n_match": 219,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 219,
+     "n_match": 219,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q9UKK9"
+  },
+  "PAX8/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 450,
+     "n_match": 450,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 450,
+     "n_match": 450,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000395498|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "PAX8/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 450,
+     "n_match": 450,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 450,
+     "n_match": 450,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q06710"
+  },
+  "PELP1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1130,
+     "n_match": 1130,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1130,
+     "n_match": 140,
+     "frac_match": 0.1239,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000460300|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "PELP1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1130,
+     "n_match": 1130,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1130,
+     "n_match": 140,
+     "frac_match": 0.1239,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|ENSP00000301396"
+  },
+  "PEX10/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 326,
+     "n_match": 326,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 326,
+     "n_match": 326,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000407922|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "PEX10/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 326,
+     "n_match": 326,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 326,
+     "n_match": 326,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|O60683"
+  },
+  "PEX6/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 980,
+     "n_match": 980,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 980,
+     "n_match": 980,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000303511|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "PEX6/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 980,
+     "n_match": 980,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 980,
+     "n_match": 980,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q13608"
+  },
+  "PIK3CA/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1068,
+     "n_match": 1068,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1068,
+     "n_match": 1068,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000263967|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "PIK3CA/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1068,
+     "n_match": 1068,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1068,
+     "n_match": 1068,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P42336"
+  },
+  "PMAIP1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 54,
+     "n_match": 54,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 54,
+     "n_match": 54,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000326119|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "PMAIP1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 54,
+     "n_match": 54,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 54,
+     "n_match": 54,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q13794"
+  },
+  "POLR1C/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 346,
+     "n_match": 346,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 346,
+     "n_match": 346,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000496044|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "POLR1C/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 346,
+     "n_match": 346,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 346,
+     "n_match": 346,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|O15160"
+  },
+  "PSMA6/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 246,
+     "n_match": 246,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 246,
+     "n_match": 246,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000261479|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "PSMA6/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 246,
+     "n_match": 246,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 246,
+     "n_match": 246,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P60900"
+  },
+  "RNH1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 461,
+     "n_match": 461,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 461,
+     "n_match": 461,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000346402|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "RNH1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 461,
+     "n_match": 461,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 461,
+     "n_match": 461,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P13489"
+  },
+  "RPS20/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 119,
+     "n_match": 119,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 119,
+     "n_match": 119,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000009589|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "RPS20/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 119,
+     "n_match": 119,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 119,
+     "n_match": 119,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P60866"
+  },
+  "SF3B1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1304,
+     "n_match": 1304,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1304,
+     "n_match": 1304,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000335321|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "SF3B1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 1304,
+     "n_match": 1304,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 1304,
+     "n_match": 1304,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|O75533"
+  },
+  "SLC25A28/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 364,
+     "n_match": 364,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 364,
+     "n_match": 364,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000359526|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "SLC25A28/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 364,
+     "n_match": 364,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 364,
+     "n_match": 364,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q96A46"
+  },
+  "SNRPD1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 119,
+     "n_match": 119,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 119,
+     "n_match": 119,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000300413|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "SNRPD1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 119,
+     "n_match": 119,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 119,
+     "n_match": 119,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P62314"
+  },
+  "SOX10/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 466,
+     "n_match": 466,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 466,
+     "n_match": 466,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000380093|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "SOX10/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 466,
+     "n_match": 466,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 466,
+     "n_match": 466,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P56693"
+  },
+  "STEAP3/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 488,
+     "n_match": 488,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 488,
+     "n_match": 488,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000376822|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "STEAP3/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 488,
+     "n_match": 488,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 488,
+     "n_match": 488,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|Q658P3"
+  },
+  "TFRC/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 760,
+     "n_match": 760,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 760,
+     "n_match": 760,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000353224|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "TFRC/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 760,
+     "n_match": 760,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 760,
+     "n_match": 760,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P02786"
+  },
+  "TNFSF10/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 281,
+     "n_match": 281,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 281,
+     "n_match": 281,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000241261|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "TNFSF10/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 281,
+     "n_match": 281,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 281,
+     "n_match": 281,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P50591"
+  },
+  "YAP1/A": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 504,
+     "n_match": 504,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 504,
+     "n_match": 504,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "ENSP00000282441|homo_sapiens|taxon=9606|SCREEN_REFERENCE_PROJECTED"
+  },
+  "YAP1/B": {
+   "chosen": "position",
+   "detail": {
+    "position": {
+     "n_checked": 504,
+     "n_match": 504,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    },
+    "canonical_position": {
+     "n_checked": 504,
+     "n_match": 504,
+     "frac_match": 1.0,
+     "n_out_of_range": 0
+    }
+   },
+   "header": "SCREEN_REFERENCE|P46937"
+  }
+ },
+ "n_eff_agreement_with_Q2_alignment_depth_csv": {
+  "A": {
+   "n_compared": 31182,
+   "max_abs_diff": 5e-05,
+   "mean_abs_diff": 2.5e-05,
+   "_what_this_proves": "that this file reproduces Q2's n_eff from the same FASTA by the same Henikoff method. It is ONE estimate, not two agreeing ones (D-034). It does not show the method is right."
+  },
+  "B": {
+   "n_compared": 13603,
+   "max_abs_diff": 4.8e-05,
+   "mean_abs_diff": 7e-06,
+   "_what_this_proves": "that this file reproduces Q2's n_eff from the same FASTA by the same Henikoff method. It is ONE estimate, not two agreeing ones (D-034). It does not show the method is right."
+  }
+ },
+ "_what_this_build_does_not_cover": [
+  "whether the orthologue sets are the right ones (Q2's problem; the /homology/symbol/human/ endpoint silently returned FASN for FAS and SF3B2 for SF3B1, and only human-row authentication caught it)",
+  "any position with no alignment column: 0.29% of positions for source A and 56.50% for source B, which return score=None and never 0.0",
+  "the 352 of 380 substitutions with no measured row in this panel: the vectors answer for them, the calibration does not"
+ ]
+}

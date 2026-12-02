@@ -1,0 +1,20 @@
+{
+ "n_windows": 131,
+ "q1_verdict_pseudolikelihood_dca": "unavailable",
+ "n_pass_depth_upper_bound_gate": 124,
+ "n_pass_realised_meff_gate": 10,
+ "n_pass_all_three_gates": 0,
+ "realised_median_neff_over_windows": {
+  "n_windows_with_a_value": 131,
+  "median": 48.0,
+  "max": 403.0,
+  "min": 4.0
+ },
+ "measure": "median over the window's annotated screen positions of Q2's reweighted effective sequence count for the Pfam (source B) alignment, from alignment_depth.csv",
+ "consequence": "Arm B does not run. The TRANSITIVE cause - two columns correlating because both are coupled to a third - is therefore UNBOUNDED in every number this track ships. Arm B was the only arm that would have bounded it, because mutual information with average product correction has no model of the other L-2 columns and no permutation null can remove a real dependence in a real alignment.",
+ "what_this_does_not_cover": [
+  "It does not establish that plmDCA could not be made to run on a short window. Q1's ladder ran to L=800 at a 6.90 GiB peak and died between 800 and 1,600, so a 53-column window is well inside the runnable range; the binding gate here is DEPTH, not memory, and the verdict 'unavailable' is about whole proteins.",
+  "It does not measure the real effective sequence count of a Pfam FULL alignment. Q2 built SEED alignments; a full alignment for PF00071 holds 286,391 rows (660 MB) and would very likely clear 250, at a download and alignment cost Q1 measured but nobody has paid. So 'Arm B cannot run' means 'cannot run on the alignments we have', not 'cannot run'.",
+  "It does not say the raw UniProt match count is an effective count. It is an upper bound, and a window that fails it certainly fails the real ratio while a window that passes it may still fail."
+ ]
+}

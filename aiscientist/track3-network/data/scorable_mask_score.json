@@ -1,0 +1,73 @@
+{
+ "box": "ffff-val DOES NOT EXIST YET (aiscientist/BACKLOG.md: 'Build ffff-val ... Blocks all skill tuning'). Every number here is on the 44 non-proto5 genes of our OWN panel, which shares instrument, library and cell lines with the test box, so it is a validation SURROGATE and not an independent validation box. No number here was tuned: the physics stand-in's weights are fixed a priori and equal, and the mask has no parameters at all.",
+ "ceiling": "+0.441 pooled was the brief's figure (D-030, D-023); commit 675fd99 supersedes it with +0.7578 pooled, measured from a true replicate. Both are quoted below and both are POOLED over the whole panel, while every MCC here is a mean over per-gene MCCs, so the comparison is indicative, not like-for-like.",
+ "scored_set": {
+  "n_rows": 7101,
+  "n_genes": 44,
+  "n_rows_after_mask": 5208,
+  "frac_abstained": 0.2666
+ },
+ "ship_or_withdraw": {
+  "mask_alone_per_gene_mcc": 0.1091,
+  "n_genes_defined": 41,
+  "n_genes": 44,
+  "comparator_fatal_iff_one_guide": 0.7839,
+  "comparator_n_genes_defined": 42,
+  "spearman_exclusion_mask_vs_n_guides": -0.0943,
+  "spearman_exclusion_mask_vs_n_edits_max": 0.6145,
+  "rank_correlation_set": "all missense rows, 44 non-proto5 genes, n = 16293",
+  "fatal_rate_by_verdict": {
+   "measured": {
+    "n_missense_rows": 11830,
+    "n_fatal": 1365,
+    "fatal_rate": 0.1154,
+    "denominator": "all missense rows of this verdict, undetermined included"
+   },
+   "unattributable": {
+    "n_missense_rows": 4463,
+    "n_fatal": 861,
+    "fatal_rate": 0.1929,
+    "denominator": "all missense rows of this verdict, undetermined included"
+   }
+  },
+  "verdict": "SHIP. The mask alone scores +0.1091, which is NOT guide count in disguise: its Spearman correlation with n_guides is -0.0943 (near zero and the wrong sign) while with n_edits_max it is +0.6145, and the D-051 guide-count rule scores +0.7839 on these same rows - seven times higher. The +0.1091 is the F1 bystander effect (a guide that changes two amino acids has two chances to break the protein), not leakage. All four numbers are reported together precisely so nobody reads one of them alone and rebuilds the mask."
+ },
+ "physics_stand_in": {
+  "what_it_is": "a REIMPLEMENTATION of charge, side-chain volume, hydrophobicity and burial with equal a-priori weights, from features/residue_features.csv. NOT Track 1's baseline; a stand-in so the mask's effect on a real predictor is measured rather than asserted.",
+  "n_rows_with_features": 5258,
+  "n_rows_dropped_for_missing_rsa": 1843,
+  "mcc_without_mask": 0.0586,
+  "published_track1_baseline_for_comparison": 0.091,
+  "mcc_with_mask_budget_recomputed_HONEST": 0.0683,
+  "mcc_with_mask_old_budget_kept_THE_F1_MISTAKE": 0.0929,
+  "free_gain_from_the_F1_mistake": 0.0344,
+  "honest_gain_from_the_mask": 0.0097
+ },
+ "random_ranking_null": {
+  "why": "a predictor that knows nothing. If the mask raised ITS score, the mask would be inflating scores mechanically rather than removing contaminated negatives.",
+  "without_mask": {
+   "mean": -0.0004,
+   "sd": 0.0214,
+   "n_seeds": 200
+  },
+  "with_mask_budget_recomputed_HONEST": {
+   "mean": 0.002,
+   "sd": 0.0255,
+   "n_seeds": 200
+  },
+  "with_mask_old_budget_kept_THE_F1_MISTAKE": {
+   "mean": -0.0002,
+   "sd": 0.0264,
+   "n_seeds": 200
+  }
+ },
+ "what_these_checks_do_not_cover": [
+  "They do not test whether any edit occurred. No editing-efficiency readout exists in Hanna 2021 (D-051), so every verdict is attributability and D-045's one-sidedness - a near-zero log fold change is ambiguous between tolerated and never edited at an editing-failure rate of roughly a third - is completely untouched.",
+  "They are not measured on ffff-val, which does not exist. The 44 genes share instrument, library and cell lines with the test box, so the gap between validation and test that HIERARCHY.md asks for cannot be reported yet.",
+  "The physics stand-in is not Track 1's baseline and its MCC is not D-030's +0.091. Any difference between the two numbers is a difference between two implementations, not evidence about the mask.",
+  "The per-gene MCCs are means over genes, while both published ceilings are pooled over the panel, so no ratio to a ceiling here is like-for-like.",
+  "The scored set drops every 'undetermined' row (the majority of the table), so these MCCs describe the unambiguous tails of the log-fold-change distribution only.",
+  "Nothing here controls for which genes or cell lines the removed rows came from; the mask removes 26.7% of rows and gene composition shifts with them.",
+  "The table is silent on 3,331 measured guide rows with no amino-acid change (intron, splice site, untranslated region), so no number here speaks for them."
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "gate": "species",
+ "tag": "species.t0.8.R10.C8",
+ "n_genes": 2,
+ "n_degree_rows": 392,
+ "n_pair_rows_in_repository": 1210,
+ "top_k_surviving_partners_per_position": 5,
+ "total_pairs_computed": 38845,
+ "total_pairs_surviving": 1736,
+ "retained_columns_total": 392,
+ "files": {
+  "degree": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_degree.csv",
+  "pairs": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_pairs.csv",
+  "skipped": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track2-evolutionary\\coupling_skipped.csv"
+ },
+ "per_gene_wall_s": {
+  "BAX": 0.88,
+  "MCL1": 1.2
+ }
+}

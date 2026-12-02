@@ -1,0 +1,56 @@
+{
+  "name": "route_bank",
+  "description": "Given a gene, residue position, reference and substituted amino acid, and one of the five cell lines, returns the named molecular routes to death that this cell line does not rule out, each with its molecular steps, its primary sources and how each source was read, and the measurement that would distinguish it from the alternatives. It also always returns three look-alikes that are **not** death - senescence, differentiation and simply dividing more slowly - because a pooled screen counts barcodes and cannot tell them from death. It does not rank routes by likelihood and it returns no score. It cannot tell you which route a change actually took.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "gene": {
+        "type": "string",
+        "description": "HGNC gene symbol, e.g. BCL2L1. Four panel genes are not UniProt canonical and their positions must be numbered on the isoform the screen uses: BRCA1 P38398-7, HNRNPU Q00839-2, NF1 P21359-2, PELP1 ENSP00000301396."
+      },
+      "position": {
+        "type": "integer",
+        "description": "Residue number in the sequence the screen uses. This tool holds no sequences and does not check it."
+      },
+      "ref_aa": {
+        "type": "string",
+        "description": "One-letter reference amino acid.",
+        "minLength": 1,
+        "maxLength": 1
+      },
+      "alt_aa": {
+        "type": "string",
+        "description": "One-letter substituted amino acid.",
+        "minLength": 1,
+        "maxLength": 1
+      },
+      "cell_line": {
+        "type": "string",
+        "description": "Which cell line the question is about. Essentiality is a property of the cell, so the cell line is part of the answer and not context.",
+        "enum": ["HAP1", "OVCAR8", "MELJUSO", "A375", "HA1E"]
+      },
+      "proximate_defect": {
+        "type": "string",
+        "description": "Optional, from a first-principles tool: the proximate molecular defect. It removes no route from the answer, and the answer says why. 'catalytic_loss' is deliberately absent and is refused: 0 of 3,537 measured positions in this panel touch a UniProt annotated active site, so the class can be guessed into but never checked here.",
+        "enum": [
+          "lost_interface",
+          "misfolding_or_destabilisation",
+          "mislocalisation",
+          "splicing_or_rna_level",
+          "dominant_negative_or_gain_of_function",
+          "all_partners_lost_with_normal_abundance",
+          "unexplained"
+        ]
+      }
+    },
+    "required": ["gene", "position", "ref_aa", "alt_aa", "cell_line"]
+  },
+  "grounded_in": "18 route files under aiscientist/track1-firstprinciples/T3-Q3-routes/, curated 2026-12-02: 62 arrows, 2 of them unsourced and counted as such, 15 of the 15 regulated-cell-death modalities of the Nomenclature Committee on Cell Death 2018 consensus, 3 of those registered by definition only. Cell-line switches come from Cellosaurus records, from primary papers read at the level each file states, and for the intrinsic route from our own screen's per-line BCL2L1 contrast.",
+  "returns_no_score_because": "The oracle for lethality here is the log fold change table, and that table carries no information about which death route was taken. A number attached to a route ranking would be read as evidence where there is none.",
+  "cannot_say": [
+    "It cannot say which route a change actually took. 0 of 18 routes have a distinguishing observable purchasable from the 13-item menu, so the question is not merely unanswered here, it is unaskable.",
+    "It cannot distinguish death from arrest, senescence, differentiation or slower division. A pooled screen counts barcodes.",
+    "A tier-1 route means the damaged gene is a node of that route and is measured in the same instrument as the label. It does not mean damaging that gene runs that route.",
+    "A cell-line switch marked 'cited' rests on a citation, not on our own measurement. Every switch here is cited except the intrinsic route's per-line contrast, and even that one pools guide categories and is not normalised for per-line screen sensitivity."
+  ]
+}

@@ -1,0 +1,278 @@
+{
+ "background_panel_composition": {
+  "A": 0.068336,
+  "C": 0.021617,
+  "D": 0.04899,
+  "E": 0.074028,
+  "F": 0.033928,
+  "G": 0.064435,
+  "H": 0.024335,
+  "I": 0.043841,
+  "K": 0.057879,
+  "L": 0.100505,
+  "M": 0.023439,
+  "N": 0.041251,
+  "P": 0.061109,
+  "Q": 0.050652,
+  "R": 0.050684,
+  "S": 0.081479,
+  "T": 0.055833,
+  "V": 0.062068,
+  "W": 0.009977,
+  "Y": 0.025614
+ },
+ "built_utc": "2026-12-02",
+ "grid_point": {
+  "background": "panel_composition",
+  "gap_cut": 0.5,
+  "identity_threshold": 0.8,
+  "pseudocount": 1.0
+ },
+ "n_genes": 47,
+ "n_rows": 31272,
+ "per_gene": {
+  "ARNT": {
+   "jsd_top_third_cut": 0.550977,
+   "n_positions": 789,
+   "n_usable_columns": 731
+  },
+  "BAK1": {
+   "jsd_top_third_cut": 0.605653,
+   "n_positions": 211,
+   "n_usable_columns": 211
+  },
+  "BAX": {
+   "jsd_top_third_cut": 0.571876,
+   "n_positions": 192,
+   "n_usable_columns": 186
+  },
+  "BCL2L1": {
+   "jsd_top_third_cut": 0.579418,
+   "n_positions": 233,
+   "n_usable_columns": 214
+  },
+  "BCL2L2": {
+   "jsd_top_third_cut": 0.409603,
+   "n_positions": 193,
+   "n_usable_columns": 189
+  },
+  "BRCA1": {
+   "jsd_top_third_cut": 0.442092,
+   "n_positions": 1884,
+   "n_usable_columns": 1331
+  },
+  "BRCA2": {
+   "jsd_top_third_cut": 0.489741,
+   "n_positions": 3418,
+   "n_usable_columns": 3075
+  },
+  "CD33": {
+   "jsd_top_third_cut": null,
+   "n_positions": 364,
+   "n_usable_columns": 0
+  },
+  "CD81": {
+   "jsd_top_third_cut": 0.576223,
+   "n_positions": 236,
+   "n_usable_columns": 230
+  },
+  "CUL3": {
+   "jsd_top_third_cut": 0.454672,
+   "n_positions": 768,
+   "n_usable_columns": 761
+  },
+  "EEF2": {
+   "jsd_top_third_cut": 0.397265,
+   "n_positions": 858,
+   "n_usable_columns": 831
+  },
+  "ELOF1": {
+   "jsd_top_third_cut": 0.499719,
+   "n_positions": 83,
+   "n_usable_columns": 83
+  },
+  "ERBB2": {
+   "jsd_top_third_cut": 0.625832,
+   "n_positions": 1255,
+   "n_usable_columns": 1192
+  },
+  "FAS": {
+   "jsd_top_third_cut": 0.455994,
+   "n_positions": 335,
+   "n_usable_columns": 308
+  },
+  "FBXO42": {
+   "jsd_top_third_cut": 0.440439,
+   "n_positions": 717,
+   "n_usable_columns": 654
+  },
+  "FOXA2": {
+   "jsd_top_third_cut": 0.519339,
+   "n_positions": 457,
+   "n_usable_columns": 413
+  },
+  "HNRNPU": {
+   "jsd_top_third_cut": 0.485114,
+   "n_positions": 806,
+   "n_usable_columns": 724
+  },
+  "HPRT1": {
+   "jsd_top_third_cut": 0.423841,
+   "n_positions": 218,
+   "n_usable_columns": 215
+  },
+  "HRAS": {
+   "jsd_top_third_cut": 0.368647,
+   "n_positions": 189,
+   "n_usable_columns": 189
+  },
+  "ICAM1": {
+   "jsd_top_third_cut": 0.61956,
+   "n_positions": 532,
+   "n_usable_columns": 531
+  },
+  "KPNB1": {
+   "jsd_top_third_cut": 0.479462,
+   "n_positions": 876,
+   "n_usable_columns": 867
+  },
+  "KRAS": {
+   "jsd_top_third_cut": 0.220022,
+   "n_positions": 189,
+   "n_usable_columns": 172
+  },
+  "MCL1": {
+   "jsd_top_third_cut": 0.575361,
+   "n_positions": 350,
+   "n_usable_columns": 228
+  },
+  "MED12": {
+   "jsd_top_third_cut": 0.326518,
+   "n_positions": 2177,
+   "n_usable_columns": 2122
+  },
+  "NF1": {
+   "jsd_top_third_cut": 0.40799,
+   "n_positions": 2818,
+   "n_usable_columns": 1956
+  },
+  "NF2": {
+   "jsd_top_third_cut": 0.484996,
+   "n_positions": 595,
+   "n_usable_columns": 582
+  },
+  "NFE2L2": {
+   "jsd_top_third_cut": 0.636351,
+   "n_positions": 605,
+   "n_usable_columns": 592
+  },
+  "NRAS": {
+   "jsd_top_third_cut": 0.218637,
+   "n_positions": 189,
+   "n_usable_columns": 189
+  },
+  "NUDT5": {
+   "jsd_top_third_cut": 0.589658,
+   "n_positions": 219,
+   "n_usable_columns": 217
+  },
+  "PAX8": {
+   "jsd_top_third_cut": 0.446709,
+   "n_positions": 450,
+   "n_usable_columns": 445
+  },
+  "PELP1": {
+   "jsd_top_third_cut": 0.531615,
+   "n_positions": 1180,
+   "n_usable_columns": 1008
+  },
+  "PEX10": {
+   "jsd_top_third_cut": 0.58153,
+   "n_positions": 326,
+   "n_usable_columns": 326
+  },
+  "PEX6": {
+   "jsd_top_third_cut": 0.577448,
+   "n_positions": 980,
+   "n_usable_columns": 942
+  },
+  "PIK3CA": {
+   "jsd_top_third_cut": 0.335299,
+   "n_positions": 1068,
+   "n_usable_columns": 951
+  },
+  "PMAIP1": {
+   "jsd_top_third_cut": 0.554087,
+   "n_positions": 54,
+   "n_usable_columns": 54
+  },
+  "POLR1C": {
+   "jsd_top_third_cut": 0.584536,
+   "n_positions": 346,
+   "n_usable_columns": 346
+  },
+  "PSMA6": {
+   "jsd_top_third_cut": 0.432614,
+   "n_positions": 246,
+   "n_usable_columns": 245
+  },
+  "RNH1": {
+   "jsd_top_third_cut": 0.581428,
+   "n_positions": 461,
+   "n_usable_columns": 456
+  },
+  "RPS20": {
+   "jsd_top_third_cut": 0.38057,
+   "n_positions": 119,
+   "n_usable_columns": 117
+  },
+  "SF3B1": {
+   "jsd_top_third_cut": 0.355521,
+   "n_positions": 1304,
+   "n_usable_columns": 1259
+  },
+  "SLC25A28": {
+   "jsd_top_third_cut": 0.430996,
+   "n_positions": 364,
+   "n_usable_columns": 343
+  },
+  "SNRPD1": {
+   "jsd_top_third_cut": 0.317672,
+   "n_positions": 119,
+   "n_usable_columns": 119
+  },
+  "SOX10": {
+   "jsd_top_third_cut": 0.444107,
+   "n_positions": 466,
+   "n_usable_columns": 444
+  },
+  "STEAP3": {
+   "jsd_top_third_cut": 0.652819,
+   "n_positions": 488,
+   "n_usable_columns": 480
+  },
+  "TFRC": {
+   "jsd_top_third_cut": 0.614913,
+   "n_positions": 760,
+   "n_usable_columns": 754
+  },
+  "TNFSF10": {
+   "jsd_top_third_cut": 0.600871,
+   "n_positions": 281,
+   "n_usable_columns": 280
+  },
+  "YAP1": {
+   "jsd_top_third_cut": 0.398061,
+   "n_positions": 504,
+   "n_usable_columns": 396
+  }
+ },
+ "refused": {},
+ "sources": {
+  "A": "Ensembl Compara one-to-one vertebrate orthologues, fetched 2026-12-02",
+  "B": "InterPro/Pfam seed family alignments, fetched 2026-12-02 (depth only)",
+  "numbering": "features/reference_sequences.json (D-300)"
+ },
+ "species_floor": 20,
+ "table_sha256": "2afa2a69d1e568549fde6ba21492d8745b4340878579d86f67476c5d3a4b6b91"
+}

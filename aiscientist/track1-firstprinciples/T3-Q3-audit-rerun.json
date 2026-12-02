@@ -1,0 +1,143 @@
+{
+ "run_date": "computed at run time; see file mtime",
+ "bank_directory": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track1-firstprinciples\\T3-Q3-routes",
+ "schema_failures": [],
+ "schema_warnings": [
+  "T3-Q3-R06-pyroptosis.json: cell_line_switch[HAP1].verdict 'unknown_derivation_permits' is not in T3-Q3-SCHEMA.md's vocabulary; treated as neither a veto nor a capability"
+ ],
+ "audit_a_nccd2018_coverage": {
+  "modalities_in_vocabulary": 15,
+  "modalities_with_a_file": 15,
+  "modalities_without_a_file": [],
+  "mapping": {
+   "Intrinsic apoptosis": "R01",
+   "Extrinsic apoptosis": "R02",
+   "MPT-driven necrosis": "R10",
+   "Necroptosis": "R05",
+   "Ferroptosis": "R07",
+   "Pyroptosis": "R06",
+   "Parthanatos": "R09",
+   "Entotic cell death": "R12",
+   "NETotic cell death": "R14",
+   "Lysosome-dependent cell death": "R11",
+   "Autophagy-dependent cell death": "R08",
+   "Immunogenic cell death": "R15",
+   "Cellular senescence": "L01",
+   "Mitotic catastrophe": "R04",
+   "Anoikis": "R13"
+  },
+  "definition_only_routes": [
+   "R11",
+   "R14",
+   "R15"
+  ],
+  "expected_on_2026_12_02": {
+   "with_a_file": 15,
+   "definition_only": 3
+  }
+ },
+ "audit_b_lookalike_audit": {
+  "routes_naming_a_distinguishing_observable": [
+   "L01",
+   "L02",
+   "L03",
+   "R01",
+   "R02",
+   "R03",
+   "R04",
+   "R05",
+   "R06",
+   "R07",
+   "R08",
+   "R09",
+   "R10",
+   "R11",
+   "R12",
+   "R13",
+   "R14",
+   "R15"
+  ],
+  "routes_whose_observable_is_purchasable_in_box": [],
+  "routes_with_an_indirect_test_in_box": [
+   "L03",
+   "R01",
+   "R02",
+   "R03",
+   "R07"
+  ],
+  "expected_on_2026_12_02": {
+   "naming": 18,
+   "purchasable": 0,
+   "indirect": 5
+  },
+  "what_this_count_does_not_cover": "It counts whether a MEASUREMENT IS NAMED and whether that measurement is on the box's menu. It does not check that the named measurement would in fact separate the route from senescence, differentiation and slower division - for nine of the non-purchasable observables no primary assay record was opened, so those rows are reasoned, not measured (T3-Q6 cannot-say 9). And a count of 0 purchasable is measured against this box's 13-item menu on 2026-12-02 and nothing wider."
+ },
+ "veto_map_per_cell_line": {
+  "HAP1": [
+   "R13",
+   "R15"
+  ],
+  "OVCAR8": [
+   "R03",
+   "R13",
+   "R14",
+   "R15"
+  ],
+  "MELJUSO": [
+   "R13",
+   "R14",
+   "R15"
+  ],
+  "A375": [
+   "R13",
+   "R14",
+   "R15"
+  ],
+  "HA1E": [
+   "R03",
+   "R13",
+   "R14",
+   "R15"
+  ]
+ },
+ "n_death_routes": 15,
+ "bank_version": {
+  "n_route_files": 18,
+  "n_steps": 62,
+  "n_steps_unsourced": 2,
+  "box_menu_at_curation": [
+   "be_screen",
+   "be_screen:A375",
+   "be_screen:HA1E",
+   "be_screen:HAP1",
+   "be_screen:MELJUSO",
+   "be_screen:OVCAR8",
+   "be_guide",
+   "assay:abundance",
+   "assay:activity",
+   "assay:binding:BARD1",
+   "dms_region:abundance",
+   "dms_region:activity",
+   "dms_region:binding:BARD1"
+  ],
+  "nccd2018_terms_present": [
+   "(not a separate NCCD modality; p53 is an initiator of intrinsic apoptosis and of arrest)",
+   "(not in the NCCD vocabulary: not a death mode)",
+   "Anoikis",
+   "Autophagy-dependent cell death / Autosis",
+   "Cellular senescence",
+   "Entotic cell death",
+   "Extrinsic apoptosis",
+   "Ferroptosis",
+   "Immunogenic cell death (ICD)",
+   "Intrinsic apoptosis",
+   "Lysosome-dependent cell death (LDCD)",
+   "Mitochondrial permeability transition (MPT)-driven necrosis",
+   "Mitotic catastrophe / Mitotic death",
+   "NETotic cell death",
+   "Necroptosis",
+   "Parthanatos",
+   "Pyroptosis"
+  ]
+ }
+}

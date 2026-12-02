@@ -1,0 +1,147 @@
+{
+ "measure_1_chain_completeness": {
+  "denominator_fatal_missense_rows": 1365,
+  "denominator_measure": "rows of aiscientist/track3-network/data/scorability.csv with category Missense, verdict 'measured', mean_lfc <= that line's own fatal_cut (5th percentile of its non-targeting control guides), gene NOT one of ffff-proto5's three targets",
+  "m1a_strict_with_entry_arrow": 0,
+  "m1a_note": "The entry arrow is the step from 'this residue changed' to 'the first molecule of this route stops working'. No database supplies it: a route database says the damaged gene and its partner co-participate in a reaction, and co-participation is not causation. So under the strict reading every chain in this bank is incomplete by exactly one arrow, for every change, and measure 1a is 0 by construction rather than by measurement.",
+  "m1b_relaxed_gene_is_node_of_a_fully_sourced_non_vetoed_route": 225,
+  "m1b_definition": "the damaged gene is itself a node of at least one route that (i) is not vetoed in that cell line, (ii) has no unsourced arrow, and (iii) is not registered by definition only. Every arrow of that route carries a citation and a read method. The entry arrow is NOT counted; see m1a_note.",
+  "m1c_weakest_gene_is_node_of_any_non_vetoed_route": 258,
+  "m1b_per_gene": {
+   "CUL3": 57,
+   "TFRC": 42,
+   "SLC25A28": 39,
+   "NFE2L2": 34,
+   "BAX": 13,
+   "STEAP3": 9,
+   "BCL2L2": 8,
+   "MCL1": 8,
+   "BAK1": 6,
+   "PMAIP1": 5,
+   "BCL2L1": 4
+  },
+  "m1b_per_cell_line": {
+   "HAP1": 56,
+   "HA1E": 48,
+   "MELJUSO": 43,
+   "A375": 39,
+   "OVCAR8": 39
+  },
+  "m1b_routes_used": {
+   "R01": 44,
+   "R03": 3,
+   "R07": 181
+  },
+  "what_this_does_not_cover": [
+   "It does not say the chain is TRUE for that change. It says every arrow of a published route carries a primary record and the cell line does not rule the route out.",
+   "It does not say the change took that route. 0 of 18 routes have a distinguishing observable purchasable from this box, so no purchase could decide.",
+   "'Fatal' is a barcode-share change below a control percentile, which cannot separate death from arrest, senescence, differentiation or slower division (D-018).",
+   "'measured' in the scorability table is about ATTRIBUTABILITY, not occurrence: it does not mean the edit happened, and a near-zero reading stays ambiguous at an editing failure rate of roughly a third (D-045, T3-Q1).",
+   "The denominator is the panel minus the three test-box targets, NOT the validation box: ffff-val does not exist yet, so this set shares instrument, library and cell lines with the test box and the validation-to-test gap cannot be measured from it."
+  ]
+ },
+ "measure_2_lookalike_audit": {
+  "n_routes": 18,
+  "n_lookalikes_returned_on_every_call": 3,
+  "lookalike_ids": [
+   "L01",
+   "L02",
+   "L03"
+  ],
+  "n_routes_naming_a_distinguishing_observable": 18,
+  "n_routes_whose_observable_is_purchasable_in_box": 0,
+  "n_routes_with_an_indirect_test_in_box": 5,
+  "indirect_test_route_ids": [
+   "L03",
+   "R01",
+   "R02",
+   "R03",
+   "R07"
+  ],
+  "death_routes_vetoed_per_cell_line": {
+   "HAP1": 2,
+   "OVCAR8": 4,
+   "MELJUSO": 3,
+   "A375": 3,
+   "HA1E": 4
+  },
+  "death_routes_vetoed_per_cell_line_ids": {
+   "HAP1": [
+    "R13",
+    "R15"
+   ],
+   "OVCAR8": [
+    "R03",
+    "R13",
+    "R14",
+    "R15"
+   ],
+   "MELJUSO": [
+    "R13",
+    "R14",
+    "R15"
+   ],
+   "A375": [
+    "R13",
+    "R14",
+    "R15"
+   ],
+   "HA1E": [
+    "R03",
+    "R13",
+    "R14",
+    "R15"
+   ]
+  },
+  "the_measure_of_the_zero": "0 purchasable is measured against ffff-proto5's 13-item menu as implemented on 2026-12-02 and nothing wider. It is NOT a claim that no such assay exists, nor that no public dataset could grade a death route - that is a separate survey with its own measure (T3-Q5: 47 query strings over 6 databases on 2026-12-02).",
+  "what_this_does_not_cover": [
+   "It counts whether a measurement is NAMED and whether it is on the menu. For nine of the non-purchasable observables no primary assay record was opened, so whether the named measurement would in fact separate the route from senescence, differentiation and slower division is reasoned, not measured.",
+   "A veto count is per cell line, not per residue, so it cannot move a per-residue score and is not meant to."
+  ]
+ },
+ "measure_3_brca1_agreement": {
+  "n_changes_with_both_assays_and_a_screen_row": 19,
+  "n_changes_any_category": 20,
+  "non_missense_among_them": [
+   [
+    "Q155*",
+    "Nonsense"
+   ]
+  ],
+  "my_measure": "distinct (position, ref_aa, alt_aa) keys present in BOTH MaveDB deposits (urn:mavedb:00000003-a-2 activity and -b-2 BARD1 binding, every key carrying a numeric value) AND present as a BRCA1 row of scorability.csv. Missense rows only for the headline count; the any-category count adds stop-gains.",
+  "expected_from_D_050": 18,
+  "discrepancy_not_resolved": "D-050 records 18 changes carrying both readouts plus a screen log fold change; this measure finds 20 in both assays with a screen row, of which 19 are missense and 1 are not (Q155* (Nonsense)). The 20 matches D-050's own statement that 20 of our 143 BRCA1 changes fall inside residues 2-304 and all 20 are measured by the assays, so the gap is in how the 18 was narrowed - most likely a different BRCA1 change list (D-050's screen set rather than this table) or a label-level filter. NOT VERIFIED: resolving it would need the per-case BRCA1 table under starter/sandboxes/ffff-proto5/private/, which this script does not open. The number quoted here is mine with the measure attached; D-050's 18 is left standing and flagged for the project to settle. Neither number changes the verdict below.",
+  "changes": [
+   "L51F",
+   "L52F",
+   "C64Y",
+   "D67N",
+   "R78K",
+   "R131K",
+   "S140N",
+   "P142F",
+   "G160K",
+   "T161I",
+   "T164I",
+   "S177F",
+   "P209S",
+   "D214N",
+   "E215K",
+   "S217N",
+   "P258L",
+   "P258S",
+   "E286K"
+  ],
+  "n_for_which_route_bank_names_a_tier_1_route": 0,
+  "n_for_which_route_bank_states_a_fully_sourced_chain": 0,
+  "verdict": "NOT EVALUABLE, and the reason is structural rather than a shortfall in effort. BRCA1 is a node of NO route in this bank, so the skill returns no tier-1 route and no chain starting at the damaged gene for any of these changes. There is therefore nothing for the measured mechanism to agree or disagree with, and the agreement count is 0 of 19 by that construction, not by a mismatch of claims. An agreement statistic computed here would be a statistic about an empty set.",
+  "caveat_that_travels_with_all_18": "NEITHER assay is in human cells. The activity assay is in vitro phage display of BRCA1 RING-domain autoubiquitination; the binding assay is a yeast two-hybrid for the BRCA1-BARD1 heterodimer; our lethality readout is in human cancer lines. So a measured loss of BARD1 binding in yeast and a depletion in HAP1 are two different systems, and the comparison is a HYPOTHESIS about mechanism, not ground truth for it (D-050).",
+  "quarantine_statement": "BRCA1 is one of ffff-proto5's three target proteins. This measure was COMPUTED AND REPORTED, and nothing was tuned on it: no threshold, no parameter and no route-bank content was chosen using these rows. The inputs are the public MaveDB deposits urn:mavedb:00000003-a-2 and -b-2 and the public screen table. Nothing under starter/sandboxes/ffff-proto5/private/ was opened by this script.",
+  "what_this_does_not_cover": [
+   "The assay window, not assay coverage, is the limit: only 20 of our 143 BRCA1 changes fall inside residues 2-304 (the RING-domain region where BARD1 binds), and all 20 are measured by the assays. Widening it needs a different deposit, not more rows.",
+   "18 cases in one domain of one protein measured in two non-human systems is a worked demonstration, not an evaluation set."
+  ]
+ },
+ "no_mcc_because": "The lethality oracle is a log fold change table and it carries no information about which death route was taken (D-018). A correlation coefficient against it would measure nothing while looking like a score. There is therefore no comparison here against the physics baseline's missense MCC +0.091 nor against the pooled ceiling (+0.441 estimated, D-030; superseded by +0.7578 measured from a true replicate, commit 675fd99).",
+ "validation_box_status": "ffff-val does not exist yet (BACKLOG.md). Measure 1 is computed on the 44 panel genes that are not ffff-proto5 targets, which shares instrument, guide library and cell lines with the test box and is therefore NOT an independent validation box. No test-box score is reported and none was computed."
+}

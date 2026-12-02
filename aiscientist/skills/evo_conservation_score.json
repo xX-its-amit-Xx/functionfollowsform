@@ -1,0 +1,3502 @@
+{
+ "measure": "mean MCC over gene x editor x cell-line pairs, MISSENSE ONLY, gate fatal>=5 and total>=20, features/baseline.py evaluate() imported unchanged",
+ "ceiling_pooled_D030": 0.441,
+ "ceiling_replicate_D057": 0.7578,
+ "ceiling_note": "BOTH ceilings are POOLED over the panel, not per-pair. D-030's +0.441 was estimated; D-057's +0.7578 was measured from a true replicate and the backlog says to quote against it from now on. Both are shown so no number is silently re-anchored.",
+ "grid_point": {
+  "background": "panel_composition",
+  "gap_cut": 0.5,
+  "identity_threshold": 0.8,
+  "pseudocount": 1.0
+ },
+ "depth_gate": {
+  "n_species_in_column_min": 20,
+  "gap_frac_max": 0.5,
+  "why_not_neff": "Neff correlates rho +0.8852 with an independent conservation measure, so a Neff floor selects on the property under study (Q3-sweep.md); the unweighted species count's rho is -0.1701"
+ },
+ "verdict_tally_all_rows": {
+  "tolerated_by_evolution": 15162,
+  "no_evolutionary_evidence": 2461,
+  "fatal_by_evolution": 4277
+ },
+ "abstention_reasons": {
+  "depth gate n_species_in_column >= 20 and gap_frac <= 0.5 on alignment A; Neff reported, never used as the gate (rho +0.8852 with conservation)": 2419,
+  "position outside the reference sequence": 42
+ },
+ "splits": {
+  "validation_44_genes": {
+   "n_pairs_scorable": 105,
+   "n_pairs_common_to_all_continuous": 93,
+   "on_common_pairs": {
+    "evo_score": {
+     "mean_mcc": 0.0433,
+     "n_pairs": 93,
+     "median_mcc": 0.043,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.3407,
+     "pct_of_pooled_ceiling_0441": 9.8,
+     "pct_of_replicate_ceiling_07578": 5.7
+    },
+    "physics_only": {
+     "mean_mcc": 0.1018,
+     "n_pairs": 93,
+     "median_mcc": 0.0862,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.5524,
+     "pct_of_pooled_ceiling_0441": 23.1,
+     "pct_of_replicate_ceiling_07578": 13.4
+    },
+    "cons_jsd_q3": {
+     "mean_mcc": 0.0499,
+     "n_pairs": 93,
+     "median_mcc": 0.0476,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.3407,
+     "pct_of_pooled_ceiling_0441": 11.3,
+     "pct_of_replicate_ceiling_07578": 6.6
+    }
+   },
+   "on_own_pairs": {
+    "evo_score": {
+     "mean_mcc": 0.0538,
+     "n_pairs": 105,
+     "median_mcc": 0.043,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.3455,
+     "pct_of_pooled_ceiling_0441": 12.2,
+     "pct_of_replicate_ceiling_07578": 7.1
+    },
+    "physics_only": {
+     "mean_mcc": 0.0879,
+     "n_pairs": 105,
+     "median_mcc": 0.0667,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.5524,
+     "pct_of_pooled_ceiling_0441": 19.9,
+     "pct_of_replicate_ceiling_07578": 11.6
+    },
+    "cons_jsd_q3": {
+     "mean_mcc": 0.0499,
+     "n_pairs": 93,
+     "median_mcc": 0.0476,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.3407,
+     "pct_of_pooled_ceiling_0441": 11.3,
+     "pct_of_replicate_ceiling_07578": 6.6
+    }
+   },
+   "three_valued_verdict": {
+    "n_pairs_defined": 89,
+    "n_pairs_shared_with_physics": 89,
+    "verdict_on_shared_pairs": {
+     "mean_mcc": 0.0344,
+     "n_pairs": 89,
+     "median_mcc": 0.0374,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.2879,
+     "pct_of_pooled_ceiling_0441": 7.8,
+     "pct_of_replicate_ceiling_07578": 4.5
+    },
+    "physics_on_shared_pairs": {
+     "mean_mcc": 0.1069,
+     "n_pairs": 89,
+     "median_mcc": 0.0989,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.5524,
+     "pct_of_pooled_ceiling_0441": 24.2,
+     "pct_of_replicate_ceiling_07578": 14.1
+    },
+    "note": "abstained rows are DROPPED from the pair, not filled with a middle rank, so a pair survives only if at least 20 committed rows and 5 fatal ones remain. A binary 0/1 predictor is a weak ranker inside evaluate(), which ranks and takes the top n_fatal and so breaks ties by row order; the number below is a FLOOR on what the verdict is worth, not a ceiling."
+   },
+   "per_pair": [
+    {
+     "pair": "SF3B1/be3/HAP1",
+     "n_changes": 100,
+     "n_fatal": 31,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.3455,
+      "physics_only": 0.2052,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "HPRT1/be3/MELJUSO",
+     "n_changes": 20,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": 0.3407,
+      "physics_only": 0.1209,
+      "cons_jsd_q3": 0.3407
+     }
+    },
+    {
+     "pair": "SLC25A28/be3/HA1E",
+     "n_changes": 53,
+     "n_fatal": 14,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.8868,
+     "q3_coverage": 0.717,
+     "mcc": {
+      "evo_score": 0.3205,
+      "physics_only": 0.2234,
+      "cons_jsd_q3": 0.3205
+     }
+    },
+    {
+     "pair": "SF3B1/be4/A375",
+     "n_changes": 99,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9495,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2898,
+      "physics_only": 0.0768,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "SF3B1/be3/MELJUSO",
+     "n_changes": 100,
+     "n_fatal": 27,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2897,
+      "physics_only": 0.036,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "SF3B1/be3/A375",
+     "n_changes": 100,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2873,
+      "physics_only": 0.0132,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "SF3B1/be3/HA1E",
+     "n_changes": 100,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2873,
+      "physics_only": 0.0132,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "HPRT1/be3/HAP1",
+     "n_changes": 20,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": 0.2857,
+      "physics_only": 0.0476,
+      "cons_jsd_q3": 0.2857
+     }
+    },
+    {
+     "pair": "CUL3/be3/HAP1",
+     "n_changes": 45,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.2437,
+      "physics_only": 0.2437,
+      "cons_jsd_q3": 0.2437
+     }
+    },
+    {
+     "pair": "ARNT/be3/OVCAR8",
+     "n_changes": 102,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.2331,
+      "physics_only": -0.0737,
+      "cons_jsd_q3": 0.2331
+     }
+    },
+    {
+     "pair": "SF3B1/be3/OVCAR8",
+     "n_changes": 100,
+     "n_fatal": 29,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2229,
+      "physics_only": 0.0287,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "TNFSF10/be3/A375",
+     "n_changes": 21,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.2125,
+      "physics_only": 0.2125,
+      "cons_jsd_q3": 0.2125
+     }
+    },
+    {
+     "pair": "TNFSF10/be3/HAP1",
+     "n_changes": 21,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.2125,
+      "physics_only": 0.2125,
+      "cons_jsd_q3": 0.2125
+     }
+    },
+    {
+     "pair": "KPNB1/be4/A375",
+     "n_changes": 70,
+     "n_fatal": 14,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1964,
+      "physics_only": 0.0179,
+      "cons_jsd_q3": 0.1964
+     }
+    },
+    {
+     "pair": "SLC25A28/be3/HAP1",
+     "n_changes": 53,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.8868,
+     "q3_coverage": 0.717,
+     "mcc": {
+      "evo_score": 0.1943,
+      "physics_only": 0.5524,
+      "cons_jsd_q3": 0.1943
+     }
+    },
+    {
+     "pair": "ARNT/be3/HAP1",
+     "n_changes": 102,
+     "n_fatal": 8,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.1862,
+      "physics_only": -0.0851,
+      "cons_jsd_q3": 0.1862
+     }
+    },
+    {
+     "pair": "PEX6/be4/A375",
+     "n_changes": 171,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9591,
+     "q3_coverage": 0.9591,
+     "mcc": {
+      "evo_score": 0.1759,
+      "physics_only": 0.3819,
+      "cons_jsd_q3": 0.1759
+     }
+    },
+    {
+     "pair": "PEX6/be3/HAP1",
+     "n_changes": 168,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": 0.1755,
+      "physics_only": 0.3816,
+      "cons_jsd_q3": 0.1755
+     }
+    },
+    {
+     "pair": "TFRC/be3/OVCAR8",
+     "n_changes": 46,
+     "n_fatal": 9,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1712,
+      "physics_only": 0.3093,
+      "cons_jsd_q3": 0.1712
+     }
+    },
+    {
+     "pair": "CUL3/be3/MELJUSO",
+     "n_changes": 45,
+     "n_fatal": 18,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.1667,
+      "physics_only": 0.2593,
+      "cons_jsd_q3": 0.1667
+     }
+    },
+    {
+     "pair": "TFRC/be3/MELJUSO",
+     "n_changes": 46,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1636,
+      "physics_only": 0.1636,
+      "cons_jsd_q3": 0.1636
+     }
+    },
+    {
+     "pair": "CUL3/be3/OVCAR8",
+     "n_changes": 45,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.1492,
+      "physics_only": 0.3382,
+      "cons_jsd_q3": 0.1492
+     }
+    },
+    {
+     "pair": "ARNT/be4/A375",
+     "n_changes": 102,
+     "n_fatal": 9,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.147,
+      "physics_only": -0.0968,
+      "cons_jsd_q3": 0.147
+     }
+    },
+    {
+     "pair": "PAX8/be3/HA1E",
+     "n_changes": 76,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9868,
+     "q3_coverage": 0.9342,
+     "mcc": {
+      "evo_score": 0.1437,
+      "physics_only": -0.0704,
+      "cons_jsd_q3": 0.1437
+     }
+    },
+    {
+     "pair": "KPNB1/be3/MELJUSO",
+     "n_changes": 70,
+     "n_fatal": 22,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1383,
+      "physics_only": 0.1383,
+      "cons_jsd_q3": 0.1383
+     }
+    },
+    {
+     "pair": "PEX6/be3/OVCAR8",
+     "n_changes": 168,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": 0.1358,
+      "physics_only": 0.3086,
+      "cons_jsd_q3": 0.1358
+     }
+    },
+    {
+     "pair": "KPNB1/be3/HAP1",
+     "n_changes": 70,
+     "n_fatal": 25,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1289,
+      "physics_only": 0.0667,
+      "cons_jsd_q3": 0.1289
+     }
+    },
+    {
+     "pair": "FBXO42/be3/HA1E",
+     "n_changes": 114,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": 0.1276,
+      "physics_only": 0.4184,
+      "cons_jsd_q3": 0.1276
+     }
+    },
+    {
+     "pair": "FBXO42/be3/OVCAR8",
+     "n_changes": 114,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": 0.1276,
+      "physics_only": 0.273,
+      "cons_jsd_q3": 0.1276
+     }
+    },
+    {
+     "pair": "SLC25A28/be3/A375",
+     "n_changes": 53,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.8868,
+     "q3_coverage": 0.717,
+     "mcc": {
+      "evo_score": 0.1167,
+      "physics_only": -0.1042,
+      "cons_jsd_q3": 0.1167
+     }
+    },
+    {
+     "pair": "SLC25A28/be3/OVCAR8",
+     "n_changes": 53,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.8868,
+     "q3_coverage": 0.717,
+     "mcc": {
+      "evo_score": 0.1167,
+      "physics_only": 0.1167,
+      "cons_jsd_q3": 0.1167
+     }
+    },
+    {
+     "pair": "ARNT/be3/HA1E",
+     "n_changes": 102,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.1146,
+      "physics_only": -0.0625,
+      "cons_jsd_q3": 0.1146
+     }
+    },
+    {
+     "pair": "ARNT/be3/MELJUSO",
+     "n_changes": 102,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.1146,
+      "physics_only": -0.0625,
+      "cons_jsd_q3": 0.1146
+     }
+    },
+    {
+     "pair": "ARNT/be3/A375",
+     "n_changes": 102,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.113,
+      "physics_only": 0.113,
+      "cons_jsd_q3": 0.113
+     }
+    },
+    {
+     "pair": "KPNB1/be3/HA1E",
+     "n_changes": 70,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1088,
+      "physics_only": 0.1088,
+      "cons_jsd_q3": 0.1088
+     }
+    },
+    {
+     "pair": "PEX6/be3/A375",
+     "n_changes": 168,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": 0.1056,
+      "physics_only": 0.2547,
+      "cons_jsd_q3": 0.1056
+     }
+    },
+    {
+     "pair": "PEX6/be3/MELJUSO",
+     "n_changes": 168,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": 0.1056,
+      "physics_only": 0.2547,
+      "cons_jsd_q3": 0.1056
+     }
+    },
+    {
+     "pair": "TFRC/be3/HA1E",
+     "n_changes": 46,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1056,
+      "physics_only": 0.2333,
+      "cons_jsd_q3": 0.1056
+     }
+    },
+    {
+     "pair": "TFRC/be4/A375",
+     "n_changes": 46,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1056,
+      "physics_only": 0.2333,
+      "cons_jsd_q3": 0.1056
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/HAP1",
+     "n_changes": 47,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": 0.1048,
+      "physics_only": -0.0071,
+      "cons_jsd_q3": 0.1048
+     }
+    },
+    {
+     "pair": "EEF2/be3/HAP1",
+     "n_changes": 123,
+     "n_fatal": 39,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": 0.0989,
+      "physics_only": 0.0989,
+      "cons_jsd_q3": 0.2491
+     }
+    },
+    {
+     "pair": "TFRC/be3/A375",
+     "n_changes": 46,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.098,
+      "physics_only": 0.2108,
+      "cons_jsd_q3": 0.098
+     }
+    },
+    {
+     "pair": "PELP1/be3/A375",
+     "n_changes": 233,
+     "n_fatal": 9,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": 0.0754,
+      "physics_only": 0.191,
+      "cons_jsd_q3": 0.0754
+     }
+    },
+    {
+     "pair": "CUL3/be3/HA1E",
+     "n_changes": 45,
+     "n_fatal": 14,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.0668,
+      "physics_only": 0.2742,
+      "cons_jsd_q3": 0.0668
+     }
+    },
+    {
+     "pair": "NF1/be3/OVCAR8",
+     "n_changes": 208,
+     "n_fatal": 38,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": 0.0663,
+      "physics_only": -0.0303,
+      "cons_jsd_q3": 0.0341
+     }
+    },
+    {
+     "pair": "PELP1/be3/HA1E",
+     "n_changes": 233,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": 0.0605,
+      "physics_only": 0.1276,
+      "cons_jsd_q3": 0.0605
+     }
+    },
+    {
+     "pair": "NF2/be3/HAP1",
+     "n_changes": 53,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0603,
+      "physics_only": -0.1277,
+      "cons_jsd_q3": 0.0603
+     }
+    },
+    {
+     "pair": "NF2/be3/MELJUSO",
+     "n_changes": 53,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0603,
+      "physics_only": 0.0603,
+      "cons_jsd_q3": 0.0603
+     }
+    },
+    {
+     "pair": "NF2/be3/OVCAR8",
+     "n_changes": 53,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0603,
+      "physics_only": -0.1277,
+      "cons_jsd_q3": 0.0603
+     }
+    },
+    {
+     "pair": "KPNB1/be3/A375",
+     "n_changes": 70,
+     "n_fatal": 13,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0553,
+      "physics_only": 0.1498,
+      "cons_jsd_q3": 0.0553
+     }
+    },
+    {
+     "pair": "HPRT1/be3/A375",
+     "n_changes": 20,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": 0.0476,
+      "physics_only": 0.0476,
+      "cons_jsd_q3": 0.0476
+     }
+    },
+    {
+     "pair": "HPRT1/be3/HA1E",
+     "n_changes": 20,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": 0.0476,
+      "physics_only": 0.0476,
+      "cons_jsd_q3": 0.0476
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/MELJUSO",
+     "n_changes": 47,
+     "n_fatal": 13,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": 0.043,
+      "physics_only": -0.0633,
+      "cons_jsd_q3": 0.043
+     }
+    },
+    {
+     "pair": "ERBB2/be3/HA1E",
+     "n_changes": 202,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9307,
+     "q3_coverage": 0.9307,
+     "mcc": {
+      "evo_score": 0.0386,
+      "physics_only": -0.0576,
+      "cons_jsd_q3": 0.0386
+     }
+    },
+    {
+     "pair": "SOX10/be3/A375",
+     "n_changes": 64,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9688,
+     "q3_coverage": 0.8594,
+     "mcc": {
+      "evo_score": 0.0376,
+      "physics_only": 0.198,
+      "cons_jsd_q3": 0.0376
+     }
+    },
+    {
+     "pair": "CUL3/be4/A375",
+     "n_changes": 45,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.0374,
+      "physics_only": 0.2781,
+      "cons_jsd_q3": 0.0374
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/A375",
+     "n_changes": 81,
+     "n_fatal": 21,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0357,
+      "physics_only": -0.0929,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "NF1/be4/A375",
+     "n_changes": 208,
+     "n_fatal": 36,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": 0.0258,
+      "physics_only": -0.0749,
+      "cons_jsd_q3": 0.0258
+     }
+    },
+    {
+     "pair": "EEF2/be3/OVCAR8",
+     "n_changes": 123,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": 0.0164,
+      "physics_only": 0.327,
+      "cons_jsd_q3": 0.1199
+     }
+    },
+    {
+     "pair": "NF2/be3/HA1E",
+     "n_changes": 53,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0124,
+      "physics_only": 0.0124,
+      "cons_jsd_q3": 0.0124
+     }
+    },
+    {
+     "pair": "TFRC/be3/HAP1",
+     "n_changes": 46,
+     "n_fatal": 15,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0108,
+      "physics_only": 0.2086,
+      "cons_jsd_q3": 0.0108
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/MELJUSO",
+     "n_changes": 81,
+     "n_fatal": 20,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0041,
+      "physics_only": -0.1287,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "NF1/be3/MELJUSO",
+     "n_changes": 208,
+     "n_fatal": 35,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": 0.0038,
+      "physics_only": -0.0306,
+      "cons_jsd_q3": 0.0038
+     }
+    },
+    {
+     "pair": "PIK3CA/be4/A375",
+     "n_changes": 81,
+     "n_fatal": 22,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0015,
+      "physics_only": -0.0609,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "CUL3/be3/A375",
+     "n_changes": 45,
+     "n_fatal": 15,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.0,
+      "physics_only": 0.1,
+      "cons_jsd_q3": 0.0
+     }
+    },
+    {
+     "pair": "NF1/be3/A375",
+     "n_changes": 208,
+     "n_fatal": 36,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": -0.0078,
+      "physics_only": -0.0078,
+      "cons_jsd_q3": 0.0258
+     }
+    },
+    {
+     "pair": "KPNB1/be3/OVCAR8",
+     "n_changes": 70,
+     "n_fatal": 19,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.0114,
+      "physics_only": -0.0114,
+      "cons_jsd_q3": -0.0114
+     }
+    },
+    {
+     "pair": "PELP1/be3/HAP1",
+     "n_changes": 233,
+     "n_fatal": 23,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": -0.013,
+      "physics_only": 0.1317,
+      "cons_jsd_q3": -0.013
+     }
+    },
+    {
+     "pair": "BRCA2/be3/OVCAR8",
+     "n_changes": 159,
+     "n_fatal": 65,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0149,
+      "physics_only": 0.0632,
+      "cons_jsd_q3": -0.0149
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/HA1E",
+     "n_changes": 47,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": -0.0162,
+      "physics_only": -0.0162,
+      "cons_jsd_q3": -0.0162
+     }
+    },
+    {
+     "pair": "NF1/be3/HAP1",
+     "n_changes": 208,
+     "n_fatal": 37,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": -0.0191,
+      "physics_only": 0.0138,
+      "cons_jsd_q3": 0.0466
+     }
+    },
+    {
+     "pair": "BRCA2/be3/HA1E",
+     "n_changes": 159,
+     "n_fatal": 59,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0241,
+      "physics_only": 0.0298,
+      "cons_jsd_q3": -0.0241
+     }
+    },
+    {
+     "pair": "FBXO42/be3/HAP1",
+     "n_changes": 114,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": -0.0245,
+      "physics_only": 0.0686,
+      "cons_jsd_q3": -0.0245
+     }
+    },
+    {
+     "pair": "ERBB2/be3/A375",
+     "n_changes": 202,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9307,
+     "q3_coverage": 0.9307,
+     "mcc": {
+      "evo_score": -0.0254,
+      "physics_only": -0.0254,
+      "cons_jsd_q3": -0.0254
+     }
+    },
+    {
+     "pair": "ERBB2/be3/HAP1",
+     "n_changes": 202,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9307,
+     "q3_coverage": 0.9307,
+     "mcc": {
+      "evo_score": -0.0254,
+      "physics_only": -0.0254,
+      "cons_jsd_q3": -0.0254
+     }
+    },
+    {
+     "pair": "ERBB2/be3/OVCAR8",
+     "n_changes": 202,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9307,
+     "q3_coverage": 0.9307,
+     "mcc": {
+      "evo_score": -0.0254,
+      "physics_only": -0.0254,
+      "cons_jsd_q3": -0.0254
+     }
+    },
+    {
+     "pair": "PEX6/be3/HA1E",
+     "n_changes": 168,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": -0.0307,
+      "physics_only": 0.1755,
+      "cons_jsd_q3": -0.0307
+     }
+    },
+    {
+     "pair": "PELP1/be4/A375",
+     "n_changes": 233,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": -0.031,
+      "physics_only": 0.2636,
+      "cons_jsd_q3": -0.031
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/OVCAR8",
+     "n_changes": 81,
+     "n_fatal": 19,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": -0.0314,
+      "physics_only": -0.1002,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "PELP1/be3/MELJUSO",
+     "n_changes": 233,
+     "n_fatal": 9,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": -0.0402,
+      "physics_only": 0.4221,
+      "cons_jsd_q3": -0.0402
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/HAP1",
+     "n_changes": 81,
+     "n_fatal": 25,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": -0.0414,
+      "physics_only": -0.0993,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "PELP1/be3/OVCAR8",
+     "n_changes": 233,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": -0.0448,
+      "physics_only": 0.2686,
+      "cons_jsd_q3": -0.0448
+     }
+    },
+    {
+     "pair": "BRCA2/be3/MELJUSO",
+     "n_changes": 159,
+     "n_fatal": 64,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0461,
+      "physics_only": 0.0586,
+      "cons_jsd_q3": -0.0461
+     }
+    },
+    {
+     "pair": "FBXO42/be3/MELJUSO",
+     "n_changes": 114,
+     "n_fatal": 14,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": -0.0586,
+      "physics_only": 0.1043,
+      "cons_jsd_q3": -0.0586
+     }
+    },
+    {
+     "pair": "EEF2/be3/A375",
+     "n_changes": 123,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": -0.0603,
+      "physics_only": -0.0603,
+      "cons_jsd_q3": -0.0603
+     }
+    },
+    {
+     "pair": "NF1/be3/HA1E",
+     "n_changes": 208,
+     "n_fatal": 31,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": -0.0614,
+      "physics_only": -0.0235,
+      "cons_jsd_q3": -0.0235
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/HA1E",
+     "n_changes": 81,
+     "n_fatal": 20,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": -0.0623,
+      "physics_only": -0.1287,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "BRCA2/be3/A375",
+     "n_changes": 159,
+     "n_fatal": 54,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0656,
+      "physics_only": 0.0466,
+      "cons_jsd_q3": -0.0656
+     }
+    },
+    {
+     "pair": "BRCA2/be4/A375",
+     "n_changes": 159,
+     "n_fatal": 54,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0656,
+      "physics_only": 0.0746,
+      "cons_jsd_q3": -0.0656
+     }
+    },
+    {
+     "pair": "BRCA2/be3/HAP1",
+     "n_changes": 159,
+     "n_fatal": 72,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0661,
+      "physics_only": 0.0862,
+      "cons_jsd_q3": -0.0661
+     }
+    },
+    {
+     "pair": "HPRT1/be3/OVCAR8",
+     "n_changes": 20,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": -0.0667,
+      "physics_only": 0.2,
+      "cons_jsd_q3": -0.0667
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/A375",
+     "n_changes": 47,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": -0.0682,
+      "physics_only": -0.0682,
+      "cons_jsd_q3": -0.0682
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/OVCAR8",
+     "n_changes": 47,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": -0.0682,
+      "physics_only": -0.0682,
+      "cons_jsd_q3": -0.0682
+     }
+    },
+    {
+     "pair": "NFE2L2/be4/A375",
+     "n_changes": 47,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": -0.0682,
+      "physics_only": -0.0682,
+      "cons_jsd_q3": -0.0682
+     }
+    },
+    {
+     "pair": "EEF2/be3/HA1E",
+     "n_changes": 123,
+     "n_fatal": 23,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": -0.0696,
+      "physics_only": 0.3048,
+      "cons_jsd_q3": 0.0909
+     }
+    },
+    {
+     "pair": "EEF2/be3/MELJUSO",
+     "n_changes": 123,
+     "n_fatal": 26,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": -0.073,
+      "physics_only": 0.2197,
+      "cons_jsd_q3": 0.0246
+     }
+    },
+    {
+     "pair": "POLR1C/be3/OVCAR8",
+     "n_changes": 43,
+     "n_fatal": 8,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.075,
+      "physics_only": -0.2286,
+      "cons_jsd_q3": -0.075
+     }
+    },
+    {
+     "pair": "FBXO42/be4/A375",
+     "n_changes": 114,
+     "n_fatal": 8,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": -0.0755,
+      "physics_only": 0.1934,
+      "cons_jsd_q3": -0.0755
+     }
+    },
+    {
+     "pair": "FBXO42/be3/A375",
+     "n_changes": 114,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": -0.1176,
+      "physics_only": 0.0686,
+      "cons_jsd_q3": -0.1176
+     }
+    },
+    {
+     "pair": "POLR1C/be3/MELJUSO",
+     "n_changes": 43,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.1622,
+      "physics_only": -0.1622,
+      "cons_jsd_q3": -0.1622
+     }
+    },
+    {
+     "pair": "POLR1C/be4/A375",
+     "n_changes": 43,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.1622,
+      "physics_only": 0.0315,
+      "cons_jsd_q3": -0.1622
+     }
+    },
+    {
+     "pair": "POLR1C/be3/HAP1",
+     "n_changes": 43,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.1727,
+      "physics_only": 0.0879,
+      "cons_jsd_q3": -0.1727
+     }
+    },
+    {
+     "pair": "POLR1C/be3/HA1E",
+     "n_changes": 43,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.1944,
+      "physics_only": 0.1468,
+      "cons_jsd_q3": -0.1944
+     }
+    },
+    {
+     "pair": "BAX/be3/HA1E",
+     "n_changes": 29,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9655,
+     "q3_coverage": 0.9655,
+     "mcc": {
+      "evo_score": -0.2083,
+      "physics_only": 0.0333,
+      "cons_jsd_q3": -0.2083
+     }
+    },
+    {
+     "pair": "POLR1C/be3/A375",
+     "n_changes": 43,
+     "n_fatal": 8,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.2286,
+      "physics_only": -0.075,
+      "cons_jsd_q3": -0.2286
+     }
+    }
+   ]
+  },
+  "test_proto5_3_genes": {
+   "n_pairs_scorable": 18,
+   "n_pairs_common_to_all_continuous": 12,
+   "on_common_pairs": {
+    "evo_score": {
+     "mean_mcc": 0.1758,
+     "n_pairs": 12,
+     "median_mcc": 0.1871,
+     "min_mcc": -0.0259,
+     "max_mcc": 0.4265,
+     "pct_of_pooled_ceiling_0441": 39.9,
+     "pct_of_replicate_ceiling_07578": 23.2
+    },
+    "physics_only": {
+     "mean_mcc": 0.0808,
+     "n_pairs": 12,
+     "median_mcc": 0.0708,
+     "min_mcc": -0.0036,
+     "max_mcc": 0.1879,
+     "pct_of_pooled_ceiling_0441": 18.3,
+     "pct_of_replicate_ceiling_07578": 10.7
+    },
+    "cons_jsd_q3": {
+     "mean_mcc": 0.1758,
+     "n_pairs": 12,
+     "median_mcc": 0.1871,
+     "min_mcc": -0.0259,
+     "max_mcc": 0.4265,
+     "pct_of_pooled_ceiling_0441": 39.9,
+     "pct_of_replicate_ceiling_07578": 23.2
+    }
+   },
+   "on_own_pairs": {
+    "evo_score": {
+     "mean_mcc": 0.1438,
+     "n_pairs": 18,
+     "median_mcc": 0.0887,
+     "min_mcc": -0.0259,
+     "max_mcc": 0.4265,
+     "pct_of_pooled_ceiling_0441": 32.6,
+     "pct_of_replicate_ceiling_07578": 19.0
+    },
+    "physics_only": {
+     "mean_mcc": 0.1062,
+     "n_pairs": 18,
+     "median_mcc": 0.1041,
+     "min_mcc": -0.0036,
+     "max_mcc": 0.2523,
+     "pct_of_pooled_ceiling_0441": 24.1,
+     "pct_of_replicate_ceiling_07578": 14.0
+    },
+    "cons_jsd_q3": {
+     "mean_mcc": 0.1758,
+     "n_pairs": 12,
+     "median_mcc": 0.1871,
+     "min_mcc": -0.0259,
+     "max_mcc": 0.4265,
+     "pct_of_pooled_ceiling_0441": 39.9,
+     "pct_of_replicate_ceiling_07578": 23.2
+    }
+   },
+   "three_valued_verdict": {
+    "n_pairs_defined": 12,
+    "n_pairs_shared_with_physics": 12,
+    "verdict_on_shared_pairs": {
+     "mean_mcc": 0.1673,
+     "n_pairs": 12,
+     "median_mcc": 0.1526,
+     "min_mcc": 0.0735,
+     "max_mcc": 0.2946,
+     "pct_of_pooled_ceiling_0441": 37.9,
+     "pct_of_replicate_ceiling_07578": 22.1
+    },
+    "physics_on_shared_pairs": {
+     "mean_mcc": 0.0808,
+     "n_pairs": 12,
+     "median_mcc": 0.0708,
+     "min_mcc": -0.0036,
+     "max_mcc": 0.1879,
+     "pct_of_pooled_ceiling_0441": 18.3,
+     "pct_of_replicate_ceiling_07578": 10.7
+    },
+    "note": "abstained rows are DROPPED from the pair, not filled with a middle rank, so a pair survives only if at least 20 committed rows and 5 fatal ones remain. A binary 0/1 predictor is a weak ranker inside evaluate(), which ranks and takes the top n_fatal and so breaks ties by row order; the number below is a FLOOR on what the verdict is worth, not a ceiling."
+   },
+   "per_pair": [
+    {
+     "pair": "HNRNPU/be3/MELJUSO",
+     "n_changes": 80,
+     "n_fatal": 18,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.4265,
+      "physics_only": -0.0036,
+      "cons_jsd_q3": 0.4265
+     }
+    },
+    {
+     "pair": "HNRNPU/be3/A375",
+     "n_changes": 80,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.3277,
+      "physics_only": 0.0289,
+      "cons_jsd_q3": 0.3277
+     }
+    },
+    {
+     "pair": "HNRNPU/be3/HAP1",
+     "n_changes": 80,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.3277,
+      "physics_only": 0.0289,
+      "cons_jsd_q3": 0.3277
+     }
+    },
+    {
+     "pair": "HNRNPU/be4/A375",
+     "n_changes": 80,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.3137,
+      "physics_only": 0.1176,
+      "cons_jsd_q3": 0.3137
+     }
+    },
+    {
+     "pair": "HNRNPU/be3/HA1E",
+     "n_changes": 80,
+     "n_fatal": 15,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.2615,
+      "physics_only": 0.0154,
+      "cons_jsd_q3": 0.2615
+     }
+    },
+    {
+     "pair": "HNRNPU/be3/OVCAR8",
+     "n_changes": 80,
+     "n_fatal": 15,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.2615,
+      "physics_only": 0.0154,
+      "cons_jsd_q3": 0.2615
+     }
+    },
+    {
+     "pair": "MED12/be3/HAP1",
+     "n_changes": 276,
+     "n_fatal": 23,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.1462,
+      "physics_only": 0.2411,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "BRCA1/be3/HA1E",
+     "n_changes": 119,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": 0.1127,
+      "physics_only": 0.1127,
+      "cons_jsd_q3": 0.1127
+     }
+    },
+    {
+     "pair": "MED12/be3/HA1E",
+     "n_changes": 276,
+     "n_fatal": 31,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0915,
+      "physics_only": 0.2369,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "MED12/be3/MELJUSO",
+     "n_changes": 276,
+     "n_fatal": 28,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0858,
+      "physics_only": 0.0858,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "MED12/be4/A375",
+     "n_changes": 275,
+     "n_fatal": 20,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9782,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0833,
+      "physics_only": 0.0294,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "BRCA1/be3/A375",
+     "n_changes": 119,
+     "n_fatal": 27,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": 0.0419,
+      "physics_only": 0.1377,
+      "cons_jsd_q3": 0.0419
+     }
+    },
+    {
+     "pair": "BRCA1/be4/A375",
+     "n_changes": 119,
+     "n_fatal": 27,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6555,
+     "q3_coverage": 0.6555,
+     "mcc": {
+      "evo_score": 0.0419,
+      "physics_only": 0.1856,
+      "cons_jsd_q3": 0.0419
+     }
+    },
+    {
+     "pair": "MED12/be3/A375",
+     "n_changes": 276,
+     "n_fatal": 19,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0391,
+      "physics_only": 0.0956,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "MED12/be3/OVCAR8",
+     "n_changes": 276,
+     "n_fatal": 25,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0324,
+      "physics_only": 0.2523,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "BRCA1/be3/HAP1",
+     "n_changes": 119,
+     "n_fatal": 34,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": 0.0118,
+      "physics_only": 0.1353,
+      "cons_jsd_q3": 0.0118
+     }
+    },
+    {
+     "pair": "BRCA1/be3/MELJUSO",
+     "n_changes": 119,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": 0.0083,
+      "physics_only": 0.0083,
+      "cons_jsd_q3": 0.0083
+     }
+    },
+    {
+     "pair": "BRCA1/be3/OVCAR8",
+     "n_changes": 119,
+     "n_fatal": 32,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": -0.0259,
+      "physics_only": 0.1879,
+      "cons_jsd_q3": -0.0259
+     }
+    }
+   ]
+  },
+  "all_47_genes": {
+   "n_pairs_scorable": 123,
+   "n_pairs_common_to_all_continuous": 105,
+   "on_common_pairs": {
+    "evo_score": {
+     "mean_mcc": 0.0584,
+     "n_pairs": 105,
+     "median_mcc": 0.0476,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.4265,
+     "pct_of_pooled_ceiling_0441": 13.2,
+     "pct_of_replicate_ceiling_07578": 7.7
+    },
+    "physics_only": {
+     "mean_mcc": 0.0994,
+     "n_pairs": 105,
+     "median_mcc": 0.0862,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.5524,
+     "pct_of_pooled_ceiling_0441": 22.5,
+     "pct_of_replicate_ceiling_07578": 13.1
+    },
+    "cons_jsd_q3": {
+     "mean_mcc": 0.0643,
+     "n_pairs": 105,
+     "median_mcc": 0.0476,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.4265,
+     "pct_of_pooled_ceiling_0441": 14.6,
+     "pct_of_replicate_ceiling_07578": 8.5
+    }
+   },
+   "on_own_pairs": {
+    "evo_score": {
+     "mean_mcc": 0.067,
+     "n_pairs": 123,
+     "median_mcc": 0.0476,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.4265,
+     "pct_of_pooled_ceiling_0441": 15.2,
+     "pct_of_replicate_ceiling_07578": 8.8
+    },
+    "physics_only": {
+     "mean_mcc": 0.0906,
+     "n_pairs": 123,
+     "median_mcc": 0.0686,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.5524,
+     "pct_of_pooled_ceiling_0441": 20.5,
+     "pct_of_replicate_ceiling_07578": 12.0
+    },
+    "cons_jsd_q3": {
+     "mean_mcc": 0.0643,
+     "n_pairs": 105,
+     "median_mcc": 0.0476,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.4265,
+     "pct_of_pooled_ceiling_0441": 14.6,
+     "pct_of_replicate_ceiling_07578": 8.5
+    }
+   },
+   "three_valued_verdict": {
+    "n_pairs_defined": 101,
+    "n_pairs_shared_with_physics": 101,
+    "verdict_on_shared_pairs": {
+     "mean_mcc": 0.0502,
+     "n_pairs": 101,
+     "median_mcc": 0.0476,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.2946,
+     "pct_of_pooled_ceiling_0441": 11.4,
+     "pct_of_replicate_ceiling_07578": 6.6
+    },
+    "physics_on_shared_pairs": {
+     "mean_mcc": 0.1038,
+     "n_pairs": 101,
+     "median_mcc": 0.0989,
+     "min_mcc": -0.2286,
+     "max_mcc": 0.5524,
+     "pct_of_pooled_ceiling_0441": 23.5,
+     "pct_of_replicate_ceiling_07578": 13.7
+    },
+    "note": "abstained rows are DROPPED from the pair, not filled with a middle rank, so a pair survives only if at least 20 committed rows and 5 fatal ones remain. A binary 0/1 predictor is a weak ranker inside evaluate(), which ranks and takes the top n_fatal and so breaks ties by row order; the number below is a FLOOR on what the verdict is worth, not a ceiling."
+   },
+   "per_pair": [
+    {
+     "pair": "HNRNPU/be3/MELJUSO",
+     "n_changes": 80,
+     "n_fatal": 18,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.4265,
+      "physics_only": -0.0036,
+      "cons_jsd_q3": 0.4265
+     }
+    },
+    {
+     "pair": "SF3B1/be3/HAP1",
+     "n_changes": 100,
+     "n_fatal": 31,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.3455,
+      "physics_only": 0.2052,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "HPRT1/be3/MELJUSO",
+     "n_changes": 20,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": 0.3407,
+      "physics_only": 0.1209,
+      "cons_jsd_q3": 0.3407
+     }
+    },
+    {
+     "pair": "HNRNPU/be3/A375",
+     "n_changes": 80,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.3277,
+      "physics_only": 0.0289,
+      "cons_jsd_q3": 0.3277
+     }
+    },
+    {
+     "pair": "HNRNPU/be3/HAP1",
+     "n_changes": 80,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.3277,
+      "physics_only": 0.0289,
+      "cons_jsd_q3": 0.3277
+     }
+    },
+    {
+     "pair": "SLC25A28/be3/HA1E",
+     "n_changes": 53,
+     "n_fatal": 14,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.8868,
+     "q3_coverage": 0.717,
+     "mcc": {
+      "evo_score": 0.3205,
+      "physics_only": 0.2234,
+      "cons_jsd_q3": 0.3205
+     }
+    },
+    {
+     "pair": "HNRNPU/be4/A375",
+     "n_changes": 80,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.3137,
+      "physics_only": 0.1176,
+      "cons_jsd_q3": 0.3137
+     }
+    },
+    {
+     "pair": "SF3B1/be4/A375",
+     "n_changes": 99,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9495,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2898,
+      "physics_only": 0.0768,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "SF3B1/be3/MELJUSO",
+     "n_changes": 100,
+     "n_fatal": 27,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2897,
+      "physics_only": 0.036,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "SF3B1/be3/A375",
+     "n_changes": 100,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2873,
+      "physics_only": 0.0132,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "SF3B1/be3/HA1E",
+     "n_changes": 100,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2873,
+      "physics_only": 0.0132,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "HPRT1/be3/HAP1",
+     "n_changes": 20,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": 0.2857,
+      "physics_only": 0.0476,
+      "cons_jsd_q3": 0.2857
+     }
+    },
+    {
+     "pair": "HNRNPU/be3/HA1E",
+     "n_changes": 80,
+     "n_fatal": 15,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.2615,
+      "physics_only": 0.0154,
+      "cons_jsd_q3": 0.2615
+     }
+    },
+    {
+     "pair": "HNRNPU/be3/OVCAR8",
+     "n_changes": 80,
+     "n_fatal": 15,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7875,
+     "q3_coverage": 0.7875,
+     "mcc": {
+      "evo_score": 0.2615,
+      "physics_only": 0.0154,
+      "cons_jsd_q3": 0.2615
+     }
+    },
+    {
+     "pair": "CUL3/be3/HAP1",
+     "n_changes": 45,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.2437,
+      "physics_only": 0.2437,
+      "cons_jsd_q3": 0.2437
+     }
+    },
+    {
+     "pair": "ARNT/be3/OVCAR8",
+     "n_changes": 102,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.2331,
+      "physics_only": -0.0737,
+      "cons_jsd_q3": 0.2331
+     }
+    },
+    {
+     "pair": "SF3B1/be3/OVCAR8",
+     "n_changes": 100,
+     "n_fatal": 29,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.95,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.2229,
+      "physics_only": 0.0287,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "TNFSF10/be3/A375",
+     "n_changes": 21,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.2125,
+      "physics_only": 0.2125,
+      "cons_jsd_q3": 0.2125
+     }
+    },
+    {
+     "pair": "TNFSF10/be3/HAP1",
+     "n_changes": 21,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.2125,
+      "physics_only": 0.2125,
+      "cons_jsd_q3": 0.2125
+     }
+    },
+    {
+     "pair": "KPNB1/be4/A375",
+     "n_changes": 70,
+     "n_fatal": 14,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1964,
+      "physics_only": 0.0179,
+      "cons_jsd_q3": 0.1964
+     }
+    },
+    {
+     "pair": "SLC25A28/be3/HAP1",
+     "n_changes": 53,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.8868,
+     "q3_coverage": 0.717,
+     "mcc": {
+      "evo_score": 0.1943,
+      "physics_only": 0.5524,
+      "cons_jsd_q3": 0.1943
+     }
+    },
+    {
+     "pair": "ARNT/be3/HAP1",
+     "n_changes": 102,
+     "n_fatal": 8,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.1862,
+      "physics_only": -0.0851,
+      "cons_jsd_q3": 0.1862
+     }
+    },
+    {
+     "pair": "PEX6/be4/A375",
+     "n_changes": 171,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9591,
+     "q3_coverage": 0.9591,
+     "mcc": {
+      "evo_score": 0.1759,
+      "physics_only": 0.3819,
+      "cons_jsd_q3": 0.1759
+     }
+    },
+    {
+     "pair": "PEX6/be3/HAP1",
+     "n_changes": 168,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": 0.1755,
+      "physics_only": 0.3816,
+      "cons_jsd_q3": 0.1755
+     }
+    },
+    {
+     "pair": "TFRC/be3/OVCAR8",
+     "n_changes": 46,
+     "n_fatal": 9,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1712,
+      "physics_only": 0.3093,
+      "cons_jsd_q3": 0.1712
+     }
+    },
+    {
+     "pair": "CUL3/be3/MELJUSO",
+     "n_changes": 45,
+     "n_fatal": 18,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.1667,
+      "physics_only": 0.2593,
+      "cons_jsd_q3": 0.1667
+     }
+    },
+    {
+     "pair": "TFRC/be3/MELJUSO",
+     "n_changes": 46,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1636,
+      "physics_only": 0.1636,
+      "cons_jsd_q3": 0.1636
+     }
+    },
+    {
+     "pair": "CUL3/be3/OVCAR8",
+     "n_changes": 45,
+     "n_fatal": 17,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.1492,
+      "physics_only": 0.3382,
+      "cons_jsd_q3": 0.1492
+     }
+    },
+    {
+     "pair": "ARNT/be4/A375",
+     "n_changes": 102,
+     "n_fatal": 9,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.147,
+      "physics_only": -0.0968,
+      "cons_jsd_q3": 0.147
+     }
+    },
+    {
+     "pair": "MED12/be3/HAP1",
+     "n_changes": 276,
+     "n_fatal": 23,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.1462,
+      "physics_only": 0.2411,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "PAX8/be3/HA1E",
+     "n_changes": 76,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9868,
+     "q3_coverage": 0.9342,
+     "mcc": {
+      "evo_score": 0.1437,
+      "physics_only": -0.0704,
+      "cons_jsd_q3": 0.1437
+     }
+    },
+    {
+     "pair": "KPNB1/be3/MELJUSO",
+     "n_changes": 70,
+     "n_fatal": 22,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1383,
+      "physics_only": 0.1383,
+      "cons_jsd_q3": 0.1383
+     }
+    },
+    {
+     "pair": "PEX6/be3/OVCAR8",
+     "n_changes": 168,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": 0.1358,
+      "physics_only": 0.3086,
+      "cons_jsd_q3": 0.1358
+     }
+    },
+    {
+     "pair": "KPNB1/be3/HAP1",
+     "n_changes": 70,
+     "n_fatal": 25,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1289,
+      "physics_only": 0.0667,
+      "cons_jsd_q3": 0.1289
+     }
+    },
+    {
+     "pair": "FBXO42/be3/HA1E",
+     "n_changes": 114,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": 0.1276,
+      "physics_only": 0.4184,
+      "cons_jsd_q3": 0.1276
+     }
+    },
+    {
+     "pair": "FBXO42/be3/OVCAR8",
+     "n_changes": 114,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": 0.1276,
+      "physics_only": 0.273,
+      "cons_jsd_q3": 0.1276
+     }
+    },
+    {
+     "pair": "SLC25A28/be3/A375",
+     "n_changes": 53,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.8868,
+     "q3_coverage": 0.717,
+     "mcc": {
+      "evo_score": 0.1167,
+      "physics_only": -0.1042,
+      "cons_jsd_q3": 0.1167
+     }
+    },
+    {
+     "pair": "SLC25A28/be3/OVCAR8",
+     "n_changes": 53,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.8868,
+     "q3_coverage": 0.717,
+     "mcc": {
+      "evo_score": 0.1167,
+      "physics_only": 0.1167,
+      "cons_jsd_q3": 0.1167
+     }
+    },
+    {
+     "pair": "ARNT/be3/HA1E",
+     "n_changes": 102,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.1146,
+      "physics_only": -0.0625,
+      "cons_jsd_q3": 0.1146
+     }
+    },
+    {
+     "pair": "ARNT/be3/MELJUSO",
+     "n_changes": 102,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.1146,
+      "physics_only": -0.0625,
+      "cons_jsd_q3": 0.1146
+     }
+    },
+    {
+     "pair": "ARNT/be3/A375",
+     "n_changes": 102,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9216,
+     "q3_coverage": 0.9216,
+     "mcc": {
+      "evo_score": 0.113,
+      "physics_only": 0.113,
+      "cons_jsd_q3": 0.113
+     }
+    },
+    {
+     "pair": "BRCA1/be3/HA1E",
+     "n_changes": 119,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": 0.1127,
+      "physics_only": 0.1127,
+      "cons_jsd_q3": 0.1127
+     }
+    },
+    {
+     "pair": "KPNB1/be3/HA1E",
+     "n_changes": 70,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1088,
+      "physics_only": 0.1088,
+      "cons_jsd_q3": 0.1088
+     }
+    },
+    {
+     "pair": "PEX6/be3/A375",
+     "n_changes": 168,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": 0.1056,
+      "physics_only": 0.2547,
+      "cons_jsd_q3": 0.1056
+     }
+    },
+    {
+     "pair": "PEX6/be3/MELJUSO",
+     "n_changes": 168,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": 0.1056,
+      "physics_only": 0.2547,
+      "cons_jsd_q3": 0.1056
+     }
+    },
+    {
+     "pair": "TFRC/be3/HA1E",
+     "n_changes": 46,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1056,
+      "physics_only": 0.2333,
+      "cons_jsd_q3": 0.1056
+     }
+    },
+    {
+     "pair": "TFRC/be4/A375",
+     "n_changes": 46,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.1056,
+      "physics_only": 0.2333,
+      "cons_jsd_q3": 0.1056
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/HAP1",
+     "n_changes": 47,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": 0.1048,
+      "physics_only": -0.0071,
+      "cons_jsd_q3": 0.1048
+     }
+    },
+    {
+     "pair": "EEF2/be3/HAP1",
+     "n_changes": 123,
+     "n_fatal": 39,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": 0.0989,
+      "physics_only": 0.0989,
+      "cons_jsd_q3": 0.2491
+     }
+    },
+    {
+     "pair": "TFRC/be3/A375",
+     "n_changes": 46,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.098,
+      "physics_only": 0.2108,
+      "cons_jsd_q3": 0.098
+     }
+    },
+    {
+     "pair": "MED12/be3/HA1E",
+     "n_changes": 276,
+     "n_fatal": 31,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0915,
+      "physics_only": 0.2369,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "MED12/be3/MELJUSO",
+     "n_changes": 276,
+     "n_fatal": 28,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0858,
+      "physics_only": 0.0858,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "MED12/be4/A375",
+     "n_changes": 275,
+     "n_fatal": 20,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9782,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0833,
+      "physics_only": 0.0294,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "PELP1/be3/A375",
+     "n_changes": 233,
+     "n_fatal": 9,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": 0.0754,
+      "physics_only": 0.191,
+      "cons_jsd_q3": 0.0754
+     }
+    },
+    {
+     "pair": "CUL3/be3/HA1E",
+     "n_changes": 45,
+     "n_fatal": 14,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.0668,
+      "physics_only": 0.2742,
+      "cons_jsd_q3": 0.0668
+     }
+    },
+    {
+     "pair": "NF1/be3/OVCAR8",
+     "n_changes": 208,
+     "n_fatal": 38,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": 0.0663,
+      "physics_only": -0.0303,
+      "cons_jsd_q3": 0.0341
+     }
+    },
+    {
+     "pair": "PELP1/be3/HA1E",
+     "n_changes": 233,
+     "n_fatal": 16,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": 0.0605,
+      "physics_only": 0.1276,
+      "cons_jsd_q3": 0.0605
+     }
+    },
+    {
+     "pair": "NF2/be3/HAP1",
+     "n_changes": 53,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0603,
+      "physics_only": -0.1277,
+      "cons_jsd_q3": 0.0603
+     }
+    },
+    {
+     "pair": "NF2/be3/MELJUSO",
+     "n_changes": 53,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0603,
+      "physics_only": 0.0603,
+      "cons_jsd_q3": 0.0603
+     }
+    },
+    {
+     "pair": "NF2/be3/OVCAR8",
+     "n_changes": 53,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0603,
+      "physics_only": -0.1277,
+      "cons_jsd_q3": 0.0603
+     }
+    },
+    {
+     "pair": "KPNB1/be3/A375",
+     "n_changes": 70,
+     "n_fatal": 13,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0553,
+      "physics_only": 0.1498,
+      "cons_jsd_q3": 0.0553
+     }
+    },
+    {
+     "pair": "HPRT1/be3/A375",
+     "n_changes": 20,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": 0.0476,
+      "physics_only": 0.0476,
+      "cons_jsd_q3": 0.0476
+     }
+    },
+    {
+     "pair": "HPRT1/be3/HA1E",
+     "n_changes": 20,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": 0.0476,
+      "physics_only": 0.0476,
+      "cons_jsd_q3": 0.0476
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/MELJUSO",
+     "n_changes": 47,
+     "n_fatal": 13,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": 0.043,
+      "physics_only": -0.0633,
+      "cons_jsd_q3": 0.043
+     }
+    },
+    {
+     "pair": "BRCA1/be3/A375",
+     "n_changes": 119,
+     "n_fatal": 27,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": 0.0419,
+      "physics_only": 0.1377,
+      "cons_jsd_q3": 0.0419
+     }
+    },
+    {
+     "pair": "BRCA1/be4/A375",
+     "n_changes": 119,
+     "n_fatal": 27,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6555,
+     "q3_coverage": 0.6555,
+     "mcc": {
+      "evo_score": 0.0419,
+      "physics_only": 0.1856,
+      "cons_jsd_q3": 0.0419
+     }
+    },
+    {
+     "pair": "MED12/be3/A375",
+     "n_changes": 276,
+     "n_fatal": 19,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0391,
+      "physics_only": 0.0956,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "ERBB2/be3/HA1E",
+     "n_changes": 202,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9307,
+     "q3_coverage": 0.9307,
+     "mcc": {
+      "evo_score": 0.0386,
+      "physics_only": -0.0576,
+      "cons_jsd_q3": 0.0386
+     }
+    },
+    {
+     "pair": "SOX10/be3/A375",
+     "n_changes": 64,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9688,
+     "q3_coverage": 0.8594,
+     "mcc": {
+      "evo_score": 0.0376,
+      "physics_only": 0.198,
+      "cons_jsd_q3": 0.0376
+     }
+    },
+    {
+     "pair": "CUL3/be4/A375",
+     "n_changes": 45,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.0374,
+      "physics_only": 0.2781,
+      "cons_jsd_q3": 0.0374
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/A375",
+     "n_changes": 81,
+     "n_fatal": 21,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0357,
+      "physics_only": -0.0929,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "MED12/be3/OVCAR8",
+     "n_changes": 276,
+     "n_fatal": 25,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9783,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0324,
+      "physics_only": 0.2523,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "NF1/be4/A375",
+     "n_changes": 208,
+     "n_fatal": 36,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": 0.0258,
+      "physics_only": -0.0749,
+      "cons_jsd_q3": 0.0258
+     }
+    },
+    {
+     "pair": "EEF2/be3/OVCAR8",
+     "n_changes": 123,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": 0.0164,
+      "physics_only": 0.327,
+      "cons_jsd_q3": 0.1199
+     }
+    },
+    {
+     "pair": "NF2/be3/HA1E",
+     "n_changes": 53,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0124,
+      "physics_only": 0.0124,
+      "cons_jsd_q3": 0.0124
+     }
+    },
+    {
+     "pair": "BRCA1/be3/HAP1",
+     "n_changes": 119,
+     "n_fatal": 34,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": 0.0118,
+      "physics_only": 0.1353,
+      "cons_jsd_q3": 0.0118
+     }
+    },
+    {
+     "pair": "TFRC/be3/HAP1",
+     "n_changes": 46,
+     "n_fatal": 15,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": 0.0108,
+      "physics_only": 0.2086,
+      "cons_jsd_q3": 0.0108
+     }
+    },
+    {
+     "pair": "BRCA1/be3/MELJUSO",
+     "n_changes": 119,
+     "n_fatal": 24,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": 0.0083,
+      "physics_only": 0.0083,
+      "cons_jsd_q3": 0.0083
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/MELJUSO",
+     "n_changes": 81,
+     "n_fatal": 20,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0041,
+      "physics_only": -0.1287,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "NF1/be3/MELJUSO",
+     "n_changes": 208,
+     "n_fatal": 35,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": 0.0038,
+      "physics_only": -0.0306,
+      "cons_jsd_q3": 0.0038
+     }
+    },
+    {
+     "pair": "PIK3CA/be4/A375",
+     "n_changes": 81,
+     "n_fatal": 22,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": 0.0015,
+      "physics_only": -0.0609,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "CUL3/be3/A375",
+     "n_changes": 45,
+     "n_fatal": 15,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.9333,
+     "mcc": {
+      "evo_score": 0.0,
+      "physics_only": 0.1,
+      "cons_jsd_q3": 0.0
+     }
+    },
+    {
+     "pair": "NF1/be3/A375",
+     "n_changes": 208,
+     "n_fatal": 36,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": -0.0078,
+      "physics_only": -0.0078,
+      "cons_jsd_q3": 0.0258
+     }
+    },
+    {
+     "pair": "KPNB1/be3/OVCAR8",
+     "n_changes": 70,
+     "n_fatal": 19,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.0114,
+      "physics_only": -0.0114,
+      "cons_jsd_q3": -0.0114
+     }
+    },
+    {
+     "pair": "PELP1/be3/HAP1",
+     "n_changes": 233,
+     "n_fatal": 23,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": -0.013,
+      "physics_only": 0.1317,
+      "cons_jsd_q3": -0.013
+     }
+    },
+    {
+     "pair": "BRCA2/be3/OVCAR8",
+     "n_changes": 159,
+     "n_fatal": 65,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0149,
+      "physics_only": 0.0632,
+      "cons_jsd_q3": -0.0149
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/HA1E",
+     "n_changes": 47,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": -0.0162,
+      "physics_only": -0.0162,
+      "cons_jsd_q3": -0.0162
+     }
+    },
+    {
+     "pair": "NF1/be3/HAP1",
+     "n_changes": 208,
+     "n_fatal": 37,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": -0.0191,
+      "physics_only": 0.0138,
+      "cons_jsd_q3": 0.0466
+     }
+    },
+    {
+     "pair": "BRCA2/be3/HA1E",
+     "n_changes": 159,
+     "n_fatal": 59,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0241,
+      "physics_only": 0.0298,
+      "cons_jsd_q3": -0.0241
+     }
+    },
+    {
+     "pair": "FBXO42/be3/HAP1",
+     "n_changes": 114,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": -0.0245,
+      "physics_only": 0.0686,
+      "cons_jsd_q3": -0.0245
+     }
+    },
+    {
+     "pair": "ERBB2/be3/A375",
+     "n_changes": 202,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9307,
+     "q3_coverage": 0.9307,
+     "mcc": {
+      "evo_score": -0.0254,
+      "physics_only": -0.0254,
+      "cons_jsd_q3": -0.0254
+     }
+    },
+    {
+     "pair": "ERBB2/be3/HAP1",
+     "n_changes": 202,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9307,
+     "q3_coverage": 0.9307,
+     "mcc": {
+      "evo_score": -0.0254,
+      "physics_only": -0.0254,
+      "cons_jsd_q3": -0.0254
+     }
+    },
+    {
+     "pair": "ERBB2/be3/OVCAR8",
+     "n_changes": 202,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9307,
+     "q3_coverage": 0.9307,
+     "mcc": {
+      "evo_score": -0.0254,
+      "physics_only": -0.0254,
+      "cons_jsd_q3": -0.0254
+     }
+    },
+    {
+     "pair": "BRCA1/be3/OVCAR8",
+     "n_changes": 119,
+     "n_fatal": 32,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6639,
+     "q3_coverage": 0.6639,
+     "mcc": {
+      "evo_score": -0.0259,
+      "physics_only": 0.1879,
+      "cons_jsd_q3": -0.0259
+     }
+    },
+    {
+     "pair": "PEX6/be3/HA1E",
+     "n_changes": 168,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9583,
+     "q3_coverage": 0.9583,
+     "mcc": {
+      "evo_score": -0.0307,
+      "physics_only": 0.1755,
+      "cons_jsd_q3": -0.0307
+     }
+    },
+    {
+     "pair": "PELP1/be4/A375",
+     "n_changes": 233,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": -0.031,
+      "physics_only": 0.2636,
+      "cons_jsd_q3": -0.031
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/OVCAR8",
+     "n_changes": 81,
+     "n_fatal": 19,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": -0.0314,
+      "physics_only": -0.1002,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "PELP1/be3/MELJUSO",
+     "n_changes": 233,
+     "n_fatal": 9,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": -0.0402,
+      "physics_only": 0.4221,
+      "cons_jsd_q3": -0.0402
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/HAP1",
+     "n_changes": 81,
+     "n_fatal": 25,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": -0.0414,
+      "physics_only": -0.0993,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "PELP1/be3/OVCAR8",
+     "n_changes": 233,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.7897,
+     "q3_coverage": 0.7897,
+     "mcc": {
+      "evo_score": -0.0448,
+      "physics_only": 0.2686,
+      "cons_jsd_q3": -0.0448
+     }
+    },
+    {
+     "pair": "BRCA2/be3/MELJUSO",
+     "n_changes": 159,
+     "n_fatal": 64,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0461,
+      "physics_only": 0.0586,
+      "cons_jsd_q3": -0.0461
+     }
+    },
+    {
+     "pair": "FBXO42/be3/MELJUSO",
+     "n_changes": 114,
+     "n_fatal": 14,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": -0.0586,
+      "physics_only": 0.1043,
+      "cons_jsd_q3": -0.0586
+     }
+    },
+    {
+     "pair": "EEF2/be3/A375",
+     "n_changes": 123,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": -0.0603,
+      "physics_only": -0.0603,
+      "cons_jsd_q3": -0.0603
+     }
+    },
+    {
+     "pair": "NF1/be3/HA1E",
+     "n_changes": 208,
+     "n_fatal": 31,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.6875,
+     "q3_coverage": 0.4567,
+     "mcc": {
+      "evo_score": -0.0614,
+      "physics_only": -0.0235,
+      "cons_jsd_q3": -0.0235
+     }
+    },
+    {
+     "pair": "PIK3CA/be3/HA1E",
+     "n_changes": 81,
+     "n_fatal": 20,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9136,
+     "q3_coverage": 0.0,
+     "mcc": {
+      "evo_score": -0.0623,
+      "physics_only": -0.1287,
+      "cons_jsd_q3": null
+     }
+    },
+    {
+     "pair": "BRCA2/be3/A375",
+     "n_changes": 159,
+     "n_fatal": 54,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0656,
+      "physics_only": 0.0466,
+      "cons_jsd_q3": -0.0656
+     }
+    },
+    {
+     "pair": "BRCA2/be4/A375",
+     "n_changes": 159,
+     "n_fatal": 54,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0656,
+      "physics_only": 0.0746,
+      "cons_jsd_q3": -0.0656
+     }
+    },
+    {
+     "pair": "BRCA2/be3/HAP1",
+     "n_changes": 159,
+     "n_fatal": 72,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9182,
+     "q3_coverage": 0.9182,
+     "mcc": {
+      "evo_score": -0.0661,
+      "physics_only": 0.0862,
+      "cons_jsd_q3": -0.0661
+     }
+    },
+    {
+     "pair": "HPRT1/be3/OVCAR8",
+     "n_changes": 20,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 0.85,
+     "mcc": {
+      "evo_score": -0.0667,
+      "physics_only": 0.2,
+      "cons_jsd_q3": -0.0667
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/A375",
+     "n_changes": 47,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": -0.0682,
+      "physics_only": -0.0682,
+      "cons_jsd_q3": -0.0682
+     }
+    },
+    {
+     "pair": "NFE2L2/be3/OVCAR8",
+     "n_changes": 47,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": -0.0682,
+      "physics_only": -0.0682,
+      "cons_jsd_q3": -0.0682
+     }
+    },
+    {
+     "pair": "NFE2L2/be4/A375",
+     "n_changes": 47,
+     "n_fatal": 11,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9787,
+     "q3_coverage": 0.9787,
+     "mcc": {
+      "evo_score": -0.0682,
+      "physics_only": -0.0682,
+      "cons_jsd_q3": -0.0682
+     }
+    },
+    {
+     "pair": "EEF2/be3/HA1E",
+     "n_changes": 123,
+     "n_fatal": 23,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": -0.0696,
+      "physics_only": 0.3048,
+      "cons_jsd_q3": 0.0909
+     }
+    },
+    {
+     "pair": "EEF2/be3/MELJUSO",
+     "n_changes": 123,
+     "n_fatal": 26,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9756,
+     "q3_coverage": 0.187,
+     "mcc": {
+      "evo_score": -0.073,
+      "physics_only": 0.2197,
+      "cons_jsd_q3": 0.0246
+     }
+    },
+    {
+     "pair": "POLR1C/be3/OVCAR8",
+     "n_changes": 43,
+     "n_fatal": 8,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.075,
+      "physics_only": -0.2286,
+      "cons_jsd_q3": -0.075
+     }
+    },
+    {
+     "pair": "FBXO42/be4/A375",
+     "n_changes": 114,
+     "n_fatal": 8,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": -0.0755,
+      "physics_only": 0.1934,
+      "cons_jsd_q3": -0.0755
+     }
+    },
+    {
+     "pair": "FBXO42/be3/A375",
+     "n_changes": 114,
+     "n_fatal": 12,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.886,
+     "q3_coverage": 0.8509,
+     "mcc": {
+      "evo_score": -0.1176,
+      "physics_only": 0.0686,
+      "cons_jsd_q3": -0.1176
+     }
+    },
+    {
+     "pair": "POLR1C/be3/MELJUSO",
+     "n_changes": 43,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.1622,
+      "physics_only": -0.1622,
+      "cons_jsd_q3": -0.1622
+     }
+    },
+    {
+     "pair": "POLR1C/be4/A375",
+     "n_changes": 43,
+     "n_fatal": 6,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.1622,
+      "physics_only": 0.0315,
+      "cons_jsd_q3": -0.1622
+     }
+    },
+    {
+     "pair": "POLR1C/be3/HAP1",
+     "n_changes": 43,
+     "n_fatal": 10,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.1727,
+      "physics_only": 0.0879,
+      "cons_jsd_q3": -0.1727
+     }
+    },
+    {
+     "pair": "POLR1C/be3/HA1E",
+     "n_changes": 43,
+     "n_fatal": 7,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.1944,
+      "physics_only": 0.1468,
+      "cons_jsd_q3": -0.1944
+     }
+    },
+    {
+     "pair": "BAX/be3/HA1E",
+     "n_changes": 29,
+     "n_fatal": 5,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 0.9655,
+     "q3_coverage": 0.9655,
+     "mcc": {
+      "evo_score": -0.2083,
+      "physics_only": 0.0333,
+      "cons_jsd_q3": -0.2083
+     }
+    },
+    {
+     "pair": "POLR1C/be3/A375",
+     "n_changes": 43,
+     "n_fatal": 8,
+     "stopgain_frac_of_fatal": 0.0,
+     "evo_coverage": 1.0,
+     "q3_coverage": 1.0,
+     "mcc": {
+      "evo_score": -0.2286,
+      "physics_only": -0.075,
+      "cons_jsd_q3": -0.2286
+     }
+    }
+   ]
+  }
+ },
+ "commensurability_check": {
+  "expected_physics_mean_missense_mcc": 0.0906,
+  "expected_n_pairs": 123,
+  "got": {
+   "mean_mcc": 0.0906,
+   "n_pairs": 123,
+   "median_mcc": 0.0686,
+   "min_mcc": -0.2286,
+   "max_mcc": 0.5524,
+   "pct_of_pooled_ceiling_0441": 20.5,
+   "pct_of_replicate_ceiling_07578": 12.0
+  },
+  "passed": true,
+  "what_it_does_not_cover": "It proves this harness reproduces the registered physics number on the registered pair set, so the conservation numbers are comparable with +0.091 by construction. It proves NOTHING about whether the labels are right, whether the gate is the right gate, or whether a mean over gene-by-cell-line pairs is the quantity anyone should care about."
+ }
+}
