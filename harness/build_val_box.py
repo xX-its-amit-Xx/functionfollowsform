@@ -170,6 +170,8 @@ def build():
 
     json.dump({"cut": cut, "cases": cases},
               open(os.path.join(priv, "case_meta.json"), "w", encoding="utf-8"), indent=1)
+    pub = json.load(open(os.path.join(VAL_BOX, "public.json"), encoding="utf-8"))
+    heldk = {(c["gene"], int(c["position"]), c["alt_aa"]) for c in cases.values()}
     # The reference answer: the truth for stages 1 and 2, which is what the top of the box's scale is.
     # Stage 3 answers `unexplained` for everything, and that is not laziness - it is the honest
     # reference. Mechanism truth exists only for genes with paired functional assays, and this box's
@@ -200,7 +202,44 @@ def build():
                "mechanism": {f"class_{g}": {c["id"]: UNEXPLAINED for c in per_gene[g]}
                              for g in VAL_TARGETS}},
               open(os.path.join(ex, "submission.json"), "w", encoding="utf-8"), indent=1)
-    for name in ("request.json", os.path.join("refused", "alt_aa_not_reachable.json"),
+    # The worked example REQUESTS cannot be made by substituting a protein name: position 51 of BRCA1
+    # is not position 51 of EEF2, so the substituted request asks for a change that was never measured
+    # and the example is refused, which is a hard failure (B1, H2). They are built from real rows.
+    # Note what is NOT in them: no `assay:` or `dms_region:` example, because none of these three
+    # proteins carries a functional assay at all - the 2026-12-02 survey found paired assays for BRCA1,
+    # HNRNPU, ERBB2 and KRAS only. An example of a purchase this box cannot serve is not an example.
+    buyable = [r for r in rows
+               if r["gene"] in VAL_TARGETS
+               and (r["gene"], int(r["position"]), r["alt_aa"]) not in heldk
+               and r["alt_aa"] != "*"]
+    buyable.sort(key=lambda r: (r["gene"], int(r["position"]), r["alt_aa"]))
+    if len(buyable) >= 4:
+        a, b, c = buyable[0], buyable[len(buyable) // 3], buyable[2 * len(buyable) // 3]
+        reps = [r for r in buyable if f"{r['gene']}:{r['position']}:{r['alt_aa']}"
+                in set(pub.get("editor_replicates") or ())]
+        reqs = [{"evidence": "be_screen", "gene": a["gene"], "position": int(a["position"]),
+                 "alt_aa": a["alt_aa"]},
+                {"evidence": "be_screen:HAP1", "gene": b["gene"], "position": int(b["position"]),
+                 "alt_aa": b["alt_aa"]},
+                {"evidence": "be_guide", "gene": c["gene"], "position": int(c["position"]),
+                 "alt_aa": c["alt_aa"]},
+                {"evidence": "base_rate", "gene": first}]
+        if reps:
+            reqs.insert(3, {"evidence": "be_editor", "gene": reps[0]["gene"],
+                            "position": int(reps[0]["position"]), "alt_aa": reps[0]["alt_aa"]})
+        json.dump(reqs, open(os.path.join(ex, "request.json"), "w", encoding="utf-8"), indent=1)
+        # report.json must be what the oracle really returns for the FIRST request, or H2 fails
+        json.dump({"evidence": "be_screen", "gene": a["gene"], "position": int(a["position"]),
+                   "alt_aa": a["alt_aa"], "ref_aa": a["ref_aa"], "lfc": float(a["lfc"]),
+                   "n_guides": int(a["n_guides"]), "cell_lines": ["HAP1", "MELJUSO", "OVCAR8"]},
+                  open(os.path.join(ex, "report.json"), "w", encoding="utf-8"), indent=1)
+        # the SPECIFICATION's example must agree with examples/request.json, or H2 fails on the prose
+        sp_md = os.path.join(VAL_BOX, "SPECIFICATION.md")
+        t = open(sp_md, encoding="utf-8").read()
+        for og in old_genes:
+            t = t.replace(f'"gene": "{og}"', f'"gene": "{a["gene"]}"')
+        open(sp_md, "w", encoding="utf-8").write(t)
+    for name in (os.path.join("refused", "alt_aa_not_reachable.json"),
                  os.path.join("refused", "alt_aa_on_whole_residue.json"),
                  os.path.join("refused", "extra_field.json"),
                  os.path.join("refused", "position_out_of_range.json")):
@@ -218,10 +257,8 @@ def build():
     # The structured check for "is an anchor a held-out change" found nothing, because an anchor is a
     # sentence and not a record; leak_audit's text search over the agent-visible surfaces found it at
     # full precision. Different failure modes, different audits, and only one of them could see this.
-    pub = json.load(open(os.path.join(VAL_BOX, "public.json"), encoding="utf-8"))
     kept = [a for a in pub.get("anchors", [])
             if not any(g in str(a) for g in VAL_TARGETS)]
-    heldk = {(c["gene"], int(c["position"]), c["alt_aa"]) for c in cases.values()}
     spare = [r for r in rows
              if r["gene"] not in VAL_TARGETS
              and (r["gene"], int(r["position"]), r["alt_aa"]) not in heldk
@@ -285,8 +322,13 @@ def build():
         # result, so it becomes one entry per validation protein. An entry naming SEVERAL is a pooled
         # result that reads them all at once, so it stays one entry with every name mapped across -
         # substituting only the first left the other two behind and the box would not load.
+        # `evaluate` emits EIGHT distinct per-protein result names (mcc_missense, precision_missense,
+        # recall_missense, decided_missense, mcc_stopgain, recall_stopgain, mcc_undetermined, spearman)
+        # as well as the pooled ones. Every one must be declared or the box fails C1 with "evaluate
+        # returned undeclared names". A first version kept only the FIRST per-protein entry as a
+        # template and produced 11 declarations where 32 were needed.
         pos = dict(zip(old_genes, VAL_TARGETS))
-        rebuilt, seen_single = [], False
+        rebuilt, seen_stems = [], set()
         for e in results:
             n = names(e)
             if not n:
@@ -296,11 +338,16 @@ def build():
                 for og, ng in pos.items():
                     t = t.replace(og, ng)
                 rebuilt.append(json.loads(t))
-            elif not seen_single:
-                seen_single = True                             # one template for all three
+            else:
+                stem = (e.get("name") or "").replace(n[0], "<G>")
+                if stem in seen_stems:
+                    continue                                   # the other two proteins' copies
+                seen_stems.add(stem)
                 for g in VAL_TARGETS:
                     rebuilt.append(json.loads(json.dumps(e).replace(n[0], g)))
         d["results"] = rebuilt
+        print(f"results: {len(results)} -> {len(rebuilt)} declarations "
+              f"({len(seen_stems)} per-protein names x {len(VAL_TARGETS)} proteins, plus pooled)")
     json.dump(d, open(os.path.join(VAL_BOX, "sandbox.json"), "w", encoding="utf-8"), indent=1)
 
     s = open(os.path.join(VAL_BOX, "sandbox.py"), encoding="utf-8").read()
@@ -327,8 +374,11 @@ def main():
               "tuned on the set it will be scored on.")
         return 1
     print("\nThe disjointness assertions pass. That is NOT the same as the box being usable: it says "
-          "only that\nnothing here overlaps the test box. Before tuning anything on it, run both of "
-          "these and read them:\n"
+          "only that\nnothing here overlaps the test box. As of 2026-12-02 this box also LOADS and "
+          "SCORES - the reference\nanswer reaches 1.000 on mean_missense_mcc and on each protein's own "
+          "coefficient - with one hard\nfailure left, E3, which is a literal '4.0' from the licence "
+          "strings colliding with a schema minLength\nand is noted for the scientist. Re-run both of "
+          "these after any change and read them:\n"
           "    uv run --directory starter/sandboxes/ffff-val broadbox check\n"
           "    python -P harness/leak_audit.py --box ffff-val\n"
           "A hard failure in `check` means the box does not load or does not score, and a skill tuned "
