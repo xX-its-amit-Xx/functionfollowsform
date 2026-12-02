@@ -231,9 +231,17 @@ def handle(payload: dict) -> dict:
     """The whole tool. dict in, JSON-serialisable dict out. Never raises for a bad request:
     an error is returned as data, because an exception across an MCP boundary tells the
     agent nothing it can act on."""
+    # A consumer that does not know this adapter's argument shape will try a list first -
+    # harness/score_skills_on_val.py does exactly that, and five different shapes arrived
+    # across the project's ten adapters. Accept the list rather than return an error the
+    # caller cannot act on.
+    if isinstance(payload, list):
+        return handle_batch(payload)
+    if isinstance(payload, dict) and isinstance(payload.get("changes"), list):
+        return handle_batch(payload["changes"])
     if not isinstance(payload, dict):
         return {"ok": False, "error": "payload must be a JSON object with keys gene, "
-                                      "position, ref_aa, alt_aa"}
+                                      "position, ref_aa, alt_aa (or a list of them)"}
     missing = [k for k in ("gene", "position", "ref_aa", "alt_aa") if payload.get(k) in
                (None, "")]
     if missing:
@@ -261,10 +269,32 @@ def handle(payload: dict) -> dict:
         "request": {"gene": a["gene"], "position": a["position"], "ref_aa": a["ref_aa"],
                     "alt_aa": a["alt_aa"], "source": source},
         "substitution": a["substitution"],
-        "score": a["score"],
+        # ------------------------------------------------------------------ the two numbers
+        # `score` follows the CONSUMER's convention - harness/score_skills_on_val.py's
+        # number_of() documents it as "higher must mean more damaging" - so it is the
+        # NEGATED log-odds. `prior_log2_odds` is the raw family statistic in the direction
+        # the specification defines, where more negative means the family avoids this amino
+        # acid here. Both are returned under unambiguous names and neither is silent about
+        # its direction.
+        #
+        # WHY THIS FLIP EXISTS, recorded because it was a real bug and cost a measurement.
+        # The first version returned only the raw log-odds under the name `score`. The
+        # project's validation scorer reads `score` first and assumes higher = worse, so it
+        # ranked this skill's answers BACKWARDS and would have reported an area under the
+        # receiver operating characteristic curve reflected about 0.5. The skill was
+        # arithmetically right and the published number would have been wrong, which is the
+        # most expensive kind of error available to a tool: one that no test of the tool's
+        # own arithmetic can catch, because the error is in the contract between two files.
+        "score": None if a["score"] is None else -a["score"],
+        "score_direction": "HIGHER means more damaging, the convention of "
+                           "harness/score_skills_on_val.py number_of(). This is the "
+                           "NEGATED prior_log2_odds.",
+        "prior_log2_odds": a["score"],
+        "prior_log2_odds_direction": "more NEGATIVE means the family uses this amino acid "
+                                     "at this position LESS often than its overall "
+                                     "abundance predicts. This is the specification's "
+                                     "direction and the one the skill module returns.",
         "score_kind": a["score_kind"],
-        "score_direction": "more NEGATIVE means the family uses this amino acid at this "
-                           "position less often than its overall abundance predicts",
         "score_is_computed_not_observed": True,
         "score_is_unfalsifiable_in_this_box": not a["falsifiable_in_this_box"],
         "counted_in_scored_total": bool(a["falsifiable_in_this_box"] and a["score"] is not None),
@@ -284,6 +314,28 @@ def handle(payload: dict) -> dict:
         "falsifiable_in_this_box": a["falsifiable_in_this_box"],
         "falsifiability_reason": a["falsifiability_reason"],
         "panel_rows": a["panel_rows"],
+        # ------------------------------------------------------------------- the verdict
+        # DELIBERATELY NOT a fatal/tolerated call, and this is the honest answer rather
+        # than a gap. The project's scorer maps any verdict containing FATAL or TOLERATED
+        # to a binary prediction and everything else to "no call", and states that a skill
+        # "is never credited with a lucky guess it did not make, and never punished for
+        # declining". On the validation split this score's mean missense Matthews
+        # correlation coefficient is NEGATIVE and its ordering is at chance, so emitting a
+        # binary call would be asserting a discrimination that has been measured not to
+        # exist. What this skill contributes instead is (a) the ordering number above, which
+        # is threshold-free and can be measured by area under the curve, and (b) the
+        # falsifiability flag, which is an exact fact rather than a prediction.
+        #
+        # WHAT WOULD LICENSE A BINARY VERDICT: an area under the receiver operating
+        # characteristic curve meaningfully above 0.500 on a held-out set, plus a threshold
+        # fitted on a set disjoint from the one it is reported on. Neither exists today.
+        "verdict": ("UNFALSIFIABLE_REGION" if not a["falsifiable_in_this_box"]
+                    else "NO_CALL_BY_EVOLUTIONARY_PRIOR"),
+        "why_no_binary_verdict":
+            "this skill declines to call fatal or tolerated. Its ordering is reported as "
+            "`score` for a threshold-free measure; its measured discrimination on the "
+            "validation split is in measured_predictive_value and is at chance, so a "
+            "binary call would assert more than has been measured.",
         "confidence": cls,
         "confidence_detail": conf,
         "could_not_evaluate": _could_not_evaluate(a),
@@ -367,6 +419,21 @@ def selftest() -> int:
         f["n_excluded_from_scored_total"]), (3, 1, 2))
     ck("every answer carries what it could not evaluate",
        all(len(x["could_not_evaluate"]) >= 4 for x in f["answers"] if x["ok"]), True)
+    # The contract with harness/score_skills_on_val.py, which reads `score` as
+    # "higher = more damaging". Getting this backwards would publish a reflected area
+    # under the curve from arithmetic that is entirely correct, so it is tested.
+    ck("score is the NEGATED log-odds, so higher means more damaging",
+       (a["score"], a["prior_log2_odds"], a["score"] == -a["prior_log2_odds"]),
+       (-0.7275, 0.7275, True))
+    g = handle([{"gene": "KRAS", "position": 12, "ref_aa": "G", "alt_aa": "D"},
+                {"gene": "KRAS", "position": 12, "ref_aa": "G", "alt_aa": "P"}])
+    ck("handle() accepts a bare list and a {'changes': [...]} wrapper",
+       (g.get("n_requested"),
+        handle({"changes": [{"gene": "KRAS", "position": 12, "ref_aa": "G",
+                             "alt_aa": "D"}]}).get("n_requested")), (2, 1))
+    ck("no answer claims a fatal or tolerated call, because none has been earned",
+       sorted({x["verdict"] for x in f["answers"] if x["ok"]}),
+       ["NO_CALL_BY_EVOLUTIONARY_PRIOR", "UNFALSIFIABLE_REGION"])
     print("\n%s" % ("all adapter checks passed" if not fails
                     else "%d adapter check(s) FAILED" % fails))
     print("WHAT THIS DOES NOT COVER: it checks the adapter's contract - flags, refusals, "

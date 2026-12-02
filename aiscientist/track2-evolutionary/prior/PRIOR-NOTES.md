@@ -13,9 +13,14 @@ rerun the build.
 - **Never read**: `sandboxes/ffff-proto5/private/`. No code path in the skill or its adapter
   opens a file under any sandbox; `--selftest` greps both deliverables for a line that names
   proto5 and opens anything, and requires the list to be empty.
-- **ffff-val as a built box does not exist yet** (`aiscientist/BACKLOG.md`). This split is the
-  mechanically disjoint substitute, and the difference matters: a built `ffff-val` would have
-  its own label-reliability ceiling, while this split borrows the panel-pooled one.
+- **The built `ffff-val` box is scored separately**, by the project's own
+  `harness/score_skills_on_val.py`, which is the number to quote: area under the
+  receiver operating characteristic curve **+0.483** over 50 labelled held-out missense
+  changes in EEF2, FBXO42 and NF1, against a chance value of 0.500. The 44-gene split
+  below is kept alongside it because 50 changes cannot support a per-protein comparison
+  against the physics baseline. The two measure different things.
+- **Neither box's own ceiling is measured.** The +0.441 pooled and +0.7578 A375-replicate
+  ceilings were measured elsewhere, so a fraction-of-ceiling figure compares across boxes.
 
 ## What is in here
 

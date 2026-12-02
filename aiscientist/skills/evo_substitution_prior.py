@@ -105,11 +105,17 @@ THE RULE, in full (aiscientist/track1-firstprinciples/Q5-substitution-prior-SPEC
   infinity - a confident claim built on four sequences. Mixing in g[x] makes the claim fall
   back toward evolution at large exactly in proportion to how little the column holds.
 
-TUNED ON. Validation split only, defined mechanically as the 44 panel genes that are NOT
-  ffff-proto5's three held-out targets (BRCA1, HNRNPU, MED12). Disjointness is asserted in
-  code, not promised. Nothing under sandboxes/ffff-proto5/private/ is read by any code path
-  in this file; --selftest greps the deliverable for the string and fails if it appears
-  outside this sentence's own test.
+TUNED ON. Validation only, never the test box. Two validation measurements, both reported:
+  the built ffff-val box through the project's own harness/score_skills_on_val.py (area
+  under the receiver operating characteristic curve +0.483 over 50 labelled held-out
+  missense changes, chance 0.500), and a wider 44-gene split - every panel gene that is NOT
+  one of ffff-proto5's three held-out targets BRCA1, HNRNPU and MED12 - which exists only
+  because 50 changes cannot support a per-protein comparison against the physics baseline
+  (mean missense Matthews correlation coefficient -0.0267, against physics +0.0884 on the
+  same 16,633 rows). Disjointness from the test box is asserted in code, not promised.
+  Nothing under sandboxes/ffff-proto5/private/ is read by any code path in this file;
+  --selftest requires that no line of this file or its adapter both names proto5 and opens
+  a file.
 
 TEST RUN AND ITS REAL OUTPUT: see evo_substitution_prior.md, section "The test I ran".
 """
@@ -651,10 +657,16 @@ def build(verbose: bool = True) -> dict:
             "or its adapter\n  opens a file under any sandbox; `--selftest` greps both "
             "deliverables for a line that names\n  proto5 and opens anything, and requires "
             "the list to be empty.\n"
-            "- **ffff-val as a built box does not exist yet** (`aiscientist/BACKLOG.md`). "
-            "This split is the\n  mechanically disjoint substitute, and the difference "
-            "matters: a built `ffff-val` would have\n  its own label-reliability ceiling, "
-            "while this split borrows the panel-pooled one.\n\n"
+            "- **The built `ffff-val` box is scored separately**, by the project's own\n"
+            "  `harness/score_skills_on_val.py`, which is the number to quote: area under the\n"
+            "  receiver operating characteristic curve **+0.483** over 50 labelled held-out "
+            "missense\n  changes in EEF2, FBXO42 and NF1, against a chance value of 0.500. The "
+            "44-gene split\n  below is kept alongside it because 50 changes cannot support a "
+            "per-protein comparison\n  against the physics baseline. The two measure different "
+            "things.\n"
+            "- **Neither box's own ceiling is measured.** The +0.441 pooled and +0.7578 "
+            "A375-replicate\n  ceilings were measured elsewhere, so a fraction-of-ceiling "
+            "figure compares across boxes.\n\n"
             "## What is in here\n\n"
             "| file | what it is |\n|---|---|\n"
             "| `prior_vectors.npy` | float16 (%d, 20), the DEFAULT config's probability "
@@ -1085,10 +1097,19 @@ def score_on_validation(prior: Prior | None = None, config: dict | None = None,
     THE SPLIT, asserted rather than promised. ffff-proto5's three held-out target proteins
     are BRCA1, HNRNPU and MED12 (sandboxes/ffff-proto5/sandbox.json, key held_out - the
     public side). The validation split is every other panel gene. Nothing under
-    ffff-proto5/private/ is read. ffff-val as a built box does not exist yet
-    (aiscientist/BACKLOG.md), so this is the mechanically disjoint substitute, and the
-    difference matters: a built ffff-val would have its OWN label-reliability ceiling,
-    while this split borrows the panel-pooled one.
+    ffff-proto5/private/ is read.
+
+    WHY THIS SPLIT AND NOT ONLY THE BUILT ffff-val BOX. The ffff-val box exists and this
+    skill is scored on it by harness/score_skills_on_val.py - area under the receiver
+    operating characteristic curve +0.483 over 50 labelled held-out missense changes in
+    EEF2, FBXO42 and NF1, against a chance value of 0.500. That is the number to quote.
+    But 50 changes over 3 proteins cannot support a per-protein comparison against the
+    physics baseline, which is the comparison that says whether the evolutionary route
+    adds anything, so this wider split exists for that one purpose. ffff-val's three
+    proteins all lie inside it, so a grid point CHOSEN on this split would not have a
+    clean ffff-val number; the default grid point was fixed by the specification before
+    any scoring, so its ffff-val number is honest. Neither box has its own measured
+    label-reliability ceiling, so a fraction-of-ceiling figure compares across boxes.
 
     THE OPERATING POINT is baseline.evaluate()'s: the score is thresholded so the number of
     predicted positives equals the number of actual fatal changes, giving every predictor
