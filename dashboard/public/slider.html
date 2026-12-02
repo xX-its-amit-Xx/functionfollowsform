@@ -555,6 +555,28 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
         </g>
       </svg>
     </div>
+    <details><summary>Why our own skill is weak, in one number: it is reasoning about structure that barely exists</summary>
+      <div class="body"><p>physics_verdict is a structure-based method — it reasons about packing,
+      burial and backbone geometry. So what matters for it is not how much the measurement varies but
+      <b>how good the structure is</b>. AlphaFold reports its own per-residue confidence, pLDDT, and the
+      mean across the measurable positions of each target protein is:</p>
+      <p><b>BRCA1 42.4</b> · HNRNPU 55.6 · <b>MED12 59.6</b></p>
+      <p>AlphaFold's own bands are ≥90 very high, 70–90 high, 50–70 low, and <b>&lt;50 very low</b> —
+      the band usually labelled likely disordered, though a low score can equally mean the structure is
+      real and simply unpredictable. <b>All three of our scored proteins fall below the 70 rule of thumb
+      for usable structure, and BRCA1 falls below 50.</b></p>
+      <p>That is the honest explanation for our skill's weakness, and it is a property of the task
+      rather than an excuse: a base-editing screen tiles the <i>whole</i> protein, disordered linkers
+      included, while structure-based prediction only has purchase where structure is confident.</p>
+      <p><b>Two factors, and neither is sufficient alone.</b> PolyPhen's per-gene ordering tracks target
+      variance exactly; ours tracks structural confidence — BRCA1's 42.4 is where we do worst (ρ 0.108).
+      But MED12 has the best pLDDT and only middling performance (0.249), because its measurement barely
+      moves. Our skill needs confident structure <i>and</i> a target that varies; HNRNPU is the only one
+      of the three that offers both, and it is the one we predict best (0.339).</p>
+      <p class="src" style="border:0;padding:0;margin-top:8px"><b>Source:</b> pLDDT read from
+      physics_verdict's own <code>inputs_used</code> on 372 changes · AlphaFold confidence bands:
+      EBI AlphaFold training materials, <b>read method: SUMMARY</b> (search results, pages not opened).</p></div>
+    </details>
     <details><summary>Why MED12 defeats every method, and HNRNPU defeats none</summary>
       <div class="body"><p>The per-gene spread is not about difficulty in any interesting sense. It is
       about how much the measurement moves at all.</p>
