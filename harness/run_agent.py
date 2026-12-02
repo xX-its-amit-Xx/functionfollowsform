@@ -71,6 +71,7 @@ def wait_for_serve(log_path, proc, timeout=180):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--box", default="ffff-proto2", help="sandbox folder name under starter/sandboxes/")
+    ap.add_argument("--variant", help="the sandbox variant to serve, e.g. no_web. Left off, the box's\n                        own default is used, which on ffff-proto5 is `web`, the variant whose\n                        answers are public.")
     ap.add_argument("--agent", default="claude", choices=sorted(AGENTS) + ["custom"],
                     help="which agent program to run; use 'custom' with --agent-cmd")
     ap.add_argument("--agent-cmd", help="command template for any agent program. {URL}, {CREDENTIAL}, "
@@ -115,7 +116,10 @@ def main():
 
     print(f"Sandbox : {box_dir}\nResults : {out}\nStarting broadbox serve ...")
     with open(serve_log, "w", encoding="utf-8") as lf:
-        serve = subprocess.Popen(["uv", "run", "broadbox", "serve", "--for-helper"],
+        serve_cmd = ["uv", "run", "broadbox", "serve", "--for-helper"]
+        if a.variant:
+            serve_cmd += ["--variant", a.variant]
+        serve = subprocess.Popen(serve_cmd,
                                  cwd=box_dir, stdout=lf, stderr=subprocess.STDOUT, text=True)
     try:
         info = wait_for_serve(serve_log, serve)
