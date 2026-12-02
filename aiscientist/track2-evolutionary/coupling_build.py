@@ -277,10 +277,21 @@ def main():
         if os.path.exists(out) and not a.force:
             print(f"[{gi+1}/{len(genes)}] {gene}: already done, skipping", flush=True)
             continue
+        # The standing rule is: at HALT, start nothing heavy, save state, wait and re-check. This
+        # work is resumable by construction (one shard per gene, finished genes skipped), so the
+        # correct response to a HALT is to hold between genes rather than to abandon the pass. The
+        # wait is BOUNDED, because an unbounded polling loop is its own defect.
         v, line = guard()
+        waited = 0
+        while v == "HALT" and waited < 1800:
+            print(f"[guard] HALT before {gene}: holding 60 s (waited {waited} s).\n"
+                  f"[guard] {line}", flush=True)
+            time.sleep(60)
+            waited += 60
+            v, line = guard()
         if v == "HALT":
-            print(f"[guard] HALT before {gene}: stopping. Resume by re-running; finished genes "
-                  f"are skipped.\n[guard] {line}", flush=True)
+            print(f"[guard] HALT persisted {waited} s before {gene}: stopping. Resume by "
+                  f"re-running; finished genes are skipped.\n[guard] {line}", flush=True)
             return 2
         try:
             res, skip = run_gene(gene, a.gate, depth, refseq, a.theta, a.R, a.C, a.bins,

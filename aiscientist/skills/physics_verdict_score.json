@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "when": "2026-12-02 07:46",
+  "when": "2026-12-02 07:48",
   "skill": "aiscientist/skills/physics_verdict.py",
   "grounded_in": "no perturbation data; chemistry, the genetic code, predicted structures, published Ramachandran densities, an implemented Kabsch-Sander hydrogen-bond assignment, experimental UniProt helix annotations, predicted charged-partner geometry, disorder",
   "headline_measure": "MEAN of per-(gene, editor, cell line) missense MCC over groups passing the 5 fatal / 20 total gate, at the equal-budget operating point. MISSENSE ONLY, never pooled with stop-gains (D-023).",
@@ -5883,7 +5883,7 @@
   }
  },
  "TEST_SINGLE_READ": {
-  "when": "2026-12-02 07:46",
+  "when": "2026-12-02 07:48",
   "how": "our own curated rows for BRCA1, HNRNPU, MED12. The ffff-proto5 box was NOT run and its private/ was NOT opened.",
   "headline": {
    "config": {

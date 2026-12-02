@@ -4977,5 +4977,14 @@
   3,
   4,
   5
+ ],
+ "consequence_classes": [
+  "loss_of_function",
+  "haploinsufficiency",
+  "gain_of_function",
+  "dominant_negative",
+  "hypomorphic_partial_loss",
+  "neomorphic_new_activity",
+  "tolerated_redundant"
  ]
 }

@@ -295,3 +295,33 @@ No structural information is given to you, and none is used in the scoring. One 
 where a predicted structure's per-residue confidence score (pLDDT, which runs from 0 to 100) falls below
 70, the predicted shape of that stretch means little, and in these proteins the low-confidence stretches
 are exactly the flexible linkers where short binding motifs sit.
+
+## The vocabulary you name a mechanism in
+
+Two tiers, scored separately, because they are different claims.
+
+**Tier one, the consequence** - what the change does to the gene's output. Choose from
+`consequence_classes`:
+  - `loss_of_function`
+  - `haploinsufficiency`
+  - `gain_of_function`
+  - `dominant_negative`
+  - `hypomorphic_partial_loss`
+  - `neomorphic_new_activity`
+  - `tolerated_redundant`
+
+**Tier two, the mechanism** - how it happened. Choose from `mechanism_classes`, as before.
+
+An answer can be right at tier one and wrong at tier two, and that earns partial credit: naming the
+consequence correctly while guessing the wrong route is a real if incomplete finding, and one
+combined label would discard it.
+
+The tier-one list is drawn from a curated public table of mechanism-linked disease variants (the
+Monarch Initiative's DisMech, CC-BY 4.0). It is a vocabulary, **not an answer key**: almost none of
+this panel's genes appear in it, and nothing in it tells you what any change here does.
+
+One figure from that table tells you what a good answer looks like. Of its expert-written mechanism
+statements, only about one in fifteen names both a consequence and a mechanism. Specialists writing
+with the paper in front of them usually commit to one tier and not the other. So naming a
+consequence and leaving the route unexplained is not a hedge - it is the commonest thing an expert
+does, and an honest `unexplained` at tier two beats a confident guess.

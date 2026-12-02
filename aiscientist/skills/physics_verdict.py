@@ -84,6 +84,16 @@ TWO TERMS THIS TOOL REFUSES TO CARRY, each with the number that killed it
     Keeping a term that measurement refused would be the project's own named failure
     mode, so both are declared here rather than quietly dropped.
 
+CROSS-CHECKED AGAINST S1
+    `backbone_geometry.py` (S1) landed from a sibling worker during this unit. It reads
+    the six Richardson contour tables itself where this file reads Q1's joined row
+    table, so the two are independent implementations of the same lookup:
+    `--cross-check-s1 400` gives 400 of 400 agreement on the Ramachandran layer. Both
+    read the same predicted phi/psi, so the check covers the lookup and the thresholds,
+    not the angles (D-034). Its 44% agreement on ABSTAINING is a coverage difference,
+    not a contradiction: S1 abstains only where it has no geometry, this file also
+    abstains on disorder, pLDDT and the numbering witnesses.
+
 HOW TO CALL IT
     As a library:
         from physics_verdict import verdicts
@@ -363,10 +373,18 @@ def chemistry_score(r):
 def geometry_terms(key, weights=None):
     """S1 (Ramachandran + proline) and S2 (helix interior + salt bridge) merged.
 
-    S1 and S2 do not exist as separate files; their rules live in the queens'
-    deliverables (Q1-rama_rows.csv, Q2-proline_classes.csv, Q3-branch_rows.csv,
-    Q4-partner_table.csv) and are applied here. Said plainly so no reader believes
-    two modules were combined that were never written."""
+    HOW THE MERGE IS ACTUALLY DONE, because the honest answer is not the obvious one.
+    This file applies the queens' rules directly from their row-level deliverables
+    (Q1-rama_rows.csv, Q2-proline_classes.csv, Q3-branch_rows.csv,
+    Q4-partner_table.csv). It does NOT import `backbone_geometry.py` (S1) or
+    `sidechain_environment.py` (S2): both landed from sibling workers while this file
+    was being written and scored, and S2 needs the 47 predicted structure files on
+    disk, which a scoring pass over 19,578 rows cannot depend on. The gain is that S1
+    and this file are two INDEPENDENT implementations of the contour lookup, and
+    `--cross-check-s1` measures their agreement: 400 of 400 sampled changes, with the
+    caveat that both read the same predicted phi/psi, so the check covers the lookup
+    and the thresholds, not the angles (D-034). Said plainly so no reader believes two
+    modules were imported that were not."""
     w = dict(W, **(weights or {}))
     st = store()
     s, terms, used = 0.0, [], {}
@@ -611,6 +629,77 @@ def verdicts(changes, **kw):
                     c.get("ref_aa"), **kw) for c in changes]
 
 
+# --------------------------------------------------------- cross-check against S1
+def cross_check_s1(n_sample=400, seed=0):
+    """Two implementations, one answer - or the disagreement, named.
+
+    `backbone_geometry.py` (S1) landed from a sibling worker while this file was being
+    written. It reads the six Richardson contour tables itself; this file reads Q1's
+    already-joined row table. So they are two independent paths to the same claim, and
+    D-034 says agreement counts as corroboration only when the inputs are NOT shared.
+    They DO share one input - Q1's phi and psi, which both take from the pipeline - so
+    this check tests the CONTOUR LOOKUP and the thresholds, not the angles. Said
+    explicitly because that is exactly the distinction D-034 exists to enforce.
+
+    Returns counts; it never touches a score and is never on the scoring path."""
+    import random
+    if HERE not in sys.path:        # `python -P` keeps the script's own directory off
+        sys.path.insert(0, HERE)    # sys.path, which is the point of -P
+    try:
+        import backbone_geometry as S1          # noqa: N814
+    except Exception as e:
+        return {"ok": False, "why": "S1 not importable: %s: %s" % (type(e).__name__, e)}
+    st = store()
+    keys = sorted(st.rama)
+    random.Random(seed).shuffle(keys)
+    out = {"ok": True, "n": 0, "geometry_agree": 0, "geometry_disagree": 0,
+           "abstain_agree": 0, "abstain_disagree": 0, "s1_errors": 0,
+           "disagreements": [],
+           "shared_input_warning": "both sides read the same predicted phi/psi, so this "
+                                   "checks the contour lookup and thresholds only, not "
+                                   "the angles (D-034)",
+           "abstain_comparison_is_NOT_a_contradiction":
+               "the two abstain on DIFFERENT questions. S1 abstains when it has no "
+               "backbone geometry to judge; this file also abstains on disorder, on a "
+               "pLDDT below 70 and on the numbering witnesses (Q5's channel). So the "
+               "abstain number below is a coverage difference, not a disagreement, and "
+               "it must not be read as one."}
+    for gene, pos, alt in keys[:n_sample]:
+        row = st.rama.get((gene, pos, alt)) or {}
+        ref = row.get("ref_aa")
+        if not ref:
+            continue
+        try:
+            s1 = S1.call_change(gene, pos, ref, alt)
+        except Exception:
+            out["s1_errors"] += 1
+            continue
+        mine = verdict(gene, pos, alt, ref)
+        my_geom_fatal = any(r["term"] == "geom_rama_outlier" for r in mine["reasons"])
+        s1_fatal = (s1.get("call") == "fatal_by_physics" and s1.get("layer") == "contour")
+        my_abstain = mine["verdict"] == "UNDETERMINED"
+        s1_abstain = s1.get("call") in ("abstain", "undetermined", "ABSTAIN")
+        out["n"] += 1
+        if my_geom_fatal == s1_fatal:
+            out["geometry_agree"] += 1
+        else:
+            out["geometry_disagree"] += 1
+            if len(out["disagreements"]) < 12:
+                out["disagreements"].append(
+                    {"change": "%s %s%d%s" % (gene, ref, pos, alt),
+                     "mine_rama_outlier_fired": my_geom_fatal,
+                     "s1_call": s1.get("call"), "s1_layer": s1.get("layer"),
+                     "s1_reason": (s1.get("reason") or "")[:140]})
+        if my_abstain == s1_abstain:
+            out["abstain_agree"] += 1
+        else:
+            out["abstain_disagree"] += 1
+    for k in ("geometry", "abstain"):
+        a, d = out["%s_agree" % k], out["%s_disagree" % k]
+        out["%s_agreement" % k] = round(a / (a + d), 4) if a + d else None
+    return out
+
+
 # --------------------------------------------------------------------------- self-test
 FIXTURES = os.path.join(HERE, "physics_verdict_cases.json")
 
@@ -656,6 +745,9 @@ def main():
     ap.add_argument("--stdin", action="store_true",
                     help="read a JSON list of {gene,position,ref_aa,alt_aa} on stdin")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--cross-check-s1", type=int, nargs="?", const=400, default=None,
+                    metavar="N", help="compare the Ramachandran layer against "
+                                      "backbone_geometry.py (S1) on N sampled changes")
     ap.add_argument("--fatal-cut", type=float, default=FATAL_SCORE_CUT)
     ap.add_argument("--plddt-floor", type=float, default=PLDDT_FLOOR)
     ap.add_argument("--no-disorder-abstain", action="store_true")
@@ -663,6 +755,9 @@ def main():
     a = ap.parse_args()
     if a.self_test:
         return self_test()
+    if a.cross_check_s1 is not None:
+        print(json.dumps(cross_check_s1(a.cross_check_s1), indent=1))
+        return 0
     changes = []
     for c in a.change:
         p = c.split(":")

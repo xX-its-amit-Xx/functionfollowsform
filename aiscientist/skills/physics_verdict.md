@@ -117,11 +117,31 @@ machine (via Q2); UniProt **experimental** helix annotations (via Q3); charged-p
 geometry measured in the predicted models (via Q4); MobiDB-lite plus curated disorder and
 the numbering witnesses (via Q5).
 
-**S1 and S2 do not exist as separate files.** The king's plan named
-`backbone_geometry.py` and `sidechain_environment.py`; neither was written. Their rules
-live in the queens' row-level tables and are applied directly inside
-`physics_verdict.py`. Said plainly so nobody believes two modules were merged that were
-never built.
+**How S1 and S2 are actually merged, because the honest answer is not the obvious one.**
+The king's plan named `backbone_geometry.py` (S1) and `sidechain_environment.py` (S2).
+Both landed from sibling workers *while this file was being written and scored*, so this
+file does not import them: it applies the same queens' rules directly from their
+row-level tables, and S2 in any case needs the 47 predicted structure files on disk,
+which a scoring pass over 19,578 rows cannot depend on.
+
+That turned out to be worth more than an import would have been. S1 reads the six
+Richardson contour tables itself; this file reads Q1's already-joined row table. So they
+are **two independent implementations of the same contour lookup**, and
+`--cross-check-s1` measures it:
+
+```
+$ python -P aiscientist/skills/physics_verdict.py --cross-check-s1 400
+ "n": 400, "geometry_agree": 400, "geometry_disagree": 0, "geometry_agreement": 1.0
+```
+
+**400 of 400.** Two implementations, one answer, which is the only kind of agreement that
+counts (D-034) — with the caveat the check prints itself: **both sides read the same
+predicted phi and psi**, so this corroborates the lookup and the thresholds, *not* the
+angles. The same run reports 44% agreement on *abstaining*, and that number is **not** a
+contradiction: S1 abstains when it has no geometry to judge, while this file also abstains
+on disorder, on pLDDT below 70 and on the numbering witnesses. They abstain on different
+questions, so it is a coverage difference, and the tool says so in its own output rather
+than leaving a reader to misread it.
 
 **One mechanical guard, because a shifted residue number returns a confident wrong
 answer.** Four genes are not UniProt canonical — BRCA1 is P38398-7, HNRNPU Q00839-2, NF1
@@ -239,8 +259,12 @@ means were over 105 and 93 groups. On the **same 93 groups** the baseline
 is +0.0985, not +0.0879, and the gain is +0.0132 — **44% of the first number was
 composition**. The test box was therefore read twice: once under the broken measure
 (delta −0.0433) and once under the fixed one (delta −0.0433, unchanged, because all 18
-test groups were defined on both sides). Both reads are recorded with their timestamps in
-`physics_verdict_score.json`; `undefined` is never reported as `0` (D-021).
+test groups were defined on both sides). Both reads are recorded with their timestamps,
+commands and the reason for the second in **`physics_verdict_test_reads.json`**, so a
+second look at the test set is visible rather than hidden (HIERARCHY.md rule 3). No
+weight, threshold or abstention rule was changed after a test number was seen, and the
+frozen configuration is written into that ledger. `undefined` is never reported as `0`
+(D-021).
 
 ### The three pre-registered falsifiers: two fired
 

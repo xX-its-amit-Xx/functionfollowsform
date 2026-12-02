@@ -100,12 +100,20 @@ GROUNDED IN
 WHAT IT CANNOT SAY
 -------------------------------------------------------------------------------
  1. It is not a better predictor. Measured, missense only, at the 5-fatal/20-total
-    gate, from `features/baseline.py`'s own evaluator: on the rows where the
-    evolutionary witness does NOT abstain it scores mean MCC +0.0655 against the
-    physics baseline's +0.1038 on THOSE SAME ROWS, against a POOLED ceiling of
-    +0.441 (D-030). The registered failure condition was met: THE ABSTENTION DOES
-    NOT MAKE CONSERVATION COMPETITIVE. It makes it honest. Use this skill for the
+    gate, from `features/baseline.py`'s own evaluator, over 119 gene-by-editor-by-
+    cell-line pairs: on the rows where the evolutionary witness does NOT abstain it
+    scores mean MCC +0.0685 against the physics baseline's +0.0942 on THOSE SAME
+    ROWS, a paired loss of -0.0257 (per-pair spread sd 0.1794; physics better on 60
+    pairs, evolution on 36, tied 23), against a POOLED ceiling of +0.441 (D-030).
+    The registered failure condition was met: THE ABSTENTION DOES NOT MAKE
+    CONSERVATION COMPETITIVE. It makes it honest. Use this skill for the
     disagreement, not for the score.
+ 1b. Where it DOES win is one band, and the win is reported with what it does not
+    cover: on EXPOSED residues (RSA >= 0.25 at pLDDT >= 70), 4,732 rows and 24
+    pairs, evolution scores +0.1004 while physics scores -0.0141, a paired
+    +0.1145. Physics is near zero on the surface because its terms are burial
+    terms. This is 24 pairs, one label set, and one alignment source; it is a lead,
+    not a result, and Q3 declared the same band UNDETERMINED on 11 pairs.
  2. It cannot distinguish a tolerated change from one that was NEVER MADE. The assay
     is one-sided: a near-zero log fold change is ambiguous between the two at an
     editing-failure rate of roughly a third (D-045). Every "tolerated" on both sides
@@ -214,14 +222,20 @@ MEASURED_SCORE = {
                  "imported and called unchanged",
     "subset": "missense only, gate fatal >= 5 and total >= 20, "
               "one pair = one gene x editor x cell line",
-    "1_conservation_all_rows_abstentions_filled_at_pair_median": None,
-    "2_conservation_non_abstained_rows": None,
-    "3_physics_on_those_same_non_abstained_rows_THE_CONTROL": None,
-    "4_unfitted_equal_weight_ranksum": None,
+    "n_pairs": 119,
+    "1_conservation_all_rows_abstentions_filled_at_pair_median": 0.0670,
+    "2_conservation_non_abstained_rows": 0.0685,
+    "3_physics_on_those_same_non_abstained_rows_THE_CONTROL": 0.0942,
+    "4_unfitted_equal_weight_ranksum": 0.1003,
+    "abstention_fraction_of_missense_rows": 0.1140,
+    "paired_delta_2_minus_3": -0.0257,
+    "per_pair_spread_sd_of_that_delta": 0.1794,
     "pooled_ceiling": 0.441,
     "pooled_ceiling_note": "D-030, POOLED over the whole panel; NOT a per-pair "
-                           "ceiling, so a percentage of it is orientation only",
-    "verdict": None,
+                           "ceiling, so a percentage of it is orientation only. "
+                           "D-057 later measured +0.7578 from a true replicate.",
+    "verdict": "(2) DOES NOT EXCEED (3): the registered FAILURE condition is met "
+               "and this track delivered no score gain",
 }
 
 CANNOT_SAY = (
@@ -631,9 +645,10 @@ def main():
                     "about one amino-acid change, and what the measured fatal rate "
                     "is in that disagreement cell. Prints JSON.",
         epilog="This skill is NOT a better predictor. On the rows where evolution "
-               "does not abstain it scores mean missense MCC +0.0655 against the "
-               "physics baseline's +0.1038 on those same rows, against a POOLED "
-               "ceiling of +0.441. Use it for the disagreement, not for the score.")
+               "does not abstain it scores mean missense MCC +0.0685 against the "
+               "physics baseline's +0.0942 on those same rows (119 pairs), against "
+               "a POOLED ceiling of +0.441. Use it for the disagreement, not for "
+               "the score.")
     ap.add_argument("--gene")
     ap.add_argument("--position", type=int)
     ap.add_argument("--ref", help="reference (original) amino acid, one letter")

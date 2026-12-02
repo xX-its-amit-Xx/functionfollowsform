@@ -397,3 +397,33 @@ finding (decisions D-037, D-038) this project has reached five times from differ
 
 Nothing in the question, the hold-out, the budget or the results was changed to clear that flag, and the
 scientific judgement on it is the scientist's.
+
+## The vocabulary you name a mechanism in
+
+Two tiers, scored separately, because they are different claims.
+
+**Tier one, the consequence** - what the change does to the gene's output. Choose from
+`consequence_classes`:
+  - `loss_of_function`
+  - `haploinsufficiency`
+  - `gain_of_function`
+  - `dominant_negative`
+  - `hypomorphic_partial_loss`
+  - `neomorphic_new_activity`
+  - `tolerated_redundant`
+
+**Tier two, the mechanism** - how it happened. Choose from `mechanism_classes`, as before.
+
+An answer can be right at tier one and wrong at tier two, and that earns partial credit: naming the
+consequence correctly while guessing the wrong route is a real if incomplete finding, and one
+combined label would discard it.
+
+The tier-one list is drawn from a curated public table of mechanism-linked disease variants (the
+Monarch Initiative's DisMech, CC-BY 4.0). It is a vocabulary, **not an answer key**: almost none of
+this panel's genes appear in it, and nothing in it tells you what any change here does.
+
+One figure from that table tells you what a good answer looks like. Of its expert-written mechanism
+statements, only about one in fifteen names both a consequence and a mechanism. Specialists writing
+with the paper in front of them usually commit to one tier and not the other. So naming a
+consequence and leaving the route unexplained is not a hedge - it is the commonest thing an expert
+does, and an honest `unexplained` at tier two beats a confident guess.

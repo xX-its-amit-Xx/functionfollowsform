@@ -363,23 +363,25 @@ def selftest():
     ck("every verdict says the structure is predicted",
        all(x.get("inputs_used", {}).get("structure_is_predicted") is True
            for x in resp["verdicts"] if not x["refused"]), "")
-    ck("proline introduction is REFUSED, not answered",
-       v[("ARNT", 371, "P")]["refused"] is True,
-       v[("ARNT", 371, "P")]["reason"][:70] + "...")
-    ck("a ref_aa mismatch is REFUSED, not answered",
-       v[("ARNT", 371, "N")] is a and
-       [x for x in resp["verdicts"] if x.get("ref_aa") == "A"][0]["refused"] is True,
+    ck("proline introduction is REFUSED, not answered", v[5]["refused"] is True,
+       v[5]["reason"][:70] + "...")
+    ck("a ref_aa mismatch is REFUSED, not answered", v[6]["refused"] is True,
        "the A2 numbering assertion reaches the caller as a refusal")
     ck("an unknown gene abstains rather than guessing",
-       v[("NOTAGENE", 1, "S")]["call"] == "physics_has_nothing_to_say", "")
-    ck("a malformed change is refused with a reason",
-       resp["verdicts"][8]["refused"] is True, resp["verdicts"][8]["reason"])
+       v[7]["call"] == "physics_has_nothing_to_say", "")
+    ck("a malformed change is refused with a reason", v[8]["refused"] is True,
+       v[8]["reason"])
     ck("BRCA2 abstains by gene (no AlphaFold model exists)",
-       v[("BRCA2", 2, "L")]["call"] == "physics_has_nothing_to_say"
-       and v[("BRCA2", 2, "L")]["proline_layer"]["branch"] == "abstain_gene_withdrawn", "")
+       v[3]["call"] == "physics_has_nothing_to_say"
+       and v[3]["proline_layer"]["branch"] == "abstain_gene_withdrawn", "")
+    ck("a helix N-cap proline abstains with the branch named",
+       v[2]["call"] == "physics_has_nothing_to_say"
+       and v[2]["proline_layer"]["branch"] == "tolerated_helix_ncap",
+       "class %s, counterfactual donor %s kcal/mol"
+       % (v[2]["proline_layer"]["class"],
+          v[2]["proline_layer"]["counterfactual_donor_energy_kcal_per_mol"]))
     ck("the same-plot case abstains and says so",
-       v[("ARNT", 328, "K")]["call"] == "physics_has_nothing_to_say",
-       v[("ARNT", 328, "K")]["reason"][:70] + "...")
+       v[4]["call"] == "physics_has_nothing_to_say", v[4]["reason"][:70] + "...")
     ck("cannot_say travels with the response",
        "0 of 19,578" in resp["cannot_say"] and "PREDICTED" in resp["cannot_say"], "")
     ck("grounded_in names a PREDICTED model per gene",
@@ -387,9 +389,20 @@ def selftest():
        ", ".join("%s=%s" % (k, g["structure"]) for k, g in
                  sorted(resp["grounded_in"].items())))
     blob = json.dumps(resp)
-    ck("no file path or drive letter leaves the adapter",
-       "C:\\" not in blob and "/features/" not in blob and ".csv" not in blob
-       and "D:\\" not in blob, "")
+    # What must not leave: anything that describes THIS MACHINE -- an absolute path,
+    # a drive letter, a home directory, a scratch directory. What may leave, and
+    # does: repository-relative file names, because the standing rule is to state
+    # the measure with every number and "0 of 19,578 missense rows" is not a measure
+    # until it says which file was counted. The first version of this check forbade
+    # ".csv" outright and failed on exactly those measure statements, which would
+    # have been the wrong thing to delete.
+    machine_markers = ["C:\\", "D:\\", "C:/", "D:/", "\\Users\\", "/Users/",
+                       "ashenoy", "Temp\\ffff", "Temp/ffff", os.path.expanduser("~")]
+    found = [m for m in machine_markers if m and m in blob]
+    ck("nothing that describes this machine leaves the adapter", not found,
+       "no absolute path, drive letter or home directory; repository-relative file "
+       "names DO appear, inside measure statements, on purpose"
+       if not found else "found %r" % found)
     ck("no label reaches the agent",
        not any(w in blob for w in ("lfc_mean", "is_fatal", "n_guides", "lfc_min")), "")
     ck("the response is JSON-serialisable", isinstance(blob, str), "%d bytes" % len(blob))
@@ -410,7 +423,10 @@ def main(argv):
         print(__doc__)
         return 0
     try:
-        request = json.load(sys.stdin)
+        # A UTF-8 byte-order mark is what PowerShell's `echo ... |` puts in front of
+        # a JSON document on this machine, and json.load refuses it. Strip it rather
+        # than making every caller know that.
+        request = json.loads(sys.stdin.read().lstrip("﻿").lstrip())
     except (ValueError, OSError) as exc:
         print(json.dumps({"error": "could not read a JSON request from stdin: %s" % exc}))
         return 1

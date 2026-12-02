@@ -548,10 +548,6 @@ def _abstain(reason, **extra):
     return out
 
 
-class _ContourLayer(object):
-    pass
-
-
 def geometry_call(store, gene, position, ref_aa, alt_aa,
                   plddt_floor=PLDDT_FLOOR_DEFAULT, include_ileval=False,
                   strained_collapse="abstain"):
@@ -711,9 +707,27 @@ def geometry_call(store, gene, position, ref_aa, alt_aa,
             % (ref_density, ref_cat), **base)
 
     # --- step 6 proper, the verdict --------------------------------------
-    pre_pro_clause = ("; both residues are scored on the pre-proline plot because residue "
-                      "%d is a proline, which allows only 10.1%% of the map against 16.3%% "
-                      "for the general plot" % (position + 1)) if next_is_pro else ""
+    # The clause has to name WHICH residue went on the pre-proline plot, because
+    # cctbx's precedence puts glycine and proline on their own plots first: a glycine
+    # that precedes a proline is scored as a glycine, not as a pre-proline residue.
+    # The first version of this string said "both residues", which was wrong on
+    # exactly the glycine case this skill exists for.
+    if next_is_pro:
+        on_prepro = [aa for aa, cat in ((ref_aa, ref_cat), (alt_aa, alt_cat))
+                     if cat == "pre-proline"]
+        if on_prepro:
+            pre_pro_clause = ("; residue %d is a proline, so %s %s scored on the "
+                              "pre-proline plot, which allows only 10.1%% of the map as "
+                              "favoured against 16.3%% for the general plot"
+                              % (position + 1, " and ".join(on_prepro),
+                                 "is" if len(on_prepro) == 1 else "are"))
+        else:
+            pre_pro_clause = ("; residue %d is a proline, but neither %s nor %s goes on the "
+                              "pre-proline plot, because cctbx's precedence puts glycine and "
+                              "proline on their own plots first"
+                              % (position + 1, ref_aa, alt_aa))
+    else:
+        pre_pro_clause = ""
 
     if alt_call == "O":
         verdict = "FATAL_BY_GEOMETRY"
@@ -1386,10 +1400,9 @@ def selftest(store, verbose=True):
 
     print("\n== the gene-withdrawal gate the fixture caught (ON by default) ==")
     wrows, wpos = branch_tally(True)
-    moved_rows = sum(wrows.values()) and (wrows.get("abstain_gene_withdrawn", 0))
+    moved_rows = wrows.get("abstain_gene_withdrawn", 0)
     ck("gene withdrawal moves NF1 and BRCA2 proline rows to their own branch",
-       wrows.get("abstain_gene_withdrawn", 0) == 210
-       and len(wpos.get("abstain_gene_withdrawn", ())) == 35,
+       moved_rows == 210 and len(wpos.get("abstain_gene_withdrawn", ())) == 35,
        "%d rows / %d positions withdrawn by gene (Q2's per-row gate alone left 24 NF1 rows "
        "in 4 positions inside a 593-residue isoform model, one of them in the tolerated "
        "branch)" % (moved_rows, len(wpos.get("abstain_gene_withdrawn", ()))))
@@ -1822,7 +1835,13 @@ def main(argv):
 
 
 def _fmt(v):
-    return "n/a" if v is None else ("%+.1f" % v if abs(v) < 1000 else str(v))
+    """Print small numbers with enough digits to be read. RSA is a fraction between 0
+    and about 1, and '%+.1f' turned a buried residue's 0.0232 into '+0.0'."""
+    if v is None:
+        return "n/a"
+    if abs(v) < 1.0:
+        return "%.4f" % v
+    return "%+.1f" % v if abs(v) < 1000 else str(v)
 
 
 if __name__ == "__main__":
