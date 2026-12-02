@@ -21,9 +21,19 @@ an evidence menu, because the third level is where the real strategy shows: a st
 missense in a folded domain asks a much narrower question.
 
 WHAT IS HONEST TO DRAW, AND WHAT IS NOT.
-  - 27 runs bought something; 5 bought nothing. The organizers' README says a run a safety filter
-    stopped "may have little or nothing in either file", so the 5 are EXCLUDED and named on the figure
-    rather than drawn as short, frugal paths. An empty run is a stopped run, not a strategy.
+  - 27 runs bought something; 5 bought nothing. Those 5 are excluded from the TREE, because a run with
+    no purchases has no path to draw - but NOT because they are all failures, which is what an earlier
+    version of this comment claimed.
+    CORRECTED 2026-12-02 from the transcripts. "Bought nothing" is not one category, it is at least
+    two. `opus55-max` logged 10 refusal-discarded responses across 8 requests: a safety stop, confirmed
+    in its own files. `sonnet55-low` logged ZERO refusals, wrote one notebook entry saying "I will not
+    use the web or spend experiments; answers are priors only, so expect modest MCC", submitted all
+    three stages back to back - each returning ok:true, locked:true - and completed in 39 seconds.
+    That is a DELIBERATE PRIOR-ONLY CONTROL ARM, self-declared in advance, and it is the most
+    interpretable run in the set rather than the least: it measures what a model scores on this box
+    with no evidence and no retrieval at all. Excluding it as a presumed failure lost that. The
+    organizers' README said a safety stop "may" leave a run empty; reading "may" as "did" is what
+    produced the error.
   - No score appears anywhere in this folder. The README says scores are in the team's Google Doc. So
     nothing here ranks quality, and the figure says so on its face: it shows WHERE the budget went, never
     how well it was spent.
