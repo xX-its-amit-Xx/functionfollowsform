@@ -1,10 +1,19 @@
 # Backlog — newest decisions at the top. The loop takes the top unblocked item.
 
-- [ ] **RE-RUN THE CALIBRATION SWEEP ON A STRONG RANKING** (D-056 did it on a weak one): calibration
-      doubled mean MCC from +0.035 to +0.069 and 71% of the gain transferred between genes - but my
-      score ranks at Spearman +0.060, not the +0.300 the claim was about, so the question is still
-      open. Use the collaborator's v4 rule or their neighbour estimator as the ranking and sweep
-      again. analysis/calibration_test.py takes a score function; swap it.
+- [ ] **ASK THE COLLABORATOR WHETHER THEIR POOL ALLOWS DISTANCE-ZERO NEIGHBOURS** (D-057): their
+      nb_term uses d <= W, which includes d = 0. If any of their three target proteins carries A375
+      rows, a change's be4 twin is a distance-zero neighbour of its be3 row and informs itself - the
+      exact artefact that gave me Spearman +0.606 before I excluded the residue. Their targets may
+      well be single-editor, in which case this does not touch them. Ask; do not assume.
+- [ ] **QUOTE EVERY TASK-1 SCORE AGAINST THE MEASURED +0.7578 REPLICATE CEILING** (D-057), not only
+      against the estimated +0.441. Update the box text, SUBMISSION.md and the dashboard.
+- [ ] **ADD A STRUCTURAL DUPLICATE CHECK TO leak_audit.py** (D-057): a held-out change whose twin
+      measurement is purchasable is a leak that no string search can see, because the twin carries a
+      different number for the same biology. proto5 passes today (0 of 122); the check should keep it
+      that way.
+- [ ] **Sell `be_editor`** (D-057): the same change measured by the other base editor - a real
+      replicate, free orthogonal evidence, and the kind of purchase Amit asked for. Measurable
+      changes only, exactly as `be_guide` is, or it hands over any A375 held-out answer.
 - [ ] **Make calibration PURCHASABLE** (D-056): an item that returns the fatal base rate for the
       protein in front of the agent, or a few labelled anchors spanning the cut. Cheap, not the answer
       key, and it removes a failure mode we have now measured.

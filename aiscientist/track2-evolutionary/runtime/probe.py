@@ -62,6 +62,7 @@ ESM2_MODELS = {
 
 CANDIDATES = list(ESM2_MODELS) + [
     "esm2-window-agreement",
+    "esm2-panel",
     "tables",
     "tables-detail",
     "alignments",
@@ -1124,6 +1125,46 @@ def run_tables_detail(cap_gb: float) -> dict:
     except Exception as exc:
         am["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
     rec["items"].append({"name": "AlphaMissense isoform table, bounded stream", **am})
+
+    # The canonical table's key format decides whether our four non-canonical
+    # genes can be looked up at all. 8 MiB is enough to see the header.
+    ac = {
+        "url": "https://zenodo.org/records/10813168/files/"
+        "AlphaMissense_aa_substitutions.tsv.gz",
+        "bytes_requested": 8 * 2**20,
+    }
+    try:
+        got = bytearray()
+        t0 = time.perf_counter()
+        with requests.get(ac["url"], headers=UA, timeout=300, stream=True) as r:
+            ac["status"] = r.status_code
+            for chunk in r.iter_content(2**20):
+                got += chunk
+                if len(got) >= ac["bytes_requested"]:
+                    break
+        ac["wall_s"] = round(time.perf_counter() - t0, 2)
+        ac["bytes_received"] = len(got)
+        ac["measured_mib_per_s"] = round(
+            len(got) / 2**20 / max(0.001, ac["wall_s"]), 3
+        )
+        import zlib
+
+        dec = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        txt = dec.decompress(bytes(got)).decode("utf-8", "replace")
+        lines = txt.splitlines()
+        ac["header_lines"] = [ln for ln in lines[:8] if ln.startswith("#")]
+        body = [ln for ln in lines if ln and not ln.startswith("#")]
+        ac["first_body_rows"] = body[:3]
+        ids = {ln.split("\t")[0] for ln in body[1:] if "\t" in ln}
+        ac["n_distinct_keys_in_window"] = len(ids)
+        ac["example_keys"] = sorted(ids)[:5]
+        ac["n_keys_with_isoform_suffix"] = sum(1 for i in ids if "-" in i)
+        ac["key_looks_like_uniprot_accession"] = all(
+            6 <= len(i.split("-")[0]) <= 10 and i[0].isalpha() for i in ids
+        ) if ids else None
+    except Exception as exc:
+        ac["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    rec["items"].append({"name": "AlphaMissense canonical table, bounded stream", **ac})
     rec["peak_wset_mib"] = peak_mib()
     return rec
 
@@ -1226,9 +1267,83 @@ def run_esm2_window_agreement(cap_gb: float) -> dict:
     return rec
 
 
+def run_esm2_panel(cap_gb: float) -> dict:
+    """The whole panel once through ESM-2 150M, windowed at 1,022 with 256
+    overlap, so the panel-scale cost is MEASURED rather than extrapolated.
+
+    Deliberately records TIME AND MEMORY ONLY. No score is written to disk.
+    Q1's job is to say what runs; producing the score table is another queen's
+    deliverable, and a log-likelihood ratio sitting in this folder would invite
+    exactly the fitted-feature use that D-053 already measured and lost."""
+    os.environ["HF_HOME"] = str(HF_HOME)
+    os.environ["OMP_NUM_THREADS"] = "2"
+    import torch
+    from transformers import AutoModelForMaskedLM, AutoTokenizer
+
+    torch.set_num_threads(2)
+    model_id = ESM2_MODELS["esm2-150m"]
+    tok = AutoTokenizer.from_pretrained(model_id)
+    model = AutoModelForMaskedLM.from_pretrained(model_id)
+    model.eval()
+    seqs = load_sequences()
+    rec = {
+        "candidate": "esm2-panel",
+        "family": "panel-scale cost of ESM-2 150M",
+        "model_id": model_id,
+        "mode": "windowed, window 1022, overlap 256",
+        "threads": torch.get_num_threads(),
+        "scores_written_to_disk": False,
+        "genes": [],
+    }
+    t_all = time.perf_counter()
+    n_fwd = 0
+    for g in sorted(seqs):
+        seq = seqs[g]["seq"]
+        L = len(seq)
+        t0 = time.perf_counter()
+        starts = list(range(0, max(1, L - 256), 1022 - 256))
+        try:
+            for s in starts:
+                enc = tok(seq[s : s + 1022], return_tensors="pt", truncation=False)
+                with torch.no_grad():
+                    o = model(**enc)
+                torch.log_softmax(o.logits[0], dim=-1)
+                n_fwd += 1
+                del o, enc
+            rec["genes"].append(
+                {
+                    "gene": g,
+                    "length_aa": L,
+                    "n_windows": len(starts),
+                    "wall_s": round(time.perf_counter() - t0, 2),
+                    "ok": True,
+                }
+            )
+        except Exception as exc:
+            rec["genes"].append(
+                {
+                    "gene": g,
+                    "length_aa": L,
+                    "ok": False,
+                    "error": f"{type(exc).__name__}: {str(exc)[:200]}",
+                }
+            )
+    rec["summary"] = {
+        "n_genes": len(rec["genes"]),
+        "n_ok": sum(1 for e in rec["genes"] if e.get("ok")),
+        "n_forward_passes": n_fwd,
+        "total_residues": sum(e["length_aa"] for e in rec["genes"]),
+        "total_wall_s": round(time.perf_counter() - t_all, 1),
+        "peak_wset_mib": peak_mib(),
+    }
+    rec["peak_wset_mib"] = peak_mib()
+    return rec
+
+
 # ------------------------------------------------------------------- driver
 
 DISPATCH = {
+    "esm2-panel": run_esm2_panel,
     "tables": run_tables,
     "alignments": run_alignments,
     "coevolution": run_coevolution,

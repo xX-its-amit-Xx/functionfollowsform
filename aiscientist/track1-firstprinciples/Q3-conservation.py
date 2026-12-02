@@ -924,16 +924,26 @@ def combo_and_continuous(rows, thr, scores, base="physics_only",
         lfc = [fnum(rows[i], "lfc_mean") for i in idx]
         if all(x is not None for x in lfc):
             n_pairs_cont += 1
+            # Collected for ALL predictors or for none, so that the continuous
+            # means are over one pair set. Mixing pair sets is the error the
+            # binary comparison already made once.
+            this = {}
             for k, vec in scores.items():
                 v = [vec[i] for i in idx]
                 fin = [x for x in v if not math.isnan(x)]
                 if len(fin) < 3 or len(set(fin)) < 2:
-                    continue
+                    this = None
+                    break
                 fill = statistics.median(fin)
                 v = [fill if math.isnan(x) else x for x in v]
                 r_ = spearman(v, lfc)
-                if r_ is not None:
-                    cont[k].append(-r_)
+                if r_ is None:
+                    this = None
+                    break
+                this[k] = -r_
+            if this:
+                for k, val in this.items():
+                    cont[k].append(val)
         bvec = [scores[base][i] for i in idx]
         if len(set(bvec)) < 2:
             continue

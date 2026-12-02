@@ -1,6 +1,6 @@
 # Q2 — where every column of `Q2-proline_classes.csv` came from
 
-Companion to `Q2-proline_rule.md`. 2,646 rows × 57 columns. Written 2026-12-02.
+Companion to `Q2-proline_rule.md`. 2,646 rows x 58 columns. Written 2026-12-02.
 
 Read methods used throughout, as HIERARCHY.md requires: **FULL** (whole record read),
 **PART** (named section read), **SCAN**, **ABSTRACT**, **SUMMARY**, **SECONDHAND**,

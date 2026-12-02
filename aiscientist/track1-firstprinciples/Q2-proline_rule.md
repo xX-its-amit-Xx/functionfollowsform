@@ -1,7 +1,7 @@
 # Q2 — Proline loss, subdivided by what the proline was actually doing
 
 Track 1 (data-agnostic first principles), queen question 2. Written 2026-12-02.
-Deliverables: `Q2-proline_classes.csv` (2,646 rows, 57 columns),
+Deliverables: `Q2-proline_classes.csv` (2,646 rows, 58 columns),
 `Q2-proline_classes-COLUMNS.md` (where every column came from),
 `Q2-proline-SPEC.md` (what a worker implements).
 
@@ -345,7 +345,7 @@ prolines themselves excluded, pLDDT ≥ 70:
 | **H** α-helix | 75/75 = 100% | 7,940/7,956 = 99.80% | **1.002** | 0.0% | 0.03% |
 | **G** 3₁₀ | 14/14 = 100% | 708/742 = 95.42% | **1.048** | 0.0% | 0.13% |
 | **T** turn | 9/304 = 2.96% | 991/2,385 = 41.55% | **0.071** | **19.08%** | 2.14% |
-| **-** none | 0/… = 0.0% | 499/1,561 = 31.97% | **0.000** | **8.25%** | 2.24% |
+| **-** none | 0/206 = 0.00% | 499/1,561 = 31.97% | **0.000** | **8.25%** | 2.24% |
 | **E** strand | 0/59 | 0/2,299 | — | 5.08% | 1.39% |
 
 **So the global 4.4-fold depletion was mostly composition, and a real within-class effect
@@ -502,6 +502,26 @@ corroboration is absent is not a claim.
 fatal side in **8**, equal in **3**. Indistinguishable from chance. D-204 is explicit that
 within-gene is the only composition-free test, after this project produced two *opposite*
 significant results from one data set by controlling one confound and leaving another.
+
+And the six genes where ζ *is* higher are worse than a coin flip, because of what they are:
+
+| gene | ζ positions | ζ fatal | ζ rate | non-ζ positions | non-ζ fatal | non-ζ rate |
+|---|---|---|---|---|---|---|
+| **NF1** | **2** | 9 | 75.0% | 2 | 0 | 0.0% |
+| STEAP3 | 2 | 9 | 75.0% | 7 | 0 | 0.0% |
+| TFRC | 3 | 6 | 33.3% | 5 | 0 | 0.0% |
+| NUDT5 | **1** | 5 | 83.3% | 2 | 5 | 41.7% |
+| PAX8 | 2 | 3 | 25.0% | 9 | 7 | 10.6% |
+| PEX6 | 3 | 1 | 5.6% | 22 | 1 | 0.8% |
+
+**All 33 ζ fatal calls in the whole panel come from these 13 positions**, and the largest
+single contributor is **NF1 — the gene whose structural model is a 593-residue isoform
+with 19 mismatched positions** (§8). NF1 has 4 authenticating proline positions in total,
+so 2 of those 4 carry 27% of the entire effect. Against that, the eight genes where ζ is
+the *less* fatal side include PIK3CA (0 of 3 ζ positions fatal against 25.0% on 8 non-ζ
+positions), HPRT1 (0 of 1 against 38.9% on 3) and BRCA1 (0 of 1 against 10.3% on 12).
+The axis is 13 positions in 6 genes against 10 contrary positions in 8 genes. That is not
+a finding; it is the shape noise takes when 413 positions are split 20 ways.
 
 **Control 4 — cell line. Not a control at all, and this is the trap worth naming.**
 The contrast holds in all five cell lines (ratios 1.76, 2.06, 2.29, 2.66, 3.24). That
