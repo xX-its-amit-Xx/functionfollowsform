@@ -1,0 +1,32 @@
+{
+ "BRCA1": {
+  "protein": "ENSP00000350283",
+  "canonical_length": 1863,
+  "rule": "canonical = ours + 0 for positions < 1448, ours + -21 at or above 1448",
+  "junction": 1448,
+  "late_offset": -21,
+  "agreement": 0.9929,
+  "agrees": 139,
+  "tested": 140
+ },
+ "HNRNPU": {
+  "protein": "ENSP00000491215",
+  "canonical_length": 825,
+  "rule": "canonical = ours + 0 for positions < 208, ours + 19 at or above 208",
+  "junction": 208,
+  "late_offset": 19,
+  "agreement": 1.0,
+  "agrees": 87,
+  "tested": 87
+ },
+ "MED12": {
+  "protein": "ENSP00000363193",
+  "canonical_length": 2177,
+  "rule": "canonical = ours (no offset)",
+  "junction": null,
+  "late_offset": 0,
+  "agreement": 1.0,
+  "agrees": 300,
+  "tested": 300
+ }
+}

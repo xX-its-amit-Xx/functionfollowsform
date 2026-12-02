@@ -1721,3 +1721,35 @@ physics_verdict beats random on the headline, +0.0566 against -0.1833. But the p
 **TASK 3 - why is it fatal. We have no entrant.** Every contender answered `unexplained` for every change, because no skill this project built emits a mechanism class (D-065). The box's response is exactly right and worth recording: `mechanism_consistency` 1.0000 and `share_unexplained` 1.0000 for all four, while `mechanism_class_mix` and `mechanism_reasoning` are **not comparable** - "every change labelled fatal was answered unexplained, so there is no mix of named mechanisms whose share could be taken". An honest abstention is scored as consistent and nothing is invented from it.
 WHAT IS MISSING FROM THE TABLE, and why. **VEP PolyPhen is absent.** proto5's three proteins are BRCA1, HNRNPU and MED12; BRCA1 needs the -21 offset established in D-085 and HNRNPU needs -19 (its isoform Q00839-2 is 806 residues against canonical 825), and I have not built that cache. Since PolyPhen beat our skill on an honest target (D-079), it is the comparator most likely to change the reading, and it is the next thing to add.
 ALSO DONE: a current trace. `results/20261202-130629-ffff-proto6-tour` is a scripted tour of ffff-proto6 - 8 purchases exercising `base_rate` (BRCA1 0.3028), `silent_control` (panel 8.6%, BRCA1 18.6%), the bystander fields (BRCA1 L51F's single guide also changes L52F), `be_editor` (be3 -0.4651 against be4 -0.7293), the ERBB2 abundance-then-activity chain (1.113 then 1.547), and the hold-out gate refusing by name. No model is involved and the notebook says so. It replaces five stale proto2 smoke runs as the dashboard's visible trace.
+
+## D-087 (2026-12-02, loop tick 29): PolyPhen is in the three-task table - and it CORRECTS D-085's numbering rule, which I had stated globally from one window.
+**THE CORRECTION FIRST, because it is the kind that attaches wrong data silently.** D-085 recorded "canonical = our screen position - 21" for BRCA1, verified 20 of 20. Every one of those 20 positions sat in the BRCT window 1646-1863. Tested against the whole Ensembl canonical sequence at all 140 residues our screen measures, the mapping is **PIECEWISE**, not a shift:
+| gene | rule | agreement |
+|---|---|---|
+| **BRCA1** | canonical = ours below **1448**, ours **-21** at 1448 and above | **139 of 140** |
+| **HNRNPU** | canonical = ours below **208**, ours **+19** at 208 and above | **87 of 87** |
+| MED12 | canonical = ours throughout | 300 of 300 |
+Below 1448 the correct BRCA1 offset is ZERO, so applying D-085's global -21 would have shifted every early residue by 21 and attached the wrong residue's annotation - exactly the failure that rule was written to prevent. A sweep over one window cannot find a junction outside it; the fix was to test every residue the screen measures. The single BRCA1 exception is our position 1885, which maps past canonical's 1863 because our isoform runs longer - no counterpart, dropped rather than forced. `research/brca1_numbering_offset.md` is corrected in place with the earlier claim kept and dated; all three rules are in `research/proto5_canonical_offsets.json`.
+With that mapping, `harness/vep_for_proto5.py` got PolyPhen for **97 of 103 held-out missense changes** across all three proteins (BRCA1 30, HNRNPU 27, MED12 40) with **zero dropped for a residue or position disagreement**.
+**THE COMPLETED THREE-TASK TABLE. No contender wins everywhere, and the gene matters more than the method.**
+Task 1, `mcc_missense` per protein (the headline mean needs all three, so a gap makes it not comparable):
+| contender | mean | BRCA1 | HNRNPU | MED12 |
+|---|---|---|---|---|
+| all_undetermined | nc | nc | nc | nc |
+| random at base rate | -0.1833 | +0.0386 | -0.3162 | -0.2722 |
+| stop-gain rule only | nc | nc | nc | nc |
+| **physics_verdict** | **+0.0566** | **+0.4629** | -0.3953 | +0.1021 |
+| **VEP PolyPhen** | nc | +0.3563 | **+0.8000** | nc |
+Task 2, Spearman per protein:
+| contender | BRCA1 | HNRNPU | MED12 |
+|---|---|---|---|
+| all_undetermined (a CONSTANT answer) | +0.2798 | +0.4089 | +0.3735 |
+| random at base rate | -0.0173 | +0.1615 | +0.3188 |
+| **physics_verdict** | **+0.3103** | +0.3184 | +0.2178 |
+| **VEP PolyPhen** | +0.0783 | **+0.6115** | **+0.4157** |
+WHAT THIS SAYS, and it is not what either of my earlier readings said.
+1. **PolyPhen reaches +0.8000 on HNRNPU for task 1 where our skill reaches -0.3953.** On that protein ours is worse than random and PolyPhen is excellent. On BRCA1 the order reverses: ours +0.4629 against its +0.3563, and on task 2 ours +0.3103 against its +0.0783.
+2. **The spread WITHIN a method across proteins is larger than the spread between methods on a protein.** PolyPhen runs +0.0783 to +0.6115 on task 2; ours runs +0.2178 to +0.3103. Which protein you are on matters more than which predictor you use, which is the same lesson D-068's within-gene range [+0.362, +0.824] carried and I under-weighted.
+3. **The constant answer still beats our skill on HNRNPU and MED12 for task 2** (+0.4089 and +0.3735 against +0.3184 and +0.2178). D-086's finding stands and PolyPhen does not rescue it; PolyPhen simply also beats the constant on those two.
+4. **PolyPhen's task-1 headline is NOT comparable**, because MED12 could not be scored on its answer - a coverage limit, not a failure to predict. So ours is the only contender with a headline number at all, and that is an artefact of coverage rather than a win.
+5. **Task 3 is still empty.** All five contenders answer `unexplained`; the box gives consistency 1.0000 and share_unexplained 1.0000 and refuses class_mix and reasoning as not comparable.

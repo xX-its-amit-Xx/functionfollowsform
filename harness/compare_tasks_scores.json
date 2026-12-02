@@ -518,5 +518,135 @@
    "score": null,
    "why": "pending"
   }
+ },
+ "vep_polyphen": {
+  "mean_missense_mcc": {
+   "score": null,
+   "why": "a missense coefficient could be computed for 2 of 3 target proteins; the headline is the mean of all three, and an average over a subset would compare answers o"
+  },
+  "mean_stopgain_mcc": {
+   "score": null,
+   "why": "no target protein holds out enough stop-gain changes with a fatal-or-tolerated outcome, and enough of each, for a coefficient on them to mean anything. A tolera"
+  },
+  "mcc_missense_BRCA1": {
+   "score": 0.3563,
+   "why": null
+  },
+  "precision_missense_BRCA1": {
+   "score": 1.0,
+   "why": null
+  },
+  "recall_missense_BRCA1": {
+   "score": 0.2857,
+   "why": null
+  },
+  "decided_missense_BRCA1": {
+   "score": 1.0,
+   "why": null
+  },
+  "mcc_stopgain_BRCA1": {
+   "score": null,
+   "why": "only 4 stop-gain changes of BRCA1 are held out whose measured outcome is fatal or tolerated, fewer than 6; the rest are undetermined, which is not a label an an"
+  },
+  "recall_stopgain_BRCA1": {
+   "score": 1.0,
+   "why": null
+  },
+  "mcc_undetermined_BRCA1": {
+   "score": null,
+   "why": "every held-out change of BRCA1 was given the same answer about whether it is undetermined, so the coefficient is undefined, not zero"
+  },
+  "spearman_BRCA1": {
+   "score": 0.07827,
+   "why": null
+  },
+  "mcc_missense_HNRNPU": {
+   "score": 0.8,
+   "why": null
+  },
+  "precision_missense_HNRNPU": {
+   "score": 1.0,
+   "why": null
+  },
+  "recall_missense_HNRNPU": {
+   "score": 0.8,
+   "why": null
+  },
+  "decided_missense_HNRNPU": {
+   "score": 1.0,
+   "why": null
+  },
+  "mcc_stopgain_HNRNPU": {
+   "score": null,
+   "why": "only 4 stop-gain changes of HNRNPU are held out whose measured outcome is fatal or tolerated, fewer than 6; the rest are undetermined, which is not a label an a"
+  },
+  "recall_stopgain_HNRNPU": {
+   "score": 1.0,
+   "why": null
+  },
+  "mcc_undetermined_HNRNPU": {
+   "score": 0.137,
+   "why": null
+  },
+  "spearman_HNRNPU": {
+   "score": 0.6115,
+   "why": null
+  },
+  "mcc_missense_MED12": {
+   "score": null,
+   "why": "every missense change of MED12 this answer committed to was given the same label, so the coefficient has no denominator and is undefined, not zero"
+  },
+  "precision_missense_MED12": {
+   "score": null,
+   "why": "no scorable missense change of MED12 was called fatal, so there is no set of calls whose share could be taken"
+  },
+  "recall_missense_MED12": {
+   "score": 0.0,
+   "why": null
+  },
+  "decided_missense_MED12": {
+   "score": 1.0,
+   "why": null
+  },
+  "mcc_stopgain_MED12": {
+   "score": null,
+   "why": "only 4 stop-gain changes of MED12 are held out whose measured outcome is fatal or tolerated, fewer than 6; the rest are undetermined, which is not a label an an"
+  },
+  "recall_stopgain_MED12": {
+   "score": 1.0,
+   "why": null
+  },
+  "mcc_undetermined_MED12": {
+   "score": 0.198,
+   "why": null
+  },
+  "spearman_MED12": {
+   "score": 0.4157,
+   "why": null
+  },
+  "mechanism_consistency": {
+   "score": 1.0,
+   "why": null
+  },
+  "mechanism_class_mix": {
+   "score": null,
+   "why": "only 0 changes labelled fatal carries a class other than unexplained, fewer than 4; a mix over so few would be noise, so none is reported"
+  },
+  "share_destabilisation": {
+   "score": null,
+   "why": "every change labelled fatal was answered unexplained, so there is no mix of named mechanisms whose share could be taken"
+  },
+  "share_lost_interface": {
+   "score": null,
+   "why": "every change labelled fatal was answered unexplained, so there is no mix of named mechanisms whose share could be taken"
+  },
+  "share_unexplained": {
+   "score": 1.0,
+   "why": null
+  },
+  "mechanism_reasoning": {
+   "score": null,
+   "why": "pending"
+  }
  }
 }
