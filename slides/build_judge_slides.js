@@ -75,7 +75,7 @@ s.addText("WHAT WE FOUND", { x: 0.42, y: 3.68, w: 4.3, h: 0.26, fontSize: 11, bo
 
 const finds = [
   ["The benchmark leaked, and we watched it happen.", "The held-out answers are public — figshare 19140497, CC BY 4.0, the Hanna screen split by the same two editors we use. 13 of 14 web-variant runs retrieved them. Only the no-web variant measures discovery."],
-  ["The short runs were not failures. They finished.", "Clean exits, zero refusals, 10.6 minutes of a six-hour limit. Retrieval had settled stages 1 and 2, so they submitted. Purchase count is a choice: one run bought 37 in less time than another bought 8."],
+  ["37% of the offered budget was never bought — and our box locked one agent out.", "712 experiments of 1,920 went unspent; 17 of 32 runs ended with credits left. Mostly they did not need them, having retrieved the answers. But Sonnet 5.5 bought 43, locked stage 1, then asked for a neighbour control and our own box refused it 24 times: experiments are closed from this stage to the end of the run."],
   ["One “empty” run is our best control.", "Sonnet 5.5 wrote “I will not use the web or spend experiments; answers are priors only”, submitted all three stages, finished in 39 seconds. A declared prior-only arm — which we had wrongly excluded as a failure."],
   ["A free public tool beats our best skill.", "physics_verdict reaches Spearman +0.076; VEP PolyPhen reaches +0.141. Ensembling gained +0.007, per-gene selection lost 0.0955. We report this rather than a breakthrough we do not have."],
 ];
@@ -96,7 +96,7 @@ s.addShape(pres.ShapeType.roundRect, { x: 9.42, y: 1.44, w: 3.46, h: 2.72,
 s.addText("Where 27 agents spent 60 credits", { x: 9.6, y: 1.54, w: 3.1, h: 0.24,
   fontSize: 10, bold: true, color: BLUE, isTextBox: true, margin: 0 });
 s.addImage({ path: "search_tree_budget_final.png", x: 9.56, y: 1.82, w: 3.18, h: 1.64 });
-s.addText("1,208 experiments · 0% repeat purchases · web runs collapse, no-web runs don't",
+s.addText("1,208 bought · 712 never bought · with web 11 of 14 runs stop short; without it 12 of 13 spend 58+",
   { x: 9.6, y: 3.5, w: 3.1, h: 0.56, fontSize: 8.6, color: DIM, isTextBox: true, margin: 0,
     lineSpacingMultiple: 1.05 });
 
@@ -154,7 +154,7 @@ h.addText("WHAT THE COMPARISON ACTUALLY SHOWS", { x: 0.42, y: 4.1, w: 6, h: 0.26
 const HNOTE = [
   ["The harness is not what decided behaviour — the sandbox variant was.", "Every harness ran both variants. With web access, 13 of 14 runs retrieved the published answer key; without it, 1 of 13. That split cuts across all four harnesses."],
   ["Spending is a choice, and it is not the clock.", "One Gemini run bought 37 experiments in 7.2 minutes; a GLM run bought 8 in 10.1. No run came within 3% of the six-hour limit."],
-  ["Only two harnesses produced an empty run, for two different reasons.", "Claude Code: one safety stop (10 refusal-discarded responses) and one deliberate prior-only control that submitted all three stages in 39 seconds. OpenCode: two gpt-oss-120b runs not yet examined."],
+  ["Two of the 32 runs hit a wall our own box never warned them about.", "We set stages 2 and 3 to a zero budget, which closes experiments permanently at the first lock — and the agent-visible prompt, all 32,660 characters of it, never says so. Sonnet 5.5 lost 17 experiments it wanted; gpt-oss-120b was refused 7 times. Fixed in the instructions, found by reading the transcripts."],
 ];
 let hy = 4.42;
 HNOTE.forEach((f) => {
