@@ -4450,5 +4450,1309 @@
   "protein_start": 744,
   "canonical_position": 763,
   "mapped_by": "canonical = ours + 0 for positions < 208, ours + 19 at or above 208"
+ },
+ "NF1_E8K": {
+  "sift": 0,
+  "polyphen": 0.955,
+  "amino_acids": "E/K",
+  "protein_start": 8,
+  "canonical_position": 8,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R16C": {
+  "sift": 0,
+  "polyphen": 0.988,
+  "amino_acids": "R/C",
+  "protein_start": 16,
+  "canonical_position": 16,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D18N": {
+  "sift": 0,
+  "polyphen": 0.981,
+  "amino_acids": "D/N",
+  "protein_start": 18,
+  "canonical_position": 18,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R103K": {
+  "sift": 0,
+  "polyphen": 0.875,
+  "amino_acids": "R/K",
+  "protein_start": 103,
+  "canonical_position": 103,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L121F": {
+  "sift": 0,
+  "polyphen": 0.049,
+  "amino_acids": "L/F",
+  "protein_start": 121,
+  "canonical_position": 121,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L134F": {
+  "sift": 0,
+  "polyphen": 0.917,
+  "amino_acids": "L/F",
+  "protein_start": 134,
+  "canonical_position": 134,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P238S": {
+  "sift": 0.01,
+  "polyphen": 0.987,
+  "amino_acids": "P/S",
+  "protein_start": 238,
+  "canonical_position": 238,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D241N": {
+  "sift": 0,
+  "polyphen": 0.981,
+  "amino_acids": "D/N",
+  "protein_start": 241,
+  "canonical_position": 241,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E244K": {
+  "sift": 0,
+  "polyphen": 0.01,
+  "amino_acids": "E/K",
+  "protein_start": 244,
+  "canonical_position": 244,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R262C": {
+  "sift": 0,
+  "polyphen": 0.551,
+  "amino_acids": "R/C",
+  "protein_start": 262,
+  "canonical_position": 262,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V266I": {
+  "sift": 0,
+  "polyphen": 0.897,
+  "amino_acids": "V/I",
+  "protein_start": 266,
+  "canonical_position": 266,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E279K": {
+  "sift": 0,
+  "polyphen": 0.084,
+  "amino_acids": "E/K",
+  "protein_start": 279,
+  "canonical_position": 279,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D283N": {
+  "sift": 0.07,
+  "polyphen": 0.042,
+  "amino_acids": "D/N",
+  "protein_start": 283,
+  "canonical_position": 283,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V288M": {
+  "sift": 0,
+  "polyphen": 0.381,
+  "amino_acids": "V/M",
+  "protein_start": 288,
+  "canonical_position": 288,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L307F": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "L/F",
+  "protein_start": 307,
+  "canonical_position": 307,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_C328Y": {
+  "sift": 0,
+  "polyphen": 0.984,
+  "amino_acids": "C/Y",
+  "protein_start": 328,
+  "canonical_position": 328,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R366K": {
+  "sift": 0.01,
+  "polyphen": 0.875,
+  "amino_acids": "R/K",
+  "protein_start": 366,
+  "canonical_position": 366,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V409M": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "V/M",
+  "protein_start": 409,
+  "canonical_position": 409,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S421F": {
+  "sift": 0,
+  "polyphen": 0.929,
+  "amino_acids": "S/F",
+  "protein_start": 421,
+  "canonical_position": 421,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L439F": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "L/F",
+  "protein_start": 439,
+  "canonical_position": 439,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L447F": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "L/F",
+  "protein_start": 447,
+  "canonical_position": 447,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_H457Y": {
+  "sift": 0,
+  "polyphen": 0.098,
+  "amino_acids": "H/Y",
+  "protein_start": 457,
+  "canonical_position": 457,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R487K": {
+  "sift": 0.03,
+  "polyphen": 0,
+  "amino_acids": "R/K",
+  "protein_start": 487,
+  "canonical_position": 487,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S521N": {
+  "sift": 0,
+  "polyphen": 0.919,
+  "amino_acids": "S/N",
+  "protein_start": 521,
+  "canonical_position": 521,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E524K": {
+  "sift": 0,
+  "polyphen": 0.955,
+  "amino_acids": "E/K",
+  "protein_start": 524,
+  "canonical_position": 524,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T527I": {
+  "sift": 0.12,
+  "polyphen": 0.199,
+  "amino_acids": "T/I",
+  "protein_start": 527,
+  "canonical_position": 527,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E540K": {
+  "sift": 0,
+  "polyphen": 0.062,
+  "amino_acids": "E/K",
+  "protein_start": 540,
+  "canonical_position": 540,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E544K": {
+  "sift": 0,
+  "polyphen": 0.955,
+  "amino_acids": "E/K",
+  "protein_start": 544,
+  "canonical_position": 544,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P566F": {
+  "sift": 0,
+  "polyphen": 0.996,
+  "amino_acids": "P/F",
+  "protein_start": 566,
+  "canonical_position": 566,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E568K": {
+  "sift": 0,
+  "polyphen": 0.955,
+  "amino_acids": "E/K",
+  "protein_start": 568,
+  "canonical_position": 568,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L611F": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "L/F",
+  "protein_start": 611,
+  "canonical_position": 611,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G631K": {
+  "sift": 0.02,
+  "polyphen": 0.006,
+  "amino_acids": "G/K",
+  "protein_start": 631,
+  "canonical_position": 631,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T640I": {
+  "sift": 0,
+  "polyphen": 0.006,
+  "amino_acids": "T/I",
+  "protein_start": 640,
+  "canonical_position": 640,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D646N": {
+  "sift": 0.08,
+  "polyphen": 0,
+  "amino_acids": "D/N",
+  "protein_start": 646,
+  "canonical_position": 646,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S657F": {
+  "sift": 0.1,
+  "polyphen": 0.012,
+  "amino_acids": "S/F",
+  "protein_start": 657,
+  "canonical_position": 657,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R659Q": {
+  "sift": 0.02,
+  "polyphen": 0,
+  "amino_acids": "R/Q",
+  "protein_start": 659,
+  "canonical_position": 659,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R681Q": {
+  "sift": 0,
+  "polyphen": 0.946,
+  "amino_acids": "R/Q",
+  "protein_start": 681,
+  "canonical_position": 681,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V813I": {
+  "sift": 0.05,
+  "polyphen": 0,
+  "amino_acids": "V/I",
+  "protein_start": 813,
+  "canonical_position": 813,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P869L": {
+  "sift": 0,
+  "polyphen": 0.092,
+  "amino_acids": "P/L",
+  "protein_start": 869,
+  "canonical_position": 869,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G875N": {
+  "sift": 0.04,
+  "polyphen": 0.164,
+  "amino_acids": "G/N",
+  "protein_start": 875,
+  "canonical_position": 875,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S879L": {
+  "sift": 0,
+  "polyphen": 0.946,
+  "amino_acids": "S/L",
+  "protein_start": 879,
+  "canonical_position": 879,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P890F": {
+  "sift": 0,
+  "polyphen": 0.687,
+  "amino_acids": "P/F",
+  "protein_start": 890,
+  "canonical_position": 890,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D896N": {
+  "sift": 0,
+  "polyphen": 0.271,
+  "amino_acids": "D/N",
+  "protein_start": 896,
+  "canonical_position": 896,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R914W": {
+  "sift": 0,
+  "polyphen": 0.988,
+  "amino_acids": "R/W",
+  "protein_start": 914,
+  "canonical_position": 914,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T915I": {
+  "sift": 0,
+  "polyphen": 0.141,
+  "amino_acids": "T/I",
+  "protein_start": 915,
+  "canonical_position": 915,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E962K": {
+  "sift": 0,
+  "polyphen": 0.955,
+  "amino_acids": "E/K",
+  "protein_start": 962,
+  "canonical_position": 962,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P1087L": {
+  "sift": 0,
+  "polyphen": 0.992,
+  "amino_acids": "P/L",
+  "protein_start": 1087,
+  "canonical_position": 1087,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V1093M": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "V/M",
+  "protein_start": 1093,
+  "canonical_position": 1093,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E1119K": {
+  "sift": 0,
+  "polyphen": 0.955,
+  "amino_acids": "E/K",
+  "protein_start": 1119,
+  "canonical_position": 1119,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S1140L": {
+  "sift": 0.01,
+  "polyphen": 0.946,
+  "amino_acids": "S/L",
+  "protein_start": 1140,
+  "canonical_position": 1140,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G1160D": {
+  "sift": 0,
+  "polyphen": 0.996,
+  "amino_acids": "G/D",
+  "protein_start": 1160,
+  "canonical_position": 1160,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1175I": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "T/I",
+  "protein_start": 1175,
+  "canonical_position": 1175,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1184I": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "T/I",
+  "protein_start": 1184,
+  "canonical_position": 1184,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L1196F": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "L/F",
+  "protein_start": 1196,
+  "canonical_position": 1196,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1199I": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "T/I",
+  "protein_start": 1199,
+  "canonical_position": 1199,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R1204W": {
+  "sift": 0,
+  "polyphen": 0.988,
+  "amino_acids": "R/W",
+  "protein_start": 1204,
+  "canonical_position": 1204,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L1221F": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "L/F",
+  "protein_start": 1221,
+  "canonical_position": 1221,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_C1233Y": {
+  "sift": 0.01,
+  "polyphen": 0.477,
+  "amino_acids": "C/Y",
+  "protein_start": 1233,
+  "canonical_position": 1233,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1245I": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "T/I",
+  "protein_start": 1245,
+  "canonical_position": 1245,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R1276Q": {
+  "sift": 0,
+  "polyphen": 0.946,
+  "amino_acids": "R/Q",
+  "protein_start": 1276,
+  "canonical_position": 1276,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R1306Q": {
+  "sift": 0,
+  "polyphen": 0.946,
+  "amino_acids": "R/Q",
+  "protein_start": 1306,
+  "canonical_position": 1306,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V1317I": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "V/I",
+  "protein_start": 1317,
+  "canonical_position": 1317,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P1328L": {
+  "sift": 0.05,
+  "polyphen": 0,
+  "amino_acids": "P/L",
+  "protein_start": 1328,
+  "canonical_position": 1328,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L1332F": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "L/F",
+  "protein_start": 1332,
+  "canonical_position": 1332,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V1364M": {
+  "sift": 0,
+  "polyphen": 0.987,
+  "amino_acids": "V/M",
+  "protein_start": 1364,
+  "canonical_position": 1364,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_H1366Y": {
+  "sift": 0,
+  "polyphen": 0.892,
+  "amino_acids": "H/Y",
+  "protein_start": 1366,
+  "canonical_position": 1366,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E1402K": {
+  "sift": 0,
+  "polyphen": 0.603,
+  "amino_acids": "E/K",
+  "protein_start": 1402,
+  "canonical_position": 1423,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P1410L": {
+  "sift": 0,
+  "polyphen": 0.18,
+  "amino_acids": "P/L",
+  "protein_start": 1410,
+  "canonical_position": 1431,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P1411L": {
+  "sift": 0.33,
+  "polyphen": 0.005,
+  "amino_acids": "P/L",
+  "protein_start": 1411,
+  "canonical_position": 1432,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R1416K": {
+  "sift": 0,
+  "polyphen": 0.111,
+  "amino_acids": "R/K",
+  "protein_start": 1416,
+  "canonical_position": 1437,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G1417S": {
+  "sift": 0,
+  "polyphen": 0.52,
+  "amino_acids": "G/S",
+  "protein_start": 1417,
+  "canonical_position": 1438,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1435I": {
+  "sift": 0,
+  "polyphen": 0.153,
+  "amino_acids": "T/I",
+  "protein_start": 1435,
+  "canonical_position": 1456,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L1475F": {
+  "sift": 0,
+  "polyphen": 0.076,
+  "amino_acids": "L/F",
+  "protein_start": 1475,
+  "canonical_position": 1496,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L1490F": {
+  "sift": 0,
+  "polyphen": 0.97,
+  "amino_acids": "L/F",
+  "protein_start": 1490,
+  "canonical_position": 1511,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1520I": {
+  "sift": 0,
+  "polyphen": 0.909,
+  "amino_acids": "T/I",
+  "protein_start": 1520,
+  "canonical_position": 1541,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1544I": {
+  "sift": 0,
+  "polyphen": 0.266,
+  "amino_acids": "T/I",
+  "protein_start": 1544,
+  "canonical_position": 1565,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E1549K": {
+  "sift": 0,
+  "polyphen": 0.437,
+  "amino_acids": "E/K",
+  "protein_start": 1549,
+  "canonical_position": 1570,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E1550K": {
+  "sift": 0,
+  "polyphen": 0.577,
+  "amino_acids": "E/K",
+  "protein_start": 1550,
+  "canonical_position": 1571,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V1588I": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "V/I",
+  "protein_start": 1588,
+  "canonical_position": 1609,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P1617L": {
+  "sift": 0,
+  "polyphen": 0.655,
+  "amino_acids": "P/L",
+  "protein_start": 1617,
+  "canonical_position": 1638,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D1623N": {
+  "sift": 0,
+  "polyphen": 0.998,
+  "amino_acids": "D/N",
+  "protein_start": 1623,
+  "canonical_position": 1644,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1669I": {
+  "sift": 0,
+  "polyphen": 0.099,
+  "amino_acids": "T/I",
+  "protein_start": 1669,
+  "canonical_position": 1690,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_H1672Y": {
+  "sift": 0,
+  "polyphen": 0.517,
+  "amino_acids": "H/Y",
+  "protein_start": 1672,
+  "canonical_position": 1693,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R1674Q": {
+  "sift": 0,
+  "polyphen": 0.898,
+  "amino_acids": "R/Q",
+  "protein_start": 1674,
+  "canonical_position": 1695,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L1679F": {
+  "sift": 0,
+  "polyphen": 0.847,
+  "amino_acids": "L/F",
+  "protein_start": 1679,
+  "canonical_position": 1700,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E1696K": {
+  "sift": 0,
+  "polyphen": 0.251,
+  "amino_acids": "E/K",
+  "protein_start": 1696,
+  "canonical_position": 1717,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P1706S": {
+  "sift": 0,
+  "polyphen": 0.997,
+  "amino_acids": "P/S",
+  "protein_start": 1706,
+  "canonical_position": 1727,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1709I": {
+  "sift": 0,
+  "polyphen": 1,
+  "amino_acids": "T/I",
+  "protein_start": 1709,
+  "canonical_position": 1730,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E1714K": {
+  "sift": 0,
+  "polyphen": 0.891,
+  "amino_acids": "E/K",
+  "protein_start": 1714,
+  "canonical_position": 1735,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V1741I": {
+  "sift": 0.03,
+  "polyphen": 0,
+  "amino_acids": "V/I",
+  "protein_start": 1741,
+  "canonical_position": 1762,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E1747K": {
+  "sift": 0,
+  "polyphen": 0.108,
+  "amino_acids": "E/K",
+  "protein_start": 1747,
+  "canonical_position": 1768,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1781I": {
+  "sift": 0,
+  "polyphen": 0.103,
+  "amino_acids": "T/I",
+  "protein_start": 1781,
+  "canonical_position": 1802,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_C1796Y": {
+  "sift": 0,
+  "polyphen": 0.013,
+  "amino_acids": "C/Y",
+  "protein_start": 1796,
+  "canonical_position": 1817,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V1800I": {
+  "sift": 0,
+  "polyphen": 0.245,
+  "amino_acids": "V/I",
+  "protein_start": 1800,
+  "canonical_position": 1821,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S1802F": {
+  "sift": 0,
+  "polyphen": 0.725,
+  "amino_acids": "S/F",
+  "protein_start": 1802,
+  "canonical_position": 1823,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_H1805Y": {
+  "sift": 0,
+  "polyphen": 0.015,
+  "amino_acids": "H/Y",
+  "protein_start": 1805,
+  "canonical_position": 1826,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R1825W": {
+  "sift": 0,
+  "polyphen": 0.96,
+  "amino_acids": "R/W",
+  "protein_start": 1825,
+  "canonical_position": 1846,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P1826L": {
+  "sift": 0,
+  "polyphen": 0.609,
+  "amino_acids": "P/L",
+  "protein_start": 1826,
+  "canonical_position": 1847,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G1831K": {
+  "sift": 0,
+  "polyphen": 0.993,
+  "amino_acids": "G/K",
+  "protein_start": 1831,
+  "canonical_position": 1852,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S1844F": {
+  "sift": 0,
+  "polyphen": 0.889,
+  "amino_acids": "S/F",
+  "protein_start": 1844,
+  "canonical_position": 1865,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G1876S": {
+  "sift": 0,
+  "polyphen": 0.975,
+  "amino_acids": "G/S",
+  "protein_start": 1876,
+  "canonical_position": 1897,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S1889F": {
+  "sift": 0,
+  "polyphen": 0.278,
+  "amino_acids": "S/F",
+  "protein_start": 1889,
+  "canonical_position": 1910,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E1904K": {
+  "sift": 0,
+  "polyphen": 0.935,
+  "amino_acids": "E/K",
+  "protein_start": 1904,
+  "canonical_position": 1925,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E1907K": {
+  "sift": 0,
+  "polyphen": 0.052,
+  "amino_acids": "E/K",
+  "protein_start": 1907,
+  "canonical_position": 1928,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V1936I": {
+  "sift": 0.01,
+  "polyphen": 0.054,
+  "amino_acids": "V/I",
+  "protein_start": 1936,
+  "canonical_position": 1957,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T1996I": {
+  "sift": 0,
+  "polyphen": 0.667,
+  "amino_acids": "T/I",
+  "protein_start": 1996,
+  "canonical_position": 2017,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E2049K": {
+  "sift": 0,
+  "polyphen": 0.912,
+  "amino_acids": "E/K",
+  "protein_start": 2049,
+  "canonical_position": 2070,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D2074N": {
+  "sift": 0,
+  "polyphen": 0.496,
+  "amino_acids": "D/N",
+  "protein_start": 2074,
+  "canonical_position": 2095,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2086I": {
+  "sift": 0,
+  "polyphen": 0.358,
+  "amino_acids": "V/I",
+  "protein_start": 2086,
+  "canonical_position": 2107,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2087I": {
+  "sift": 0,
+  "polyphen": 0.925,
+  "amino_acids": "T/I",
+  "protein_start": 2087,
+  "canonical_position": 2108,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2090I": {
+  "sift": 0,
+  "polyphen": 0.23,
+  "amino_acids": "V/I",
+  "protein_start": 2090,
+  "canonical_position": 2111,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L2097F": {
+  "sift": 0,
+  "polyphen": 0.551,
+  "amino_acids": "L/F",
+  "protein_start": 2097,
+  "canonical_position": 2118,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2129K": {
+  "sift": 0,
+  "polyphen": 0.153,
+  "amino_acids": "R/K",
+  "protein_start": 2129,
+  "canonical_position": 2150,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2158C": {
+  "sift": 0,
+  "polyphen": 0.942,
+  "amino_acids": "R/C",
+  "protein_start": 2158,
+  "canonical_position": 2179,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S2159F": {
+  "sift": 0,
+  "polyphen": 0.282,
+  "amino_acids": "S/F",
+  "protein_start": 2159,
+  "canonical_position": 2180,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2162Q": {
+  "sift": 0,
+  "polyphen": 0.134,
+  "amino_acids": "R/Q",
+  "protein_start": 2162,
+  "canonical_position": 2183,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2164K": {
+  "sift": 0,
+  "polyphen": 0.077,
+  "amino_acids": "R/K",
+  "protein_start": 2164,
+  "canonical_position": 2185,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E2174K": {
+  "sift": 0,
+  "polyphen": 0.699,
+  "amino_acids": "E/K",
+  "protein_start": 2174,
+  "canonical_position": 2195,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E2186K": {
+  "sift": 0,
+  "polyphen": 0.101,
+  "amino_acids": "E/K",
+  "protein_start": 2186,
+  "canonical_position": 2207,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P2200L": {
+  "sift": 0,
+  "polyphen": 0.117,
+  "amino_acids": "P/L",
+  "protein_start": 2200,
+  "canonical_position": 2221,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D2206N": {
+  "sift": 0,
+  "polyphen": 0.007,
+  "amino_acids": "D/N",
+  "protein_start": 2206,
+  "canonical_position": 2227,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2209I": {
+  "sift": 0,
+  "polyphen": 0.136,
+  "amino_acids": "T/I",
+  "protein_start": 2209,
+  "canonical_position": 2230,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2226K": {
+  "sift": 0,
+  "polyphen": 0.999,
+  "amino_acids": "R/K",
+  "protein_start": 2226,
+  "canonical_position": 2247,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2229I": {
+  "sift": 0,
+  "polyphen": 0.065,
+  "amino_acids": "V/I",
+  "protein_start": 2229,
+  "canonical_position": 2250,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2230I": {
+  "sift": 0,
+  "polyphen": 0.265,
+  "amino_acids": "V/I",
+  "protein_start": 2230,
+  "canonical_position": 2251,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L2254F": {
+  "sift": 0,
+  "polyphen": 0.209,
+  "amino_acids": "L/F",
+  "protein_start": 2254,
+  "canonical_position": 2275,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S2266N": {
+  "sift": 0,
+  "polyphen": 0.192,
+  "amino_acids": "S/N",
+  "protein_start": 2266,
+  "canonical_position": 2287,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P2335L": {
+  "sift": 0,
+  "polyphen": 0.003,
+  "amino_acids": "P/L",
+  "protein_start": 2335,
+  "canonical_position": 2356,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2343W": {
+  "sift": 0,
+  "polyphen": 0.964,
+  "amino_acids": "R/W",
+  "protein_start": 2343,
+  "canonical_position": 2364,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2385I": {
+  "sift": 0,
+  "polyphen": 0.458,
+  "amino_acids": "V/I",
+  "protein_start": 2385,
+  "canonical_position": 2406,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2387K": {
+  "sift": 0,
+  "polyphen": 0.893,
+  "amino_acids": "R/K",
+  "protein_start": 2387,
+  "canonical_position": 2408,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L2442F": {
+  "sift": 0.01,
+  "polyphen": 0.003,
+  "amino_acids": "L/F",
+  "protein_start": 2442,
+  "canonical_position": 2463,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2454I": {
+  "sift": 0.03,
+  "polyphen": 0,
+  "amino_acids": "T/I",
+  "protein_start": 2454,
+  "canonical_position": 2475,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D2461N": {
+  "sift": 0.04,
+  "polyphen": 0.058,
+  "amino_acids": "D/N",
+  "protein_start": 2461,
+  "canonical_position": 2482,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S2475F": {
+  "sift": 0,
+  "polyphen": 0.561,
+  "amino_acids": "S/F",
+  "protein_start": 2475,
+  "canonical_position": 2496,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G2478N": {
+  "sift": 0.07,
+  "polyphen": 0.028,
+  "amino_acids": "G/N",
+  "protein_start": 2478,
+  "canonical_position": 2499,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E2480K": {
+  "sift": 0,
+  "polyphen": 0,
+  "amino_acids": "E/K",
+  "protein_start": 2480,
+  "canonical_position": 2501,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G2481E": {
+  "sift": 0,
+  "polyphen": 0,
+  "amino_acids": "G/E",
+  "protein_start": 2481,
+  "canonical_position": 2502,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G2481K": {
+  "sift": 0.02,
+  "polyphen": 0,
+  "amino_acids": "G/K",
+  "protein_start": 2481,
+  "canonical_position": 2502,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2486I": {
+  "sift": 0.05,
+  "polyphen": 0.001,
+  "amino_acids": "T/I",
+  "protein_start": 2486,
+  "canonical_position": 2507,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G2491S": {
+  "sift": 0,
+  "polyphen": 0.012,
+  "amino_acids": "G/S",
+  "protein_start": 2491,
+  "canonical_position": 2512,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2493I": {
+  "sift": 1,
+  "polyphen": 0,
+  "amino_acids": "T/I",
+  "protein_start": 2493,
+  "canonical_position": 2514,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2498K": {
+  "sift": 0,
+  "polyphen": 0.003,
+  "amino_acids": "R/K",
+  "protein_start": 2498,
+  "canonical_position": 2519,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_G2506K": {
+  "sift": 0,
+  "polyphen": 0.232,
+  "amino_acids": "G/K",
+  "protein_start": 2506,
+  "canonical_position": 2527,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_P2533F": {
+  "sift": 0,
+  "polyphen": 0.739,
+  "amino_acids": "P/F",
+  "protein_start": 2533,
+  "canonical_position": 2554,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2543I": {
+  "sift": 0,
+  "polyphen": 0.158,
+  "amino_acids": "T/I",
+  "protein_start": 2543,
+  "canonical_position": 2564,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2554I": {
+  "sift": 0,
+  "polyphen": 0,
+  "amino_acids": "T/I",
+  "protein_start": 2554,
+  "canonical_position": 2575,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2575I": {
+  "sift": 0,
+  "polyphen": 0.197,
+  "amino_acids": "V/I",
+  "protein_start": 2575,
+  "canonical_position": 2596,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2590I": {
+  "sift": 0.01,
+  "polyphen": 0.977,
+  "amino_acids": "T/I",
+  "protein_start": 2590,
+  "canonical_position": 2611,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2601I": {
+  "sift": 0.04,
+  "polyphen": 0.552,
+  "amino_acids": "V/I",
+  "protein_start": 2601,
+  "canonical_position": 2622,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2636M": {
+  "sift": 0,
+  "polyphen": 0.903,
+  "amino_acids": "V/M",
+  "protein_start": 2636,
+  "canonical_position": 2657,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_D2653N": {
+  "sift": 0,
+  "polyphen": 0.325,
+  "amino_acids": "D/N",
+  "protein_start": 2653,
+  "canonical_position": 2674,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2667M": {
+  "sift": 0.03,
+  "polyphen": 0.071,
+  "amino_acids": "V/M",
+  "protein_start": 2667,
+  "canonical_position": 2688,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E2728K": {
+  "sift": 0,
+  "polyphen": 0.039,
+  "amino_acids": "E/K",
+  "protein_start": 2728,
+  "canonical_position": 2749,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2766I": {
+  "sift": 0,
+  "polyphen": 0.8,
+  "amino_acids": "T/I",
+  "protein_start": 2766,
+  "canonical_position": 2787,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_E2776K": {
+  "sift": 0,
+  "polyphen": 0.903,
+  "amino_acids": "E/K",
+  "protein_start": 2776,
+  "canonical_position": 2797,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_L2780F": {
+  "sift": 0,
+  "polyphen": 0.209,
+  "amino_acids": "L/F",
+  "protein_start": 2780,
+  "canonical_position": 2801,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_T2784I": {
+  "sift": 0,
+  "polyphen": 0.013,
+  "amino_acids": "T/I",
+  "protein_start": 2784,
+  "canonical_position": 2805,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_C2787Y": {
+  "sift": 0,
+  "polyphen": 0,
+  "amino_acids": "C/Y",
+  "protein_start": 2787,
+  "canonical_position": 2808,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_S2789N": {
+  "sift": 0,
+  "polyphen": 0.026,
+  "amino_acids": "S/N",
+  "protein_start": 2789,
+  "canonical_position": 2810,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2791Q": {
+  "sift": 0,
+  "polyphen": 0.883,
+  "amino_acids": "R/Q",
+  "protein_start": 2791,
+  "canonical_position": 2812,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_V2800M": {
+  "sift": 0,
+  "polyphen": 0.971,
+  "amino_acids": "V/M",
+  "protein_start": 2800,
+  "canonical_position": 2821,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
+ },
+ "NF1_R2804K": {
+  "sift": 0,
+  "polyphen": 0.753,
+  "amino_acids": "R/K",
+  "protein_start": 2804,
+  "canonical_position": 2825,
+  "mapped_by": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402"
  }
 }

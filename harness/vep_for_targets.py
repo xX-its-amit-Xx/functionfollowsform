@@ -40,7 +40,7 @@ THREE = {"A": "Ala", "R": "Arg", "N": "Asn", "D": "Asp", "C": "Cys", "Q": "Gln",
          "G": "Gly", "H": "His", "I": "Ile", "L": "Leu", "K": "Lys", "M": "Met", "F": "Phe",
          "P": "Pro", "S": "Ser", "T": "Thr", "W": "Trp", "Y": "Tyr", "V": "Val"}
 BATCH = 150
-WANT = ("BRCA1", "HNRNPU")
+WANT = ("BRCA1", "HNRNPU")   # default; --genes overrides
 
 
 def post(path, payload, tries=3):
@@ -76,7 +76,9 @@ def canonical(pos, m):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--genes", nargs="+", help="genes to fetch instead of the default pair")
     a = ap.parse_args()
+    want = tuple(a.genes) if a.genes else WANT
 
     maps = json.load(open(MAPS, encoding="utf-8"))
     spec = importlib.util.spec_from_file_location(
@@ -86,9 +88,9 @@ def main():
     cases = ct.universe()
 
     todo = {cid: c for cid, c in cases.items()
-            if c["gene"] in WANT and c.get("ref_aa") in THREE and c["alt_aa"] in THREE}
+            if c["gene"] in want and c.get("ref_aa") in THREE and c["alt_aa"] in THREE}
     print(f"{len(cases)} measurable changes; {len(todo)} are BRCA1 or HNRNPU missense")
-    for g in WANT:
+    for g in want:
         m = maps.get(g, {})
         n = sum(1 for c in todo.values() if c["gene"] == g)
         print(f"  {g}: {n} changes, map = {m.get('rule')} "

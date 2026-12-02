@@ -28,5 +28,16 @@
   "agreement": 1.0,
   "agrees": 300,
   "tested": 300
+ },
+ "NF1": {
+  "protein": "ENSP00000351015",
+  "canonical_length": 2839,
+  "rule": "canonical = ours + 0 for positions < 1402, ours + 21 at or above 1402",
+  "junction": 1402,
+  "late_offset": 21,
+  "agreement": 1.0,
+  "agrees": 174,
+  "tested": 174,
+  "derived": "2026-12-02 by harness/derive_offset.py, same method as D-085"
  }
 }

@@ -2220,3 +2220,23 @@ Last tick I stopped guessing at `resolution` values. This tick I read BroadBox's
 **I ALSO CHECKED THE REAL MECHANISM AND IT IS ABSENT.** Bystander edits would be a genuine route for a neighbour to carry the same measurement, and 37.3% of this screen's guides change more than one residue. But **477 and 478 share no guide at all** - three measure 477, one measures 478 - so that route is not what happened. Ruling it out matters more than the correlation argument, because it is the mechanism that would have made E7 right.
 **WHAT I DID NOT DO.** I did not record the exception. BroadBox's process is explicit - *"draft a note that says why, show it to the scientist, and record it only once they confirm it"*, and *"a note with `by: assistant` is never an exception request"*. The draft is in `aiscientist/E7-EXCEPTION-DRAFT.md` with the numbers above, and `sandbox.json` is untouched. The box stays at **0 hard failures** because the purchase that triggers E7 stays off.
 **AND THE CLAIM IS NARROW ON PURPOSE.** E7 is not wrong in general: on a box whose reports carry many numbers, correlation is a sound near-copy test. It is wrong *here*, on three cell lines, where it has almost no power to separate reproduction from coincidence. That distinction is the whole of the exception request, and overstating it would make the note worthless.
+
+## D-128 (2026-12-02, tick 65): NF1's numbering map derived at 100%, PELP1 refused at 93.8%, and the validation box gets its first external comparator - 1.8x, not the 19x the unmatched columns claimed.
+`score_vep_oracle.py` excludes four genes for non-canonical screen numbering: BRCA1, HNRNPU, NF1 and PELP1. Two were mapped in D-085. **NF1 is one of the three genes the VALIDATION box is built from**, so the external comparator was missing exactly where skills are supposed to be validated.
+**DERIVED, by D-085's method - fetch the canonical sequence, test whether the screen's own reference residue matches at each candidate offset:**
+| gene | best single offset | best piecewise | written? |
+|---|---|---|---|
+| **NF1** | +21, agreeing 106/174 (60.9%) | **ours below 1402, ours+21 at or above: 174/174 (100.0%)** | **yes** |
+| PELP1 | -50, agreeing 197/211 (93.4%) | ours below 44, ours-50 above: 198/211 (93.8%) | **NO** |
+**PELP1 was refused by a bar I set before seeing the numbers**, 95%. Its best map agrees on 93.8% and the extra piecewise parameter buys 0.4 points over the global one - a map that wrong would quietly corrupt every downstream join, and 14 disagreements out of 211 is not a rounding error. Left excluded.
+**AND NF1'S MAP WAS CONFIRMED INDEPENDENTLY.** Releasing it to VEP added **163 changes with 0 discarded** - VEP's own reported reference residue agreed on every one. The map was derived from Ensembl's sequence and verified by VEP's annotation, which are not the same source. Cache: 647 -> 859.
+**THE VALIDATION BOX NOW HAS AN EXTERNAL COMPARATOR, and the first number it produced was an artifact I caught.** Unmatched, the columns read **ours +0.3513 against VEP +0.0183 - a 19-fold win**. That is tick 53's composition error exactly: VEP's 198 changes are 82% NF1 while our 146 are 59% EEF2, so the two columns describe different change sets.
+**MATCHED - only changes where both produced a score:**
+| set | n | VEP | ours | ratio |
+|---|---|---|---|---|
+| EEF2 | 24 | **+0.3770** | +0.3105 | 0.8x - VEP better |
+| NF1 | 28 | +0.1586 | **+0.2461** | 1.6x - ours better |
+| FBXO42 | 3 | too few | - | - |
+| **ALL THREE** | **55** | +0.1450 | +0.2564 | **1.8x** |
+**So the honest result is 1.8x on 55 changes, not 19x on 344**, and the per-gene rows disagree: VEP wins EEF2, we win NF1. It is also the opposite direction from the test box, where matched the ratio was 2.0x in VEP's favour (D-116). **Both are small-n and neither settles anything**, which is the point of reporting them with their denominators rather than picking the flattering one.
+**The matched set is 55 of 346 validation changes**, because physics_verdict abstains on most of NF1 for want of structure (D-119) and VEP reaches EEF2 and FBXO42 thinly. The comparator exists now; it is still thin, and saying so is part of having it.
