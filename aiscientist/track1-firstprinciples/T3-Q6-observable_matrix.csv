@@ -1,0 +1,18 @@
+observable,physical_quantity_measured,separates_senescence,separates_differentiation,separates_slower_division,purchasable_in_proto5,menu_item,strict_C4_pass
+barcode share of the edited population (log fold change),"relative abundance of one DNA barcode, start vs end of the screen",False,False,False,True,be_screen,False
+one guide's own barcode share,the same quantity before averaging over guides,False,False,False,True,be_guide,False
+allele fraction carrying the edit,fraction of sequencing reads with the edited base,False,False,False,False,edit_efficiency,False
+steady-state level of the damaged protein,protein abundance of the mutated protein itself,False,False,False,True,assay:abundance,False
+function of the damaged protein,activity of the mutated protein itself,False,False,False,True,assay:activity,False
+binding of the damaged protein to one named partner,two-hybrid or display selection against that partner,False,False,False,True,assay:binding:<PARTNER>,False
+saturation scan of a window around the position,the same assay types at every amino acid in a window,False,False,False,True,dms_region,False
+cytochrome c in the cytosol,CYCS protein outside the mitochondrial intermembrane space,True,True,True,False,,False
+cleaved caspase-3,"the p17/p12 fragments of CASP3, by immunoblot or flow cytometry",True,True,True,False,,False
+annexin V bound to the cell surface,phosphatidylserine exposed on the outer face of the plasma membrane,True,True,True,False,,False
+BH3 profiling depolarisation,mitochondrial membrane potential lost on adding a BH3 peptide,True,True,True,False,,False
+senescence-associated beta-galactosidase stain,lysosomal beta-galactosidase activity at pH 6,True,False,False,False,,False
+lactate dehydrogenase released into the medium,"cytoplasmic LDH outside the cell, i.e. a ruptured plasma membrane",True,True,True,False,,False
+interleukin-1 beta released into the medium,mature IL1B outside the cell after CASP1 cleavage,True,True,True,False,,False
+transcriptome of the perturbed cells,"messenger RNA counts per single cell, i.e. an apoptotic, p53 or arrest signature",True,True,True,False,,False
+DNA content distribution by flow cytometry,"fraction of cells in G1, S and G2/M",True,False,True,False,,False
+cross-cell-line contrast of barcode share across a VETOED switch,the same barcode quantity in two lines whose Q2 switch differs,False,False,False,True,be_screen x2,False

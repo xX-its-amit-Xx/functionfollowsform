@@ -1,0 +1,118 @@
+{
+ "stages": [
+  {
+   "stage": "S0 protein-coding genes considered (HGNC, locus_group=\"protein-coding gene\")",
+   "n": 19413,
+   "denominator": 19413
+  },
+  {
+   "stage": "S1 C1: a curated route with a molecule named at every step",
+   "n": 186,
+   "denominator": 19413
+  },
+  {
+   "stage": "S1b C1-STRICT: and no arrow on a Reactome-\"omitted\" (black-boxed) reaction",
+   "n": 119,
+   "denominator": 186
+  },
+  {
+   "stage": "S2 C2: at least one step purchasable from the proto5 menu",
+   "n": 8,
+   "denominator": 186
+  },
+  {
+   "stage": "S3 C5: a cytosine-editor-reachable substitution our table calls measured",
+   "n": 8,
+   "denominator": 8
+  },
+  {
+   "stage": "S4 C3: a cell line whose switch permits the route",
+   "n": 8,
+   "denominator": 8
+  },
+  {
+   "stage": "S5 C4: a distinguishing observable that is also purchasable",
+   "n": 0,
+   "denominator": 8
+  }
+ ],
+ "marginal_counts": {
+  "C1": 186,
+  "C2": 8,
+  "C5": 8,
+  "C3": 202,
+  "C4": 0
+ },
+ "candidate_space_n": 202,
+ "expected_under_independence": 0.0,
+ "observed_survivors": 0,
+ "phi": [
+  {
+   "a": "C1",
+   "b": "C2",
+   "phi": 0.059559034345935916
+  },
+  {
+   "a": "C1",
+   "b": "C5",
+   "phi": 0.059559034345935916
+  },
+  {
+   "a": "C1",
+   "b": "C3",
+   "phi": null
+  },
+  {
+   "a": "C1",
+   "b": "C4",
+   "phi": null
+  },
+  {
+   "a": "C2",
+   "b": "C5",
+   "phi": 1.0
+  },
+  {
+   "a": "C2",
+   "b": "C3",
+   "phi": null
+  },
+  {
+   "a": "C2",
+   "b": "C4",
+   "phi": null
+  },
+  {
+   "a": "C5",
+   "b": "C3",
+   "phi": null
+  },
+  {
+   "a": "C5",
+   "b": "C4",
+   "phi": null
+  },
+  {
+   "a": "C3",
+   "b": "C4",
+   "phi": null
+  }
+ ],
+ "weak_switch_contrast_hypotheses": [
+  "BBC3|intrinsic",
+  "E2F1|intrinsic",
+  "GSDME|pyroptosis",
+  "PMAIP1|intrinsic",
+  "PPP1R13B|intrinsic",
+  "TFDP1|intrinsic",
+  "TFDP2|intrinsic",
+  "TP53BP2|intrinsic",
+  "TP53|intrinsic",
+  "TP53|pyroptosis",
+  "TP63|intrinsic",
+  "TP63|pyroptosis",
+  "TP73|intrinsic"
+ ],
+ "n_observables_curated": 17,
+ "n_observables_strict_pass": 0
+}

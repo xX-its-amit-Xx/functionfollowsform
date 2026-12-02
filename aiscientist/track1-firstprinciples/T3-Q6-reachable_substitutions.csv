@@ -1,27 +1,30 @@
-ref_aa,alt_aa,editor_class,nt_change_on_sense_strand,computed_or_observed,source
-A,T,cytosine base editor (BE3/BE4),G>A in GCA;G>A in GCC;G>A in GCG;G>A in GCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-A,V,cytosine base editor (BE3/BE4),C>T in GCA;C>T in GCC;C>T in GCG;C>T in GCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-C,Y,cytosine base editor (BE3/BE4),G>A in TGC;G>A in TGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-D,N,cytosine base editor (BE3/BE4),G>A in GAC;G>A in GAT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-E,K,cytosine base editor (BE3/BE4),G>A in GAA;G>A in GAG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-G,D,cytosine base editor (BE3/BE4),G>A in GGC;G>A in GGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-G,E,cytosine base editor (BE3/BE4),G>A in GGA;G>A in GGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-G,R,cytosine base editor (BE3/BE4),G>A in GGA;G>A in GGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-G,S,cytosine base editor (BE3/BE4),G>A in GGC;G>A in GGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-H,Y,cytosine base editor (BE3/BE4),C>T in CAC;C>T in CAT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-L,F,cytosine base editor (BE3/BE4),C>T in CTC;C>T in CTT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-M,I,cytosine base editor (BE3/BE4),G>A in ATG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-P,L,cytosine base editor (BE3/BE4),C>T in CCA;C>T in CCC;C>T in CCG;C>T in CCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-P,S,cytosine base editor (BE3/BE4),C>T in CCA;C>T in CCC;C>T in CCG;C>T in CCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-R,C,cytosine base editor (BE3/BE4),C>T in CGC;C>T in CGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-R,H,cytosine base editor (BE3/BE4),G>A in CGC;G>A in CGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-R,K,cytosine base editor (BE3/BE4),G>A in AGA;G>A in AGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-R,Q,cytosine base editor (BE3/BE4),G>A in CGA;G>A in CGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-R,W,cytosine base editor (BE3/BE4),C>T in CGG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-S,F,cytosine base editor (BE3/BE4),C>T in TCC;C>T in TCT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-S,L,cytosine base editor (BE3/BE4),C>T in TCA;C>T in TCG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-S,N,cytosine base editor (BE3/BE4),G>A in AGC;G>A in AGT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-T,I,cytosine base editor (BE3/BE4),C>T in ACA;C>T in ACC;C>T in ACT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-T,M,cytosine base editor (BE3/BE4),C>T in ACG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-V,I,cytosine base editor (BE3/BE4),G>A in GTA;G>A in GTC;G>A in GTT,computed,standard genetic code; analysis/codon_reach.py logic re-run here
-V,M,cytosine base editor (BE3/BE4),G>A in GTG,computed,standard genetic code; analysis/codon_reach.py logic re-run here
+ref_aa,alt_aa,reachable_1_base,reachable_adjacent_tandem,reachable_any_same_strand_subset,observed_in_screen,n_measured_missense_rows,codon_routes,computed_or_observed
+A,T,True,True,True,True,5,"GCA>ACA antisense strand, 1 base(s) in codon GCA;GCC>ACC antisense strand, 1 base(s) in codon GCC;GCG>ACA antisense strand, 2 base(s) in codon GCG;GCG>ACG antisense strand, 1 base(s) in codon GCG;GCT>ACT antisense strand, 1 base(s) in codon GCT",computed (reach) + observed (screen)
+A,V,True,True,True,False,0,"GCA>GTA sense strand, 1 base(s) in codon GCA;GCC>GTC sense strand, 1 base(s) in codon GCC;GCC>GTT sense strand, 2 base(s) in codon GCC;GCG>GTG sense strand, 1 base(s) in codon GCG;GCT>GTT sense strand, 1 base(s) in codon GCT",computed (reach) + observed (screen)
+C,Y,True,True,True,True,255,"TGC>TAC antisense strand, 1 base(s) in codon TGC;TGT>TAT antisense strand, 1 base(s) in codon TGT",computed (reach) + observed (screen)
+D,N,True,True,True,True,935,"GAC>AAC antisense strand, 1 base(s) in codon GAC;GAT>AAT antisense strand, 1 base(s) in codon GAT",computed (reach) + observed (screen)
+E,K,True,True,True,True,1381,"GAA>AAA antisense strand, 1 base(s) in codon GAA;GAG>AAA antisense strand, 2 base(s) in codon GAG;GAG>AAG antisense strand, 1 base(s) in codon GAG",computed (reach) + observed (screen)
+G,D,True,True,True,True,60,"GGC>GAC antisense strand, 1 base(s) in codon GGC;GGT>GAT antisense strand, 1 base(s) in codon GGT",computed (reach) + observed (screen)
+G,E,True,True,True,True,231,"GGA>GAA antisense strand, 1 base(s) in codon GGA;GGG>GAA antisense strand, 2 base(s) in codon GGG;GGG>GAG antisense strand, 1 base(s) in codon GGG",computed (reach) + observed (screen)
+G,K,False,True,True,True,605,"GGA>AAA antisense strand, 2 base(s) in codon GGA;GGG>AAA antisense strand, 3 base(s) in codon GGG;GGG>AAG antisense strand, 2 base(s) in codon GGG",computed (reach) + observed (screen)
+G,N,False,True,True,True,210,"GGC>AAC antisense strand, 2 base(s) in codon GGC;GGT>AAT antisense strand, 2 base(s) in codon GGT",computed (reach) + observed (screen)
+G,R,True,True,True,True,210,"GGA>AGA antisense strand, 1 base(s) in codon GGA;GGG>AGA antisense strand, 2 base(s) in codon GGG;GGG>AGG antisense strand, 1 base(s) in codon GGG",computed (reach) + observed (screen)
+G,S,True,True,True,True,780,"GGC>AGC antisense strand, 1 base(s) in codon GGC;GGT>AGT antisense strand, 1 base(s) in codon GGT",computed (reach) + observed (screen)
+H,Y,True,True,True,True,465,"CAC>TAC sense strand, 1 base(s) in codon CAC;CAC>TAT sense strand, 2 base(s) in codon CAC;CAT>TAT sense strand, 1 base(s) in codon CAT",computed (reach) + observed (screen)
+L,F,True,True,True,True,650,"CTC>TTC sense strand, 1 base(s) in codon CTC;CTC>TTT sense strand, 2 base(s) in codon CTC;CTT>TTT sense strand, 1 base(s) in codon CTT",computed (reach) + observed (screen)
+M,I,True,True,True,True,360,"ATG>ATA antisense strand, 1 base(s) in codon ATG",computed (reach) + observed (screen)
+P,F,False,True,True,True,635,"CCC>TTC sense strand, 2 base(s) in codon CCC;CCC>TTT sense strand, 3 base(s) in codon CCC;CCT>TTT sense strand, 2 base(s) in codon CCT",computed (reach) + observed (screen)
+P,L,True,True,True,True,966,"CCA>CTA sense strand, 1 base(s) in codon CCA;CCA>TTA sense strand, 2 base(s) in codon CCA;CCC>CTC sense strand, 1 base(s) in codon CCC;CCC>CTT sense strand, 2 base(s) in codon CCC;CCG>CTG sense strand, 1 base(s) in codon CCG;CCG>TTG sense strand, 2 base(s) in codon CCG",computed (reach) + observed (screen)
+P,S,True,True,True,True,351,"CCA>TCA sense strand, 1 base(s) in codon CCA;CCC>TCC sense strand, 1 base(s) in codon CCC;CCC>TCT sense strand, 2 base(s) in codon CCC;CCG>TCG sense strand, 1 base(s) in codon CCG;CCT>TCT sense strand, 1 base(s) in codon CCT",computed (reach) + observed (screen)
+R,C,True,True,True,True,230,"CGC>TGC sense strand, 1 base(s) in codon CGC;CGC>TGT sense strand, 2 base(s) in codon CGC;CGT>TGT sense strand, 1 base(s) in codon CGT",computed (reach) + observed (screen)
+R,H,True,True,True,True,75,"CGC>CAC antisense strand, 1 base(s) in codon CGC;CGT>CAT antisense strand, 1 base(s) in codon CGT",computed (reach) + observed (screen)
+R,K,True,True,True,True,390,"AGA>AAA antisense strand, 1 base(s) in codon AGA;AGG>AAA antisense strand, 2 base(s) in codon AGG;AGG>AAG antisense strand, 1 base(s) in codon AGG",computed (reach) + observed (screen)
+R,Q,True,True,True,True,420,"CGA>CAA antisense strand, 1 base(s) in codon CGA;CGG>CAA antisense strand, 2 base(s) in codon CGG;CGG>CAG antisense strand, 1 base(s) in codon CGG",computed (reach) + observed (screen)
+R,W,True,True,True,True,250,"CGG>TGG sense strand, 1 base(s) in codon CGG",computed (reach) + observed (screen)
+S,F,True,True,True,True,776,"TCC>TTC sense strand, 1 base(s) in codon TCC;TCC>TTT sense strand, 2 base(s) in codon TCC;TCT>TTT sense strand, 1 base(s) in codon TCT",computed (reach) + observed (screen)
+S,L,True,True,True,True,476,"TCA>TTA sense strand, 1 base(s) in codon TCA;TCG>TTG sense strand, 1 base(s) in codon TCG",computed (reach) + observed (screen)
+S,N,True,True,True,True,305,"AGC>AAC antisense strand, 1 base(s) in codon AGC;AGT>AAT antisense strand, 1 base(s) in codon AGT",computed (reach) + observed (screen)
+T,I,True,True,True,True,1255,"ACA>ATA sense strand, 1 base(s) in codon ACA;ACC>ATC sense strand, 1 base(s) in codon ACC;ACC>ATT sense strand, 2 base(s) in codon ACC;ACT>ATT sense strand, 1 base(s) in codon ACT",computed (reach) + observed (screen)
+T,M,True,True,True,True,150,"ACG>ATG sense strand, 1 base(s) in codon ACG",computed (reach) + observed (screen)
+V,I,True,True,True,True,1030,"GTA>ATA antisense strand, 1 base(s) in codon GTA;GTC>ATC antisense strand, 1 base(s) in codon GTC;GTG>ATA antisense strand, 2 base(s) in codon GTG;GTT>ATT antisense strand, 1 base(s) in codon GTT",computed (reach) + observed (screen)
+V,M,True,True,True,True,400,"GTG>ATG antisense strand, 1 base(s) in codon GTG",computed (reach) + observed (screen)
