@@ -86,3 +86,58 @@ Rules that make this worth doing:
    each box needs its own, because a ceiling depends on that box's label reliability.
 5. If a skill scores well on validation and badly on test, say so loudly. That asymmetry is the most
    useful result this structure can produce, and it is invisible if you only ever have one box.
+
+## The adapter contract (added 2026-12-02, after it cost three wrong readings)
+
+`HIERARCHY.md` asked every track for "an adapter the harness can call" and never said what calling one
+looks like. Ten adapters arrived with five entry-point conventions and three argument shapes. The cost
+was not theoretical: three separate conclusions in this project were wrong because of it, and all
+three were mine to publish.
+
+1. **"Nine of ten skills are unscorable"** (loop tick 11) - I had assumed every adapter took
+   `call(list_of_changes)`.
+2. **"Only one of ten emits a numeric score"** (D-065) - five of the six that do nest theirs, and my
+   extractor read only top-level keys.
+3. **"backbone_geometry answers 2 of 50, and 0 of 760"** (D-065, D-066) - it rejects the argument shape
+   I was sending and returns `{"error": ...}`, which my scorer counted as a response. Called correctly
+   it answers all 760.
+
+So, for every skill adapter from now on. This is a contract, not a style note: a deliverable that does
+not meet it cannot be measured, and an unmeasurable skill is indistinguishable from an absent one.
+
+**One entry point, named `call`, taking one argument.**
+
+```python
+def call(request: dict) -> dict:
+    """request: {"changes": [{"gene", "position", "ref_aa", "alt_aa"}, ...], **options}"""
+```
+
+- `changes` is always a **list**, even of one. Never positional `call(gene, position, ...)`: a
+  positional signature cannot be called generically and cannot be batched.
+- Return `{"results": [...]}` with **one entry per change, in the order received**. A change the skill
+  cannot answer still gets an entry.
+
+**Every result entry carries these four fields.**
+
+| field | type | meaning |
+|---|---|---|
+| `call` | string | the verdict in this skill's own vocabulary, or an abstention |
+| `severity` | number or null | **higher means more damaging**, on any scale. Null only when the skill genuinely has no ordering for this change. |
+| `confidence` | string | the skill's own word for how much weight to put on it |
+| `cannot_say` | list of strings | what this answer does NOT establish |
+
+`severity` is the field the contract exists for. Without a number with a declared direction, a skill
+cannot be ranked, thresholded, weighted, ensembled or measured threshold-free - and AUROC is the only
+measure that survives this project's badly-placed cuts (D-056, D-066). Four of the ten adapters emit
+no number anywhere at any nesting depth, which is why they have never been measured at all.
+
+**Errors are not answers.** A refusal to parse the request returns `{"error": "..."}` at the TOP level
+and nothing else. A per-change failure is a result entry with `call` set to an abstention and
+`severity: null`. A scorer must be able to tell "I called you wrongly" from "you looked and could not
+say", and mixing them is what produced reading 3 above.
+
+**A measured limitation travels with the answer, not with the documentation.** If a skill's committed
+classes have not been shown to differ in outcome, every committed answer says so - see
+`backbone_geometry_adapter.py`'s `measured_sorting_caveat`, which is attached to each
+`fatal_by_physics` and `tolerated_by_physics` call and left off its honest abstentions. An agent reads
+answers; it does not read our notes.

@@ -224,7 +224,7 @@ def number_of(obj):
     binary coefficient understates it. AUROC asks only whether the skill ORDERS fatal above tolerated.
     A box can fix a threshold afterwards; it cannot fix an ordering.
     """
-    if not isinstance(obj, dict):
+    if not isinstance(obj, dict) or is_error(obj):
         return None
     nums = flat_numbers(obj)
     for want in SEVERITY_KEYS:
@@ -256,9 +256,26 @@ def auroc(scored):
     return (wins + 0.5 * ties) / (len(pos) * len(neg))
 
 
+def is_error(obj):
+    """An adapter's refusal-to-parse, which must never be counted as an answer.
+
+    This cost three wrong readings. An adapter handed the wrong argument shape returns something like
+    {"error": "the request must be a JSON object with a 'changes' list"}, and a scorer that counts
+    "did a dict come back" counts that as a response. backbone_geometry was reported at 4% coverage
+    and then at "severity on 0 of 760" on exactly this basis, when the truth was that I was calling it
+    wrongly and tallying its complaints.
+    """
+    if not isinstance(obj, dict):
+        return False
+    if "error" in obj and obj.get("error"):
+        return True
+    keys = {k.lower() for k in obj}
+    return keys and keys <= {"error", "errors", "message", "detail", "problem", "problems"}
+
+
 def verdict_of(obj):
     """Pull a call out of whatever shape came back; None means the skill made no call."""
-    if obj is None:
+    if obj is None or is_error(obj):
         return None
     if isinstance(obj, dict):
         for k in ("verdict", "call", "prediction", "label", "outcome", "classification"):
@@ -319,6 +336,8 @@ def score_one(name, rel, cases, verbose=False):
         got = fn(changes)
         if not isinstance(got, list) or len(got) != len(changes):
             continue
+        if all(is_error(r) for r in got):
+            continue                      # the adapter rejected this argument shape outright
         n = sum(1 for r in got if verdict_of(r) is not None)
         if best is None or n > best[0]:
             best, how = (n, got), label

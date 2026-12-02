@@ -67,6 +67,28 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _SKILL = os.path.join(os.path.dirname(_HERE), "backbone_geometry.py")
 
 
+# ---------------------------------------------------------------------------- measured limitation
+# Added 2026-12-02 after measuring this skill's own classes against held-back-nothing truth: the 760
+# measurable labelled missense changes of the 39-gene panel (labels an agent can buy; no held-out
+# truth used). The result an agent needs to be told:
+#
+#     physics_has_nothing_to_say   724 of 760   fatal rate 47.24%
+#     tolerated_by_physics          27 of 760   fatal rate 74.07%
+#     fatal_by_physics               9 of 760   fatal rate 55.56%
+#
+# This skill COMMITS on 36 of 760 changes - 4.7 per cent - and its two committed classes have NOT
+# been shown to differ in fatal rate. At 9 and 27 changes they cannot be told apart, and the point
+# estimates run the wrong way round. So a `fatal_by_physics` or `tolerated_by_physics` call from this
+# skill is a geometric observation, not evidence about survival, and the caveat below says so in every
+# answer rather than leaving an agent to infer it from a confident-sounding reason string.
+MEASURED_SORTING_CAVEAT = (
+    "This skill commits on about 5 per cent of changes, and on the 760 measurable labelled changes of "
+    "this panel its fatal_by_physics and tolerated_by_physics classes have NOT been shown to differ in "
+    "how often they are actually fatal (9 and 27 changes respectively - too few to tell apart, with "
+    "the point estimates running the wrong way round). Treat a call from this skill as a statement "
+    "about backbone geometry, not as evidence about whether the cell lives."
+)
+
 def _load_skill():
     spec = importlib.util.spec_from_file_location("ffff_backbone_geometry", _SKILL)
     mod = importlib.util.module_from_spec(spec)
@@ -160,6 +182,7 @@ def _grounded_in(store, genes):
 
 
 def _trim(verdict):
+    # every answer carries the measured limitation above, not only the favourable parts
     """What leaves this process. No file paths, no repository contents, and every
     number beside the thing that produced it."""
     c = verdict.get("contour_layer") or {}
@@ -287,6 +310,10 @@ def handle(request, store=None):
         out = _trim(r)
         out["index"] = i
         out["refused"] = False
+        # Every committed call carries the measured limitation, on the answer itself rather than only
+        # in a summary field an agent may never read.
+        if str(out.get("call", "")) in ("fatal_by_physics", "tolerated_by_physics"):
+            out["measured_sorting_caveat"] = MEASURED_SORTING_CAVEAT
         verdicts.append(out)
         genes.add(str(ch["gene"]))
 
@@ -316,7 +343,7 @@ def handle(request, store=None):
                               "fatal branch.",
             "measured_by": "python -P aiscientist/skills/backbone_geometry.py --coverage",
         },
-        "cannot_say": bg.WHAT_IT_CANNOT_SAY,
+        "cannot_say": list(bg.WHAT_IT_CANNOT_SAY) + [MEASURED_SORTING_CAVEAT],
     }
 
 
