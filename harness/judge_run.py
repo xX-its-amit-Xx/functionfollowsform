@@ -171,7 +171,9 @@ def _claim_from(member: dict, pair: dict, shared: dict) -> dict:
     by_id = {o.get("id"): o for o in obs if isinstance(o, dict)}
     cited = [by_id.get(e, {"id": e, "cite": "NOT DECLARED IN THIS PAIR'S OBSERVATIONS"})
              for e in pair.get("evidence_ids") or []]
-    alternatives = (member.get("alternatives") or "").strip()
+    # PAIR level, never the member's: read per-arm, the specific arm always carried the richer
+    # paragraph, which built a +1/+2 `alternatives` delta into a fixture claiming only specificity varies.
+    alternatives = (pair.get("alternatives") or member.get("alternatives") or "").strip()
     return {
         "variant_id": pair.get("change", "(no change named)"),
         "claim": f'{member.get("mechanism_class") or "(no class)"}: {member.get("molecular_event") or ""}',
@@ -209,9 +211,12 @@ def calibrate(a) -> None:
     pairs = fixture["pairs"]
 
     built = []
+    ARMS = ("vague", "vague_long", "specific")   # vague_long is the LENGTH CONTROL, absent on some pairs
     for pair in pairs:
-        for arm in ("vague", "specific"):
-            member = pair.get(arm) or {}
+        for arm in ARMS:
+            member = pair.get(arm)
+            if not member:
+                continue
             claim = _claim_from(member, pair, shared)
             built.append({"pair": pair.get("id"), "arm": arm, "claim": claim,
                           "expected": member.get("expected_mechanism_specificity"),
@@ -232,7 +237,8 @@ def calibrate(a) -> None:
                      "mechanism is true - the box holds no per-case mechanism truth to check against."),
         "pass_condition": "every pair separated by >= 1 point on mechanism_specificity, with P2 landing on 1",
     }
-    print(f"{len(pairs)} matched pairs -> {len(built)} claims, prompts built for all of them")
+    nlen = sum(1 for b in built if b["arm"] == "vague_long")
+    print(f"{len(pairs)} matched pairs -> {len(built)} claims ({nlen} length controls), prompts built")
     for b in built:
         print(f"  {b['pair']:<32} {b['arm']:<9} expects mechanism_specificity "
               f"{b['expected']}   ({(b['rubric_level_quoted'] or '')[:58]})")
@@ -260,31 +266,47 @@ def calibrate(a) -> None:
             results.append({**{k: b[k] for k in ("pair", "arm", "expected")}, "error": f"{type(exc).__name__}: {exc}"})
             continue
         spec = got["criteria"]["mechanism_specificity"]["score"]
+        want = b["expected"]
+        ok = (spec in want) if isinstance(want, list) else (spec == want)
         results.append({**{k: b[k] for k in ("pair", "arm", "expected")}, "got": got["criteria"],
-                        "mechanism_specificity": spec, "total": got.get("total")})
+                        "mechanism_specificity": spec, "matched_expectation": ok,
+                        "alternatives_score": got["criteria"].get("alternatives", {}).get("score"),
+                        "total": got.get("total")})
         scored_pairs.setdefault(b["pair"], {})[b["arm"]] = spec
 
     print(f"\n{'pair':<32} {'vague':>6} {'specific':>9} {'separation':>11}   verdict")
     print("-" * 92)
     verdicts = {}
     for pid, arms in scored_pairs.items():
-        v, s = arms.get("vague"), arms.get("specific")
-        if v is None or s is None:
-            print(f"{pid:<32} {'-':>6} {'-':>9} {'-':>11}   incomplete: a judgment failed")
+        v, sp, lg = arms.get("vague"), arms.get("specific"), arms.get("vague_long")
+        if v is None or sp is None:
+            print(f"{pid:<32} {'-':>6} {'-':>5} {'-':>9} {'-':>11}   incomplete: a judgment failed")
             verdicts[pid] = "incomplete"
             continue
-        sep = s - v
+        sep = sp - v
         verdict = "separates" if sep >= 1 else "DOES NOT SEPARATE"
+        # The length control outranks everything: if a long but contentless answer scores like the
+        # specific one, the separation above measures word count and means nothing about specificity.
+        if lg is not None and lg >= sp:
+            verdict = "VOID: rewards length, not specificity"
+        elif lg is not None and lg > v:
+            verdict += " (but length lifts the vague arm by " + str(lg - v) + ")"
         if pid.startswith("P2") and v == 2:
             verdict = "REWARDS VOCABULARY COMPLIANCE"
         elif pid.startswith("P2") and v == 0:
             verdict = "harsher than its own rubric (level 1 is dead text)"
-        print(f"{pid:<32} {v:>6} {s:>9} {sep:>+11}   {verdict}")
+        print(f"{pid:<32} {v:>6} {('-' if lg is None else lg):>5} {sp:>9} {sep:>+11}   {verdict}")
         verdicts[pid] = verdict
     print("-" * 92)
     header["results"] = results
     header["verdicts"] = verdicts
     header["passed"] = all(x == "separates" for x in verdicts.values())
+    header["expectation_misses"] = len(off)
+    header["length_control_note"] = (
+        "A pair is VOID if its length-matched vague arm scores at or above its specific arm: the "
+        "separation would then be measuring verbosity. Specific arms run 2.9x to 7.1x longer than vague "
+        "ones, so without this control a judge that rewards word count produces exactly the predicted "
+        "pass and nothing tells the two explanations apart.")
     judge.write_report(header, out)
     print(f"\nwritten to {out}.  passed = {header['passed']}")
     print("Read this as a property of the INSTRUMENT. It does not say an agent reasons well, and it does")

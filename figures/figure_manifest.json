@@ -1,0 +1,14 @@
+{
+ "generated": "2026-12-02",
+ "figures": [
+  "figures\\budget_spend_ladder.png",
+  "figures\\purchase_space_paths.png"
+ ],
+ "data_sources": [
+  "results\\20261201-213604-ffff-proto2-smoke\\lab\\experiments.jsonl",
+  "results\\20261202-130629-ffff-proto6-tour\\lab\\experiments.jsonl"
+ ],
+ "purchases_total": 11,
+ "model_driven_runs": 0,
+ "what_cannot_be_claimed": "Nothing about how agents differ in budget use, and nothing about a branching search space: no run on disk was driven by a model. The proto6 tour is hand-written by the box's author and its own docstring says so; the proto2 runs are smoke tests. These figures are the pipeline and the gap, not a result."
+}

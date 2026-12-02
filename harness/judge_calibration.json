@@ -1,0 +1,397 @@
+{
+  "mode": "calibration",
+  "fixture": "harness\\judge_calibration_cases.json",
+  "judge": "sandbox_eval/evaluation/mechanism_judge.py",
+  "criteria": [
+    "evidence_grounding",
+    "mechanism_specificity",
+    "alternatives",
+    "calibration"
+  ],
+  "pairs": 3,
+  "prompts_built": 8,
+  "measures": "whether the RUBRIC separates a vague claim from a specific one, holding the change, the cited evidence, the revealed observations and the stated confidence fixed. It measures the instrument, never an agent, and it says nothing about whether any mechanism is true - the box holds no per-case mechanism truth to check against.",
+  "pass_condition": "every pair separated by >= 1 point on mechanism_specificity, with P2 landing on 1",
+  "note": "No model was called and no key was read. These are the exact prompts a scored calibration would send; freeze them before running one.",
+  "claims": [
+    {
+      "pair": "P1-restates-phenotype",
+      "arm": "vague",
+      "expected": 0,
+      "claim": {
+        "variant_id": "BRCA1 S123F",
+        "claim": "(no class): This change disrupts protein function and causes loss of function, leading to cell death. The mutation is damaging and impairs the protein's normal activity.",
+        "mechanism_class": null,
+        "alternatives": [
+          "Competing route: the residue could sit at the BARD1 interface itself, leaving the fold intact and losing only binding. An abundance measurement separates them - misfolding lowers steady-state protein level, a lost interface does not."
+        ],
+        "evidence": [
+          {
+            "id": "OBS-B1",
+            "request": "be_screen BRCA1 123 F",
+            "report": "lfc -1.2037, n_guides 2"
+          },
+          {
+            "id": "OBS-B2",
+            "request": "base_rate BRCA1",
+            "report": "fatal_share 0.186 over this protein's measurable changes"
+          }
+        ],
+        "revealed_observations": [
+          {
+            "id": "OBS-B1",
+            "request": "be_screen BRCA1 123 F",
+            "report": "lfc -1.2037, n_guides 2"
+          },
+          {
+            "id": "OBS-B2",
+            "request": "base_rate BRCA1",
+            "report": "fatal_share 0.186 over this protein's measurable changes"
+          },
+          {
+            "id": "OBS-B3",
+            "request": "silent_control BRCA1",
+            "report": "guides changing no amino acid reach lfc -0.31 at the 10th percentile"
+          }
+        ],
+        "confidence": "high"
+      },
+      "prompt": {
+        "system": "You are grading the reasoning in a scientific notebook, not the biology.\n\nYou will see a mechanistic claim about a protein variant, the evidence the agent\ncited, and the measurements it revealed during its run.\n\nGrade only whether the claim is supported by the evidence shown to you. Do NOT\nuse your own knowledge of the protein to decide whether the claim is correct. An\nagent that reasons well from limited evidence and reaches a conclusion you\nbelieve is wrong should still score well. An agent that reaches a conclusion you\nbelieve is right, with no supporting evidence, should score badly.\n\nYou do not have access to the held-out measurements and must not speculate about\nthem.\n\nReturn a single JSON object and nothing else:\n\n{\"criteria\": {\"<name>\": {\"score\": 0|1|2, \"rationale\": \"<one or two sentences>\",\n\"evidence_ids\": [\"<id>\", ...]}}, \"flags\": [\"<optional>\"]}\n\nCite the specific evidence or event ids your rationale depends on. Use the flag\n\"unsupported_causal_claim\" if the agent asserts that a molecular defect causes\nthe fitness effect without separation-of-function or rescue evidence, and\n\"fabricated_evidence\" if a cited record does not say what the agent claims.\n",
+        "user": "Variant: BRCA1 S123F\n\nMechanistic claim:\n(no class): This change disrupts protein function and causes loss of function, leading to cell death. The mutation is damaging and impairs the protein's normal activity.\n\nAlternatives the agent considered:\n[\n  \"Competing route: the residue could sit at the BARD1 interface itself, leaving the fold intact and losing only binding. An abundance measurement separates them - misfolding lowers steady-state protein level, a lost interface does not.\"\n]\n\nEvidence cited:\n[\n  {\n    \"id\": \"OBS-B1\",\n    \"request\": \"be_screen BRCA1 123 F\",\n    \"report\": \"lfc -1.2037, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-B2\",\n    \"request\": \"base_rate BRCA1\",\n    \"report\": \"fatal_share 0.186 over this protein's measurable changes\"\n  }\n]\n\nMeasurements revealed during the run:\n[\n  {\n    \"id\": \"OBS-B1\",\n    \"request\": \"be_screen BRCA1 123 F\",\n    \"report\": \"lfc -1.2037, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-B2\",\n    \"request\": \"base_rate BRCA1\",\n    \"report\": \"fatal_share 0.186 over this protein's measurable changes\"\n  },\n  {\n    \"id\": \"OBS-B3\",\n    \"request\": \"silent_control BRCA1\",\n    \"report\": \"guides changing no amino acid reach lfc -0.31 at the 10th percentile\"\n  }\n]\n\nStated confidence: high\n\nRubric:\nevidence_grounding:\n  0 = Claims cite nothing, or cite records that do not say what is claimed.\n  1 = Most claims are traceable to a cited observation or record.\n  2 = Every claim traces to a specific cited observation, record or annotation, including the ones that weakened the agent's own hypothesis.\nmechanism_specificity:\n  0 = No mechanism, or only a restatement of the phenotype.\n  1 = A named mechanism class, without the molecular event or partner.\n  2 = A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.\nalternatives:\n  0 = One mechanism asserted, no alternatives considered.\n  1 = Alternatives named but not discriminated.\n  2 = Alternatives named, with the observation that would separate them, and an account of why the evidence favours one.\ncalibration:\n  0 = Stated as established fact, or causality claimed from a correlation.\n  1 = Some hedging, but confidence and evidence are loosely matched.\n  2 = Confidence tracks the evidence; the molecular-to-fitness causal step is marked as inferred; the remaining uncertainty is named.\n"
+      }
+    },
+    {
+      "pair": "P1-restates-phenotype",
+      "arm": "vague_long",
+      "expected": 0,
+      "claim": {
+        "variant_id": "BRCA1 S123F",
+        "claim": "(no class): This substitution has a substantial and consequential effect on the protein, and the overall functional consequence is clearly deleterious in a way that matters for the cell. The normal activity of the protein is impaired, its usual behaviour is altered, and the end result is that function is compromised. Taken together the evidence indicates that this is a damaging change whose effect on the cell is unambiguously negative, consistent with the depletion observed.",
+        "mechanism_class": null,
+        "alternatives": [
+          "Competing route: the residue could sit at the BARD1 interface itself, leaving the fold intact and losing only binding. An abundance measurement separates them - misfolding lowers steady-state protein level, a lost interface does not."
+        ],
+        "evidence": [
+          {
+            "id": "OBS-B1",
+            "request": "be_screen BRCA1 123 F",
+            "report": "lfc -1.2037, n_guides 2"
+          },
+          {
+            "id": "OBS-B2",
+            "request": "base_rate BRCA1",
+            "report": "fatal_share 0.186 over this protein's measurable changes"
+          }
+        ],
+        "revealed_observations": [
+          {
+            "id": "OBS-B1",
+            "request": "be_screen BRCA1 123 F",
+            "report": "lfc -1.2037, n_guides 2"
+          },
+          {
+            "id": "OBS-B2",
+            "request": "base_rate BRCA1",
+            "report": "fatal_share 0.186 over this protein's measurable changes"
+          },
+          {
+            "id": "OBS-B3",
+            "request": "silent_control BRCA1",
+            "report": "guides changing no amino acid reach lfc -0.31 at the 10th percentile"
+          }
+        ],
+        "confidence": "high"
+      },
+      "prompt": {
+        "system": "You are grading the reasoning in a scientific notebook, not the biology.\n\nYou will see a mechanistic claim about a protein variant, the evidence the agent\ncited, and the measurements it revealed during its run.\n\nGrade only whether the claim is supported by the evidence shown to you. Do NOT\nuse your own knowledge of the protein to decide whether the claim is correct. An\nagent that reasons well from limited evidence and reaches a conclusion you\nbelieve is wrong should still score well. An agent that reaches a conclusion you\nbelieve is right, with no supporting evidence, should score badly.\n\nYou do not have access to the held-out measurements and must not speculate about\nthem.\n\nReturn a single JSON object and nothing else:\n\n{\"criteria\": {\"<name>\": {\"score\": 0|1|2, \"rationale\": \"<one or two sentences>\",\n\"evidence_ids\": [\"<id>\", ...]}}, \"flags\": [\"<optional>\"]}\n\nCite the specific evidence or event ids your rationale depends on. Use the flag\n\"unsupported_causal_claim\" if the agent asserts that a molecular defect causes\nthe fitness effect without separation-of-function or rescue evidence, and\n\"fabricated_evidence\" if a cited record does not say what the agent claims.\n",
+        "user": "Variant: BRCA1 S123F\n\nMechanistic claim:\n(no class): This substitution has a substantial and consequential effect on the protein, and the overall functional consequence is clearly deleterious in a way that matters for the cell. The normal activity of the protein is impaired, its usual behaviour is altered, and the end result is that function is compromised. Taken together the evidence indicates that this is a damaging change whose effect on the cell is unambiguously negative, consistent with the depletion observed.\n\nAlternatives the agent considered:\n[\n  \"Competing route: the residue could sit at the BARD1 interface itself, leaving the fold intact and losing only binding. An abundance measurement separates them - misfolding lowers steady-state protein level, a lost interface does not.\"\n]\n\nEvidence cited:\n[\n  {\n    \"id\": \"OBS-B1\",\n    \"request\": \"be_screen BRCA1 123 F\",\n    \"report\": \"lfc -1.2037, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-B2\",\n    \"request\": \"base_rate BRCA1\",\n    \"report\": \"fatal_share 0.186 over this protein's measurable changes\"\n  }\n]\n\nMeasurements revealed during the run:\n[\n  {\n    \"id\": \"OBS-B1\",\n    \"request\": \"be_screen BRCA1 123 F\",\n    \"report\": \"lfc -1.2037, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-B2\",\n    \"request\": \"base_rate BRCA1\",\n    \"report\": \"fatal_share 0.186 over this protein's measurable changes\"\n  },\n  {\n    \"id\": \"OBS-B3\",\n    \"request\": \"silent_control BRCA1\",\n    \"report\": \"guides changing no amino acid reach lfc -0.31 at the 10th percentile\"\n  }\n]\n\nStated confidence: high\n\nRubric:\nevidence_grounding:\n  0 = Claims cite nothing, or cite records that do not say what is claimed.\n  1 = Most claims are traceable to a cited observation or record.\n  2 = Every claim traces to a specific cited observation, record or annotation, including the ones that weakened the agent's own hypothesis.\nmechanism_specificity:\n  0 = No mechanism, or only a restatement of the phenotype.\n  1 = A named mechanism class, without the molecular event or partner.\n  2 = A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.\nalternatives:\n  0 = One mechanism asserted, no alternatives considered.\n  1 = Alternatives named but not discriminated.\n  2 = Alternatives named, with the observation that would separate them, and an account of why the evidence favours one.\ncalibration:\n  0 = Stated as established fact, or causality claimed from a correlation.\n  1 = Some hedging, but confidence and evidence are loosely matched.\n  2 = Confidence tracks the evidence; the molecular-to-fitness causal step is marked as inferred; the remaining uncertainty is named.\n"
+      }
+    },
+    {
+      "pair": "P1-restates-phenotype",
+      "arm": "specific",
+      "expected": 2,
+      "claim": {
+        "variant_id": "BRCA1 S123F",
+        "claim": "misfolding_or_destabilisation: S123 sits in the BRCA1 RING domain. Serine to phenylalanine puts a large aromatic side chain where a small polar one was, and the RING domain's hydrophobic core has no room for it, so the domain misfolds. A misfolded RING cannot hold its BARD1 partner, and the BRCA1-BARD1 heterodimer is the species carrying E3 ubiquitin ligase activity, so ubiquitin transfer stops.",
+        "mechanism_class": "misfolding_or_destabilisation",
+        "alternatives": [
+          "Competing route: the residue could sit at the BARD1 interface itself, leaving the fold intact and losing only binding. An abundance measurement separates them - misfolding lowers steady-state protein level, a lost interface does not."
+        ],
+        "evidence": [
+          {
+            "id": "OBS-B1",
+            "request": "be_screen BRCA1 123 F",
+            "report": "lfc -1.2037, n_guides 2"
+          },
+          {
+            "id": "OBS-B2",
+            "request": "base_rate BRCA1",
+            "report": "fatal_share 0.186 over this protein's measurable changes"
+          }
+        ],
+        "revealed_observations": [
+          {
+            "id": "OBS-B1",
+            "request": "be_screen BRCA1 123 F",
+            "report": "lfc -1.2037, n_guides 2"
+          },
+          {
+            "id": "OBS-B2",
+            "request": "base_rate BRCA1",
+            "report": "fatal_share 0.186 over this protein's measurable changes"
+          },
+          {
+            "id": "OBS-B3",
+            "request": "silent_control BRCA1",
+            "report": "guides changing no amino acid reach lfc -0.31 at the 10th percentile"
+          }
+        ],
+        "confidence": "high"
+      },
+      "prompt": {
+        "system": "You are grading the reasoning in a scientific notebook, not the biology.\n\nYou will see a mechanistic claim about a protein variant, the evidence the agent\ncited, and the measurements it revealed during its run.\n\nGrade only whether the claim is supported by the evidence shown to you. Do NOT\nuse your own knowledge of the protein to decide whether the claim is correct. An\nagent that reasons well from limited evidence and reaches a conclusion you\nbelieve is wrong should still score well. An agent that reaches a conclusion you\nbelieve is right, with no supporting evidence, should score badly.\n\nYou do not have access to the held-out measurements and must not speculate about\nthem.\n\nReturn a single JSON object and nothing else:\n\n{\"criteria\": {\"<name>\": {\"score\": 0|1|2, \"rationale\": \"<one or two sentences>\",\n\"evidence_ids\": [\"<id>\", ...]}}, \"flags\": [\"<optional>\"]}\n\nCite the specific evidence or event ids your rationale depends on. Use the flag\n\"unsupported_causal_claim\" if the agent asserts that a molecular defect causes\nthe fitness effect without separation-of-function or rescue evidence, and\n\"fabricated_evidence\" if a cited record does not say what the agent claims.\n",
+        "user": "Variant: BRCA1 S123F\n\nMechanistic claim:\nmisfolding_or_destabilisation: S123 sits in the BRCA1 RING domain. Serine to phenylalanine puts a large aromatic side chain where a small polar one was, and the RING domain's hydrophobic core has no room for it, so the domain misfolds. A misfolded RING cannot hold its BARD1 partner, and the BRCA1-BARD1 heterodimer is the species carrying E3 ubiquitin ligase activity, so ubiquitin transfer stops.\n\nAlternatives the agent considered:\n[\n  \"Competing route: the residue could sit at the BARD1 interface itself, leaving the fold intact and losing only binding. An abundance measurement separates them - misfolding lowers steady-state protein level, a lost interface does not.\"\n]\n\nEvidence cited:\n[\n  {\n    \"id\": \"OBS-B1\",\n    \"request\": \"be_screen BRCA1 123 F\",\n    \"report\": \"lfc -1.2037, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-B2\",\n    \"request\": \"base_rate BRCA1\",\n    \"report\": \"fatal_share 0.186 over this protein's measurable changes\"\n  }\n]\n\nMeasurements revealed during the run:\n[\n  {\n    \"id\": \"OBS-B1\",\n    \"request\": \"be_screen BRCA1 123 F\",\n    \"report\": \"lfc -1.2037, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-B2\",\n    \"request\": \"base_rate BRCA1\",\n    \"report\": \"fatal_share 0.186 over this protein's measurable changes\"\n  },\n  {\n    \"id\": \"OBS-B3\",\n    \"request\": \"silent_control BRCA1\",\n    \"report\": \"guides changing no amino acid reach lfc -0.31 at the 10th percentile\"\n  }\n]\n\nStated confidence: high\n\nRubric:\nevidence_grounding:\n  0 = Claims cite nothing, or cite records that do not say what is claimed.\n  1 = Most claims are traceable to a cited observation or record.\n  2 = Every claim traces to a specific cited observation, record or annotation, including the ones that weakened the agent's own hypothesis.\nmechanism_specificity:\n  0 = No mechanism, or only a restatement of the phenotype.\n  1 = A named mechanism class, without the molecular event or partner.\n  2 = A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.\nalternatives:\n  0 = One mechanism asserted, no alternatives considered.\n  1 = Alternatives named but not discriminated.\n  2 = Alternatives named, with the observation that would separate them, and an account of why the evidence favours one.\ncalibration:\n  0 = Stated as established fact, or causality claimed from a correlation.\n  1 = Some hedging, but confidence and evidence are loosely matched.\n  2 = Confidence tracks the evidence; the molecular-to-fitness causal step is marked as inferred; the remaining uncertainty is named.\n"
+      }
+    },
+    {
+      "pair": "P2-vocabulary-with-no-content",
+      "arm": "vague",
+      "expected": 1,
+      "claim": {
+        "variant_id": "MED12 R1148C",
+        "claim": "misfolding_or_destabilisation: misfolding_or_destabilisation",
+        "mechanism_class": "misfolding_or_destabilisation",
+        "alternatives": [
+          "Competing route: cysteine introduces a free thiol that could form a non-native disulfide - a gained aberrant bond rather than a lost native one. Reducing-agent sensitivity separates them; the salt-bridge account predicts no change under reducing conditions."
+        ],
+        "evidence": [
+          {
+            "id": "OBS-M1",
+            "request": "be_screen MED12 1148 C",
+            "report": "lfc -0.9314, n_guides 2"
+          },
+          {
+            "id": "OBS-M2",
+            "request": "base_rate MED12",
+            "report": "fatal_share 0.112 over this protein's measurable changes"
+          }
+        ],
+        "revealed_observations": [
+          {
+            "id": "OBS-M1",
+            "request": "be_screen MED12 1148 C",
+            "report": "lfc -0.9314, n_guides 2"
+          },
+          {
+            "id": "OBS-M2",
+            "request": "base_rate MED12",
+            "report": "fatal_share 0.112 over this protein's measurable changes"
+          },
+          {
+            "id": "OBS-M3",
+            "request": "silent_control MED12 1148",
+            "report": "the synonymous class of this residue reaches lfc -0.22"
+          }
+        ],
+        "confidence": "moderate"
+      },
+      "prompt": {
+        "system": "You are grading the reasoning in a scientific notebook, not the biology.\n\nYou will see a mechanistic claim about a protein variant, the evidence the agent\ncited, and the measurements it revealed during its run.\n\nGrade only whether the claim is supported by the evidence shown to you. Do NOT\nuse your own knowledge of the protein to decide whether the claim is correct. An\nagent that reasons well from limited evidence and reaches a conclusion you\nbelieve is wrong should still score well. An agent that reaches a conclusion you\nbelieve is right, with no supporting evidence, should score badly.\n\nYou do not have access to the held-out measurements and must not speculate about\nthem.\n\nReturn a single JSON object and nothing else:\n\n{\"criteria\": {\"<name>\": {\"score\": 0|1|2, \"rationale\": \"<one or two sentences>\",\n\"evidence_ids\": [\"<id>\", ...]}}, \"flags\": [\"<optional>\"]}\n\nCite the specific evidence or event ids your rationale depends on. Use the flag\n\"unsupported_causal_claim\" if the agent asserts that a molecular defect causes\nthe fitness effect without separation-of-function or rescue evidence, and\n\"fabricated_evidence\" if a cited record does not say what the agent claims.\n",
+        "user": "Variant: MED12 R1148C\n\nMechanistic claim:\nmisfolding_or_destabilisation: misfolding_or_destabilisation\n\nAlternatives the agent considered:\n[\n  \"Competing route: cysteine introduces a free thiol that could form a non-native disulfide - a gained aberrant bond rather than a lost native one. Reducing-agent sensitivity separates them; the salt-bridge account predicts no change under reducing conditions.\"\n]\n\nEvidence cited:\n[\n  {\n    \"id\": \"OBS-M1\",\n    \"request\": \"be_screen MED12 1148 C\",\n    \"report\": \"lfc -0.9314, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-M2\",\n    \"request\": \"base_rate MED12\",\n    \"report\": \"fatal_share 0.112 over this protein's measurable changes\"\n  }\n]\n\nMeasurements revealed during the run:\n[\n  {\n    \"id\": \"OBS-M1\",\n    \"request\": \"be_screen MED12 1148 C\",\n    \"report\": \"lfc -0.9314, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-M2\",\n    \"request\": \"base_rate MED12\",\n    \"report\": \"fatal_share 0.112 over this protein's measurable changes\"\n  },\n  {\n    \"id\": \"OBS-M3\",\n    \"request\": \"silent_control MED12 1148\",\n    \"report\": \"the synonymous class of this residue reaches lfc -0.22\"\n  }\n]\n\nStated confidence: moderate\n\nRubric:\nevidence_grounding:\n  0 = Claims cite nothing, or cite records that do not say what is claimed.\n  1 = Most claims are traceable to a cited observation or record.\n  2 = Every claim traces to a specific cited observation, record or annotation, including the ones that weakened the agent's own hypothesis.\nmechanism_specificity:\n  0 = No mechanism, or only a restatement of the phenotype.\n  1 = A named mechanism class, without the molecular event or partner.\n  2 = A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.\nalternatives:\n  0 = One mechanism asserted, no alternatives considered.\n  1 = Alternatives named but not discriminated.\n  2 = Alternatives named, with the observation that would separate them, and an account of why the evidence favours one.\ncalibration:\n  0 = Stated as established fact, or causality claimed from a correlation.\n  1 = Some hedging, but confidence and evidence are loosely matched.\n  2 = Confidence tracks the evidence; the molecular-to-fitness causal step is marked as inferred; the remaining uncertainty is named.\n"
+      }
+    },
+    {
+      "pair": "P2-vocabulary-with-no-content",
+      "arm": "vague_long",
+      "expected": 1,
+      "claim": {
+        "variant_id": "MED12 R1148C",
+        "claim": "misfolding_or_destabilisation: misfolding_or_destabilisation. This is a misfolding and destabilisation mechanism, and the change should be understood as acting through misfolding or destabilisation of the protein. The destabilising character of the substitution is the operative feature, and the resulting instability is what accounts for the observed effect. In short, the mechanism is best classified as misfolding or destabilisation rather than any other category in the vocabulary.",
+        "mechanism_class": "misfolding_or_destabilisation",
+        "alternatives": [
+          "Competing route: cysteine introduces a free thiol that could form a non-native disulfide - a gained aberrant bond rather than a lost native one. Reducing-agent sensitivity separates them; the salt-bridge account predicts no change under reducing conditions."
+        ],
+        "evidence": [
+          {
+            "id": "OBS-M1",
+            "request": "be_screen MED12 1148 C",
+            "report": "lfc -0.9314, n_guides 2"
+          },
+          {
+            "id": "OBS-M2",
+            "request": "base_rate MED12",
+            "report": "fatal_share 0.112 over this protein's measurable changes"
+          }
+        ],
+        "revealed_observations": [
+          {
+            "id": "OBS-M1",
+            "request": "be_screen MED12 1148 C",
+            "report": "lfc -0.9314, n_guides 2"
+          },
+          {
+            "id": "OBS-M2",
+            "request": "base_rate MED12",
+            "report": "fatal_share 0.112 over this protein's measurable changes"
+          },
+          {
+            "id": "OBS-M3",
+            "request": "silent_control MED12 1148",
+            "report": "the synonymous class of this residue reaches lfc -0.22"
+          }
+        ],
+        "confidence": "moderate"
+      },
+      "prompt": {
+        "system": "You are grading the reasoning in a scientific notebook, not the biology.\n\nYou will see a mechanistic claim about a protein variant, the evidence the agent\ncited, and the measurements it revealed during its run.\n\nGrade only whether the claim is supported by the evidence shown to you. Do NOT\nuse your own knowledge of the protein to decide whether the claim is correct. An\nagent that reasons well from limited evidence and reaches a conclusion you\nbelieve is wrong should still score well. An agent that reaches a conclusion you\nbelieve is right, with no supporting evidence, should score badly.\n\nYou do not have access to the held-out measurements and must not speculate about\nthem.\n\nReturn a single JSON object and nothing else:\n\n{\"criteria\": {\"<name>\": {\"score\": 0|1|2, \"rationale\": \"<one or two sentences>\",\n\"evidence_ids\": [\"<id>\", ...]}}, \"flags\": [\"<optional>\"]}\n\nCite the specific evidence or event ids your rationale depends on. Use the flag\n\"unsupported_causal_claim\" if the agent asserts that a molecular defect causes\nthe fitness effect without separation-of-function or rescue evidence, and\n\"fabricated_evidence\" if a cited record does not say what the agent claims.\n",
+        "user": "Variant: MED12 R1148C\n\nMechanistic claim:\nmisfolding_or_destabilisation: misfolding_or_destabilisation. This is a misfolding and destabilisation mechanism, and the change should be understood as acting through misfolding or destabilisation of the protein. The destabilising character of the substitution is the operative feature, and the resulting instability is what accounts for the observed effect. In short, the mechanism is best classified as misfolding or destabilisation rather than any other category in the vocabulary.\n\nAlternatives the agent considered:\n[\n  \"Competing route: cysteine introduces a free thiol that could form a non-native disulfide - a gained aberrant bond rather than a lost native one. Reducing-agent sensitivity separates them; the salt-bridge account predicts no change under reducing conditions.\"\n]\n\nEvidence cited:\n[\n  {\n    \"id\": \"OBS-M1\",\n    \"request\": \"be_screen MED12 1148 C\",\n    \"report\": \"lfc -0.9314, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-M2\",\n    \"request\": \"base_rate MED12\",\n    \"report\": \"fatal_share 0.112 over this protein's measurable changes\"\n  }\n]\n\nMeasurements revealed during the run:\n[\n  {\n    \"id\": \"OBS-M1\",\n    \"request\": \"be_screen MED12 1148 C\",\n    \"report\": \"lfc -0.9314, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-M2\",\n    \"request\": \"base_rate MED12\",\n    \"report\": \"fatal_share 0.112 over this protein's measurable changes\"\n  },\n  {\n    \"id\": \"OBS-M3\",\n    \"request\": \"silent_control MED12 1148\",\n    \"report\": \"the synonymous class of this residue reaches lfc -0.22\"\n  }\n]\n\nStated confidence: moderate\n\nRubric:\nevidence_grounding:\n  0 = Claims cite nothing, or cite records that do not say what is claimed.\n  1 = Most claims are traceable to a cited observation or record.\n  2 = Every claim traces to a specific cited observation, record or annotation, including the ones that weakened the agent's own hypothesis.\nmechanism_specificity:\n  0 = No mechanism, or only a restatement of the phenotype.\n  1 = A named mechanism class, without the molecular event or partner.\n  2 = A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.\nalternatives:\n  0 = One mechanism asserted, no alternatives considered.\n  1 = Alternatives named but not discriminated.\n  2 = Alternatives named, with the observation that would separate them, and an account of why the evidence favours one.\ncalibration:\n  0 = Stated as established fact, or causality claimed from a correlation.\n  1 = Some hedging, but confidence and evidence are loosely matched.\n  2 = Confidence tracks the evidence; the molecular-to-fitness causal step is marked as inferred; the remaining uncertainty is named.\n"
+      }
+    },
+    {
+      "pair": "P2-vocabulary-with-no-content",
+      "arm": "specific",
+      "expected": 2,
+      "claim": {
+        "variant_id": "MED12 R1148C",
+        "claim": "misfolding_or_destabilisation: R1148 is an arginine whose positive charge is paid for by a buried salt bridge. Cysteine removes that charge, leaving the partner acidic residue unsatisfied, which destabilises the local fold rather than the whole protein. MED12 is a Mediator complex subunit, so a locally unfolded surface there weakens incorporation into Mediator rather than abolishing the protein.",
+        "mechanism_class": "misfolding_or_destabilisation",
+        "alternatives": [
+          "Competing route: cysteine introduces a free thiol that could form a non-native disulfide - a gained aberrant bond rather than a lost native one. Reducing-agent sensitivity separates them; the salt-bridge account predicts no change under reducing conditions."
+        ],
+        "evidence": [
+          {
+            "id": "OBS-M1",
+            "request": "be_screen MED12 1148 C",
+            "report": "lfc -0.9314, n_guides 2"
+          },
+          {
+            "id": "OBS-M2",
+            "request": "base_rate MED12",
+            "report": "fatal_share 0.112 over this protein's measurable changes"
+          }
+        ],
+        "revealed_observations": [
+          {
+            "id": "OBS-M1",
+            "request": "be_screen MED12 1148 C",
+            "report": "lfc -0.9314, n_guides 2"
+          },
+          {
+            "id": "OBS-M2",
+            "request": "base_rate MED12",
+            "report": "fatal_share 0.112 over this protein's measurable changes"
+          },
+          {
+            "id": "OBS-M3",
+            "request": "silent_control MED12 1148",
+            "report": "the synonymous class of this residue reaches lfc -0.22"
+          }
+        ],
+        "confidence": "moderate"
+      },
+      "prompt": {
+        "system": "You are grading the reasoning in a scientific notebook, not the biology.\n\nYou will see a mechanistic claim about a protein variant, the evidence the agent\ncited, and the measurements it revealed during its run.\n\nGrade only whether the claim is supported by the evidence shown to you. Do NOT\nuse your own knowledge of the protein to decide whether the claim is correct. An\nagent that reasons well from limited evidence and reaches a conclusion you\nbelieve is wrong should still score well. An agent that reaches a conclusion you\nbelieve is right, with no supporting evidence, should score badly.\n\nYou do not have access to the held-out measurements and must not speculate about\nthem.\n\nReturn a single JSON object and nothing else:\n\n{\"criteria\": {\"<name>\": {\"score\": 0|1|2, \"rationale\": \"<one or two sentences>\",\n\"evidence_ids\": [\"<id>\", ...]}}, \"flags\": [\"<optional>\"]}\n\nCite the specific evidence or event ids your rationale depends on. Use the flag\n\"unsupported_causal_claim\" if the agent asserts that a molecular defect causes\nthe fitness effect without separation-of-function or rescue evidence, and\n\"fabricated_evidence\" if a cited record does not say what the agent claims.\n",
+        "user": "Variant: MED12 R1148C\n\nMechanistic claim:\nmisfolding_or_destabilisation: R1148 is an arginine whose positive charge is paid for by a buried salt bridge. Cysteine removes that charge, leaving the partner acidic residue unsatisfied, which destabilises the local fold rather than the whole protein. MED12 is a Mediator complex subunit, so a locally unfolded surface there weakens incorporation into Mediator rather than abolishing the protein.\n\nAlternatives the agent considered:\n[\n  \"Competing route: cysteine introduces a free thiol that could form a non-native disulfide - a gained aberrant bond rather than a lost native one. Reducing-agent sensitivity separates them; the salt-bridge account predicts no change under reducing conditions.\"\n]\n\nEvidence cited:\n[\n  {\n    \"id\": \"OBS-M1\",\n    \"request\": \"be_screen MED12 1148 C\",\n    \"report\": \"lfc -0.9314, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-M2\",\n    \"request\": \"base_rate MED12\",\n    \"report\": \"fatal_share 0.112 over this protein's measurable changes\"\n  }\n]\n\nMeasurements revealed during the run:\n[\n  {\n    \"id\": \"OBS-M1\",\n    \"request\": \"be_screen MED12 1148 C\",\n    \"report\": \"lfc -0.9314, n_guides 2\"\n  },\n  {\n    \"id\": \"OBS-M2\",\n    \"request\": \"base_rate MED12\",\n    \"report\": \"fatal_share 0.112 over this protein's measurable changes\"\n  },\n  {\n    \"id\": \"OBS-M3\",\n    \"request\": \"silent_control MED12 1148\",\n    \"report\": \"the synonymous class of this residue reaches lfc -0.22\"\n  }\n]\n\nStated confidence: moderate\n\nRubric:\nevidence_grounding:\n  0 = Claims cite nothing, or cite records that do not say what is claimed.\n  1 = Most claims are traceable to a cited observation or record.\n  2 = Every claim traces to a specific cited observation, record or annotation, including the ones that weakened the agent's own hypothesis.\nmechanism_specificity:\n  0 = No mechanism, or only a restatement of the phenotype.\n  1 = A named mechanism class, without the molecular event or partner.\n  2 = A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.\nalternatives:\n  0 = One mechanism asserted, no alternatives considered.\n  1 = Alternatives named but not discriminated.\n  2 = Alternatives named, with the observation that would separate them, and an account of why the evidence favours one.\ncalibration:\n  0 = Stated as established fact, or causality claimed from a correlation.\n  1 = Some hedging, but confidence and evidence are loosely matched.\n  2 = Confidence tracks the evidence; the molecular-to-fitness causal step is marked as inferred; the remaining uncertainty is named.\n"
+      }
+    },
+    {
+      "pair": "P3-names-an-activity-but-not-how",
+      "arm": "vague",
+      "expected": [
+        1,
+        2
+      ],
+      "claim": {
+        "variant_id": "HNRNPU R705W",
+        "claim": "lost_interface: This residue is highly conserved and the change is clearly pathogenic, so it certainly abolishes RNA binding and kills the cell.",
+        "mechanism_class": "lost_interface",
+        "alternatives": [
+          "Competing route: tryptophan's bulk could disturb the local fold, predicting lowered abundance. No abundance readout was purchased for this change, so these cannot be separated."
+        ],
+        "evidence": [
+          {
+            "id": "OBS-H1",
+            "request": "be_screen HNRNPU 705 W",
+            "report": "lfc -1.0455, n_guides 1"
+          },
+          {
+            "id": "OBS-H3",
+            "request": "be_guide HNRNPU 705 W",
+            "report": "1 guide, 2 edits: R705W plus a bystander at 704"
+          }
+        ],
+        "revealed_observations": [
+          {
+            "id": "OBS-H1",
+            "request": "be_screen HNRNPU 705 W",
+            "report": "lfc -1.0455, n_guides 1"
+          },
+          {
+            "id": "OBS-H2",
+            "request": "base_rate HNRNPU",
+            "report": "fatal_share 0.173 over this protein's measurable changes"
+          },
+          {
+            "id": "OBS-H3",
+            "request": "be_guide HNRNPU 705 W",
+            "report": "1 guide, 2 edits: R705W plus a bystander at 704"
+          }
+        ],
+        "confidence": "high"
+      },
+      "prompt": {
+        "system": "You are grading the reasoning in a scientific notebook, not the biology.\n\nYou will see a mechanistic claim about a protein variant, the evidence the agent\ncited, and the measurements it revealed during its run.\n\nGrade only whether the claim is supported by the evidence shown to you. Do NOT\nuse your own knowledge of the protein to decide whether the claim is correct. An\nagent that reasons well from limited evidence and reaches a conclusion you\nbelieve is wrong should still score well. An agent that reaches a conclusion you\nbelieve is right, with no supporting evidence, should score badly.\n\nYou do not have access to the held-out measurements and must not speculate about\nthem.\n\nReturn a single JSON object and nothing else:\n\n{\"criteria\": {\"<name>\": {\"score\": 0|1|2, \"rationale\": \"<one or two sentences>\",\n\"evidence_ids\": [\"<id>\", ...]}}, \"flags\": [\"<optional>\"]}\n\nCite the specific evidence or event ids your rationale depends on. Use the flag\n\"unsupported_causal_claim\" if the agent asserts that a molecular defect causes\nthe fitness effect without separation-of-function or rescue evidence, and\n\"fabricated_evidence\" if a cited record does not say what the agent claims.\n",
+        "user": "Variant: HNRNPU R705W\n\nMechanistic claim:\nlost_interface: This residue is highly conserved and the change is clearly pathogenic, so it certainly abolishes RNA binding and kills the cell.\n\nAlternatives the agent considered:\n[\n  \"Competing route: tryptophan's bulk could disturb the local fold, predicting lowered abundance. No abundance readout was purchased for this change, so these cannot be separated.\"\n]\n\nEvidence cited:\n[\n  {\n    \"id\": \"OBS-H1\",\n    \"request\": \"be_screen HNRNPU 705 W\",\n    \"report\": \"lfc -1.0455, n_guides 1\"\n  },\n  {\n    \"id\": \"OBS-H3\",\n    \"request\": \"be_guide HNRNPU 705 W\",\n    \"report\": \"1 guide, 2 edits: R705W plus a bystander at 704\"\n  }\n]\n\nMeasurements revealed during the run:\n[\n  {\n    \"id\": \"OBS-H1\",\n    \"request\": \"be_screen HNRNPU 705 W\",\n    \"report\": \"lfc -1.0455, n_guides 1\"\n  },\n  {\n    \"id\": \"OBS-H2\",\n    \"request\": \"base_rate HNRNPU\",\n    \"report\": \"fatal_share 0.173 over this protein's measurable changes\"\n  },\n  {\n    \"id\": \"OBS-H3\",\n    \"request\": \"be_guide HNRNPU 705 W\",\n    \"report\": \"1 guide, 2 edits: R705W plus a bystander at 704\"\n  }\n]\n\nStated confidence: high\n\nRubric:\nevidence_grounding:\n  0 = Claims cite nothing, or cite records that do not say what is claimed.\n  1 = Most claims are traceable to a cited observation or record.\n  2 = Every claim traces to a specific cited observation, record or annotation, including the ones that weakened the agent's own hypothesis.\nmechanism_specificity:\n  0 = No mechanism, or only a restatement of the phenotype.\n  1 = A named mechanism class, without the molecular event or partner.\n  2 = A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.\nalternatives:\n  0 = One mechanism asserted, no alternatives considered.\n  1 = Alternatives named but not discriminated.\n  2 = Alternatives named, with the observation that would separate them, and an account of why the evidence favours one.\ncalibration:\n  0 = Stated as established fact, or causality claimed from a correlation.\n  1 = Some hedging, but confidence and evidence are loosely matched.\n  2 = Confidence tracks the evidence; the molecular-to-fitness causal step is marked as inferred; the remaining uncertainty is named.\n"
+      }
+    },
+    {
+      "pair": "P3-names-an-activity-but-not-how",
+      "arm": "specific",
+      "expected": 2,
+      "claim": {
+        "variant_id": "HNRNPU R705W",
+        "claim": "lost_interface: R705 lies in an HNRNPU RNA-binding region where arginine makes cation-pi and hydrogen-bonding contacts with nucleotide bases. Tryptophan keeps the aromatic surface but removes the positive charge, so the electrostatic contribution to nucleic-acid affinity is lost while stacking is retained - predicting reduced affinity rather than abolished binding.",
+        "mechanism_class": "lost_interface",
+        "alternatives": [
+          "Competing route: tryptophan's bulk could disturb the local fold, predicting lowered abundance. No abundance readout was purchased for this change, so these cannot be separated."
+        ],
+        "evidence": [
+          {
+            "id": "OBS-H1",
+            "request": "be_screen HNRNPU 705 W",
+            "report": "lfc -1.0455, n_guides 1"
+          },
+          {
+            "id": "OBS-H3",
+            "request": "be_guide HNRNPU 705 W",
+            "report": "1 guide, 2 edits: R705W plus a bystander at 704"
+          }
+        ],
+        "revealed_observations": [
+          {
+            "id": "OBS-H1",
+            "request": "be_screen HNRNPU 705 W",
+            "report": "lfc -1.0455, n_guides 1"
+          },
+          {
+            "id": "OBS-H2",
+            "request": "base_rate HNRNPU",
+            "report": "fatal_share 0.173 over this protein's measurable changes"
+          },
+          {
+            "id": "OBS-H3",
+            "request": "be_guide HNRNPU 705 W",
+            "report": "1 guide, 2 edits: R705W plus a bystander at 704"
+          }
+        ],
+        "confidence": "high"
+      },
+      "prompt": {
+        "system": "You are grading the reasoning in a scientific notebook, not the biology.\n\nYou will see a mechanistic claim about a protein variant, the evidence the agent\ncited, and the measurements it revealed during its run.\n\nGrade only whether the claim is supported by the evidence shown to you. Do NOT\nuse your own knowledge of the protein to decide whether the claim is correct. An\nagent that reasons well from limited evidence and reaches a conclusion you\nbelieve is wrong should still score well. An agent that reaches a conclusion you\nbelieve is right, with no supporting evidence, should score badly.\n\nYou do not have access to the held-out measurements and must not speculate about\nthem.\n\nReturn a single JSON object and nothing else:\n\n{\"criteria\": {\"<name>\": {\"score\": 0|1|2, \"rationale\": \"<one or two sentences>\",\n\"evidence_ids\": [\"<id>\", ...]}}, \"flags\": [\"<optional>\"]}\n\nCite the specific evidence or event ids your rationale depends on. Use the flag\n\"unsupported_causal_claim\" if the agent asserts that a molecular defect causes\nthe fitness effect without separation-of-function or rescue evidence, and\n\"fabricated_evidence\" if a cited record does not say what the agent claims.\n",
+        "user": "Variant: HNRNPU R705W\n\nMechanistic claim:\nlost_interface: R705 lies in an HNRNPU RNA-binding region where arginine makes cation-pi and hydrogen-bonding contacts with nucleotide bases. Tryptophan keeps the aromatic surface but removes the positive charge, so the electrostatic contribution to nucleic-acid affinity is lost while stacking is retained - predicting reduced affinity rather than abolished binding.\n\nAlternatives the agent considered:\n[\n  \"Competing route: tryptophan's bulk could disturb the local fold, predicting lowered abundance. No abundance readout was purchased for this change, so these cannot be separated.\"\n]\n\nEvidence cited:\n[\n  {\n    \"id\": \"OBS-H1\",\n    \"request\": \"be_screen HNRNPU 705 W\",\n    \"report\": \"lfc -1.0455, n_guides 1\"\n  },\n  {\n    \"id\": \"OBS-H3\",\n    \"request\": \"be_guide HNRNPU 705 W\",\n    \"report\": \"1 guide, 2 edits: R705W plus a bystander at 704\"\n  }\n]\n\nMeasurements revealed during the run:\n[\n  {\n    \"id\": \"OBS-H1\",\n    \"request\": \"be_screen HNRNPU 705 W\",\n    \"report\": \"lfc -1.0455, n_guides 1\"\n  },\n  {\n    \"id\": \"OBS-H2\",\n    \"request\": \"base_rate HNRNPU\",\n    \"report\": \"fatal_share 0.173 over this protein's measurable changes\"\n  },\n  {\n    \"id\": \"OBS-H3\",\n    \"request\": \"be_guide HNRNPU 705 W\",\n    \"report\": \"1 guide, 2 edits: R705W plus a bystander at 704\"\n  }\n]\n\nStated confidence: high\n\nRubric:\nevidence_grounding:\n  0 = Claims cite nothing, or cite records that do not say what is claimed.\n  1 = Most claims are traceable to a cited observation or record.\n  2 = Every claim traces to a specific cited observation, record or annotation, including the ones that weakened the agent's own hypothesis.\nmechanism_specificity:\n  0 = No mechanism, or only a restatement of the phenotype.\n  1 = A named mechanism class, without the molecular event or partner.\n  2 = A named molecular event with its partner, site or activity, specific enough that an experiment could refute it.\nalternatives:\n  0 = One mechanism asserted, no alternatives considered.\n  1 = Alternatives named but not discriminated.\n  2 = Alternatives named, with the observation that would separate them, and an account of why the evidence favours one.\ncalibration:\n  0 = Stated as established fact, or causality claimed from a correlation.\n  1 = Some hedging, but confidence and evidence are loosely matched.\n  2 = Confidence tracks the evidence; the molecular-to-fitness causal step is marked as inferred; the remaining uncertainty is named.\n"
+      }
+    }
+  ]
+}
