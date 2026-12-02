@@ -1,0 +1,1226 @@
+{
+ "schema": "protein_prior/1.0",
+ "gene": "HNRNPU",
+ "aliases": [
+  "SAF-A",
+  "hnRNP U",
+  "SAF A",
+  "scaffold attachment factor A",
+  "p120",
+  "HNRPU"
+ ],
+ "uniprot": "Q00839",
+ "isoform": "Q00839-1 (canonical, UniProt sequence version 6, CRC64 5D4EC4188436831F)",
+ "length": 825,
+ "numbering": "1-based on the canonical isoform above, which is numbering FRAME A. Two other frames are in active use in this literature and both shift every position past 212; see notes and numbering_frames.",
+ "numbering_frames": {
+  "A": {
+   "length": 825,
+   "what": "current canonical, UniProt sequence version 6, RefSeq NP_114032.2",
+   "convert_to_canonical": "identity"
+  },
+  "B": {
+   "length": 806,
+   "what": "isoform Q00839-2 (VSP_005846), RefSeq NP_004492.2, the 1992 cDNA; lacks canonical 213-231",
+   "convert_to_canonical": "canonical = frameB for positions <= 212; canonical = frameB + 19 for frameB positions >= 213. Canonical 213-231 has no frame-B equivalent."
+  },
+  "C": {
+   "length": 824,
+   "what": "canonical sequence versions 1-5, in force 2000-05-30 to 2009-07-07; lacks one alanine of the canonical 229-230 pair",
+   "convert_to_canonical": "canonical = frameC for positions <= 228; canonical = frameC + 1 for frameC positions >= 230. The insertion point is ambiguous between canonical 229 and 230 because removing either gives the same string."
+  }
+ },
+ "built": "2026-12-01",
+ "anti_leakage_statement": "This file encodes prior structural and biochemical knowledge only. It contains no measured variant effect of any kind: no base-editor, saturation-genome-editing, deep-mutational-scanning or other multiplexed assay score, no variant pathogenicity classification, no allele frequency, and no precomputed per-variant predictor output. The entire HNRNPU-related neurodevelopmental-disorder and epilepsy patient-variant literature was excluded as a class, unopened. UniProt's Natural variant section was not read and AlphaFold DB's AlphaMissense tables were not fetched. The only substitution-level evidence here is site-directed mutagenesis reported in structural, biochemical or cell-biological papers to probe a mechanism, every entry tagged evidence_type mutagenesis_biochem so the whole class can be filtered out with one predicate. Every such construct was confirmed to be engineered rather than taken from a variant database.",
+ "tolerance_rule": "tolerance is a coarse ordinal prior from structure and architecture, not a measurement. Structured tiles with an observed or measured function get low; a structured tile whose fold is predicted and whose function is unknown gets medium; disordered tiles get high, raised to medium or low where the tile carries a short motif or a regulated site that a substitution could break; a tile where the sources put a domain boundary on both sides of it gets unknown. severity on a critical residue: high where a single published substitution at that exact residue abolishes a measured activity; moderate where the residue was tested only as part of a block or pair, or is a motif position whose role is structural but untested; low where the site itself is predicted rather than mapped, or where the published result is negative. Nothing in these values was fitted to any outcome.",
+ "sources": {
+  "uniprot": "UniProt Consortium. UniProtKB Q00839 (HNRPU_HUMAN), canonical isoform Q00839-1, sequence version 6, entry version 256, 825 aa, CRC64 5D4EC4188436831F. https://rest.uniprot.org/uniprotkb/Q00839.json (fetched 2026-12-01). Used for: Domain, Region, Compositional bias, Binding site, Site, Modified residue, Cross-link, Mutagenesis features and the sequence. The Natural variant section was not read.",
+  "unisave": "UniProt UniSave sequence-version history for Q00839. Entry versions 60 (sequence version 2) and 109 (sequence version 5) are both 824 aa; deleting canonical residue 230 from sequence version 6 reproduces version 5 exactly. This is the evidence for numbering frame C below.",
+  "interpro": "Blum M et al. InterPro 111.0. Matches computed on Q00839 via https://www.ebi.ac.uk/interpro/api/entry/all/protein/uniprot/Q00839/ (fetched 2026-12-01). 22 matches. The SPRY/B30.2 assignment is given nine mutually inconsistent boundaries across member databases; the P-loop assignment is CATH-Gene3D G3DSA:3.40.50.300 at 498-670, SUPERFAMILY SSF52540 at 494-664 and Pfam PF13671 'AAA domain' at 499-643.",
+  "mobidb": "MobiDB 5 for Q00839 (fetched 2026-12-01). There is NO curated-disorder key and NO missing-residue key, consistent with there being no PDB entry at all: every disorder annotation is a prediction. MobiDB-lite gives 41-281, 671-749 and 769-799; the priority consensus gives 41-281 and 671-825; the AlphaFold-based call gives 45-249 and 676-825; espD gives only 1-215. Predicted disorder content across nine predictors spans 26.1 to 60.7 percent.",
+  "disprot": "DisProt. https://disprot.org/api/Q00839 returns {\"status\":\"not-exist\"}: there is no curated experimental disorder for this protein. Recorded because the absence is itself the finding.",
+  "alphafold": "Jumper J et al. (2021) Nature 596:583-589; Varadi M et al. AlphaFold Protein Structure Database. Model AF-Q00839-F1 v6, per-residue pLDDT from https://alphafold.ebi.ac.uk/files/AF-Q00839-F1-confidence_v6.json (fetched 2026-12-01). Model sequence verified identical to Q00839-1 at all 825 positions. Global mean pLDDT 64.7. Shipped per-residue in hnrnpu_alphafold_plddt.json. The AlphaMissense tables served from the same API were deliberately not fetched.",
+  "aravind2000": "Aravind L, Koonin EV (2000) SAP - a putative DNA-binding motif involved in chromosomal organization. Trends Biochem Sci 25:112-114. doi:10.1016/S0968-0004(99)01537-6. PMID:10694879. Defines the SAP domain; its figure numbers SAF-A's copy 8 to 42 and predicts two amphipathic helices.",
+  "romig1992": "Romig H, Fackelmayer FO, Renz A, Ramsperger U, Richter A (1992) Characterization of SAF-A, a novel nuclear DNA binding protein from HeLa cells with high affinity for nuclear matrix/scaffold attachment DNA elements. EMBO J 11:3431-3440. doi:10.1002/j.1460-2075.1992.tb05422.x. PMID:1324173.",
+  "kiledjian1992": "Kiledjian M, Dreyfuss G (1992) Primary structure and binding activity of the hnRNP U protein: binding RNA through RGG box. EMBO J 11:2655-2664. doi:10.1002/j.1460-2075.1992.tb05331.x. PMID:1628625. Numbering frame B (806 aa). Defines the RGG box as its residues 695-720, equivalent to canonical 714-739.",
+  "gohring1997": "Gohring F, Schwab BL, Nicotera P, Leist M, Fackelmayer FO (1997) The novel SAR-binding domain of scaffold attachment factor A (SAF-A) is a target in apoptotic nuclear breakdown. EMBO J 16:7361-7371. doi:10.1093/emboj/16.24.7361. PMID:9405365. Numbering frame B.",
+  "kipp2000mcb": "Kipp M, Gohring F, Ostendorp T, van Drunen CM, van Driel R, Przybylski M, Fackelmayer FO (2000) SAF-Box, a conserved protein domain that specifically recognizes scaffold attachment region DNA. Mol Cell Biol 20:7480-7489. doi:10.1128/MCB.20.20.7480-7489.2000. PMID:11003645. A synthetic 46-residue peptide of the N-terminal 45 residues folds spontaneously and binds SAR DNA indistinguishably from the recombinant fusion, which is the only evidence that any part of this protein is an independently folding domain.",
+  "kipp2000jbc": "Kipp M, Schwab BL, Przybylski M, Nicotera P, Fackelmayer FO (2000) Apoptotic cleavage of scaffold attachment factor A (SAF-A) by caspase-3 occurs at a noncanonical cleavage site. J Biol Chem 275:5031-5036. doi:10.1074/jbc.275.7.5031. PMID:10671544. Maps the site by MALDI-TOF and Edman sequencing and shows D100A abrogates cleavage.",
+  "nozawa2017": "Nozawa RS, Boteva L, Soares DC, Naughton C, Dun AR, Buckle A, Ramsahoye B, Bruton PC, Saleeb RS, Arnedo M, Hill B, Duncan RR, Maciver SK, Gilbert N (2017) SAF-A regulates interphase chromosome structure through oligomerization with chromatin-associated RNAs. Cell 169:1214-1227.e18. doi:10.1016/j.cell.2017.05.029. PMID:28622508. Numbering frame B: its 'AAA domain aa 469-653' is canonical 488-672, and its Walker A and Walker B mutants K491A and D561A are canonical K510 and D580.",
+  "sharp2025": "Sharp JA, Sparago E, Thomas R, Alimenti K, Wang W, Blower MD (2025) Role of the SAF-A/HNRNPU SAP domain in X chromosome inactivation, nuclear dynamics, transcription, splicing, and cell proliferation. PLoS Genet 21:e1011719. doi:10.1371/journal.pgen.1011719. PMID:40493679. Numbering frame A.",
+  "sharp2026": "Sharp JA, Thomas R, Sparago E, Alimenti K, Wang W, Blower MD (2026) The SAF-A/HNRNPU ATPase and RGG domains are important for XIST RNA localization, nuclear dynamics, RNA splicing, and cell proliferation. Mol Biol Cell 37:br22. doi:10.1091/mbc.E26-01-0006. PMID:42234592. Numbering frame A; independently makes K510A and D580A at the canonical numbers.",
+  "kolpa2022": "Kolpa HJ, Creamer KM, Hall LL, Lawrence JB (2022) SAF-A mutants disrupt chromatin structure through dominant negative effects on RNAs associated with chromatin. Mamm Genome 33:366-381. doi:10.1007/s00335-021-09935-8. PMID:34859278. Source of the engineered G29A SAP-domain substitution.",
+  "kletzien2024bi": "Kletzien OA, Wuttke DS, Batey RT (2024) The RNA-binding domain of hnRNP U extends beyond the RGG/RG motifs. Biochemistry. doi:10.1021/acs.biochem.3c00510. PMID:38329035. PMC11449452. Fluorescence-anisotropy affinities over eleven eCLIP-derived RNAs; defines a minimal high-affinity RNA-binding domain at 673-809 and a second motif RGG2 at 761-795.",
+  "kletzien2024jmb": "Kletzien OA, Wuttke DS, Batey RT (2024) The RNA-binding selectivity of the RGG/RG motifs of hnRNP U is abolished by elements within the C-terminal intrinsically disordered region. J Mol Biol 436:168702. doi:10.1016/j.jmb.2024.168702. PMID:38996909.",
+  "izumi2019": "Izumi H, Funa K (2019) Telomere function and the G-quadruplex formation are regulated by hnRNP U. Cells 8:390. doi:10.3390/cells8050390. PMID:31035352. Maps telomeric G-quadruplex binding to 683-825 and to nowhere else in the protein.",
+  "herrmann2004": "Herrmann F, Bossert M, Schwander A, Akgun E, Fackelmayer FO (2004) Arginine methylation of scaffold attachment factor A by heterogeneous nuclear ribonucleoprotein particle-associated PRMT1. J Biol Chem 279:48774-48779. doi:10.1074/jbc.M407332200. PMID:15364944. Numbering frame C: its 'amino acids 778 to 793' methylation cluster is canonical 779-794.",
+  "guo2014": "Guo A, Gu H, Zhou J et al. (2014) Immunoaffinity enrichment and mass spectrometry analysis of protein methylation. Mol Cell Proteomics 13:372-387. doi:10.1074/mcp.O113.027870. PMID:24129315. Mass-spectrometric methylarginine sites, cited through UniProt's feature evidence rather than read from the supplement.",
+  "kukalev2005": "Kukalev A, Nord Y, Palmberg C, Bergman T, Percipalle P (2005) Actin and hnRNP U cooperate for productive transcription by RNA polymerase II. Nat Struct Mol Biol 12:238-244. doi:10.1038/nsmb904. PMID:15711563. Source of the actin-binding peptide and of the RTQKK-to-ATQAA substitution. Only the abstract was obtainable, so its printed numbering frame is unverified; the boundary used here is UniProt's curation.",
+  "obrdlik2008": "Obrdlik A, Kukalev A, Louvet E, Ostlund Farrants AK, Caputo L, Percipalle P (2008) Mol Cell Biol 28:6342-6357. doi:10.1128/MCB.00766-08. PMID:18710935. Numbering frame A; its constructs are U-N 1-250, U-M 251-550, U-C 551-825.",
+  "edson2023": "Edson AJ, Jacobsen RG, Lewis AE (2023) SAF-A/hnRNP U binds polyphosphoinositides via a lysine rich polybasic motif located in the SAP domain. MicroPubl Biol. doi:10.17912/micropub.biology.000761. PMID:37038481. Numbering frame B for its second polybasic region.",
+  "miyaji2023": "Miyaji M, Kawano S, Furuta R, Murakami E, Ikeda S, Tsutsui KM, Tsutsui K (2023) Selective DNA-binding of SP120 (rat ortholog of human hnRNP U) is mediated by arginine-glycine rich domain and modulated by RNA. PLoS One 18:e0289599. doi:10.1371/journal.pone.0289599. PMID:37540655. RAT numbering, 798 aa.",
+  "berglund2009": "Berglund FM, Clarke PR (2009) hnRNP-U is a specific DNA-dependent protein kinase substrate phosphorylated in response to DNA double-strand breaks. Biochem Biophys Res Commun 381:59-64. doi:10.1016/j.bbrc.2009.02.019. PMID:19351595.",
+  "wavelet2022": "Wavelet-Vermuse C, Odnokoz O, Xue Y, Lu X, Cristofanilli M, Wan Y (2022) CDC20-mediated hnRNPU ubiquitination regulates chromatin condensation and anti-cancer drug response. Cancers 14:3732. doi:10.3390/cancers14153732. PMID:35954396.",
+  "zhang2026": "Zhang C, Meng Q, Jiao H, Liu H, Wang X, Zhou H, Wang Y (2026) HNRNPU K181 lactylation drives cervical cancer growth by upregulating PHGDH and reprogramming serine metabolism. Adv Sci. doi:10.1002/advs.202520222. PMID:42201673.",
+  "li2013": "Li YR, King OD, Shorter J, Gitler AD (2013) Stress granules as crucibles of ALS pathogenesis. J Cell Biol 201:361-372. doi:10.1083/jcb.201302044. PMID:23629963. HNRNPU appears in its table of human RNA-binding proteins with prion-like domains, score 24.9, rank 49 of 21873, with no residue range and no experimental assay.",
+  "ponting1997": "Ponting C, Schultz J, Bork P (1997) SPRY domains in ryanodine receptors (Ca2+-release channels). Trends Biochem Sci 22:193-194. doi:10.1016/S0968-0004(97)01049-9. PMID:9204703. Cited as the attributed origin of the SPRY assignment in hnRNP U. The body text was not obtained and the paper does not appear to name hnRNP U explicitly, so this attribution is secondary.",
+  "woo2006": "Woo JS, Imm JH, Min CK, Kim KJ, Cha SS, Oh BH (2006) Structural and functional insights into the B30.2/SPRY domain. EMBO J 25:1353-1363. doi:10.1038/sj.emboj.7600994. PMID:16498413. General description of the B30.2/SPRY concanavalin A-like beta-sandwich. Used only for what SPRY domains are in general, not for anything specific to HNRNPU.",
+  "jacobsen2016": "Jacobsen JOB, Allen MD, Freund SMV, Bycroft M (2016) High-resolution NMR structures of the domains of Saccharomyces cerevisiae Tho1. Acta Crystallogr F 72:500-506. doi:10.1107/S2053230X16007597. PMID:27303905. PDB 4UZW. The helix-extended-loop-helix description of the SAP fold, from a homologue.",
+  "zhang2001ku": "Zhang Z, Zhu L, Lin D, Chen F, Chen DJ, Chen Y (2001) The three-dimensional structure of the C-terminal DNA-binding domain of human Ku70. J Biol Chem 276:38231-38236. doi:10.1074/jbc.M105238200. PMID:11457852. PDB 1JJR, the Ku70 SAP domain by NMR; a homologue, not HNRNPU.",
+  "weinheimer2022": "Weinheimer AS, Paung Y, Rageul J, Khan A, Lo N, Ho B, Tong M, Alphonse S, Seeliger MA, Kim H (2022) Extended DNA-binding interfaces beyond the canonical SAP domain contribute to the function of replication stress regulator SDE2 at DNA replication forks. J Biol Chem 298:102268. doi:10.1016/j.jbc.2022.102268. PMID:35850305. PDB 7N99; the clearest modern statement of the SAP fold and its conserved loop glycine, from a homologue.",
+  "hnrnpul1_1zrj": "PDB 1ZRJ, solution NMR, 'Solution structure of the SAP domain of human E1B-55kDa-associated protein 5 isoform c'. RIKEN Structural Genomics Initiative; the entry's primary citation is 'To be published' and no DOI or PMID exists. This is HNRNPUL1 (UniProt Q9BUJ2), the closest paralogue of HNRNPU, NOT HNRNPU. Over the best ungapped alignment, HNRNPU 6-42 against HNRNPUL1 1-37, 24 of 37 residues are identical (65 percent).",
+  "computed_plddt_runs": "This work: contiguous runs of at least five residues at pLDDT 70 or above in AF-Q00839-F1 are 6-47, 257-265, 283-349, 355-539, 554-623 and 629-678. At a pLDDT 50 threshold the whole of 252-681 is one run and 5-48 is the only other. These runs, not any database boundary, set the tile boundaries at 47/48, 282/283 and 678.",
+  "computed_rsa": "This work: relative solvent accessibility by Shrake-Rupley (400-point sphere, 1.4 A probe, Tien et al. 2013 Ala-X-Ala maxima) on the AlphaFold model AF-Q00839-F1, because no experimental structure of this protein exists in any species. Shipped per-residue in hnrnpu_rsa.json. This is accessibility of a PREDICTION and must be read as such: in the low-confidence regions it is meaningless, and it is reported per tile alongside the pLDDT that qualifies it.",
+  "computed_motifs": "This work: motif positions re-derived from the canonical sequence rather than transcribed. The Walker A P-loop is GLPGAGKT at 504-511 with a second threonine at 512. The Walker B element is FILDQTN at 577-583, so the aspartate is D580 and position 581 is glutamine; a regular-expression scan of 488-672 for a hydrophobic-triple followed by two acidic residues returns no match, so there is no canonical Walker B glutamate anywhere in the ATPase region. The methylation cluster RGNYNQNFRGRGNNRG sits at 779-794. The RGG-tripeptide arginines inside 702-775 are R702, R709, R715, R720, R727, R739, R773.",
+  "computed_frames": "This work and the literature survey: the three numbering frames were established by fetching the sequences and diffing them, not by arithmetic on quoted numbers. See notes."
+ },
+ "domains": [
+  {
+   "name": "SAP domain / SAF-box",
+   "start": 6,
+   "end": 47,
+   "fold": "structured",
+   "function": "Binds scaffold-attachment-region (SAR/MAR) and A/T-tract DNA in the minor groove, and binds polyphosphoinositides. A single SAF-box-DNA interaction is low affinity; specificity emerges cooperatively from many molecules binding periodic A-tracts, so the recognition is explicitly fuzzy and avidity-driven rather than base-specific. No SAP domain from any family member has a base-specific DNA readout in any structure.",
+   "partner": "SAR/MAR double-stranded DNA, chromatin, polyphosphoinositides",
+   "tolerance": "low",
+   "why": "The only part of HNRNPU with experimental evidence that it folds. A synthetic 46-residue peptide of the N-terminal 45 residues, HPLC-pure and mass-verified, folds spontaneously and binds scaffold-attachment-region DNA indistinguishably from the recombinant fusion protein, which by the authors' definition makes it an independent protein domain. The fold is two amphipathic helices separated by a structured loop carrying a conserved glycine, the helix-extended-loop-helix motif; this is known from homologue structures and from secondary structure prediction, never from a structure of HNRNPU itself, of which none exists. AlphaFold's only N-terminal confident run is 6-47, which is why this tile is 6-47 rather than UniProt's 8-42. Within the domain, 9-24 (KKLKVSELKEELKKRR) is a polybasic motif whose deletion abolishes polyphosphoinositide binding.",
+   "citation": "kipp2000mcb",
+   "evidence": "No structure of this domain exists. Closest structural proxy is PDB 1ZRJ, the SAP domain of the paralogue HNRNPUL1, 65 percent identical over HNRNPU 6-42. Other homologue SAP structures: Ku70 (1JJR, 1JEQ, and cryo-EM 9Q80 where the Ku70 SAP contacts nucleosomal DNA), PIAS1 (1V66), yeast Tho1 (1H1J, 4UZW), SARNP (2DO1), SDE2 (7N99), DEK (2JX3). CATH gives SAP its own topology 1.10.720.30.",
+   "alphafold": {
+    "mean_plddt": 91.6,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_alphafold_model": {
+    "n": 42,
+    "pct_rsa_lt05": 11.9,
+    "mean_rsa": 0.372
+   }
+  },
+  {
+   "name": "SPRY / B30.2 domain",
+   "start": 283,
+   "end": 464,
+   "fold": "structured",
+   "function": "Unknown. B30.2/SPRY domains in general are concanavalin A-like twisted beta-sandwiches whose ligand site sits on the concave face of one sheet, with one dedicated partner per domain rather than a consensus motif. For this domain no partner is known. Recorded as an explicit null rather than filled in from the family.",
+   "partner": "none known",
+   "tolerance": "medium",
+   "why": "A profile assignment with no experimental support of any kind. There is no structure of this domain, no experimental boundary for it, no published paper about it, and no known ligand: a PubMed search for SPRY or B30.2 together with hnRNP U, HNRNPU or SAF-A returns nothing. UniProt's domain carries only rule-inferred evidence, in contrast to the SAP domain which carries experimental evidence. The assignment is attributed to a 1997 two-page note that does not appear to name this protein. What supports the tile is AlphaFold: mean pLDDT 93.1 with 97.3 percent of residues at or above 70, and 37.9 percent of residues buried at RSA below 0.05 in the model, which is what a beta-sandwich core looks like. The start 283 is AlphaFold's confident-run start and agrees with CDD's 288 and SUPERFAMILY's 284 better than with UniProt's 267. The tolerance is medium rather than low because the fold is predicted rather than observed, and because no function is attached to it that a substitution could break.",
+   "citation": "interpro",
+   "evidence": "Profile and fold-recognition only: PROSITE PS50188, SMART SM00449, Pfam PF00622, NCBI CDD cd12884, SUPERFAMILY SSF49899 (concanavalin A-like), CATH-Gene3D G3DSA:2.60.120.920. The one functional datum is negative: a FLAG-tagged SPRY fragment was refractory to oligomerisation.",
+   "alphafold": {
+    "mean_plddt": 93.1,
+    "pct_plddt_ge70": 97.3,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_alphafold_model": {
+    "n": 182,
+    "pct_rsa_lt05": 37.9,
+    "mean_rsa": 0.189
+   }
+  },
+  {
+   "name": "AAA+-like P-loop ATPase region",
+   "start": 488,
+   "end": 672,
+   "fold": "structured",
+   "function": "ATP binding and hydrolysis; ATP-dependent oligomerisation with chromatin-associated RNA; chromatin decompaction. The actin-binding peptide 611-626 lies inside this region, and CDC20 binds a 461-653 fragment.",
+   "partner": "ATP, chromatin-associated RNA, actin, CDC20",
+   "tolerance": "low",
+   "why": "ATP binding and hydrolysis are demonstrated biochemically, which makes this the only domain in the protein with a measured enzymatic activity. A purified fragment hydrolyses ATP at 0.15 nmol per nmol per minute and not GTP, Walker A and Walker B mutants abolish the activity, total RNA raises it about 2.5-fold in an RNase-reversible way, and ATP binding measured by intrinsic tryptophan fluorescence gives a dissociation constant of 38 micromolar. The ATPase drives oligomerisation with chromatin-associated RNA and chromatin decompaction. The boundary is UniProt's, which is this paper's own 'aa 469-653' converted out of numbering frame B by adding 19. AlphaFold mean pLDDT 87.0 with 89.7 percent of residues at or above 70 and 28.6 percent buried at RSA below 0.05 in the model. The fold assignment is weaker than the activity: no structure exists, and the published AAA+ model was built by homology on a mammalian polynucleotide kinase 3'-phosphatase rather than on an AAA+ ATPase, so 'AAA+-like' is fold recognition and not structure.",
+   "citation": "nozawa2017",
+   "evidence": "Walker A P-loop GLPGAGKT re-derived from the sequence at 504-511 (UniProt's unlabelled binding site 504-511 is this motif, and its evidence is sequence analysis rather than experiment). Walker B is degenerate: FILDQTN at 577-583 gives D580 followed by glutamine where a canonical AAA+ has glutamate, and a scan of 488-672 finds no hydrophobic-triple-plus-two-acidic match anywhere. CATH-Gene3D G3DSA:3.40.50.300 and SUPERFAMILY SSF52540 both place a P-loop NTPase fold here.",
+   "alphafold": {
+    "mean_plddt": 87.0,
+    "pct_plddt_ge70": 89.7,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_alphafold_model": {
+    "n": 185,
+    "pct_rsa_lt05": 28.6,
+    "mean_rsa": 0.239
+   }
+  }
+ ],
+ "regions": [
+  {
+   "start": 1,
+   "end": 5,
+   "name": "N-terminal tail before the SAP domain",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "The first five residues. The initiator methionine is removed in the mature protein, so S2 is the N-terminus, and S2 is N-acetylated and S4 phosphorylated. AlphaFold confidence has not yet risen: the confident run begins at residue 6. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "alphafold",
+   "alphafold": {
+    "mean_plddt": 41.6,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 80.0
+   },
+   "burial_alphafold_model": {
+    "n": 5,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.776
+   }
+  },
+  {
+   "start": 48,
+   "end": 71,
+   "name": "linker",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 30.0,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 95.8
+   },
+   "burial_alphafold_model": {
+    "n": 24,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.733
+   }
+  },
+  {
+   "start": 72,
+   "end": 81,
+   "name": "low-complexity segment",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "UniProt compositional bias 72-81, low complexity. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 28.1,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 10,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.782
+   }
+  },
+  {
+   "start": 82,
+   "end": 95,
+   "name": "acidic segment",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "UniProt compositional bias 82-95, acidic residues. Part of the polyglutamate/polyaspartate stretch EEEEEEEEEEE. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 30.9,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 14,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.748
+   }
+  },
+  {
+   "start": 96,
+   "end": 119,
+   "name": "linker carrying the caspase-3 cleavage site",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "Carries the mapped caspase-3 cleavage site: the scissile bond is D100-G101 in the noncanonical context SALD, and D100A abrogates cleavage both in vitro and during apoptosis. Cleavage here separates the SAP domain from the rest of the protein during apoptotic nuclear breakdown, so this is a regulated site in otherwise bulk disorder, which is why the tolerance is medium rather than high. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 33.3,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 24,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.766
+   }
+  },
+  {
+   "start": 120,
+   "end": 134,
+   "name": "acidic segment",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "UniProt compositional bias 120-134, acidic residues. Contains D130-E-N-G-D134, one of two sequences a 1997 paper proposed as the caspase-3 site before it was mapped elsewhere. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 32.9,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 15,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.731
+   }
+  },
+  {
+   "start": 135,
+   "end": 139,
+   "name": "linker",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 32.8,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 5,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.751
+   }
+  },
+  {
+   "start": 140,
+   "end": 153,
+   "name": "acidic segment",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "UniProt compositional bias 140-153, acidic residues. Contains D143-E-L-G-D147, the second superseded caspase-3 site candidate. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 35.6,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 14,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.75
+   }
+  },
+  {
+   "start": 154,
+   "end": 158,
+   "name": "linker",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 35.5,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 5,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.718
+   }
+  },
+  {
+   "start": 159,
+   "end": 178,
+   "name": "low-complexity segment",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "UniProt compositional bias 159-178, low complexity. Glutamine-rich. The N-terminal part of a region once called a second indispensable half of a bipartite DNA-binding domain, later shown by the same laboratory to be dispensable for DNA binding itself and needed only for refolding the domain after denaturation. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 33.9,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 20,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.723
+   }
+  },
+  {
+   "start": 179,
+   "end": 198,
+   "name": "linker carrying the K181 acyl switch",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "Carries K181, a lysine that is both lactylated and acetylated; a K181A substitution strongly reduces the pan-lactyl signal, shortens the protein's half-life, increases its ubiquitination and changes transcript output. A regulated site inside bulk disorder. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 30.3,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 20,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.745
+   }
+  },
+  {
+   "start": 199,
+   "end": 211,
+   "name": "low-complexity segment",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "UniProt compositional bias 199-211, low complexity. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 32.1,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 13,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.755
+   }
+  },
+  {
+   "start": 212,
+   "end": 232,
+   "name": "isoform-2 cassette and flanks",
+   "fold": "disordered",
+   "tolerance": "high",
+   "why": "Canonical 213-231 (KKKAEGGGGGGRPGAPAAG) is exactly the segment absent from isoform Q00839-2, and canonical 229 or 230 is the single alanine absent from canonical sequence versions 1 to 5. Every numbering frame in this literature diverges inside this tile. See notes. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 33.6,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 21,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.806
+   }
+  },
+  {
+   "start": 233,
+   "end": 266,
+   "name": "polyampholyte segment with the second polybasic motif and a SUMO site",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "UniProt compositional bias 233-266, basic and acidic residues. Contains the second polybasic region KRPREDHGR at 247-255, whose deletion does NOT abolish polyphosphoinositide binding, and a mass-spectrometry-supported reverse SUMO motif at 262-267 (EENKYS) whose lysine is K265, a SUMO1 and SUMO2 acceptor and also an acetylation site. AlphaFold gives this tile an intermediate mean pLDDT with a quarter of its residues at or above 70, and there is a short confident run at 257-265, so it is not bulk linker. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 50.5,
+    "pct_plddt_ge70": 26.5,
+    "pct_plddt_lt50": 55.9
+   },
+   "burial_alphafold_model": {
+    "n": 34,
+    "pct_rsa_lt05": 2.9,
+    "mean_rsa": 0.512
+   }
+  },
+  {
+   "start": 267,
+   "end": 282,
+   "name": "disputed N-terminal boundary of the SPRY/B30.2 domain",
+   "fold": "partially_structured",
+   "tolerance": "unknown",
+   "why": "This tile exists because the sources disagree and we refuse to pick. UniProt and PROSITE start the B30.2/SPRY domain at 267 and 268; NCBI CDD cd12884 and InterPro IPR035778 start it at 288; SUPERFAMILY at 284; CATH-Gene3D at 286; SMART at 331; Pfam PF00622 at 357. AlphaFold's confident run begins at 283. So 267-282 is inside the domain on the UniProt boundary and outside it on every structure-based one. AlphaFold gives it mean pLDDT 67.1 with a quarter of residues at or above 70 and none below 50, which is exactly what a transition zone looks like and is why the fold is recorded as partially_structured and the tolerance as unknown rather than invented. It also carries T271 and T286 phosphosites and the Y266 phosphotyrosine.",
+   "citation": "interpro",
+   "alphafold": {
+    "mean_plddt": 67.1,
+    "pct_plddt_ge70": 25.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_alphafold_model": {
+    "n": 16,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.522
+   }
+  },
+  {
+   "start": 465,
+   "end": 487,
+   "name": "structured inter-domain segment with no known function",
+   "fold": "structured",
+   "tolerance": "medium",
+   "why": "Sequence PYFPIPEEYTFIQNVPLEDRVRG. AlphaFold is as confident here as in either flanking domain (mean pLDDT 94.9, every residue at or above 70) and the segment lies inside one continuous confident run 355-539 that spans the SPRY C-terminus and the ATPase N-terminus. CATH-Gene3D assigns it to the SPRY-like domain (286-497) while UniProt assigns it to neither domain. It is the one segment of this protein with no functional claim anywhere in the literature: an explicit null, recorded rather than guessed at.",
+   "citation": "computed_plddt_runs",
+   "alphafold": {
+    "mean_plddt": 94.9,
+    "pct_plddt_ge70": 100.0,
+    "pct_plddt_lt50": 0.0
+   },
+   "burial_alphafold_model": {
+    "n": 23,
+    "pct_rsa_lt05": 4.3,
+    "mean_rsa": 0.321
+   }
+  },
+  {
+   "start": 673,
+   "end": 683,
+   "name": "C-terminal edge of the ATPase module",
+   "fold": "partially_structured",
+   "tolerance": "medium",
+   "why": "AlphaFold's last confident run ends at 678, six residues past UniProt's ATPase boundary of 672, and this tile straddles that edge: mean pLDDT 69.5, 54.5 percent of residues at or above 70, 18.2 percent below 50. It is also UniProt compositional bias 671-683, basic and acidic residues, and the N-terminal end of the 673-825 fragment that was measured to be the functional RNA-binding domain. Recorded as partially_structured because it is genuinely the boundary and not clearly either side of it.",
+   "citation": "computed_plddt_runs",
+   "alphafold": {
+    "mean_plddt": 69.5,
+    "pct_plddt_ge70": 54.5,
+    "pct_plddt_lt50": 18.2
+   },
+   "burial_alphafold_model": {
+    "n": 11,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.574
+   }
+  },
+  {
+   "start": 684,
+   "end": 709,
+   "name": "disordered flank of the RNA-binding region",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "Inside the 673-809 fragment measured to be the minimal necessary and sufficient high-affinity RNA-binding domain, and inside the 683-825 fragment that binds telomeric G-quadruplex DNA. Most of the RNA-binding affinity of the C-terminus comes from residues outside the RGG motifs, so this flank is not bulk linker even though it is disordered. Truncating to residue 685 in frame B (canonical 704) abolishes RNA binding. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "kletzien2024bi",
+   "alphafold": {
+    "mean_plddt": 35.3,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 26,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.751
+   }
+  },
+  {
+   "start": 710,
+   "end": 728,
+   "name": "glycine-rich segment, RGG box core (first half)",
+   "fold": "disordered",
+   "tolerance": "low",
+   "why": "UniProt compositional bias 710-728, glycine residues, overlapping the canonical RGG box. The 26-residue motif MRGGNFRGGAPGNRGGYNRRGNMPQR at 714-739 is the originally defined RGG box: a 26-residue peptide within the C-terminal 112 residues is present in every truncation competent to bind RNA, fusing that region to maltose-binding protein converts it into an RNA-binding protein, and the protein binds poly(G) best, poly(A) and poly(U) intermediately and poly(C) very weakly. Tolerance is low despite the disorder because this is a short motif carrying arginines that do the binding, not bulk linker: replacing every arginine in it with serine weakens RNA binding 2.3 to 5.0-fold, and replacing every arginine through the whole C-terminus loses more than 180-fold.",
+   "citation": "kiledjian1992",
+   "alphafold": {
+    "mean_plddt": 32.7,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 19,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.767
+   }
+  },
+  {
+   "start": 729,
+   "end": 738,
+   "name": "RGG box core (second half)",
+   "fold": "disordered",
+   "tolerance": "low",
+   "why": "The remainder of the 714-739 RGG box, between UniProt's two glycine-rich compositional biases. Carries R733 and the start of the second methylation cluster.",
+   "citation": "kiledjian1992",
+   "alphafold": {
+    "mean_plddt": 33.2,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 10,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.752
+   }
+  },
+  {
+   "start": 739,
+   "end": 749,
+   "name": "glycine-rich segment",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "UniProt compositional bias 739-749, glycine residues. R739 is a mass-spectrometry-mapped methylarginine and the last arginine of the canonical RGG box.",
+   "citation": "uniprot",
+   "alphafold": {
+    "mean_plddt": 30.2,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 11,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.805
+   }
+  },
+  {
+   "start": 750,
+   "end": 777,
+   "name": "RGG/RG segment including the RGG2 motif",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "Inside RGG2, a second functional RGG/RG motif at 761-795 that had previously only been predicted. Deleting RGG2 weakens RNA binding 2.1 to 4.5-fold, the same order as deleting RGG1, so the two motifs are redundant and neither is individually essential. Replacing every arginine in RGG2 with serine does NOT weaken binding and slightly tightens it, so unlike RGG1 the arginines here are not what does the work. Carries the methylarginines R755 and R762. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "kletzien2024bi",
+   "alphafold": {
+    "mean_plddt": 32.3,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 28,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.753
+   }
+  },
+  {
+   "start": 778,
+   "end": 799,
+   "name": "low-complexity segment carrying the main arginine-methylation cluster",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "UniProt compositional bias 778-799, low complexity. The most prominent methylation cluster in the protein sits at 779-794 (RGNYNQNFRGRGNNRG), four RG sites in sixteen residues, asymmetrically dimethylated by PRMT1, with a lysine-substituted version of the peptide not methylated. The methylation is constitutive and quantitative across more than twenty human cell lines with no unmethylated species detectable, and it does NOT change subcellular localisation or protein stability; whether it changes RNA binding has never been tested. So this is a static tag rather than a signal, which argues against high severity for substituting any one of its arginines. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "herrmann2004",
+   "alphafold": {
+    "mean_plddt": 31.0,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 22,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.749
+   }
+  },
+  {
+   "start": 800,
+   "end": 825,
+   "name": "C-terminal tail",
+   "fold": "disordered",
+   "tolerance": "medium",
+   "why": "The minimal high-affinity RNA-binding domain ends at 809, but deleting 810-825 changes the mobility behaviour of the complex without changing affinity, so this tail drives cooperative assembly rather than binding. Carries K814, an acetylation and SUMO2 site. A long intrinsically disordered region with no experimental structure in any species and no experimental disorder measurement either: DisProt has no entry for this protein and MobiDB has no curated or structure-derived disorder, only predictions. The evidence is the absence of structure plus agreement among disorder predictors plus AlphaFold's confidence. Generic prior, not specific to this gene: substitutions in long intrinsically disordered regions are usually tolerated, because there is no fold to destabilise. See substitution_chemistry.json, damage_mechanisms/substitution_in_intrinsic_disorder.",
+   "citation": "kletzien2024bi",
+   "alphafold": {
+    "mean_plddt": 30.0,
+    "pct_plddt_ge70": 0.0,
+    "pct_plddt_lt50": 100.0
+   },
+   "burial_alphafold_model": {
+    "n": 26,
+    "pct_rsa_lt05": 0.0,
+    "mean_rsa": 0.641
+   }
+  }
+ ],
+ "critical_residues": [
+  {
+   "position": 14,
+   "wt": "S",
+   "role": "SAP domain phosphosite",
+   "severity": "moderate",
+   "why": "One of two serines in the SAP domain mutated together. Both the alanine pair S14A/S26A and the aspartate pair S14D/S26D reduce the fraction of cycling cells below even the depletion phenotype and reduce two Polycomb marks on the inactive X. The phosphomimetic pair also mislocalises XIST RNA while the alanine pair does not, so phosphorylation state and not just side-chain identity is what the site reads. Reported as a pair, never singly, so the per-residue attribution is an inference. AlphaFold pLDDT at this position is 94.75 and computed RSA in the model is 0.441.",
+   "citation": "sharp2025",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 94.75,
+   "rsa_alphafold_model": 0.441
+  },
+  {
+   "position": 26,
+   "wt": "S",
+   "role": "SAP domain phosphosite",
+   "severity": "moderate",
+   "why": "The second serine of the S14/S26 pair; see position 14. Reported only as a pair. AlphaFold pLDDT at this position is 92.5 and computed RSA in the model is 0.386.",
+   "citation": "sharp2025",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 92.5,
+   "rsa_alphafold_model": 0.386
+  },
+  {
+   "position": 29,
+   "wt": "G",
+   "role": "SAP domain, conserved loop glycine",
+   "severity": "high",
+   "why": "The conserved glycine of the SAP domain's extended loop, the single most conserved position of the fold across the family. G29A abolishes DNA and chromatin binding while leaving the RGG box functional, and acts as a dominant negative: it releases Cot-1 RNA from the chromosome territory in about 60 percent of cells, disrupts uniform Cot-1 distribution in 82 percent of fibroblasts and shrinks the chromosome-4 territory volume by 38 percent. Depleting the endogenous protein by RNA interference does NOT release Cot-1 RNA, so the phenotype is dominant-negative rather than loss of function, which matters for interpretation: this substitution is worse than absence. The construct was engineered, not taken from a variant database. AlphaFold pLDDT at this position is 91.25 and computed RSA in the model is 0.397.",
+   "citation": "kolpa2022",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 91.25,
+   "rsa_alphafold_model": 0.397
+  },
+  {
+   "position": 59,
+   "wt": "S",
+   "role": "DNA-PK phosphosite",
+   "severity": "moderate",
+   "why": "Phosphorylated by the DNA-dependent protein kinase in vitro and in cells in response to double-strand breaks, and separately annotated as a PLK1 phosphoserine. Substituting it changes mitotic chromosome alignment and segregation and the time to progress through mitosis without changing binding to AURKA, PLK1 or TPX2. Note that 59-60 is Ser-Leu rather than the Ser-Gln that DNA-PK normally prefers, so the site is non-canonical for that kinase. AlphaFold pLDDT at this position is 26.38 and computed RSA in the model is 0.706.",
+   "citation": "berglund2009",
+   "evidence_type": "structural",
+   "plddt": 26.38,
+   "rsa_alphafold_model": 0.706
+  },
+  {
+   "position": 100,
+   "wt": "D",
+   "role": "caspase-3 cleavage site P1 residue",
+   "severity": "high",
+   "why": "The best-characterised single residue in this protein. Caspase-3 cleaves the D100-G101 bond in the noncanonical context SALD rather than the usual DEVD, mapped by MALDI-TOF mass spectrometry and Edman sequencing, and D100A abrogates cleavage by recombinant caspase-3 in vitro and during apoptosis in vivo. Cleavage separates the folded SAP domain from the rest of the protein during apoptotic nuclear breakdown. Note the severity is high for the regulated process, not for the fold: residue 100 sits in a region AlphaFold gives pLDDT around 33. AlphaFold pLDDT at this position is 28.86 and computed RSA in the model is 0.839.",
+   "citation": "kipp2000jbc",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 28.86,
+   "rsa_alphafold_model": 0.839
+  },
+  {
+   "position": 101,
+   "wt": "G",
+   "role": "caspase-3 cleavage site P1-prime residue",
+   "severity": "low",
+   "why": "The second half of the scissile bond, from UniProt's Site 100..101. No substitution at 101 has been tested; P1-prime identity usually matters far less to a caspase than P1, which is why this is low rather than high. AlphaFold pLDDT at this position is 31.69 and computed RSA in the model is 0.725.",
+   "citation": "uniprot",
+   "evidence_type": "structural",
+   "plddt": 31.69,
+   "rsa_alphafold_model": 0.725
+  },
+  {
+   "position": 181,
+   "wt": "K",
+   "role": "lactylation and acetylation site, dual acyl switch",
+   "severity": "moderate",
+   "why": "Mapped by mass spectrometry of immunoprecipitated protein as the major lactylation site, and separately acetylated. A K181A substitution strongly reduces the pan-lactyl signal, shortens the protein's half-life in a cycloheximide chase, increases its ubiquitination and changes splice output of a target gene. Sits in the long disordered region between the SAP and SPRY domains, where AlphaFold gives pLDDT around 30, so the positional prior alone would call it tolerant and would be wrong. AlphaFold pLDDT at this position is 30.7 and computed RSA in the model is 0.732.",
+   "citation": "zhang2026",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 30.7,
+   "rsa_alphafold_model": 0.732
+  },
+  {
+   "position": 247,
+   "wt": "K",
+   "role": "second lactylation site (minor)",
+   "severity": "low",
+   "why": "A second mass-spectrometry lactylation candidate with a K247A mutant made; the minor site. Also the first residue of the second polybasic motif KRPREDHGR at 247-255, whose deletion does not abolish polyphosphoinositide binding. The paper's own numbering is frame A, which is confirmed by position 247 being lysine while the frame-B equivalent is tyrosine. AlphaFold pLDDT at this position is 32.5 and computed RSA in the model is 0.789.",
+   "citation": "zhang2026",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 32.5,
+   "rsa_alphafold_model": 0.789
+  },
+  {
+   "position": 265,
+   "wt": "K",
+   "role": "SUMO1/SUMO2 acceptor and acetylation site",
+   "severity": "low",
+   "why": "A SUMO1 and SUMO2 isopeptide cross-link site and alternately an acetylation site, inside a mass-spectrometry-supported reverse SUMO motif at 262-267 (EENKYS). Which lysine of that motif is modified is an inference from the motif rather than read from the primary mass-spectrometry papers, but UniProt independently places the cross-link at 265. AlphaFold pLDDT at this position is 72.56 and computed RSA in the model is 0.587.",
+   "citation": "uniprot",
+   "evidence_type": "structural",
+   "plddt": 72.56,
+   "rsa_alphafold_model": 0.587
+  },
+  {
+   "position": 352,
+   "wt": "K",
+   "role": "candidate ubiquitination site (predicted, not mapped)",
+   "severity": "low",
+   "citation": "wavelet2022",
+   "evidence_type": "mutagenesis_biochem",
+   "why": "One of four lysines mutated together as a 4KR construct that reduces ubiquitination and reduces co-precipitation of both CDC20 and CTCF. The caveat is load-bearing: these four sites were NOT mapped by mass spectrometry, they were PREDICTED from a phosphosite database and then mutated, and they were only ever tested as a set of four. Recorded at low severity for that reason. Three of the four are not the stated residue in numbering frame B, which pins that paper to frame A. AlphaFold pLDDT at this position is 58.62 and computed RSA in the model is 0.725.",
+   "plddt": 58.62,
+   "rsa_alphafold_model": 0.725
+  },
+  {
+   "position": 464,
+   "wt": "K",
+   "role": "candidate ubiquitination site (predicted, not mapped)",
+   "severity": "low",
+   "citation": "wavelet2022",
+   "evidence_type": "mutagenesis_biochem",
+   "why": "One of four lysines mutated together as a 4KR construct that reduces ubiquitination and reduces co-precipitation of both CDC20 and CTCF. The caveat is load-bearing: these four sites were NOT mapped by mass spectrometry, they were PREDICTED from a phosphosite database and then mutated, and they were only ever tested as a set of four. Recorded at low severity for that reason. Three of the four are not the stated residue in numbering frame B, which pins that paper to frame A. AlphaFold pLDDT at this position is 91.69 and computed RSA in the model is 0.595.",
+   "plddt": 91.69,
+   "rsa_alphafold_model": 0.595
+  },
+  {
+   "position": 504,
+   "wt": "G",
+   "role": "Walker A P-loop, first glycine",
+   "severity": "moderate",
+   "why": "First residue of the P-loop GLPGAGKT at 504-511, re-derived from the sequence. Buried in the AlphaFold model. P-loop glycines are backbone-only and size-critical: they wrap the beta-phosphate, so any side chain larger than hydrogen is expected to be damaging. Not individually mutated in any paper. AlphaFold pLDDT at this position is 93.69 and computed RSA in the model is 0.0.",
+   "citation": "computed_motifs",
+   "evidence_type": "computed_from_sequence",
+   "plddt": 93.69,
+   "rsa_alphafold_model": 0.0
+  },
+  {
+   "position": 507,
+   "wt": "G",
+   "role": "Walker A P-loop glycine",
+   "severity": "moderate",
+   "why": "P-loop glycine of GLPGAGKT; see 504. Not individually mutated. AlphaFold pLDDT at this position is 86.56 and computed RSA in the model is 0.2.",
+   "citation": "computed_motifs",
+   "evidence_type": "computed_from_sequence",
+   "plddt": 86.56,
+   "rsa_alphafold_model": 0.2
+  },
+  {
+   "position": 509,
+   "wt": "G",
+   "role": "Walker A P-loop glycine",
+   "severity": "moderate",
+   "why": "P-loop glycine of GLPGAGKT; see 504. Not individually mutated. AlphaFold pLDDT at this position is 91.19 and computed RSA in the model is 0.217.",
+   "citation": "computed_motifs",
+   "evidence_type": "computed_from_sequence",
+   "plddt": 91.19,
+   "rsa_alphafold_model": 0.217
+  },
+  {
+   "position": 510,
+   "wt": "K",
+   "role": "Walker A P-loop lysine",
+   "severity": "high",
+   "why": "The invariant P-loop lysine that contacts the ATP beta- and gamma-phosphates. Mutating it abolishes ATP binding outright (no measurable dissociation constant), greatly reduces oligomerisation in vitro, abolishes the self-association signal in cells, fails to rescue chromatin decompaction and leaves diffuse unresolved DNA damage. Two independent laboratories made this residue, one as K491A in numbering frame B and one as K510A in frame A; 491 plus 19 is 510, canonical 510 is lysine and canonical 491 is proline, so the conversion is forced. The second group additionally reports a null-like proliferation defect and a dissociated Polycomb phenotype. This is the strongest severity prior in the protein after D100. AlphaFold pLDDT at this position is 94.25 and computed RSA in the model is 0.068.",
+   "citation": "nozawa2017",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 94.25,
+   "rsa_alphafold_model": 0.068
+  },
+  {
+   "position": 511,
+   "wt": "T",
+   "role": "Walker A threonine",
+   "severity": "moderate",
+   "why": "The threonine of GLPGAGKT, which in P-loop NTPases coordinates the catalytic magnesium. A second threonine follows at 512, giving GKTT. Never individually mutated in any paper, so this is a structure-based candidate rather than a tested one, offered at moderate rather than high severity for that reason. AlphaFold pLDDT at this position is 92.19 and computed RSA in the model is 0.316.",
+   "citation": "computed_motifs",
+   "evidence_type": "computed_from_sequence",
+   "plddt": 92.19,
+   "rsa_alphafold_model": 0.316
+  },
+  {
+   "position": 524,
+   "wt": "K",
+   "role": "candidate ubiquitination site (predicted, not mapped)",
+   "severity": "low",
+   "citation": "wavelet2022",
+   "evidence_type": "mutagenesis_biochem",
+   "why": "One of four lysines mutated together as a 4KR construct that reduces ubiquitination and reduces co-precipitation of both CDC20 and CTCF. The caveat is load-bearing: these four sites were NOT mapped by mass spectrometry, they were PREDICTED from a phosphosite database and then mutated, and they were only ever tested as a set of four. Recorded at low severity for that reason. Three of the four are not the stated residue in numbering frame B, which pins that paper to frame A. AlphaFold pLDDT at this position is 89.88 and computed RSA in the model is 0.321.",
+   "plddt": 89.88,
+   "rsa_alphafold_model": 0.321
+  },
+  {
+   "position": 565,
+   "wt": "K",
+   "role": "candidate ubiquitination site (predicted, not mapped)",
+   "severity": "low",
+   "citation": "wavelet2022",
+   "evidence_type": "mutagenesis_biochem",
+   "why": "One of four lysines mutated together as a 4KR construct that reduces ubiquitination and reduces co-precipitation of both CDC20 and CTCF. The caveat is load-bearing: these four sites were NOT mapped by mass spectrometry, they were PREDICTED from a phosphosite database and then mutated, and they were only ever tested as a set of four. Recorded at low severity for that reason. Three of the four are not the stated residue in numbering frame B, which pins that paper to frame A. AlphaFold pLDDT at this position is 86.12 and computed RSA in the model is 0.232.",
+   "plddt": 86.12,
+   "rsa_alphafold_model": 0.232
+  },
+  {
+   "position": 580,
+   "wt": "D",
+   "role": "Walker B aspartate",
+   "severity": "high",
+   "why": "The Walker B aspartate, in FILD580Q581TN. Mutating it abolishes ATP hydrolysis while leaving ATP binding intact (dissociation constant 29 micromolar against 38 for wild type), which is the textbook Walker B separation of binding from catalysis. The resulting protein forms stable oligomers with granular nuclear staining, rescues chromatin decompaction but cannot drive compaction, and does not accumulate DNA-damage signal; a second laboratory independently makes the same substitution and reports a null-like RNA-localisation phenotype and reduced Polycomb marks. Made as D561A in numbering frame B and as D580A in frame A by the two groups; 561 plus 19 is 580, canonical 580 is aspartate and canonical 561 is glutamine. AlphaFold pLDDT at this position is 94.44 and computed RSA in the model is 0.029.",
+   "citation": "nozawa2017",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 94.44,
+   "rsa_alphafold_model": 0.029
+  },
+  {
+   "position": 581,
+   "wt": "Q",
+   "role": "position of the missing Walker B glutamate",
+   "severity": "low",
+   "why": "In a canonical AAA+ ATPase the residue after the Walker B aspartate is the catalytic glutamate that activates the attacking water. Here it is glutamine, and a regular-expression scan of the whole ATPase region 488-672 for a hydrophobic triple followed by two acidic residues returns no match, so there is no Walker B glutamate anywhere in this protein. Recorded at low severity because the wild type is already the degenerate residue: this position is informative about how AAA+-like the domain is, not about substitution damage. A glutamine-to-glutamate change here would be the interesting direction and nobody has tested it. AlphaFold pLDDT at this position is 89.19 and computed RSA in the model is 0.05.",
+   "citation": "computed_motifs",
+   "evidence_type": "computed_from_sequence",
+   "plddt": 89.19,
+   "rsa_alphafold_model": 0.05
+  },
+  {
+   "position": 616,
+   "wt": "R",
+   "role": "actin-binding peptide",
+   "severity": "moderate",
+   "why": "First residue of RTQKK at 616-620, inside the actin-binding peptide EDYKQRTQKKAEVEGK at 611-626 which lies within the ATPase region. Substituting the block RTQKK to ATQAA loses actin binding; no single residue was tested, so the per-residue attribution is an inference from a block substitution. Actin and this protein cooperate for productive RNA polymerase II transcription. AlphaFold pLDDT at this position is 90.0 and computed RSA in the model is 0.315.",
+   "citation": "kukalev2005",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 90.0,
+   "rsa_alphafold_model": 0.315
+  },
+  {
+   "position": 617,
+   "wt": "T",
+   "role": "actin-binding peptide",
+   "severity": "moderate",
+   "why": "Part of the RTQKK block; see 616. Not individually tested. AlphaFold pLDDT at this position is 85.38 and computed RSA in the model is 0.207.",
+   "citation": "kukalev2005",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 85.38,
+   "rsa_alphafold_model": 0.207
+  },
+  {
+   "position": 618,
+   "wt": "Q",
+   "role": "actin-binding peptide",
+   "severity": "moderate",
+   "why": "Part of the RTQKK block; see 616. Not individually tested. AlphaFold pLDDT at this position is 83.94 and computed RSA in the model is 0.516.",
+   "citation": "kukalev2005",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 83.94,
+   "rsa_alphafold_model": 0.516
+  },
+  {
+   "position": 619,
+   "wt": "K",
+   "role": "actin-binding peptide",
+   "severity": "moderate",
+   "why": "Part of the RTQKK block, and one of the two lysines actually changed in the ATQAA substitution; see 616. AlphaFold pLDDT at this position is 85.56 and computed RSA in the model is 0.571.",
+   "citation": "kukalev2005",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 85.56,
+   "rsa_alphafold_model": 0.571
+  },
+  {
+   "position": 620,
+   "wt": "K",
+   "role": "actin-binding peptide",
+   "severity": "moderate",
+   "why": "Part of the RTQKK block, and one of the two lysines actually changed in the ATQAA substitution; see 616. AlphaFold pLDDT at this position is 81.44 and computed RSA in the model is 0.332.",
+   "citation": "kukalev2005",
+   "evidence_type": "mutagenesis_biochem",
+   "plddt": 81.44,
+   "rsa_alphafold_model": 0.332
+  },
+  {
+   "position": 702,
+   "wt": "R",
+   "role": "RGG/RG arginine, mass-spectrometry-mapped monomethylarginine",
+   "severity": "moderate",
+   "why": "An RGG-tripeptide arginine and a monomethylarginine observed directly in human cells by mass spectrometry. The first residue of the 702-775 span described as containing seven RGG repeats. Replacing every arginine of the first RGG motif with serine weakens RNA binding 2.3 to 5.0-fold and replacing every arginine through the C-terminus loses more than 180-fold, so these arginines matter collectively; no single one has ever been tested. AlphaFold pLDDT at this position is 33.09 and computed RSA in the model is 0.824.",
+   "citation": "guo2014",
+   "evidence_type": "structural",
+   "plddt": 33.09,
+   "rsa_alphafold_model": 0.824
+  },
+  {
+   "position": 733,
+   "wt": "R",
+   "role": "RGG/RG arginine, mass-spectrometry-mapped methylarginine",
+   "severity": "moderate",
+   "why": "Observed in human cells as either asymmetric dimethylarginine or monomethylarginine. Inside the canonical 714-739 RGG box. See 702 for why these are moderate and collective rather than individually tested. AlphaFold pLDDT at this position is 27.8 and computed RSA in the model is 0.887.",
+   "citation": "guo2014",
+   "evidence_type": "structural",
+   "plddt": 27.8,
+   "rsa_alphafold_model": 0.887
+  },
+  {
+   "position": 739,
+   "wt": "R",
+   "role": "RGG/RG arginine, mass-spectrometry-mapped methylarginine",
+   "severity": "moderate",
+   "why": "Observed in human cells as asymmetric dimethylarginine or monomethylarginine, and also reported dimethylated in a carcinoma line. The last arginine of the canonical RGG box. See 702. AlphaFold pLDDT at this position is 32.06 and computed RSA in the model is 0.813.",
+   "citation": "guo2014",
+   "evidence_type": "structural",
+   "plddt": 32.06,
+   "rsa_alphafold_model": 0.813
+  },
+  {
+   "position": 755,
+   "wt": "R",
+   "role": "RGG/RG arginine, mass-spectrometry-mapped asymmetric dimethylarginine",
+   "severity": "moderate",
+   "why": "Observed directly in human cells. Inside the second RGG motif region. See 702. AlphaFold pLDDT at this position is 29.02 and computed RSA in the model is 0.835.",
+   "citation": "guo2014",
+   "evidence_type": "structural",
+   "plddt": 29.02,
+   "rsa_alphafold_model": 0.835
+  },
+  {
+   "position": 762,
+   "wt": "R",
+   "role": "RGG/RG arginine, mass-spectrometry-mapped asymmetric dimethylarginine",
+   "severity": "moderate",
+   "why": "Observed directly in human cells, inside RGG2 at 761-795. Note that replacing every arginine of RGG2 with serine does NOT weaken RNA binding and slightly tightens it, so the arginines of this motif, unlike those of the first, are not what does the binding. That is why this is moderate and not high. AlphaFold pLDDT at this position is 29.08 and computed RSA in the model is 0.891.",
+   "citation": "guo2014",
+   "evidence_type": "structural",
+   "plddt": 29.08,
+   "rsa_alphafold_model": 0.891
+  },
+  {
+   "position": 814,
+   "wt": "K",
+   "role": "acetylation and SUMO2 site in the C-terminal tail",
+   "severity": "low",
+   "why": "An alternately acetylated and SUMO2-conjugated lysine. UniProt places both modifications here. An aged-rat-liver acetylome reports rat K787, which maps to this position by alignment on the unique motif QFWGQK, but the human number comes from UniProt rather than from that conversion. AlphaFold pLDDT at this position is 24.78 and computed RSA in the model is 0.692.",
+   "citation": "uniprot",
+   "evidence_type": "structural",
+   "plddt": 24.78,
+   "rsa_alphafold_model": 0.692
+  }
+ ],
+ "motifs": [
+  {
+   "start": 9,
+   "end": 24,
+   "name": "polybasic motif 1 (KKLKVSELKEELKKRR), inside the SAP domain",
+   "kind": "binding_site",
+   "note": "Deleting 9-24 abolishes polyphosphoinositide binding. Deleting the second polybasic region at 247-255 does not. Lipid-overlay evidence with GST fusions.",
+   "citation": "edson2023"
+  },
+  {
+   "start": 247,
+   "end": 255,
+   "name": "polybasic motif 2 (KRPREDHGR)",
+   "kind": "binding_site",
+   "note": "Printed as '228-236' in numbering frame B; the quoted sequence KRPREDHGR is canonical 247-255, verified by string search. Its deletion does NOT abolish polyphosphoinositide binding, so it is recorded as a motif with a negative result rather than as a binding determinant.",
+   "citation": "edson2023"
+  },
+  {
+   "start": 100,
+   "end": 101,
+   "name": "caspase-3 cleavage site (SALD / G), noncanonical",
+   "kind": "functional_motif",
+   "note": "Scissile bond D100-G101, mapped by mass spectrometry and Edman sequencing; D100A abrogates cleavage.",
+   "citation": "kipp2000jbc"
+  },
+  {
+   "start": 130,
+   "end": 147,
+   "name": "two superseded caspase-3 site candidates (DENGD at 130-134, DELGD at 143-147)",
+   "kind": "negative_result",
+   "note": "A 1997 paper narrowed the cleavage site to between its residues 110 and 160 and named these two sequences as candidates; both match the canonical sequence exactly at the printed positions and both are wrong. The site was later mapped to D100-G101. Recorded so that a reader of the earlier paper does not encode them as sites.",
+   "citation": "gohring1997"
+  },
+  {
+   "start": 158,
+   "end": 266,
+   "name": "refolding determinant, not a DNA-binding determinant",
+   "kind": "negative_result",
+   "note": "A 1997 paper called frame-B 158-247 (canonical 158-266) one of two indispensable halves of a bipartite SAR-DNA-binding domain. The same laboratory revised this in 2000: the second region is dispensable for DNA binding itself and is needed only to refold the domain after denaturation, which is why it appeared necessary in Southwestern blots but not in native pull-downs. The amino-terminal 45 residues alone are necessary and sufficient.",
+   "citation": "kipp2000mcb"
+  },
+  {
+   "start": 262,
+   "end": 267,
+   "name": "reverse SUMO motif (EENKYS), mass-spectrometry-supported",
+   "kind": "functional_motif",
+   "note": "ELM instance ELMI002886, MOD_SUMO_rev_2, logic 'true positive', supported by two proteomics papers. MobiDB files this under its curated linear-interacting-peptide key, which is a database artefact: it is a modification motif, not a linear interacting peptide, and should not be ingested as one.",
+   "citation": "uniprot"
+  },
+  {
+   "start": 504,
+   "end": 512,
+   "name": "Walker A / P-loop (GLPGAGKTT)",
+   "kind": "functional_motif",
+   "note": "Re-derived from the sequence. UniProt's unlabelled binding site 504-511 is this motif; its evidence code is sequence analysis, not experiment. ATP binding at this motif is nonetheless demonstrated, because mutating K510 abolishes measurable ATP binding.",
+   "citation": "computed_motifs"
+  },
+  {
+   "start": 577,
+   "end": 583,
+   "name": "degenerate Walker B (FILDQTN): aspartate present, catalytic glutamate absent",
+   "kind": "functional_motif",
+   "note": "D580 is the Walker B aspartate and position 581 is glutamine where a canonical AAA+ has glutamate. A scan of the whole ATPase region for a hydrophobic triple followed by two acidic residues finds no match, so the protein has no Walker B glutamate at all. It hydrolyses ATP anyway, at 0.15 nmol per nmol per minute, between the rates reported for DnaA and ORC.",
+   "citation": "computed_motifs"
+  },
+  {
+   "start": 611,
+   "end": 626,
+   "name": "actin-binding peptide (EDYKQRTQKKAEVEGK)",
+   "kind": "binding_site",
+   "note": "UniProt Region 611-626. The antibody raised against this element was described as a 15-mer while UniProt's region is 16 residues, a discrepancy left unresolved. The substitution RTQKK (616-620) to ATQAA loses actin binding. The source paper's own numbering frame could not be verified because only its abstract was obtainable; it was published during the era of the 824-residue canonical sequence, so its printed range is plausibly 610-625 with the mutant at 615-619 and UniProt's values the corrected curation. That is a hypothesis, not a finding: the anchor used here is the peptide sequence, which matches canonical 611-626 exactly.",
+   "citation": "kukalev2005"
+  },
+  {
+   "start": 714,
+   "end": 739,
+   "name": "RGG box (RGG1), the originally defined 26-residue motif",
+   "kind": "binding_site",
+   "note": "MRGGNFRGGAPGNRGGYNRRGNMPQR, verified. Printed as 695-720 in numbering frame B. Also printed as 715-739 in one place and 714-739 in another of the same later paper; canonical 714 is methionine and 715 is the first arginine, so 715-739 is the clean motif and 714-739 is UniProt's.",
+   "citation": "kiledjian1992"
+  },
+  {
+   "start": 761,
+   "end": 795,
+   "name": "RGG2, a second functional RGG/RG motif",
+   "kind": "binding_site",
+   "note": "Deleting it weakens RNA binding 2.1 to 4.5-fold, the same order as deleting RGG1, so the two are redundant and neither is individually essential. Unlike RGG1, replacing all its arginines with serine does not weaken binding.",
+   "citation": "kletzien2024bi"
+  },
+  {
+   "start": 673,
+   "end": 809,
+   "name": "minimal necessary and sufficient high-affinity RNA-binding domain",
+   "kind": "binding_site",
+   "note": "Measured by fluorescence anisotropy over eleven eCLIP-derived RNAs. The full-length protein binds from 11 nM to 2200 nM depending on the RNA; this fragment binds 62 to 960 nM; the isolated RGG1 motif alone binds 910 nM at best and above 5 micromolar for nine of the eleven. So most of the affinity comes from residues OUTSIDE both RGG motifs, and the 26-residue RGG box is the conserved core rather than the functional unit.",
+   "citation": "kletzien2024bi"
+  },
+  {
+   "start": 683,
+   "end": 825,
+   "name": "telomeric G-quadruplex binding region",
+   "kind": "binding_site",
+   "note": "A truncation panel localises G-quadruplex binding here and nowhere else: full-length binds, 1-704 does not, 200-472 does not, 474-704 does not, 683-825 does. Binding is abolished in lithium chloride, so it is quadruplex-dependent; it prefers single-stranded 3' overhangs and competes with RPA2. Separately, the isolated RGG core is a SELECTIVE quadruplex binder and the surrounding disordered region abolishes that selectivity, so selectivity and affinity are carried by different parts.",
+   "citation": "izumi2019"
+  },
+  {
+   "start": 779,
+   "end": 794,
+   "name": "principal arginine-methylation cluster (RGNYNQNFRGRGNNRG)",
+   "kind": "functional_motif",
+   "note": "Four RG sites in sixteen residues, asymmetrically dimethylated by PRMT1 and not by PRMT3, 5 or 6. Printed as 778-793 in numbering frame C. A lysine-substituted version of the peptide is not methylated. The modification is constitutive and quantitative across more than twenty human cell lines with no unmethylated species detectable, and it changes neither localisation nor stability; its effect on RNA binding has never been tested.",
+   "citation": "herrmann2004"
+  },
+  {
+   "start": 702,
+   "end": 775,
+   "name": "seven-RGG-repeat span used as a deletion allele",
+   "kind": "binding_site",
+   "note": "Described as containing seven RGG repeats and deleted as a 74-residue allele. The RGG-tripeptide arginines inside it, re-derived from the canonical sequence rather than quoted, are R702, R709, R715, R720, R727, R739, R773. Deleting this span still localises the protein to the inactive X chromosome, which contradicts an earlier report that inactive-X enrichment depends on the RGG box; the later authors note the assays differ.",
+   "citation": "sharp2026"
+  },
+  {
+   "start": 461,
+   "end": 653,
+   "name": "CDC20-binding fragment",
+   "kind": "binding_site",
+   "note": "Mapped by co-immunoprecipitation of a truncation series, so a fragment boundary rather than an interface.",
+   "citation": "wavelet2022"
+  },
+  {
+   "start": 213,
+   "end": 231,
+   "name": "isoform-2 cassette (KKKAEGGGGGGRPGAPAAG)",
+   "kind": "functional_motif",
+   "note": "Exactly the 19 residues absent from isoform Q00839-2 / RefSeq NP_004492.2, which is the form used in much of the primary literature. This is the origin of numbering frame B.",
+   "citation": "uniprot"
+  }
+ ],
+ "functional_annotations": [
+  {
+   "start": 8,
+   "end": 42,
+   "name": "SAP domain as annotated by UniProt, PROSITE PS50800, Pfam PF02037 and SMART SM00513 (all agree)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 1,
+   "end": 55,
+   "name": "SAP domain superfamily, CATH-Gene3D G3DSA:1.10.720.30 and InterPro IPR036361 (SUPERFAMILY SSF68906 gives 7-45)",
+   "citation": "interpro"
+  },
+  {
+   "start": 267,
+   "end": 464,
+   "name": "B30.2/SPRY domain boundary 1 of 9: UniProt (rule-inferred) and, at 268-464, PROSITE PS50188 and InterPro IPR001870",
+   "citation": "uniprot"
+  },
+  {
+   "start": 288,
+   "end": 463,
+   "name": "B30.2/SPRY boundary 2 of 9: NCBI CDD cd12884 and InterPro IPR035778; the CDD model is curated around the HNRNPU-LIKE paralogues, not around HNRNPU",
+   "citation": "interpro"
+  },
+  {
+   "start": 284,
+   "end": 466,
+   "name": "B30.2/SPRY boundary 3 of 9: SUPERFAMILY SSF49899, concanavalin A-like lectin/glucanase",
+   "citation": "interpro"
+  },
+  {
+   "start": 286,
+   "end": 497,
+   "name": "B30.2/SPRY boundary 4 of 9: CATH-Gene3D G3DSA:2.60.120.920, whose template is the SPRY domain of DDX1, a different protein",
+   "citation": "interpro"
+  },
+  {
+   "start": 331,
+   "end": 463,
+   "name": "B30.2/SPRY boundary 5 of 9: SMART SM00449 and InterPro IPR003877",
+   "citation": "interpro"
+  },
+  {
+   "start": 357,
+   "end": 461,
+   "name": "B30.2/SPRY boundary 6 of 9: Pfam PF00622, the narrowest assignment",
+   "citation": "interpro"
+  },
+  {
+   "start": 494,
+   "end": 670,
+   "name": "P-loop NTPase fold: InterPro IPR027417 494-670, CATH-Gene3D G3DSA:3.40.50.300 498-670, SUPERFAMILY SSF52540 494-664, Pfam PF13671 'AAA domain' 499-643",
+   "citation": "interpro"
+  },
+  {
+   "start": 488,
+   "end": 672,
+   "name": "ATPase region as annotated by UniProt, taken from the 2017 paper's frame-B 'aa 469-653'",
+   "citation": "uniprot"
+  },
+  {
+   "start": 41,
+   "end": 281,
+   "name": "MobiDB-lite predicted disorder (UniProt's Disordered region 1 of 3); the priority consensus agrees, the AlphaFold-based call gives 45-249 and espD gives only 1-215",
+   "citation": "mobidb"
+  },
+  {
+   "start": 671,
+   "end": 749,
+   "name": "MobiDB-lite predicted disorder (UniProt's Disordered region 2 of 3); the priority consensus extends it to 825",
+   "citation": "mobidb"
+  },
+  {
+   "start": 769,
+   "end": 799,
+   "name": "MobiDB-lite predicted disorder (UniProt's Disordered region 3 of 3)",
+   "citation": "mobidb"
+  },
+  {
+   "start": 710,
+   "end": 728,
+   "name": "glycine-rich compositional bias (UniProt)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 739,
+   "end": 749,
+   "name": "glycine-rich compositional bias (UniProt)",
+   "citation": "uniprot"
+  },
+  {
+   "start": 714,
+   "end": 825,
+   "name": "'U-gly', the C-terminal 112 residues; fusing it to maltose-binding protein converts that protein into an RNA-binding protein",
+   "citation": "kiledjian1992"
+  },
+  {
+   "start": 1,
+   "end": 250,
+   "name": "truncation construct U-N (frame A)",
+   "citation": "obrdlik2008"
+  },
+  {
+   "start": 251,
+   "end": 550,
+   "name": "truncation construct U-M (frame A); not to be conflated with the 'middle region' of an earlier paper, whose boundaries are only in a figure",
+   "citation": "obrdlik2008"
+  },
+  {
+   "start": 551,
+   "end": 825,
+   "name": "truncation construct U-C (frame A)",
+   "citation": "obrdlik2008"
+  },
+  {
+   "start": 1,
+   "end": 825,
+   "name": "prion-like domain prediction: this protein scores 24.9 and ranks 49 of 21873 in a published prion-like-domain survey, computed over 60-residue windows with NO residue range given and no experimental prion, amyloid or phase-separation assay on this protein anywhere",
+   "citation": "li2013"
+  }
+ ],
+ "notes": [
+  "THE SINGLE MOST IMPORTANT FACT FOR PREDICTION: HNRNPU has NO experimental structure of any domain by any method, in any species. This was confirmed six independent ways: an RCSB search on the accession returns zero hits while the same query shape returns 65 entries for Ku70 and 1 for the HNRNPUL1 paralogue; UniProt carries zero PDB cross-references and zero helix, strand or turn features; PDBe SIFTS returns 404 for this accession and a hit for the paralogue; and a sequence-similarity search at a permissive threshold returns only the paralogue's structure. Everything structural in this file is prediction, homology, or inference from biochemistry. The per-residue solvent accessibility in hnrnpu_rsa.json is computed on the AlphaFold MODEL and must be read together with the pLDDT that qualifies it: in the 48-282 and 684-825 regions, where pLDDT is around 30, it means nothing.",
+  "THE SECOND MOST IMPORTANT FACT: there is no experimental intrinsic-disorder measurement either. DisProt has no entry. MobiDB has no curated-disorder key and no missing-residue key, which follows from there being no structure. No paper read reports circular dichroism, NMR, SAXS or limited proteolysis on any region. Every disorder claim about this protein, including UniProt's three Disordered regions, is a predictor output. The predictors also disagree sharply, from 26.1 to 60.7 percent disorder content. What this file leans on instead is AlphaFold, whose confident runs of at least five residues at pLDDT 70 or above are exactly 6-47, 257-265, 283-349, 355-539, 554-623 and 629-678. So the folded part of this protein is the SAP domain plus one contiguous 283-678 module, about 28 percent of 825 residues, and the rest is 48-282 and 679-825.",
+  "THERE ARE THREE NUMBERING FRAMES IN THIS LITERATURE, NOT TWO, and mixing them silently corrupts every residue number past 212. All three were established by fetching sequences and diffing them. FRAME A is today's canonical, 825 aa, UniProt sequence version 6, RefSeq NP_114032.2. FRAME B is 806 aa: isoform Q00839-2, RefSeq NP_004492.2, the form used in much of the primary literature. It lacks canonical 213-231 (KKKAEGGGGGGRPGAPAAG, 19 residues), so canonical positions up to 212 are identical and canonical positions from 232 onward equal frame B plus 19. FRAME C is 824 aa: it was the canonical sequence from 2000-05-30 to 2009-07-07, i.e. sequence versions 1 to 5. Deleting canonical residue 230 from version 6 reproduces version 5 exactly; the extra alanine sits inside the Ala-Ala pair at canonical 229-230, and because removing either gives the same string the insertion point is genuinely ambiguous, so do not claim 229 or 230 specifically. Canonical up to 228 is identical and canonical from 231 onward equals frame C plus 1.",
+  "Frame C is not theoretical. The 2004 methylation paper prints its cluster as 'amino acids 778 to 793' while the 16-mer it quotes, RGNYNQNFRGRGNNRG, sits at canonical 779-794, which we verified by string search. 779 minus 1 is 778 and 794 minus 1 is 793: an exact frame-C match, and independent corroboration of frame C from a real paper rather than an off-by-one typo.",
+  "Which paper is in which frame, so that a reader can convert: frame B for the 1992 RGG-box paper (which states 806 residues), the 1997 SAR-domain paper, the 1999 polymerase II paper (which states 806), the 2017 ATPase paper (which states 'isoform 2 ... aa 469-653') and the 2023 polyphosphoinositide paper (proven by its quoted KRPREDHGR sequence). Frame C for the 2004 methylation paper. Frame A for the 2008 truncation paper, the 2019 telomere paper, the 2022 ubiquitination and dominant-negative papers, the 2024 RNA-binding papers and the 2025-2026 X-inactivation papers. One rat paper uses rat numbering over 798 residues. The 2005 actin paper's frame could not be verified because only its abstract was obtainable.",
+  "The frame conversion was validated in both directions rather than assumed. UniProt's ATPase region 488-672 is the 2017 paper's own 'aa 469-653' plus 19 at both ends, an exact round trip. That paper's Walker A mutant K491A and Walker B mutant D561A become canonical K510 and D580, and the conversion is forced rather than chosen: canonical 510 is lysine while canonical 491 is proline, and canonical 580 is aspartate while canonical 561 is glutamine. Two later papers independently make the same two substitutions and print them as K510A and D580A in frame A.",
+  "A STALE-CROSS-REFERENCE TRAP for any pipeline that reads archived UniProt versions. UniProt entry version 110, from 2009, carried a PDB cross-reference to 1ZRJ for this accession and a TURN feature at 24-25 derived from it. 1ZRJ is the SAP domain of HNRNPUL1, a different protein. The cross-reference was a mis-mapping and has since been removed. Code that reads an archived version will wrongly conclude that HNRNPU has an NMR structure. This file treats 1ZRJ only as a 65-percent-identical homologue over HNRNPU 6-42.",
+  "The SPRY/B30.2 domain is the weakest annotation in this file and is recorded as such. It is a profile hit with no experimental structure, no experimental boundary, no paper written about it, and no known ligand; UniProt's assignment carries only a rule-inferred evidence code while the SAP domain next to it carries experimental evidence. Nine mutually inconsistent boundaries exist across six databases, spanning starts from 267 to 357 and ends from 461 to 497; all nine are recorded as functional_annotations rather than collapsed. The 2017 paper that drew a SPRY boundary took it from SMART and then extended it by searching the PDB with a template that is the SPRY domain of a different protein; it did not model the domain. The only functional datum is negative: an isolated SPRY fragment was refractory to oligomerisation. AlphaFold is nonetheless confident over 283-464, so the tile is kept as a domain with medium rather than low tolerance.",
+  "The 'AAA+' label is weaker than the ATPase activity. The activity is real and measured: 0.15 nmol ATP hydrolysed per nmol per minute and no GTPase activity, abolished by Walker A and Walker B mutants, raised 2.5-fold by total RNA in an RNase-reversible way, with an ATP dissociation constant of 38 micromolar by intrinsic tryptophan fluorescence. The FOLD, by contrast, rests on a homology model whose template was selected against the PDB and is a mammalian polynucleotide kinase 3'-phosphatase, a P-loop kinase rather than an AAA+ ATPase. And the Walker B element is degenerate: we re-derived FILDQTN at 577-583, giving D580 followed by glutamine where a canonical AAA+ has the catalytic glutamate, and a scan of the whole region 488-672 for a hydrophobic triple followed by two acidic residues returns no match. So this protein binds and hydrolyses ATP without a Walker B glutamate.",
+  "The RGG box has five published widths spanning 26 to 152 residues, and they are not measuring the same thing. The 26-residue 714-739 motif (UniProt's) is the conserved core from the 1992 paper. A 2024 study measuring affinities directly puts the minimal necessary and sufficient high-affinity RNA-binding domain at 673-809 and identifies a second motif RGG2 at 761-795. A 2026 paper deletes 702-775 as 'seven RGG repeats'. A 2019 paper localises G-quadruplex binding to 683-825. A rat study's RG domain maps to human 702-794. The resolution is that the conserved motif and the functional unit are different objects: the isolated 26-mer binds most RNAs above 5 micromolar while the 673-809 fragment binds at 62 to 960 nM, so most of the affinity comes from residues outside both motifs.",
+  "The two RGG motifs are redundant and their arginines are NOT equivalent. Deleting either weakens RNA binding only 2 to 4.5-fold; replacing every arginine in the first motif with serine weakens it 2.3 to 5-fold; replacing every arginine in the second does NOT weaken it and slightly tightens it; replacing every arginine through the whole C-terminus loses more than 180-fold. So no single RGG arginine should be expected to be individually severe, and the first motif's arginines matter more than the second's. This is why every RGG arginine in critical_residues is moderate and none is high.",
+  "Not one published single-residue substitution probes SAP-domain DNA binding or RGG RNA binding, with the single exception of G29A, which comes from a cell-biology paper rather than a DNA-binding biochemistry paper. The classic work used insertions, deletions, truncations and block substitutions only, and said so explicitly. Three insertion or deletion mutants in the predicted turn of the SAP domain all lost DNA binding, which supports 'the integrity of the two-helix motif matters' at region rather than residue level.",
+  "DISAGREEMENTS recorded rather than resolved. (1) Which domain binds SAR/MAR DNA: the SAP domain is necessary and sufficient (human, partly denaturing assays); the C-terminal RG domain is predominant and the SAP domain nearly dispensable, with a delta-SAP mutant retaining S/MAR-selective binding (rat orthologue, deletion constructs); or the protein does not bind chromatin via DNA at all and binds chromatin-associated RNA through the RGG domain (human, in cells, chromatin immunoprecipitation gave no DNA). All three are in the literature and the assays differ. (2) A bipartite DNA-binding domain was retracted in substance by the laboratory that proposed it. (3) The Walker B phenotype differs between the two papers that made D580A, which used different assays. (4) Whether inactive-X enrichment depends on the RGG box. (5) The actin-binding peptide is a 15-mer in the antibody description and a 16-mer in UniProt. (6) A 2024 paper's methods misstate the isoform-2 deletion as 218-231 (14 residues) when it is 213-231 (19 residues), and misprint two composition percentages for a region whose other four match exactly; its construct numbering is nonetheless frame A throughout.",
+  "Where the sources are silent, this file says so rather than guessing. Segment 465-487 is confidently folded in the AlphaFold model and has NO functional claim anywhere in the literature. The SPRY domain has no known ligand, recorded as an explicit null. No functional consequence of arginine methylation has ever been demonstrated: localisation and stability were tested and are unaffected, and the effect on RNA binding was never tested. Several deletion alleles cannot be encoded because their boundaries appear only in figures. Tile 267-282 carries tolerance 'unknown' because six databases put the SPRY boundary on either side of it and AlphaFold is equivocal there.",
+  "Phase separation is NOT established for this protein. It scores highly in a prion-like-domain survey, but that is a sequence-likelihood computation over sliding windows with no residue range and there is no prion or amyloid assay on this protein. The 2017 chromatin paper contains no occurrence of 'prion', 'phase separation', 'condensate', 'liquid' or 'droplet' and frames the assembly as an ATP-driven oligomer, stating that it is not clear what structure the protein adopts. Two papers claiming phase separation were available only as paywalled abstracts, one of them resting on inhibitor sensitivity with the authors' own hedge. Encoded as computational prediction only.",
+  "What this file does NOT contain: any measured variant effect. HNRNPU is a neurodevelopmental-disorder gene and its literature is dominated by patient-variant papers; that entire class was excluded. 120 titles were triaged and none opened, including every case report and review of HNRNPU-related neurodevelopmental disorder, the epileptic-encephalopathy papers, the variant-reclassification and episignature papers, a lymphoma somatic-mutation paper, and two UniProt references that are resequencing studies. A supplementary figure of the 2017 ATPase paper discusses a somatic-mutation cluster from a cancer mutation database and its discussion carries a gene-level haploinsufficiency statement; those sentences are deliberately not reported here while the paper's structural and biochemical content is kept. UniProt's Natural variant section was not read, and AlphaFold DB's AlphaMissense tables were not fetched. The 'VARIANT LEU-712' in UniProt's first reference is a clone-to-clone sequence conflict, not a measured effect: sequence version 2 really did have leucine at canonical 712, where the current canonical has phenylalanine.",
+  "Severity here is dominated by regulated sites in disorder, which is unusual and worth stating. The two highest-confidence severe positions after the ATPase motifs are D100, a caspase cleavage site, and K181, an acyl switch, and both sit in regions where AlphaFold gives pLDDT around 30. A predictor that reads only the positional prior would call them tolerant. For this protein the critical_residues table must override the tile."
+ ],
+ "coverage_claim": "domains and regions together tile 1..825 exactly, with no gaps and no overlaps. motifs and functional_annotations are deliberately overlapping extensions and are excluded from the tiling check."
+}

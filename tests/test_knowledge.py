@@ -317,4 +317,139 @@ raises(
 )
 shutil.rmtree(empty_dir, ignore_errors=True)
 
+# ------------------------------------------- the three defects this round repaired
+
+print("\narm ids parse in both shapes, so no call site has to translate one")
+# `<editor>_<cell_line>_<condition>`, which the parser always read, and
+# `<cell_line>_<editor>`, which is the Hanna screens' own form and used to yield no
+# tags at all. A drug arm names its drug, so an id with no condition token is untreated.
+assert kn._arm_tags("BE3_HT29_Cisplatin") == ["base_editor_arm", "drug_arm"]
+assert kn._arm_tags("A375_BE3") == ["base_editor_arm", "untreated_arm"]
+assert kn._arm_tags("be3_a375_untreated") == kn._arm_tags("A375_BE3")
+ok(
+    "both arm-id shapes give the same tags",
+    "A375_BE3 now reads the same as the translated be3_a375_untreated",
+)
+
+assert kn._arm_tags("wtCas9_HT29_Dropout") == ["knockout_arm", "untreated_arm"]
+assert kn._arm_tags("HAP1_wtCas9") == ["knockout_arm", "untreated_arm"]
+assert kn._arm_tags("A375_BE4") == ["base_editor_arm", "untreated_arm"]
+ok("a nuclease arm is a knockout arm in either shape", "wtCas9 and dCas9 both match")
+
+# The length bound on the editor pattern is what keeps an ordinary word that happens to
+# begin with "be" from being read as a base editor.
+assert kn._arm_tags("MELJUSO_Bexarotene") == []
+assert kn._arm_tags("HT29_Belinostat") == []
+ok("a drug or cell line beginning with be is not an editor", "no tags rather than wrong tags")
+
+print("\nSATURATED_SUPPORT is reachable through the call the module documents")
+assert kn.SATURATED_SUPPORT <= 6, kn.SATURATED_SUPPORT
+# `cell_support` counts observations of one variant, and a variant is measured in at
+# most one arm per screen, so six on this panel. The threshold was 10.
+saturated = kn.context_for_purchase(assay_id="A375_BE3", cell_support=6)
+assert "saturation" in saturated.tags, saturated.tags
+assert "saturation" not in kn.context_for_purchase(assay_id="A375_BE3", cell_support=5).tags
+ok(
+    f"a fully observed variant reaches saturation at {kn.SATURATED_SUPPORT}",
+    "six arms is the ceiling, so the old threshold of 10 could never fire",
+)
+starved = kn.context_for_purchase(assay_id="A375_BE3", cell_support=0)
+assert "controls" in starved.tags and "threshold" in starved.tags
+ok("and zero support still reads as controls and threshold")
+
+print("\ncross_arm is emitted, so the cross-arm priors can be selected")
+arm_choice = kn.context_for_purchase(
+    assay_id="A375_BE3", consequence="missense_variant", cell_support=0,
+    credits_remaining=9, arms_available=6,
+)
+assert "cross_arm" in arm_choice.tags, arm_choice.tags
+assert "cross_arm" not in kn.context_for_purchase(
+    assay_id="A375_BE3", arms_available=1
+).tags
+ok("more than one arm on the menu makes the purchase a cross-arm choice")
+
+selected = {prior.id for prior in kn.select(arm_choice)}
+assert "MA-arm-reliability" in selected, sorted(selected)
+ok(
+    "MA-arm-reliability is selectable from a purchase context",
+    "its tags are replicate_noise, drug_arm, cross_arm and budget_spend, and this "
+    "slice has no drug arm, so cross_arm was the only reachable one",
+)
+
+# This slice's own contexts, as policies.py builds them. Which priors reach the agent is
+# a fact worth pinning: a prior that silently stops being reachable is the failure this
+# file exists to catch.
+SLICE = [
+    kn.context_for_purchase(
+        assay_id=arm, consequence="missense_variant", cell_support=support,
+        credits_remaining=credits, arms_available=6,
+    )
+    for arm in ("A375_BE3", "HA1E_BE3", "HAP1_BE3", "MELJUSO_BE3", "OVCAR8_BE3", "A375_BE4")
+    for support in (0, 3, 6, 50)
+    for credits in (10, 9, 2)
+] + [
+    kn.context_for_observation(assay_id=arm, fate=fate, z=z, consequence="missense_variant")
+    for arm in ("A375_BE3", "A375_BE4")
+    for fate in ("died", "unchanged", "grew_better")
+    for z in (None, -0.4, -2.5, -5.0)
+]
+
+# Every prior is relevant to at least one of this slice's decisions, because `_relevant`
+# matches on the decision as well as on the tags and every scope lists a decision this
+# slice makes. So after the two fixes above there is no prior this slice *cannot* reach:
+# the ones that do not arrive lose the ranking contest, which is what `select` is for.
+relevant = {
+    prior.id for prior in PRIORS for ctx in SLICE if kn._relevant(prior, ctx)
+}
+assert relevant == {prior.id for prior in PRIORS}, sorted(
+    {prior.id for prior in PRIORS} - relevant
+)
+ok(
+    "no prior is out of scope for this slice",
+    f"all {len(PRIORS)} pass the drop filter on at least one context",
+)
+
+reached = {prior.id for ctx in SLICE for prior in kn.select(ctx)}
+widened = {prior.id for ctx in SLICE for prior in kn.select(ctx, kn.HARD_CAP)}
+
+# These lose the top-DEFAULT_LIMIT contest because none of the tags they are scoped by
+# is something this slice can emit: it is six untreated base-editor dropout arms of
+# missense variants, with no drug arm, no nuclease counterscreen, no replicate guides,
+# no ClinVar label and no structural annotation in the context. Each therefore matches
+# on the decision alone, worth DECISION_WEIGHT, and loses to priors matching two to four
+# tags at TAG_WEIGHT each. That is the cap working, not a bug.
+CAPPED_OUT = {
+    "BP-background-genotype",  # background_genotype, cross_cell_line, drug_arm, pathway
+    "BP-interface-sign-unpredictable",  # structure, domain_annotation, drug_resistance
+    "BP-pathway-membership",  # pathway, drug_arm, domain_annotation
+    "BP-resistance-sits-in-the-pocket",  # drug_resistance, gain_of_function
+    "ES-knockout-counterscreen",  # knockout_arm, gain_of_function, splice
+    "ES-second-guide-is-redundant",  # replicate_noise, attribution
+    "MA-zero-can-mean-unannotated",  # clinvar_label, attribution
+}
+assert {prior.id for prior in PRIORS} - reached == CAPPED_OUT, sorted(
+    ({prior.id for prior in PRIORS} - reached) ^ CAPPED_OUT
+)
+ok(
+    f"{len(reached)} of {len(PRIORS)} priors reach the agent at the cap of {kn.DEFAULT_LIMIT}",
+    f"the other {len(CAPPED_OUT)} are in scope but out-ranked, not unreachable",
+)
+
+assert len(widened - reached) == 5, sorted(widened - reached)
+ok(
+    "five of the seven arrive if the cap is raised to HARD_CAP",
+    f"{sorted(widened - reached)}",
+)
+
+# A located gap this round did not close, recorded so it is not rediscovered: the panel
+# spans five cell lines, so a purchase choosing between arms is also choosing between
+# cell lines, yet no context emits `cross_cell_line`. Emitting it would re-rank rather
+# than add, because the cap is the binding constraint, so it is left alone deliberately.
+emitted = {tag for ctx in SLICE for tag in ctx.tags}
+assert "cross_arm" in emitted and "cross_cell_line" not in emitted
+ok(
+    "cross_cell_line is still not emitted, and that is a known gap",
+    "the five cell lines are a cross-cell-line choice; the cap, not the tag, binds",
+)
+
 print(f"\n{CHECKS} checks passed.")

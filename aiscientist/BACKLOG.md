@@ -1,11 +1,12 @@
 # Backlog — newest decisions at the top. The loop takes the top unblocked item.
 
+- [ ] **Settle metric comparability with hoang/knowledge-harness** before any score comparison: read agent/nested_eval.py and establish whether their MCC includes stop-gains. Ours is missense-only on purpose (D-023). Blocks every cross-team claim about which approach is better.
 - [ ] **Build `ffff-val`**, the validation box, with targets DISJOINT from proto5's (BRCA1, HNRNPU,
       MED12). Assert disjointness in the build script. Blocks all skill tuning.
 - [ ] **Measure the ceiling for each box separately** (the +0.441 is pooled over the whole panel).
 - [ ] Track 1: first-principles skill — physics and chemistry rule chart, extending the existing
       baseline (missense MCC +0.091, 20% of pooled ceiling). Needs a rotation/torsion term.
-- [ ] Track 2: evolutionary skill — functional regions from the protein's own design. Decide
+- [ ] Track 2: evolutionary skill - BUT a collaborator already tested an ESM-2 LLR feature and it LOST (-0.055 and -0.016, overfits 2 training proteins and loses on the third; D-053). Do something structurally different or explain why ours would not overfit the same way.
       honestly whether a sequence-to-function model can run locally, or whether a conservation proxy
       from alignments is what we can actually build.
 - [ ] Track 3: network skill — apoptosis pathway bank, sub-interactome inference, propagation.

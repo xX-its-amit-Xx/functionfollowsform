@@ -1,4 +1,4 @@
-"""The prediction engine: public view, per-episode anchor fit, one judgement per variant.
+"""The prediction engine: public view, one weight vector, one judgement per variant.
 
 What the metric actually rewards
 --------------------------------
@@ -6,49 +6,126 @@ What the metric actually rewards
 prediction is `base[arm] + scale[arm] * standardised(variant)` with `scale > 0`, which is
 monotone in `standardised(variant)`. So the primary metric is a function of the
 **per-variant standardised ranking** alone, and the per-arm location and spread move MAE
-and the probability but cannot move the headline number. Everything here is therefore
-aimed at ranking variants, and the per-arm terms exist only to put the answer back on
-the arm's own scale.
+and the probability but cannot move the headline number. Everything here is aimed at
+ranking variants; the per-arm terms exist to put the answer back on the arm's own scale,
+and the weight vector's overall scale is free for the same reason.
 
-Channels
---------
-Four, each a column of one regression rather than a hand-weighted term:
-
-    neighbourhood  distance-weighted mean standardised z within the gene, the strongest
-                   single signal measured (+0.178 alone on block-held-out folds)
+Four channels
+-------------
+    neighbourhood  distance-weighted mean standardised z within the gene
     class          shrunk mean standardised z of variants sharing the wild-type residue
-                   (+0.130 alone)
-    chemistry      six reference quantities for the substitution itself, from
-                   `chemistry.py`. This is the axis the previous engine lacked: it scored
-                   leucine-to-proline and leucine-to-isoleucine almost identically.
-    protein        four quantities from `knowledge/protein/<gene>.json`, from
-                   `protein.py`, zero-valued and flagged when no file covers the gene.
+    chemistry      reference quantities for the substitution itself, from `chemistry.py`.
+                   This is the axis the previous engine lacked: it scored
+                   leucine-to-proline and leucine-to-isoleucine almost identically,
+                   because `alt` reached no term at all.
+    protein        the residue's own annotation from `knowledge/protein/<gene>.json`, via
+                   `protein.py`, constant and flagged for a gene with no file.
 
-Where the coefficients come from, and why it is not the previous round's mistake
--------------------------------------------------------------------------------
-The previous engine blended class and neighbourhood 0.6/0.4, with both constants chosen
-on folds over the whole slice. That makes the absolute level optimistic, because the
-constants saw the data they were later scored on.
+Where the numbers come from
+---------------------------
+The features are estimated inside each episode from that episode's public data. The
+weights that combine them are fixed constants, chosen on development seeds 101-120 and
+on no other seed.
 
-Nothing here is fitted across the split. `AnchorFit` solves one ridge regression per
-episode on that episode's **public anchors only**, under leave-one-block-out:
+The weights are fixed because fitting them was built, measured and thrown away. The
+measurement, on the development seeds: for each feature, the correlation an episode could
+estimate from its own public anchors under leave-one-block-out, against that feature's
+actual Spearman on sealed truth.
+
+    feature         anchor r          sealed rho    sign agreed
+    neighbourhood   +0.069 +- 0.168     +0.1164       10 of 20
+    class           -0.028 +- 0.128     +0.0734       14 of 20
+    glycine_out     +0.098 +- 0.065     +0.1166       17 of 20
+    blosum          +0.077 +- 0.071     +0.0776       15 of 20
+    volume          +0.075 +- 0.062     +0.0599       12 of 20
+    charge          +0.008 +- 0.084     -0.0515       12 of 20
+    hydropathy      +0.035 +- 0.077     +0.0074        6 of 20
+
+Ninety-nine anchor variants cannot pin down a weight whose true correlation is near 0.1.
+For the two evidence channels an episode's own anchors cannot even get the sign right,
+and a flipped sign on the dominant channel inverts the entire ranking. Three fitted
+designs were scored against the previous round's fixed blend at +0.1337:
+
+    one joint ridge over all four channels                        +0.016
+    fixed evidence weights, joint ridge sub-model on the residual +0.130
+    fixed evidence weights, marginal shrunk slopes per feature    +0.131 falling to
+                                                                  +0.110 as its weight
+                                                                  rose
+
+The joint ridge lost by a factor of eight. The staged versions lost less because they
+were allowed to do less. All three lost, at every shrinkage tried, so the engine does not
+fit its weights: variance beat bias by more than the adaptation was worth.
+
+The same sweep run with fixed weights found a broad plateau that beats the previous
+engine, consistent across both halves of the development seeds, and that plateau is what
+`CHANNEL_WEIGHTS` holds. The honest cost of choosing it that way is that four numbers saw
+twenty seeds, and the check on that is the held-out report over seeds 1-40.
+
+The inverted substitution and context signs
+-------------------------------------------
+Two of the four channels carry the opposite sign to the one structural biology predicts,
+and this is the round's least comfortable result, so it is stated in full rather than
+buried in a weight.
+
+On this slice a more dissimilar substitution, the loss of a glycine, and a residue the
+protein files rate as intolerant or individually critical all predict a **higher** z,
+which is **less** dropout. Giving those weights their structural sign costs 0.062 macro
+Spearman on 17 of 20 development seeds; the measured sign earns +0.017 over having no
+protein channel at all.
+
+What was ruled out:
+
+    not a feature-orientation slip  the same direction appears in each episode's own
+                                    public anchor values, the `anchor r` column above,
+                                    and not only against sealed truth
+    not a wrong direction convention  the authors' own `hit` calls sit at the low end of
+                                    z, mean -3.02 against -0.50, so `lower_is_disrupted`
+                                    is right and low z really is the disrupted end
+    not a gene contrast             BRCA1 anchors average z = -1.21 and BRCA2 anchors
+                                    -2.10, so a feature that merely separates the genes
+                                    earns pooled Spearman. A plain gene indicator earns
+                                    +0.020 that way without moving either gene's own
+                                    Spearman at all. The protein channel is not that: it
+                                    moves BRCA2's own Spearman from +0.026 to +0.084
+    not a correction to this engine  with the `neighbourhood` term removed entirely, the
+                                    protein channel still earns +0.049 pooled and lifts
+                                    BRCA2's own Spearman from +0.054 to +0.138, so it is
+                                    independent signal and not a patch over the 400
+                                    residue window's smear
+
+What was not established is the mechanism. The most likely candidate is the one the
+knowledge layer already records as `MA-null-is-weak`: a base editor only installs a
+variant if the edit works, an unedited cell does not drop out, and BRCA1 and BRCA2 are
+not strongly essential in any of these five lines, so the dropout signal is small and
+whatever varies with how hard a substitution is to install can dominate it. That would
+make these two weights properties of a cytosine-base-editor dropout screen rather than
+of protein structure. It is a hypothesis, it is not tested here, and nothing in this
+module depends on it being right.
+
+The practical consequence is a warning, not a caveat: these weights are calibrated to
+this slice. Re-measure them with `cli.py ablate` on any other gene panel, which is why
+`EngineConfig.overrides` and `--weights` exist.
+
+Tried and rejected
+------------------
+A per-gene shrunk mean of standardised z, the natural completion of the per-arm
+standardisation the engine already does, given that the two genes differ by 0.9 in mean
+z. Measured +0.004 to +0.008 on 10 to 11 of 20 development seeds, which is a coin flip,
+so it is not here. Worth retrying on a panel of six genes, where the between-gene spread
+is larger than it is between two.
+
+Leave-one-block-out
+-------------------
+The engine's one in-episode self-check, the held-out residual spread behind the
+probability column, is computed under leave-one-block-out:
 
     when a feature is computed for an anchor variant, every observation in that
     variant's own 25-residue block is excluded.
 
-That rule is the whole point. `splits.py` assigns whole residue blocks to anchor, query
-or sealed, so a sealed variant never has an observation inside its own block, while an
-anchor variant has its immediate neighbours sitting right beside it. Fitting on anchors
-without leave-one-block-out would learn how good the neighbourhood term is *for an
-anchor*, which is a regime the sealed targets are never in, and would overweight it.
-Leave-one-block-out reproduces the sealed regime exactly, using only the public residue
-position to do it.
-
-So the numbers divide cleanly: every quantity that multiplies nothing is reference data
-with a citation (`chemistry.py`), every quantity that multiplies something is fitted
-inside one episode on public anchors, and the only constants chosen by looking at
-episode scores are the structural ones below, chosen on seeds 101-120 and never on the
-reported seeds.
+`splits.py` assigns whole residue blocks to anchor, query or sealed, so a sealed variant
+never has an observation inside its own block while an anchor variant has its immediate
+neighbours sitting right beside it. Without that rule the residual would describe a
+regime no sealed target is ever in. It uses only the public residue position to do it.
 
 Sealed values cannot reach any of it, by construction rather than by care:
 
@@ -56,8 +133,7 @@ Sealed values cannot reach any of it, by construction rather than by care:
     * `PublicView` holds sealed pairs as *identities* and `reveal()` raises on one;
     * `PublicView.observations()` re-checks the sealed set on every fit, so a leak
       introduced later fails on the next fit instead of passing quietly;
-    * `AnchorFit` is handed `observations()` and nothing else, so the fit cannot see a
-      sealed value even if one were somehow stored.
+    * every feature and every calibration row comes from `observations()` alone.
 
 The seam an LLM replaces
 ------------------------
@@ -65,9 +141,9 @@ The seam an LLM replaces
 one variant. It takes structured context (the substitution's reference chemistry, the
 residue's protein annotation, the two evidence channels, the arm's scale) and returns
 `(predicted_score, disruption_probability)`. Swapping it for an LLM call touches no loop,
-no policy and no artifact writer. The linear judge is the default implementation of that
-seam, not a thing the seam is built around: the fallback blend is expressed as a weight
-vector so that even a degenerate fit flows through the same single function.
+no policy and no artifact writer. Every feature reaches it, including the ones the linear
+judge weights at zero, so a replacement judge is not limited to what a dot product could
+use.
 """
 
 from __future__ import annotations
@@ -85,15 +161,49 @@ NEIGHBOUR_WINDOW = 400.0
 CLASS_PSEUDOCOUNT = 4.0
 NEIGHBOUR_PSEUDOCOUNT = 2.0
 HIT_THRESHOLD = -2.0
+MIN_CALIBRATION_ROWS = 24  # below this the held-out residual spread is not trusted
 
-# Structural constants. Chosen on development seeds 101-120 and on no other seed.
-RIDGE = 0.5  # shrinkage on standardised columns, relative to the row weight total
-MIN_FIT_ROWS = 24  # below this the ridge fit is not trusted and FALLBACK_WEIGHTS is used
-
-# The previous engine's fixed blend, kept as a weight vector so a degenerate fit still
-# flows through `judge_variant` rather than through a second prediction path.
-FALLBACK_WEIGHTS: Mapping[str, float] = {"class": 0.6, "neighbourhood": 0.4}
-
+# The weight vector, grouped by channel so the ablation can switch a group off. Chosen on
+# development seeds 101-120 and on no other seed. A weight of exactly 0 is a measured
+# null, not an omission: the feature still reaches `VariantContext`, and the measurement
+# that zeroed it is recorded beside it.
+CHANNEL_WEIGHTS: Mapping[str, Mapping[str, float]] = {
+    # The two evidence channels. 0.45/0.55 replaces the previous round's 0.6/0.4; the
+    # shift toward the positional term is worth +0.009 paired on the development seeds.
+    "class": {"class": 0.45},
+    "neighbourhood": {"neighbourhood": 0.55},
+    # Substitution chemistry. These two are the features whose sign is visible in an
+    # episode's own public anchors and the two that earn anything: together +0.034
+    # paired, on 17 of 20 development seeds.
+    "chemistry": {
+        "glycine_out": 0.4,
+        "blosum": 0.3,
+        # Measured nulls on this slice, each at its own best weight, paired:
+        "volume": 0.0,  # +0.005, 9 of 20 seeds
+        "hydropathy": 0.0,  # never positive; anchor sign agreed on 6 of 20 seeds
+        "charge": 0.0,  # +0.003, 11 of 20 seeds
+        # Unreachable rather than uninformative: a cytosine base editor cannot build a
+        # proline, so `alt` is never P on this slice, the column is constant, and it
+        # ranks nothing. The feature is right and will matter on a slice that has one.
+        "proline_in": 0.0,
+    },
+    # Protein context, from the files a second agent wrote without seeing any screen
+    # result. The magnitudes were chosen on the development seeds, and so, uncomfortably,
+    # was the sign. See `The inverted substitution and context signs` in the docstring:
+    # the structural reading gives these weights the other sign, and that costs 0.062 on
+    # 17 of 20 development seeds. These are the measured values and they are not
+    # explained. Re-measure them on any other gene panel before trusting them.
+    "protein": {
+        "intolerance": 0.30,
+        "critical": 0.30,
+        # Measured nulls on this slice, paired against the vector above:
+        "structured": 0.0,  # -0.001 at 0.1 and -0.008 at 0.3; the fold word adds nothing
+        # No direction of its own. It marks which rows the two above are informed on,
+        # which matters to a reader and to any future fit, not to a fixed weight. It is
+        # also constant whenever every scored gene has a file, as both do here.
+        "has_context": 0.0,
+    },
+}
 CHANNEL_FEATURES: Mapping[str, tuple[str, ...]] = {
     "neighbourhood": ("neighbourhood",),
     "class": ("class",),
@@ -144,23 +254,23 @@ class PublicView:
 
 @dataclass(frozen=True)
 class EngineConfig:
-    """Which channels are live, how hard the fit is shrunk, and the protein files.
+    """Which channels are live, which weights are overridden, and the protein files.
 
-    `channels` is the ablation switch: a channel that is off contributes zeroed features
-    and is dropped from the regression, so `neighbourhood` alone reproduces a pure
-    positional engine and the additions can be priced one at a time.
+    `channels` is the ablation switch, and it is also how the previous round's engine is
+    reproduced: `{"neighbourhood", "class"}` *is* that engine, two evidence channels with
+    nothing on top. So the "before" row of every table is a configuration a reviewer can
+    rerun, not a number quoted from an earlier README.
+
+    `overrides` is how the weights are recalibrated without editing the module, which is
+    the one thing that has to stay easy: the two chemistry weights are calibrated to this
+    base-editor slice, and a different gene panel should re-measure them.
     """
 
     channels: frozenset[str] = ALL_CHANNELS
-    ridge: float = RIDGE
+    overrides: Mapping[str, float] = field(default_factory=dict)
     knowledge: protein.ProteinKnowledge = field(
         default_factory=lambda: protein.ProteinKnowledge(records={})
     )
-    # Set to skip the per-episode fit and use a given weight vector instead. Its one use
-    # is `FALLBACK_WEIGHTS`, which reproduces the previous round's fixed 0.6/0.4 blend,
-    # so the "before" row of every table is a configuration a reviewer can rerun rather
-    # than a number quoted from a README.
-    fixed_weights: Mapping[str, float] | None = None
 
     def __post_init__(self) -> None:
         unknown = self.channels - ALL_CHANNELS
@@ -168,6 +278,11 @@ class EngineConfig:
             raise ValueError(f"unknown channel(s) {sorted(unknown)}; have {CHANNELS}")
         if not self.channels:
             raise ValueError("at least one channel must be live")
+        stray = set(self.overrides) - set(self.features)
+        if stray:
+            raise ValueError(
+                f"override(s) {sorted(stray)} name no live feature; have {self.features}"
+            )
 
     @property
     def features(self) -> tuple[str, ...]:
@@ -178,19 +293,27 @@ class EngineConfig:
             for name in CHANNEL_FEATURES[channel]
         )
 
+    @property
+    def weights(self) -> dict[str, float]:
+        """The live channels' weights, with the overrides applied and zeros dropped."""
+        merged: dict[str, float] = {}
+        for channel in CHANNELS:
+            if channel in self.channels:
+                merged.update(CHANNEL_WEIGHTS[channel])
+        merged.update(self.overrides)
+        return {name: weight for name, weight in merged.items() if weight}
+
 
 def default_config(
     channels: frozenset[str] | None = None,
-    ridge: float = RIDGE,
     protein_root: str | None = None,
-    fixed_weights: Mapping[str, float] | None = None,
+    overrides: Mapping[str, float] | None = None,
 ) -> EngineConfig:
     """The shipped configuration: every channel live, protein files read if present."""
     return EngineConfig(
         channels=ALL_CHANNELS if channels is None else channels,
-        ridge=ridge,
+        overrides=dict(overrides or {}),
         knowledge=protein.load(protein_root),
-        fixed_weights=fixed_weights,
     )
 
 
@@ -201,9 +324,9 @@ def default_config(
 class VariantContext:
     """Structured context for one (variant, arm) prediction point. All of it public.
 
-    This is the argument an LLM judge would be handed. It carries the biology in
-    readable form (`substitution`, `residue`) and the same facts in numeric form
-    (`features`), so a replacement judge can use either and neither has to be rebuilt.
+    This is the argument an LLM judge would be handed. It carries the biology in readable
+    form (`substitution`, `residue`) and the same facts in numeric form (`features`), so
+    a replacement judge can use either and neither has to be rebuilt.
     """
 
     variant_id: str
@@ -231,138 +354,64 @@ class Prediction:
     disruption_probability: float
 
 
+def _apply(weights: Mapping[str, float], row: Mapping[str, float]) -> float:
+    """A weight vector against one feature row: intercept plus the weighted features."""
+    return weights.get(INTERCEPT, 0.0) + sum(
+        weight * row.get(name, 0.0)
+        for name, weight in weights.items()
+        if name != INTERCEPT
+    )
+
+
 def judge_variant(context: VariantContext) -> Prediction:
     """The single point where one variant's prediction is formed. Swap this for an LLM.
 
-    The standardised estimate is the fitted intercept plus the weighted features. The
-    score is that estimate on the arm's own scale, and the probability is
-    `P(z <= -2)`, which is what `disrupted` means in this dataset, taken as a logistic
-    in the gap between the predicted score and that threshold. The probability is
-    monotone in the negated score, so it cannot reorder anything the score ordered and
-    AUPRC does not depend on the temperature.
+    The standardised estimate is the weighted features. The score is that estimate on the
+    arm's own scale, and the probability is `P(z <= -2)`, which is what `disrupted` means
+    in this dataset, taken as a logistic in the gap between the score and that threshold.
+    The probability is monotone in the negated score, so it cannot reorder anything the
+    score ordered, and AUPRC does not depend on the temperature.
     """
-    standardised = context.weights.get(INTERCEPT, 0.0) + sum(
-        weight * context.features.get(name, 0.0)
-        for name, weight in context.weights.items()
-        if name != INTERCEPT
+    score = context.arm_base + context.arm_scale * _apply(
+        context.weights, context.features
     )
-    score = context.arm_base + context.arm_scale * standardised
     gap = (score - HIT_THRESHOLD) / max(0.25, context.residual_sd)
     probability = 1.0 / (1.0 + math.exp(max(-30.0, min(30.0, gap))))
     return Prediction(predicted_score=score, disruption_probability=probability)
 
 
-# ----------------------------------------------------------- the per-episode fit
+# --------------------------------------------------------- the per-episode state
 
 
 @dataclass(frozen=True)
-class AnchorFit:
-    """One ridge solution over the episode's public anchors, plus how it was obtained."""
+class Calibration:
+    """The weight vector in force, and how well it does on held-out anchor blocks.
+
+    `residual_sd` is the probability column's temperature and the engine's only
+    in-episode self-check. It scales nothing the primary metric or AUPRC can see, both
+    being rank quantities, so it is a diagnostic that happens to also be useful.
+    `held_out_correlation` is the engine's own estimate of its quality from public data,
+    and the one number in `episode.json` that would move first if a channel broke.
+    """
 
     weights: Mapping[str, float]
-    rows: int
-    features: tuple[str, ...]
-    ridge: float
+    anchor_variants: int
     residual_sd: float
-    fallback: str = ""
+    held_out_correlation: float | None
 
     def report(self) -> dict[str, object]:
         return {
-            "rows": self.rows,
-            "ridge": self.ridge,
-            "fallback": self.fallback,
+            "anchor_variants": self.anchor_variants,
             "residual_sd": round(self.residual_sd, 4),
-            "weights": {name: round(value, 5) for name, value in sorted(self.weights.items())},
+            "held_out_correlation": (
+                None
+                if self.held_out_correlation is None
+                else round(self.held_out_correlation, 4)
+            ),
+            "weights": {
+                name: round(value, 5) for name, value in sorted(self.weights.items())
+            },
         }
-
-
-def _solve(matrix: list[list[float]], vector: list[float]) -> list[float] | None:
-    """Gaussian elimination with partial pivoting. None when the system is singular."""
-    size = len(vector)
-    augmented = [row[:] + [vector[index]] for index, row in enumerate(matrix)]
-    for column in range(size):
-        pivot = max(range(column, size), key=lambda r: abs(augmented[r][column]))
-        if abs(augmented[pivot][column]) < 1e-12:
-            return None
-        augmented[column], augmented[pivot] = augmented[pivot], augmented[column]
-        scale = augmented[column][column]
-        for row in range(column + 1, size):
-            factor = augmented[row][column] / scale
-            if factor:
-                for col in range(column, size + 1):
-                    augmented[row][col] -= factor * augmented[column][col]
-    out = [0.0] * size
-    for row in reversed(range(size)):
-        total = augmented[row][size] - sum(
-            augmented[row][col] * out[col] for col in range(row + 1, size)
-        )
-        out[row] = total / augmented[row][row]
-    return out
-
-
-def fit_ridge(
-    rows: Sequence[Mapping[str, float]],
-    targets: Sequence[float],
-    weights: Sequence[float],
-    features: Sequence[str],
-    ridge: float,
-) -> dict[str, float] | None:
-    """Weighted ridge on standardised columns, returned on the original feature scale.
-
-    Standardising before penalising is what makes one `ridge` number mean the same thing
-    to a 0/1 flag and to a volume difference in cubic angstroms. The penalty is scaled by
-    the total row weight, so `ridge` reads as a relative shrinkage: at 1.0 a column with
-    average leverage keeps about half its unpenalised coefficient, independent of how
-    many anchors the episode happens to have.
-
-    A column with no spread across the anchors carries no information and is dropped
-    rather than inverted. Returns None when nothing is left to fit.
-    """
-    total = sum(weights)
-    if total <= 0 or len(rows) < 2:
-        return None
-    mean = {
-        name: sum(w * row.get(name, 0.0) for w, row in zip(weights, rows)) / total
-        for name in features
-    }
-    sd = {
-        name: math.sqrt(
-            max(
-                0.0,
-                sum(w * (row.get(name, 0.0) - mean[name]) ** 2 for w, row in zip(weights, rows))
-                / total,
-            )
-        )
-        for name in features
-    }
-    keep = [name for name in features if sd[name] > 1e-9]
-    if not keep:
-        return None
-    target_mean = sum(w * t for w, t in zip(weights, targets)) / total
-    design = [
-        [(row.get(name, 0.0) - mean[name]) / sd[name] for name in keep] for row in rows
-    ]
-    size = len(keep)
-    normal = [[0.0] * size for _ in range(size)]
-    moment = [0.0] * size
-    for weight, row, target in zip(weights, design, targets):
-        centred = target - target_mean
-        for left in range(size):
-            moment[left] += weight * row[left] * centred
-            for right in range(left, size):
-                normal[left][right] += weight * row[left] * row[right]
-    for left in range(size):
-        for right in range(left):
-            normal[left][right] = normal[right][left]
-        normal[left][left] += ridge * total
-    beta = _solve(normal, moment)
-    if beta is None:
-        return None
-    out = {name: beta[index] / sd[name] for index, name in enumerate(keep)}
-    out[INTERCEPT] = target_mean - sum(
-        beta[index] * mean[name] / sd[name] for index, name in enumerate(keep)
-    )
-    return out
 
 
 class Engine:
@@ -371,11 +420,13 @@ class Engine:
     def __init__(self, view: PublicView, config: EngineConfig | None = None) -> None:
         self.view = view
         self.config = config if config is not None else EngineConfig()
+        self.weights = self.config.weights
         self.fit()
 
     # ------------------------------------------------------------------ fitting
 
     def fit(self) -> None:
+        """Re-estimate every feature's inputs from the observations now in view."""
         observed = self.view.observations()
         self.base: dict[str, float] = {}
         self.scale: dict[str, float] = {}
@@ -395,9 +446,8 @@ class Engine:
             else 0.0
         )
         self._index()
-        self.anchor_fit = self._fit_anchors()
-        self.weights = self.anchor_fit.weights
-        self.residual_sd = self.anchor_fit.residual_sd
+        self.calibration = self._calibrate()
+        self.residual_sd = self.calibration.residual_sd
 
     def _index(self) -> None:
         """Per-gene observation points and per-(residue, block) class sums.
@@ -419,7 +469,9 @@ class Engine:
                 (variant.position, block, value, weight)
             )
             self.by_ref.setdefault(variant.ref, []).append(pair)
-            self.class_weight[variant.ref] = self.class_weight.get(variant.ref, 0.0) + weight
+            self.class_weight[variant.ref] = (
+                self.class_weight.get(variant.ref, 0.0) + weight
+            )
             self._class_sum[variant.ref] = (
                 self._class_sum.get(variant.ref, 0.0) + value * weight
             )
@@ -433,83 +485,37 @@ class Engine:
             for ref in self.by_ref
         }
 
-    def _fit_anchors(self) -> AnchorFit:
-        """One row per observed variant, every feature computed leave-one-block-out."""
-        features = self.config.features
-        if self.config.fixed_weights is not None:
-            return AnchorFit(
-                weights=dict(self.config.fixed_weights),
-                rows=0,
-                features=features,
-                ridge=self.config.ridge,
-                residual_sd=1.0,
-                fallback="fixed weights supplied; no fit was run",
-            )
+    def _calibrate(self) -> Calibration:
+        """Score the weight vector on held-out anchor blocks, for the probability's scale.
+
+        One row per observed variant, every feature computed leave-one-block-out, so the
+        rows sit in the same evidence regime as the sealed targets. Nothing here changes
+        a weight; it measures them, which is what makes `episode.json` worth reading.
+        """
         rows: list[Mapping[str, float]] = []
         targets: list[float] = []
-        weights: list[float] = []
         for variant_id, pairs in self._observed_variants.items():
             weight = sum(self.std[pair][1] for pair in pairs)
             if weight <= 0:
                 continue
-            target = sum(self.std[pair][0] * self.std[pair][1] for pair in pairs) / weight
+            targets.append(
+                sum(self.std[pair][0] * self.std[pair][1] for pair in pairs) / weight
+            )
             variant = self.view.variants[variant_id]
-            rows.append(self._features(variant, exclude_block=variant.position // BLOCK_SIZE))
-            targets.append(target)
-            weights.append(weight)
-        if len(rows) < MIN_FIT_ROWS:
-            return AnchorFit(
-                weights=dict(FALLBACK_WEIGHTS),
-                rows=len(rows),
-                features=features,
-                ridge=self.config.ridge,
-                residual_sd=1.0,
-                fallback=f"only {len(rows)} anchor variants, need {MIN_FIT_ROWS}",
+            rows.append(
+                self._features(variant, exclude_block=variant.position // BLOCK_SIZE)
             )
-        solved = fit_ridge(rows, targets, weights, features, self.config.ridge)
-        if solved is None:
-            return AnchorFit(
-                weights=dict(FALLBACK_WEIGHTS),
-                rows=len(rows),
-                features=features,
-                ridge=self.config.ridge,
-                residual_sd=1.0,
-                fallback="the ridge system had no usable column",
-            )
-        return AnchorFit(
-            weights=solved,
-            rows=len(rows),
-            features=features,
-            ridge=self.config.ridge,
-            residual_sd=self._residual_sd(rows, targets, weights, solved),
-            fallback="",
-        )
-
-    def _residual_sd(
-        self,
-        rows: Sequence[Mapping[str, float]],
-        targets: Sequence[float],
-        weights: Sequence[float],
-        solved: Mapping[str, float],
-    ) -> float:
-        """Spread of the leave-one-block-out residuals, in z units.
-
-        It is the probability's temperature and nothing else. Taking it from the
-        held-out fit residuals rather than from in-sample ones keeps it from being
-        optimistically small, and costs nothing because the rows already exist.
-        """
+        if len(rows) < MIN_CALIBRATION_ROWS:
+            return Calibration(self.weights, len(rows), 1.0, None)
+        fitted = [_apply(self.weights, row) for row in rows]
         typical = st.mean([self.scale[arm] for arm in ARMS])
-        residuals = []
-        for row, target, weight in zip(rows, targets, weights):
-            if weight <= 0:
-                continue
-            fitted = solved.get(INTERCEPT, 0.0) + sum(
-                value * row.get(name, 0.0)
-                for name, value in solved.items()
-                if name != INTERCEPT
-            )
-            residuals.append((target - fitted) * typical)
-        return st.pstdev(residuals) if len(residuals) > 1 else 1.0
+        residuals = [(t - f) * typical for t, f in zip(targets, fitted)]
+        return Calibration(
+            weights=self.weights,
+            anchor_variants=len(rows),
+            residual_sd=st.pstdev(residuals) if len(residuals) > 1 else 1.0,
+            held_out_correlation=spearman(targets, fitted),
+        )
 
     # ----------------------------------------------------------------- channels
 
@@ -557,7 +563,9 @@ class Engine:
         live = self.config.channels
         out: dict[str, float] = {}
         if "neighbourhood" in live:
-            out["neighbourhood"] = self.neighbourhood(variant.variant_id, exclude_block)[0]
+            out["neighbourhood"] = self.neighbourhood(
+                variant.variant_id, exclude_block
+            )[0]
         if "class" in live:
             out["class"] = self.class_term(variant.variant_id, exclude_block)
         out.update(
@@ -566,7 +574,7 @@ class Engine:
             else chemistry.zero_features()
         )
         out.update(
-            self.config.knowledge.residue(variant.gene, variant.position).features()
+            self.residue_context(variant).features()
             if "protein" in live
             else protein.zero_features()
         )
@@ -610,14 +618,14 @@ class Engine:
     def standardised(self, variant_id: str) -> float:
         """The per-variant estimate every per-assay Spearman is a function of.
 
-        Reported for diagnostics. It is recovered from `judge_variant` rather than
-        recomputed, so there is still exactly one expression of the prediction and a
-        replacement judge cannot leave this disagreeing with the artifacts.
+        Recovered from `judge_variant` rather than recomputed, so there is exactly one
+        expression of the prediction and a replacement judge cannot leave this
+        disagreeing with the artifacts.
         """
         arm = ARMS[0]
-        return (
-            self.judge(variant_id, arm).predicted_score - self.base[arm]
-        ) / self.scale[arm]
+        return (self.judge(variant_id, arm).predicted_score - self.base[arm]) / self.scale[
+            arm
+        ]
 
     # --------------------------------------------------------------- diagnostics
 
@@ -635,7 +643,7 @@ class Engine:
         A different quantity from `cell_support`, and the one a purchase decision about a
         *sealed* variant needs: a sealed variant has no observation of its own in any
         arm, so `cell_support` is 0 for every candidate and cannot separate them, while
-        the regional density runs 52-62 on this slice and does.
+        the regional density runs 50-62 on this slice and does.
         """
         return round(self.neighbourhood(variant_id)[1])
 
@@ -652,7 +660,9 @@ class Engine:
                     continue
                 shared = [v for v in by_variant.values() if arm in v and other in v]
                 if len(shared) > 2:
-                    rho = spearman([v[arm] for v in shared], [v[other] for v in shared])
+                    rho = spearman(
+                        [v[arm] for v in shared], [v[other] for v in shared]
+                    )
                     if rho is not None:
                         scores.append(rho)
             out[arm] = st.mean(scores) if scores else 0.0
@@ -662,7 +672,7 @@ class Engine:
 # --------------------------------------------------------------------- rank helpers
 
 
-def ranks(values: list[float]) -> list[float]:
+def ranks(values: Sequence[float]) -> list[float]:
     order = sorted(range(len(values)), key=lambda index: values[index])
     out = [0.0] * len(values)
     start = 0
@@ -677,15 +687,17 @@ def ranks(values: list[float]) -> list[float]:
     return out
 
 
-def spearman(left: list[float], right: list[float]) -> float | None:
+def spearman(left: Sequence[float], right: Sequence[float]) -> float | None:
     if len(set(left)) < 2 or len(set(right)) < 2:
         return None
-    left, right = ranks(left), ranks(right)
-    mean_left = sum(left) / len(left)
-    mean_right = sum(right) / len(right)
-    numerator = sum((a - mean_left) * (b - mean_right) for a, b in zip(left, right))
-    scale_left = math.sqrt(sum((a - mean_left) ** 2 for a in left))
-    scale_right = math.sqrt(sum((b - mean_right) ** 2 for b in right))
+    ranked_left, ranked_right = ranks(left), ranks(right)
+    mean_left = sum(ranked_left) / len(ranked_left)
+    mean_right = sum(ranked_right) / len(ranked_right)
+    numerator = sum(
+        (a - mean_left) * (b - mean_right) for a, b in zip(ranked_left, ranked_right)
+    )
+    scale_left = math.sqrt(sum((a - mean_left) ** 2 for a in ranked_left))
+    scale_right = math.sqrt(sum((b - mean_right) ** 2 for b in ranked_right))
     if not scale_left or not scale_right:
         return None
     return numerator / (scale_left * scale_right)

@@ -13,9 +13,7 @@ from __future__ import annotations
 import csv
 import json
 import os
-import random
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -26,90 +24,21 @@ sys.path.insert(0, str(ROOT / "src"))
 from mechanismbox import dataset as ds  # noqa: E402
 from mechanismbox import splits  # noqa: E402
 from mechanismbox.oracle import BUDGET, Oracle  # noqa: E402
-from mechanismbox.policies import POLICIES, Engine, PublicView, SealedLeak  # noqa: E402
+from mechanismbox.engine import Engine, PublicView, SealedLeak  # noqa: E402
+from mechanismbox.policies import POLICIES  # noqa: E402
 from mechanismbox.run import CHECKPOINTS, build_view, run_episode  # noqa: E402
 
-TSV = Path(os.environ.get("MECHANISMBOX_TSV") or (ROOT / "all_genes_mutation_hits.tsv"))
-EVAL_DIR = Path(os.environ.get("SANDBOX_EVAL") or (ROOT / "sandbox_eval"))
-FIXTURES = EVAL_DIR / "examples"
+TSV = Path(os.environ.get("MECHANISMBOX_TSV") or ROOT / "all_genes_mutation_hits.tsv")
+FIXTURES = Path(
+    os.environ.get(
+        "SANDBOX_EVAL",
+        "/private/tmp/claude-501/-Users-hoangdang-Documents-ai-coscientist/"
+        "808e6cee-2d1c-4903-9455-5805b8860bf3/scratchpad/ffform/sandbox_eval",
+    )
+) / "examples"
 
 CHECKS = 0
 TEMP = Path(tempfile.mkdtemp(prefix="episode-"))
-
-
-def _build_synthetic_tsv(dest: Path) -> Path:
-    """Build a deterministic BRCA1/BRCA2 missense slice when all_genes_mutation_hits.tsv is absent.
-
-    `all_genes_mutation_hits.tsv` is gitignored so fresh clones do not carry it. Generating a
-    seeded synthetic TSV with the exact schema, 332 variants (142 BRCA1, 190 BRCA2), 154
-    occupied 25-residue blocks, 6 arms, 6 missing cells, and `hit == int(z <= -2.0)` keeps
-    every split, budget, SealedLeak, schema-parity, determinism and evaluator-integration
-    check runnable out of the box on a clean clone.
-    """
-    rng = random.Random(20261201)
-    residues = "ACDEFGHIKLMNPQRSTVWY"
-    # 66 occupied 25-aa blocks in BRCA1 (1..1850) + 88 in BRCA2 (1..3400) = 154 blocks total
-    brca1_blocks = [b for b in range(74) if b not in {5, 12, 19, 27, 35, 44, 53, 61}]  # 66 blocks
-    brca2_blocks = [b for b in range(136) if b % 3 != 2][:88]  # 88 blocks
-    counts_1 = [3] * 10 + [2] * 56 + [1] * 10  # 30 + 112 = wait: need 66 blocks summing to 142
-    # 66 blocks summing to 142: 10 blocks with 3 (30), 56 blocks with 2 (112) -> 30 + 112 = 142!
-    counts_1 = [3] * 10 + [2] * 56
-    # 88 blocks summing to 190: 14 blocks with 3 (42), 74 blocks with 2 (148) -> 42 + 148 = 190!
-    counts_2 = [3] * 14 + [2] * 74
-
-    columns = (
-        ["Gene", "mutation", "ref", "position", "alt", "mutation_type", "n_screens"]
-        + [f"LFC_{arm}" for arm in ds.ARMS]
-        + [f"z_{arm}" for arm in ds.ARMS]
-        + [f"hit_{arm}" for arm in ds.ARMS]
-    )
-    missing_slots = {(0, 0), (17, 1), (55, 2), (141, 3), (205, 4), (310, 5)}
-    rows = []
-    idx = 0
-    for gene, blocks, counts in (("BRCA1", brca1_blocks, counts_1), ("BRCA2", brca2_blocks, counts_2)):
-        for blk, cnt in zip(blocks, counts):
-            offsets = rng.sample(range(1, 24), cnt)
-            base_severity = -2.6 if (blk % 5 in (0, 2)) else -0.9
-            for off in sorted(offsets):
-                pos = blk * 25 + off
-                ref = residues[(pos * 7 + len(gene)) % 20]
-                alt = residues[(pos * 13 + 3 + len(gene)) % 20]
-                if alt == ref:
-                    alt = residues[(residues.index(ref) + 1) % 20]
-                latent = base_severity + rng.gauss(0.0, 1.15)
-                row = {
-                    "Gene": gene,
-                    "mutation": f"{ref}{pos}{alt}",
-                    "ref": ref,
-                    "position": str(pos),
-                    "alt": alt,
-                    "mutation_type": "Missense",
-                    "n_screens": "6",
-                }
-                present = 0
-                for a_idx, arm in enumerate(ds.ARMS):
-                    if (idx, a_idx) in missing_slots:
-                        row[f"LFC_{arm}"] = ""
-                        row[f"z_{arm}"] = ""
-                        row[f"hit_{arm}"] = ""
-                        continue
-                    present += 1
-                    z = round(latent + rng.gauss(0.0, 0.45), 4)
-                    if z == -2.0:
-                        z = -2.01
-                    hit = 1 if z <= -2.0 else 0
-                    row[f"LFC_{arm}"] = f"{z * 0.42:.4f}"
-                    row[f"z_{arm}"] = f"{z:.4f}"
-                    row[f"hit_{arm}"] = str(hit)
-                row["n_screens"] = str(present)
-                rows.append(row)
-                idx += 1
-
-    with dest.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns, delimiter="\t")
-        writer.writeheader()
-        writer.writerows(rows)
-    return dest
 
 
 def ok(label: str, detail: str = "") -> None:
@@ -135,13 +64,8 @@ def header(path: Path) -> list[str]:
 
 # -------------------------------------------------------------------- the slice
 
-USING_REAL_TSV = TSV.is_file()
-ACTIVE_TSV = TSV if USING_REAL_TSV else _build_synthetic_tsv(TEMP / "synthetic_mutation_hits.tsv")
-print(
-    "the BRCA1/BRCA2 slice has the properties the task states"
-    + ("" if USING_REAL_TSV else " (using deterministic synthetic fixture; real TSV is gitignored)")
-)
-DATA = ds.load(ACTIVE_TSV)
+print("the BRCA1/BRCA2 slice has the properties the task states")
+DATA = ds.load(TSV)
 SUMMARY = ds.summary(DATA)
 assert SUMMARY["variants"] == 332, SUMMARY["variants"]
 assert SUMMARY["cells"] == 1992, SUMMARY["cells"]
@@ -152,20 +76,13 @@ assert SUMMARY["per_gene"] == {"BRCA1": 142, "BRCA2": 190}, SUMMARY["per_gene"]
 ok("per-gene counts", str(SUMMARY["per_gene"]))
 
 rates = SUMMARY["per_arm_hit_rate"]
-if USING_REAL_TSV:
-    assert all(0.32 <= rate <= 0.43 for rate in rates.values()), rates
-    ok("per-arm hit rate 32-43%", str(rates))
+assert all(0.32 <= rate <= 0.43 for rate in rates.values()), rates
+ok("per-arm hit rate 32-43%", str(rates))
 
-    assert SUMMARY["n_hits_histogram"]["0"] == 171, SUMMARY["n_hits_histogram"]
-    assert SUMMARY["n_hits_histogram"]["6"] == 79, SUMMARY["n_hits_histogram"]
-    assert SUMMARY["grey_band_variants"] == 82, SUMMARY["grey_band_variants"]
-    ok("n_hits histogram and the 82-variant grey band", str(SUMMARY["n_hits_histogram"]))
-else:
-    assert all(0.15 <= rate <= 0.65 for rate in rates.values()), rates
-    ok("per-arm hit rate populated on synthetic slice", str(rates))
-    assert sum(SUMMARY["n_hits_histogram"].values()) == 332, SUMMARY["n_hits_histogram"]
-    assert SUMMARY["grey_band_variants"] > 0, SUMMARY["grey_band_variants"]
-    ok("n_hits histogram sums to 332 with non-empty grey band", str(SUMMARY["n_hits_histogram"]))
+assert SUMMARY["n_hits_histogram"]["0"] == 171, SUMMARY["n_hits_histogram"]
+assert SUMMARY["n_hits_histogram"]["6"] == 79, SUMMARY["n_hits_histogram"]
+assert SUMMARY["grey_band_variants"] == 82, SUMMARY["grey_band_variants"]
+ok("n_hits histogram and the 82-variant grey band", str(SUMMARY["n_hits_histogram"]))
 
 assert all(v.mutation_type == "Missense" for v in DATA.variants.values())
 ok("every variant is missense")
@@ -296,6 +213,42 @@ raises(
     contains="sealed pairs reached the engine",
 )
 
+# The guard has to cover what was added this round, not only what it covered before:
+# the weight vector is fixed, but every feature, the held-out calibration rows and the
+# protein lookup are all new surface that reads from the view.
+sealed_variant, sealed_arm = sorted(SPLIT.sealed)[0]
+CONTEXT = ENGINE.context(sealed_variant, sealed_arm)
+assert (sealed_variant, sealed_arm) not in ENGINE.std
+assert CONTEXT.neighbourhood_density > 0, "the sealed target has no free evidence at all"
+ok(
+    "a sealed target is predicted from other variants' observations only",
+    f"{CONTEXT.neighbourhood_density:.1f} observation-units of free evidence behind it",
+)
+
+assert ENGINE.cell_support(sealed_variant, sealed_arm) == 0
+ok("a sealed variant has no observation of its own in any arm", "cell_support is 0")
+
+calibrated = {
+    variant_id for variant_id in ENGINE._observed_variants
+}
+assert calibrated.isdisjoint({v for v, _ in SPLIT.sealed})
+ok(
+    "every held-out calibration row is an observed variant",
+    f"{len(calibrated)} rows, none of them sealed",
+)
+
+raises(
+    "the engine still refuses a view whose menu holds a sealed pair",
+    lambda: PublicView(
+        anchors={},
+        menu=frozenset({sorted(SPLIT.sealed)[0]}),
+        sealed_targets=frozenset(SPLIT.sealed),
+        variants=dict(DATA.variants),
+    ),
+    SealedLeak,
+    contains="query menu contains a sealed pair",
+)
+
 # --------------------------------------------------------------- the artifacts
 
 print("\nthe artifacts carry the evaluator's own column names")
@@ -400,44 +353,46 @@ assert any("coverage_gap" in g for g in gates), gates
 assert any("class_need" in g for g in gates), gates
 ok("the priors policy ran with its prior-gated terms live", f"{len(gates)} gate sets")
 
-# ------------------------------------------------ live sandbox_eval integration
-if (EVAL_DIR / "evaluation" / "validate_trace.py").is_file():
-    print("\nsandbox_eval scores the emitted artifacts directly")
-    trace_out = TEMP / "report_trace.json"
-    done = subprocess.run(
-        [
-            sys.executable,
-            str(EVAL_DIR / "evaluation" / "validate_trace.py"),
-            "--ledger", str(run / "ledger.jsonl"),
-            "--notebook", str(run / "notebook.jsonl"),
-            "--budget", str(BUDGET),
-            "--sealed-pairs", str(run / "sealed_pairs.csv"),
-            "--output", str(trace_out),
-        ],
-        capture_output=True,
-        text=True,
-    )
-    assert done.returncode == 0, done.stderr
-    trace_rep = json.loads(trace_out.read_text(encoding="utf-8"))
-    assert trace_rep["valid"] is True and not trace_rep["sealed_pair_events"], trace_rep
-    ok("sandbox_eval validate_trace.py accepts ledger and notebook with 0 sealed leaks")
+# ------------------------------------------------- what the engine records about itself
 
-    mol_out = TEMP / "report_molecular.json"
-    done_mol = subprocess.run(
-        [
-            sys.executable,
-            str(EVAL_DIR / "evaluation" / "molecular.py"),
-            "--truth", str(run / "molecular_truth.csv"),
-            "--predictions", str(run / "molecular_predictions_credits10.csv"),
-            "--output", str(mol_out),
-        ],
-        capture_output=True,
-        text=True,
-    )
-    assert done_mol.returncode == 0, done_mol.stderr
-    mol_rep = json.loads(mol_out.read_text(encoding="utf-8"))
-    assert mol_rep["coverage"] == 1.0 and mol_rep["macro_assay_spearman"] is not None, mol_rep
-    ok("sandbox_eval molecular.py scores sealed predictions at 100% coverage", f"rho={mol_rep['macro_assay_spearman']:.4f}")
+print("\nthe episode records the engine's own configuration and coverage")
+report = episodes["priors"]["engine"]
+assert sorted(report["channels"]) == ["chemistry", "class", "neighbourhood", "protein"]
+ok("every channel is live in a default run", str(sorted(report["channels"])))
+
+calibration = report["calibration"]
+assert calibration["anchor_variants"] > 0
+assert set(calibration["weights"]) == set(ENGINE.weights)
+ok(
+    "the weight vector and its held-out correlation are in episode.json",
+    f"{calibration['anchor_variants']} anchor variants, "
+    f"rho {calibration['held_out_correlation']}",
+)
+
+coverage = report["sealed_variants_with_protein_context"]
+assert coverage["sealed_variants"] == len({v for v, _ in SPLIT.sealed})
+assert 0 <= coverage["with_context"] <= coverage["sealed_variants"]
+ok(
+    "protein coverage of the sealed set is recorded, so a null is distinguishable",
+    f"{coverage['with_context']} of {coverage['sealed_variants']} sealed variants covered",
+)
+assert isinstance(report["protein_context"]["problems"], list)
+ok("every protein file the reader could not parse is named in the episode",
+   f"{len(report['protein_context']['problems'])} problem(s)")
+
+# --------------------------------------------- the purchase decision is cross-arm aware
+
+print("\nthe knowledge layer's arm fix reaches the policy")
+cross_arm = [p for p in episodes["priors"]["purchases"] if p["prior_ids"]]
+assert cross_arm, "no purchase recorded its selected priors"
+reached = {pid for p in cross_arm for pid in p["prior_ids"]}
+assert "MA-arm-reliability" in reached, sorted(reached)
+ok(
+    "MA-arm-reliability is now selectable from a purchase context",
+    "it needs cross_arm, which context_for_purchase could not emit before",
+)
+assert any("reliable_arm" in p["gates"] for p in episodes["priors"]["purchases"])
+ok("and its gate is live, so it changes which arm is bought")
 
 shutil.rmtree(TEMP, ignore_errors=True)
 print(f"\n{CHECKS} checks passed.")

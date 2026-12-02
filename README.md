@@ -308,3 +308,151 @@ five seeds with the `priors` rule:
 
 Ten credits buy +0.012; eighty times the budget buys +0.065. The budget is 1.3% of the purchasable
 space and 1.7% of the free anchor data, and the curve is concave from the first credit.
+
+## Prediction engine, second round
+
+The ceiling on this split is the prediction engine, not the purchase policy, so this round
+rebuilt the engine and left the policies alone. Measured on seeds 1-40, held out while every
+feature, constant and blend weight was chosen:
+
+| engine | c0 | c2 | c5 | c10 | AUPRC@10 | MAE@10 |
+|---|---|---|---|---|---|---|
+| previous round, `no_oracle` | +0.1618 | +0.1618 | +0.1618 | +0.1618 | 0.4688 | 1.2129 |
+| previous round, `priors` | +0.1618 | +0.1650 | +0.1682 | +0.1717 | 0.4746 | 1.2105 |
+| **this round, `no_oracle`** | **+0.2034** | +0.2034 | +0.2034 | +0.2034 | 0.4607 | 1.2027 |
+| **this round, `priors`** | **+0.2034** | +0.2062 | +0.2089 | **+0.2112** | 0.4653 | 1.1993 |
+
+**+0.1618 to +0.2034 at zero credits**, a paired per-seed gain of **+0.0416** with sd 0.0578,
+0.72 of its own spread, 4.6 standard errors of its mean, winning on **32 of 40 seeds**. The gain
+is smaller than the split-to-split spread of the absolute level (sd 0.093), which is why it is
+reported paired within seed: every engine at a seed sees the same split, anchors and sealed set.
+Macro AUPRC fell 0.009, which is the one metric that got worse; the ranking that correlates better
+with continuous z separates the `z <= -2` label slightly less well, and both are rank statistics
+over the same ordering, so nothing can be tuned to fix one without the other.
+
+`priors` still beats `random` by +0.0038 paired on 28 of 40 seeds, against +0.0048 before. Credits
+remain near-worthless here, as the saturation table above shows, and nothing was done to change
+that.
+
+### The ablation, on the held-out seeds
+
+    PYTHONPATH=src uv run python -m mechanismbox.cli ablate --seeds 1-40
+
+| level | c0 | paired gain | sd | wins |
+|---|---|---|---|---|
+| previous engine, 0.6/0.4 fixed blend | +0.1618 | - | - | - |
+| `neighbourhood` alone | +0.1013 | -0.0604 | 0.0911 | 9/40 |
+| `+class`, reweighted 0.45/0.55 | +0.1573 | +0.0560 | 0.0664 | 32/40 |
+| `+chemistry` | +0.1859 | +0.0286 | 0.0387 | 33/40 |
+| `+protein` | **+0.2034** | +0.0175 | 0.0330 | 27/40 |
+
+The neighbourhood term is **not** the strongest single signal on this split, which the brief
+assumed and this repository's own `splits.py` note already contradicted: a block-held-out
+neighbourhood scores -0.02 when neighbours inside 25 residues are hidden, and every sealed
+variant's own block is sealed with it. Alone it is +0.1013 against the two-channel blend's
++0.1573. It is kept because it still carries most of the blend.
+
+### What the engine is
+
+`src/mechanismbox/engine.py`, split out of `policies.py`. Four channels, each a column of one
+fixed weight vector:
+
+| feature | weight | source |
+|---|---|---|
+| `neighbourhood` | 0.55 | distance-weighted mean standardised z within the gene |
+| `class` | 0.45 | shrunk mean standardised z of variants sharing the wild-type residue |
+| `glycine_out` | 0.40 | `chemistry.py` |
+| `blosum` | 0.30 | BLOSUM62, Henikoff & Henikoff 1992 |
+| `intolerance` | 0.30 | `knowledge/protein/<gene>.json` tolerance rating |
+| `critical` | 0.30 | that file's individually critical residues |
+| `volume`, `hydropathy`, `charge`, `proline_in`, `structured`, `has_context` | 0 | measured nulls, listed so the measurement stays visible |
+
+`chemistry.py` holds BLOSUM62, Kyte-Doolittle hydropathy, pH 7 formal charge and Zamyatnin
+volumes as data from reference, with an import-time check against the published diagonal,
+symmetry and range, because a slip in 210 hand-entered integers would otherwise become a silent
+biological claim. The feature values are reference quantities; only the weights are chosen.
+
+`protein.py` reads the per-gene files read-only and degrades per gene, not per directory: a gene
+with no file gets `has_context` 0 and the midpoint on every rating, which is constant across its
+variants and therefore cannot move a rank metric. A malformed file is reported in `problems` and
+recorded in `episode.json` rather than raised, because those files are written while episodes run.
+
+**`judge_variant(VariantContext) -> Prediction`** is the single point where one variant's
+prediction is formed, and the only one: `Engine.predict`, the probability column and the
+`standardised` diagnostic all go through it. The context carries the substitution's reference
+chemistry, the residue's annotation, both evidence channels and the arm's scale, including the
+features weighted at zero, so an LLM judge is not limited to what a dot product could use.
+
+### Why the weights are fixed, and the sign that is not explained
+
+Fitting the weights per episode on the run's own public anchors was built three ways and measured
+to be much worse: one joint ridge over all four channels scored +0.016 on the development seeds
+against +0.134 for the fixed blend, and staged and marginal variants lost at every shrinkage.
+The reason is in the table `engine.py` carries: for each feature, the correlation an episode can
+estimate from its 99 anchor variants under leave-one-block-out against that feature's real
+behaviour. For `neighbourhood` the episode's own anchors get the sign right on 10 of 20 seeds, a
+coin flip, and a flipped sign on the dominant channel inverts the whole ranking.
+
+Two channels carry the **opposite** sign to the structural reading. A more dissimilar
+substitution, the loss of a glycine, and a residue the protein files call intolerant or critical
+all predict a higher z, which is less dropout. Ruled out: a feature-orientation slip (the same
+direction is in each episode's public anchors), a wrong direction convention (the authors' own
+`hit` calls sit at mean z -3.02 against -0.50, so low z is the disrupted end), a gene contrast (a
+plain gene indicator earns +0.020 without moving either gene's own Spearman, while the protein
+channel lifts BRCA2's own from +0.026 to +0.084), and a patch over the neighbourhood term (with
+that term removed the protein channel still earns +0.049). The mechanism was **not** established.
+The likely candidate is the one the knowledge layer already records as `MA-null-is-weak`: a base
+editor installs a variant only if the edit works, an unedited cell does not drop out, and neither
+gene is strongly essential in these five lines. Treat both weights as calibrated to a cytosine
+base-editor dropout slice and re-measure them on any other panel:
+
+    PYTHONPATH=src uv run python -m mechanismbox.cli ablate --seeds <dev seeds> \
+        --channels neighbourhood,class,chemistry,protein --weights glycine_out=0.4,blosum=0.3
+
+### Method
+
+Every feature, constant and weight was chosen on seeds 101-120 and on no other seed; seeds 1-40
+were run once, at the end, and are what the tables above report. The development gain was +0.0511
+and the held-out gain +0.0416, so about a fifth of it was the price of choosing four numbers on
+twenty seeds. Every number comes from the teammate's `evaluation/credit_curve.py` and
+`evaluation/molecular.py`. All 160 runs pass `validate_trace.py` with zero sealed-pair events and
+zero errors.
+
+### Knowledge layer
+
+Three defects repaired in `knowledge.py` rather than at the call site, and
+`policies._knowledge_arm_id` deleted:
+
+* `_arm_tags` finds the editor token by what it looks like instead of by where it sits, so both
+  `BE3_HT29_Cisplatin` and the screens' own `A375_BE3` parse. An id with no condition token is the
+  untreated arm, because a drug arm names its drug.
+* `SATURATED_SUPPORT` is 6, not 10. `cell_support` counts observations of one variant and a
+  variant is measured in at most one arm per screen, so the documented call could never reach the
+  old threshold.
+* `context_for_purchase` takes `arms_available` and emits `cross_arm` when more than one arm is on
+  the menu, which is the only tag of `MA-arm-reliability`'s scope this slice can supply. It is now
+  selected and its `reliable_arm` gate fires.
+
+After these, **no prior is unreachable by scope**: all 25 pass the drop filter on at least one of
+this slice's contexts, 18 reach the agent at the cap of 7, and the other 7 are out-ranked because
+every tag they are scoped by (`drug_arm`, `knockout_arm`, `structure`, `pathway`,
+`replicate_noise`, `clinvar_label`) is one this panel cannot emit, so they match on the decision
+alone. Five of the seven arrive if the cap is raised to `HARD_CAP`. That is `select` working, not
+a bug. One gap is left open deliberately: the panel spans five cell lines, so a purchase is also a
+cross-cell-line choice, yet no context emits `cross_cell_line`; emitting it would re-rank rather
+than add, because the cap binds.
+
+### Tests
+
+    uv run python -I tests/test_knowledge.py   # 50 checks
+    uv run python -I tests/test_episode.py     # 51 checks
+    uv run python -I tests/test_engine.py      # 26 checks
+
+`test_engine.py` checks fifteen published BLOSUM62 values, that leucine-to-proline and
+leucine-to-isoleucine now differ on four features, that the protein reader degrades per gene and
+names every file it could not parse, that a gene with no file leaves every protein feature
+constant, and that the prediction is monotone in the per-variant estimate inside every arm. The
+sealed-leak guards are extended to the new surface: the context, the held-out calibration rows
+and the protein lookup.
+
+The screen table is not in this repository. `--tsv` or `$MECHANISMBOX_TSV` points at it.

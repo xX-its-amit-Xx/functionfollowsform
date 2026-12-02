@@ -30,32 +30,31 @@ from pathlib import Path
 
 from mechanismbox import dataset as ds
 from mechanismbox import splits
-from mechanismbox.engine import (
-    ALL_CHANNELS,
-    CHANNELS,
-    FALLBACK_WEIGHTS,
-    RIDGE,
-    default_config,
-)
+from mechanismbox.engine import ALL_CHANNELS, CHANNELS, default_config
 from mechanismbox.policies import POLICIES
 from mechanismbox.run import CHECKPOINTS, run_episode
 
 ROOT = Path(__file__).resolve().parents[2]
 TSV = Path(os.environ.get("MECHANISMBOX_TSV") or ROOT / "all_genes_mutation_hits.tsv")
 RUNS = ROOT / "runs"
-
-# The ablation ladder: each level adds one channel to the one above it, so the table
-# reads as what each addition earned rather than as what each channel scores alone.
-# `legacy` is the previous round's engine, the fixed 0.6/0.4 blend, and is the row the
-# headline number came from.
-ABLATION = (
-    ("legacy", ("neighbourhood", "class"), FALLBACK_WEIGHTS),
-    ("neighbourhood", ("neighbourhood",), None),
-    ("+class", ("neighbourhood", "class"), None),
-    ("+chemistry", ("neighbourhood", "class", "chemistry"), None),
-    ("+protein", ("neighbourhood", "class", "chemistry", "protein"), None),
+DEFAULT_EVAL = Path(
+    "/private/tmp/claude-501/-Users-hoangdang-Documents-ai-coscientist/"
+    "808e6cee-2d1c-4903-9455-5805b8860bf3/scratchpad/ffform/sandbox_eval"
 )
-DEFAULT_EVAL = ROOT / "sandbox_eval"
+
+# The ablation ladder, each level adding one channel to the one above it, so the table
+# reads as what each addition earned. `legacy` is the previous round's engine, the fixed
+# 0.6/0.4 blend of the two evidence channels, and is the row the +0.1618 headline came
+# from. It is a configuration rather than a quoted number, so the before/after and every
+# paired per-seed delta come out of one run of one command.
+ABLATION = (
+    ("legacy", ("neighbourhood", "class"), {"class": 0.6, "neighbourhood": 0.4}),
+    ("neighbourhood", ("neighbourhood",), {}),
+    ("+class", ("neighbourhood", "class"), {}),
+    ("+chemistry", ("neighbourhood", "class", "chemistry"), {}),
+    ("+protein", ("neighbourhood", "class", "chemistry", "protein"), {}),
+)
+
 ORDER = ("no_oracle", "random", "diversity", "priors")
 
 
@@ -116,21 +115,32 @@ def engine_config(args: argparse.Namespace):
     channels = (
         ALL_CHANNELS
         if not getattr(args, "channels", None)
-        else frozenset(seed_channels(args.channels))
+        else frozenset(channel_list(args.channels))
     )
     return default_config(
-        channels=channels,
-        ridge=getattr(args, "ridge", RIDGE),
-        fixed_weights=FALLBACK_WEIGHTS if getattr(args, "fixed_blend", False) else None,
+        channels=channels, overrides=weight_overrides(getattr(args, "weights", ""))
     )
 
 
-def seed_channels(text: str) -> list[str]:
+def channel_list(text: str) -> list[str]:
     names = [piece.strip() for piece in text.split(",") if piece.strip()]
     unknown = sorted(set(names) - set(CHANNELS))
     if unknown:
         raise SystemExit(f"unknown channel(s) {unknown}; have {list(CHANNELS)}")
     return names
+
+
+def weight_overrides(text: str) -> dict[str, float]:
+    """`glycine_out=0.4,blosum=0.3`. The lever for recalibrating on another gene panel."""
+    out: dict[str, float] = {}
+    for piece in text.split(","):
+        if not piece.strip():
+            continue
+        name, _, value = piece.partition("=")
+        if not value:
+            raise SystemExit(f"--weights needs name=value; got {piece!r}")
+        out[name.strip()] = float(value)
+    return out
 
 
 def cmd_run(args: argparse.Namespace) -> None:
@@ -243,32 +253,44 @@ def cmd_ablate(args: argparse.Namespace) -> None:
         else (
             (
                 args.channels,
-                tuple(seed_channels(args.channels)),
-                FALLBACK_WEIGHTS if args.fixed_blend else None,
+                tuple(channel_list(args.channels)),
+                weight_overrides(args.weights),
             ),
         )
     )
     scores: dict[str, dict[int, dict[str, float]]] = {name: {} for name, _, _ in levels}
     fits: dict[str, dict[str, float]] = {}
+    undefined: dict[str, int] = {name: 0 for name, _, _ in levels}
 
     for seed in seeds:
         split = splits.partition(data, seed)
         splits.audit(split, data)
-        for name, channels, fixed in levels:
-            run_dir = RUNS / f"ablate-{name.strip('+')}-{args.policy}-{seed}"
+        for name, channels, overrides in levels:
+            # The directory name reaches the evaluator inside a comma-separated --run
+            # specification, so it must not contain a comma of its own.
+            label = name.strip("+").replace(",", "-")
+            run_dir = RUNS / f"ablate-{label}-{args.policy}-{seed}"
             config = default_config(
-                channels=frozenset(channels), ridge=args.ridge, fixed_weights=fixed
+                channels=frozenset(channels), overrides=overrides
             )
             episode = run_episode(data, split, args.policy, seed, run_dir, config)
             curve = _score_curve(evaluation, run_dir)
             scores[name][seed] = {
-                str(c): curve[str(c)]["macro_assay_spearman"] for c in CHECKPOINTS
+                # A level whose prediction is constant has no defined Spearman. 0.0 is
+                # the honest reading of a prediction that orders nothing, and the
+                # `undefined` count below says how often it happened.
+                str(c): curve[str(c)]["macro_assay_spearman"] or 0.0
+                for c in CHECKPOINTS
             }
-            fits[name] = episode["engine"]["anchor_fit"]["weights"]
+            undefined[name] += sum(
+                1 for c in CHECKPOINTS if curve[str(c)]["macro_assay_spearman"] is None
+            )
+            fits[name] = episode["engine"]["calibration"]["weights"]
 
     print(
         f"\nmacro_assay_spearman from the teammate's evaluation/credit_curve.py, "
-        f"policy={args.policy}, ridge={args.ridge}"
+        f"policy={args.policy}"
+        + (f", weights {args.weights}" if args.weights else "")
     )
     print(f"{len(seeds)} seeds: {args.seeds}\n")
     header = f"{'level':<16}" + "".join(f"{f'c{c}':>9}" for c in CHECKPOINTS)
@@ -304,10 +326,22 @@ def cmd_ablate(args: argparse.Namespace) -> None:
             )
         previous = name
 
-    print("\nfitted coefficients at the last seed, from that episode's public anchors")
+    if len(levels) > 1:
+        first, last = levels[0][0], levels[-1][0]
+        delta = [scores[last][s]["0"] - scores[first][s]["0"] for s in seeds]
+        spread = st.pstdev(delta) if len(delta) > 1 else 0.0
+        print(
+            f"\nbottom against top, paired per seed: {last} - {first} = "
+            f"{st.mean(delta):+.4f}, sd {spread:.4f}, "
+            f"{st.mean(delta) / spread if spread else float('inf'):.2f} of its own spread, "
+            f"won on {sum(1 for d in delta if d > 0)}/{len(seeds)} seeds"
+        )
+
+    print("\nthe weight vector each level used")
     for name, _, _ in levels:
         live = {k: v for k, v in fits[name].items() if abs(v) > 5e-4}
-        print(f"  {name:<14} {json.dumps(live, sort_keys=True)}")
+        note = f"  [{undefined[name]} undefined checkpoint(s)]" if undefined[name] else ""
+        print(f"  {name:<14} {json.dumps(live, sort_keys=True)}{note}")
 
 
 def _score_curve(evaluation: Path, run_dir: Path) -> dict:
@@ -419,11 +453,10 @@ def _engine_flags(parser: argparse.ArgumentParser) -> None:
         default="",
         help=f"comma-separated subset of {list(CHANNELS)}; empty means all of them",
     )
-    parser.add_argument("--ridge", type=float, default=RIDGE)
     parser.add_argument(
-        "--fixed-blend",
-        action="store_true",
-        help="skip the per-episode fit and use the previous round's 0.6/0.4 weights",
+        "--weights",
+        default="",
+        help="override engine weights, e.g. glycine_out=0.4,blosum=0.3",
     )
 
 
