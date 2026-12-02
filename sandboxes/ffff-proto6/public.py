@@ -13,6 +13,7 @@ CREDITS = {
     "be_guide": 2,           # every individual guide's own value for one change, and how many there are
     "be_editor": 2,          # the same change under the OTHER base editor: a true technical replicate
     "base_rate": 1,          # what share of this protein's measurable changes are fatal
+    "silent_control": 1,     # what guides that change NO amino acid did - the assay's own floor
     "assay:abundance": 2,    # is the protein still there
     "assay:activity": 3,     # with normal abundance, does it still work
     "assay:binding": 4,      # binding to one named partner
@@ -31,6 +32,7 @@ PRICES = {
     "be_guide": CREDITS["be_guide"],
     "be_editor": CREDITS["be_editor"],
     "base_rate": CREDITS["base_rate"],
+    "silent_control": CREDITS["silent_control"],
     "assay:abundance": CREDITS["assay:abundance"],
     "assay:activity": CREDITS["assay:activity"],
     "assay:binding:BARD1": CREDITS["assay:binding"],
@@ -43,7 +45,7 @@ BASE_EDITING = tuple(e for e in PRICES if e.startswith("be_"))
 WHOLE_POSITION = tuple(e for e in PRICES if e.startswith("dms_region"))
 # A whole-protein summary: it names no residue, so it takes neither `position` nor `alt_aa`, and the
 # hold-out gate does not apply to it because it reports nothing about any single change.
-WHOLE_PROTEIN = tuple(e for e in PRICES if e.startswith("base_rate"))
+WHOLE_PROTEIN = tuple(e for e in PRICES if e.startswith(("base_rate", "silent_control")))
 
 
 def cost(request, public):
@@ -81,6 +83,17 @@ def cost(request, public):
                                     zero on a task you had largely solved, and this is the cheapest fix
                                     for it. The share among the changes you can measure is not the share
                                     among the held-out ones, and nothing here says it is.
+      1  silent_control             what happened to guides that edited the DNA but left the amino-acid
+                                    sequence UNCHANGED - synonymous, or silent, edits. Their true effect
+                                    on the protein is exactly zero, so whatever they show is the assay
+                                    and not the biology. This is the floor your predictions sit on, and
+                                    it is NOT flat and NOT zero: a meaningful share of silent guides
+                                    fall below the very cut used to label the answers, and how far they
+                                    fall depends on which codon the editor acted on. A cytosine base
+                                    editor can only destroy cytosines, so sequence composition and
+                                    biology are not separable in this screen. The figures are what you
+                                    are buying, so they are not printed here. Buy it for the protein in
+                                    front of you before deciding what a moderately negative value means.
       2  assay:abundance            is the protein still there. A low value means it is destabilised or
                                     degraded, and the causal chain ends there.
       3  assay:activity             does the protein still work. Normal abundance with low activity means a

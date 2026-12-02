@@ -824,9 +824,10 @@
       "dms_region:abundance",
       "dms_region:activity",
       "dms_region:binding:BARD1",
-      "base_rate"
+      "base_rate",
+      "silent_control"
      ],
-     "description": "Which kind of evidence to buy. `be_screen` is one change's depletion in the base-editing screen pooled over the three cell lines the label is defined on; `be_screen:<LINE>` is the same change in one named line; `be_guide` is every individual guide's own value for one change and how many guides there are; `assay:<READOUT>` is one functional-assay measurement of one change; `dms_region:<READOUT>` is every substitution measured at one residue in that readout. Each costs a different number of credits (see Prices), and the functional assays exist for some genes only (see `assay_coverage`). `be_editor` returns the same change measured a second time in A375 by a different cytosine base editor - the box's only true technical replicate; `editor_replicates` lists every change that carries one. `base_rate` names no residue and returns what share of this protein's MEASURABLE changes are fatal, so a run that ranks changes well can also put its line in the right place."
+     "description": "Which kind of evidence to buy. `be_screen` is one change's depletion in the base-editing screen pooled over the three cell lines the label is defined on; `be_screen:<LINE>` is the same change in one named line; `be_guide` is every individual guide's own value for one change and how many guides there are; `assay:<READOUT>` is one functional-assay measurement of one change; `dms_region:<READOUT>` is every substitution measured at one residue in that readout. Each costs a different number of credits (see Prices), and the functional assays exist for some genes only (see `assay_coverage`). `be_editor` returns the same change measured a second time in A375 by a different cytosine base editor - the box's only true technical replicate; `editor_replicates` lists every change that carries one. `base_rate` names no residue and returns what share of this protein's MEASURABLE changes are fatal, so a run that ranks changes well can also put its line in the right place. `silent_control` returns what guides that edited the DNA but left the amino-acid sequence unchanged actually did - the assay's own floor, which is not flat and depends on which codon was edited."
     },
     "gene": {
      "type": "string",
@@ -1020,6 +1021,24 @@
     "scope": {
      "type": "string",
      "description": "Which set of changes a summary report was computed over, stated so that it cannot be mistaken for the held-out set."
+    },
+    "panel": {
+     "type": "object",
+     "description": "The silent-guide floor across the whole panel: how many, their mean log2 fold change, and the share of them that fall below the fatal cut although no amino acid changed."
+    },
+    "this_gene": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "The same silent-guide floor for the protein asked about, or null when this box holds no silent guide for it."
+    },
+    "this_residue_class": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "The silent-guide floor for the synonymous class of the residue named in the request - how many such guides, their mean log2 fold change, and the share below the fatal cut although no amino acid changed. Null when the reference residue is unknown here or too few silent guides edited that codon."
     }
    },
    "required": [

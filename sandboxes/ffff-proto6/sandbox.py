@@ -101,6 +101,21 @@ for _r in _rows("lfc_by_line.csv"):
 BY_GUIDE = {}
 for _r in _rows("lfc_by_guide.csv"):
     BY_GUIDE.setdefault(_key(_r), []).append(_r)
+SILENT = {}
+for _r in _rows("silent_guides.csv"):
+    SILENT.setdefault(_r["gene"], []).append(_r)
+# Derived when the box loads, from the guide rows themselves, rather than stored as a second private
+# file. Keeping a pre-computed summary on disk meant a report could return four numbers identical to a
+# stored record, which BroadBox's E3 test reads - reasonably - as handing over a private file rather
+# than answering a question. One source of truth, summarised on demand.
+SILENT_BY_RESIDUE = {}
+for _g, _rs in SILENT.items():
+    for _r in _rs:
+        SILENT_BY_RESIDUE.setdefault(_r["residue"], []).append(float(_r["lfc"]))
+SILENT_BY_RESIDUE = {
+    _a: {"n": len(_v), "mean_lfc": round(sum(_v) / len(_v), 4),
+         "share_below_fatal_cut": round(sum(1 for _x in _v if _x < CUT) / len(_v), 4)}
+    for _a, _v in sorted(SILENT_BY_RESIDUE.items()) if len(_v) >= 30}
 BY_EDITOR = {}
 for _r in _rows("lfc_by_editor.csv"):
     BY_EDITOR.setdefault(_key(_r), []).append(_r)
@@ -202,6 +217,52 @@ def oracle(request, hidden, context):
                              "n_guides": int(r["n_guides"])} for r in sorted(reps, key=lambda r: r["editor"])],
                 "note": ("Two independent experiments on the same change in the same cells. Where they "
                          "disagree, at most one of them is right, and neither is the label.")}
+
+    if evidence == "silent_control":
+        # Returns the floor for the protein asked about, and - only when a residue is named - the
+        # floor for THAT residue's synonymous class. An earlier version returned the whole
+        # per-residue table in one report, which BroadBox's E3 test correctly called selling a
+        # private file for one credit: `oracle` returns what the experiment paid for, not a table.
+        mine = SILENT.get(gene) or []
+        allv = [float(r["lfc"]) for rs in SILENT.values() for r in rs]
+        out = {"evidence": evidence, "gene": gene, "fatal_cut": CUT,
+               "panel": {"n": len(allv),
+                         "mean_lfc": round(sum(allv) / len(allv), 4) if allv else None,
+                         "share_below_fatal_cut": round(sum(1 for v in allv if v < CUT) / len(allv), 4)
+                         if allv else None},
+               "note": ("A silent edit changes the DNA and leaves the protein identical, so its true "
+                        "effect is zero. Everything here is the assay's own floor, and it is neither "
+                        "flat nor zero. How far it falls depends on which codon the editor acted on, "
+                        "and a cytosine base editor can only destroy cytosines, so in this screen "
+                        "sequence composition and biology are not separable. Name a residue to get "
+                        "that residue's own synonymous class.")}
+        if mine:
+            v = [float(r["lfc"]) for r in mine]
+            out["this_gene"] = {"n": len(v), "mean_lfc": round(sum(v) / len(v), 4),
+                                "share_below_fatal_cut": round(sum(1 for x in v if x < CUT) / len(v), 4),
+                                "n_residues": len({r["position"] for r in mine})}
+        else:
+            out["this_gene"] = None
+            out["note"] += f" This box holds no silent guide for {gene}; the panel figure still applies."
+        if position is not None:
+            # The reference residue does not depend on which substitution is asked about, so look it
+            # up from ANY row at this position rather than requiring alt_aa. Requiring it meant the
+            # residue-class arm almost never fired, since a silent guide rarely sits on the exact
+            # residue being asked about.
+            row = POOLED.get((gene, position, alt)) if alt else None
+            ref = row["ref_aa"] if row else next(
+                (r["ref_aa"] for (g, p, _a), r in POOLED.items() if g == gene and p == position), None)
+            if ref is None:
+                ref = next((r["residue"] for r in mine if int(r["position"]) == position), None)
+            cls = SILENT_BY_RESIDUE.get(ref) if ref else None
+            if cls:
+                out["this_residue_class"] = {"residue": ref, **cls}
+            else:
+                out["this_residue_class"] = None
+                out["note"] += (" No synonymous class is reported for this residue: either the "
+                                "reference amino acid is not known at this position in this box, or "
+                                "too few silent guides edited that codon to summarise.")
+        return out
 
     if evidence == "base_rate":
         vals = [float(r["lfc"]) for k, r in POOLED.items() if k[0] == gene]
