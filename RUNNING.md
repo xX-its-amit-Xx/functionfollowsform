@@ -27,21 +27,47 @@ python -P data/curate_zenodo.py ~/ffff-data/zenodo/4_HannaClinVarGenes2021.zip ~
 ```
 That writes `~/ffff-data/curated/guide_lfc.csv`, 230,156 rows, one per guide per screen.
 
+**One practical warning from a clean-room run of these very steps.** `curl` can exit 0 while writing a
+**zero-byte file** if the disk is full. Four of six testers hit that. Check the byte count of anything
+you download before using it, not the exit code.
+
+
 ## 3. Build the box
 
 ```bash
-cp -r sandboxes/ffff-proto2 starter/sandboxes/
+cp -r sandboxes/ffff-proto5 starter/sandboxes/
 cd starter
-uv run --with pandas python -P ../research/u20_build2.py ~/ffff-data/curated/guide_lfc.csv
+uv run --with pandas python -P ../research/u34_build5.py ~/ffff-data/curated/guide_lfc.csv
 ```
-That writes `starter/sandboxes/ffff-proto2/private/`: the replay table, the per-protein hold-out
+That writes `starter/sandboxes/ffff-proto5/private/`: the replay table, the per-protein hold-out
 case lists and the reference answer. The build is deterministic, so you get the same hold-out set
 we did.
+
+## 3b. If you want ffff-proto4 instead, the box that was submitted
+
+`ffff-proto4` has **no build script of its own**, and nothing else in this repository will tell you
+that. It reuses `ffff-proto3`'s `private/` folder byte for byte, because the two boxes differ only in
+their public stage-3 definition. So build proto3 and copy the folder:
+
+```bash
+cp -r sandboxes/ffff-proto3 sandboxes/ffff-proto4 starter/sandboxes/
+cd starter
+uv run --with pandas python -P ../research/u31_build3.py ~/ffff-data/curated/guide_lfc.csv
+cp -r sandboxes/ffff-proto3/private sandboxes/ffff-proto4/private
+cd sandboxes/ffff-proto4 && uv run broadbox check
+```
+
+Expect `78 tests, 42 passed, 0 hard failures, 0 errors, 6 flags`. If you skip the copy you get three
+hard failures naming `private/HNRNPU_cases.json`, `private/MED12_cases.json` and
+`private/NFE2L2_cases.json` as absent. That is the missing folder, not a broken box.
+
+Do **not** try to build proto4 with proto2's script: proto2 targets HNRNPU, KPNB1 and SF3B1 while
+proto4 targets HNRNPU, MED12 and NFE2L2, so it writes two wrong gene files and the box will not load.
 
 ## 4. Check it, then run an agent at it
 
 ```bash
-cd starter/sandboxes/ffff-proto2
+cd starter/sandboxes/ffff-proto5
 uv run broadbox check          # expect: 0 hard failures, "Ready for review"
 uv run broadbox serve          # prints the five steps, the address, and your agent's first message
 ```
@@ -54,7 +80,7 @@ Two things to know before you trust a score:
 - **An agent you start yourself can read every file on your computer**, `private/` included, so your
   own trial is a rough look and never an official score. BroadBox's own runs do not expose files.
 - `serve` writes the run's reasoning record (the notebook and every experiment with its stated
-  rationale, in one timeline) to `starter/sandboxes/ffff-proto2/runs/<run id>/reasoning.md`. That
+  rationale, in one timeline) to `starter/sandboxes/ffff-proto5/runs/<run id>/reasoning.md`. That
   file is the most informative output, more than the score: our first agent's notebook is what
   revealed that it was scoring on gene reputation rather than on anything it had measured.
 

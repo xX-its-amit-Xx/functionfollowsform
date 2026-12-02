@@ -53,7 +53,7 @@ Built for the BroadBox Science Hackathon, Broad Institute, 1-2 December 2026.
 
 | File | What it holds |
 |---|---|
-| `STATE.md` | the operational now: what exists, what is running, what is blocked |
+| `STATE.md` | an append-only log, newest lines LAST. Read the end, not the start: an early line may have been superseded by a later one |
 | `DECISIONS.md` | every design decision, dated, with what was rejected and why. **The single source of truth for the design.** Append-only; reserved id blocks per contributor |
 | `BOX_DESIGN.md` | how the design maps onto BroadBox's own features |
 | `CONTRIBUTING.md` | how to add a ground truth without a merge conflict |
@@ -75,10 +75,22 @@ essential, which no experiment informs (`DECISIONS.md` D-013, D-023, D-024).
 
 ## The sandboxes
 
-| Folder | State |
-|---|---|
-|  `sandboxes/ffff-proto2/` (mirror, no hidden answers) | **current**. Per-protein, residue-level hold-out. `broadbox check`: 0 hard failures |
-|  `sandboxes/ffff-proto/` (mirror) | first design, kept for comparison. Held out whole genes, which an agent beat by recall alone |
+Five boxes ship here. **`ffff-proto5` is the one to run**; the earlier four are kept because the
+comparison between them is itself a result, and `DECISIONS.md` traces what each one changed and why.
+
+| Folder | Build script | `broadbox check` | What it is |
+|---|---|---|---|
+| `sandboxes/ffff-proto5/` | `research/u34_build5.py` | 0 hard failures, 0 errors | **current.** Three-valued labels (fatal / tolerated / **undetermined**), a priced 13-item evidence menu, a custom oracle over four private tables, real BRCA1 and HNRNPU assay data. Targets BRCA1, HNRNPU, MED12 |
+| `sandboxes/ffff-proto4/` | **none of its own — see below** | 0 hard failures, 0 errors | the box submitted to the hackathon. Adds a structured mechanism stage wired to an external judge. Targets HNRNPU, MED12, NFE2L2 |
+| `sandboxes/ffff-proto3/` | `research/u31_build3.py` | 0 hard failures, 0 errors | adds the `web` / `no_web` variants, internet **on** by default with the leak declared |
+| `sandboxes/ffff-proto2/` | `research/u20_build2.py` | 0 hard failures | first per-protein design: residue-level hold-out, task 1 scored on missense separately from stop-gains. Targets HNRNPU, KPNB1, SF3B1 |
+| `sandboxes/ffff-proto/` | `research/u16_build.py` | 0 hard failures | the first design, kept as the counter-example: it held out whole **genes**, so an agent beat it by recalling which genes are essential (`DECISIONS.md` D-013) |
+
+**`ffff-proto4` has no build script of its own, and this is the one thing a newcomer cannot guess.**
+It reuses `ffff-proto3`'s `private/` folder byte for byte, because the two differ only in their
+public stage-3 definition. To build it you build proto3 and copy the folder across — the exact
+commands are step 3b of `RUNNING.md`. A clean clone with `private/` missing gives three hard
+failures naming the absent case files, which is the symptom, not a broken box.
 
 See **`RUNNING.md`** for the five-minute path from a fresh clone to an agent running in the box.
 `starter/` itself is a clone of <https://github.com/kev489/broadbox-starter> and is not ours to version;

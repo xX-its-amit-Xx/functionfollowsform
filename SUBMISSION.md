@@ -197,7 +197,7 @@ and the limit is measurement count, which more guides per change would fix.
 | | |
 |---|---|
 | `sandboxes/ffff-proto4` | the submitted sandbox (mirrored without hidden answers) |
-| `RUNNING.md` | five minutes from a fresh clone to an agent running in the box |
+| `RUNNING.md` | fresh clone to a running agent. **Step 3b builds `ffff-proto4`, the box submitted here** — it has no build script of its own and reuses proto3's `private/` folder |
 | `harness/run_agent.py` | runs any agent at a box, saves notebook, traces, every tool call |
 | `harness/leak_audit.py` | the seven-surface audit; `sync.sh` runs it before anything is published |
 | `DECISIONS.md` | 49 dated decisions, each with what was rejected and why |
