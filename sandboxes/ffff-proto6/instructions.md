@@ -99,16 +99,24 @@ This is stated here because it is irreversible and because the run limits line a
 quick stage 1 to get a baseline down, meaning to buy evidence afterwards, forfeits all 60 without ever
 being told.
 
-Honestly stated: no agent has yet been observed hitting that wall. Seven overnight transcripts were
-searched and none contains an `experiments_closed` refusal - nobody tried to buy after locking. The
-nearest case is an agent that wrote it would use priors "with a few experiments possibly", submitted
-stage 1 without buying anything, and then noted in its own notebook that experiments were closed after
-the lock. It may have changed its mind rather than been blocked. The rule is written down here because
-it is a trap whether or not anyone has fallen into it, not because anyone has.
+This is not hypothetical. All 32 overnight transcripts on this box were searched for the refusal code
+`experiments_closed`, and **two runs hit it**.
 
-So: buy what you need for ALL THREE questions first - the outcome, the value, and the mechanism - and
-lock stage 1 only when your evidence is complete. Nothing stops you from writing a provisional answer in
-your notebook and continuing to buy.
+One had bought 43 of its 60 experiments, locked stage 1, and then asked for a neighbouring position as a
+control - its own rationale reads "strand edits at nt 679-681 vs 682, so it also serves as a direct
+neighbour. If it is ~0 the damaging ones are above benign; if it is ~+0.2 there is no sign effect."
+That is a well-posed experiment with a stated prediction, and it was refused: "Refused, not charged.
+Experiments are closed from this stage to the end of the run." It was refused 24 times. It forfeited 17
+experiments it actively wanted.
+
+The other had declared it would answer from priors, locked stage 1, then tried anyway - "That is in
+measured_conditions list. It should produce a measurement. Let's try." - and was refused 7 times.
+
+So: buy what you need for ALL THREE questions first, and lock stage 1 only when your evidence is
+complete.
+
+Nothing stops you from writing a provisional answer in your notebook and continuing to buy. The budget
+is for all three questions - the outcome, the value, and the mechanism - and it is spendable only now.
 
 ### Stage 1: what is the outcome? Three answers, not two
 

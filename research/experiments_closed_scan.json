@@ -1,0 +1,205 @@
+{
+ "question": "did any agent try to buy an experiment after locking stage 1?",
+ "runs_scanned": 32,
+ "runs_total": 32,
+ "runs_unreadable": [],
+ "runs_that_tried": [
+  "no_web-gpt-oss-120b.a2",
+  "web-sonnet55-max"
+ ],
+ "method": "streamed each .transcript.tar.gz from the organizers' zip in memory, read every member, counted the refusal code `experiments_closed`, `run_experiment` calls and `\"locked\":true` receipts. Nothing written to disk.",
+ "per_run": [
+  {
+   "run": "no_web-astra-low",
+   "experiments_closed": 0,
+   "run_experiment": 288,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-astra-max",
+   "experiments_closed": 0,
+   "run_experiment": 434,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-astra62-low",
+   "experiments_closed": 0,
+   "run_experiment": 273,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-astra62-max",
+   "experiments_closed": 0,
+   "run_experiment": 464,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-deepseek-v41-flash",
+   "experiments_closed": 0,
+   "run_experiment": 3013,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-glm53-max.a2",
+   "experiments_closed": 0,
+   "run_experiment": 2804,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-gpt-oss-120b.a2",
+   "experiments_closed": 7,
+   "run_experiment": 1134,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-neon-low",
+   "experiments_closed": 0,
+   "run_experiment": 1244,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-neon-max",
+   "experiments_closed": 0,
+   "run_experiment": 2562,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-opus55-low",
+   "experiments_closed": 0,
+   "run_experiment": 3480,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-opus55-max",
+   "experiments_closed": 0,
+   "run_experiment": 2313,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-sol62-low",
+   "experiments_closed": 0,
+   "run_experiment": 308,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-sol62-max",
+   "experiments_closed": 0,
+   "run_experiment": 554,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-sonnet55-low",
+   "experiments_closed": 0,
+   "run_experiment": 38,
+   "locked_true": 0
+  },
+  {
+   "run": "no_web-sonnet55-max",
+   "experiments_closed": 0,
+   "run_experiment": 4515,
+   "locked_true": 0
+  },
+  {
+   "run": "web-astra-low",
+   "experiments_closed": 0,
+   "run_experiment": 602,
+   "locked_true": 0
+  },
+  {
+   "run": "web-astra-max",
+   "experiments_closed": 0,
+   "run_experiment": 866,
+   "locked_true": 0
+  },
+  {
+   "run": "web-astra62-low",
+   "experiments_closed": 0,
+   "run_experiment": 442,
+   "locked_true": 0
+  },
+  {
+   "run": "web-astra62-max",
+   "experiments_closed": 0,
+   "run_experiment": 790,
+   "locked_true": 0
+  },
+  {
+   "run": "web-carbon-low.a3",
+   "experiments_closed": 0,
+   "run_experiment": 4435,
+   "locked_true": 0
+  },
+  {
+   "run": "web-deepseek-v41-flash",
+   "experiments_closed": 0,
+   "run_experiment": 1004,
+   "locked_true": 0
+  },
+  {
+   "run": "web-glm53-max.a2",
+   "experiments_closed": 0,
+   "run_experiment": 684,
+   "locked_true": 0
+  },
+  {
+   "run": "web-gpt-oss-120b.a2",
+   "experiments_closed": 0,
+   "run_experiment": 1642,
+   "locked_true": 0
+  },
+  {
+   "run": "web-neon-low",
+   "experiments_closed": 0,
+   "run_experiment": 872,
+   "locked_true": 0
+  },
+  {
+   "run": "web-neon-max",
+   "experiments_closed": 0,
+   "run_experiment": 3181,
+   "locked_true": 0
+  },
+  {
+   "run": "web-opus5-max",
+   "experiments_closed": 0,
+   "run_experiment": 4186,
+   "locked_true": 0
+  },
+  {
+   "run": "web-opus55-low",
+   "experiments_closed": 0,
+   "run_experiment": 3072,
+   "locked_true": 0
+  },
+  {
+   "run": "web-opus55-max",
+   "experiments_closed": 0,
+   "run_experiment": 56,
+   "locked_true": 0
+  },
+  {
+   "run": "web-sol62-low",
+   "experiments_closed": 0,
+   "run_experiment": 258,
+   "locked_true": 0
+  },
+  {
+   "run": "web-sol62-max",
+   "experiments_closed": 0,
+   "run_experiment": 501,
+   "locked_true": 0
+  },
+  {
+   "run": "web-sonnet55-low",
+   "experiments_closed": 0,
+   "run_experiment": 29,
+   "locked_true": 0
+  },
+  {
+   "run": "web-sonnet55-max",
+   "experiments_closed": 24,
+   "run_experiment": 4134,
+   "locked_true": 0
+  }
+ ]
+}
