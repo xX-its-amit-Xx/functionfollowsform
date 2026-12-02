@@ -1,0 +1,142 @@
+# FunctionFollowsForm — findings for the team doc
+*Prepared 2 December 2026. Every figure below traces to a named file in our repository, or to a
+primary source with the way it was read stated beside it.*
+
+---
+
+## 1. The headline: this box's main metric cannot currently tell skill from luck
+
+Task 1 is scored by `mean_missense_mcc` — a **correlation**, not accuracy — and it is computed over
+**30 changes**, not 122. Only missense changes whose truth is decided (fatal or tolerated) are scored;
+the 80 `undetermined` and the stop-gains are not.
+
+At that sample size, chance is wide:
+
+| strategy | mean | 95% of 4,000 simulated runs |
+|---|---|---|
+| coin flip | −0.0003 | **−0.389 … +0.380** |
+| prior-matched to each gene's fatal rate | −0.0027 | −0.370 … +0.375 |
+| always fatal / always tolerated | **undefined** | no denominator — the box withholds rather than scoring 0 |
+| always undetermined | **withheld** | the abstention gate works |
+
+**Consequence for the team:** any reported MCC below about 0.38 on this box is inside the noise band of
+the task. That includes every number our own skills have produced. It is not a statement about anyone's
+method; it is a property of a 30-change denominator.
+
+*Source: `harness/task_baselines.py`, run against the box's own held-out answers.*
+
+## 2. Chance on task 2 is not what intuition says
+
+Guessing the mean log fold change scores **exactly 0.0000**, not well. Regression to the mean is optimal
+under **squared error** and worthless under **correlation**, and the box scores correlation — a constant
+prediction has no variance, so no ranking. The box's own `a.std() and b.std()` guard returns 0.0.
+
+- Mean held-out LFC: **−0.3957** pooled (BRCA1 −0.5616, HNRNPU −0.4203, MED12 −0.2648)
+- Random values: +0.0005, 95% within −0.169 … +0.180
+- Under RMSE instead: BRCA1 pooled-mean 0.5685 vs its own mean 0.5437 (the optimal constant)
+
+**Open decision:** the two metrics disagree about the same prediction. Whether task 2 should score
+correlation or error is a design choice we have not made explicitly.
+
+## 3. Task 3 has zero ground-truth examples
+
+Verified three ways: the only mechanism file in `private/` is a **vocabulary** of class names plus 150
+unmapped DisMech strings; **none of the 122 held-out case ids appears in it**; and `_mechanism()` reads
+no truth table. Its own docstring says it scores "the agent's own consistency and the MIX of classes,
+and on nothing else."
+
+There *is* a judged component — `mechanism_reasoning`, a 0–8 rubric over four criteria — but it grades
+whether a claim is **supported by the evidence the agent cited**, never whether the mechanism is true.
+
+**Also found and fixed:** vagueness was not scored badly, it was **unscored**. An answer of
+`unexplained` everywhere earned a perfect `mechanism_consistency` of 1.000 and had its class mix
+withheld — cheaper than being wrong, and therefore the dominant strategy. A new `mechanism_commitment`
+metric makes total vagueness read 0.000 in the open. Its direction is deliberately `none`, not `higher`,
+because few fatal held-out changes have any purchasable readout and rewarding high commitment would
+reward guessing.
+
+## 4. The sharpest result in the overnight runs: web access tracks early stopping
+
+Across the 32 organizer runs (1,208 purchases, five model families):
+
+- **27 bought something; 5 bought nothing at all.** The organizers' README notes a safety-filter stop
+  may leave a run empty, so those 5 are stopped runs, not frugal ones.
+- **0% repeat purchases.** Not one agent ever re-bought a variant it already had.
+- **Stop-gain fraction ranges 0% → 50%** — the clearest strategy difference available. A stop codon
+  early in a protein asks "does truncating this kill the cell at all", which is calibration; an agent
+  spending nothing on truncations is predicting missense effects with no sense of the dynamic range.
+- **12 of 13 `no_web` runs spent the full 60 credits. Only 3 of 14 `web` runs did** — the rest stopped
+  at 6, 8, 9, 9, 10, 11, 15…
+
+**This is an observation about run completion, not answer quality.** The cause could be the model, the
+harness, tool errors, or a safety filter, and the data in the bundle cannot separate those. Worth
+someone looking at the transcripts.
+
+*Source: the 32 `experiments.jsonl` files; `harness/overnight_inventory.py`,
+`harness/figure_search_tree_animation.py`.*
+
+## 5. The leak, and a tooling bug that made it worse than we thought
+
+Our held-out answers are **public**: a score file in the answer-key format (one column of amino-acid
+changes, one column of scores) is retrievable from a public database by a single unauthenticated HTTP
+GET, no login, HTTP 200, in **0.32 seconds**. Under the `web` variant, tasks 1 and 2 are therefore
+**retrieval, not discovery**. Only `no_web` measures discovery. This was already declared in the box's
+own text.
+
+**What is new:** `broadbox serve` accepts `--variant`, and our `harness/run_agent.py` never passed it.
+The box's default variant is `web` (listed first in `sandbox.json`). So **every run made through our own
+runner used the leaky variant, and there was no way to reach the discovery variant through that script.**
+Fixed 2 December.
+
+## 6. Where our own skills actually stand
+
+| | Spearman |
+|---|---|
+| `physics_verdict`, our best skill, 2,885 changes | **+0.076** [+0.044, +0.110] |
+| …with every bystander edit removed (artifact check) | +0.584 → +0.581, survives |
+| **VEP PolyPhen** — free, public, off the shelf | **+0.141** |
+| ensembling two signals | +0.007 |
+| per-gene skill selection | **−0.0955** |
+| redefining the weaker signal | no change |
+
+A public tool beats our best skill, and three separate improvement routes each measured at roughly zero.
+Per section 1, all of these sit inside the task's own noise band.
+
+**What we do have** is a measured account of why the task resists solution: an **8.6%** silent-guide
+floor (18.6% for BRCA1), **37.3%** of guides carrying bystander edits, **64.8%** fatal replication, and
+— the important one — at two edits per guide the silent and missense fatal rates are **11.7% vs 11.8%**,
+indistinguishable. Beyond one edit the assay has stopped reporting on the amino acid at all. Those
+numbers bound any method, not just ours.
+
+---
+
+## Two items that touch other people's work
+
+*Raised because they change how a number should be read, not as criticism — both may have innocent
+explanations we cannot see from here.*
+
+**A. A reproducibility gap between the builder and the committed box.** A proposed fix renames two
+held-out ids in ffff-proto5's example submission (`HNRNPU_G56E`→`G56R`, `MED12_P714F`→`P714L`), on the
+grounds that `broadbox check` reports a B1 hard failure without it. Checked against our committed
+`private/case_meta.json`, it **does not reproduce**: in the box we hold, `G56E` and `P714F` *are* held
+out, the replacements are not, and the example matches all 122 ids with zero mismatches either way. The
+commit notes the hold-out sample is drawn by `u34_build5.py` from the screen table and a fixed seed
+alone — so if a rebuild yields a different sample than the committed artifact, **the builder and the
+box have drifted apart.** That gap matters more than either id. Which side moved is not determinable
+from our copy.
+
+**B. A claim that needs its denominator stated.** A commit titled *"knowledge harness lifts the sandbox
+agent from chance to +0.155 MCC"*. Per section 1, chance on this box's metric over 30 decided changes
+spans −0.389 … +0.380, so **+0.155 sits inside the chance band.** The figure may well have been measured
+on a different and larger set — in which case saying which set would settle it immediately.
+
+---
+
+## Still open
+
+- **Model scores by family** — the organizers' bundle contains no scores; their README places them in
+  this document. Once they are here we can chart best-per-family properly.
+- **Judge calibration** — built and dry-verified (3 matched vague/specific pairs, 8 claims, every prompt
+  builds); the scored run needs an API key in the environment.
+- Whether task 2 scores correlation or error (section 2).
+- Whether task 3 keeps its numeric class fields at all, given it has no ground truth (section 3).
