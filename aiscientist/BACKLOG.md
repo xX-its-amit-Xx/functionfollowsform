@@ -60,3 +60,12 @@
 - [ ] Fetch the remaining priority assay datasets (ERBB2 abundance, HRAS activity, KRAS binding:LZTR1).
 - [ ] Perturb-seq: no public set with endogenous base edits was found (two searches, u6). Re-check
       the new consortium releases Amit mentioned.
+
+- [ ] **RE-RUN THE 760-CHANGE POWER TEST RESTRICTED TO SINGLE-EDIT GUIDES** (D-069), and again
+      stratified by edit count. At two edits the silent fatal rate equals the missense one (11.7% vs
+      11.8%), so the label there carries almost no protein information. This decides whether
+      physics_verdict's +0.572 is protein signal or editing burden - and with it, how much of task 1
+      is real. Nothing else should be built on D-068 until this is run.
+- [ ] **SELL THE SILENT-GUIDE ROWS AS A PURCHASABLE NEGATIVE CONTROL** (D-069): 10,716 rows, not
+      held-out truth about any protein change, and the one purchase that lets an agent discover the
+      editing-burden floor rather than being told it. Sell `n_edits` alongside.
