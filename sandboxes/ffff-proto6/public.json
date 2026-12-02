@@ -71,7 +71,8 @@
   "BRCA1 activity: 3848 amino-acid changes over 301 residues, positions 2-304 in this screen's numbering (urn:mavedb:00000003-a-2, phage-display autoubiquitination of the BRCA1 RING domain (E3 ubiquitin ligase activity))",
   "BRCA1 binding:BARD1: 4327 amino-acid changes over 302 residues, positions 2-304 in this screen's numbering (urn:mavedb:00000003-b-2, yeast two-hybrid for BRCA1-BARD1 heterodimer formation)",
   "HNRNPU abundance: 755 amino-acid changes over 41 residues, positions 6-46 in this screen's numbering (urn:mavedb:00000852-a-1, aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly)",
-  "MED12: no functional assay of any kind. Nor have 36 of the panel's 39 genes; only BRCA1 and HNRNPU of the three target proteins carry one."
+  "MED12: no functional assay of any kind. Nor have 36 of the panel's 39 genes; only BRCA1 and HNRNPU of the three target proteins carry one.",
+  "ERBB2 abundance: 9457 amino-acid changes over 570 residues, positions 686-1255 in this screen's numbering (urn:mavedb:00001309-a-1, LABEL-seq barcode abundance against a tagged competitor in human cells). 93 of them are changes this screen also measured, and the reference amino acid agrees on all 93."
  ],
  "anchors": [
   "EEF2 R415*  log2 fold change +0.1539, 1 guide, so this box labels it undetermined",

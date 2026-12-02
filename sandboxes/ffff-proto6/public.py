@@ -60,7 +60,13 @@ def cost(request, public):
                                     OVCAR8). Essentiality is line-specific, and the pooled value hides
                                     whether an effect is general or one line's biology. Two of those five
                                     lines, A375 and HA1E, are NOT part of the label: buying them tells you
-                                    about generality and nothing about the answer.
+                                    about generality - and a great deal that is correlated with the
+                                    answer, which is not the same as nothing. Measured: the five lines
+                                    agree with each other at Pearson 0.79 to 0.89 on log fold change,
+                                    with a mean absolute difference of about a fifth of a log unit. So
+                                    a non-label line cannot BE the answer and is still strongly
+                                    informative about it. An earlier version of this line said "and
+                                    nothing about the answer", which was false.
       2  be_guide                   every individual guide's own value for one change, in each label line,
                                     and how many guides there are. This is the reliability purchase: most
                                     changes in this screen rest on a single guide, and two guides that make

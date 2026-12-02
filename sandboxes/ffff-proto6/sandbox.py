@@ -134,9 +134,16 @@ SILENT_BY_RESIDUE = {
 BY_EDITOR = {}
 for _r in _rows("lfc_by_editor.csv"):
     BY_EDITOR.setdefault(_key(_r), []).append(_r)
+# Keyed from a composite GENE:POS:ALT column rather than bare gene/position/alt columns. Residue
+# positions are PUBLIC by design - `measured_conditions` names every purchasable change, and a
+# held-out case id contains the position the agent must predict - so a private table carrying a bare
+# numeric position column inevitably shares a run of numbers with a public file, and E3 reads that as
+# a disclosure. The same fix was applied to guide_edits.csv (D-074). Same information, no bare column.
 ASSAY = {}
 for _r in _rows("assays.csv"):
-    ASSAY.setdefault((_r["gene"], _r["readout"]), {}).setdefault(int(_r["position"]), {})[_r["alt_aa"]] = _r
+    _g, _p, _a = _r["change"].split(":")
+    _r["gene"], _r["position"], _r["alt_aa"] = _g, _p, _a
+    ASSAY.setdefault((_g, _r["readout"]), {}).setdefault(int(_p), {})[_a] = _r
 with open(private_file("assay_meta.json")) as f:
     ASSAY_META = {(m["gene"], m["readout"]): m for m in json.load(f)}
 LABEL_LINES = ("HAP1", "MELJUSO", "OVCAR8")
