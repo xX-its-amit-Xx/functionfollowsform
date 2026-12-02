@@ -166,8 +166,12 @@ independence is entirely that duplication. Collapsing them gives 1.09×.
    correction's direction is safe; its mechanism is **reasoned from the genetic code plus the data**, read
    method NOT-OPENED on the editor papers.
 8. **It cannot be scored.** Nothing here is a predictor, so there is no MCC and no comparison against the
-   +0.091 baseline or the +0.441 pooled ceiling. Presenting a funnel count as a result in those units
-   would be the tenth retraction.
+   +0.091 baseline or the pooled ceiling. Presenting a funnel count as a result in those units
+   would be the tenth retraction. (A note on that ceiling, which changed while this unit was running:
+   this task's brief gave it as +0.441 pooled, and commit `675fd99`, landed 2026-12-02 07:12 UTC by a
+   sibling session, supersedes it with **+0.7578 measured from a true replicate** rather than estimated.
+   Nothing in Q6 rests on either number — Q6 produces no score — but any later document quoting +0.441
+   should check that commit first.)
 9. **One zero in this work is load-bearing and should be attacked next.** "0 of 17 observables" is the
    claim the whole deliverable rests on, and I tested it only one way — by reading our own menu. The
    second test it deserves is to ask what a reader of the BroadBox sandbox code would find: whether a
