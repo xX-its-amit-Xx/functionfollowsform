@@ -1,5 +1,13 @@
 # Backlog — newest decisions at the top. The loop takes the top unblocked item.
 
+- [ ] **Track 4 launch (QUEUED on resources)**: exhaustive oracle and foundation-model survey - Evo 2,
+      AlphaGenome, CellGemma, Marin, Perturb-seq models, Ensembl VEP, AlphaMissense, stability
+      predictors, inverse folding, complex prediction. Brief is aiscientist/FIVE-TRACKS.md. Launch when
+      a running workflow finishes; do NOT add a third swarm at WARN with CPU above 55%.
+- [ ] **Bake the DisMech + functional mechanism VOCABULARY into proto5** (Amit, 2026-12-02): 4,724
+      mechanism units, 1,390 distinct after splitting on semicolons, 366 recurring terms. NOT as ground
+      truth - D-049 measured 0 usable rows - but as the controlled language the agent uses to NAME a
+      mechanism. Then repack, leak-audit, update the Doc, and email both archives.
 - [ ] **Settle metric comparability with hoang/knowledge-harness** before any score comparison: read agent/nested_eval.py and establish whether their MCC includes stop-gains. Ours is missense-only on purpose (D-023). Blocks every cross-team claim about which approach is better.
 - [ ] **Build `ffff-val`**, the validation box, with targets DISJOINT from proto5's (BRCA1, HNRNPU,
       MED12). Assert disjointness in the build script. Blocks all skill tuning.

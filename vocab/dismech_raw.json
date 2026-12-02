@@ -1,0 +1,2499 @@
+{
+ "distinct_units": [
+  "",
+  "(Kv3.1) Dominant-Negative Loss of Function",
+  "(MYPT1) Loss of Function",
+  "(NKCC1) Loss of Function",
+  "(PKR) Dysfunction",
+  "(ZIP4) Loss of Function",
+  "/ molecular function deficiency in mitochondrial trifunctional protein",
+  "/ paralog redundancy",
+  "/BIG2 Loss of Function",
+  "14-3-3 Binding Site Missense Variant",
+  "4-Hydroxyphenylpyruvate dioxygenase deficiency",
+  "5' UTR GGC Repeat Expansion",
+  "5' Variant Isoform Switch",
+  "5'-Regulatory Variants",
+  "A391E Transmembrane Dimer Stabilization",
+  "ABAT Fold Destabilization",
+  "ACADSB molecular function deficiency",
+  "ACAT1 molecular function deficiency",
+  "ADAP Adaptor Protein Deficiency",
+  "ADSL molecular function deficiency",
+  "AFG3L2 ATPase-Domain Loss of Function (OPA12)",
+  "AFG3L2 Biallelic Hypomorphic or Null Variants (SPAX5)",
+  "AFG3L2 Proteolytic-Domain Loss-of-Function Variants (SCA28)",
+  "AMPD1 Biallelic Loss-of-Function",
+  "APRT molecular function deficiency",
+  "ARHGEF1 Biallelic Loss-of-Function Variants",
+  "ASO-Directed Exon Skipping",
+  "ASS1 molecular function deficiency",
+  "ATPase-Domain Missense Variants Impair ESCRT-III Disassembly",
+  "AVPR2 Gain-of-Function Variant",
+  "Aberrant -NSUN2 RNA m5C Methylation",
+  "Aberrant Anterior-Posterior Limb Bud Patterning",
+  "Aberrant Hemichannel Activity and ATP Release",
+  "Aberrant SASPase Autoprocessing",
+  "Aberrant Splicing",
+  "Aberrant Ubiquitin Ligase Activity",
+  "Aberrant splicing",
+  "Abnormal pre-mRNA splicing",
+  "Abnormal splicing",
+  "Abolished Downstream Signaling",
+  "Absence of Mosaic Rescue by X-Chromosome Inactivation",
+  "Absence of Protein Uncompensated by RAC1",
+  "Absence or Accelerated Degradation of IRP2 Protein",
+  "Absent or Truncated Protein",
+  "Accelerated E-cadherin Degradation",
+  "Activating Kinase-Domain Missense Variants",
+  "Activating Variant",
+  "Activating Variation",
+  "Activating ZAP70 Autoinhibition-Weakening Allele",
+  "Alpha-1,3/1,6-Mannosyltransferase Deficiency",
+  "Alpha-Actinin-2 Z-Disc Dysfunction",
+  "Alpha-Crystallin Domain Hot-Spot Variant",
+  "Alpha-N-Acetylgalactosaminidase Deficiency",
+  "Alpha-Synuclein Missense Substitution",
+  "Alpha-Tocopherol Transfer Protein Deficiency",
+  "Altered Alpha 4 () Protein Dosage",
+  "Altered Apoptosome Activation",
+  "Altered Beta-III Tubulin () Function",
+  "Altered Beta-Tubulin (/) Function",
+  "Altered Cytochrome c Conformation",
+  "Altered Expression in the Developing Limb",
+  "Altered Respiratory Electron Transfer",
+  "Altered Target-Gene Regulation",
+  "Altered Transcriptional Regulation",
+  "Alternative Splicing to a Stable Truncated Protein",
+  "Alternative Transcription Start Site Modulation of Phenotype Severity",
+  "Alternative Translocation Affecting Regulation",
+  "Alters Kinase Module Function",
+  "Amino-Acid-Insensitive mTORC1 Signaling",
+  "Anesthetic-Triggered Malignant Hyperthermia Susceptibility",
+  "Ankyrin Repeat Domain Missense Variants",
+  "Apical Ectodermal Ridge Maintenance Failure",
+  "Arg37Cys Regulatory-Domain Destabilization",
+  "Arg837His Catalytic Imbalance",
+  "Arginine-to-Cysteine Substitution",
+  "Aspartoacylase enzyme deficiency",
+  "Attenuated Hypoxia-Mimetic Transcript Induction",
+  "Auto-Activating Missense Variant",
+  "Auto-inhibitory Domain Gain of Function",
+  "Autoinhibitory Regulatory Core Disruption",
+  "Auxilin Loss of Function",
+  "B0AT1 endoplasmic-reticulum retention",
+  "BCKDK loss of function",
+  "Basic-Domain Variant",
+  "Beta Subunit Gamma-Stalk Interface Disruption",
+  "Beta-Tubulin Microtubule Dysfunction in Cranial Motor Neurons",
+  "Bi-allelic Loss of Function",
+  "Bi-allelic Loss-of-Function Variants",
+  "Biallelic",
+  "Biallelic (CReP) Variants Disrupting the PP1-Binding Site",
+  "Biallelic ARCI Gene Defects",
+  "Biallelic COG8 dysfunction",
+  "Biallelic Damaging Variants",
+  "Biallelic Deficiency \u2014 Desmosome-IF Uncoupling",
+  "Biallelic FLVCR2 Loss of Function",
+  "Biallelic Founder Substitution",
+  "Biallelic GM-CSF receptor subunit dysfunction",
+  "Biallelic Germline Loss of Function",
+  "Biallelic Hypomorphic Missense Variants",
+  "Biallelic Hypomorphic Variants",
+  "Biallelic Inactivation",
+  "Biallelic Inactivation in a Hematopoietic Clone",
+  "Biallelic Loss of Function",
+  "Biallelic Loss of Function and mL44 Protein Depletion",
+  "Biallelic Loss of Function in",
+  "Biallelic Loss of Function in the Oocyte",
+  "Biallelic Loss of Meckelin Function",
+  "Biallelic Loss of Xanthine Oxidoreductase Function",
+  "Biallelic Loss-of-Function",
+  "Biallelic Loss-of-Function Variant",
+  "Biallelic Loss-of-Function Variants",
+  "Biallelic Loss-of-Function or Destabilizing Variants",
+  "Biallelic Loss-of-Function or Hypomorphic Variant",
+  "Biallelic Missense Variant",
+  "Biallelic Missense Variants",
+  "Biallelic NFS1 Loss of Function Reducing Cysteine Desulfurase Activity",
+  "Biallelic Null Alleles",
+  "Biallelic Null Variant",
+  "Biallelic Partial Loss of Function",
+  "Biallelic Pathogenic Variant Burden",
+  "Biallelic Pathogenic Variants",
+  "Biallelic Premature Truncating Variants",
+  "Biallelic SAM-Domain Lesions",
+  "Biallelic STUB1 Loss-of-Function Variants",
+  "Biallelic Semaphorin-Domain Missense Variants",
+  "Biallelic Signaling-Domain Missense Variants",
+  "Biallelic Stem II, K-Turn or Sm-Site Variants",
+  "Biallelic Sulfate Transporter Loss of Function",
+  "Biallelic Truncating Variant",
+  "Biallelic Truncating Variant and Loss of Nuclear",
+  "Biallelic Truncating Variants",
+  "Biallelic Variant in the Cation Efflux Domain",
+  "Biallelic Variants",
+  "Biallelic Variants Disrupting mRNA Processing",
+  "Biallelic Variants Impair Pyridoxal Kinase Catalysis",
+  "Biallelic Variants Reducing /C Co-activator Function",
+  "Biallelic Variants Reducing E1 Enzyme Function",
+  "Biallelic Variants Reducing mRNA Decay Activator Function",
+  "Biallelic Variants with Residual Pol III Function",
+  "Biallelic dysfunction",
+  "Biallelic functional impairment",
+  "Biallelic loss of function",
+  "Biallelic missense variant",
+  "Biallelic p.I328T Substitution",
+  "Binding Defect",
+  "Binding to the LDL Receptor -A Domain",
+  "Boundary-Crossing Duplication at 17q24.3",
+  "C-Propeptide Truncating Variant",
+  "C-Propeptide Variant",
+  "C-Terminal Domain Truncation",
+  "C-Terminal Truncating Variant",
+  "C-Terminal Truncation",
+  "C-Terminal Truncation and Weakened V-ATPase Subunit Interaction",
+  "C-Terminal Variant in Fast Skeletal Troponin I",
+  "C-Terminal bZIP DNA-Binding and Dimerization Dysfunction",
+  "C-terminal Missense Variant",
+  "C-terminal SH2 Domain Variant",
+  "C-terminal Truncating Variant",
+  "C-terminal Truncation Removing the CaaX Motif",
+  "CAV1-dependent caveola loss",
+  "CAVIN1 caveola biogenesis defect",
+  "CBLIF-related intrinsic factor loss",
+  "CBS molecular function deficiency",
+  "CKM hinge anchoring by",
+  "CKM occupancy of core Mediator and bidirectional transcriptional control",
+  "CNS Dystrophin Isoform Deficiency",
+  "CPS1 molecular function deficiency",
+  "CTNS lysosomal cystine transporter deficiency",
+  "CTR1 Copper Import Dysfunction",
+  "CYP24A1 vitamin D catabolism defect",
+  "Carbohydrate-Recognition Domain Missense Variant",
+  "Carboxy-Terminal Gain-of-Function Variant",
+  "Cardiac Troponin C Variant and Thin-Filament Regulatory Defect",
+  "Cardiac Troponin I Inhibitory Dysfunction",
+  "Cardiomyocyte Dedifferentiation and Impaired Calcium Clearance",
+  "Caspase-8 Cleavage-Resistant RIPK1 Variant",
+  "Catalytic Deficiency",
+  "Catalytic Domain Missense Variants",
+  "Catalytic Loss",
+  "Catalytic Subunit Deficiency",
+  "Catalytic and Proofreading Deficiency",
+  "Catalytically Inert Subunit Competing for Complex II Assembly",
+  "Central Nervous System Involvement",
+  "Channel Dysfunction",
+  "Channel Loss of Function",
+  "Chromodomain Variant with Loss of H3K9me2/3 Binding",
+  "Ciliary Kinase Deficiency",
+  "Ciliary Phosphoinositide Imbalance",
+  "Cilium-Tip Dysfunction and Impaired Hedgehog Signal Transduction",
+  "Cobalamin-Dependent Remethylation and Mutase Cofactor Failure",
+  "Coding Frameshift Deletions",
+  "Coding Frameshift Duplication",
+  "Coding Missense Substitutions",
+  "Coding Substitutions",
+  "Coiled-Coil Charge Reversal",
+  "Coiled-Coil Destabilization of the Myosin Rod",
+  "Collagen Triple Helix Disruption",
+  "Collagen VI and XII gene defects",
+  "Complete Loss of Protein",
+  "Complete or Severe Loss of Glucuronidation Activity",
+  "Complex I Subunit Missense Mutation",
+  "Complexin-1 Loss of Function",
+  "Compound Heterozygous and",
+  "Cone CNG Channel Alpha Subunit Defect",
+  "Cone CNG Channel Beta Subunit Deficiency",
+  "Cone Transducin Deficiency",
+  "Connexin 26 Intracellular Retention",
+  "Connexin-47 Channel Loss of Function",
+  "Constitutive Cone CNG Channel Activity",
+  "Constitutive JAK-STAT pathway activation",
+  "Constitutive Kinase Activation",
+  "Constitutive RIG-I Signaling Through MAVS",
+  "Constitutive TGF-beta 1 Activation",
+  "Constitutive ZAK-alpha Kinase Activation",
+  "Constitutive and CNP-Hypersensitive NPR-B Guanylyl Cyclase Activity",
+  "Constitutive kinase activation by K650E",
+  "Constitutive kinase activity",
+  "Constitutively Active",
+  "Copper-Trafficking Defect",
+  "Core Destabilizing Variants",
+  "Cullin-3 Haploinsufficiency and Reduced CRL3 Ligase Capacity",
+  "Cysteine-Altering Variant",
+  "Cytosolic PEPCK Deficiency",
+  "D2HGDH molecular function deficiency (type I)",
+  "D86G Protein Instability and Degradation",
+  "DMGDH molecular function deficiency",
+  "DNA Mismatch Repair Deficiency",
+  "DNA-Binding-Domain Variant with Intact Dimerization",
+  "DPM Synthase Complex Destabilization",
+  "Damaging Alleles in the Catalytic Core",
+  "De Novo Heterozygous Missense Variant",
+  "De Novo Missense Variant",
+  "De Novo Missense Variant Altering Histone H4",
+  "De Novo Missense Variants in the LSD1 Amine Oxidase Domain",
+  "De Novo Variant",
+  "De Novo Variant Altering Histone H3.3",
+  "Declining Intestinal Lactase Activity",
+  "Deep intronic SVA_E insertion",
+  "Deep-Intronic Splice Alteration",
+  "Defective -RIPK2-IRF4 Cross-Regulation",
+  "Defective ApoB-100 Binding to a Structurally Normal LDL Receptor",
+  "Defective DNA-PKcs-Dependent Artemis Activation",
+  "Defective E1a Incorporation into the 2-Oxoadipate Dehydrogenase Complex",
+  "Defective LDL Binding at the Hepatocyte Surface",
+  "Defective PGE2 Degradation ()",
+  "Defective RES Complex Recruitment to the Activated Spliceosome",
+  "Defective RES Complex Splicing with Elevated Intron Retention",
+  "Defective SP-A1 Secretion From Alveolar Type II Cells",
+  "Defective V(D)J Recombination",
+  "Defective error-free translesion synthesis in XP-V",
+  "Deficiency",
+  "Deficiency and Iron-Sulfur Cluster Assembly Impairment",
+  "Deficiency and Thymic Tolerance Failure",
+  "Deficient C5-Ring Hydroxylation in CoQ10 Biosynthesis",
+  "Deficient Glutaminyl-tRNA Aminoacylation",
+  "Deficient Serylation of tRNA-Ser",
+  "Deficient ligand capture",
+  "Degradation of aberrant transcripts",
+  "Delayed 18S rRNA Maturation and Small Ribosomal Subunit Biogenesis",
+  "Deletion of the - Regulatory Boundary",
+  "Dental Mesenchyme Transcription Factor Deficiency",
+  "Dependent GPI Transamidase Dysfunction",
+  "Dependent Oculomotor and Trochlear Nucleus Specification Failure",
+  "Destabilised Plasma-Membrane PI4KIIIalpha Complex",
+  "Destabilized GCLC-GCLM holoenzyme",
+  "Destabilized L68Q Cystatin C Precursor",
+  "Diffuse Gastric Cancer Predisposition",
+  "Dimerization Domain Variant Disrupts IKAROS Dimerization",
+  "Disordered -Dependent Brain Development",
+  "Disrupted -GlialCAM-ClC-2 Junctional Complex",
+  "Disrupted Co-Regulation of CBP/p300-Dependent Transcription",
+  "Disrupted EDA-EDAR-EDARADD-NF-\u03baB Signaling",
+  "Disrupted Mediator complex transcriptional regulation",
+  "Disrupted Neural Crest-Derived Periocular Mesenchyme Development",
+  "Disruption of the Rubicon RH Region",
+  "Distal-Tail Variant Impairing Thick Filament Assembly",
+  "Disturbed Zic1-Engrailed Patterning of the Supraorbital Regulatory Center",
+  "Divergence From the SDHx Tumour-Predisposition Arm",
+  "Dominant Interference With Wild-Type GlialCAM Trafficking",
+  "Dominant Variant",
+  "Dominant or Missense Actinopathy",
+  "Dominant-Activating Missense Variant",
+  "Dominant-Negative Collagen Misfolding",
+  "Dominant-Negative EDAR Mechanism",
+  "Dominant-Negative Inhibition of Disaggregase",
+  "Dominant-Negative Inhibition of Wild-Type IKAROS",
+  "Dominant-Negative Poisoning of Dimers",
+  "Dominant-Negative Poisoning of the SerRS Homodimer",
+  "Dominant-Negative Sequestration of HP1 Dimers",
+  "Dominant-Negative Synaptotagmin-1 C2B Dysfunction",
+  "Dysfunction",
+  "Dysregulated HELIOS-Dependent Chromatin Accessibility and IL2 Transcription",
+  "Dysregulated Neuronal Gene Expression",
+  "Dysregulated Transcription Factor Activity",
+  "Dystrophin Deficiency",
+  "E706K Motor-Domain Missense Variant",
+  "EDA Ligand Deficiency",
+  "EDAR Loss-of-Function Disrupts NF-kB Signaling",
+  "EPO Exon 2 Frameshift Deletion",
+  "EPO Noncoding Regulatory Variant",
+  "EPOR C-Terminal Cytoplasmic Truncation",
+  "ETF/ETFDH molecular function deficiency",
+  "ETS-Domain Missense Variant",
+  "EXOSC5 Subunit Dysfunction",
+  "Ectopic Beta-Cell Monocarboxylate Transport",
+  "Ectopic Contacts with Limb Enhancers",
+  "Ectopic Contacts with the Regulatory Domain",
+  "Ectopic Expression in Developing Digits",
+  "Ectopic Expression in the Distal Anterior Limb",
+  "Ectopic Limb-Bud SHH Regulatory Activity",
+  "Elevated ODC Enzyme Activity",
+  "Enhanced Cytochrome c Peroxidase Activity",
+  "Enhanced RANKL-NF-kB Signalling in Osteoclast Precursors",
+  "Enhanced TLR7 Signaling",
+  "Enhancer Adoption by ID4 in the Limb Bud",
+  "Epidermal Lipid Processing and Transport Defect",
+  "Epidermal Proteasome Insufficiency",
+  "Escortin Deficiency",
+  "Excess Bioactive Circulating Erythropoietin",
+  "Exon 21 RFTS Domain Missense Variant",
+  "Exon 3A G72E Variant",
+  "Exon 3A Splice-Acceptor Variant",
+  "Exon 4 Region Deletion",
+  "Exon 9 Skipping",
+  "Exon-Level Deletions",
+  "Exon-Skipping-Amenable Pre-mRNA Processing Vulnerability",
+  "Extracellular Domain Misfolding and Loss of Receptor Function",
+  "Extremely Skewed X-Chromosome Inactivation",
+  "FATP4 Acyl-CoA Synthetase Deficiency",
+  "FMRP loss of translational repression",
+  "Factor VIII Deficiency",
+  "Failed PDE6D-Dependent Ciliary Targeting of",
+  "Failure of -Mediated Decay of Uridylated RNAs",
+  "Failure of -N1 Disulfide Cross-Linking and Zona Pellucida Extracellular Matrix Assembly",
+  "Failure of BCDX2-Mediated RAD51 Loading and Fork Protection",
+  "Failure of Brain Choline Supply",
+  "Failure of Covalent FAD Attachment to the Flavoprotein",
+  "Failure of GlialCAM Trafficking to Astrocyte Junctions",
+  "Failure of Nucleotide Exchange",
+  "Failure of SIM1- Transcriptional Activity",
+  "Fibrocystin Dysfunction in -associated Disease",
+  "Fibulin-3 R345W Misfolding and Impaired Secretion",
+  "Filamin C Z-Disc Cross-Linking Defect",
+  "Final-Exon Variant with Stable C-Terminally Altered Protein",
+  "Forebrain Enhancer Adoption",
+  "Forkhead Transcription Factor Dysfunction",
+  "Frameshifting Deletions",
+  "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+  "Fumarylacetoacetate hydrolase deficiency",
+  "Functional Defect",
+  "G-Domain Missense Structural Alteration",
+  "GAA Repeat Expansion and Epigenetic Silencing",
+  "GAF-B Domain cAMP-Binding Defect",
+  "GAF-B Heterozygous Missense Substitution",
+  "GARP Loss of Function",
+  "GEF Regulation of RAC1 Signaling",
+  "GEFD1 Loss-of-Function and RAC1 Hypoactivation",
+  "Gain of Function",
+  "Gain-of-Function",
+  "Gain-of-Function Channel Activation",
+  "Gain-of-Function Missense Variants",
+  "Gain-of-Function Protease Hyperactivation",
+  "Gain-of-Function Signaling",
+  "Gain-of-Function Variant",
+  "Gain-of-Function Variants Dysregulating TGF-beta/BMP Signaling",
+  "Gain-of-Function and Mechanotransduction Defect",
+  "Gamma-glutamyl carboxylase deficiency (VKCFD1)",
+  "Gap Junction Dysfunction",
+  "Gene Duplication Causing Overexpression",
+  "Gene Mutation",
+  "Genotype-to-phenotype correlation through residual ASS1 activity",
+  "Germline EPAS1/HIF-2-alpha Gain-of-Function Variant",
+  "Germline Gain-of-Function Variant",
+  "Germline Heterozygous Loss of Function",
+  "Germline Heterozygous Loss-of-Function Variants",
+  "Germline Kinase Domain Activating Variant",
+  "Germline Locus Alteration",
+  "Germline Loss of Function",
+  "Germline Loss-of-Function Variant",
+  "Germline Missense Variant",
+  "Germline RNA Recognition Motif Variant",
+  "Germline TIM-3 Loss of Function",
+  "Germline Variant",
+  "Germline Variant Disrupting the Prp19 Complex Subunit",
+  "Germline loss with impaired BMP restraint",
+  "Germline loss with impaired BMP/TGF-beta restraint",
+  "Germline loss-of-function predisposition",
+  "GlnRS Misfolding and Aggregation",
+  "GluA3 Gain of Function",
+  "GluA3 Loss of Function",
+  "GluN2A C-Terminal Domain Truncation and Receptor Mistargeting",
+  "Glucocerebrosidase Deficiency",
+  "Glutathione synthetase molecular function deficiency",
+  "H109R DMGDH variant functional impairment",
+  "HECT-Domain Gain-of-Function Variant",
+  "HGD molecular function deficiency",
+  "HLA-Mediated Genetic Susceptibility",
+  "HLCS molecular function deficiency",
+  "HOXA2 Loss of Function",
+  "HPRT1 Enzyme Deficiency and Purine Overproduction",
+  "HSD17B4 D-Bifunctional Protein Deficiency",
+  "HYAL2 hyaluronidase 2 deficiency",
+  "Habenulo-Interpeduncular Nicotinic Aversion Signalling Deficit",
+  "Hair Keratin Intermediate Filament Disruption",
+  "Haploinsufficiency",
+  "Haploinsufficiency and Catalytic Impairment",
+  "Head Domain Truncating Variant",
+  "Heme-Pocket Missense Substitution",
+  "Hemizygous Loss-of-Function Allele",
+  "Hemizygous Loss-of-Function Variant",
+  "Hemizygous Missense Variant",
+  "Hemizygous Variant",
+  "Hemizygous Variants",
+  "Hepatic Enzyme Deficiency",
+  "Hepatic Ketohexokinase-C Deficiency",
+  "Heterozygous 3' Coding Region Variant",
+  "Heterozygous Activating Variant",
+  "Heterozygous Catalytic-Site Missense Variants",
+  "Heterozygous Dominant GLIALCAM IgV Variant",
+  "Heterozygous Dominant Variants",
+  "Heterozygous Extracellular Domain Variant",
+  "Heterozygous Extracellular Missense Variant",
+  "Heterozygous First Extracellular Loop Missense Variant",
+  "Heterozygous Gain-of-Function Variant",
+  "Heterozygous Gain-of-Function Variants",
+  "Heterozygous Germline Loss of Function",
+  "Heterozygous Germline Variant",
+  "Heterozygous Kinase-Domain Variant",
+  "Heterozygous Loss of Function",
+  "Heterozygous Loss-of-Function Variant",
+  "Heterozygous Loss-of-Function Variants",
+  "Heterozygous Loss-of-Function Variation",
+  "Heterozygous Missense Allele at a Conserved Arginine",
+  "Heterozygous Missense Variant",
+  "Heterozygous Missense Variants at Conserved Residues",
+  "Heterozygous Pathogenic Variant",
+  "Heterozygous Penultimate-Exon Frameshift",
+  "Heterozygous Sequence Alteration",
+  "Heterozygous T80A Impairs DNA Binding",
+  "Heterozygous Truncating Variant",
+  "Heterozygous Variant",
+  "Heterozygous Variant Altering Cardiac Troponin I",
+  "Heterozygous Variant Alters p62 Domains",
+  "Heterozygous Variant Producing Mutant kAE1",
+  "Heterozygous Variation",
+  "Heterozygous missense variant",
+  "High-Oxygen-Affinity Missense Variant",
+  "Homeodomain Gain-of-Function Variant",
+  "Homeodomain Missense Variant",
+  "Homodimer-Interface Missense Variant",
+  "Homoplasmic mt-tRNA(Glu) Mutation and Impaired Mitochondrial Translation",
+  "Homozygous",
+  "Homozygous 5' UTR Deletion",
+  "Homozygous Founder Variant",
+  "Homozygous Lowers eIF3f Protein Abundance",
+  "Homozygous Nonsense Variant",
+  "Homozygous Variant",
+  "Homozygous splice-acceptor variant",
+  "Host pharmacogenetic variation in cytotoxic drug inactivation",
+  "Hydroxyl Radical Accumulation",
+  "Hypermorphic Protease Variant",
+  "Hypomorphic Altered-Function Variant",
+  "Hypomorphic Missense Alleles",
+  "Hypomorphic Missense Variants",
+  "Hypomorphic PH-Domain Variant",
+  "Hypomorphic ZAP70 SH2 Docking Allele",
+  "IDH2 neomorphic molecular function gain (type II)",
+  "IFN-\u03b3-Primed Mutant Inflammatory Signaling",
+  "IKAROS Dimerization Haploinsufficiency",
+  "IVD molecular function deficiency",
+  "Impaired -DKK1-LRP6 Ternary Complex Formation",
+  "Impaired -to- Electron Transfer",
+  "Impaired ABAT Catalysis and Dimer Assembly",
+  "Impaired Alpha/Beta Spectrin Tetramerization",
+  "Impaired Assembly-Factor Function",
+  "Impaired Biliary Copper Excretion",
+  "Impaired Box C/D snoRNP Function",
+  "Impaired Cadherin-11 Trans Adhesion",
+  "Impaired Calcium-Dependent Inactivation of the L-Type Calcium Current",
+  "Impaired Ceruloplasmin Loading",
+  "Impaired Cone CNG Channel Surface Expression",
+  "Impaired Connexin 30 Trafficking",
+  "Impaired Cytosolic RNA:DNA Hybrid Synthesis",
+  "Impaired DHHC9-GCP16 Palmitoyltransferase Activity",
+  "Impaired DLX5-DLX6 Limb Regulation After Enhancer Deletion",
+  "Impaired E3 Ubiquitin Ligase Activity",
+  "Impaired Ectodomain Shedding of Substrates",
+  "Impaired Epithelial Adherens Junction Formation",
+  "Impaired FHA-Domain Phosphopeptide Recognition",
+  "Impaired FLVCR2 Solute Transport at the CNS Endothelial Membrane",
+  "Impaired Functional Complementation",
+  "Impaired GLI3 Repressor Processing and Deregulated GLI Target Expression",
+  "Impaired Galanin Neuropeptide Signaling",
+  "Impaired Helicase Activity",
+  "Impaired Hepatic and Intestinal ApoB-Lipoprotein Assembly and Secretion",
+  "Impaired High-Affinity IL-2 Capture",
+  "Impaired Hypothalamic-Pituitary TSH Drive",
+  "Impaired IP3-Gated Endoplasmic Reticulum Calcium Release",
+  "Impaired IRE-Binding Activity of Residual IRP2",
+  "Impaired Immunoglobulin Class Switch Recombination",
+  "Impaired KEAP1-NRF2 Antioxidant Response",
+  "Impaired LSD1 Catalytic Activity and Protein Stability",
+  "Impaired LSD1 Engagement of Developmental Transcription Factors",
+  "Impaired Lectin Pathway Antiviral Activity",
+  "Impaired MeCP2 Methyl-CpG Binding and Chromocenter Clustering",
+  "Impaired NEMO-dependent NF-kappaB activation",
+  "Impaired Neurogenesis From Insufficient DNA-PKcs",
+  "Impaired Neurogenesis and Neural Cell Survival During Brain Development",
+  "Impaired Nonhomologous End-Joining of DNA Double-Strand Breaks",
+  "Impaired PARP1-Dependent DNA Repair",
+  "Impaired Profilaggrin-to-Filaggrin Processing",
+  "Impaired Regulatory Activity",
+  "Impaired SMN Complex Sm-Core snRNP Assembly",
+  "Impaired Sodium-Dependent Multivitamin Uptake",
+  "Impaired Transactivation of Crystallin and Lens Genes",
+  "Impaired Transactivation of the Long-Range Enhancer",
+  "Impaired Wnt and Hippo Branch Signaling",
+  "Impaired XIST--Mediated X Chromosome Silencing",
+  "Impaired ZIP4 Ectodomain Processing",
+  "Impaired Zinc Loading of Lactocyte Secretory Vesicles",
+  "Impaired Zinc-Finger DNA Binding",
+  "Impaired and Notch1 Signaling in Satellite Cells",
+  "Impaired biotin recycling",
+  "Impaired dimerization",
+  "Impaired erlin1/2--Mediated IP3 Receptor ERAD",
+  "Impaired hepatic trimethylamine N-oxidation (FMO3 deficiency)",
+  "Impaired intracellular cobalamin cofactor synthesis",
+  "Impaired mitochondrial long-chain fatty acid oxidation",
+  "Impaired nucleotide-excision repair",
+  "Impaired p62-Mediated Selective Autophagy",
+  "Impaired p63--IRF6 Differentiation Signaling",
+  "Impaired v-ATPase activity and endolysosomal acidification",
+  "Inactivating Variant",
+  "Inborn Errors of IL-12/IL-23-IFN-gamma Immunity",
+  "Increased Alpha-Synuclein Gene Dosage",
+  "Increased Basal Myosin ATP Turnover",
+  "Increased Kinase Activity",
+  "Increased Neurokinin B Signalling at NK3R in Preoptic Thermoregulatory Neurons",
+  "Increased RIPK1 Activation",
+  "Increased SAC1 Phosphatase Activity",
+  "Inherited Non-Syndromic Susceptibility in Thyroid Follicular Cells",
+  "Internalization Motif Variant",
+  "Intron-8 Pseudoexon Inclusion",
+  "Intronic GAA Repeat Expansion",
+  "Intronic GGCCTG Repeat Expansion in",
+  "Intronic Splice Variant and Reduced Expression",
+  "Intronic Splice-Region Deletion",
+  "Inverted Duplication",
+  "Iron-Responsive Element Disruption",
+  "KCC3 loss of function",
+  "KCNH1 gain-of-function mutations",
+  "KRT85 Loss of Function",
+  "KRT9 Dominant-Negative Rod-End Variant",
+  "Keratin 14 Haploinsufficiency",
+  "Keratin-74 Intermediate Filament Instability",
+  "Kinase Signaling Deficiency",
+  "Kinesin Autoinhibition Loss",
+  "Kinesin-1 Motor Loss of Function",
+  "Kynureninase Deficiency",
+  "L39X Truncating Variant",
+  "L68Q Founder Variant",
+  "Laminin Beta-1 Deficiency in the Pial Basement Membrane",
+  "Large In-Frame Deletion",
+  "Large Tandem Duplication Encompassing and Adjacent Regulatory Sequence",
+  "Last-Exon Nonsense Variant",
+  "Last-Exon Truncating Variant Escaping NMD",
+  "Leaky GAA Splicing and Partial Residual Enzyme Activity",
+  "Lens Deficiency During Early Lens Development",
+  "Locus Duplication",
+  "Locus Structural Variant",
+  "Loosened CARD2-Hel2i Autoinhibition and RNA Gating",
+  "Loss and Complex II (Succinate Dehydrogenase) Deficiency",
+  "Loss and Defective Complex IV Assembly",
+  "Loss and Failed Incorporation into the H/ACA Complex",
+  "Loss and Impaired Complex II Assembly",
+  "Loss and Muscle Lactate Dehydrogenase Deficiency",
+  "Loss of",
+  "Loss of -Neural Crest Enhancer Contact",
+  "Loss of 2-Oxoadipate Dehydrogenase Activity",
+  "Loss of ARL3 GAP Activity",
+  "Loss of ATP-Hydrolysis-Driven Self-RNA Proofreading",
+  "Loss of ATP12 F1 Assembly Factor Function",
+  "Loss of Acyl-CoA Diphosphatase Activity",
+  "Loss of Adaptor Activity",
+  "Loss of Adenylate Kinase Activity",
+  "Loss of Ancillary Biogenesis Factor Function",
+  "Loss of Antagonism of Canonical Wnt Signaling",
+  "Loss of CBG Cortisol Binding",
+  "Loss of CatSper Tau Membrane-Targeting Function",
+  "Loss of Cilia and Ciliary-Base Function",
+  "Loss of Coactivator Sequestration",
+  "Loss of Connexin 50 Channel Function",
+  "Loss of DNA-PKcs Support for -Dependent Tissue Antigen Expression",
+  "Loss of Disulfide Reductase Activity",
+  "Loss of E1-Like Activating Enzyme Function",
+  "Loss of Function",
+  "Loss of Function Reduces CD122 Surface Expression",
+  "Loss of Function and PSD-95 Haploinsufficiency",
+  "Loss of Function in Photoreceptors",
+  "Loss of Function in Stereocilia",
+  "Loss of Functional Cone CNG Channels",
+  "Loss of Functional Fibulin-5 from the Extracellular Matrix",
+  "Loss of GABA Transaminase Activity",
+  "Loss of GMAP-210 Protein",
+  "Loss of HSJ1 Co-chaperone Protein",
+  "Loss of Inner-Arm Dynein Heavy Chain",
+  "Loss of Junctional and ClC-2 at Astrocyte Endfeet",
+  "Loss of Kinase Function",
+  "Loss of Kinesin Inhibition and Cytoskeletal Interaction",
+  "Loss of LSD1-CoREST-Mediated Transcriptional Repression",
+  "Loss of Ligand Specificity",
+  "Loss of Limb-Bud SHH Expression",
+  "Loss of Long-Isoform from the Sperm Flagellum",
+  "Loss of Luminal Pancreatic Triglyceride Lipase Activity",
+  "Loss of MASP-3 Serine Protease Activity",
+  "Loss of MDA5 Tolerance to Endogenous Double-Stranded RNA",
+  "Loss of MEIOB- single-stranded DNA binding",
+  "Loss of MLP Binding to Telethonin and Alpha-Actinin-2",
+  "Loss of Magnesium Channel Activity",
+  "Loss of MeCP2 Epigenetic Regulation",
+  "Loss of Mitochondrial D-Lactate Dehydrogenase Activity",
+  "Loss of Mitochondrial Methionyl-tRNA Formyltransferase Activity",
+  "Loss of Monoamine Oxidase A Catalytic Activity",
+  "Loss of Myosin Head Sequestration",
+  "Loss of NIK Kinase Activity",
+  "Loss of Nectin-1 Cell Adhesion",
+  "Loss of Netrin-1 Receptor Function",
+  "Loss of Non-Canonical Nuclear SerRS Function",
+  "Loss of Normal ZAK-alpha SAM Domain Structure",
+  "Loss of Nuclear Envelope Localization",
+  "Loss of Oligodendrocyte-Specific Silencer Control",
+  "Loss of PAPP-A2 Proteolytic Activity",
+  "Loss of PLPHP Pyridoxal Phosphate Binding",
+  "Loss of Phospho-Ser102-Dependent 14-3-3 Binding",
+  "Loss of Plasmin Catalytic Activity",
+  "Loss of Protease Inhibitory Activity",
+  "Loss of Protein",
+  "Loss of Protein in Sperm",
+  "Loss of Receptor Function at the Satellite Cell Surface",
+  "Loss of Regulation of the DCT Na,K-ATPase",
+  "Loss of Restraint on SNRNP200 in the Spliceosomal B Complex",
+  "Loss of Substrate Adaptor Function",
+  "Loss of Transcription Factor Function",
+  "Loss of Transcriptional Corepressor Activity",
+  "Loss of Transmembrane Electron Transfer into Secretory Vesicles",
+  "Loss of Uniporter Calcium Threshold and Cooperative Activation",
+  "Loss of ZRS-SHH Promoter Chromatin Contact",
+  "Loss of cAMP-Stimulated Activation",
+  "Loss of calcineurin phosphatase activity",
+  "Loss of dTMP Kinase Catalytic Activity",
+  "Loss of dTMPK Homodimerization",
+  "Loss of glutathione hydrolase activity",
+  "Loss of normal function",
+  "Loss of p130-DREAM Repression of Cell-Cycle Genes",
+  "Loss of p16INK4A Function",
+  "Loss of processing function",
+  "Loss of protein",
+  "Loss of the -GNAI Stereocilia Tip Complex",
+  "Loss of the G6PT1 C-terminal ER Retrieval Motif",
+  "Loss of the Tether Protein",
+  "Loss-of-Function",
+  "Loss-of-Function Allele",
+  "Loss-of-Function Variant",
+  "Loss-of-Function Variant and cMyBP-C Depletion",
+  "Loss-of-Function Variants",
+  "Loss-of-Function and Beta-Catenin Haploinsufficiency",
+  "Loss-of-Function and Cytoplasmic Co-Sequestration of Zona Pellucida Glycoproteins",
+  "Low-Penetrance Susceptibility Variants",
+  "Low-Producing and Structural Variants",
+  "Lubricin Deficiency at Joint, Tendon and Serosal Surfaces",
+  "Lysosomal glycogen accumulation",
+  "MED11 complex-stability failure",
+  "MED12L kinase-module haploinsufficiency",
+  "MED27 core Mediator dysfunction",
+  "MEF2C Coding Loss of Function",
+  "MIR7-2 and MIR1179 Overexpression",
+  "MMACHC intracellular cobalamin processing deficiency",
+  "MMUT/AdoCbl pathway molecular function deficiency",
+  "MSX1 Homeodomain Loss of Function",
+  "Maleylacetoacetate isomerase deficiency",
+  "Maternal Loss of Function",
+  "Mediator incorporation failure",
+  "Membrane-Proximal Activating Variants",
+  "Metavinculin Tail Variant Altering Actin Cross-Linking",
+  "Methyl-CpG-Binding Domain Variant",
+  "Misfolded Missense Retained in the Endoplasmic Reticulum",
+  "Misfolded Mutant S-Opsin",
+  "Misfolded SP-A2 Retention in the Endoplasmic Reticulum",
+  "Misfolding and Aggregation",
+  "Misfolding and ER Retention",
+  "Missense Mutation Causing Protein Misfolding",
+  "Missense Protein Destabilization",
+  "Missense Variant",
+  "Missense Variant in Cardiac Alpha-Actin",
+  "Missense Variant in the AMPK Gamma-2 CBS Domains",
+  "Missense Variant in the CBS Regulatory Domain",
+  "Missense Variant in the Transmembrane and Linker Domains",
+  "Missense Variants",
+  "Missense Variation",
+  "Mitochondrial Glutamyl-tRNA Synthetase Deficiency",
+  "Mitochondrial inorganic pyrophosphatase 2 () enzymatic deficiency",
+  "Modular Loss of Expression in Cranial Neural Crest",
+  "Molybdenum Cofactor Sulfuration Failure",
+  "Monoallelic Expression in Neural Crest Cells",
+  "Monoallelic Variant at a Spectrin Interlinking Position",
+  "Mosaic Expression in Heterozygous Females",
+  "Multiorgan inflammatory tissue injury",
+  "Mutant Connexin 26 Gap Junction Channel Dysfunction",
+  "Mutant E-cadherin Dimerization with Wild-Type Protein",
+  "Mutant GLUT1 With Abolished Transport and a Gained Cation Pathway",
+  "Mutant Loricrin Nuclear Accumulation",
+  "Mutant Misfolding and Failure of Secretion",
+  "Mutant Proteotoxicity",
+  "Mutation",
+  "Myosin VI Motor and Dosage Dysfunction",
+  "N-Terminal p42-to-p30 Dysregulation",
+  "N159 Variant Abolishes IKAROS DNA Binding",
+  "N237S Gain-of-Function Acyl-CoA Oxidase Hyperactivity",
+  "NAGS molecular function deficiency",
+  "NECTIN1-Associated Ectodermal Dysplasia",
+  "NMD-Escaping Transcript Encoding With a Novel C-Terminus",
+  "NTCP Loss from the Hepatocyte Basolateral Membrane",
+  "Na+/K+-ATPase Alpha-3 Pump Dysfunction",
+  "Nail Matrix Keratin Deficiency",
+  "Near-Complete Activity Loss",
+  "Neo-TAD Formation and Ectopic Enhancer Contact",
+  "Neuronal Deficiency",
+  "Neuropathy-Associated Variants",
+  "Nodal Antagonist Loss of Function",
+  "Non-null Heterozygous Variant",
+  "Nonsense Variants",
+  "Nuclear Pore Complex Inner-Ring Scaffold Defect",
+  "Nucleotide-Binding Site Variants",
+  "Null Mutation Causing Axon-Glial Support Failure",
+  "Null and Truncating Alleles",
+  "Null or Ligand-Binding/Amino-Terminal Domain Missense Variant",
+  "Nutrient-Insensitive mTORC1 Signaling",
+  "OPLAH molecular function deficiency",
+  "Obscurin Loss of Function",
+  "Overexpression",
+  "Oxidative Crosslinking",
+  "Oxypurinol-HLA class I interaction with HLA-B*58:01 susceptibility",
+  "Oxysterol 7alpha-Hydroxylase Deficiency",
+  "P/Q-type Calcium Channel Dysfunction",
+  "PAX6 Haploinsufficiency",
+  "PLD4 Loss-of-Function Variant",
+  "PP2A B56 Regulatory Subunit Variants",
+  "PP2A Phosphatase Activation Failure",
+  "PRPH2 complex assembly defect",
+  "PRPS1 transcriptional overactivity",
+  "PRS-I allosteric gain of function",
+  "PXDLS-Cleft Missense Variant",
+  "PYK2-Binding Region Missense Variant",
+  "Paired-Domain Missense Variant",
+  "Paraplegin Loss and m-AAA Protease Deficiency",
+  "Partial Loss of Function",
+  "Paternally Inherited HPA-1a Antigen on Fetal Platelet Integrin Beta-3",
+  "Pathogenic Loss-of-Function Variant",
+  "Pathogenic NACHT-Domain Variants",
+  "Pathogenic Sequence Variant or Duplication",
+  "Pathogenic Variant",
+  "Pathogenic Variants",
+  "Pathogenic Variation",
+  "Perinuclear ER Aggregation of Missense Protein",
+  "Persistent Expression During Late Megakaryopoiesis",
+  "Persistent Stress Granules",
+  "Perturbed -Associated Chromatin Regulation",
+  "Perturbed CCR4-NOT Scaffold Function",
+  "Perturbed SMG1-SMG8- Kinase Complex Regulation",
+  "Perturbed Thyroid Transcription Factor and Growth-Regulatory Signaling",
+  "Phe261Leu gain of function",
+  "Phosphoinositide 5-Phosphatase Deficiency",
+  "Phytanoyl-CoA Hydroxylase Deficiency",
+  "Plakoglobin loss-of-function",
+  "Plasma Prekallikrein Deficiency",
+  "Pleiotropic Requirement Across Eye, Ear, Palate, and Kidney Primordia",
+  "Polyalanine Tract Contraction",
+  "Polygenic Susceptibility to Nicotine Dependence",
+  "Polyglutamine Expansion in SCA6",
+  "Polymerase Active-Site Defect",
+  "Polymerase Gamma Dysfunction and mtDNA Instability",
+  "Polyprenol Reductase Deficiency",
+  "Polyprenyltransferase Deficiency",
+  "Post-Mitotic Neuronal Dysfunction",
+  "Post-zygotic NRAS Codon 61 Mutation",
+  "Pre-ZRS Single Nucleotide Variant",
+  "Predicted Loss-of-Function Allele",
+  "Predicted Promoter-Silencer Contact Disruption",
+  "Predisposing Variants",
+  "Preferential De-Repression of Long Neuronal Genes",
+  "Primary Cilium Instability",
+  "Pro602Leu Loss of SERCA2 Calcium Transport",
+  "Proline Dehydrogenase Deficiency",
+  "Promoter Hypermethylation",
+  "Promoter Variant Altering Phospholamban Expression",
+  "Propionyl-CoA carboxylase molecular function deficiency",
+  "Proposed Dysregulation after Domain A Rearrangement",
+  "Proposed Ectopic Expression in Embryonic Limb Mesenchyme",
+  "Proposed SHH Misregulation after ZRS Duplication",
+  "Proposed Tissue-Specific Complex IV Dysfunction",
+  "Protease Gain of Function",
+  "Proteasomal Degradation of Unstable Mutant AIOLOS",
+  "Protein Accumulation",
+  "Protein Deficiency",
+  "Protein Depletion in Experimental Systems",
+  "Protein Destabilization",
+  "Protein Instability",
+  "Proximal tubular transport and energy-metabolism defect",
+  "RNA Polymerase III Subunit Missense Variant",
+  "RRM2 Missense Impairing RNA Binding",
+  "Racemase Loss of Function",
+  "RagC Gain-of-Function Missense Variant",
+  "Receptor-Binding-Region Missense Variant",
+  "Reduced -Mediated Transcriptional Repression",
+  "Reduced -dependent cartilage matrix transcription",
+  "Reduced 15-PGDH Prostaglandin Catabolism",
+  "Reduced AIOLOS Transcriptional Regulatory Activity",
+  "Reduced ATP Hydrolysis in",
+  "Reduced Abundance and Defective Cofactor Binding",
+  "Reduced Allelic Transcript Expression",
+  "Reduced Chromatin Occupancy",
+  "Reduced Complex IV Assembly",
+  "Reduced Corepressor Cofactor Recruitment by CtBP1",
+  "Reduced Cosmc Chaperone Expression",
+  "Reduced Cytochrome c Abundance",
+  "Reduced Cytochrome c Oxidase Activity",
+  "Reduced Cytosolic Aspartyl-tRNA Charging",
+  "Reduced DNA 5-Prime Kinase Function",
+  "Reduced Dosage in the Mediator Kinase Module",
+  "Reduced Endothelial Heme Availability",
+  "Reduced Enterocyte LCT Transcription",
+  "Reduced Expression",
+  "Reduced Extracellular Carboxypeptidase A6 Activity",
+  "Reduced Fibulin-4 in the Extracellular Matrix",
+  "Reduced Function",
+  "Reduced Functional MEF2C Dosage",
+  "Reduced Gene Dosage",
+  "Reduced Geranylgeranyl Diphosphate Synthase Activity",
+  "Reduced GlnRS Catalytic Efficiency",
+  "Reduced HMG-CoA Reductase Catalytic Activity",
+  "Reduced Hepatic CBG Secretion",
+  "Reduced IKAROS Protein Stability and SUMOylation",
+  "Reduced Kinase Activity",
+  "Reduced Kv7.1 Activation",
+  "Reduced Lipid-Coupled Dynamin-2 Activity",
+  "Reduced MEF2C RNA Abundance",
+  "Reduced Mitochondrial Ferredoxin 2 Protein",
+  "Reduced Mitochondrial Phosphate Carrier Function",
+  "Reduced Normally Spliced RNA",
+  "Reduced Nucleolar Recruitment of",
+  "Reduced OST-A Oligosaccharyltransferase Activity",
+  "Reduced OST48 Protein",
+  "Reduced PAX6 Expression after Downstream Regulatory Deletion",
+  "Reduced Phosphoinositide Binding by the PH Domain",
+  "Reduced Proliferation of Rapidly Dividing Cells",
+  "Reduced Protein",
+  "Reduced Protein Abundance",
+  "Reduced Protein Abundance and Altered Nuclear Distribution",
+  "Reduced S-Opsin Dosage",
+  "Reduced SHOX Regulatory Input after Enhancer Deletion",
+  "Reduced SerRS Protein Stability and Steady-State Abundance",
+  "Reduced Statin Transporter Function",
+  "Reduced Striatal Availability",
+  "Reduced Surface CD25 Availability",
+  "Reduced Transcript Abundance",
+  "Reduced U4 snRNA Level",
+  "Reduced YAP-TEAD Transcriptional Output in the Hippo Pathway",
+  "Reduced ZIP4 Cell-Surface Abundance",
+  "Reduced abundance",
+  "Reduced and Dominant-Negative AP-2 alpha Transcriptional Activity",
+  "Reduced catalytic activity",
+  "Reduced complex IV activity",
+  "Reduced glutamate-cysteine ligase activity",
+  "Reduced in Differentiating Keratinocytes",
+  "Reduced intracellular activity or availability",
+  "Reduced mature complex IV accumulation",
+  "Reduced protein abundance",
+  "Reduced stable free complex IV",
+  "Reduced transcript abundance",
+  "Reductase Dysfunction",
+  "Repressive Chromatin Regulation Deficit",
+  "Residual Acid Sphingomyelinase Activity from Variants",
+  "Residual Activity and BH4 Responsiveness",
+  "Residual Channel Function from Hypomorphic Alleles",
+  "Residual but insufficient HexA activity in late-onset disease",
+  "Restored In-Frame Transcript and Dystrophin Expression",
+  "Retinaldehyde Reductase Deficiency",
+  "Rieske Protein Insertion Failure",
+  "Rod Domain Variant",
+  "Ryanodine Receptor 2 Dysregulation",
+  "SCF-FBW7 control of abundance",
+  "SCO1 Loss and Defective Copper Delivery to COX",
+  "SCPx Loss of Function",
+  "SH3KBP1 (CIN85) Loss-of-Function Deletion",
+  "SHOX haploinsufficiency in growth plate chondrocytes",
+  "SLC19A3 thiamine transporter deficiency",
+  "SLC22A5/OCTN2 transporter dysfunction",
+  "SLC25A13 transporter molecular function deficiency",
+  "SLC34A1 renal phosphate transport defect",
+  "SLC6A19 B0AT1 transporter loss of function",
+  "SLC9A1 (NHE1) loss of function",
+  "SMC5/6 Complex Destabilization",
+  "SPTSSA Activating Missense Variant",
+  "Sarcolemmal caveolin-3 deficiency and caveolae loss",
+  "Secretion-Defective Missense Alleles",
+  "Seed-Region n.37C>T Variant",
+  "Selective Loss of ATRX Recruitment with Preserved Methyl-CpG Binding",
+  "Serine 433 Phosphorylation Blocking WNK Binding",
+  "Seventh Spectrin Repeat Gain-of-Function and RAC1 Hyperactivation",
+  "Severe Hypomorphic Loss of Function",
+  "Shared-Exon Compound Heterozygous Variants",
+  "Somatic Activating Variants",
+  "Somatic CGG Repeat Expansion ()",
+  "Somatic FGFR1 gain-of-function in developing tissues",
+  "Somatic Second Hit at",
+  "Somatic Second-Hit Alteration",
+  "Somatic Second-Hit Inactivation (Knudson Two-Hit)",
+  "Somatic Second-Hit Inactivation of",
+  "Somatic Second-Hit Inactivation of the Remaining Allele",
+  "Somatic Second-Hit Mutation",
+  "Spectrin Repeat 6 Missense Variant",
+  "Spectrin Repeat Destabilization",
+  "Splice-Site Substitutions",
+  "Splice-Site Variants",
+  "Stereocilia Dysfunction in Cochlear Hair Cells",
+  "Steroid-Binding-Defective Missense Alleles",
+  "Sterol C14-Reductase Deficiency",
+  "Stop-Loss Variant",
+  "Straight-Chain Acyl-CoA Oxidase Deficiency",
+  "Substitution",
+  "Substrate-Selective Gain of Function",
+  "Sulfide Oxidation Deficiency",
+  "Switch II Missense Variant",
+  "Synapsin-1 Loss of Function and Impaired Vesicle Clustering",
+  "Synaptojanin-1 Loss of Function",
+  "Synaptonemal complex assembly failure",
+  "T60 V44I Dominant-Negative Variant",
+  "TLR7 Gain-of-Function Variant",
+  "TPR Domain Missense Variants",
+  "TRPML1 Endolysosomal Cation Channel Loss of Function",
+  "TTTCA-containing intronic pentanucleotide repeat expansion",
+  "Tankyrase-Binding Motif Missense Variant",
+  "Thiamine Pyrophosphate Carrier Deficiency",
+  "Thr58 Phosphodegron Disruption",
+  "Transcript and Protein Loss",
+  "Transcription Factor Dysfunction",
+  "Transcription-Factor Dosage Disruption",
+  "Transcriptional Output Falls Below Its Developmental Threshold",
+  "Transcriptional Switch to Long 5' UTR Variants",
+  "Transmembrane Arginine Substitution",
+  "Transmembrane Destabilizing Substitution",
+  "Transmembrane Missense Substitution",
+  "Transporter Loss of Function",
+  "Trifunctional Enzyme Loss of Function",
+  "Truncated AIOLOS Lacking the Dimerization Domain",
+  "Truncating Loss of Function",
+  "Truncating Variant",
+  "Truncating Variant and Premature Termination Codon Generation",
+  "Truncating Variants",
+  "Type III collagen matrix fragility",
+  "Tyrosine aminotransferase deficiency",
+  "U4/U6 Three-Way Junction snRNA Variant",
+  "Ubiquitous loss in non-haematopoietic tissues",
+  "Uniform Neuronal and Glial MeCP2 Deficiency",
+  "Unstable AIF Protein",
+  "Unstable Desmosomal Incorporation of Truncated",
+  "VCP Dysfunction and Proteostasis Failure",
+  "Variant",
+  "Variant Altering the Ih Channel",
+  "Variant Blocks BMP9 Proprotein Cleavage and Secretion",
+  "Variant Impairing the Atlastin-1 GTPase Cycle",
+  "Variant Producing Structurally Abnormal Lamin A/C",
+  "Variant in Ventricular Regulatory Myosin Light Chain",
+  "Variant in the DUF4656 Domain",
+  "Variant in the Gamma-2 CBS Domain",
+  "Variant-Associated Mitochondrial Dysfunction",
+  "Variant-Dependent Antagonist Resistance",
+  "Variant-Dependent Clinical Severity",
+  "Variant-Dependent Severity Within the Male Spectrum",
+  "Variant-dependent / 14-3-3gamma dysfunction",
+  "Vertebral Column Patterning Defect",
+  "WIP Loss of Function",
+  "WNT/beta-catenin Signaling Deficiency",
+  "WNT1 Loss-of-Function Abolishes Canonical WNT/Beta-Catenin Signaling",
+  "WNT10A Loss of Function",
+  "Weakened -WAVE1 Interface Binding",
+  "ZIP4 Endoplasmic Reticulum Retention",
+  "acylglycerol synthesis defect",
+  "constitutive activation",
+  "constitutive activation via cysteine mutations",
+  "deletion-insertion",
+  "dependent CK2alpha kinase dysfunction",
+  "endoplasmic-reticulum phosphatase deficiency",
+  "enzymatic deficiency",
+  "full-mutation transcriptional silencing",
+  "functional impairment",
+  "gain-of-function and loss of autoinhibition",
+  "gain-of-function mutation",
+  "gain-of-function with impaired receptor down-regulation",
+  "genomic deletions",
+  "gp130 () Dominant-Negative Dysfunction",
+  "gp78 E3 Ubiquitin Ligase Loss of Function",
+  "haploinsufficiency",
+  "hyperactive V-ATPase",
+  "i8 enhancer disruption",
+  "linker-region activating mutations",
+  "locus-specific repeat expansion",
+  "loss of function",
+  "loss of function in the shared BLOC-1/BORC module",
+  "loss-of-function",
+  "lysosomal beta-mannosidase deficiency",
+  "m.8528T>C Substitution in the / Overlap",
+  "mediated copper export failure",
+  "missense destabilisation and mislocalisation",
+  "missense variant with increased aggregation propensity",
+  "mitochondrial malonyl-CoA synthetase deficiency",
+  "molecular function deficiency",
+  "molecular function deficiency within mitochondrial trifunctional protein",
+  "mutation",
+  "mutations",
+  "p.D120G Loss of Binding to Lectin Pathway Recognition Molecules",
+  "pathogenic variants alter alpha-actinin-2",
+  "premutation CGG expansion and elevated mRNA",
+  "promoter 1B-dependent allelic silencing",
+  "seipin lipid-droplet dysregulation",
+  "splice-donor nucleotide deletion",
+  "splice-site single-nucleotide variants",
+  "transporter molecular function deficiency",
+  "variant protein destabilization"
+ ],
+ "terms": [
+  {
+   "term": "loss",
+   "n": 1199
+  },
+  {
+   "term": "loss of",
+   "n": 1158
+  },
+  {
+   "term": "function",
+   "n": 996
+  },
+  {
+   "term": "of function",
+   "n": 835
+  },
+  {
+   "term": "loss of function",
+   "n": 817
+  },
+  {
+   "term": "biallelic loss",
+   "n": 371
+  },
+  {
+   "term": "biallelic loss of",
+   "n": 371
+  },
+  {
+   "term": "loss-of-function",
+   "n": 337
+  },
+  {
+   "term": "missense",
+   "n": 335
+  },
+  {
+   "term": "reduced",
+   "n": 308
+  },
+  {
+   "term": "deficiency",
+   "n": 275
+  },
+  {
+   "term": "activity",
+   "n": 262
+  },
+  {
+   "term": "impaired",
+   "n": 232
+  },
+  {
+   "term": "heterozygous",
+   "n": 221
+  },
+  {
+   "term": "loss-of-function variants",
+   "n": 207
+  },
+  {
+   "term": "biallelic loss-of-function",
+   "n": 186
+  },
+  {
+   "term": "protein",
+   "n": 180
+  },
+  {
+   "term": "missense variant",
+   "n": 177
+  },
+  {
+   "term": "biallelic loss-of-function variants",
+   "n": 155
+  },
+  {
+   "term": "dysfunction",
+   "n": 125
+  },
+  {
+   "term": "gain-of-function",
+   "n": 111
+  },
+  {
+   "term": "complex",
+   "n": 109
+  },
+  {
+   "term": "haploinsufficiency",
+   "n": 103
+  },
+  {
+   "term": "domain",
+   "n": 95
+  },
+  {
+   "term": "binding",
+   "n": 93
+  },
+  {
+   "term": "signaling",
+   "n": 77
+  },
+  {
+   "term": "kinase",
+   "n": 75
+  },
+  {
+   "term": "pathogenic",
+   "n": 71
+  },
+  {
+   "term": "channel",
+   "n": 70
+  },
+  {
+   "term": "abundance",
+   "n": 70
+  },
+  {
+   "term": "missense variants",
+   "n": 70
+  },
+  {
+   "term": "germline",
+   "n": 68
+  },
+  {
+   "term": "biallelic variants",
+   "n": 67
+  },
+  {
+   "term": "failure",
+   "n": 66
+  },
+  {
+   "term": "splicing",
+   "n": 66
+  },
+  {
+   "term": "catalytic",
+   "n": 65
+  },
+  {
+   "term": "loss-of-function variant",
+   "n": 63
+  },
+  {
+   "term": "hypomorphic",
+   "n": 61
+  },
+  {
+   "term": "defect",
+   "n": 60
+  },
+  {
+   "term": "molecular",
+   "n": 60
+  },
+  {
+   "term": "molecular function",
+   "n": 60
+  },
+  {
+   "term": "activation",
+   "n": 59
+  },
+  {
+   "term": "truncating",
+   "n": 59
+  },
+  {
+   "term": "function deficiency",
+   "n": 59
+  },
+  {
+   "term": "molecular function deficiency",
+   "n": 59
+  },
+  {
+   "term": "aberrant",
+   "n": 58
+  },
+  {
+   "term": "gain-of-function variant",
+   "n": 52
+  },
+  {
+   "term": "heterozygous missense",
+   "n": 51
+  },
+  {
+   "term": "heterozygous variant",
+   "n": 50
+  },
+  {
+   "term": "altered",
+   "n": 49
+  },
+  {
+   "term": "assembly",
+   "n": 48
+  },
+  {
+   "term": "expression",
+   "n": 46
+  },
+  {
+   "term": "coding",
+   "n": 46
+  },
+  {
+   "term": "dominant-negative",
+   "n": 45
+  },
+  {
+   "term": "mitochondrial",
+   "n": 45
+  },
+  {
+   "term": "transcriptional",
+   "n": 44
+  },
+  {
+   "term": "regulatory",
+   "n": 43
+  },
+  {
+   "term": "transcription",
+   "n": 43
+  },
+  {
+   "term": "heterozygous missense variant",
+   "n": 43
+  },
+  {
+   "term": "functional",
+   "n": 41
+  },
+  {
+   "term": "pathogenic variant",
+   "n": 40
+  },
+  {
+   "term": "destabilization",
+   "n": 39
+  },
+  {
+   "term": "biallelic hypomorphic",
+   "n": 39
+  },
+  {
+   "term": "aberrant splicing",
+   "n": 39
+  },
+  {
+   "term": "myosin",
+   "n": 38
+  },
+  {
+   "term": "constitutive",
+   "n": 37
+  },
+  {
+   "term": "variant in",
+   "n": 37
+  },
+  {
+   "term": "matrix",
+   "n": 37
+  },
+  {
+   "term": "receptor",
+   "n": 37
+  },
+  {
+   "term": "complex iv",
+   "n": 37
+  },
+  {
+   "term": "cytochrome",
+   "n": 37
+  },
+  {
+   "term": "c-terminal",
+   "n": 36
+  },
+  {
+   "term": "increased",
+   "n": 36
+  },
+  {
+   "term": "variation",
+   "n": 36
+  },
+  {
+   "term": "mutant",
+   "n": 35
+  },
+  {
+   "term": "kinase activity",
+   "n": 35
+  },
+  {
+   "term": "inactivation",
+   "n": 35
+  },
+  {
+   "term": "dependent",
+   "n": 34
+  },
+  {
+   "term": "domain missense",
+   "n": 34
+  },
+  {
+   "term": "reduced protein",
+   "n": 34
+  },
+  {
+   "term": "protein abundance",
+   "n": 34
+  },
+  {
+   "term": "mediator",
+   "n": 34
+  },
+  {
+   "term": "deletion",
+   "n": 33
+  },
+  {
+   "term": "dosage",
+   "n": 32
+  },
+  {
+   "term": "reduced protein abundance",
+   "n": 32
+  },
+  {
+   "term": "repeat",
+   "n": 32
+  },
+  {
+   "term": "core",
+   "n": 31
+  },
+  {
+   "term": "defective",
+   "n": 31
+  },
+  {
+   "term": "hypomorphic variants",
+   "n": 31
+  },
+  {
+   "term": "biallelic hypomorphic variants",
+   "n": 31
+  },
+  {
+   "term": "subunit",
+   "n": 31
+  },
+  {
+   "term": "extracellular",
+   "n": 31
+  },
+  {
+   "term": "deletions",
+   "n": 31
+  },
+  {
+   "term": "misfolding",
+   "n": 30
+  },
+  {
+   "term": "cone",
+   "n": 30
+  },
+  {
+   "term": "substitutions",
+   "n": 30
+  },
+  {
+   "term": "duplication",
+   "n": 30
+  },
+  {
+   "term": "mutation",
+   "n": 29
+  },
+  {
+   "term": "activating",
+   "n": 29
+  },
+  {
+   "term": "alteration",
+   "n": 29
+  },
+  {
+   "term": "deficient",
+   "n": 29
+  },
+  {
+   "term": "secretion",
+   "n": 28
+  },
+  {
+   "term": "from",
+   "n": 28
+  },
+  {
+   "term": "cone cng",
+   "n": 28
+  },
+  {
+   "term": "catalytic activity",
+   "n": 28
+  },
+  {
+   "term": "dimerization",
+   "n": 27
+  },
+  {
+   "term": "substitution",
+   "n": 27
+  },
+  {
+   "term": "surface",
+   "n": 27
+  },
+  {
+   "term": "frameshift",
+   "n": 27
+  },
+  {
+   "term": "processing",
+   "n": 27
+  },
+  {
+   "term": "truncating variant",
+   "n": 26
+  },
+  {
+   "term": "transporter",
+   "n": 26
+  },
+  {
+   "term": "cells",
+   "n": 26
+  },
+  {
+   "term": "abnormal",
+   "n": 26
+  },
+  {
+   "term": "protein deficiency",
+   "n": 26
+  },
+  {
+   "term": "failure of",
+   "n": 25
+  },
+  {
+   "term": "factor",
+   "n": 25
+  },
+  {
+   "term": "disrupted",
+   "n": 25
+  },
+  {
+   "term": "availability",
+   "n": 25
+  },
+  {
+   "term": "transfer",
+   "n": 25
+  },
+  {
+   "term": "expansion",
+   "n": 25
+  },
+  {
+   "term": "abat",
+   "n": 24
+  },
+  {
+   "term": "dehydrogenase",
+   "n": 24
+  },
+  {
+   "term": "dominant",
+   "n": 24
+  },
+  {
+   "term": "de novo",
+   "n": 24
+  },
+  {
+   "term": "susceptibility",
+   "n": 24
+  },
+  {
+   "term": "regulation",
+   "n": 24
+  },
+  {
+   "term": "exon",
+   "n": 24
+  },
+  {
+   "term": "misfolding and",
+   "n": 23
+  },
+  {
+   "term": "reductase",
+   "n": 23
+  },
+  {
+   "term": "of protein",
+   "n": 23
+  },
+  {
+   "term": "gene",
+   "n": 23
+  },
+  {
+   "term": "residual",
+   "n": 23
+  },
+  {
+   "term": "disruption",
+   "n": 23
+  },
+  {
+   "term": "calcium",
+   "n": 23
+  },
+  {
+   "term": "troponin",
+   "n": 23
+  },
+  {
+   "term": "reduced complex",
+   "n": 23
+  },
+  {
+   "term": "reduced complex iv",
+   "n": 23
+  },
+  {
+   "term": "missense alleles",
+   "n": 22
+  },
+  {
+   "term": "truncating variants",
+   "n": 22
+  },
+  {
+   "term": "loss of protein",
+   "n": 22
+  },
+  {
+   "term": "cng channel",
+   "n": 22
+  },
+  {
+   "term": "cone cng channel",
+   "n": 22
+  },
+  {
+   "term": "incorporation",
+   "n": 22
+  },
+  {
+   "term": "splice-site",
+   "n": 22
+  },
+  {
+   "term": "domain missense variants",
+   "n": 22
+  },
+  {
+   "term": "stub",
+   "n": 22
+  },
+  {
+   "term": "biallelic stub",
+   "n": 22
+  },
+  {
+   "term": "stub loss-of-function",
+   "n": 22
+  },
+  {
+   "term": "biallelic stub loss-of-function",
+   "n": 22
+  },
+  {
+   "term": "stub loss-of-function variants",
+   "n": 22
+  },
+  {
+   "term": "null",
+   "n": 21
+  },
+  {
+   "term": "site",
+   "n": 21
+  },
+  {
+   "term": "impairment",
+   "n": 21
+  },
+  {
+   "term": "electron",
+   "n": 21
+  },
+  {
+   "term": "electron transfer",
+   "n": 21
+  },
+  {
+   "term": "hepatic",
+   "n": 20
+  },
+  {
+   "term": "variant in the",
+   "n": 20
+  },
+  {
+   "term": "loss and",
+   "n": 20
+  },
+  {
+   "term": "pathogenic variants",
+   "n": 20
+  },
+  {
+   "term": "enzyme",
+   "n": 20
+  },
+  {
+   "term": "glnrs",
+   "n": 20
+  },
+  {
+   "term": "repeat expansion",
+   "n": 20
+  },
+  {
+   "term": "pyridoxal",
+   "n": 19
+  },
+  {
+   "term": "destabilizing",
+   "n": 19
+  },
+  {
+   "term": "stereocilia",
+   "n": 19
+  },
+  {
+   "term": "altering",
+   "n": 19
+  },
+  {
+   "term": "variant altering",
+   "n": 19
+  },
+  {
+   "term": "extracellular matrix",
+   "n": 19
+  },
+  {
+   "term": "accumulation",
+   "n": 19
+  },
+  {
+   "term": "aggregation",
+   "n": 19
+  },
+  {
+   "term": "transcription factor",
+   "n": 19
+  },
+  {
+   "term": "gain",
+   "n": 19
+  },
+  {
+   "term": "capture",
+   "n": 19
+  },
+  {
+   "term": "biallelic dysfunction",
+   "n": 19
+  },
+  {
+   "term": "phosphate",
+   "n": 18
+  },
+  {
+   "term": "germline loss",
+   "n": 18
+  },
+  {
+   "term": "destabilizing variants",
+   "n": 18
+  },
+  {
+   "term": "function in",
+   "n": 18
+  },
+  {
+   "term": "of function in",
+   "n": 18
+  },
+  {
+   "term": "from the",
+   "n": 18
+  },
+  {
+   "term": "protease",
+   "n": 18
+  },
+  {
+   "term": "alpha",
+   "n": 18
+  },
+  {
+   "term": "gain of",
+   "n": 18
+  },
+  {
+   "term": "gain of function",
+   "n": 18
+  },
+  {
+   "term": "control",
+   "n": 18
+  },
+  {
+   "term": "coding frameshift",
+   "n": 18
+  },
+  {
+   "term": "enhancer",
+   "n": 18
+  },
+  {
+   "term": "pre-mrna",
+   "n": 18
+  },
+  {
+   "term": "cardiac",
+   "n": 18
+  },
+  {
+   "term": "catalysis",
+   "n": 17
+  },
+  {
+   "term": "biallelic loss-of-function variant",
+   "n": 17
+  },
+  {
+   "term": "enhanced",
+   "n": 17
+  },
+  {
+   "term": "variant with",
+   "n": 17
+  },
+  {
+   "term": "oxidase",
+   "n": 17
+  },
+  {
+   "term": "adaptor",
+   "n": 17
+  },
+  {
+   "term": "biallelic missense",
+   "n": 17
+  },
+  {
+   "term": "domain variant",
+   "n": 17
+  },
+  {
+   "term": "nuclear",
+   "n": 17
+  },
+  {
+   "term": "loss-of-function and",
+   "n": 17
+  },
+  {
+   "term": "sequence",
+   "n": 17
+  },
+  {
+   "term": "somatic",
+   "n": 16
+  },
+  {
+   "term": "alpha-synuclein",
+   "n": 16
+  },
+  {
+   "term": "inactivation of",
+   "n": 16
+  },
+  {
+   "term": "trafficking",
+   "n": 16
+  },
+  {
+   "term": "connexin",
+   "n": 16
+  },
+  {
+   "term": "reducing",
+   "n": 16
+  },
+  {
+   "term": "heterozygous loss-of-function",
+   "n": 16
+  },
+  {
+   "term": "intracellular",
+   "n": 16
+  },
+  {
+   "term": "dysregulation",
+   "n": 16
+  },
+  {
+   "term": "channel dysfunction",
+   "n": 16
+  },
+  {
+   "term": "phosphatase",
+   "n": 15
+  },
+  {
+   "term": "heterozygous gain-of-function",
+   "n": 15
+  },
+  {
+   "term": "hemizygous",
+   "n": 15
+  },
+  {
+   "term": "missense substitution",
+   "n": 15
+  },
+  {
+   "term": "fibulin-",
+   "n": 15
+  },
+  {
+   "term": "ligase",
+   "n": 15
+  },
+  {
+   "term": "missense variant in",
+   "n": 15
+  },
+  {
+   "term": "glialcam",
+   "n": 15
+  },
+  {
+   "term": "sequestration",
+   "n": 15
+  },
+  {
+   "term": "germline variant",
+   "n": 15
+  },
+  {
+   "term": "lens",
+   "n": 15
+  },
+  {
+   "term": "gain-of-function and",
+   "n": 15
+  },
+  {
+   "term": "ligand",
+   "n": 15
+  },
+  {
+   "term": "transmembrane",
+   "n": 15
+  },
+  {
+   "term": "hinge",
+   "n": 15
+  },
+  {
+   "term": "anchoring",
+   "n": 15
+  },
+  {
+   "term": "ckm hinge",
+   "n": 15
+  },
+  {
+   "term": "hinge anchoring",
+   "n": 15
+  },
+  {
+   "term": "anchoring by",
+   "n": 15
+  },
+  {
+   "term": "ckm hinge anchoring",
+   "n": 15
+  },
+  {
+   "term": "hinge anchoring by",
+   "n": 15
+  },
+  {
+   "term": "iv activity",
+   "n": 15
+  },
+  {
+   "term": "complex iv activity",
+   "n": 15
+  },
+  {
+   "term": "reduced cytochrome",
+   "n": 15
+  },
+  {
+   "term": "functional impairment",
+   "n": 15
+  },
+  {
+   "term": "thyroid",
+   "n": 15
+  },
+  {
+   "term": "plphp",
+   "n": 14
+  },
+  {
+   "term": "of plphp",
+   "n": 14
+  },
+  {
+   "term": "plphp pyridoxal",
+   "n": 14
+  },
+  {
+   "term": "pyridoxal phosphate",
+   "n": 14
+  },
+  {
+   "term": "phosphate binding",
+   "n": 14
+  },
+  {
+   "term": "loss of plphp",
+   "n": 14
+  },
+  {
+   "term": "of plphp pyridoxal",
+   "n": 14
+  },
+  {
+   "term": "plphp pyridoxal phosphate",
+   "n": 14
+  },
+  {
+   "term": "pyridoxal phosphate binding",
+   "n": 14
+  },
+  {
+   "term": "germline loss of",
+   "n": 14
+  },
+  {
+   "term": "core destabilizing",
+   "n": 14
+  },
+  {
+   "term": "core destabilizing variants",
+   "n": 14
+  },
+  {
+   "term": "nucleotide-binding",
+   "n": 14
+  },
+  {
+   "term": "nucleotide-binding site",
+   "n": 14
+  },
+  {
+   "term": "site variants",
+   "n": 14
+  },
+  {
+   "term": "nucleotide-binding site variants",
+   "n": 14
+  },
+  {
+   "term": "adenylate",
+   "n": 14
+  },
+  {
+   "term": "of adenylate",
+   "n": 14
+  },
+  {
+   "term": "adenylate kinase",
+   "n": 14
+  },
+  {
+   "term": "loss of adenylate",
+   "n": 14
+  },
+  {
+   "term": "of adenylate kinase",
+   "n": 14
+  },
+  {
+   "term": "adenylate kinase activity",
+   "n": 14
+  },
+  {
+   "term": "novo missense",
+   "n": 14
+  },
+  {
+   "term": "de novo missense",
+   "n": 14
+  },
+  {
+   "term": "nucleotide",
+   "n": 14
+  },
+  {
+   "term": "beta-catenin",
+   "n": 14
+  },
+  {
+   "term": "transport",
+   "n": 14
+  },
+  {
+   "term": "the extracellular",
+   "n": 14
+  },
+  {
+   "term": "the extracellular matrix",
+   "n": 14
+  },
+  {
+   "term": "misfolded",
+   "n": 14
+  },
+  {
+   "term": "intronic",
+   "n": 14
+  },
+  {
+   "term": "transcript",
+   "n": 14
+  },
+  {
+   "term": "motor",
+   "n": 14
+  },
+  {
+   "term": "synthetase",
+   "n": 14
+  },
+  {
+   "term": "variants reducing",
+   "n": 14
+  },
+  {
+   "term": "biallelic variants reducing",
+   "n": 14
+  },
+  {
+   "term": "occupancy",
+   "n": 14
+  },
+  {
+   "term": "inactivation of the",
+   "n": 14
+  },
+  {
+   "term": "s-opsin",
+   "n": 14
+  },
+  {
+   "term": "abnormal pre-mrna",
+   "n": 14
+  },
+  {
+   "term": "pre-mrna splicing",
+   "n": 14
+  },
+  {
+   "term": "abnormal pre-mrna splicing",
+   "n": 14
+  },
+  {
+   "term": "mediator incorporation",
+   "n": 14
+  },
+  {
+   "term": "incorporation failure",
+   "n": 14
+  },
+  {
+   "term": "mediator incorporation failure",
+   "n": 14
+  },
+  {
+   "term": "cartilage",
+   "n": 14
+  },
+  {
+   "term": "reduced dependent",
+   "n": 14
+  },
+  {
+   "term": "dependent cartilage",
+   "n": 14
+  },
+  {
+   "term": "cartilage matrix",
+   "n": 14
+  },
+  {
+   "term": "matrix transcription",
+   "n": 14
+  },
+  {
+   "term": "reduced dependent cartilage",
+   "n": 14
+  },
+  {
+   "term": "dependent cartilage matrix",
+   "n": 14
+  },
+  {
+   "term": "cartilage matrix transcription",
+   "n": 14
+  },
+  {
+   "term": "cardiac troponin",
+   "n": 14
+  },
+  {
+   "term": "autoinhibition",
+   "n": 13
+  },
+  {
+   "term": "dimer",
+   "n": 13
+  },
+  {
+   "term": "degradation",
+   "n": 13
+  },
+  {
+   "term": "truncation",
+   "n": 13
+  },
+  {
+   "term": "instability",
+   "n": 13
+  },
+  {
+   "term": "pathway",
+   "n": 13
+  },
+  {
+   "term": "of functional",
+   "n": 13
+  },
+  {
+   "term": "loss of functional",
+   "n": 13
+  },
+  {
+   "term": "retention",
+   "n": 13
+  },
+  {
+   "term": "and aggregation",
+   "n": 13
+  },
+  {
+   "term": "misfolding and aggregation",
+   "n": 13
+  },
+  {
+   "term": "junctional",
+   "n": 13
+  },
+  {
+   "term": "synthetase deficiency",
+   "n": 13
+  },
+  {
+   "term": "transactivation",
+   "n": 13
+  },
+  {
+   "term": "genes",
+   "n": 13
+  },
+  {
+   "term": "impaired transactivation",
+   "n": 13
+  },
+  {
+   "term": "transactivation of",
+   "n": 13
+  },
+  {
+   "term": "impaired transactivation of",
+   "n": 13
+  },
+  {
+   "term": "chromatin",
+   "n": 13
+  },
+  {
+   "term": "binding to",
+   "n": 13
+  },
+  {
+   "term": "cross-linking",
+   "n": 13
+  },
+  {
+   "term": "depletion",
+   "n": 13
+  },
+  {
+   "term": "bi-allelic loss",
+   "n": 13
+  },
+  {
+   "term": "bi-allelic loss of",
+   "n": 13
+  },
+  {
+   "term": "fold",
+   "n": 12
+  },
+  {
+   "term": "abat fold",
+   "n": 12
+  },
+  {
+   "term": "fold destabilization",
+   "n": 12
+  },
+  {
+   "term": "abat fold destabilization",
+   "n": 12
+  },
+  {
+   "term": "impaired abat",
+   "n": 12
+  },
+  {
+   "term": "abat catalysis",
+   "n": 12
+  },
+  {
+   "term": "catalysis and",
+   "n": 12
+  },
+  {
+   "term": "and dimer",
+   "n": 12
+  },
+  {
+   "term": "dimer assembly",
+   "n": 12
+  },
+  {
+   "term": "impaired abat catalysis",
+   "n": 12
+  },
+  {
+   "term": "abat catalysis and",
+   "n": 12
+  },
+  {
+   "term": "catalysis and dimer",
+   "n": 12
+  },
+  {
+   "term": "and dimer assembly",
+   "n": 12
+  },
+  {
+   "term": "gaba",
+   "n": 12
+  },
+  {
+   "term": "transaminase",
+   "n": 12
+  },
+  {
+   "term": "of gaba",
+   "n": 12
+  },
+  {
+   "term": "gaba transaminase",
+   "n": 12
+  },
+  {
+   "term": "transaminase activity",
+   "n": 12
+  },
+  {
+   "term": "loss of gaba",
+   "n": 12
+  },
+  {
+   "term": "of gaba transaminase",
+   "n": 12
+  },
+  {
+   "term": "gaba transaminase activity",
+   "n": 12
+  },
+  {
+   "term": "dna binding",
+   "n": 12
+  },
+  {
+   "term": "biallelic pathogenic",
+   "n": 12
+  },
+  {
+   "term": "domain missense variant",
+   "n": 12
+  },
+  {
+   "term": "homozygous",
+   "n": 12
+  },
+  {
+   "term": "second-hit",
+   "n": 12
+  },
+  {
+   "term": "somatic second-hit",
+   "n": 12
+  },
+  {
+   "term": "promoter",
+   "n": 12
+  },
+  {
+   "term": "hair",
+   "n": 12
+  },
+  {
+   "term": "dysfunction in",
+   "n": 12
+  },
+  {
+   "term": "dimers",
+   "n": 12
+  },
+  {
+   "term": "disulfide",
+   "n": 12
+  },
+  {
+   "term": "of disulfide",
+   "n": 12
+  },
+  {
+   "term": "neuronal",
+   "n": 12
+  },
+  {
+   "term": "calcium-dependent",
+   "n": 12
+  },
+  {
+   "term": "l-type",
+   "n": 12
+  },
+  {
+   "term": "current",
+   "n": 12
+  },
+  {
+   "term": "impaired calcium-dependent",
+   "n": 12
+  },
+  {
+   "term": "calcium-dependent inactivation",
+   "n": 12
+  },
+  {
+   "term": "the l-type",
+   "n": 12
+  },
+  {
+   "term": "l-type calcium",
+   "n": 12
+  },
+  {
+   "term": "calcium current",
+   "n": 12
+  },
+  {
+   "term": "impaired calcium-dependent inactivation",
+   "n": 12
+  },
+  {
+   "term": "calcium-dependent inactivation of",
+   "n": 12
+  },
+  {
+   "term": "of the l-type",
+   "n": 12
+  },
+  {
+   "term": "the l-type calcium",
+   "n": 12
+  },
+  {
+   "term": "l-type calcium current",
+   "n": 12
+  },
+  {
+   "term": "ryanodine",
+   "n": 12
+  },
+  {
+   "term": "ryanodine receptor",
+   "n": 12
+  },
+  {
+   "term": "receptor dysregulation",
+   "n": 12
+  },
+  {
+   "term": "ryanodine receptor dysregulation",
+   "n": 12
+  }
+ ]
+}
