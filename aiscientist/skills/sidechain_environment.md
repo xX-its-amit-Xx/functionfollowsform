@@ -203,14 +203,23 @@ hit rates: no log fold change was read to produce any of them.**
 ## Score: there is none, and this is why
 
 `aiscientist/HIERARCHY.md` requires every skill to be developed and scored on **`ffff-val`**, the
-validation box. `aiscientist/BACKLOG.md` still lists "Build `ffff-val`" as open and as blocking all
-skill tuning, and `sandboxes/` holds ffff-proto through ffff-proto5 and no `ffff-val`. **So no number
-is quoted against the +0.441 pooled ceiling (D-030) or the +0.7578 pooled replicate ceiling
-(D-057).** `ffff-proto5` is the test box; nothing here was tuned against it and its `private/` was
-not read. Every constant is fixed from geometry (6, 2, the helical codes) or copied from a primary
-record (−27.888, −0.5, −9.9, 9.0, 2.5, 4.0 Å, 0.25, the two propensity scales, the tier
-boundaries); none was chosen by looking at an outcome, and selftest 8 checks mechanically that no
-outcome column is read outside `holdout()`.
+validation box.
+
+> **CORRECTED 2026-12-02.** The paragraph that stood here said `sandboxes/` held ffff-proto through
+> ffff-proto5 and no `ffff-val`, and concluded that no number for this skill could be trusted. That
+> was true when written and is now false. **`ffff-val` exists**: it is built by
+> `harness/build_val_box.py` on EEF2, NF1 and FBXO42 - chosen so their measurable fatal rates
+> disagree (24.4, 17.3 and 11.6 per cent), so a hard-coded threshold cannot win - with disjointness
+> from the test box asserted in code on 3 proteins and 108 case ids. As of 2026-12-02 it passes
+> `broadbox check` with **0 hard failures**, its reference answer scores **1.000** on
+> `mean_missense_mcc` and on each protein's own coefficient, and it is mirrored into `sandboxes/`.
+> `sync.sh` now reports any drift between it and the test box on every run (DECISIONS.md D-061,
+> D-063, D-092).
+>
+> So a number for this skill CAN be obtained honestly. What is still true, and is the more useful
+> caution, is that this skill has never produced one: it emits no per-change severity, so
+> `harness/score_skills_on_val.py` reports it at 0 per cent coverage and it cannot be ranked,
+> thresholded or ensembled (D-065, D-074). The blocker was never the validation box.
 
 `--holdout` reports the one leak-free measurement available: the eight panel genes that are **not**
 among ffff-proto5's 39 (ELOF1, HPRT1, KRAS, MCL1, PSMA6, RPS20, SNRPD1, SOX10).
