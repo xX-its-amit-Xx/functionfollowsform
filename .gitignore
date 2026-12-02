@@ -2,10 +2,7 @@
 # as the private archive from `broadbox pack`, not through this repository.
 **/private/
 **/local/
-# Archives: the PUBLIC one is what reviewers and agents may read and is
-# leak-audited, so it is tracked. The private one is the answer key and never is.
-*.private.tar.gz
-!*.public.tar.gz
+*.tar.gz
 
 # BroadBox itself is a clone of github.com/kev489/broadbox-starter and is its own git repository,
 # so git cannot track files inside it. Our sandboxes are mirrored into /sandboxes/ by sync.sh,
