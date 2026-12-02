@@ -65,6 +65,19 @@ function figure(f){const d=f.data||{};if(d.computed==='no'||d.columns)return $('
  return box}
 
 const tabs={
+'Agent trials'(){const A=(D.agent_runs||[]).slice().reverse();
+ if(!A.length)return [$('p',{class:'mut',textContent:'No agent trial has been recorded yet.'})];
+ return [$('p',{class:'mut',textContent:'Every BroadBox session run against one of our boxes: the notebook BroadBox kept, and each purchase in the order it was asked, with what the agent said it expected and what it paid. A report shown here is a value the agent bought and already saw; no held-out answer appears in a lab folder, which harness/leak_audit.py checks on these exact folders.'}),
+  tbl(['Run','Box','Agent','Experiments','Credits spent','Notebook entries'],
+      A.map(r=>[r.id,r.box||'',r.agent||'',String(r.n_experiments),String(r.spent),String((r.notebook||[]).length)])),
+  ...A.map(r=>$('details',{},$('summary',{textContent:r.id+'  -  '+(r.agent||'')+'  -  '+r.n_experiments+' experiments, '+r.spent+' credits'}),
+    $('h3',{textContent:'Notebook, in order'}),
+    ...(r.notebook||[]).map(e=>$('div',{},$('b',{textContent:e.head}),$('p',{textContent:e.body}))),
+    $('h3',{textContent:'What it bought, and why'}),
+    (r.experiments||[]).length
+      ? tbl(['#','Asked for','Cost','Why it asked','What came back'],
+            (r.experiments||[]).map(e=>[String(e.n??''),e.asked||'',String(e.cost??''),e.rationale||'',e.report||'']))
+      : $('p',{class:'mut',textContent:'This run bought nothing.'})))]},
 Runs(){const R=D.runs.slice().reverse();return [$('p',{class:'mut',textContent:'Scripted baselines and agent trials. Open a trial to read its notebook and experiment log, in order.'}),
  tbl(['Run','Agent','P@10','Spearman','Queries'],R.map(r=>[r.id,r.agent,r.precision_at_10,r.spearman??'',r.oracle_calls??''])),
  ...R.filter(r=>r.notebook).map(r=>$('details',{open:true},$('summary',{textContent:'Notebook and log: '+r.id}),$('p',{textContent:r.notes}),
