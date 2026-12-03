@@ -2884,3 +2884,26 @@ D-166 established that a multi-edit label is reproducible but **not attributable
 | HNRNPU | any multi-edit | **2** | - | too few |
 **The two MED12 strata are near-identical - and that is not evidence of no effect.** Both intervals span roughly half the possible range. **A null from 36 changes is not a null**, and reading +0.1757 against +0.1544 as "the editor does not explain MED12" would be exactly the mistake D-129's rule exists to prevent: an absence reported from a measure with no power to find the thing.
 **The panel-wide split in D-165 worked only because it pooled genes** - 843 against 528. Per gene the counts collapse, and the question needs either more held-out changes or a different design. **Recorded as open, not as answered.**
+
+## D-168 (2026-12-03, tick 106): stress-tested D-165 with a stronger design. It SURVIVES the composition check, which was the real threat - and the within-gene evidence is weaker than the pooled number looks.
+D-167 said the editor-versus-protein question needed a different design. Built one: **difference the two strata WITHIN each gene**, which does not need any single gene to be significant. **Read method: `physics_verdict` committed scores vs negated-lfc, split by guide edit count from `private/guide_edits.csv`, differenced within each of the 18 genes having 12+ changes in both strata.**
+**THE WITHIN-GENE PICTURE IS NOISY AND ITS SIGN IS INCONSISTENT:**
+| | |
+|---|---|
+| genes qualifying | 18 |
+| single-edit beats multi-edit in | **10 of 18** |
+| mean difference | **+0.0874** |
+| median difference | +0.0591 |
+| exact sign test, two-sided | **p = 0.8145** |
+Per-gene differences run from **+0.6944** (RNH1) to **-0.5388** (ERBB2). **I was about to read p=0.81 as refuting D-165. The composition check stopped me.**
+**THE POOLED GAP IS NOT COMPOSITION, and that was the serious threat.** Weighting each gene's baseline correlation by its share of each stratum - the Simpson's-paradox test this session has run six times:
+| | |
+|---|---|
+| baseline rho weighted by single-edit composition | +0.0577 |
+| baseline rho weighted by multi-edit composition | +0.0570 |
+| **composition-only expected gap** | **+0.0007** |
+| **actual pooled gap** | **+0.1139** |
+**The two strata draw from genes with near-identical baselines.** So the pooled difference in D-165 is **not** an artifact of which genes contributed - the error I had been most afraid of, and the one I have caught six times elsewhere.
+**SO WHY DOES THE SIGN TEST FAIL? Because a sign test throws away magnitude.** The **mean** within-gene difference, **+0.0874**, is close to the pooled gap of +0.1139 and in the same direction. But the per-gene differences are enormously variable - each rests on 12 to 68 changes - and **18 noisy differences cannot resolve a shift of +0.09 by counting signs.** The sign test is itself underpowered here; its p=0.81 is not evidence of absence.
+**THE HONEST POSITION, which is neither of the two available over-readings.** D-165's conclusion - that the signal is protein information rather than editing burden - **survives**, because the pooled gap is real and composition is excluded. But **the within-gene evidence is weaker than the pooled number suggests**: on average it agrees, gene by gene it is inconsistent, and with 18 genes we cannot distinguish "a modest effect everywhere" from "a large effect in some genes and none in others". **Both of those are consistent with everything measured.**
+**What would settle it:** more changes per gene in both strata, or a model that pools across genes while estimating a per-gene offset - not another sign test. **Recorded as supported-but-not-established, with the distinction stated.**
