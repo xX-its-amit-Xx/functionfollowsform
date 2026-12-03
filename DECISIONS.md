@@ -2986,3 +2986,21 @@ Deck v5 told Amit the lever was *"more held-out changes, chosen preferentially f
 **THE FATAL COUNT IS THE BINDING CONSTRAINT, NOT OUR CHOICE OF WHAT TO HOLD OUT.** A Matthews coefficient needs both classes. **FBXO42 has ONE fatal single-edit missense change in the entire measurable pool; HNRNPU has five.** So the lever I recommended **cannot be pulled** - re-choosing the held-out set does not create fatal changes that the screen never measured. **The advice was wrong, and it was wrong because I gave it without counting.**
 **THE CORRECTED RECOMMENDATION, which the data does support.** The band needs about **100** scored changes to fall under +-0.22 and **200** to reach +-0.15 - impossible per protein on the MCC. But the **rank correlation keeps every held-out change** rather than only the fatal-or-tolerated ones, giving **52 to 231 per protein instead of 3 to 26.** **So: stop leading with an MCC on 30 changes and lead with the per-gene Spearman** - and **the box already computes `spearman_<GENE>`** (D-170), with its definition stating that *"every held-out change stays in this one"*. **The instrument we need was already built; the headline was simply pointed at the wrong one.**
 **Not sent as a sixth email one tick after the fifth.** This corrects advice about a future run, not a number Amit would present, so it goes on the page and into this record and belongs in the next deck rather than in an immediate re-send. **Proportionality is part of not crying wolf** - the v5 reversal was worth an email because it changed what a judge would be told; this changes what a future maintainer should do.
+
+## D-174 (2026-12-03, tick 112): corrected my own correction - and found the real flaw in the box's headline. At six scorable changes an MCC's chance band is +-1.000.
+**D-173 is wrong in one number, and I found it by checking the recommendation the way I had failed to check the previous one.** I wrote that the rank correlation gets *"52 to 231 per protein instead of 3 to 26"*. **Those 52-231 are the MEASURABLE changes; the box scores the HELD-OUT ones.** Read method: the held-out case files - **36, 34 and 52 per gene** in proto6, **36 each** in ffff-val. So the rank correlation gets **36 where the coefficient gets 6 to 33**: better, but not tenfold. **Same error as always: two different sets, one sentence.**
+**AND THE CORRECT ARGUMENT IS STRONGER THAN THE ONE I MADE. Read method: simulating each statistic under no signal, 6,000 draws, at the real n.**
+| n | MCC band | Spearman band |
+|---|---|---|
+| **6** | **+1.000** | declines - `spearman()` refuses below 8 |
+| 15 | +0.681 | +0.529 |
+| 30 | +0.447 | +0.364 |
+| 34 | +0.419 | +0.346 |
+| 36 | +0.378 | +0.325 |
+| 52 | +0.312 | +0.279 |
+| 100 | +0.216 | +0.203 |
+**AT SIX SCORABLE CHANGES A COIN FLIP CAN REACH A PERFECT MCC OF 1.000.** So NF1's held-out MCC of **-0.3162 on six changes** (D-171) carries **no information whatever**, and FBXO42's +0.4193 on fifteen sits inside a +-0.68 band.
+**THE REAL FLAW IS NOT SAMPLE SIZE, IT IS UNIFORMITY.** On ffff-val's held-out set the coefficient's chance band is **+-0.43, +-0.68 and +-1.00** across the three genes, because the scorable count depends on how many fatal changes each protein happens to have. The rank correlation's band is **+-0.33 on all three**, because it uses every held-out change.
+**SO `mean_missense_mcc` - the box's HEADLINE - gives EQUAL WEIGHT to three coefficients whose chance bands differ by more than twofold.** One of the three is, at six changes, pure noise. **That is a defect in the headline metric itself, and it has nothing to do with how good anyone's skill is.** It would mis-rank agents even if every agent were measured perfectly.
+**The fix is the one the box already supports**: lead with the per-gene rank correlation, whose band is uniform because its denominator does not depend on the fatal rate. `spearman_<GENE>` exists and its definition says *"every held-out change stays in this one"*.
+**Two corrections in two ticks, both to my own recommendations, both found by counting before relying.** The first because I did not count at all; this one because I counted the wrong set. **The page carries the correction explicitly rather than quietly replacing the number.**
