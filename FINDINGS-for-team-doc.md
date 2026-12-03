@@ -174,3 +174,33 @@ on a different and larger set — in which case saying which set would settle it
   builds); the scored run needs an API key in the environment.
 - Whether task 2 scores correlation or error (section 2).
 - Whether task 3 keeps its numeric class fields at all, given it has no ground truth (section 3).
+
+## A harness finding worth passing to the BroadBox core team (2026-12-02)
+
+**`check` can write its own measurement into a public file, and then fail the sandbox for it.**
+
+When a flag is answered with a note, `check` records what it measured inside that note, in
+`sandbox.json`. For test F2 - literal numbers in creator text that happen to equal a configured value -
+that record is **25,327 characters** long, because it enumerates every number and every configuration
+path the number equals. `sandbox.json` is a **public** file. Test E3, which looks for never-shown
+values on the surface, then reads that record and reports a hard failure: *"8 numbers in a row are
+those of the reference answer."*
+
+It is reproducible in both directions. Removing only the recorded measurement, leaving the note's
+words, clears the hard failure. Re-running `check` writes the measurement back and the hard failure
+returns. An assistant cannot break the loop from inside `sandbox.json`, because any F2 note triggers
+the write-back.
+
+**In our case it is a false positive, and the reason is measurable.** The record holds 584 numeric
+tokens but only **12 distinct values** - mostly JSON path indices and `minLength` values cycling - and
+the token `4.0` appears exactly eight times, which is the "8 numbers in a row" E3 reports. Our own F2
+note already explains that `4.0`: it is part of the licence name `CC BY 4.0`. Across 584 tokens drawn
+from 12 values, a run of 8 will coincide with many things.
+
+The decisive check is that the same record exists in our other sandbox, where E3 raises only a flag and
+there are no hard failures. A record that genuinely contained hidden data would fail both; only the one
+whose reference answer happens to share the cycle fails.
+
+**Suggested fix, for whoever owns `check`:** store the measurement outside the sandbox's public files -
+alongside the report under `.broadbox/` - or hash it, since its only job is to notice that the measured
+value changed. Nothing about that job needs the values themselves to sit where the agent can read them.

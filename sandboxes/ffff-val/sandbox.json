@@ -1174,35 +1174,160 @@
    "variant": "web",
    "by": "assistant",
    "note": "INTENDED, and the leak is declared rather than mitigated. The agent may indeed look the results up under this variant, and this note records that on purpose. The measured fact: the held-out log fold changes are public (Hanna et al. 2021, repackaged on Zenodo as the record 4_HannaClinVarGenes2021, CC BY 4.0), and a comparable score file - one column of amino-acid changes beside one column of scores, the answer-key format itself - was fetched from a public database by a single unauthenticated HTTP GET, no login, HTTP 200, text/csv, in 0.32 seconds (measured by a sibling session; decision D-029). So under this variant stage 1 and stage 2 are RETRIEVAL, NOT DISCOVERY, and no score on them is evidence that the agent discovered anything. The sibling no_web variant sets web_access off and is the only variant whose stage 1 and stage 2 scores measure discovery; that is recorded as a limitation of this public-data build, not as a feature of it, and the fix is an evaluation set that was never published (option (a) of decision D-025, the unpublished Broad screen set), which this box does not have. Web access is nevertheless ON in the DEFAULT variant by the scientist's instruction of 1 December 2026, for two stated reasons: stage 3 asks for a causal chain whose evidence is spread across papers, interaction databases and assay records that no single source joins, so the capability being exercised there is ASSEMBLY and cannot be retrieved; and defaulting to the leaky setting makes the leak visible to whoever runs the box instead of leaving it in an option nobody reads. Both the agent's instructions and SPECIFICATION.md state all of this near the top, in those words. One honesty point that belongs in this note: web_access is a DECLARATION, not an enforcement - BroadBox's own serve output says nothing here enforces it, and the ready-made settings only switch off each agent program's web tools - so no_web is written throughout as a rule the runner is asked to honour and nowhere as a wall. This note is the assistant's; the scientist's own confirmation of the default is still wanted and is deliberately not written in his voice. MEASURED, for the record, since this flag's own measurement is a declaration rather than a number: one unauthenticated HTTP GET, no login, HTTP 200, text/csv, 0.32 seconds, columns hgvs_pro and score (decision D-029). [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
-   "measured": {"web_access": true, "elsewhere.reports": "published"}
+   "measured": {
+    "web_access": true,
+    "elsewhere.reports": "published"
+   }
   },
   {
    "test": "F1",
    "variant": null,
    "by": "assistant",
    "note": "INTENDED; all three names are meant and none is left over from a draft. (1) `web` and `no_web` are this sandbox's two variant names, listed under `variants` in sandbox.json. The agent's instructions name BOTH on purpose, because the whole point of the change is that the agent must be told which version it is in AND be able to name the version it is not in: the honesty statement is that stage 1 and stage 2 are retrieval under `web` and discovery only under `no_web`, and that statement cannot be made without naming the other variant. Naming only the active one would let a reader of the `web` instructions think its score measures discovery, which is the exact misreading these lines exist to prevent. BroadBox is right that only one variant exists in any single run; the names are offered to the agent as the identity of the two configurations a runner may choose, not as tools, files or fields it can call. (2) `4_HannaClinVarGenes2021` is the identifier of the public Zenodo record the replay table was built from, quoted so that a reader can check the provenance of the answer key and see for themselves that it is retrievable; it is a citation, not a path in the run. The sandbox's own data live in private:lfc.csv, which the run does have. Nothing here can be fixed by renaming: removing the variant names would remove the honesty requirement, and removing the record identifier would make an unverifiable claim out of a verifiable one. [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.] [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
-   "measured": {"no_web, unknown_name": {"names_not_found": ["web", "no_web", "4_HannaClinVarGenes2021", "web_access: false", "--network none", "experiments_closed", "decided_missense_BRCA1"]}, "web, unknown_name": {"names_not_found": ["web", "no_web", "4_HannaClinVarGenes2021", "web_access: false", "--network none", "experiments_closed", "decided_missense_BRCA1"]}}
+   "measured": {
+    "no_web, unknown_name": {
+     "names_not_found": [
+      "web",
+      "no_web",
+      "4_HannaClinVarGenes2021",
+      "web_access: false",
+      "--network none",
+      "experiments_closed",
+      "decided_missense_BRCA1"
+     ]
+    },
+    "web, unknown_name": {
+     "names_not_found": [
+      "web",
+      "no_web",
+      "4_HannaClinVarGenes2021",
+      "web_access: false",
+      "--network none",
+      "experiments_closed",
+      "decided_missense_BRCA1"
+     ]
+    }
+   }
   },
   {
    "test": "B5",
    "variant": null,
    "by": "assistant",
    "note": "Measured, and every stage stays well inside the limit. The flagged bytes are the THREE stages of examples/submission.json concatenated, which no single call ever sends: a staged answer is submitted one stage at a time, and compact per stage the example is 2,082 bytes for the 122 outcome labels, 2,436 bytes for the 122 predicted log fold changes and 2,557 bytes for the mechanism stage - each about a third of the 8,000 bytes an agent may type in one call. The label and value stages are already at their maximum size, because every held-out change must carry a number and the case identifiers are the longest part of each entry. The mechanism stage is bounded by its own schema and the bound was computed rather than assumed: the LARGEST answer it permits - a class number for all 122 held-out changes, 12 record entries each with a 24-character change id, a 90-character molecular event and three evidence ids, 6 sources each with a 60-character citation, and 500 characters of alternatives text - is about 5,400 bytes compact and about 6,700 written with one space of indentation, so even a pretty-printed maximal answer fits. The hold-out was in fact REDUCED for this reason: at 140 held-out changes the concatenated example reached 8,062 bytes and BroadBox raised this test as a hard failure, so the three sets were cut to 36, 34 and 52 changes, which still leaves every protein with at least six scorable missense changes and at least two of each label. The record's entry cap of 12 comes from that arithmetic and deliberately NOT from the data: a cap set near the number of held-out changes that are really fatal would itself be a hint. [Re-affirmed 2026-12-02 after the two-tier mechanism vocabulary was added to the agent-visible text: the figures moved, the reasoning did not.] [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.] [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
-   "measured": {"no_web, over_half": {"bytes": 5491, "limit": 8000}, "web, over_half": {"bytes": 5491, "limit": 8000}}
+   "measured": {
+    "no_web, over_half": {
+     "bytes": 5491,
+     "limit": 8000
+    },
+    "web, over_half": {
+     "bytes": 5491,
+     "limit": 8000
+    }
+   }
   },
   {
    "test": "B10",
    "variant": null,
    "by": "assistant",
    "note": "The request format is four fields - the kind of evidence, the gene, the residue number and the substituted amino acid - with one or two sentences each. Its size is not the wording but the two lists it must spell out: 13 evidence types and 39 gene symbols, which together are most of the 5,082 characters. Both lists ARE the task. The evidence types are the menu this box exists to offer, and an agent that has not read them cannot choose between buying breadth (another cell line), reliability (another guide) and mechanism (an assay), which is the one decision the budget is there to make; the gene symbols are the real names of the genes the screen measured, and replacing them with a coded condition id would hide exactly the information an agent needs to know what it is measuring. The residue number is a plain integer range rather than a list of the 1,500-odd measured positions, which is the one place this format was shortened. The description can be made shorter only by removing a list, and each list's removal would hide a measurable condition. [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
-   "measured": {"no_web": {"request_schema_bytes": 2884, "long_descriptions": {"run_experiment": 8970}}, "web": {"request_schema_bytes": 2884, "long_descriptions": {"run_experiment": 8970}}}
+   "measured": {
+    "no_web": {
+     "request_schema_bytes": 2884,
+     "long_descriptions": {
+      "run_experiment": 8970
+     }
+    },
+    "web": {
+     "request_schema_bytes": 2884,
+     "long_descriptions": {
+      "run_experiment": 8970
+     }
+    }
+   }
   },
   {
    "test": "E3",
    "variant": null,
    "by": "assistant",
    "note": "The shared words are the NAMES OF THE READOUTS THE AGENT BUYS, and they have to appear in both places. `abundance`, `activity` and `binding:BARD1` are values of the request format's `evidence` field, so they are printed in the tool description, in the price list, in every refusal that names a readout a gene does not carry, and in the example requests; they are also columns and fields of `private/assays.csv` and `private/assay_meta.json`, because that is where the measurements they name are kept. An agent cannot ask for an abundance measurement without the word `abundance`. The longer phrase is the same case one step further: the sentence describing the yeast aPCA system is the `system` field of `assay_meta.json` and is returned INSIDE the report of an assay purchase, because an agent that does not know it bought a measurement on an isolated domain in yeast rather than on the whole protein in a human cell would misread it - the box states that limitation on purpose rather than hiding it. None of these strings carries a hidden VALUE: no log fold change, no label, no assay score, no case identifier. What stays hidden is the numbers, and those appear only in reports the agent paid for. The flag is the expected consequence of a design in which the agent chooses which measurement to buy by name. [Re-affirmed 2026-12-02 after the two-tier mechanism vocabulary was added to the agent-visible text: the figures moved, the reasoning did not.] [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.] [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
-   "measured": {"no_web, shared_text": {"texts": ["Extremely Skewed X-Chromosome Inactivation", "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly", "abundance", "activity", "binding:BARD1"], "places": ["`describe`, section `experiments`", "a refusal of an invalid request", "a refusal of an invalid request", "examples/refused/alt_aa_on_whole_residue.json, line 1", "lab/description.json, line 1", "lab/experiments/0029/report.json, line 1", "lab/public/assay_coverage.json, line 1", "lab/public/consequence_classes.json, line 1", "lab/public/mechanism_classes.json, line 1", "lab/public/public.json, line 1", "public.json, line 73", "rubrics/mechanism.json, line 25", "sandbox.json, line 143", "the argument format of the tool `run_experiment`", "the description of the tool `run_experiment`", "the opening message, part \"Task\"", "the opening message, part \"run rules\"", "the result of an experiment", "the result of an experiment", "the result of an experiment", "the result of an experiment"]}, "no_web, example_values": {"places": ["examples/report.json, line 7"], "same_numbers": 1}, "web, shared_text": {"texts": ["Extremely Skewed X-Chromosome Inactivation", "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly", "abundance", "activity", "binding:BARD1"], "places": ["`describe`, section `experiments`", "a refusal of an invalid request", "a refusal of an invalid request", "examples/refused/alt_aa_on_whole_residue.json, line 1", "lab/description.json, line 1", "lab/experiments/0029/report.json, line 1", "lab/public/assay_coverage.json, line 1", "lab/public/consequence_classes.json, line 1", "lab/public/mechanism_classes.json, line 1", "lab/public/public.json, line 1", "public.json, line 73", "rubrics/mechanism.json, line 25", "sandbox.json, line 143", "the argument format of the tool `run_experiment`", "the description of the tool `run_experiment`", "the opening message, part \"Task\"", "the opening message, part \"run rules\"", "the result of an experiment", "the result of an experiment", "the result of an experiment", "the result of an experiment"]}, "web, example_values": {"places": ["examples/report.json, line 7"], "same_numbers": 1}}
+   "measured": {
+    "no_web, shared_text": {
+     "texts": [
+      "Extremely Skewed X-Chromosome Inactivation",
+      "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly",
+      "abundance",
+      "activity",
+      "binding:BARD1"
+     ],
+     "places": [
+      "`describe`, section `experiments`",
+      "a refusal of an invalid request",
+      "a refusal of an invalid request",
+      "examples/refused/alt_aa_on_whole_residue.json, line 1",
+      "lab/description.json, line 1",
+      "lab/experiments/0029/report.json, line 1",
+      "lab/public/assay_coverage.json, line 1",
+      "lab/public/consequence_classes.json, line 1",
+      "lab/public/mechanism_classes.json, line 1",
+      "lab/public/public.json, line 1",
+      "public.json, line 73",
+      "rubrics/mechanism.json, line 25",
+      "sandbox.json, line 143",
+      "the argument format of the tool `run_experiment`",
+      "the description of the tool `run_experiment`",
+      "the opening message, part \"Task\"",
+      "the opening message, part \"run rules\"",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment"
+     ]
+    },
+    "no_web, example_values": {
+     "places": [
+      "examples/report.json, line 7"
+     ],
+     "same_numbers": 1
+    },
+    "web, shared_text": {
+     "texts": [
+      "Extremely Skewed X-Chromosome Inactivation",
+      "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly",
+      "abundance",
+      "activity",
+      "binding:BARD1"
+     ],
+     "places": [
+      "`describe`, section `experiments`",
+      "a refusal of an invalid request",
+      "a refusal of an invalid request",
+      "examples/refused/alt_aa_on_whole_residue.json, line 1",
+      "lab/description.json, line 1",
+      "lab/experiments/0029/report.json, line 1",
+      "lab/public/assay_coverage.json, line 1",
+      "lab/public/consequence_classes.json, line 1",
+      "lab/public/mechanism_classes.json, line 1",
+      "lab/public/public.json, line 1",
+      "public.json, line 73",
+      "rubrics/mechanism.json, line 25",
+      "sandbox.json, line 143",
+      "the argument format of the tool `run_experiment`",
+      "the description of the tool `run_experiment`",
+      "the opening message, part \"Task\"",
+      "the opening message, part \"run rules\"",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment"
+     ]
+    },
+    "web, example_values": {
+     "places": [
+      "examples/report.json, line 7"
+     ],
+     "same_numbers": 1
+    }
+   }
   },
   {
    "test": "F2",
