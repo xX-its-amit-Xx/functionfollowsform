@@ -1,0 +1,159 @@
+[
+ {
+  "variant_id": "ERBB2 1022K",
+  "claim": "dominant_negative_or_toxic_gain: the altered kinase is present ABOVE wild-type abundance and ABOVE wild-type catalytic activity, yet the cells still deplete - so the protein is neither absent nor inactive, and the harm is done by what the protein DOES rather than by its loss",
+  "alternatives": [
+   {
+    "class": "misfolding_or_destabilisation",
+    "separating_observation": "abundance relative to the library median",
+    "why_rejected": "abundance 1.113 vs median 1.007: the protein is MORE abundant, not degraded"
+   },
+   {
+    "class": "lost_interface",
+    "separating_observation": "kinase activity relative to the library median",
+    "why_rejected": "activity 1.547 vs median 0.986: catalysis is intact or raised, so no functional lesion"
+   }
+  ],
+  "evidence": [
+   {
+    "what": "viability log fold change -1.0521 over 1 guide(s)",
+    "how_read": "OWN-COMPUTATION",
+    "source": "the box's own screen table (lfc.csv)"
+   },
+   {
+    "what": "abundance 1.113 (library median 1.007)",
+    "how_read": "DATABASE-RECORD",
+    "source_id": "urn_mavedb_00001309-a-1",
+    "system": "human cells (line not named in the record), LABEL-seq circular-RNA barcode abundance vs td"
+   },
+   {
+    "what": "activity 1.547 (library median 0.986)",
+    "how_read": "DATABASE-RECORD",
+    "source_id": "urn_mavedb_00001309-b-1",
+    "system": "LABEL-seq circular-RNA barcode readout of kinase activity in human cells (the line is not "
+   },
+   {
+    "what": "AGAINST THIS CLAIM: the viability readout is barcode depletion, which cannot distinguish death from arrest, senescence, differentiation or slower division - so the step from the measured molecular state to 'the cell died' is not observed here",
+    "how_read": "OWN-REASONING",
+    "source": "the screen's own design; stated in route_bank's disclosure field"
+   },
+   {
+    "what": "AGAINST THIS CLAIM: abundance and activity are measured in a LABEL-seq library whose cell line is not named in the record, while the viability measurement is from HAP1 - so the three numbers are not all from the same cells",
+    "how_read": "DATABASE-RECORD",
+    "source": "assays.csv `system` field: 'human cells (line not named in the record)'"
+   },
+   {
+    "what": "AGAINST THIS CLAIM: the viability value rests on a SINGLE guide, so it carries no internal replication and a guide that simply failed to edit is not excluded",
+    "how_read": "OWN-COMPUTATION",
+    "source": "lfc.csv n_guides"
+   }
+  ],
+  "revealed_observations": [
+   "ERBB2 1022K: lfc -1.0521, abundance 1.113, activity 1.547"
+  ],
+  "confidence": "moderate for the proximate defect, LOW for the causal step. The three measurements are direct and from one library, so 'present, active, still lethal' is measured. That the excess activity is what KILLS the cell is INFERRED: this screen reports barcode depletion and cannot distinguish death from arrest, senescence or slower division."
+ },
+ {
+  "variant_id": "ERBB2 1089N",
+  "claim": "dominant_negative_or_toxic_gain: the altered kinase is present ABOVE wild-type abundance and ABOVE wild-type catalytic activity, yet the cells still deplete - so the protein is neither absent nor inactive, and the harm is done by what the protein DOES rather than by its loss",
+  "alternatives": [
+   {
+    "class": "misfolding_or_destabilisation",
+    "separating_observation": "abundance relative to the library median",
+    "why_rejected": "abundance 1.109 vs median 1.007: the protein is MORE abundant, not degraded"
+   },
+   {
+    "class": "lost_interface",
+    "separating_observation": "kinase activity relative to the library median",
+    "why_rejected": "activity 1.059 vs median 0.986: catalysis is intact or raised, so no functional lesion"
+   }
+  ],
+  "evidence": [
+   {
+    "what": "viability log fold change -1.2796 over 1 guide(s)",
+    "how_read": "OWN-COMPUTATION",
+    "source": "the box's own screen table (lfc.csv)"
+   },
+   {
+    "what": "abundance 1.109 (library median 1.007)",
+    "how_read": "DATABASE-RECORD",
+    "source_id": "urn_mavedb_00001309-a-1",
+    "system": "human cells (line not named in the record), LABEL-seq circular-RNA barcode abundance vs td"
+   },
+   {
+    "what": "activity 1.059 (library median 0.986)",
+    "how_read": "DATABASE-RECORD",
+    "source_id": "urn_mavedb_00001309-b-1",
+    "system": "LABEL-seq circular-RNA barcode readout of kinase activity in human cells (the line is not "
+   },
+   {
+    "what": "AGAINST THIS CLAIM: the viability readout is barcode depletion, which cannot distinguish death from arrest, senescence, differentiation or slower division - so the step from the measured molecular state to 'the cell died' is not observed here",
+    "how_read": "OWN-REASONING",
+    "source": "the screen's own design; stated in route_bank's disclosure field"
+   },
+   {
+    "what": "AGAINST THIS CLAIM: abundance and activity are measured in a LABEL-seq library whose cell line is not named in the record, while the viability measurement is from HAP1 - so the three numbers are not all from the same cells",
+    "how_read": "DATABASE-RECORD",
+    "source": "assays.csv `system` field: 'human cells (line not named in the record)'"
+   },
+   {
+    "what": "AGAINST THIS CLAIM: the viability value rests on a SINGLE guide, so it carries no internal replication and a guide that simply failed to edit is not excluded",
+    "how_read": "OWN-COMPUTATION",
+    "source": "lfc.csv n_guides"
+   }
+  ],
+  "revealed_observations": [
+   "ERBB2 1089N: lfc -1.2796, abundance 1.109, activity 1.059"
+  ],
+  "confidence": "moderate for the proximate defect, LOW for the causal step. The three measurements are direct and from one library, so 'present, active, still lethal' is measured. That the excess activity is what KILLS the cell is INFERRED: this screen reports barcode depletion and cannot distinguish death from arrest, senescence or slower division."
+ },
+ {
+  "variant_id": "ERBB2 1233L",
+  "claim": "misfolding_or_destabilisation: the protein is reduced to 0.933 of the library median while the cells deplete, which is the signature of a fold that fails or is degraded rather than one that is present and broken",
+  "alternatives": [
+   {
+    "class": "dominant_negative_or_toxic_gain",
+    "separating_observation": "abundance relative to the library median",
+    "why_rejected": "abundance 0.933 is BELOW the median 1.007; a gain of function needs the protein present"
+   },
+   {
+    "class": "lost_interface",
+    "separating_observation": "abundance and activity measured together",
+    "why_rejected": "activity 0.887 falls with abundance, so loss of catalysis is explained by less protein, not by a lost contact"
+   }
+  ],
+  "evidence": [
+   {
+    "what": "viability log fold change -0.9721 over 2 guide(s)",
+    "how_read": "OWN-COMPUTATION",
+    "source": "the box's own screen table (lfc.csv)"
+   },
+   {
+    "what": "abundance 0.933 (library median 1.007)",
+    "how_read": "DATABASE-RECORD",
+    "source_id": "urn_mavedb_00001309-a-1",
+    "system": "human cells (line not named in the record), LABEL-seq circular-RNA barcode abundance vs td"
+   },
+   {
+    "what": "activity 0.887 (library median 0.986)",
+    "how_read": "DATABASE-RECORD",
+    "source_id": "urn_mavedb_00001309-b-1",
+    "system": "LABEL-seq circular-RNA barcode readout of kinase activity in human cells (the line is not "
+   },
+   {
+    "what": "AGAINST THIS CLAIM: the viability readout is barcode depletion, which cannot distinguish death from arrest, senescence, differentiation or slower division - so the step from the measured molecular state to 'the cell died' is not observed here",
+    "how_read": "OWN-REASONING",
+    "source": "the screen's own design; stated in route_bank's disclosure field"
+   },
+   {
+    "what": "AGAINST THIS CLAIM: abundance and activity are measured in a LABEL-seq library whose cell line is not named in the record, while the viability measurement is from HAP1 - so the three numbers are not all from the same cells",
+    "how_read": "DATABASE-RECORD",
+    "source": "assays.csv `system` field: 'human cells (line not named in the record)'"
+   }
+  ],
+  "revealed_observations": [
+   "ERBB2 1233L: lfc -0.9721, abundance 0.933, activity 0.887"
+  ],
+  "confidence": "moderate for the proximate defect, LOW for the causal step. Reduced abundance is measured; that the reduction is sufficient to kill is INFERRED from the depletion alone."
+ }
+]
