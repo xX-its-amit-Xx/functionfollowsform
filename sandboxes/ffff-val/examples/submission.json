@@ -345,6 +345,27 @@
    "FBXO42_G611K": 6,
    "FBXO42_V631I": 6,
    "FBXO42_V660I": 6
-  }
+  },
+  "mechanisms": {
+   "sources": [
+    {
+     "id": "E1",
+     "cite": "placeholder: an experiment of this run",
+     "read": "experiment_in_this_run",
+     "tier": "measured_here"
+    }
+   ],
+   "entries": [
+    {
+     "change": "EEF2_D7N",
+     "molecular_event": "Placeholder: name the molecular event, its site or partner, and what it does.",
+     "source_ids": [
+      "E1"
+     ],
+     "confidence": "placeholder"
+    }
+   ]
+  },
+  "alternatives": "Placeholder. Say which competing classes you weighed and the observation that would separate them."
  }
 }

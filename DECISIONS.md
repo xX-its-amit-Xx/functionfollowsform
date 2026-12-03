@@ -3691,3 +3691,20 @@ Finding 6 asked for a guard that fails when the validation box's example lacks a
 **MY OWN FIRST ATTEMPT FAILED ITS ASSERT, and the cause is worth recording.** I located the guard block with `s.index("PYDRIFT", start)` - which finds the **opening** `<<'PYDRIFT'` heredoc marker, not the closing one - so the "block" I was about to edit was seven lines of comment, and the anchor was not in it. **The assert fired and nothing was written.** That is the fourth time this session an `assert` rather than a trusting `str.replace` was the only thing between a silent no-op and a published claim; the boundary is now found with `"
 PYDRIFT
 "`.
+
+## D-218 (2026-12-03, tick 155): fixed the example-answer drift in the GENERATOR, and the rebuild silently reverted two hand-made improvements. The backup is why that is a footnote and not a loss.
+Finding 6's drift was in `ffff-val/examples/submission.json`. **Hand-editing it would have been wiped by the next rebuild**, so the fix went into `harness/build_val_box.py` - the same lesson as the annotation cache: fix the generator, not the artifact.
+**Read method: `build_val_box.py:197-204` for the example-writing block; `sandbox.json`'s `stages[].final_submission.fields` for what each box actually declares; then a full file-by-file md5 comparison of the validation box before and against after the rebuild.**
+**FIRST, THE SCHEMA IS NOT AT FAULT.** Both boxes declare **five** mechanism fields - `class_*` x3, **`mechanisms`**, **`alternatives`**. `ffff-val` declares them exactly as `ffff-proto6` does. **The drift was only in the generated example**, which wrote the three class tables and stopped.
+**THE FIX, in the generator.** The example now carries `mechanisms` (with a `sources` entry and one `entries` row) and `alternatives`, both **visibly placeholders** - D-052's lesson, after proto4 once shipped an example that was the answer key. **An absent field teaches an agent that the field is optional**, which is why they must exist rather than merely be documented.
+**AND THE REBUILD REVERTED TWO THINGS THE GENERATOR DOES NOT KNOW ABOUT.** Measured by md5 over all 46 files:
+| | |
+|---|---|
+| `examples/submission.json` | **+12 keys, -0** - the intended fix |
+| **`public.json`** | **lost an `assay_coverage` entry**, 7 -> 6: the tick-89 line *"THE THREE GENES THIS BOX GRADES HAVE NO FUNCTIONAL ASSAY AT ALL"* |
+| **`sandbox.json`** | **-570 keys** - every `check_notes[].measured` snapshot, plus note text reverting from "all six names" to "all three names" |
+| 13 other files | removed, all regenerable: `.broadbox/` reports and agent-views, `__pycache__`, a `.tmp` |
+| **`private/`** | **unchanged - so the 50 held-out cases are identical and every score this session rests on still stands** |
+**`build_val_box.py` does not reproduce the box as it currently stands.** It regenerates from a template that predates both the tick-89 coverage entry and the `check_notes` work, so **"rebuild the validation box" is not idempotent: it silently reverts improvements made after the generator was last touched.** `public.json` and `sandbox.json` are restored from the backup and verified byte-identical; the new example is kept.
+**THE BACKUP IS THE ONLY REASON THIS IS A FOOTNOTE.** I took it because a rebuild could have changed the held-out case selection, which would have invalidated every number measured this session. **It did not change those - it changed two other things I was not watching for**, and the file-by-file comparison is what found them. **A blast-radius check pays for itself most when it catches something other than what you were checking for.**
+**STILL OPEN, and now specific: the generator needs to carry those two improvements** - the `assay_coverage` entry and the `check_notes` snapshots - or the next person to run it will revert them again and may not have a backup.

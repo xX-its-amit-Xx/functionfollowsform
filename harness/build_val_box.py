@@ -197,10 +197,27 @@ def build():
     # A valid submission that is plainly NOT the truth: everything undetermined, a flat value, every
     # mechanism unexplained. proto4 once shipped an example that WAS the answer key (D-052); a
     # placeholder has to be visibly a placeholder.
+    # AND IT MUST CARRY `mechanisms` AND `alternatives` (D-218). Until 2026-12-03 this example wrote
+    # only the three `class_*` tables, while the mechanism stage declares five fields and
+    # `mechanism_reasoning` reads EXACTLY the two that were missing. So an agent following the
+    # validation box's own worked example produced an answer the only judged result could not grade,
+    # and nothing in the example said so. The test box's example has always carried both.
+    # They stay visibly placeholders - D-052's lesson - but they must EXIST, because an absent field
+    # teaches an agent that the field is optional.
+    first_case = per_gene[VAL_TARGETS[0]][0]["id"]
     json.dump({"labels": {f"outcome_{g}": {c["id"]: 2 for c in per_gene[g]} for g in VAL_TARGETS},
                "values": {f"lfc_{g}": {c["id"]: -0.1 for c in per_gene[g]} for g in VAL_TARGETS},
-               "mechanism": {f"class_{g}": {c["id"]: UNEXPLAINED for c in per_gene[g]}
-                             for g in VAL_TARGETS}},
+               "mechanism": {**{f"class_{g}": {c["id"]: UNEXPLAINED for c in per_gene[g]}
+                                for g in VAL_TARGETS},
+                             "mechanisms": {
+                                 "sources": [{"id": "E1", "cite": "placeholder: an experiment of this run",
+                                              "read": "experiment_in_this_run", "tier": "measured_here"}],
+                                 "entries": [{"change": first_case,
+                                              "molecular_event": "Placeholder: name the molecular event, "
+                                                                 "its site or partner, and what it does.",
+                                              "source_ids": ["E1"], "confidence": "placeholder"}]},
+                             "alternatives": "Placeholder. Say which competing classes you weighed and "
+                                             "the observation that would separate them."}},
               open(os.path.join(ex, "submission.json"), "w", encoding="utf-8"), indent=1)
     # The worked example REQUESTS cannot be made by substituting a protein name: position 51 of BRCA1
     # is not position 51 of EEF2, so the substituted request asks for a change that was never measured
