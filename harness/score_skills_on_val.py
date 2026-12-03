@@ -250,6 +250,78 @@ def committed(obj):
     return True
 
 
+BOOTSTRAP_RESAMPLES = 10000
+"""Why 10,000 and not 300 (D-161, measured, not chosen by habit).
+
+Every interval reported in this session used 300 resamples, inline in whichever script needed one.
+Measured on physics_verdict's 146 validation points, across five seeds, the spread of each endpoint -
+max minus min, i.e. how much the interval depends on a number nobody chose deliberately:
+
+    resamples      lo spread   hi spread   seconds
+          300         0.0278      0.0143       0.3
+         1000         0.0143      0.0146       0.9
+         3000         0.0104      0.0067       2.9
+        10000         0.0036      0.0024       9.6     (five seeds, so ~2s per interval)
+
+At 300 the lower endpoint moves by nearly THREE HUNDREDTHS between seeds, so quoting it to three
+decimals - as "[+0.203, +0.501]" did - asserts precision the method does not have. At 10,000 the
+spread is under half a hundredth and two decimals are safe. Two seconds is not a reason to publish a
+digit that is noise.
+"""
+
+
+def spearman(xs, ys):
+    """Spearman's rank correlation, with tied values sharing their average rank.
+
+    Average ranks are what make a tie block merely DILUTE a correlation rather than corrupt it, which
+    is the property D-157 leaned on when 127 of 346 severities turned out to be the same number.
+    """
+    n = len(xs)
+    if n < 8:
+        return None
+
+    def rank(v):
+        order = sorted(range(len(v)), key=lambda i: v[i])
+        out = [0.0] * len(v)
+        i = 0
+        while i < len(order):
+            j = i
+            while j + 1 < len(order) and v[order[j + 1]] == v[order[i]]:
+                j += 1
+            avg = (i + j) / 2.0 + 1
+            for k in range(i, j + 1):
+                out[order[k]] = avg
+            i = j + 1
+        return out
+
+    rx, ry = rank(xs), rank(ys)
+    mx, my = sum(rx) / n, sum(ry) / n
+    sx = math.sqrt(sum((a - mx) ** 2 for a in rx))
+    sy = math.sqrt(sum((b - my) ** 2 for b in ry))
+    if sx == 0 or sy == 0:
+        return 0.0
+    return sum((a - mx) * (b - my) for a, b in zip(rx, ry)) / (sx * sy)
+
+
+def spearman_ci(pairs, resamples=None, seed=0, lo_q=0.025, hi_q=0.975):
+    """A percentile bootstrap interval for Spearman, at the measured-stable resample count."""
+    import random as _random
+    if len(pairs) < 8:
+        return (float("nan"), float("nan"))
+    n = resamples or BOOTSTRAP_RESAMPLES
+    r = _random.Random(seed)
+    out = []
+    for _ in range(n):
+        q = [pairs[r.randrange(len(pairs))] for _ in range(len(pairs))]
+        v = spearman([a for a, _b in q], [b for _a, b in q])
+        if v is not None and v == v:
+            out.append(v)
+    if not out:
+        return (float("nan"), float("nan"))
+    out.sort()
+    return (out[int(lo_q * len(out))], out[int(hi_q * len(out)) - 1])
+
+
 def enough_variation(values, min_distinct=5, min_share=0.02):
     """Is this predictor varied enough for a correlation to mean anything?
 

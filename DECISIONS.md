@@ -2751,3 +2751,24 @@ D-159 changed the scoring convention but verified only two skills under it. **Ev
 **`sidechain_environment` moves from "skipped by the variation guard" to "abstains on 343 of 346"** - the same conclusion by a cleaner mechanism. It was never a 346-row predictor whose values happened to be constant; it is a 3-row predictor that says so. **The guard was right for the wrong reason, and the row-level rule now gets it right for the right one.**
 **ONE PIECE OF HONESTY ABOUT PRECISION.** `physics_verdict`'s interval came out **[+0.203, +0.501]** last tick and **[+0.194, +0.495]** this tick - the same computation with a different bootstrap seed. **So the interval's own endpoints are stable only to about +/-0.01**, and quoting them to three decimals overstates what 300 resamples on 146 points can resolve. The page now carries **[+0.19, +0.50]** for that reason.
 Page corrected in the same tick: the table's `physics_verdict` row reads **146 / +0.3513 / [+0.19, +0.50]** with "abstains on the rest", and the `sidechain_environment` row now says it declares the remainder outside its domain rather than describing a constant.
+
+## D-161 (2026-12-03, tick 99): measured how many bootstrap resamples an interval needs. At 300 - what every interval this session used - the lower endpoint moves 0.0278 between seeds.
+D-160 noticed an interval shifting between two bootstrap seeds and estimated the drift at about +/-0.01. **Measured properly it is worse, and the measurement is the point.** Read method: `physics_verdict`'s 146 validation points, percentile bootstrap, five seeds at each resample count, reporting the **spread** of each endpoint - max minus min - which is how much the published interval depends on a number nobody chose deliberately.
+| resamples | lower-endpoint spread | upper-endpoint spread | seconds (5 seeds) |
+|---|---|---|---|
+| **300** | **0.0278** | 0.0143 | 0.3 |
+| 1,000 | 0.0143 | 0.0146 | 0.9 |
+| 3,000 | 0.0104 | 0.0067 | 2.9 |
+| **10,000** | **0.0036** | **0.0024** | 9.6 |
+**At 300 resamples the lower endpoint moves by nearly three hundredths between seeds.** So `[+0.203, +0.501]`, which I published, asserted a third decimal that was **noise dressed as precision** - the lower bound could as easily have printed +0.19 or +0.22. At 10,000 both endpoints settle inside 0.004, and **two decimals are earned.** The cost is about **two seconds per interval.**
+**FIXED DURABLY, NOT NOTED.** `BOOTSTRAP_RESAMPLES = 10000` and a `spearman_ci()` now live in `harness/score_skills_on_val.py`, with the table above in the docstring so the number is defended rather than asserted. Every interval in this session was computed by an **inline** bootstrap in whichever script needed one, at 300, which is exactly how an unexamined default spreads.
+**AND I CAUGHT A BROKEN HELPER BEFORE ANYTHING USED IT.** My `spearman_ci()` called a `spearman()` that did not exist in that module - all my rank correlations had been inline too. Added it, with average ranks for ties, which is the property D-157 relied on.
+**THE STANDING NUMBERS, at a converged interval and two decimals:**
+| skill | n | rho | 95% |
+|---|---|---|---|
+| **physics_verdict** | 146 | **+0.3513** | **[+0.20, +0.49]** clears zero |
+| evo_conservation | 275 | +0.0180 | [-0.10, +0.14] crosses zero |
+| evo_substitution_prior | 346 | +0.0108 | [-0.09, +0.11] crosses zero |
+| evo_witness | 275 | +0.0052 | [-0.11, +0.12] crosses zero |
+**The conclusions are unchanged** - one skill clears zero, three do not - which is the reassuring part: **the interval was imprecise, not wrong.**
+**ONE INCONSISTENCY LEFT ON THE PAGE, stated rather than hidden.** The three-way matched panel-wide figures from D-132 - ours **+0.2039** [+0.107, +0.283], PolyPhen +0.0885, SIFT +0.0150 over 484 changes - were computed at **300 resamples** like everything else, so their endpoints are good to roughly three hundredths and no better. They are not recomputed here. **Their point estimates are unaffected**, and the committed convention they used was never touched by the D-159 contamination.
