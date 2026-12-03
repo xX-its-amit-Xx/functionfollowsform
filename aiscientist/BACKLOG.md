@@ -41,7 +41,9 @@
       `frac` SELECTED over 0.20-0.45, while ours applies the fixed cut to the prediction. A tuned
       top-k MCC and a threshold MCC are different statistics. Cross-team claims are still blocked,
       but by the call rule rather than by stop-gains - fixable by scoring both at a common rule.
-- [ ] **Build `ffff-val`**, the validation box, with targets DISJOINT from proto5's (BRCA1, HNRNPU,
+- [x] **Build `ffff-val`: DONE** - it exists with EEF2, NF1, FBXO42, disjoint from the graded three,
+      and has been the basis of every skill measurement since. (Was still marked open.) Original note:
+      the validation box, with targets DISJOINT from proto5's (BRCA1, HNRNPU,
       MED12). Assert disjointness in the build script. Blocks all skill tuning.
 - [x] **Measure the ceiling for each box separately** (D-154, tick 91). Replicate ceiling, Spearman,
       BE3 against BE4 on the same change and cell line: box-wide (39 genes) **+0.8410**, test box
@@ -56,10 +58,16 @@
 - [ ] Track 3: network skill — apoptosis pathway bank, sub-interactome inference, propagation.
 - [ ] Apoptosis pathway bank: curate the known routes first, from primary sources, before generating
       any hypothetical ones.
-- [ ] Harness adapters so the box's agent can call each skill as a tool.
+- [x] **Harness adapters: DONE** (ticks 84-88, D-147 to D-151). All ten adapters are called through
+      `as_call`, their answers read through `ordered_number_of`, and each one's abstention reason is
+      recorded. Six abstain by design; one publishes a constant; three score.
 - [ ] Live trace sync: budget decisions and notebook entries streaming to the dashboard.
 - [ ] Fetch the remaining priority assay datasets (ERBB2 abundance, HRAS activity, KRAS binding:LZTR1).
-- [ ] Perturb-seq: no public set with endogenous base edits was found (two searches, u6). Re-check
+- [x] **Perturb-seq / single-cell base-edit sets: FOUND ONE (D-184, tick 122).** scSNV-seq, Genome
+      Biology 2024, doi:10.1186/s13059-024-03169-y - couples single-cell GENOTYPING with
+      transcriptomics so the variant is read rather than inferred from the guide. Keywords include
+      'Base editor'; demonstrated across JAK1. Read ABSTRACT only. Its stated motivation is our own
+      attribution finding: 'genotypes cannot be accurately inferred from guide RNA identity alone'.
       the new consortium releases Amit mentioned.
 
 - [x] **Single-edit-guide stratification: DONE (D-165, tick 103).** The answer is PROTEIN SIGNAL,
