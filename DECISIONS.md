@@ -3011,3 +3011,20 @@ Before writing D-174's finding up for anyone, the question of **who owns it**. *
 **So D-174 is a finding about our own box design, not a bug report for the organizers.** That matters for how it should be written up: it belongs in our own record and in any future deck as **a limitation we found in our own metric**, not in the note we drafted for the core team about `check`'s write-back loop (D-135), which genuinely is theirs.
 **NOT ESTABLISHED, and I am not claiming it:** whether the framework offers a size-weighted aggregate we could have used instead. A narrow grep for weighting in `src/broadbox/` returned nothing, but that grep ran as the guard went to HALT, it covered only a few terms, and **absence from one grep is not absence from the framework** - the rule this session has applied to a dozen other negatives. **Open.**
 **THE TICK STOPPED HERE.** The guard returned **HALT** - RAM 18.4 GB free at 15%, commit charge 94%, 59 Claude processes - and the loop's instruction is to stop on HALT. The query above was already running when the guard was read. **No dashboard rebuild, no deploy.** C: holds 20.4 GB so the 2 GB floor is not the cause; **D: has fallen to 0.5 GB**, its lowest yet, which is worth watching but is not what the loop stops on.
+
+## D-176 (2026-12-03, tick 114): closed the open question - nothing in the framework forced our metric choice - and found the same oversight written into the box twice more. Every declared tie width is 4 to 12 times below its own noise.
+D-175 left two things unestablished. Both are now settled. **Read method: `sandbox.py` for the arithmetic, `sandbox.json` for the declarations, and simulation at the measured 14% fatal rate for the bands.**
+**1. WE COMPUTE THE MEAN OURSELVES.** `starter/sandboxes/ffff-proto6/sandbox.py:691`: `out["mean_missense_mcc"] = scored(float(np.mean(missense_mccs)), ...)`. **An unweighted `np.mean`, in our own code.** The framework supplies `over` and `reads` as declarations for `check` to reason about; the arithmetic is ours. **So nothing in BroadBox forced the unweighted mean, and D-174's defect was a free choice.**
+**2. AND THE SAME OVERSIGHT IS IN THE `ties_within` DECLARATIONS, which I had not looked at.** `ties_within` is contract 10.7 - **the smallest difference that counts as real.** Simulated against each metric's own chance band:
+| metric | declared | chance band | ratio |
+|---|---|---|---|
+| **`mean_missense_mcc`** (primary) | **0.05** | **+-0.310** | **6.2x** |
+| `mcc_missense_<EEF2>` (n=33) | 0.08 | +-0.418 | 5.2x |
+| `mcc_missense_<FBXO42>` (n=15) | 0.08 | +-0.681 | 8.5x |
+| `mcc_missense_<NF1>` (n=6) | 0.08 | **+-1.000** | **12.5x** |
+| `spearman_<GENE>` (n=36) | 0.08 | +-0.325 | 4.1x |
+| `mcc_stopgain_<GENE>` | **0.3** | small n | the only realistic one |
+**EVERY DECLARED TIE WIDTH IS 4 TO 12 TIMES SMALLER THAN THE NOISE OF THE METRIC IT GOVERNS.** We told the grader that a 0.05 difference on the headline is real when a coin flip moves it +-0.31. **Two agents 0.06 apart would be called distinguishable; they are not.**
+**AND THE ONE REALISTIC VALUE IS THE TELL.** `mcc_stopgain_<GENE>` is declared at **0.3**, which is about right for its small n. **So the noise WAS thought about - for the small controls, and not for the headline.** That is more instructive than uniform carelessness: it shows the habit was available and simply not applied where it mattered most.
+**The primary's band was simulated as the MEAN of three coefficients, not as one**, because averaging three narrows it from +-0.42-1.00 to +-0.31. Comparing a tie width on a mean against a single-gene band would have overstated the ratio - the same two-different-things error this session keeps producing, avoided here by simulating the actual statistic.
+**AN OPERATIONAL FINDING TOO.** The first `wrangler deploy` reported *"No updated asset files to upload"* and the page still served the old text; **a second deploy fixed it.** My content assertion caught the gap. **Earlier ticks deployed and verified in one breath and may simply have been lucky** - the verification step is load-bearing, not ceremony, and one deploy is not always enough.
