@@ -62,11 +62,13 @@
 - [ ] Perturb-seq: no public set with endogenous base edits was found (two searches, u6). Re-check
       the new consortium releases Amit mentioned.
 
-- [ ] **RE-RUN THE 760-CHANGE POWER TEST RESTRICTED TO SINGLE-EDIT GUIDES** (D-069), and again
-      stratified by edit count. At two edits the silent fatal rate equals the missense one (11.7% vs
-      11.8%), so the label there carries almost no protein information. This decides whether
-      physics_verdict's +0.572 is protein signal or editing burden - and with it, how much of task 1
-      is real. Nothing else should be built on D-068 until this is run.
+- [x] **Single-edit-guide stratification: DONE (D-165, tick 103).** The answer is PROTEIN SIGNAL,
+      not editing burden. physics_verdict on the continuous target, by the edit count of a change's
+      guides: single-edit only **+0.1386 [+0.07, +0.21]** on 843 changes, clearing zero; any 2-edit
+      guide **+0.0264 [-0.06, +0.11]** on 528, crossing it; any 3-edit **-0.0174** on 41. The signal
+      is strongest where the label is cleanest and gone where it is confounded - the opposite of
+      what editing burden would produce. NOT reproduced: the +0.572 this item cites, which is a
+      different metric on a different set and was not re-derived.
 - [ ] **SELL THE SILENT-GUIDE ROWS AS A PURCHASABLE NEGATIVE CONTROL** (D-069): 10,716 rows, not
       held-out truth about any protein change, and the one purchase that lets an agent discover the
       editing-burden floor rather than being told it. Sell `n_edits` alongside.
