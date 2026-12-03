@@ -2936,3 +2936,20 @@ D-169 established that a panel-wide correlation flatters a residue-level claim b
 **SO THE ERROR I SPENT SEVERAL TICKS CHASING WAS IN MY OWN MEASUREMENT SCRIPTS, NOT IN THE BOX.** My skill-scoring harness pooled 36 genes into one correlation; the box never does. **The box was designed correctly on exactly the point my analysis got wrong** - which is worth recording in that direction, because the comfortable version of this entry would have been a bug report about the box.
 **AND ONE DESIGN DETAIL WORTH KEEPING, from reading the definitions rather than the names.** `spearman_<GENE>` states that *"every held-out change stays in this one"*, unlike the MCC metrics which score only the changes whose outcome is fatal-or-tolerated. **So the box already contains the pair of measures this session kept rediscovering**: a threshold metric on a filtered subset, and a rank metric on everything. D-156 found those two disagreeing in SIGN on NF1; the box had provided both from the start, side by side, for exactly that reason.
 **What this does not say:** that the box is right about everything. It says it is right about per-protein aggregation and about carrying both a threshold and a rank measure. E7 and D2 remain unanswered, 34% of its graded changes are unattributable (D-167), and task 1's 30-change scoring set still sits inside a +-0.38 chance band.
+
+## D-171 (2026-12-03, tick 109): scored our skill on the HELD-OUT set with the box's own metrics for the first time. +0.0621, not +0.3513 - the published number was the practice score.
+D-170 showed the box's metrics differ from my harness's conventions: `spearman_<GENE>` keeps **every** held-out change, undetermined and stop-gain included, while the MCC keeps only **missense** changes whose outcome is fatal or tolerated. **In 109 ticks nobody - me - had scored our skill on the held-out set using those definitions. Read method: `private/<GENE>_cases.json` for the inputs, `private/lfc.csv` for the truth, `physics_verdict` for the prediction at its own declared `fatal_score_cut` of 1.3, and the box's own metric definitions.**
+| gene | held-out | spearman (box's) | missense fatal-or-tolerated | MCC (box's) |
+|---|---|---|---|---|
+| EEF2 | 36 | -0.0418 | 33 | +0.0833 |
+| **NF1** | 36 | -0.1282 | **6** | **-0.3162** |
+| FBXO42 | 36 | +0.2311 | 15 | +0.4193 |
+| **mean_missense_mcc - THE BOX'S HEADLINE** | | | | **+0.0621** |
+| mean of the three rank correlations | | **+0.0203** | | |
+**+0.3513 IS A PRACTICE SCORE. +0.0621 IS THE EXAM SCORE.** They are not in contradiction: the first is over the **146 measurable** changes - the ones deliberately **not** held out, which is what a skill can legitimately be developed against - and the second is over the **108 held-out** changes, which is what the box grades. **I have been publishing the practice score for a hundred ticks without ever labelling it as one.**
+**AND THE EXAM SCORE IS INSIDE THE CHANCE BAND.** Task 1's band is +-0.38 over 30 scored changes (D-059), and here the per-gene scorable counts are **33, 15 and 6**. An MCC on **six** changes, as NF1 has, is not a measurement; its -0.3162 should be read as noise, and FBXO42's +0.4193 on 15 only slightly less so. **The honest summary is that our skill does not demonstrably beat chance on the held-out set of the validation box.**
+**WHAT THIS DOES AND DOES NOT OVERTURN.**
+- **It does not make +0.3513 wrong.** That number is correctly measured on a real set, and the within-gene check of D-169 confirmed it is residue-level rather than gene-level. It is the right number for the question *"does this skill carry signal on changes we can see?"*
+- **It does overturn any reading of +0.3513 as what the box would award.** Those are different questions and I had let them blur.
+- **It sharpens D-167.** A third of graded changes being unattributable, a 30-change scoring set, and a +-0.38 band together predict exactly this: a skill with real signal on measurable changes landing inside the band on held-out ones.
+**The page now carries both numbers with the distinction named.** The practice score was there alone; the exam score was not there at all.
