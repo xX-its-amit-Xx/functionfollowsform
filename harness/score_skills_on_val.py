@@ -188,6 +188,12 @@ def _batch(f, chs, wrap=lambda l: l):
 # concluded that one adapter of ten emitted a number, when six do and most of them nest it.
 SEVERITY_KEYS = (
     "score", "severity", "penalty", "damage",
+    # `damage_order_score` added 2026-12-02 (D-148). sidechain_environment publishes it next to
+    # `damage_order_score_is_not_a_probability`, so it is explicitly an ORDERING and nothing more,
+    # which is what a Spearman measure needs. It was ignored only because the key was absent here.
+    # Reading it changes NO number on the validation box: that skill reports `fires: false` on 343 of
+    # the 346 validation changes, so there are 3 points to be had and none to be reported.
+    "damage_order_score",
     "subst_logodds_bits", "prior_log2_odds", "jsd_bits", "llr",
 )
 # Fields that must never be used as a severity: they are metadata, or the skill's own validation
@@ -241,6 +247,26 @@ def committed(obj):
         if isinstance(v, str) and any(a in v.lower() for a in ABSTAIN_VERDICTS):
             return False
     return True
+
+
+def enough_variation(values, min_distinct=5, min_share=0.02):
+    """Is this predictor varied enough for a correlation to mean anything?
+
+    WHY THIS GUARD EXISTS (D-148). `sidechain_environment` publishes `damage_order_score` on every
+    change, but reports `fires: false` on 343 of the 346 validation changes - and on those 343 the
+    score is a SINGLE CONSTANT (SD 0.0000, one distinct value in each non-firing group). Scoring it
+    over the full set would report a 3-point signal diluted by 343 ties, which is worse than not
+    reading the key at all: it would look like a measured near-zero rather than like no measurement.
+
+    A rank correlation is undefined on a constant and meaningless on something close to one. So a
+    predictor qualifies only if it takes at least `min_distinct` distinct values AND they are at least
+    `min_share` of its length. Returns (ok, n_distinct) so the caller can say WHY it was skipped.
+    """
+    vals = [v for v in values if v is not None]
+    if not vals:
+        return False, 0
+    d = len(set(vals))
+    return (d >= min_distinct and d >= min_share * len(vals)), d
 
 
 def ordered_number_of(obj):

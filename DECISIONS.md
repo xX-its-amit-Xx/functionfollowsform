@@ -2528,3 +2528,34 @@ D-146 named this work and deliberately did not rush it. **Done for the two skill
 **TWO RESULTS, AND THE SECOND COSTS US.**
 1. **The recovered skill lands at chance, exactly as it says of itself.** +0.0108 over 346, interval spanning zero. The fix did not flatter us; it confirmed a skill's own honest self-assessment, which is the best evidence yet that these skills report themselves accurately.
 2. **`physics_verdict` falls from +0.3513 to +0.2180** once the 58% of changes it declines to commit on are included. +0.2180 also matches what tick 56 measured independently, so the two agree. **Both numbers are real and answer different questions** - how well does it rank what it will call, versus how well does it rank the whole set - **and the live page and the judge deck were quoting the first without its coverage.** The page now carries both with their denominators. This is the denominator discipline I have applied to VEP five times, turned on our own number, and it costs 0.13.
+
+## D-148 (2026-12-02, tick 85): finished the wiring. NONE of the remaining seven was a plumbing gap - they abstain, with reasons - and the one number I did recover is a constant, so the scorer now refuses it.
+**FIRST, A CORRECTION TO D-146.** I claimed two skills were "called with the wrong argument shape". **`as_call()` already tries every shape** - its own docstring says the signatures *"were READ, not inferred, after a round of signature-guessing produced nine unscorable skills and broke the one that had worked."* My tick-83 **diagnosis** table took only the FIRST candidate and broke, so the "wrong shape" errors came from a shape the harness never uses. The scoring table was sound; **the explanation I attached to it was not.**
+**CALLED PROPERLY, the seven say this - read method each adapter through the full `as_call` loop, full unfiltered return:**
+| skill | what it actually returns |
+|---|---|
+| `evo_conservation` | `None` - no answer |
+| `evo_coupling` | `verdict: position_not_measured_in_alignment` |
+| `backbone_geometry` | `call: physics_has_nothing_to_say` |
+| `route_bank` | `None` - no answer |
+| `scorability` | `verdict: unattributable` |
+| `propagate` | *"ABSTAIN. EEF2 D14N: no deposited structure places any partner at this residue. **That is a property of what has been crystallised, not an absence**"* |
+| `sidechain_environment` | **`damage_order_score`** - a real number the harness was not reading |
+**`propagate` makes D-129's own argument unprompted**, in its own output: an absence in the structural record is a fact about what has been crystallised. **Six of seven genuinely abstain. None is a plumbing gap.**
+**THE SEVENTH LOOKED LIKE ONE AND IS NOT.** Added `damage_order_score` to `SEVERITY_KEYS` - justified by its own neighbouring field `damage_order_score_is_not_a_probability`, i.e. the skill says it is an ordering and nothing more. Suddenly "orderable 346 of 346". **Then I checked whether the number varies:**
+| fires | in domain | n | distinct values | SD |
+|---|---|---|---|---|
+| true | true | **3** | 2 | 0.3300 |
+| false | true | 79 | **1** | **0.0000** |
+| false | false | 264 | **1** | **0.0000** |
+**It is a single constant everywhere the skill does not fire.** Scoring it over 346 would report a 3-point signal diluted by 343 ties - **worse than not reading the key**, because it would look like a measured near-zero instead of like no measurement.
+**SO THE FIX WENT INTO THE SCORER, NOT THE SKILL.** Added `enough_variation()`: a predictor qualifies only if it takes at least 5 distinct values and they are at least 2% of its length. A rank correlation is undefined on a constant and meaningless near one. **The guard catches this case automatically and says why.**
+**THE SETTLED STANDING ON THE VALIDATION BOX:**
+| skill | orderable | distinct | rho | 95% |
+|---|---|---|---|---|
+| **physics_verdict** | 346 | 45 | **+0.2180** | **[+0.118, +0.306]** |
+| evo_substitution_prior | 346 | 337 | +0.0108 | [-0.091, +0.108] |
+| evo_witness | 275 | 201 | +0.0052 | [-0.093, +0.106] |
+| sidechain_environment | 346 | **3** | **skipped** | only 3 distinct values |
+| the other six | 0 | - | - | abstain on every change |
+**One skill of ten carries signal. Six abstain outright with stated reasons, two are at chance, one publishes a constant.** That is the whole of our skill set on genes it was not built against, and **the only genuine harness bug in it was the single filter fixed last tick.**
