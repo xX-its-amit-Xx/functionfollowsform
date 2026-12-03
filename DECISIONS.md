@@ -2839,3 +2839,22 @@ BACKLOG line 65 was explicit and I had left it for a hundred ticks: *"RE-RUN THE
 **AND A SECOND THING FALLS OUT, which is the part I did not expect.** The skill's correlation is indistinguishable from zero on exactly the stratum where the **assay's own silent/missense rates converge.** Two independent accounts of where the label is uninformative - one from the screen's control changes, one from a structural skill that has never seen them - **agree.**
 **NOT REPRODUCED, and said plainly: the +0.572 the backlog cites.** That is a different metric on a different set, probably an AUROC or an MCC on the labelled subset, and **I did not re-derive it.** Everything above is Spearman on the continuous target. The backlog item is closed on the question it asked - protein signal or editing burden - **not on that number**, and the entry says so.
 Page updated in the same tick; the finding is on its face with the falsifiable prediction stated before the numbers.
+
+## D-166 (2026-12-03, tick 104): the editor adds NO label noise. The ceiling is flat across edit counts, so the signal lost on multi-edit changes is attribution, not measurement.
+D-165 found physics_verdict's correlation clearing zero on single-edit changes (+0.1386) and crossing it on two-edit ones (+0.0264). **The obvious objection: multi-edit changes are simply measured worse.** Tested directly, because the replicate ceiling involves no predictor at all - it asks how well **one base editor's value predicts the other's on the same change**, i.e. the label's agreement with itself. **Read method: `features/residue_features.csv` joined to `private/guide_edits.csv`, box genes only, 10,000 resamples.**
+| stratum | paired changes | ceiling | 95% |
+|---|---|---|---|
+| **single-edit only** | 1,855 | **+0.8327** | [+0.81, +0.85] |
+| **any 2-edit** | 1,154 | **+0.8477** | [+0.83, +0.87] |
+| any 3-edit | 72 | +0.7689 | [+0.64, +0.85] |
+| no guide record | 379 | +0.8575 | [+0.82, +0.89] |
+| all together | 3,460 | +0.8410 | |
+**THE OBJECTION IS DEAD. A two-residue label is measured just as reliably as a one-residue label** - very slightly MORE reliably, with overlapping intervals. **So the editor contributes no label noise.**
+**WHICH MAKES THE D-165 RESULT MEAN SOMETHING QUITE DIFFERENT, AND BETTER.** The signal lost on multi-edit changes is **not noise. It is attribution.** The screen faithfully and reproducibly measures what two simultaneous amino-acid changes do to a cell. That number is real, repeatable, and **simply not about either residue alone.** A predictor asked "what does changing residue 103 do" cannot be scored against it, however cleanly it was measured.
+**"REPRODUCIBLE BUT UNATTRIBUTABLE" IS A DIFFERENT FAILURE FROM "NOISY", AND THIS BOX CONTAINS BOTH.** Low-pLDDT regions give us noise. Multi-edit guides give us attribution loss. **They need different remedies** - more replicates fix the first and cannot touch the second - and conflating them is how a benchmark ends up averaging away a third of its own signal.
+**AND FOUR INDEPENDENT LINES NOW AGREE ON THE SAME STRATUM**, which is the part worth keeping:
+1. The **assay's own controls**: at two edits silent and missense changes die at nearly the same rate, 11.7% against 11.8% (D-069).
+2. **physics_verdict**: correlation crosses zero there (D-165).
+3. **The replicate ceiling**: flat, so the measurement is sound (this entry).
+4. **Our `scorability` skill**: returns the verdict **`unattributable`** - it had already named the category, before any of this was measured.
+**That convergence is the strongest internal-consistency evidence in the project**, and none of the four was built from the others.
