@@ -58,7 +58,7 @@ def spearman(xs, ys):
     return num / (da * db) if da and db else float("nan")
 
 
-def boot_sp(xs, ys, n=300, seed=37):
+def boot_sp(xs, ys, n=10000, seed=37):
     r = random.Random(seed)
     out = []
     for _ in range(n):

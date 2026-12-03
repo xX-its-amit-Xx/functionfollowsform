@@ -2789,3 +2789,22 @@ D-161 left this inconsistency named rather than fixed: the three-way matched fig
 | VEP SIFT | 1,147 | -0.0043 | [-0.062,+0.055] and alike | crosses zero, stably |
 **So D-129's PolyPhen and SIFT numbers both survive convergence.** PolyPhen has a real, small panel-wide signal on the 1,098 changes it covers. It straddles zero only on the **484-change** three-way matched subset, and the subset is smaller **because it requires PolyPhen, SIFT and our skill all to have answered**. **The difference is n, not the tool** - and saying "PolyPhen is at zero" would have been the overclaim.
 **WHAT THIS LEAVES.** Ours clears zero panel-wide and on the validation box, and **crosses it on the test targets** - [-0.06, +0.29] on 121 changes, which was true before and is now stated at a precision that can be defended. Page updated in the same tick with the straddle disclosed on its face, including the five seed values.
+
+## D-163 (2026-12-03, tick 101): a caveat over the whole record - EVERY interval logged before D-161 came from 300 to 600 resamples, so read its endpoints to one decimal, not three.
+D-161 and D-162 fixed the intervals on the live page and in the skill table. **The durable record was still wrong in the same way, and it is the thing a successor reads.** Counted: `DECISIONS.md` holds **84 intervals printed to three decimals** and 30 to two.
+**AND SIX HARNESS SCRIPTS WERE STILL BOOTSTRAPPING INLINE, each with its own small default. Read method: `grep` for inline `boot` definitions and resample counts across `harness/*.py`.**
+| script | was | now |
+|---|---|---|
+| `abstention_conventions.py` | 400 | **10,000** |
+| `continuous_target.py` (`boot_sp`) | 300 | **10,000** |
+| `ensemble_two_signals.py` | 600 | **10,000** |
+| `nonlabel_line_check.py` | 600 | **10,000** |
+| `per_gene_selector.py` | 400 | **10,000** |
+| `plddt_gate.py` | 400 | **10,000** |
+All six now carry the measurement in a comment beside the number, so the default is defended rather than inherited. **Every file was re-parsed before writing**, and `continuous_target.py` - which every measurement in this session imports - was smoke-tested afterwards: `universe()` still returns **2,885** changes.
+**THE CAVEAT, which applies to this entire file above D-161.** At 300 resamples the 95% interval's **lower endpoint moves 0.0278 between random seeds**; at 400-600 it is roughly 0.014 to 0.020. So:
+- **Every interval logged before D-161 is reliable to about one decimal.** Its third digit, and often its second, is the seed's doing.
+- **Point estimates are NOT affected.** Those are deterministic; only the intervals were resampled.
+- **No conclusion in this file is known to change**, because the two cases where an endpoint mattered were both checked at convergence: `physics_verdict` still clears zero (D-161) and PolyPhen's panel-wide bound turns out to straddle it (D-162). The rest were not close enough to the boundary for a hundredth to matter - **but that is an argument from distance, not a recomputation, and it is offered as such.**
+- **Converged intervals in this record are D-161, D-162 and anything after.**
+**One cost recorded honestly:** `per_gene_selector.py` bootstraps per gene, so at 10,000 resamples it will be roughly twenty times slower than before. It was not re-run this tick. **If it becomes the bottleneck, the right fix is to lower the count deliberately and say so, not to let an unexamined default decide the precision of a published number** - which is exactly how this happened the first time.

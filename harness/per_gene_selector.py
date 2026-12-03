@@ -56,7 +56,10 @@ def spearman(xs, ys):
     return num / (da * db) if da and db else float("nan")
 
 
-def boot(xs, ys, n=400, seed=43):
+def boot(xs, ys, n=10000, seed=43):
+    # resamples raised to 10,000 on 2026-12-03 (D-161/D-163): measured on 146 points, the 95%
+    # interval's LOWER endpoint moves 0.0278 between seeds at 300 and 0.0036 at 10,000, so the
+    # three decimals these scripts printed were noise. Costs about two seconds per interval.
     r = random.Random(seed)
     out = []
     for _ in range(n):

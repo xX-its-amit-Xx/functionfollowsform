@@ -65,7 +65,10 @@ def spearman(xs, ys):
     return 0.0 if sx == 0 or sy == 0 else sum((a - mx) * (b - my) for a, b in zip(rx, ry)) / (sx * sy)
 
 
-def boot(pairs, n=400, seed=17):
+def boot(pairs, n=10000, seed=17):
+    # resamples raised to 10,000 on 2026-12-03 (D-161/D-163): measured on 146 points, the 95%
+    # interval's LOWER endpoint moves 0.0278 between seeds at 300 and 0.0036 at 10,000, so the
+    # three decimals these scripts printed were noise. Costs about two seconds per interval.
     r = random.Random(seed)
     out = []
     for _ in range(n):
