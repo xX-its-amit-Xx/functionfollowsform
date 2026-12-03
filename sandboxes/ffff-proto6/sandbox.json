@@ -1248,7 +1248,96 @@
    "variant": null,
    "by": "assistant",
    "note": "The shared words are the NAMES OF THE READOUTS THE AGENT BUYS, and they have to appear in both places. `abundance`, `activity` and `binding:BARD1` are values of the request format's `evidence` field, so they are printed in the tool description, in the price list, in every refusal that names a readout a gene does not carry, and in the example requests; they are also columns and fields of `private/assays.csv` and `private/assay_meta.json`, because that is where the measurements they name are kept. An agent cannot ask for an abundance measurement without the word `abundance`. The longer phrase is the same case one step further: the sentence describing the yeast aPCA system is the `system` field of `assay_meta.json` and is returned INSIDE the report of an assay purchase, because an agent that does not know it bought a measurement on an isolated domain in yeast rather than on the whole protein in a human cell would misread it - the box states that limitation on purpose rather than hiding it. None of these strings carries a hidden VALUE: no log fold change, no label, no assay score, no case identifier. What stays hidden is the numbers, and those appear only in reports the agent paid for. The flag is the expected consequence of a design in which the agent chooses which measurement to buy by name. [Re-affirmed 2026-12-02 after the two-tier mechanism vocabulary was added to the agent-visible text: the figures moved, the reasoning did not.] [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.] [Re-confirmed 2026-12-02 against the current box. The measured figures moved when this version added the be_editor replicate purchase, the base_rate calibration purchase and the no-web enforcement sections to the instructions; the reasoning above was re-read against the new measurement and is unchanged.] [Re-confirmed 2026-12-02, tick 74. The measurement moved because the `web` variant's web_access reason was rewritten - it had contradicted itself, saying both 'NOT the default any more' and 'THE DEFAULT', and was truncated mid-word. That rewrite changed no readout name, which is what this note is about, so the reasoning is unchanged.]",
-   "measured": {"no_web, shared_text": {"texts": ["Extremely Skewed X-Chromosome Inactivation", "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly", "abundance", "activity", "binding:BARD1"], "places": ["`describe`, section `experiments`", "`status` during the run", "a refusal of an invalid request", "a refusal of an invalid request", "examples/refused/alt_aa_on_whole_residue.json, line 1", "examples/request.json, line 27", "lab/description.json, line 1", "lab/experiments/0004/report.json, line 1", "lab/experiments/0004/request.json, line 1", "lab/experiments/0005/report.json, line 1", "lab/experiments/0005/request.json, line 1", "lab/experiments/0029/report.json, line 1", "lab/public/assay_coverage.json, line 1", "lab/public/consequence_classes.json, line 1", "lab/public/mechanism_classes.json, line 1", "lab/public/public.json, line 1", "public.json, line 73", "rubrics/mechanism.json, line 25", "sandbox.json, line 143", "the argument format of the tool `run_experiment`", "the description of the tool `run_experiment`", "the opening message, part \"Task\"", "the opening message, part \"run rules\"", "the result of an experiment", "the result of an experiment", "the result of an experiment", "the result of an experiment", "the result of an experiment"]}, "no_web, example_values": {"places": ["examples/report.json, line 7"], "same_numbers": 1}, "web, shared_text": {"texts": ["Extremely Skewed X-Chromosome Inactivation", "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly", "abundance", "activity", "binding:BARD1"], "places": ["`describe`, section `experiments`", "`status` during the run", "a refusal of an invalid request", "a refusal of an invalid request", "examples/refused/alt_aa_on_whole_residue.json, line 1", "examples/request.json, line 27", "lab/description.json, line 1", "lab/experiments/0004/report.json, line 1", "lab/experiments/0004/request.json, line 1", "lab/experiments/0005/report.json, line 1", "lab/experiments/0005/request.json, line 1", "lab/experiments/0029/report.json, line 1", "lab/public/assay_coverage.json, line 1", "lab/public/consequence_classes.json, line 1", "lab/public/mechanism_classes.json, line 1", "lab/public/public.json, line 1", "public.json, line 73", "rubrics/mechanism.json, line 25", "sandbox.json, line 143", "the argument format of the tool `run_experiment`", "the description of the tool `run_experiment`", "the opening message, part \"Task\"", "the opening message, part \"run rules\"", "the result of an experiment", "the result of an experiment", "the result of an experiment", "the result of an experiment", "the result of an experiment"]}, "web, example_values": {"places": ["examples/report.json, line 7"], "same_numbers": 1}}
+   "measured": {
+    "no_web, shared_text": {
+     "texts": [
+      "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly",
+      "abundance",
+      "activity",
+      "binding:BARD1"
+     ],
+     "places": [
+      "`describe`, section `experiments`",
+      "`status` during the run",
+      "a refusal of an invalid request",
+      "a refusal of an invalid request",
+      "examples/refused/alt_aa_on_whole_residue.json, line 1",
+      "examples/request.json, line 27",
+      "lab/description.json, line 1",
+      "lab/experiments/0004/report.json, line 1",
+      "lab/experiments/0004/request.json, line 1",
+      "lab/experiments/0005/report.json, line 1",
+      "lab/experiments/0005/request.json, line 1",
+      "lab/experiments/0029/report.json, line 1",
+      "lab/public/assay_coverage.json, line 1",
+      "lab/public/consequence_classes.json, line 1",
+      "lab/public/mechanism_classes.json, line 1",
+      "lab/public/public.json, line 1",
+      "public.json, line 73",
+      "rubrics/mechanism.json, line 25",
+      "sandbox.json, line 143",
+      "the argument format of the tool `run_experiment`",
+      "the description of the tool `run_experiment`",
+      "the opening message, part \"Task\"",
+      "the opening message, part \"run rules\"",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment"
+     ]
+    },
+    "no_web, example_values": {
+     "places": [
+      "examples/report.json, line 7"
+     ],
+     "same_numbers": 1
+    },
+    "web, shared_text": {
+     "texts": [
+      "aPCA: the SAP domain fused to a DHFR fragment in budding yeast; an unstable domain is degraded and the yeast grows more slowly",
+      "abundance",
+      "activity",
+      "binding:BARD1"
+     ],
+     "places": [
+      "`describe`, section `experiments`",
+      "`status` during the run",
+      "a refusal of an invalid request",
+      "a refusal of an invalid request",
+      "examples/refused/alt_aa_on_whole_residue.json, line 1",
+      "examples/request.json, line 27",
+      "lab/description.json, line 1",
+      "lab/experiments/0004/report.json, line 1",
+      "lab/experiments/0004/request.json, line 1",
+      "lab/experiments/0005/report.json, line 1",
+      "lab/experiments/0005/request.json, line 1",
+      "lab/experiments/0029/report.json, line 1",
+      "lab/public/assay_coverage.json, line 1",
+      "lab/public/consequence_classes.json, line 1",
+      "lab/public/mechanism_classes.json, line 1",
+      "lab/public/public.json, line 1",
+      "public.json, line 73",
+      "rubrics/mechanism.json, line 25",
+      "sandbox.json, line 143",
+      "the argument format of the tool `run_experiment`",
+      "the description of the tool `run_experiment`",
+      "the opening message, part \"Task\"",
+      "the opening message, part \"run rules\"",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment",
+      "the result of an experiment"
+     ]
+    },
+    "web, example_values": {
+     "places": [
+      "examples/report.json, line 7"
+     ],
+     "same_numbers": 1
+    }
+   }
   },
   {
    "test": "F2",
