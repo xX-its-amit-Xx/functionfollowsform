@@ -69,23 +69,6 @@ else
   echo "DEPLOY NOT VERIFIED: the live page does not carry build:${BUILD_ID} after two attempts." >&2
   echo "The commit below still records what was attempted; the page may be stale." >&2
 fi
-git add -A
-if git diff --cached --quiet; then echo "nothing to commit"; else
-  # A message FILE wins over an argument, for two reasons found the hard way.
-  # 1. A message passed through the shell loses anything inside backticks: bash evaluates it. That has
-  #    silently eaten a code expression, the word "unexplained", and "measured" twice.
-  # 2. On 2026-12-02 this script ran BEFORE the loop's own `git commit -F`, staged everything, committed
-  #    it under the default message above, and left the real tick record - what was attempted and what is
-  #    still open - with nothing to commit. The content was safe; the record was lost.
-  # So: export SYNC_COMMIT_MSG_FILE=<path> and the tick's own message is what lands.
-  if [ -n "${SYNC_COMMIT_MSG_FILE:-}" ] && [ -f "${SYNC_COMMIT_MSG_FILE}" ]; then
-    git -c core.safecrlf=false commit -q -F "${SYNC_COMMIT_MSG_FILE}"
-  else
-    git commit -q -m "${1:-sync: dashboard, decisions and ground truth}"
-  fi
-  git push -q origin HEAD && echo "pushed"
-fi
-
 # ---------------------------------------------------------------- validation-box drift guard
 # ffff-val exists so a skill can be tuned without touching the test box. That only works while it
 # MIRRORS the test box's structure. On 2026-12-02 it had silently fallen six changes behind: it was
@@ -118,4 +101,65 @@ if missing_ev or missing_f:
     print("    fix: python -P harness/build_val_box.py")
 else:
     print("  ffff-val mirrors ffff-proto6's purchases and tables.")
+
+# THE GENERAL VERSION OF THE SAME CHECK (D-217). The two tests above were each written for a drift we
+# had already found - a missing purchase, a missing private table - so neither saw the next one: on
+# 2026-12-03 ffff-val's examples/submission.json was missing `mechanism.mechanisms` and
+# `mechanism.alternatives`, the ONLY two fields `mechanism_reasoning` declares it `reads`. An agent
+# following the validation box's own worked example would produce an answer the judged result cannot
+# grade, and the example would not tell it so. A guard fitted to the instance it was written for is the
+# same bug as a glob fitted to today's filenames, which this file warns about sixty lines above. So
+# this asks the general question: does each box's example answer carry every field its own results say
+# they read? It needs no list of fields, and it will catch the next one of these too.
+def _reads_fields(bp):
+    d = json.load(open(os.path.join(bp, "sandbox.json"), encoding="utf-8"))
+    want = {}
+    for r in (d.get("results") or []):
+        for ref in (r.get("reads") or []):
+            if "." in ref:
+                blk, field = ref.split(".", 1)
+                want.setdefault(blk, {}).setdefault(field, []).append(r.get("name") or "?")
+    return want
+for _bp, _label in ((test, "ffff-proto6"), (val, "ffff-val")):
+    _f = os.path.join(_bp, "examples", "submission.json")
+    if not os.path.isfile(_f):
+        print(f"  {_label}: no examples/submission.json to check")
+        continue
+    _ex = json.load(open(_f, encoding="utf-8"))
+    _missing = []
+    for _blk, _fields in _reads_fields(_bp).items():
+        _have = _ex.get(_blk)
+        if not isinstance(_have, dict):
+            _missing.append((_blk, "<the whole block>",
+                             sorted({n for ns in _fields.values() for n in ns})))
+            continue
+        for _field, _res in sorted(_fields.items()):
+            if _field not in _have:
+                _missing.append((_blk, _field, sorted(set(_res))))
+    if _missing:
+        print(f"  EXAMPLE-ANSWER DRIFT in {_label}: its examples/submission.json omits "
+              f"{len(_missing)} field(s) that its own results declare they read.")
+        for _blk, _field, _res in _missing:
+            print(f"    {_blk}.{_field} - read by {', '.join(_res)}")
+        print("    An agent following this example produces an answer those results cannot score.")
+    else:
+        print(f"  {_label}: its example answer carries every field its results read.")
 PYDRIFT
+
+git add -A
+if git diff --cached --quiet; then echo "nothing to commit"; else
+  # A message FILE wins over an argument, for two reasons found the hard way.
+  # 1. A message passed through the shell loses anything inside backticks: bash evaluates it. That has
+  #    silently eaten a code expression, the word "unexplained", and "measured" twice.
+  # 2. On 2026-12-02 this script ran BEFORE the loop's own `git commit -F`, staged everything, committed
+  #    it under the default message above, and left the real tick record - what was attempted and what is
+  #    still open - with nothing to commit. The content was safe; the record was lost.
+  # So: export SYNC_COMMIT_MSG_FILE=<path> and the tick's own message is what lands.
+  if [ -n "${SYNC_COMMIT_MSG_FILE:-}" ] && [ -f "${SYNC_COMMIT_MSG_FILE}" ]; then
+    git -c core.safecrlf=false commit -q -F "${SYNC_COMMIT_MSG_FILE}"
+  else
+    git commit -q -m "${1:-sync: dashboard, decisions and ground truth}"
+  fi
+  git push -q origin HEAD && echo "pushed"
+fi
+
