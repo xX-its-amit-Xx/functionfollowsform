@@ -3156,3 +3156,28 @@ The backlog's Track 1, 2 and 3 were written before we knew the box's resolving p
 **WHAT TO BUILD INSTEAD: COVERAGE, BECAUSE IT IS A COUNT.** `physics_verdict` answers **146 of 346** validation changes and abstains on **200** - including **143 of NF1's 175** for want of any AlphaFold model at all (D-159). **Taking 146 to 250 is a count with no chance band**; moving rho from 0.35 to 0.40 is a number no evaluation here can defend. **A skill that answers where ours is silent is worth more than a skill that answers slightly better where ours already speaks.**
 **Written into the backlog as a blockquote above the three tracks**, so it is read before anyone starts, with the instruction that **a track should state its target as changes answered rather than as a correlation.**
 **This is the session's measurement discipline turned on its own plan.** Eighteen ticks of finding that our numbers were imprecise, mis-set or mis-attributed led here: the most useful thing measurement did was not fix a number but **stop three pieces of work that could not have been evaluated.**
+
+## D-187 (2026-12-03, tick 125): found the coverage gap and its cause - the skill is using a 593-residue model of a 2,818-residue protein. A longer one exists; 51% of NF1 has none.
+D-186 said to target coverage rather than correlation. **This locates the gap. Read method: `physics_verdict`'s own `could_not_evaluate` and `inputs_used.alphafold_entry` per change, then the AlphaFold DB prediction API, live.**
+**THE ABSTENTIONS ARE NOT SCATTERED - THEY STOP DEAD.** NF1, answered by position:
+| residues | answered |
+|---|---|
+| 1-280 | **11 of 12** |
+| 281-560 | **16 of 18** |
+| 561-840 | **2 of 12** |
+| 841 onward | **0 of 153** |
+And `alphafold_entry` appears on only **32 of 175** changes, matching `no_structure_model: 143`.
+**THE CAUSE, named in the skill's own output: `AF-P21359-5-F1`.** That is AlphaFold's model of **NF1 isoform 5, which is 593 residues.** The protein is **2,818**. **The cliff is at 593, to the residue.**
+**AND A LONGER MODEL EXISTS.** The AlphaFold DB API returns **three** entries for P21359 - and they are isoforms, not fragments:
+| entry | covers |
+|---|---|
+| `AF-P21359-5-F1` | 1-593 **(in use)** |
+| **`AF-P21359-4-F1`** | **1-1598** |
+| `AF-P21359-3-F1` | 1-551 |
+| EEF2 `AF-P13639-F1` | 1-858 - full, which is why EEF2 answers 86 of 89 |
+| FBXO42 `AF-Q6P3S6-F1` | 1-717 - full |
+**THE COUNTED GAIN, exactly rather than from deciles:** of NF1's 175 measurable changes, **32** lie within 1-593, **85** within 1-1598, and **90 beyond 1598**. So switching to isoform 4 would newly cover **53 changes** - and **90, or 51% of NF1, would still have no model at all**, because AlphaFold DB holds nothing full-length for this protein.
+**TWO DIFFERENT GAPS WITH TWO DIFFERENT FIXES, which is the useful part:**
+- **NF1 is a wrong-model problem.** Fixable by fetching a longer isoform. Bounded at +53 changes.
+- **FBXO42 is genuine disorder** - `plddt_below_70` on 51 changes, `mobidb_lite_disordered` on 32, scattered through the middle of the protein rather than cut off at a boundary. **Nothing to fetch. Not fixable this way.**
+**AND A REAL RISK ON THE FIX, stated because it is the same hazard that got three genes excluded from VEP originally (D-085).** Isoform 4 and isoform 5 do not share a numbering. Using isoform 4's model means mapping the screen's positions onto it, and **a confident wrong map returns confident wrong physics** - exactly what the VEP exclusion existed to prevent. **The 53 changes are available only with a verified map, by the same reference-residue method that confirmed 174/174 for NF1 in D-128.**
