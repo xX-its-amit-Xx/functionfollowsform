@@ -2772,3 +2772,20 @@ D-160 noticed an interval shifting between two bootstrap seeds and estimated the
 | evo_witness | 275 | +0.0052 | [-0.11, +0.12] crosses zero |
 **The conclusions are unchanged** - one skill clears zero, three do not - which is the reassuring part: **the interval was imprecise, not wrong.**
 **ONE INCONSISTENCY LEFT ON THE PAGE, stated rather than hidden.** The three-way matched panel-wide figures from D-132 - ours **+0.2039** [+0.107, +0.283], PolyPhen +0.0885, SIFT +0.0150 over 484 changes - were computed at **300 resamples** like everything else, so their endpoints are good to roughly three hundredths and no better. They are not recomputed here. **Their point estimates are unaffected**, and the committed convention they used was never touched by the D-159 contamination.
+
+## D-162 (2026-12-03, tick 100): recomputed every panel-wide interval at convergence. One published claim does not survive - PolyPhen's "clears zero" on the matched subset was the seed's doing.
+D-161 left this inconsistency named rather than fixed: the three-way matched figures were computed at 300 resamples while the skill table had moved to 10,000. **Fixed, using the harness's own `spearman_ci`, which this also exercised on real work for the first time. Read method: `physics_verdict` committed scores against the negated-lfc target, joined to the VEP cache, 10,000 resamples, several seeds.**
+**POINT ESTIMATES ARE IDENTICAL** - same convention, so only intervals moved:
+| set | n | PolyPhen | SIFT | ours |
+|---|---|---|---|---|
+| panel-wide | 484 | +0.0885 | +0.0150 | **+0.2039** [+0.12, +0.29] |
+| validation box | 133 | -0.0119 | +0.0224 | **+0.3114** [+0.15, +0.46] |
+| test targets | 121 | +0.0265 | -0.0348 | +0.1125 **[-0.06, +0.29]** |
+**AND ONE PUBLISHED CLAIM DOES NOT SURVIVE.** D-132 reported PolyPhen panel-wide as **[+0.008, +0.175]** from 300 resamples and read it as clearing zero. At 10,000 its lower bound comes out **-0.0003, +0.0010, -0.0012, -0.0011, +0.0009** across five seeds - **three of five below zero.** So on that subset **whether PolyPhen clears zero is decided by the random seed**, which means it does not. Ours over the same resamples is +0.1139 to +0.1162, stable, clearing zero every time.
+**BUT THE RESOLUTION IS A DENOMINATOR, NOT A RETRACTION OF POLYPHEN.** Checked its own fuller coverage at the same convergence, so as not to compare a converged interval against a 300-resample one - the very error D-161 fixed:
+| predictor | n | rho | interval, 3 seeds | |
+|---|---|---|---|---|
+| **VEP PolyPhen** | **1,098** | **+0.0850** | [+0.024,+0.145], [+0.025,+0.146], [+0.023,+0.145] | **clears zero, stably** |
+| VEP SIFT | 1,147 | -0.0043 | [-0.062,+0.055] and alike | crosses zero, stably |
+**So D-129's PolyPhen and SIFT numbers both survive convergence.** PolyPhen has a real, small panel-wide signal on the 1,098 changes it covers. It straddles zero only on the **484-change** three-way matched subset, and the subset is smaller **because it requires PolyPhen, SIFT and our skill all to have answered**. **The difference is n, not the tool** - and saying "PolyPhen is at zero" would have been the overclaim.
+**WHAT THIS LEAVES.** Ours clears zero panel-wide and on the validation box, and **crosses it on the test targets** - [-0.06, +0.29] on 121 changes, which was true before and is now stated at a precision that can be defended. Page updated in the same tick with the straddle disclosed on its face, including the five seed values.
