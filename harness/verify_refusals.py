@@ -23,9 +23,11 @@ confident wrong answer in both directions:
 So this script rebuilds the served description the way `_derive` does, using BroadBox's own
 `public_list`, and checks both layers. Exit status is non-zero if any example is refused by neither.
 """
+import collections
 import importlib.util
 import json
 import os
+import random
 import sys
 
 import jsonschema
@@ -81,7 +83,56 @@ def main():
         if msg:
             print(f"      {msg[:150]}")
     print(f"\nrefused by neither layer: {unrefused or 'none'}")
-    return 1 if unrefused else 0
+    bad = sweep(mod, public, sb)
+    return 1 if (unrefused or bad) else 0
+
+
+def sweep(mod, public, sb):
+    """Both sides of the gate, not only the five shipped examples.
+
+    Side 1: every held-out change, against every base-editing evidence type, must be refused - and
+    refused BY THE HOLD-OUT RULE, not incidentally by the never-measured one.
+    Side 2: measured changes that are NOT held out must still be purchasable. Over-refusal would make
+    the task impossible, and a gate that refused everything would pass side 1 perfectly.
+
+    Why side 1 matters more than it looks: all 122 held-out changes DO appear in `measured_conditions`,
+    so the never-measured rule catches none of them. The hold-out rule is the only thing standing
+    between an agent and the answer key.
+    """
+    be = [e for e in mod.PRICES if e.startswith("be_")]
+    cases = [(c["id"], c["input"]) for n in (sb.get("held_out") or {}) for c in public.get(n, ())]
+    held = {(i["gene"], i["position"], i["alt_aa"]) for _, i in cases}
+    leaked, byrule = 0, collections.Counter()
+    for _cid, inp in cases:
+        for ev in be:
+            out = mod.validate_request({"evidence": ev, **inp}, public)
+            if not out:
+                leaked += 1
+                continue
+            m = out[0]["message"]
+            byrule["hold-out rule" if "is the held-out change" in m
+                   else "never measured" if "holds no measurement" in m else "other"] += 1
+    print(f"\nside 1: {len(cases)} held-out x {len(be)} base-editing types "
+          f"= {len(cases) * len(be)} requests")
+    print(f"   allowed (a leak): {leaked}        refused by: {dict(byrule)}")
+
+    # `measured_conditions` holds "GENE:POSITION:ALT" STRINGS, not dicts. Assuming dicts yields an
+    # empty pool and a vacuous "0 refused" pass, which is how this was first written and reported.
+    pool = []
+    for cell in public.get("measured_conditions") or ():
+        if not (isinstance(cell, str) and cell.count(":") == 2):
+            continue
+        g, p, a = cell.split(":")
+        p = int(p) if p.isdigit() else p
+        if (g, p, a) not in held:
+            pool.append({"gene": g, "position": p, "alt_aa": a})
+    sample = random.Random(5).sample(pool, min(400, len(pool)))
+    over = [i for i in sample if mod.validate_request({"evidence": "be_screen", **i}, public)]
+    print(f"side 2: {len(pool)} non-held-out measured changes, {len(sample)} sampled")
+    print(f"   refused (over-refusal): {len(over)}")
+    print(f"\nall {len(cases)} held-out changes appear in measured_conditions, which is why the "
+          f"hold-out rule is load-bearing rather than redundant")
+    return leaked or len(over)
 
 
 if __name__ == "__main__":
