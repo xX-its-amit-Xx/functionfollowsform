@@ -258,12 +258,15 @@ def main():
             # first. cpos is None where this residue has no canonical counterpart.
             cpos = to_canonical(pos)
             s = struct.get(cpos) if cpos else None
-            # REQUIRE THE RESIDUE TO AGREE, not just the number (D-190, D-192). The log already
-            # recorded `alphafold_sequence_equals_canonical: False` for NF1 and BRCA2 and nothing
-            # acted on it, so 19 rows carried another residue's geometry - positions 574-592, where
-            # isoform 5 diverges from canonical at its splice junction. Checking per residue instead
-            # of per gene needs no knowledge of where the boundary is: it can only ever discard wrong
-            # structure, never admit any, and it keeps the verified prefix a gene-level veto would bin.
+            # REDUNDANT BUT KEPT, and the reason matters (D-194, correcting D-192). This file ALREADY
+            # emits `structure_residue_matches_ref_aa` per row, ALREADY sets `annotation_usable` false
+            # where it is false, and `backbone_geometry.py` ALREADY refuses such a row by name. The 19
+            # NF1 rows at positions 574-592 were fenced off twice over and never reached a skill - so
+            # the earlier claim that nothing acted on the check was WRONG. What this adds is not the
+            # guard but the REPORT: a count and examples of what was discarded, where before you had
+            # to join two tables to find out. Dropping the structure here also keeps a wrong value from
+            # being written at all, rather than written and flagged. Do not mistake this for the
+            # primary defence; the primary defence is the field above and the skill that reads it.
             if s is not None and s.get("aa") != ref_aa:
                 dropped_mismatch.append((g, pos, cpos, ref_aa, s.get("aa")))
                 s = None
