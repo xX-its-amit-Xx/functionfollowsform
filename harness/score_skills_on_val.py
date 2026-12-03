@@ -243,6 +243,28 @@ def committed(obj):
     return True
 
 
+def ordered_number_of(obj):
+    """The skill's ordering for this change, for a THRESHOLD-FREE measure, or None.
+
+    WHY THIS EXISTS SEPARATELY FROM `committed_number_of`. D-120 added the abstention filter so that a
+    skill declining to answer was not scored as if it had predicted. That was right for LABEL metrics.
+    Applied to a correlation it is wrong, and it was silently discarding a real predictor:
+    `evo_substitution_prior` returns `score: -2.3387` AND `verdict: "NO_CALL_BY_EVOLUTIONARY_PRIOR"`,
+    and says in its own output why - "this skill declines to call fatal or tolerated. Its ordering is
+    reported as `score` for a threshold-free measure ... a binary call would assert more than has been
+    measured." Declining a THRESHOLD is not declining an ORDERING, and Spearman needs only the latter.
+
+    So: a skill is orderable here unless it errored or set `abstain`/`abstained` true - a positive claim
+    of no information. A verdict of `no_call` alone does not disqualify it, because that verdict is
+    about the binary label this function does not use.
+    """
+    if not isinstance(obj, dict) or is_error(obj):
+        return None
+    if obj.get("abstain") is True or obj.get("abstained") is True:
+        return None
+    return number_of(obj)
+
+
 def committed_number_of(obj):
     """`number_of`, but None when the skill declined rather than answered.
 
