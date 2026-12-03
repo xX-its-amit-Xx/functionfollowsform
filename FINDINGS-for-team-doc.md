@@ -205,7 +205,7 @@ whose reference answer happens to share the cycle fails.
 alongside the report under `.broadbox/` - or hash it, since its only job is to notice that the measured
 value changed. Nothing about that job needs the values themselves to sit where the agent can read them.
 
-## A second harness finding: a note's recorded measurement can contain a line number (2026-12-03)
+## A second harness finding, now with decisive evidence: the write-back copies hidden data into the public file (2026-12-03)
 
 Related to the write-back finding above, and the same class: `check`'s own bookkeeping makes a note
 impossible to keep confirmed.
@@ -236,3 +236,43 @@ an unchanged file.
 `variants[1].web_access.reason`, or a hash of the containing value - rather than a line number. The
 purpose of the snapshot is to notice when the measured *value* changes, and a line number changes when
 it has not.
+
+### The decisive version of the above, found one tick later
+
+The line-number problem is real but it is the smaller half. Here is the whole mechanism, from one
+sandbox, with a JSON pointer rather than a line number as evidence.
+
+E3 reports never-shown values appearing where an agent can read them. In our sandbox one such value is
+the phrase `Extremely Skewed X-Chromosome Inactivation`, which legitimately lives in
+`private/mechanism_priors.json`. We answered the flag with a note. `check` then recorded its
+measurement inside that note, in `sandbox.json`.
+
+Searching `sandbox.json` for that phrase now returns **two** occurrences, and both are inside E3's own
+note:
+
+    /check_notes[4]/measured/no_web, shared_text/texts[0]
+    /check_notes[4]/measured/web, shared_text/texts[0]
+    total: 2
+
+There is no other occurrence. **The phrase is present in the public configuration file only because
+`check` wrote its own measurement there.** The write-back copied a never-shown value out of `private/`
+and into a file an agent can read.
+
+The consequences compound:
+
+1. The snapshot contains the flagged text, so it creates a fresh occurrence of exactly what E3 looks
+   for.
+2. The recorded location of that occurrence is a line number, and the occurrence sits inside the
+   snapshot itself - so its line depends on where the note lands in the file.
+3. The next run therefore measures a different location and the note reads `changed`.
+4. Re-confirming rewrites the snapshot, which moves it again.
+
+So an E3 note cannot be durably confirmed, and the reason is not author error. We tried twice and
+attributed the failure to a non-deterministic check and then to a transient directory before measuring
+it; both were wrong.
+
+**Suggested fix, in order of value.** First, do not write measured *values* for a test whose subject is
+the appearance of values - store a hash, or store the measurement outside the sandbox's public files,
+as suggested for the earlier finding. Second, if a location must be recorded, use an edit-stable
+pointer such as `variants[1].web_access.reason` rather than a line number. The first fix alone resolves
+both findings.
