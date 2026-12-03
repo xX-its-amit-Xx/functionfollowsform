@@ -2493,3 +2493,22 @@ D-144 found `molecular_event` capped at 90 characters while the rubric asks for 
 **Half the limit, in both plausible forms.** The one cap the prose omits is the one that cannot bind.
 **3. HOW CLOSE DOES THE BOX'S OWN EXAMPLE SIT?** `molecular_event` max **44 of 90** (46 spare), `cite` max **27 of 60**, `change` **11 of 24**. Comfortable - **but the example uses 1 entry of 12 and 2 sources of 6**, so it is a minimal demonstration and therefore **weak evidence about a complete answer.** I am not reading reassurance from it.
 **SO THE CORRECTED POSITION.** The caps block no identifier and are disclosed where the agent will read them. What remains true from D-144 is narrower and rests on one observation rather than on the example: **my own first natural phrasing of exactly what the rubric asks was 105 characters and had to be cut to 73.** That is still evidence that 90 is tight for well-written prose, and it is the only evidence I have for it. **D-144 stated the cost; this tick establishes that it is a cost to style, not a barrier to compliance.**
+
+## D-146 (2026-12-02, tick 83): 8 of our 10 skills produce no scorable number on the validation box - and that is a fact about MY harness, not about the skills. I almost published the opposite.
+I have been quoting one skill as "ours" on the live page and in the judge deck for a dozen ticks without ever scoring the other nine on the validation box. **Read method: `harness/score_skills_on_val.py` over all 10 adapters against the 346 validation changes, then each adapter called directly with two argument shapes.**
+**THE FIRST TABLE, which I nearly wrote down as a finding:**
+| skill | committed | coverage | rho | 95% |
+|---|---|---|---|---|
+| **physics_verdict** | 146 | 42% | **+0.3513** | [+0.188, +0.489] |
+| evo_witness | 275 | 79% | +0.0052 | [-0.112, +0.109] |
+| the other **eight** | **0** | **0%** | - | - |
+*"We have ten skills and the validation box can validate one."* **That sentence would have been false.**
+**THE SECOND LOOK KILLED IT.** All eight commit zero on the **test** genes too - so it is not that their tables miss EEF2, NF1 and FBXO42. Calling each directly, with a bare list and with `{"changes": [...]}`, shows four different causes and none of them is the skill being unable to answer:
+- **`evo_coupling` ANSWERS on validation genes.** A bare list returns a real record - gene, position, and its own numbering note. There is simply no numeric field where `number_of()` looks. (With `{"changes": ...}` it raises `TypeError`.)
+- **`evo_substitution_prior` ANSWERS too**, `{"ok": true, "tool": ..., "request": {...}, "su...}`. Same problem: the number is somewhere my harness does not read.
+- **`sidechain_environment` wants ONE change, not a list.** With `{"changes": [...]}` its error changes from *"arguments must be a JSON object"* to *"gene is required"*, which is the adapter telling me the shape it expects.
+- **`backbone_geometry` rejects both shapes** with *"the request must be a JSON object with a 'changes' list"*, so it wants a third thing again.
+- **`scorability` abstains by design**, returning `{"verdict": "unattributable", "confidence": "high"}`. That is correct behaviour, not a gap.
+**SO THE HONEST STATEMENT.** Two of ten skills flow through the validation harness and produce a scorable number. **Of the eight that do not, at least two genuinely answer and are not being read, two are being called with the wrong argument shape, and one is abstaining on purpose.** "8 of 10 commit nothing" is a statement about **adapter plumbing in `score_skills_on_val.py`**, and publishing it as a statement about the skills would have been the worst kind of wrong - a self-criticism that happens to be false.
+**WHAT THIS DOES AND DOES NOT CHANGE.** The published **+0.3513 for `physics_verdict` stands on its own** - it is measured, matched and its interval excludes zero. What was never supportable, and what I should stop implying, is that it is **our best** skill: eight skills have never been scored, so there is no basis for ranking. `evo_witness` at +0.0052 over 275 changes is the one real comparison, and it is at chance.
+**THE WORK THIS NAMES, and I am not rushing it after five consecutive ticks of catching my own measurement errors:** teach `number_of()` where each adapter's number lives, and call each adapter with the shape its own error message asks for. That is a wiring job per skill, done against the **validation** box only, and doing it badly would produce eight wrong numbers rather than eight missing ones.
