@@ -112,7 +112,17 @@ def alphafold_model(acc):
         return None, {"error": f"api: {exc!r}"}
     if not j:
         return None, {"error": "no AlphaFold entry"}
-    e = j[0]
+    # Take the LONGEST model, not the first one the API happens to list (D-192). For P21359 the API
+    # returns three isoform models - 593, 1598 and 551 residues - and `j[0]` is the 593-residue
+    # isoform 5. Annotating NF1 from it covered 591 of 2,818 residues and attached the wrong residue's
+    # geometry to 19 of them, because an isoform stops agreeing with canonical numbering near its own
+    # splice junction. `uniprotEnd` is the right key: it is what the model actually spans.
+    e = max(j, key=lambda x: (x.get("uniprotEnd") or 0))
+    if len(j) > 1:
+        print(f"  {acc}: {len(j)} AlphaFold entries; took {e.get('entryId')} "
+              f"spanning 1-{e.get('uniprotEnd')} "
+              f"(others: {', '.join(str(x.get('uniprotEnd')) for x in j if x is not e)})",
+              file=sys.stderr)
     meta = {"alphafold_entry": e.get("entryId"),
             "alphafold_version": e.get("latestVersion") or e.get("modelCreatedDate"),
             "model_created": e.get("modelCreatedDate"),
@@ -185,6 +195,7 @@ def main():
     if genes == ["ALL"]:
         genes = sorted(ref["genes"])
     os.makedirs(CACHE, exist_ok=True)
+    dropped_mismatch = []   # (gene, screen pos, canonical pos, screen residue, model residue) - D-192
     rows, log = [], {"_built_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                      "sasa_scale": "Tien et al. 2013 PLoS ONE 8(11):e80635, theoretical set "
                                    "(UNVERIFIED against the paper in this session)",
@@ -247,6 +258,15 @@ def main():
             # first. cpos is None where this residue has no canonical counterpart.
             cpos = to_canonical(pos)
             s = struct.get(cpos) if cpos else None
+            # REQUIRE THE RESIDUE TO AGREE, not just the number (D-190, D-192). The log already
+            # recorded `alphafold_sequence_equals_canonical: False` for NF1 and BRCA2 and nothing
+            # acted on it, so 19 rows carried another residue's geometry - positions 574-592, where
+            # isoform 5 diverges from canonical at its splice junction. Checking per residue instead
+            # of per gene needs no knowledge of where the boundary is: it can only ever discard wrong
+            # structure, never admit any, and it keeps the verified prefix a gene-level veto would bin.
+            if s is not None and s.get("aa") != ref_aa:
+                dropped_mismatch.append((g, pos, cpos, ref_aa, s.get("aa")))
+                s = None
             hits = [f for f in feats if f["start"] <= cpos <= f["end"]] if cpos else []
             agree = (s is not None and s["aa"] == ref_aa)
             grows.append({
@@ -286,6 +306,21 @@ def main():
     usable = sum(1 for r in rows if r["annotation_usable"])
     print(f"wrote {out}: {len(rows)} rows, {usable} with usable structural annotation",
           file=sys.stderr)
+    # Report every residue whose structure was discarded for disagreeing with the screen's own
+    # sequence (D-192). Silence here is the finding: a run that drops none had no numbering problem.
+    log["residues_dropped_for_residue_mismatch"] = len(dropped_mismatch)
+    log["residue_mismatch_examples"] = [
+        {"gene": g, "screen_position": p, "canonical_position": c,
+         "screen_residue": a, "model_residue": b}
+        for g, p, c, a, b in dropped_mismatch[:40]]
+    if dropped_mismatch:
+        by_gene = {}
+        for g, _p, _c, _a, _b in dropped_mismatch:
+            by_gene[g] = by_gene.get(g, 0) + 1
+        print(f"  dropped {len(dropped_mismatch)} residues whose model disagreed with the screen's "
+              f"sequence: {by_gene}", file=sys.stderr)
+    else:
+        print("  dropped 0 residues for residue mismatch", file=sys.stderr)
 
 
 if __name__ == "__main__":
