@@ -2707,3 +2707,15 @@ D-156 found NF1 scoring **+0.2461 by Spearman and -0.0482 by a top-20% call**, o
 - **It is less informative than it looks.** On 37% of the set the skill expresses no preference, and a rank correlation hides exactly that while a top-of-the-list decision cannot.
 - **A flag is a risk, not a proven failure.** FBXO42 is flagged at 45% tied and its top-k MCC is nonetheless +0.3958, because none of its fatal changes is in the tie. **What matters is not the tie's size but whether the cases you care about are inside it.**
 Put on the live page beside +0.2180 rather than filed: the 37%, the NF1 inversion, and the 15-of-26.
+
+## D-158 (2026-12-03, tick 95): the silence is NOT a structure-confidence problem - hypothesis refuted. Tick STOPPED on a HALT.
+D-157 found `physics_verdict` scoring exactly zero on **44% of NF1** and **45% of FBXO42** but only **15% of EEF2**. The obvious hypothesis, and mine: `physics_verdict` reasons from structure, so it should be silent where there is no confident structure to reason from. **Read method: the `plddt` column of `features/residue_features.csv`, per gene.**
+**REFUTED.**
+| gene | rows with pLDDT | mean | median | below 50 | severity-zero share (D-157) |
+|---|---|---|---|---|---|
+| **NF1** | 270 | **87.7** | **92.4** | **4%** | **44%** |
+| EEF2 | 780 | 89.6 | 92.1 | **0%** | 15% |
+| **FBXO42** | 774 | **59.6** | **45.5** | **54%** | 45% |
+**NF1 is well folded - median pLDDT 92.4, 4% of residues below 50 - and the skill is still silent on 44% of it.** Meanwhile **FBXO42 is genuinely structurally dark**, 54% of its residues below pLDDT 50, and its silence is almost identical at 45%. **Two genes with opposite structure quality produce the same silence, so confidence in the structure does not explain it.** Whatever makes the skill abstain is something else, and D-157's finding - that NF1's silence swallows 15 of its 26 lethal changes while FBXO42's swallows none - remains unexplained.
+**One asymmetry worth recording for whoever picks this up: NF1 has only 270 pLDDT rows in the features table against EEF2's 780 and FBXO42's 774**, despite NF1 being by far the largest protein at 2,839 residues. That is a coverage gap in the feature table, not in the structure, and it may or may not be related.
+**THE TICK STOPPED HERE.** The resource guard returned **HALT** - RAM 19.4 GB free at 15%, commit charge 94%, 59 Claude processes - and the loop's instruction is to stop on HALT. The query above was already in flight when the guard was read, so its result is recorded; **the dashboard rebuild and deploy were NOT run.** C: has 20.4 GB, so the 2 GB floor is not the cause: the machine is short of memory, not disk. State saved and pushed, which is what the standing rule asks.
