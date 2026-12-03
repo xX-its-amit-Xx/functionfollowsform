@@ -1,5 +1,5 @@
 {
- "_built_utc": "2026-12-01T20:49:37Z",
+ "_built_utc": "2026-12-03T16:07:15Z",
  "sasa_scale": "Tien et al. 2013 PLoS ONE 8(11):e80635, theoretical set (UNVERIFIED against the paper in this session)",
  "secondary_structure": "approximated from backbone phi/psi; no DSSP binary available; weaker than DSSP, labelled approx_",
  "genes": {
@@ -812,14 +812,14 @@
    "screen_numbering_is_canonical": false,
    "canonical_length": 2839,
    "alphafold": {
-    "alphafold_entry": "AF-P21359-5-F1",
+    "alphafold_entry": "AF-P21359-4-F1",
     "alphafold_version": 6,
     "model_created": "2025-08-01T00:00:00Z",
     "uniprot_start": 1,
-    "uniprot_end": 593,
-    "pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P21359-5-F1-model_v6.pdb"
+    "uniprot_end": 1598,
+    "pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P21359-4-F1-model_v6.pdb"
    },
-   "alphafold_residues": 593,
+   "alphafold_residues": 1598,
    "alphafold_sequence_equals_canonical": false,
    "n_uniprot_features": 364,
    "feature_types": [
@@ -1534,5 +1534,57 @@
     "Turn"
    ]
   }
- }
+ },
+ "residues_dropped_for_residue_mismatch": 7,
+ "residue_mismatch_examples": [
+  {
+   "gene": "NF1",
+   "screen_position": 1570,
+   "canonical_position": 1591,
+   "screen_residue": "S",
+   "model_residue": "T"
+  },
+  {
+   "gene": "NF1",
+   "screen_position": 1571,
+   "canonical_position": 1592,
+   "screen_residue": "I",
+   "model_residue": "P"
+  },
+  {
+   "gene": "NF1",
+   "screen_position": 1572,
+   "canonical_position": 1593,
+   "screen_residue": "F",
+   "model_residue": "P"
+  },
+  {
+   "gene": "NF1",
+   "screen_position": 1573,
+   "canonical_position": 1594,
+   "screen_residue": "Y",
+   "model_residue": "P"
+  },
+  {
+   "gene": "NF1",
+   "screen_position": 1574,
+   "canonical_position": 1595,
+   "screen_residue": "Q",
+   "model_residue": "E"
+  },
+  {
+   "gene": "NF1",
+   "screen_position": 1575,
+   "canonical_position": 1596,
+   "screen_residue": "A",
+   "model_residue": "P"
+  },
+  {
+   "gene": "NF1",
+   "screen_position": 1576,
+   "canonical_position": 1597,
+   "screen_residue": "G",
+   "model_residue": "E"
+  }
+ ]
 }
