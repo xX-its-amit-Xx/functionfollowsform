@@ -121,10 +121,28 @@ PROXIMATE_DEFECTS = (
     "misfolding_or_destabilisation",
     "mislocalisation",
     "splicing_or_rna_level",
-    "dominant_negative_or_gain_of_function",
-    "all_partners_lost_with_normal_abundance",
+    "dominant_negative_or_toxic_gain",
+    "all_partners_lost_normal_abundance",
     "unexplained",
 )
+
+# THE SPELLING IS THE BOX'S, NOT OURS (D-208). Two of these seven names used to differ from the
+# contract - `dominant_negative_or_gain_of_function` and `all_partners_lost_with_normal_abundance`
+# - and the mismatch was not cosmetic: the validator below REJECTS any name not in the tuple, so a
+# caller using the box's own published spelling got an error, and a grep for the box's name found
+# zero skill files while this file carried the concept under another name. The box's `mechanism.class_*`
+# field numbers them 0-6 in exactly this order, so the index into PROXIMATE_DEFECTS IS the class
+# number the submission wants. The old spellings are accepted as aliases rather than dropped, because
+# a rename that silently rejects a previously valid argument is a worse bug than the one it fixes.
+PROXIMATE_DEFECT_ALIASES = {
+    "dominant_negative_or_gain_of_function": "dominant_negative_or_toxic_gain",
+    "all_partners_lost_with_normal_abundance": "all_partners_lost_normal_abundance",
+}
+
+
+def canonical_proximate_defect(name):
+    """The box's spelling for a defect name, accepting our own former spellings."""
+    return PROXIMATE_DEFECT_ALIASES.get(name, name)
 
 # Four panel genes are NOT UniProt canonical (D-300). The skill holds no sequences, so it cannot
 # check a position; it records which sequence the caller must have used, so a later numbering error
@@ -360,7 +378,7 @@ def _defect_note(proximate_defect: str | None) -> str | None:
         return base + (
             "An RNA-level defect reduces or alters the protein; the route taken then depends on what "
             "the protein was doing, and this bank adds no constraint.")
-    if proximate_defect == "all_partners_lost_with_normal_abundance":
+    if proximate_defect == "all_partners_lost_normal_abundance":
         return base + (
             "An RNA-level or upstream defect reduces or alters the protein and this bank adds no "
             "constraint. D-027: every tested partner lost at once with normal abundance means an "
@@ -389,6 +407,8 @@ def route_bank(gene: str,
     candidate set comes back with every verdict set to `unknown_line` and a warning, because
     guessing a switch from a name is how a line's p53 status gets invented.
     """
+    proximate_defect = (canonical_proximate_defect(proximate_defect)
+                        if proximate_defect is not None else None)
     if proximate_defect is not None and proximate_defect not in PROXIMATE_DEFECTS:
         if proximate_defect == "catalytic_loss":
             raise ValueError(

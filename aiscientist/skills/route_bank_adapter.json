@@ -27,7 +27,13 @@
       "cell_line": {
         "type": "string",
         "description": "Which cell line the question is about. Essentiality is a property of the cell, so the cell line is part of the answer and not context.",
-        "enum": ["HAP1", "OVCAR8", "MELJUSO", "A375", "HA1E"]
+        "enum": [
+          "HAP1",
+          "OVCAR8",
+          "MELJUSO",
+          "A375",
+          "HA1E"
+        ]
       },
       "proximate_defect": {
         "type": "string",
@@ -37,13 +43,19 @@
           "misfolding_or_destabilisation",
           "mislocalisation",
           "splicing_or_rna_level",
-          "dominant_negative_or_gain_of_function",
-          "all_partners_lost_with_normal_abundance",
+          "dominant_negative_or_toxic_gain",
+          "all_partners_lost_normal_abundance",
           "unexplained"
         ]
       }
     },
-    "required": ["gene", "position", "ref_aa", "alt_aa", "cell_line"]
+    "required": [
+      "gene",
+      "position",
+      "ref_aa",
+      "alt_aa",
+      "cell_line"
+    ]
   },
   "grounded_in": "18 route files under aiscientist/track1-firstprinciples/T3-Q3-routes/, curated 2026-12-02: 62 arrows, 2 of them unsourced and counted as such, 15 of the 15 regulated-cell-death modalities of the Nomenclature Committee on Cell Death 2018 consensus, 3 of those registered by definition only. Cell-line switches come from Cellosaurus records, from primary papers read at the level each file states, and for the intrinsic route from our own screen's per-line BCL2L1 contrast.",
   "returns_no_score_because": "The oracle for lethality here is the log fold change table, and that table carries no information about which death route was taken. A number attached to a route ranking would be read as evidence where there is none.",

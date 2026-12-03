@@ -3538,3 +3538,26 @@ D-205 left one item: can the mechanism stage be scored here at all? **Yes - and 
 | 4 | `dominant_negative_or_toxic_gain` | **`dominant_negative_or_gain_of_function`** |
 | 5 | `all_partners_lost_normal_abundance` | **`all_partners_lost_with_normal_abundance`** |
 **These are exactly the two classes a grep had just told me appeared in zero skill files.** They were never missing - **they were spelt differently**, which is how a contract list fails silently: a string search for the box's name finds nothing while the skill carries the concept under another spelling, and any code mapping one to the other by name would drop both classes without an error. **Not corrected this tick**, because `route_bank`'s names are referenced through its own module and tests and a rename needs its blast radius measured first - the discipline that has caught three of my own changes this week.
+
+## D-208 (2026-12-03, tick 145): corrected the two class names against the contract. The mismatch was rejecting the box's own spelling, and the fix keeps the old names as aliases.
+**Read method: `grep` for both misspelt names across the repo excluding `starter/` and our own history files; then reading `aiscientist/skills/route_bank.py` lines 119-128, 363, 392-400 and 582, `route_bank_adapter.json`, and `tests/test_route_bank.py:229`.**
+**THE BLAST RADIUS, measured before touching anything: 5 code and config references, 2 documentation.**
+| where | what |
+|---|---|
+| `route_bank.py:124-125` | the `PROXIMATE_DEFECTS` tuple |
+| `route_bank.py:363` | a **behavioural comparison** on one of the two names |
+| `route_bank.py:392, 400` | **the validator - it REJECTS any name not in the tuple** |
+| `route_bank.py:582` | the CLI's `choices` |
+| `route_bank_adapter.json:40-41` | the adapter's published enum |
+| `T3-Q3-WORKER-SPEC.md:46, 145` | the spec |
+| `tests/test_route_bank.py:229` | iterates the tuple, so it is **name-agnostic** - a rename cannot break it |
+**THE MISMATCH WAS NOT COSMETIC.** Because line 392 validates against the tuple and raises, **a caller passing the box's own published class name got a `ValueError`.** The skill refused the contract's vocabulary.
+**THE FIX.** The seven names are now the box's, **in the box's order**, so the index into `PROXIMATE_DEFECTS` **is** the class number `mechanism.class_*` asks for (0 lost_interface ... 6 unexplained). The two former spellings are kept in a new `PROXIMATE_DEFECT_ALIASES` map and canonicalised before validation, **because a rename that starts refusing a previously valid argument is a worse bug than the one it fixes.**
+**VERIFIED THREE WAYS, plus the suite:**
+| argument | before | after |
+|---|---|---|
+| `all_partners_lost_normal_abundance` (the box's) | **ValueError** | **accepted, 13 routes** |
+| `all_partners_lost_with_normal_abundance` (ours) | accepted | **accepted, 13 routes** |
+| `not_a_real_class` | refused | **still refused** |
+**`pytest tests/test_route_bank.py`: 16 passed.**
+**AND A COINCIDENCE WORTH NOTICING, WHICH I AM NOT YET TREATING AS EVIDENCE.** The box's `mechanism_class_mix` check rests on *"the destabilisation features are enriched 2.29 and 2.15 times among fatal amino-acid changes while a real protein interface reaches only 1.15 times"*. **`route_bank.py` line ~370 has carried those same two numbers for many ticks**: *"buried polar group 2.29x and buried bulk 2.15x enrichment among fatal missense over 14,059 rows"*. **If we computed them from the screen, the grader's published prior and our skill's prior corroborate each other on the same data. If ours was copied from the box, the agreement is circular and worth nothing.** I have not established which, and the difference changes what the match is worth - **so it is recorded as an open question rather than as support for our class distribution.** This is the same discipline as the rule against citing our own reports: an agreement between two numbers means nothing until you know whether they are independent.
