@@ -102,7 +102,7 @@ def uniprot_features(acc):
     return feats, j.get("entryType", ""), (j.get("sequence") or {}).get("value", "")
 
 
-def alphafold_model(acc):
+def alphafold_model(acc, canonical_sequence=None):
     """Fetch the AlphaFold predicted structure for an accession.
     Returns (pdb_text, meta) or (None, meta) if there is no model."""
     url = f"https://alphafold.ebi.ac.uk/api/prediction/{acc}"
@@ -112,16 +112,24 @@ def alphafold_model(acc):
         return None, {"error": f"api: {exc!r}"}
     if not j:
         return None, {"error": "no AlphaFold entry"}
-    # Take the LONGEST model, not the first one the API happens to list (D-192). For P21359 the API
-    # returns three isoform models - 593, 1598 and 551 residues - and `j[0]` is the 593-residue
-    # isoform 5. Annotating NF1 from it covered 591 of 2,818 residues and attached the wrong residue's
-    # geometry to 19 of them, because an isoform stops agreeing with canonical numbering near its own
-    # splice junction. `uniprotEnd` is the right key: it is what the model actually spans.
-    e = max(j, key=lambda x: (x.get("uniprotEnd") or 0))
+    # PREFER THE MODEL OF THE CANONICAL SEQUENCE; fall back to the longest only if there is none.
+    # (D-196, correcting D-193.) `j[0]` was wrong - for P21359 it is a 593-residue isoform model, and
+    # annotating NF1 from it covered 591 of 2,818 residues. But "take the longest" is ALSO wrong, and
+    # measurably so: it would have switched 11 of 47 genes off their CANONICAL model onto a longer
+    # ISOFORM model, BRCA1 (AF-P38398-F1 -> AF-P38398-7-F1) and MED12 among them - both graded by the
+    # test box. An isoform that spans more residues is a DIFFERENT SEQUENCE, not a better model, and
+    # the screen's positions are mapped to canonical numbering. Length is a tiebreak, never the test.
+    # NF1 is the case the fallback exists for: canonical is 2,839 residues, above the single-fragment
+    # limit, so no canonical model exists and the longest isoform (1,598) is genuinely the best there
+    # is - which is why its remaining C-terminal mismatch must still be caught per residue downstream.
+    canon = [x for x in j if canonical_sequence and x.get("uniprotSequence") == canonical_sequence]
+    pool = canon or j
+    e = max(pool, key=lambda x: (x.get("uniprotEnd") or 0))
     if len(j) > 1:
         print(f"  {acc}: {len(j)} AlphaFold entries; took {e.get('entryId')} "
               f"spanning 1-{e.get('uniprotEnd')} "
-              f"(others: {', '.join(str(x.get('uniprotEnd')) for x in j if x is not e)})",
+              f"({'matches canonical' if canon else 'NO canonical model - longest isoform'}; "
+              f"others: {', '.join(str(x.get('uniprotEnd')) for x in j if x is not e)})",
               file=sys.stderr)
     meta = {"alphafold_entry": e.get("entryId"),
             "alphafold_version": e.get("latestVersion") or e.get("modelCreatedDate"),
@@ -187,6 +195,18 @@ def per_residue_structure(pdb_text):
 
 CACHE = os.path.join(HERE, "cache")
 
+# BUMP THIS WHENEVER A CHANGE HERE WOULD CHANGE THE ROWS (D-194). The cache was keyed by gene name
+# alone, so it had no way to know the code that filled it had changed: tick 131 fixed the model
+# selection and the per-residue guard, tick 132 re-ran, and the run answered "NF1: cached" and
+# reproduced the very rows the fix existed to change. A stored artifact whose validity depends on
+# something it does not record is the same defect we found in a check note and in a stale deploy.
+# A version integer and not a hash of this file, deliberately: a hash invalidates 48 genes and ~96
+# network fetches for a comment or a rename, so it would be ignored or worked around within a week.
+# This costs one deliberate edit and makes the decision explicit and reviewable in the diff.
+#   1 - original: first AlphaFold entry (j[0]), no drop report
+#   2 - longest AlphaFold entry by uniprotEnd; residue-mismatch drops counted and reported
+ANNOTATE_VERSION = 3
+
 
 def main():
     ref = json.load(open(os.path.join(HERE, "reference_sequences.json")))
@@ -213,15 +233,20 @@ def main():
         gcache = os.path.join(CACHE, f"{g}.json")
         if os.path.exists(gcache):
             c = json.load(open(gcache))
-            rows.extend(c["rows"])
-            log["genes"][g] = c["log"]
-            print(f"{g}: cached ({len(c['rows'])} rows)", file=sys.stderr)
-            continue
+            cv = c.get("annotate_version")
+            if cv == ANNOTATE_VERSION:
+                rows.extend(c["rows"])
+                log["genes"][g] = c["log"]
+                print(f"{g}: cached v{cv} ({len(c['rows'])} rows)", file=sys.stderr)
+                continue
+            # A cache entry from older code is not a cache hit. Say so rather than silently
+            # refetching: the whole defect this fixes was a cache that looked like a hit.
+            print(f"{g}: cache is v{cv}, code is v{ANNOTATE_VERSION} - REFETCHING", file=sys.stderr)
         acc = ent["uniprot_accession"]
         screen_seq = ent["sequence"]          # what the screen's positions count along
         is_canon = ent["is_canonical"]
         feats, etype, canon_seq = uniprot_features(acc)
-        pdb, meta = alphafold_model(acc)
+        pdb, meta = alphafold_model(acc, canon_seq)
         struct = per_residue_structure(pdb) if pdb else {}
         # AlphaFold models the CANONICAL sequence. Check it, do not assume it.
         af_seq = "".join(struct[i]["aa"] for i in sorted(struct)) if struct else ""
@@ -295,7 +320,8 @@ def main():
             })
         rows.extend(grows)
         with open(gcache, "w") as f:
-            json.dump({"rows": grows, "log": log["genes"][g]}, f)
+            json.dump({"rows": grows, "log": log["genes"][g],
+                       "annotate_version": ANNOTATE_VERSION}, f)
         time.sleep(0.4)
 
     out = os.path.join(HERE, "residue_annotation.csv")
@@ -304,18 +330,21 @@ def main():
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
-    with open(os.path.join(HERE, "annotate_log.json"), "w") as f:
-        json.dump(log, f, indent=1)
-    usable = sum(1 for r in rows if r["annotation_usable"])
-    print(f"wrote {out}: {len(rows)} rows, {usable} with usable structural annotation",
-          file=sys.stderr)
-    # Report every residue whose structure was discarded for disagreeing with the screen's own
-    # sequence (D-192). Silence here is the finding: a run that drops none had no numbering problem.
+    # THESE TWO KEYS MUST BE SET BEFORE THE LOG IS WRITTEN. They were added after it (D-195), so the
+    # count printed to the terminal and the examples were never persisted: a run reported "dropped 7"
+    # and `annotate_log.json` held no record of which 7. A report that exists only on a terminal that
+    # has scrolled away is the same as no report, and this is the second time in three ticks that an
+    # instrumentation line ran after the thing it was meant to describe had already been committed.
     log["residues_dropped_for_residue_mismatch"] = len(dropped_mismatch)
     log["residue_mismatch_examples"] = [
         {"gene": g, "screen_position": p, "canonical_position": c,
          "screen_residue": a, "model_residue": b}
         for g, p, c, a, b in dropped_mismatch[:40]]
+    with open(os.path.join(HERE, "annotate_log.json"), "w") as f:
+        json.dump(log, f, indent=1)
+    usable = sum(1 for r in rows if r["annotation_usable"])
+    print(f"wrote {out}: {len(rows)} rows, {usable} with usable structural annotation",
+          file=sys.stderr)
     if dropped_mismatch:
         by_gene = {}
         for g, _p, _c, _a, _b in dropped_mismatch:
