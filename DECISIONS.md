@@ -2449,3 +2449,17 @@ D-141 proved the gate on the five shipped examples and named its own limit: five
 1. **Side 2 first ran on 0 of 0** and printed "0 refused", which reads as a pass. `measured_conditions` holds **`"GENE:POSITION:ALT"` strings**, not dicts - `'ARNT:4:I'` - and my extractor assumed dicts, so the pool was empty. A vacuous pass in exactly the shape D-139 warned about, two ticks after writing that warning down.
 2. **I printed "two-sided sweep folded in" when the edit had silently not applied.** `str.replace` returns a copy whether or not the pattern matched, and I asserted nothing. The sweep's absence from the output is what gave it away. Switched to the editing tool that **fails loudly** on a missed match, then added an `assert` on the result. **A success message that is not checked is not evidence of success** - the same class as a validator covering one field in eleven, but about my own tooling rather than the subject.
 **`harness/verify_refusals.py` now runs both sides** and exits non-zero on a leak or on over-refusal, with the string-versus-dict trap recorded in the function that fell into it.
+
+## D-143 (2026-12-02, tick 80): ffff-val's hold-out gate is clean too - 864 requests, no leak, no over-refusal. Tick STOPPED on a HALT from the resource guard.
+**Applied D-138's rule, which I had written three ticks earlier and not yet obeyed here**: a check run on one box must be run on every box, because these boxes are built from each other. `verify_refusals.py` had only ever been run on proto6. **ffff-val's held-out set is different** - EEF2, NF1, FBXO42 instead of BRCA1, HNRNPU, MED12 - so its gate is a separate mechanism that had never been tested.
+**Read method: `harness/verify_refusals.py` against ffff-val's served description, rebuilt the `_derive` way.**
+| | ffff-proto6 | **ffff-val** |
+|---|---|---|
+| shipped refusal examples refused by neither layer | none | **none** |
+| held-out changes x base-editing types | 976 | **864** (108 x 8) |
+| allowed - a leak | 0 | **0** |
+| refused by the hold-out rule itself | 976 | **864** |
+| non-held-out sampled / over-refused | 400 / 0 | **400 / 0** |
+| held-out changes present in `measured_conditions` | 122 of 122 | **108 of 108** |
+**Both gates hold, and both are load-bearing for the same reason**: every held-out change in both boxes appears in `measured_conditions`, so the never-measured rule catches none of them in either box. One difference worth noting: in ffff-val, `extra_field.json` is refused **by the validator** rather than by the schema, because the example names EEF2 51F, which that box never measured - so it is caught by the never-measured rule before the unknown field is ever reached. **Same example, different box, different layer.**
+**THE TICK STOPPED HERE.** The resource guard returned **HALT** - RAM 15% free, commit charge 94%, 58 Claude processes - and the loop's own instruction is to stop on HALT. The verification above was already running when the guard was read, so its result is recorded; **the dashboard rebuild and deploy were NOT run**, because HALT means starting nothing heavy. State is saved and pushed, which is what the standing rule asks for. C: is 22.2 GB, so the 2 GB floor is not the cause; the machine is short of memory, not disk.
