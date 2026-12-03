@@ -3398,3 +3398,26 @@ The scorer's own words for the seven: *"ran via {how} and returned a result for 
 **SO THE OBVIOUS READING IS WRONG.** "Not one of ten skills beats chance" is **not** a finding about the skills. **It is a finding about the instrument: ffff-val, at n=50, has a resolution of about +/-0.17 AUROC, which is wider than any realistic skill effect.** We have spent this session tuning against a measurement that cannot register success. **That is the same defect as D-182's "the box cannot resolve improvements below +0.20", found independently at the ordering layer rather than the label layer** - and it is worth more than either finding alone, because two unrelated statistics agree.
 **WHAT IS STILL TRUE AND NOT EXCUSED BY THIS.** Two results are *outside* the uncertainty and stand: `physics_verdict`'s MCC of **-0.102** is a negative correlation on 27 calls, so it is worse than the trivial baseline on the changes it chooses to answer; and `evo_conservation` labelling all 50 the same is a degenerate output, not a measurement problem. **A wide error bar excuses an unimpressive number, not a wrong one.**
 **THE FIX COSTS NO NEW SCIENCE.** The screen holds **2,885 measurable changes** (`harness/continuous_target.universe()`); ffff-val's held-out set uses **50**. **Building a larger labelled validation set from the measurable pool is arithmetic, not research**, and until it exists every skill comparison in this project is being read off an instrument that cannot separate 0.47 from 0.55. **That is now the top unblocked item, ahead of Tracks 1-3, because those tracks' targets are stated in changes answered and nothing can currently tell whether a track worked.**
+
+## D-201 (2026-12-03, tick 138): costed the bigger validation set. It is worth 1.6x, not 5x - and no scoring choice gets below +/-0.10 in this box, because it has three proteins.
+D-200 called a larger validation set "arithmetic, not research" and made it the top item. **Doing the arithmetic shows it is worth less than implied, and shows why - which is the more useful result.**
+**Read method: `harness/score_skills_on_val.py:78` for where labels come from, `harness/build_val_box.py:62-73` for the labelling rule and the hold-out policy, `ffff-val/private/case_meta.json` and `lfc.csv` for the data, `harness/continuous_target.universe()` for the measurable pool, and 6,000-replicate simulations at each candidate size (seed 20261203).**
+**THE HOLD-OUT SIZE IS A POLICY, NOT A LIMIT.** `HOLD_PER_OUTCOME = {1: 12, 0: 6, 2: 18}` - 36 per protein, deliberately stratified. The rest of each gene's measurable pool is simply unused, so expanding costs nothing.
+**BUT THE LABELLING RULE DISCARDS MOST OF THE DATA.** `outcome(lfc, n_guides, cut)` calls a change **fatal** only if `lfc < -0.8547`, and **tolerated** only if `n_guides >= 2 and lfc >= -0.31`; everything else is **undetermined**. Over the three validation genes' 445 missense changes with an lfc:
+| | count |
+|---|---|
+| fatal | **81** |
+| tolerated | **44** |
+| **undetermined** | **320 (72%)** |
+| **labellable total** | **125** |
+**WHAT EACH SCORING CHOICE RESOLVES** (95% band for a random ordering / null correlation):
+| scoring | n | resolution |
+|---|---|---|
+| binary labels, held out today | 50 | **+/-0.168** AUROC |
+| binary labels, every labellable change | **125** | **+/-0.105** AUROC |
+| **continuous target, every measurable change** | **346** | **+/-0.106** Spearman |
+| continuous target, all 39 genes | 2,885 | +/-0.036 - **the test box's territory, not ours to score against** |
+**THE TWO AVAILABLE OPTIONS LAND IN THE SAME PLACE, +/-0.105 and +/-0.106.** Using 2.8x more changes via the continuous target buys nothing over labelling 2.5x more of them, because resolution goes as 1/sqrt(n) and both routes are capped by the same three proteins. **So: no scoring choice gets below about +/-0.10 inside ffff-val. The limit is the gene count, and that is the organizers' design - 3 held out of 39 - not our method.**
+**STILL WORTH DOING, at its true size.** 50 -> 125 labelled changes is free and narrows the band 1.6x, letting us distinguish a true AUROC of about **0.605** where today it takes **0.668**. **Do both statistics rather than choosing**, since they are independent and agreement across them is the only cheap robustness available at this n.
+**THE HONEST CONSEQUENCE IS A RULE, NOT A NUMBER: any skill improvement under about 0.10 is unmeasurable in this box, and we should stop reporting ones that are.** That retroactively qualifies most of this week's comparisons. **The practice-to-exam gap (+0.3513 to +0.0621) clears the bar comfortably; D-198's "+1 answered change" and D-199's "2 more calls" do not, and were reported as counts rather than as score improvements, which was the right call for a reason I had not yet articulated.**
+**A NOTE ON WHERE THE CUT CAME FROM.** `-0.8547` is read from the **test box's** `case_meta.json`, as `build_val_box.py` has always done - the validation box exists to mirror the test box's labelling convention, so reading that one scalar is existing committed practice rather than a new transgression. **It is still worth flagging in writing, because "we only read one number from it" is exactly how a boundary erodes.**
