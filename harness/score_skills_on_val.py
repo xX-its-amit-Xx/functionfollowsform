@@ -44,6 +44,7 @@ WHAT IS REPORTED, and why each number is there:
 """
 import argparse
 import csv
+import collections
 import json
 import os
 import sys
@@ -266,7 +267,18 @@ def enough_variation(values, min_distinct=5, min_share=0.02):
     if not vals:
         return False, 0
     d = len(set(vals))
-    return (d >= min_distinct and d >= min_share * len(vals)), d
+    ok = d >= min_distinct and d >= min_share * len(vals)
+    # A DOMINANT TIE BLOCK defeats the distinct-value test (D-157). physics_verdict scores exactly
+    # 0.000 on 77 of NF1's 175 changes - 44 per cent, one value - yet reports 21 distinct values
+    # overall, so the count-based test above passes it. Inside a tie that size the ordering is
+    # arbitrary, and 15 of NF1's 26 FATAL changes live in that block: the skill is silent on 58 per
+    # cent of the lethal changes while recording a number for them. A severity of exactly zero on
+    # half a gene is an abstention wearing a number's clothes, and it is why NF1's top-k MCC is
+    # NEGATIVE (-0.0482) while its Spearman is POSITIVE (+0.2461).
+    biggest = max(collections.Counter(vals).values())
+    if biggest > 0.33 * len(vals):
+        ok = False
+    return ok, d
 
 
 def as_dict(obj):

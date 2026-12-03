@@ -2685,3 +2685,25 @@ D-155 named the fix: score both approaches at a common call rule. **I can do our
 3. **FBXO42 has 3 fatal changes of 82.** An MCC resting on three positives is not a measurement, and its **+0.3958 should not be read as the best of the three genes.** The number is printed with its denominator precisely so it cannot be.
 **AND A CORRECTION TO D-155, WHICH I OVERSTATED.** I wrote that a tuned `frac` *"gets to choose the most favourable call rate"*, implying a meaningful advantage. **Measured: it is worth +0.0458 on EEF2 and exactly 0.0000 on the other three sets.** So the call-rule difference between the two frameworks is real in **kind** - a top-k statistic is not a threshold statistic - but **small in size here**, at least for our skill on this box. The block on cross-team comparison stands for the reason given, and **the magnitude I implied was not measured when I implied it. It is now.**
 **AND A SIGN ERROR, caught by checking the measure rather than by luck.** My first run applied `target < -0.8547` and reported *"no class split at this cut"* on all four sets - which would have read as the validation box having no fatal changes at all. `harness/continuous_target.py` line 86 is `"target": -float(r["lfc"])`, **negated so higher means more damaging** - that is why every correlation in this session is positive. The correct test is `target > +0.8547`, and **49 of 346 clear it.** The giveaway was that P=0 on four independent sets at once, which is a data-shaped impossibility rather than a finding.
+
+## D-157 (2026-12-03, tick 94): NF1's sign inversion explained - the skill is SILENT on 58% of that gene's lethal changes - and my own variation guard now flags our published number.
+D-156 found NF1 scoring **+0.2461 by Spearman and -0.0482 by a top-20% call**, opposite signs on identical data. **Explained, mechanically. Read method: `physics_verdict` severities against the negated-lfc truth, validation genes, looking at where the fatal changes sit in the skill's own ordering.**
+| gene | n | fatal | fatal's median rank percentile (0% = most severe) | fatal in the skill's top 20% | expected by chance |
+|---|---|---|---|---|---|
+| **NF1** | 175 | 26 | **63%** | **4 of 26** | 5.2 |
+| EEF2 | 89 | 20 | 22% | 9 of 20 | 4.0 |
+| FBXO42 | 82 | 3 | 17% | 3 of 3 | 0.6 |
+**On NF1 the fatal changes sit in the LOWER half of the skill's severity ordering, and fewer of them reach its top 20% than chance would put there.** EEF2 shows 2.25x enrichment and separates cleanly (mean truth +1.0367 in the head against +0.2657 in the rest); NF1 barely separates at all (+0.3293 against +0.2528).
+**AND THE CAUSE IS A TIE BLOCK, which is the real finding:**
+| gene | n | severity exactly 0.000 | share | **FATAL inside that tie** | distinct values |
+|---|---|---|---|---|---|
+| **NF1** | 175 | **77** | **44%** | **15 of 26** | 21 |
+| EEF2 | 89 | 13 | 15% | **0** | 35 |
+| FBXO42 | 82 | 37 | 45% | **0** | 21 |
+**15 of NF1's 26 lethal changes are inside a 77-way tie at exactly zero.** The skill has no opinion on **58%** of the changes that matter on that gene, while still recording a number for them. Spearman tolerates a tied block - it just dilutes - but a top-k decision reaching into a 77-way tie is **choosing at random.** On EEF2 and FBXO42 the zero block contains **no fatal changes at all**, which is why their top-k MCCs hold up.
+**A SEVERITY OF EXACTLY ZERO ON HALF A GENE IS AN ABSTENTION WEARING A NUMBER'S CLOTHES** - the same pattern as `sidechain_environment` in D-148, which the variation guard caught. **It did not catch this one**, because `enough_variation` counted 21 distinct values and passed. So the guard now also fails a predictor whose **largest tie block exceeds a third of its length.**
+**AND THE NEW GUARD FLAGS OUR OWN PUBLISHED NUMBER, which is the uncomfortable part.** Pooled over the validation box, **127 of 346 changes (37%) share one severity.** So:
+- **+0.2180 is not wrong.** The correlation handles ties by average ranks, and it was computed correctly.
+- **It is less informative than it looks.** On 37% of the set the skill expresses no preference, and a rank correlation hides exactly that while a top-of-the-list decision cannot.
+- **A flag is a risk, not a proven failure.** FBXO42 is flagged at 45% tied and its top-k MCC is nonetheless +0.3958, because none of its fatal changes is in the tie. **What matters is not the tie's size but whether the cases you care about are inside it.**
+Put on the live page beside +0.2180 rather than filed: the 37%, the NF1 inversion, and the 15-of-26.
