@@ -204,3 +204,35 @@ whose reference answer happens to share the cycle fails.
 **Suggested fix, for whoever owns `check`:** store the measurement outside the sandbox's public files -
 alongside the report under `.broadbox/` - or hash it, since its only job is to notice that the measured
 value changed. Nothing about that job needs the values themselves to sit where the agent can read them.
+
+## A second harness finding: a note's recorded measurement can contain a line number (2026-12-03)
+
+Related to the write-back finding above, and the same class: `check`'s own bookkeeping makes a note
+impossible to keep confirmed.
+
+When a flag is answered with a note, `check` records what it measured inside that note. For test E3 -
+never-shown values appearing where an agent can read them - the recorded measurement includes the
+**location** of each occurrence, and for occurrences in `sandbox.json` that location is a **line
+number**.
+
+We confirmed E3's note on 2 December. It went back to `changed` with no edit to the flagged content at
+all. Diffing the recorded snapshot against the current measurement:
+
+    texts identical:  yes
+    places: 23 in the snapshot, 23 now
+      - sandbox.json, line 143
+      + sandbox.json, line 1251
+
+One entry differs, and the difference is a line number. Any edit that shifts lines in `sandbox.json` -
+including edits to entirely unrelated fields, and including the note-keeping that `check` itself writes
+back - invalidates the note.
+
+The effect is that a note on E3 cannot stay confirmed across ordinary maintenance of the sandbox. We
+twice attributed this to something else before measuring it: first to a non-deterministic check, then
+to a transient `lab/` directory. Both were wrong. The measurement is perfectly stable between runs on
+an unchanged file.
+
+**Suggested fix:** record the location as something edit-stable - a JSON pointer such as
+`variants[1].web_access.reason`, or a hash of the containing value - rather than a line number. The
+purpose of the snapshot is to notice when the measured *value* changes, and a line number changes when
+it has not.
