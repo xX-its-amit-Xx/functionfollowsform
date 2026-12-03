@@ -3138,3 +3138,21 @@ BACKLOG line 62 recorded *"no public set with endogenous base edits was found (t
 2. **Deploy**, wait, **fetch the live page with a cache-buster**, and grep for that stamp.
 3. **One retry** on failure, which is the known stale-asset case, then a **loud failure on stderr** saying the page may be stale while the commit still records what was attempted.
 **Why a content hash and not a marker string.** A marker has to be chosen per change and I would forget; a length comparison is too loose, since the served page differs from the file by about 1.6% (79,477 against 80,804 bytes at tick 114) because `build_status.py` injects into it. **The hash is deterministic, self-maintaining, and cannot drift from what it measures.**
+
+## D-186 (2026-12-03, tick 124): measured what this box can resolve, and it says the three skill tracks are aiming at the wrong target. Build coverage, not correlation.
+The backlog's Track 1, 2 and 3 were written before we knew the box's resolving power. **Read method: simulation of paired Spearman draws at a known true correlation, 3,000 trials per cell, asking how often the genuinely better skill measures higher.**
+| scored on | improvement | detectable? |
+|---|---|---|
+| **36 per gene** (the box's own metric) | +0.05 | no - 2.5th pct **-0.406** |
+| 36 per gene | +0.10 | no - -0.356 |
+| 36 per gene | +0.20 | no - -0.258 |
+| **36 per gene** | **+0.30** | **NO** - **-0.140** |
+| **146** (measurable, where we develop) | +0.05 | no - -0.156 |
+| 146 | +0.10 | no - -0.102 |
+| **146** | **+0.20** | **yes** - +0.006 |
+| 146 | +0.30 | yes - +0.117 |
+**ON THE BOX'S OWN SCORING, NOT EVEN A +0.30 IMPROVEMENT CAN BE TOLD FROM NOISE** - the worse skill measures higher more than one run in forty. **On the development set the threshold is about +0.20.** Our best skill is at **+0.3513**, so a rival would need roughly **+0.55** to be distinguishable in a single evaluation.
+**SO THE THREE TRACKS ARE AIMING AT THE WRONG TARGET.** A rotation and torsion term (Track 1), a structurally different evolutionary feature (Track 2), a network prior (Track 3) - **none of these plausibly buys +0.20 of rank correlation**, and anything smaller is unmeasurable here however real it is. **Building them to raise a score would be building something we could not then show worked.**
+**WHAT TO BUILD INSTEAD: COVERAGE, BECAUSE IT IS A COUNT.** `physics_verdict` answers **146 of 346** validation changes and abstains on **200** - including **143 of NF1's 175** for want of any AlphaFold model at all (D-159). **Taking 146 to 250 is a count with no chance band**; moving rho from 0.35 to 0.40 is a number no evaluation here can defend. **A skill that answers where ours is silent is worth more than a skill that answers slightly better where ours already speaks.**
+**Written into the backlog as a blockquote above the three tracks**, so it is read before anyone starts, with the instruction that **a track should state its target as changes answered rather than as a correlation.**
+**This is the session's measurement discipline turned on its own plan.** Eighteen ticks of finding that our numbers were imprecise, mis-set or mis-attributed led here: the most useful thing measurement did was not fix a number but **stop three pieces of work that could not have been evaluated.**

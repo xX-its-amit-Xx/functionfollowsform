@@ -50,6 +50,26 @@
       **+0.8462** over 543 pairs, validation box **+0.8348** over 486. Per gene EEF2 +0.7379 is the
       floor and BRCA1 +0.8921 the top. NOT the same quantity as the +0.441, which is an MCC ceiling
       on binary labels and was not re-derived.
+> **READ BEFORE BUILDING ANY OF THE THREE TRACKS BELOW (D-186, tick 124).** We have now measured what
+> this box can resolve, and it changes the success criterion. Simulated over 3,000 paired draws:
+>
+> | scored on | an improvement of | detectable? |
+> |---|---|---|
+> | 36 changes per gene (the box's own metric) | **+0.30** | **NO** - 2.5th percentile of the gap is -0.140 |
+> | 146 changes (the measurable set, where we develop) | +0.10 | no - 2.5th pct -0.102 |
+> | 146 changes | **+0.20** | **yes** - 2.5th pct +0.006 |
+>
+> So **a single evaluation cannot tell two skills apart unless they differ by more than about +0.20 in
+> true rank correlation, and on the box's own scoring not even +0.30 suffices.** Our best skill is at
+> +0.3513 overall; a rival would need roughly +0.55 to be distinguishable. **A torsion term, a better
+> evolutionary feature or a network prior will not plausibly buy that.**
+>
+> **AIM AT COVERAGE INSTEAD, because coverage is a COUNT and counts have no chance band.**
+> `physics_verdict` answers **146 of 346** validation changes and abstains on 200 - 143 of NF1's 175
+> for want of any AlphaFold model (D-159). Taking that from 146 to 250 is a measurable, defensible
+> gain; moving rho from 0.35 to 0.40 is not. **Any track below should state its target as changes
+> answered, not as a correlation.**
+
 - [ ] Track 1: first-principles skill — physics and chemistry rule chart, extending the existing
       baseline (missense MCC +0.091, 20% of pooled ceiling). Needs a rotation/torsion term.
 - [ ] Track 2: evolutionary skill - BUT a collaborator already tested an ESM-2 LLR feature and it LOST (-0.055 and -0.016, overfits 2 training proteins and loses on the third; D-053). Do something structurally different or explain why ours would not overfit the same way.
