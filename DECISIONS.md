@@ -2907,3 +2907,21 @@ Per-gene differences run from **+0.6944** (RNH1) to **-0.5388** (ERBB2). **I was
 **SO WHY DOES THE SIGN TEST FAIL? Because a sign test throws away magnitude.** The **mean** within-gene difference, **+0.0874**, is close to the pooled gap of +0.1139 and in the same direction. But the per-gene differences are enormously variable - each rests on 12 to 68 changes - and **18 noisy differences cannot resolve a shift of +0.09 by counting signs.** The sign test is itself underpowered here; its p=0.81 is not evidence of absence.
 **THE HONEST POSITION, which is neither of the two available over-readings.** D-165's conclusion - that the signal is protein information rather than editing burden - **survives**, because the pooled gap is real and composition is excluded. But **the within-gene evidence is weaker than the pooled number suggests**: on average it agrees, gene by gene it is inconsistent, and with 18 genes we cannot distinguish "a modest effect everywhere" from "a large effect in some genes and none in others". **Both of those are consistent with everything measured.**
 **What would settle it:** more changes per gene in both strata, or a model that pools across genes while estimating a per-gene offset - not another sign test. **Recorded as supported-but-not-established, with the distinction stated.**
+
+## D-169 (2026-12-03, tick 107): built the design D-168 asked for. The single-vs-multi effect is STILL not established - and the same design confirmed our headline is residue-level, while panel-wide figures are 35% gene-level.
+D-168 named what would settle it: *"a model that pools across genes while estimating a per-gene offset - not another sign test."* **Built it: rank-normalise BOTH variables within each gene, which removes that gene's offset and scale by construction, then pool.** 1,197 changes across 22 genes with 8+ in both strata, with a **cluster bootstrap over GENES** so dependence within a gene is respected. **Read method: `physics_verdict` committed scores vs negated-lfc, split by edit count from `private/guide_edits.csv`.**
+| | n | rho |
+|---|---|---|
+| single-edit, within-gene normalised | 686 | +0.0927 |
+| multi-edit, within-gene normalised | 511 | +0.0252 |
+| **difference** | | **+0.0674**, 95% **[-0.076, +0.251]** |
+**79.6% of gene-level resamples are positive, and the interval still includes zero. So three designs now agree on the DIRECTION and none establishes the SIZE** - pooled (D-165), per-gene sign test (D-168), and within-gene normalised with a cluster bootstrap (here). **That is the end state, not a staging post: the data cannot resolve it, and three attempts is enough to say so.**
+**AND THE SAME NORMALISATION CHECKED SOMETHING MORE IMPORTANT.** The task asks which **residue** change kills. A correlation that only knows which **gene** is essential is not answering it. So:
+| set | genes | n | raw | within-gene | between-gene share |
+|---|---|---|---|---|---|
+| **VALIDATION BOX** | 3 | 146 | +0.3513 | **+0.3573** | **-2%** |
+| TEST TARGETS | 3 | 134 | +0.1175 | +0.1162 | 1% |
+| **whole panel** | 36 | 1,412 | +0.0954 | **+0.0623** | **35%** |
+**OUR PUBLISHED NUMBERS ARE RESIDUE-LEVEL, and this is the first time that has been verified rather than assumed.** On the validation box the within-gene correlation is **slightly HIGHER** than the raw one, so **essentially none of +0.3513 was gene identity.** Same on the test targets at 1%.
+**BUT PANEL-WIDE, 35% OF THE CORRELATION IS GENE-LEVEL.** With three genes there is almost no between-gene variation to exploit; with 36 there is a great deal. **So every panel-wide figure in this project - ours and anyone else's - flatters a residue-level claim by about a third, and the three-protein figures do not.** That also explains D-168's shrinkage: its single-edit correlation fell from +0.1386 to +0.0927 under normalisation **because that analysis was panel-wide.**
+**A rule worth keeping: when a benchmark is scored per protein, a panel-wide correlation is the wrong statistic, and the gap between it and its within-gene twin is exactly the amount of credit being taken for knowing the easy part.**
