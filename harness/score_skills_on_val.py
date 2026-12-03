@@ -330,6 +330,19 @@ def ordered_number_of(obj):
         return None
     if obj.get("abstain") is True or obj.get("abstained") is True:
         return None
+    # A SELF-DECLARED NON-CALL IS NOT AN ORDERING (D-159). This function was added for
+    # evo_substitution_prior, which declines a THRESHOLD while publishing a genuine ordering and says
+    # so: "Its ordering is reported as `score` for a threshold-free measure." physics_verdict is the
+    # opposite case and also says so, in its own abstained rows: "The score 0.00 is reported but NOT
+    # used as a call; abstained rows are predicted negative." Including those rows pulled 146 of NF1's
+    # 175 changes into a correlation as non-calls - which is why ordered gave +0.2180 against
+    # committed's +0.3513 on that box. So: a row carrying an explicit `abstained` reason, or
+    # confidence "none", is not orderable, whatever number it prints beside it.
+    if str(obj.get("confidence")).lower() == "none":
+        return None
+    for r in (obj.get("reasons") or ()):
+        if isinstance(r, dict) and str(r.get("term")).lower() == "abstained":
+            return None
     return number_of(obj)
 
 
