@@ -38,7 +38,37 @@ for s in sorted(glob.glob("starter/sandboxes/ffff-*")):
 print("sandboxes mirrored without private/")
 PY
 python -P dashboard/build_status.py
-( cd dashboard && npx wrangler deploy | tail -2 )
+
+# DEPLOY, THEN PROVE IT IS LIVE, THEN RETRY ONCE. (D-185.)
+# Twice - ticks 114 and 122 - `wrangler deploy` reported "No updated asset files to upload" and the
+# worker went on serving the previous page; a second deploy fixed it both times. Every tick before
+# that verified by hand, which means earlier ticks may simply have been lucky. So: stamp the page with
+# a hash of its own content, deploy, fetch the live page, and look for that stamp. One retry, then a
+# loud failure - a silent stale deploy is the failure mode this exists to catch.
+python -P - <<'STAMP'
+import hashlib, re, pathlib
+p = pathlib.Path("dashboard/public/slider.html")
+s = re.sub(r"<!--build:[0-9a-f]{12}-->\s*$", "", p.read_text(encoding="utf-8"))
+h = hashlib.md5(s.encode("utf-8")).hexdigest()[:12]
+p.write_text(s.rstrip() + f"\n<!--build:{h}-->\n", encoding="utf-8")
+pathlib.Path(".git/LAST_BUILD_ID").write_text(h, encoding="utf-8")
+print(f"stamped slider.html build:{h}")
+STAMP
+BUILD_ID="$(cat .git/LAST_BUILD_ID)"
+deploy_and_check() {
+  ( cd dashboard && npx wrangler deploy | tail -2 )
+  sleep 6
+  curl -s --max-time 25 "https://ffff-dev-dashboard.ashenoy000.workers.dev/slider?cb=$$$RANDOM" \
+    | grep -q "build:${BUILD_ID}"
+}
+if deploy_and_check; then
+  echo "deploy verified live (build:${BUILD_ID})"
+elif deploy_and_check; then
+  echo "deploy verified live on the SECOND attempt (build:${BUILD_ID}) - the known stale-asset case"
+else
+  echo "DEPLOY NOT VERIFIED: the live page does not carry build:${BUILD_ID} after two attempts." >&2
+  echo "The commit below still records what was attempted; the page may be stale." >&2
+fi
 git add -A
 if git diff --cached --quiet; then echo "nothing to commit"; else
   # A message FILE wins over an argument, for two reasons found the hard way.
