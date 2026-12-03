@@ -2463,3 +2463,21 @@ D-141 proved the gate on the five shipped examples and named its own limit: five
 | held-out changes present in `measured_conditions` | 122 of 122 | **108 of 108** |
 **Both gates hold, and both are load-bearing for the same reason**: every held-out change in both boxes appears in `measured_conditions`, so the never-measured rule catches none of them in either box. One difference worth noting: in ffff-val, `extra_field.json` is refused **by the validator** rather than by the schema, because the example names EEF2 51F, which that box never measured - so it is caught by the never-measured rule before the unknown field is ever reached. **Same example, different box, different layer.**
 **THE TICK STOPPED HERE.** The resource guard returned **HALT** - RAM 15% free, commit charge 94%, 58 Claude processes - and the loop's own instruction is to stop on HALT. The verification above was already running when the guard was read, so its result is recorded; **the dashboard rebuild and deploy were NOT run**, because HALT means starting nothing heavy. State is saved and pushed, which is what the standing rule asks for. C: is 22.2 GB, so the 2 GB floor is not the cause; the machine is short of memory, not disk.
+
+## D-144 (2026-12-02, tick 81): the stage-3 grader does NOT penalise a no-web agent - proved, not read - and the same check found the schema squeezing the answer the rubric asks for.
+After D-121 made `no_web` the default, a live scoring risk nobody had checked: **does the stage-3 grader reward anything a no-web agent cannot obtain?** If it did, the default variant would be penalised by its own grader. **Read method: `rubrics/mechanism.json` and the `mechanisms` field schema in `sandbox.json`, then jsonschema against a submission built only from what the box can give an offline agent.**
+**THE ANSWER IS NO, AND IT IS DEMONSTRATED RATHER THAN ASSERTED.**
+- The rubric's four questions grade `evidence_grounding`, `mechanism_specificity`, `alternatives` and `calibration` - **the structure of the reasoning, not whether a paper was found.** `shown_to_agent: true`, so there are no hidden criteria.
+- `sources` has `minItems: 1`, so at least one source **is** required. But **2 of the 5 `read` values** (`experiment_in_this_run`, `computed_by_me`) and **2 of the 4 `tier` values** (`measured_here`, `computed`) need no web at all, and **no enum in the schema has all-web values** (checked by walking every enum).
+- `mechanisms` itself is `required: False`.
+- **A mechanism answer citing only an in-run experiment and an in-run computation VALIDATES.** Built one for a real MED12 change and ran it through jsonschema.
+**AND THE SAME CHECK TURNED UP A TENSION BETWEEN THE RUBRIC AND THE SCHEMA.** The rubric asks for *"a named molecular event with its site, partner or activity, specific enough that an experiment could refute it"*. The field it must go in is capped at **90 characters**:
+| field | limit |
+|---|---|
+| `molecular_event` | maxLength **90** |
+| `cite` | maxLength **60** |
+| `change` | maxLength **24** |
+| `evidence_ids` | maxItems **3** |
+| `sources` / `entries` | maxItems 6 / 12 |
+**My first natural phrasing of exactly what the rubric asks** - *"premature stop removes the C-terminal region that binds CDK8, so the kinase module cannot dock on Mediator"* - was **105 characters** and had to be cut to 73. That is a real squeeze: site, partner and activity in 90 characters, for up to 12 changes. **Not a bug, and not something to change the day of review** - the caps are what keep B5's example submission under the typing limit - but it is a design cost worth stating, and an agent that writes well will hit it.
+**AND MY OWN MEASUREMENT WAS INCOMPLETE AGAIN, for the fourth tick running.** My first proof attempt failed with *"...is too long"* - because when I dumped the schema I **filtered to the keys I expected** (`type`, `enum`, `minLength`, `minimum`, `maximum`) and so never printed `maxLength`. I had hidden the binding constraint from myself, then been surprised by it. **A dump that selects fields is a hypothesis about which fields matter**; print the whole object when the question is "what are the constraints".
