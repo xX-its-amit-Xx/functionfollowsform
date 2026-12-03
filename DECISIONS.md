@@ -3356,3 +3356,24 @@ The 19 are positions **574-592** - exactly D-190's block. **`annotation_usable` 
 **THE RULE THIS INVERTS.** D-176 says one metric's zero is not an absence. **This is its mirror: one metric's large gain is not a gain end to end.** 574 to 1,570 usable rows is a real, verified, deterministic improvement to the annotation table **and it is not a result** until something consumes it. **The honest ledger: the table is fixed and proven deterministic, the test box is untouched and verified so, and the consumer of that data barely uses it.**
 **WHAT THE EDIT IS STILL WORTH, stated at its true size.** The note's figures were obsolete and its stated release condition was met, so leaving it would have been keeping a justification that had stopped being true - the same defect as D-180's E3 note. Retiring it is correct bookkeeping. **It is not a 52-change win and the dashboard no longer implies one.**
 **THE REAL QUESTION, now named: what refuses the other 33?** 15 of the 36 have no model at any isoform, which is permanent and explains at most 15. **That leaves about 18 refused for a reason I have not identified**, and that - not the withheld list - is where the remaining coverage is.
+
+## D-199 (2026-12-03, tick 136): what refuses the other 33 - and it is not a defect. The skill switched off its own rule because it measured the rule as anti-predictive.
+**Read method: `harness/score_skills_on_val.py:486` (my own prior warning about this very number), then calling `backbone_geometry.call_change` DIRECTLY on all 36 of ffff-val's graded NF1 changes, bypassing the adapter, and reading one full output.**
+**FIRST, A CHECK ON TICK 135'S OWN NUMBER.** The harness warns in `is_error`'s docstring: *"backbone_geometry was reported at 4% coverage and then at 'severity on 0 of 760' on exactly this basis, when the truth was that I was calling it wrongly and tallying its complaints."* **So D-198's "4% to 6%" sat on a figure my own code had already flagged as once-bogus.** Bypassing the adapter confirms it is now genuine: **32 `physics_has_nothing_to_say`, 1 `tolerated_by_physics`, 3 exceptions** - real abstentions, not parse complaints.
+**THE FULL ACCOUNT OF ALL 36:**
+| | count |
+|---|---|
+| **stop-gain (`alt_aa = "*"`)**, rejected by design as outside missense | **3** |
+| **`physics_has_nothing_to_say`** - deliberate abstention | **32** |
+| a call | **1** |
+**AND THE SKILL HAS THE NEW GEOMETRY.** Its output for NF1 P6L carries `phi: -63.0, psi: -36.4, plddt: 70.62, rsa: 0.3494, alphafold_entry: "AF-P21359-4-F1"`. **The structure I spent ten ticks repairing is present and being read. The skill declines to conclude from it**, and says why in its own words:
+> *"THE BRANCH IS OFF BY DEFAULT and this is therefore an abstention: it fires on 174 rows / 28 positions / 16 genes and its measured fatal rate is 16.09%, which is ABOVE the 8.77% proline base rate, so on this data it is wrong in the direction it claims. Pass enable_tolerated_branch=True to turn it on and report the score both ways."*
+**SO THE ANSWER TO "WHAT REFUSES THE OTHER 33" IS: THE SKILL ITSELF, ON EVIDENCE.** It measured its own geometric rule and found the rule predicts the wrong way. **That is not a bug to fix; it is a skill being honest about a rule that does not work.**
+**I TOOK UP ITS INVITATION AND SCORED IT BOTH WAYS on ffff-val, the box that permits tuning:**
+| | calls of 36 |
+|---|---|
+| default, branch off | **1** |
+| `enable_proline_tolerated_branch=True` | **3** |
+**Two more calls - both of a kind the skill's own measurement says would be wrong in the direction claimed.** So the branch stays off: **buying coverage with calls your own evidence says are anti-predictive is the trade this whole project exists to refuse.**
+**THIS CLOSES THE NF1 ARC, AND THE CONCLUSION IS WORTH MORE THAN THE FIX.** Ticks 126-136 repaired the structural annotation correctly: the map verified 84/84, the cache learned to invalidate, 574 rows became 1,570, the re-run changed 14,472 cells all in one gene and left the other 46 byte-identical, and the test box was verified untouched. **Every step was right, and the end-to-end gain is one answered change** - because the ceiling was never missing structure. **It is that the rules which read structure do not predict on this data, and the skill had already discovered that and written it down in the file I was editing.**
+**THE GENERAL LESSON, which is the useful part: feeding better data to a rule that does not work returns nothing.** Before repairing an input, measure whether anything downstream can use it. **D-176 says a zero in one measure is not an absence; D-198 added that a large gain in one measure is not a gain end to end; this adds the diagnostic - when a consumer ignores better data, ask whether it is broken or whether it has measured itself and chosen to abstain.** Here it was the latter, stated in a reason string I could have read on tick 126.

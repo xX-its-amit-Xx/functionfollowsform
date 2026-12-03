@@ -1,2 +1,4 @@
 
+- 2026-12-03 features stream close-out | ashenoydiscovery@gmail.com | "features stream complete: the screen's numbering is sound (3,545/3,545), and the bar to beat is MCC +0.091" | id 1a23cc3210bae70a | bounce-checked ~70s after send, none | no dashboard (stream forbidden to build one); paths given on disk; 3 decisions with defaults
 - 2026-12-02 tick 68 | ashenoydiscovery@gmail.com | "Judge deck v3 - the 'a free tool beats us' claim has reversed" | id 1a2391fda1927530 | bounce-checked, none | PPTX attached, 3 slides; supersedes v2's VEP framing
+- 2026-12-03 ffff-cases | ashenoydiscovery@gmail.com | "function follows form: cases/disease stream finished - 31 of 47 genes disease-relevant, and a lesson about two agents agreeing" | id 1a23cc2a105b2209 | bounce-checked, none | cases/disease stream closed; 2 decisions for Amit (per-gene reliability recompute - default skip; wiring the measurement-adequacy map onto the dashboard)
