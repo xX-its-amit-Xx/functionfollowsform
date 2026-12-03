@@ -3181,3 +3181,19 @@ And `alphafold_entry` appears on only **32 of 175** changes, matching `no_struct
 - **NF1 is a wrong-model problem.** Fixable by fetching a longer isoform. Bounded at +53 changes.
 - **FBXO42 is genuine disorder** - `plddt_below_70` on 51 changes, `mobidb_lite_disordered` on 32, scattered through the middle of the protein rather than cut off at a boundary. **Nothing to fetch. Not fixable this way.**
 **AND A REAL RISK ON THE FIX, stated because it is the same hazard that got three genes excluded from VEP originally (D-085).** Isoform 4 and isoform 5 do not share a numbering. Using isoform 4's model means mapping the screen's positions onto it, and **a confident wrong map returns confident wrong physics** - exactly what the VEP exclusion existed to prevent. **The 53 changes are available only with a verified map, by the same reference-residue method that confirmed 174/174 for NF1 in D-128.**
+
+## D-188 (2026-12-03, tick 126): the map verifies at 84/84 - and D-187 was a REDISCOVERY. The project had already found the isoform problem and refused the data on purpose.
+**Read method: the AlphaFold DB prediction API for each isoform's `uniprotSequence`, checked against the screen's own reference residues; then `grep` of the skills tree, which I should have done first.**
+**THE MAP VERIFIES.**
+| | agreement |
+|---|---|
+| **isoform 5** (in use), offset 0 - as a CONTROL | **32/32 = 100%** |
+| isoform 4, best single offset (+0) | 73/85 = 85.9% - **below the 95% bar** |
+| **isoform 4, piecewise: ours below 1402, ours+21 at or above** | **84/84 = 100%** |
+**And that is the same map D-128 already derived for canonical NF1** - same junction at 1402, same +21 - sitting in `research/proto5_canonical_offsets.json`. The isoform-5 control at 32/32 confirms the method rather than assuming it.
+**BUT D-187 PRESENTED A REDISCOVERY AS A FINDING.** `aiscientist/skills/backbone_geometry.py:171` carries NF1 in `STRUCTURE_UNUSABLE_GENES` with this note already written:
+> *"the AlphaFold entry on file is AF-P21359-5-F1, a 593-residue ISOFORM model; only 591 of 2,818 annotation rows carry angles and **19 of them hold another residue's geometry**. Q2 recommends withdrawing NF1's structural columns project-wide **until the numbering is reconciled**"*
+**The project knew, and its finding was sharper than mine.** I counted a coverage cliff; it had counted **19 rows where the wrong residue's geometry was attached** - the confident-wrong-answer failure, quantified. **So NF1's silence is not an oversight but a deliberate refusal**, which reframes it entirely: the skill is not failing to use a longer model, it is declining to use a wrong one.
+**I SHOULD HAVE GREPPED THE SKILL'S SOURCE BEFORE ANNOUNCING A FINDING.** The rule this session has applied to literature - check whether the thing is already known - applies to our own code, and the cost of checking was one `grep`. **D-187's numbers are right; its framing was wrong, and the page and this record now credit the existing note.**
+**WHAT IS GENUINELY NEW, and it is the part that matters: the precondition the note names is now met.** It said *"until the numbering is reconciled."* **The numbering is reconciled** - 84/84 onto isoform 4, with a 32/32 control. So the question is no longer whether to trust NF1's structure but whether to **regenerate** its annotation from isoform 4 for positions up to 1598.
+**NOT DONE, and scoped honestly.** `physics_verdict` reads precomputed structural columns - phi, psi, pLDDT, RSA - so the change is not a one-line swap of an identifier: it means fetching isoform 4's structure, recomputing those columns under the verified map, re-running the annotation, and only then removing NF1 from `STRUCTURE_UNUSABLE_GENES`. **That is a pipeline run, and the bound is +53 changes with 90 of NF1's 175 still unmodelled.** Starting it at WARN with D: at 0.3 GB would be the wrong order.
