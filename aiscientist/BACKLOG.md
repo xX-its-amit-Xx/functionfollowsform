@@ -37,7 +37,11 @@
 - [ ] **Settle metric comparability with hoang/knowledge-harness** before any score comparison: read agent/nested_eval.py and establish whether their MCC includes stop-gains. Ours is missense-only on purpose (D-023). Blocks every cross-team claim about which approach is better.
 - [ ] **Build `ffff-val`**, the validation box, with targets DISJOINT from proto5's (BRCA1, HNRNPU,
       MED12). Assert disjointness in the build script. Blocks all skill tuning.
-- [ ] **Measure the ceiling for each box separately** (the +0.441 is pooled over the whole panel).
+- [x] **Measure the ceiling for each box separately** (D-154, tick 91). Replicate ceiling, Spearman,
+      BE3 against BE4 on the same change and cell line: box-wide (39 genes) **+0.8410**, test box
+      **+0.8462** over 543 pairs, validation box **+0.8348** over 486. Per gene EEF2 +0.7379 is the
+      floor and BRCA1 +0.8921 the top. NOT the same quantity as the +0.441, which is an MCC ceiling
+      on binary labels and was not re-derived.
 - [ ] Track 1: first-principles skill — physics and chemistry rule chart, extending the existing
       baseline (missense MCC +0.091, 20% of pooled ceiling). Needs a rotation/torsion term.
 - [ ] Track 2: evolutionary skill - BUT a collaborator already tested an ESM-2 LLR feature and it LOST (-0.055 and -0.016, overfits 2 training proteins and loses on the third; D-053). Do something structurally different or explain why ours would not overfit the same way.

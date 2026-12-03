@@ -2630,3 +2630,24 @@ Readouts present: `activity` 13,239, `abundance` 10,212, `binding:BARD1` 4,327. 
 > `   assay_coverage[3]  names ['BRCA1', 'HNRNPU', 'MED12'] and none of ['EEF2', 'NF1', 'FBXO42']`
 Both live boxes now report 0, as they should after D-152. **A guard tested only against the fixed state proves nothing; this one was tested against the broken state.**
 **AND I BROKE THE FILE GETTING THERE.** My first edit built the new function as a Python string inside a heredoc, and `"\\n".join(...)` collapsed to a literal newline, leaving a `SyntaxError: unterminated string literal` - and I had written the file **before** the assert that caught it, so the audit script was briefly unrunnable. **Restored with `git checkout` and redone with the editing tool that fails on a missed match.** Three ticks ago the same lesson arrived as "a success message that is not checked is not evidence"; this time it arrives as **do not generate code through two layers of string escaping when an exact editor is available.**
+
+## D-154 (2026-12-03, tick 91): measured the ceiling per box, closing a backlog item - our skill reaches 26% of what is achievable, and the two boxes are equally noisy.
+**Read the BACKLOG instead of choosing by judgement**, which I had been doing for many ticks. Its line 40 asks exactly the question this session has been asking of everything else: *"Measure the ceiling for each box separately (the +0.441 is pooled over the whole panel)."*
+**THE CEILING, measured directly. Read method: `features/residue_features.csv`, 21,900 rows; for every change measured by BOTH base editors in the SAME cell line, how well does BE3's value predict BE4's.** Nothing can predict the label better than the label predicts itself.
+| set | paired changes | Spearman ceiling | 95% |
+|---|---|---|---|
+| pooled, the box's 39 genes | 3,460 | **+0.8410** | [+0.829, +0.852] |
+| **TEST box** (BRCA1, HNRNPU, MED12) | 543 | **+0.8462** | [+0.817, +0.870] |
+| **VALIDATION box** (EEF2, NF1, FBXO42) | 486 | **+0.8348** | [+0.806, +0.865] |
+Per gene the floor is **EEF2 +0.7379** and the top **BRCA1 +0.8921** (HNRNPU +0.8759, NF1 +0.8853, MED12 +0.7985, FBXO42 +0.7854).
+**WHAT OUR NUMBERS ARE WORTH, which is the point of measuring a ceiling at all:**
+| | score | ceiling | share of achievable |
+|---|---|---|---|
+| physics_verdict, validation box | +0.2180 | +0.8348 | **26%** |
+| physics_verdict, test targets | +0.1125 | +0.8462 | **13%** |
+| VEP PolyPhen, test targets | +0.0821 | +0.8462 | **10%** |
+**AND THE TWO CEILINGS DIFFER BY 0.0114.** The validation box is **not** a noisier place than the box we are graded on - which is the thing that makes it honest to develop there, and it had never been checked. Had ffff-val's ceiling come out at, say, 0.6, every validation number this session reported would have needed deflating before comparison.
+**TWO HONEST LIMITS.**
+1. **This is NOT the +0.441 the backlog refers to.** That figure is an **MCC ceiling on binary labels** - confirmed by the backlog's own arithmetic, *"missense MCC +0.091, 20% of pooled ceiling"*, and 0.091/0.441 is 20.6%. Mine is a **Spearman ceiling on continuous values**, which is the right comparator for every Spearman number this session has reported, and a different quantity. **I did not re-derive the +0.441.**
+2. **My first pooled figure was over the wrong panel.** `features/residue_features.csv` holds **47** genes, eight of which (ELOF1, HPRT1, KRAS, MCL1, PSMA6, RPS20, SNRPD1, SOX10) are **not in the box**. Pooling over 47 gave +0.8396 against +0.8410 over the box's 39 - **a difference of 0.0015, so it changed nothing, and it was still the wrong denominator.** Caught by the same habit that has caught six other composition errors this session: print the denominator and check it is the set you meant.
+Backlog item closed with its numbers; the ceiling is now on the live page beside the +0.2180 it explains.
