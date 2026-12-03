@@ -297,3 +297,32 @@ the appearance of values - store a hash, or store the measurement outside the sa
 as suggested for the earlier finding. Second, if a location must be recorded, use an edit-stable
 pointer such as `variants[1].web_access.reason` rather than a line number. The first fix alone resolves
 both findings.
+
+
+## Finding 3: `mechanism_class_mix`'s justification contains one unsourced claim (found 2026-12-03)
+
+`ffff-proto6`'s `mechanism_class_mix` result explains its first check - destabilisation must be used at
+least as often as `lost_interface` - with two pieces of evidence. One is ours and traceable: buried
+polar group **2.29x** and buried bulk >=60 cubic angstrom **2.15x** enrichment among fatal missense
+against biological interface **1.15x**, over 2,181 fatal and 11,878 non-fatal rows, z = +8.20 and
++10.14. That is computed from this screen and reproducible from our own tables.
+
+The other is not. The field says *"measured paired abundance and binding assays elsewhere give about
+twelve destabilised variants for every one that loses a named partner."* **No study is named, no assay
+is named, and no read method is recorded.** The sentence reads as a citation to anyone taking the box,
+and an agent weighting its mechanism classes would reasonably treat it as one.
+
+**Why it matters more than an ordinary missing citation:** this field does not report a result, it
+*instructs*. It tells an agent which class distribution will score, and one of its two reasons cannot be
+checked by the agent or by us.
+
+**Two ways to fix it, and the choice is a decision about a submitted artifact rather than a bug fix:**
+
+1. **Source it.** If the 12:1 ratio comes from a specific paired abundance-and-binding study, name it
+   with its read method, as every other sourced claim in this project does.
+2. **Withdraw it and restate the check as resting on the screen alone.** The screen evidence already
+   supports the check on its own: 2.29 and 2.15 against 1.15 is a 2x gap with z above 8 on 14,059 rows.
+   The check does not need the second leg to stand.
+
+Option 2 costs nothing and makes the box honest immediately. Option 1 is better if the study exists.
+What should not continue is a grading justification that half of which cannot be traced.
