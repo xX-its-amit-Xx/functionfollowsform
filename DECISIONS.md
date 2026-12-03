@@ -3242,3 +3242,26 @@ D-183 measured our footprint at ~150 MB against a shortfall and concluded there 
 **The remaining 51 MiB pack is not waste either.** The mirrored sandboxes carry data files - `lfc.csv` and the rest - committed repeatedly across 210 commits. That is inherent to mirroring data into git, and shrinking it would mean changing what we commit, not how it is stored.
 **AND THE HONEST FRAMING, because it cuts against me.** I opened this tick because **D: stood at 0.2 GB**. By the time I had measured, it had **recovered to 0.6 GB on its own** - Claude processes fell from 60 to 52 and free memory rose with it. **The 49 MB is real and permanent, so the work stands on its own; but the urgency I acted on had already passed, and claiming to have averted a failure that resolved itself would be taking credit for someone else's process exiting.**
 **What D-183 got right and what it got wrong.** Right: deleting pycache would have been token cleanup, and scanning the whole drive at WARN was not worth it. **Wrong: it concluded "no safe win" from `du` alone, when the tool that distinguishes loose from packed objects was one command away** - and the win it missed was a third of our own footprint.
+
+## D-192 (2026-12-03, tick 130): the pipeline already checked whether the model matched canonical, recorded FALSE for NF1, and annotated anyway. The fix is two lines, not new machinery.
+Before computing dihedrals and solvent accessibility myself, I read the project's own pipeline. **Read method: `features/annotate.py` and `features/annotate_log.json`.**
+**THE WRONG MODEL IS CHOSEN ON ONE LINE.** `alphafold_model(acc)` fetches `https://alphafold.ebi.ac.uk/api/prediction/{acc}` and takes **`e = j[0]`** - whichever entry the API lists first. For P21359 the API returns **three isoforms**, and the first is `AF-P21359-5-F1` at **593** residues. **There is no selection by length, by canonical status, or by anything else.**
+**AND THE PIPELINE ALREADY CHECKS WHETHER THAT WAS A MISTAKE.** It computes
+```python
+# AlphaFold models the CANONICAL sequence. Check it, do not assume it.
+af_matches_canonical = bool(af_seq) and af_seq == canon_seq
+```
+**The comment is exactly right.** The field goes into the log - and **nothing acts on it.** `annotate_log.json` records for NF1:
+| | |
+|---|---|
+| `canonical_length` | **2,839** |
+| `alphafold_residues` | **593** |
+| **`alphafold_sequence_equals_canonical`** | **`False`** |
+| `alphafold_entry` | `AF-P21359-5-F1` |
+**So the check was in the right place, computed the right answer, wrote it down, and had no consequence.** Annotation proceeded; 591 rows got angles; 19 of them got another residue's geometry (D-190). **A later analysis caught it downstream and marked the gene unusable - repairing by exclusion what a conditional would have prevented.**
+**ONLY TWO OF FORTY-SEVEN GENES FAIL THE CHECK: BRCA2 and NF1** - and both are precisely the two in `STRUCTURE_UNUSABLE_GENES`. **The check's answers correlate perfectly with the genes later found broken, which is the strongest possible evidence that acting on it would have worked.**
+**THE FIX IS THEREFORE SMALL AND SPECIFIED:**
+1. In `alphafold_model`, **select the entry with the greatest `uniprotEnd`** rather than `j[0]`. For NF1 that is `AF-P21359-4-F1` at 1,598 - 2.7x the coverage.
+2. **Make `af_matches_canonical` binding**: where it is false, annotate only the prefix whose residues verify, and record where the verification stopped. For isoform 4 that boundary is its own C-terminal splice divergence (D-190's hazard, one junction further along).
+**NOT IMPLEMENTED THIS TICK, and deliberately.** Changing `annotate.py` only takes effect on a full re-run of the feature pipeline across 47 genes, which is a larger operation than a tick should start at WARN - and the diagnosis is the part that was missing. **The run is now safe to do because the failure mode is named and the guard is specified, which it was not two ticks ago.**
+**AND THE SHAPE OF THIS IS FAMILIAR: a measurement taken and not acted on.** D-180 found E3's note outgrown by its own measurement. D-147 found a filter discarding a skill that reported its own score. D-186 found three planned tracks aiming at an unmeasurable target. **This is the fourth, and the cheapest to have prevented: one `if`.**
