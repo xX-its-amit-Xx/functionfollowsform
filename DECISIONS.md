@@ -2858,3 +2858,29 @@ D-165 found physics_verdict's correlation clearing zero on single-edit changes (
 3. **The replicate ceiling**: flat, so the measurement is sound (this entry).
 4. **Our `scorability` skill**: returns the verdict **`unattributable`** - it had already named the category, before any of this was measured.
 **That convergence is the strongest internal-consistency evidence in the project**, and none of the four was built from the others.
+
+## D-167 (2026-12-03, tick 105): a THIRD of the changes our own box grades are unattributable - and the obvious follow-up is underpowered, which I am reporting rather than reading.
+D-166 established that a multi-edit label is reproducible but **not attributable** to the residue being asked about. **The uncomfortable question is how much of our own graded set that describes. Read method: each box's served held-out public lists joined to `private/guide_edits.csv`.**
+| box | gene | held-out | single-edit | multi-edit | no record |
+|---|---|---|---|---|---|
+| **ffff-proto6** | BRCA1 | 36 | 21 | 9 | 6 |
+| | HNRNPU | 34 | 20 | 8 | 6 |
+| | **MED12** | 52 | 20 | **25** | 7 |
+| | **TOTAL** | **122** | 61 | **42 = 34%** | 19 |
+| **ffff-val** | EEF2 | 36 | 14 | **20** | 2 |
+| | NF1 | 36 | 23 | 10 | 3 |
+| | FBXO42 | 36 | 15 | 17 | 4 |
+| | **TOTAL** | **108** | 52 | **47 = 44%** | 9 |
+**34% of the graded set, and 44% of the validation set, ask an agent to predict something the measurement cannot isolate.** The label is real and repeatable; it is just not about the residue in the question. **That belongs beside the chance band whenever anyone asks why scores on this box are low** - task 1 is scored on 30 changes with a +-0.38 chance band (D-059), and about a third of the pool it draws from is unattributable.
+**MED12 IS THE WORST AT 25 OF 52, AND IT WAS ALREADY THE HARDEST GENE** (D-117: no annotated domains over 225 positions, lowest LFC variance at SD 0.466, lowest fatal rate at 8.7%). **The natural hypothesis is that MED12 is hard because of the EDITOR, not the protein.**
+**THAT HYPOTHESIS IS NOT ANSWERABLE AT THIS n, AND SAYING SO IS THE RESULT.** Splitting one gene by edit count:
+| gene | stratum | n | rho | 95% |
+|---|---|---|---|---|
+| MED12 | single-edit only | 62 | +0.1757 | [-0.08, +0.42] crosses |
+| MED12 | any multi-edit | 36 | +0.1544 | [-0.17, +0.45] crosses |
+| BRCA1 | single-edit only | 13 | +0.3486 | [-0.40, +0.85] crosses |
+| BRCA1 | any multi-edit | **4** | - | too few |
+| HNRNPU | single-edit only | 17 | -0.1437 | [-0.58, +0.38] crosses |
+| HNRNPU | any multi-edit | **2** | - | too few |
+**The two MED12 strata are near-identical - and that is not evidence of no effect.** Both intervals span roughly half the possible range. **A null from 36 changes is not a null**, and reading +0.1757 against +0.1544 as "the editor does not explain MED12" would be exactly the mistake D-129's rule exists to prevent: an absence reported from a measure with no power to find the thing.
+**The panel-wide split in D-165 worked only because it pooled genes** - 843 against 528. Per gene the counts collapse, and the question needs either more held-out changes or a different design. **Recorded as open, not as answered.**
