@@ -2404,3 +2404,22 @@ D-137 found three defects in one field by reading it. That field had been edited
 4. Compared the example's keys against those files. **That is the check that means something.**
 **Written up as `harness/verify_example_submission.py`** so it is repeatable, with all four steps recorded in its docstring - because the next person to check this will otherwise repeat the same three wrong turns, and the first wrong turn produces a reassuring number.
 **THE LESSON, which is the session's recurring one in a new place.** A validator that silently covers one field in eleven reports success, and a resolver that misreads a reference reports failure. **Neither number is about the thing being measured.** Before reporting any check as passed or failed, establish what fraction of the subject it actually touched - the same discipline as naming the denominator on a correlation, applied to code instead of statistics.
+
+## D-140 (2026-12-02, tick 77): tested the shipped refusal examples; found that the refusals come from TWO layers, and left one leak-critical question open rather than guess it.
+The box ships `examples/refused/` - five requests it claims are invalid. If `validate_request` has drifted, an example "refused" request might now be **allowed**, and that is the direction that leaks. Nothing in `check` compares the two.
+**FIRST RUN WAS VACUOUS AND I SAID SO.** Passing a hand-built `public` argument, all 5 refused. But reading the function showed why: it tests `f"{gene}:{position}:{alt}" not in set(public.get("measured_conditions"))`, my dict had no such key, so **every** base-editing request failed the never-measured check and the hold-out branch - which is in the `else` - was **never reached.** The pass proved only that the validator refuses everything when handed an empty list.
+**SECOND RUN, with the box's own `public.json` (3,467 `measured_conditions`): 2 of 5 ALLOWED.**
+| example | verdict | why |
+|---|---|---|
+| alt_aa_not_reachable | refused | never measured |
+| alt_aa_on_whole_residue | refused | `dms_region:activity` takes no `alt_aa` |
+| position_out_of_range | refused | never measured |
+| **extra_field** | **allowed by `validate_request`** | **but refused by the SCHEMA layer** |
+| **held_out_change** | **allowed by `validate_request`** | **open - see below** |
+**`extra_field` IS REFUSED, one layer up, and that resolves it.** `experiment.request_schema` sets **`additionalProperties: False`**, and jsonschema confirms it rejects the example's `replicate` field. `validate_request` has no unknown-field rule and does not need one. **My test exercised one of two layers; the "allowed" was my test's incompleteness, not a defect.**
+**`held_out_change` IS THE ONE I CANNOT SETTLE FROM FILES, and it is the leak the box exists to prevent.** It asks for `BRCA1:123:F`, which **is** in `measured_conditions`, so it passes the never-measured check and reaches the hold-out loop - which iterates `public.items()` for keys beginning `held_out_`. **`public.json` contains none.** So with `public.json` as the public description, a request for a held-out change is allowed.
+**But `public.json` is probably not the whole served description, and two pieces of evidence say the rule does fire:**
+- BroadBox serves `world.public`, not the file: `check/engine.py:_public_of` returns `vr.worlds[0].world.public`, falling back to `variant.public_lists`. A stage field spec reads `keys: ["public:held_out_BRCA1"]`, so **a public list of that name must exist at serve time** even though it is absent from `public.json`.
+- **`check`'s own E7 flagged the NEIGHBOUR** of held-out case 477 - position 478 - as "an allowed request [that] reproduces a held-out case". **Had 477 itself been purchasable, E7 would have flagged 477, not its neighbour.**
+**The second defence does NOT apply here, which is worth knowing.** `_possible_requests` refuses held-out cells with a replay-table matcher, but this box reports `refused_requests: None` and `possible_requests: 41,780,934` - it is oracle-backed and has no recorded table, so that path is inert. **The hold-out refusal rests on `validate_request`'s loop alone.**
+**LEFT OPEN, with the decisive test named:** serve the box and call `validate_request` with the **served** `public`, or print `world.public`'s keys. I am not claiming a leak I have not demonstrated, and not dismissing one either. **Recorded as the top item for the next tick.**
