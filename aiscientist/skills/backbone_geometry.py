@@ -168,13 +168,29 @@ NON_CANONICAL_SEQUENCE_IDS = {"BRCA1": "P38398-7", "HNRNPU": "Q00839-2",
                               "NF1": "P21359-2", "PELP1": "ENSP00000301396"}
 
 # Genes whose predicted structure is unusable, from Q2 section 8 (measured).
+#
+# NF1 WAS HERE AND IS NOT ANY MORE (D-198). Its note read: "the AlphaFold entry on file is
+# AF-P21359-5-F1, a 593-residue ISOFORM model; only 591 of 2,818 annotation rows carry angles and 19
+# of them hold another residue's geometry. Q2 recommends withdrawing NF1's structural columns
+# project-wide UNTIL THE NUMBERING IS RECONCILED." That release condition has been met and the note's
+# figures are now obsolete:
+#   - the entry on file is AF-P21359-4-F1, 1,598 residues, chosen because NO canonical model exists
+#     for P21359 (2,839 residues, above the single-fragment limit) - length is the fallback, not the
+#     rule, and every other multi-entry gene still takes its canonical model;
+#   - the screen-to-isoform-4 map verified at 84/84 reference residues, with isoform 5 as a 32/32
+#     control, and is the same piecewise map derived independently for canonical NF1 (D-128);
+#   - the table now holds 1,570 usable rows for NF1, up from 574, and ZERO rows carrying another
+#     residue's geometry: the 7 that disagreed - screen 1570-1576, isoform 4's own C-terminal splice
+#     divergence - are dropped at write time rather than written and flagged;
+#   - re-running all 47 genes changed 14,472 cells, every one of them NF1's, and left the other 46
+#     byte-identical.
+# Q2's recommendation was right when it was made. Keeping it after its stated condition was satisfied
+# would have withheld 52 answerable changes for a reason that had stopped being true.
 STRUCTURE_UNUSABLE_GENES = {
-    "NF1": ("the AlphaFold entry on file is AF-P21359-5-F1, a 593-residue ISOFORM "
-            "model; only 591 of 2,818 annotation rows carry angles and 19 of them "
-            "hold another residue's geometry. Q2 recommends withdrawing NF1's "
-            "structural columns project-wide until the numbering is reconciled"),
     "BRCA2": ("no AlphaFold Database model exists for P51587 (3,418 residues, above "
-              "the single-fragment limit; the cached fetch recorded HTTP 404)"),
+              "the single-fragment limit; the cached fetch recorded HTTP 404) - and "
+              "unlike NF1 this is permanent, since the 2026-12-03 sweep found no "
+              "isoform model for P51587 either: the API returns 404 for the accession"),
 }
 
 PLDDT_FLOOR_DEFAULT = 70.0      # D-020, confirmed independently by Q1 section 6
