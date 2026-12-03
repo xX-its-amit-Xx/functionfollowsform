@@ -328,7 +328,7 @@ Option 2 costs nothing and makes the box honest immediately. Option 1 is better 
 What should not continue is a grading justification that half of which cannot be traced.
 
 
-## Finding 4: stage 3 is one change short of being evaluable anywhere in the box (found 2026-12-03)
+## Finding 4: stage 3 is one change short of being evaluable anywhere in the box (found 2026-12-03) — **RETRACTED 2026-12-03, see Finding 5**
 
 The mechanism stage asks for a class per held-out change and scores the distribution with
 `mechanism_class_mix`, which declares itself **"not comparable with fewer than four changes given a
@@ -373,3 +373,56 @@ the ones already on the table from the earlier stage-3 review, now with the arit
    already treats it as** - which was the earlier review's surviving option and which this measurement
    supports: the reasoning score needs no comparability floor and the three ERBB2 cases are excellent
    material for it.
+
+
+## Finding 5: Finding 4 was wrong - the stage IS evaluable, and the answer fails the box's own class-mix check (found 2026-12-03)
+
+**Finding 4 is retracted.** It claimed three classed changes is the maximum this box can produce,
+against `mechanism_class_mix`'s comparability floor of four. That rested on defining a "complete chain"
+as **viability + abundance + activity** - the one combination ERBB2 happens to have.
+
+**A chain does not need abundance.** Activity and binding, measured together, separate a lost contact
+from a broken enzyme without any abundance measurement at all. And BRCA1 has exactly that:
+
+| gene | viability | abundance | activity | binding:BARD1 |
+|---|---|---|---|---|
+| BRCA1 | 142 | **0** | 3,848 | **4,327** |
+| ERBB2 | 223 | 9,457 | 9,391 | 0 |
+| HNRNPU | 93 | 755 | 0 | 0 |
+
+**BRCA1: 18 changes carry viability, activity and binding. Six deplete. Three reach a listed class.**
+
+**So the box's maximum classed answer is six, not three**, and `mechanism_class_mix` is comparable:
+
+| change | route | class |
+|---|---|---|
+| ERBB2 1022K | abundance+activity: present, more active, still kills | 4 toxic gain |
+| ERBB2 1089N | abundance+activity: present, more active, still kills | 4 toxic gain |
+| ERBB2 1233L | abundance+activity: protein reduced | 1 destabilisation |
+| BRCA1 51F | activity+binding: BARD1 binding lost, catalysis intact | 0 lost_interface |
+| BRCA1 286K | activity+binding: BARD1 binding lost, catalysis intact | 0 lost_interface |
+| BRCA1 67N | activity+binding: both intact, still kills | 4 toxic gain |
+
+**AND THAT ANSWER SCORES 0.500.** Check two passes (largest class 50%, limit 70%). **Check one fails:
+destabilisation 1 against lost_interface 2**, where the check requires destabilisation to be used at
+least as often.
+
+**This is the part worth the team's attention.** `class_mix`'s first check is justified by a prior drawn
+from the **whole screen** - destabilisation features enriched 2.29x and 2.15x among fatal changes against
+a real interface at 1.15x. But the changes where a class can be reached **by measurement** are not a
+random sample of that screen: they are the changes that happen to carry two orthogonal assays, and those
+are concentrated in a BARD1-binding library for BRCA1 and a kinase-activity library for ERBB2. **So the
+best-evidenced answer the box can produce is penalised by a prior computed on a different population.**
+
+Three options:
+
+1. **Exempt measurement-backed classes from the mix check**, or weight the check by how each class was
+   reached. A class reached by elimination from two orthogonal assays is not the same kind of claim as
+   one asserted from a structural feature, and the check currently cannot tell them apart.
+2. **Recompute the prior on the sub-population that can actually be classed** - the changes with two
+   assays - and state it as such.
+3. **Accept it**, and document that a fully-evidenced answer scores 0.5 here, so a reader does not
+   mistake that for a weak answer.
+
+What should not continue is a distribution check whose justification and whose test set come from
+different populations, with the gap undocumented.

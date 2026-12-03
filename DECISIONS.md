@@ -3637,3 +3637,19 @@ D-212 asserted the three ERBB2 cases were *"excellent material"* for `mechanism_
 **Three of six evidence items now argue against the claim they support.** That is what the criterion asks for and what the draft lacked.
 **WHAT IS AND IS NOT ESTABLISHED.** Established: the claims exist in the judge's shape, their prompts build, their measurements carry external accessions, and all four criteria are now addressed in the place the rubric asks for them. **Not established: any score.** The judge needs `ANTHROPIC_API_KEY`, which is Amit's to provide, and a model reading prose can mark any of this `partly`. **D-206's limit still stands: I have matched material to criteria, not predicted a grade.**
 **AND THE METHOD IS THE POINT.** D-212 called the material excellent; reading the rubric found a gap in it within one tick. **The difference between "this is good material" and "this meets criterion 1 at level 2" is a measurement, and only the second kind survives contact with a grader.**
+
+## D-214 (2026-12-03, tick 151): RETRACTION of Finding 4, one tick after publishing it - the stage IS evaluable, and the best-evidenced answer fails the box's own class-mix check.
+The standing rule requires an audit of every negative claim: the claim, the measure, what that measure misses, the second measure, the status. **No such file existed in this project** - the term appeared only inside `TICKS.md` and `DECISIONS.md`. **The first claim audited was the one published to the team doc last tick, and it did not survive.**
+**THE CLAIM (Finding 4, D-212):** three classed changes is the maximum this box can produce, against `mechanism_class_mix`'s floor of four.
+**THE MEASURE:** the three-way intersection **viability AND abundance AND activity**, per gene.
+**WHAT THAT MEASURE CANNOT REPRESENT:** a chain that does not include abundance. **Activity and binding together separate a lost contact from a broken enzyme with no abundance measurement at all** - a different elimination, equally valid.
+**THE SECOND MEASURE, and the claim fails it:**
+| gene | viability | abundance | activity | binding:BARD1 |
+|---|---|---|---|---|
+| BRCA1 | 142 | **0** | 3,848 | **4,327** |
+| ERBB2 | 223 | 9,457 | 9,391 | 0 |
+| HNRNPU | 93 | 755 | 0 | 0 |
+**BRCA1 has 18 changes with viability, activity and binding; 6 deplete; 3 reach a listed class** - `51F` and `286K` with BARD1 binding lost and catalysis intact (class 0), `67N` with both intact and the cell still dying (class 4). **With ERBB2's three, the box's maximum classed answer is SIX, not three, and `class_mix` is comparable.**
+**AND THE SIX-CHANGE ANSWER SCORES 0.500.** Mix: **3 toxic gain, 2 lost_interface, 1 destabilisation.** Check two passes (largest class 50% against a 70% limit). **Check one FAILS: destabilisation 1 against lost_interface 2**, where it must be at least equal.
+**THAT IS THE FINDING UNDERNEATH THE RETRACTION, and it is about the box's design.** `class_mix`'s first check is justified by a prior computed on **the whole screen** (2.29x and 2.15x against 1.15x). But the changes that can be classed **by measurement** are not a sample of that screen - they are the changes carrying two orthogonal assays, which exist only in a BARD1-binding library for BRCA1 and a kinase-activity library for ERBB2. **So the best-evidenced answer the box can produce is penalised by a prior drawn from a different population.** Written up as Finding 5 with three options; Finding 4 is marked retracted in place rather than deleted.
+**WHY MY MEASURE WAS WRONG, in one line: I defined "complete chain" as the combination we already had.** ERBB2's triple was in front of me, so "complete" took its shape, and a gene with a different and sufficient pair registered as zero. **That is the failure mode the rule exists for, and it took publishing the claim to the team before anything tested it.** The audit is now a file - `NEGATIVE-CLAIMS-AUDIT.md` - rather than a habit.
