@@ -2604,3 +2604,18 @@ So `route_bank` is a **stage-3 aid, not a severity predictor** - `candidate_rout
 Functional assays exist for **3 of 39 genes**: BRCA1 (activity, binding:BARD1), HNRNPU (abundance), ERBB2 (abundance, activity). **EEF2, NF1 and FBXO42 - the whole validation box - have none.** So an agent in ffff-val can buy base-editing evidence and nothing else, and **stage 3's purchasable mechanism evidence does not exist there at all.**
 **WHAT THAT MEANS, stated plainly: ffff-val can validate stages 1 and 2 and CANNOT validate stage 3.** Every skill measurement this session reported from ffff-val is a stage-1/stage-2 measurement, which is what they were - but no claim about stage-3 behaviour has ever been or could have been validated on that box. **That is a limit of our validation setup, not of the test box.**
 **AND A SECOND, SMALLER FINDING: ffff-val's public `assay_coverage` is proto6's, verbatim.** All six entries describe BRCA1, HNRNPU, MED12 and ERBB2 - **none of which ffff-val contains** - while saying nothing about EEF2, NF1 or FBXO42, which it does. An agent in ffff-val reads a coverage list entirely about other genes. It leaks nothing, and it is inherited from the mirroring that keeps the two boxes aligned, but it is **misleading to an agent working there** and worth fixing if ffff-val is ever handed to one.
+
+## D-152 (2026-12-02, tick 89): fixed ffff-val's assay coverage by ADDING the missing fact, not deleting the true ones - and confirmed the zero from its own table.
+D-151 found ffff-val's public `assay_coverage` to be proto6's verbatim, describing genes ffff-val does not grade. **First I verified the underlying claim from ffff-val's OWN data rather than inheriting it from proto6's prose. Read method: `starter/sandboxes/ffff-val/private/assays.csv`, 27,778 rows, gene parsed from the `change` field.**
+| gene | assay rows in ffff-val |
+|---|---|
+| ERBB2 | 18,848 |
+| BRCA1 | 8,175 |
+| HNRNPU | 755 |
+| **EEF2** | **0** |
+| **NF1** | **0** |
+| **FBXO42** | **0** |
+Readouts present: `activity` 13,239, `abundance` 10,212, `binding:BARD1` 4,327. **The zero is confirmed in the box's own table, which is what D-151 asserted from proto6's text.**
+**THE FIX WAS ADDITIVE, and that was the judgement call.** The six existing entries are **true** - those assays really are purchasable in ffff-val. What was missing is the fact an agent there most needs, so I added one entry at the head of the list rather than removing anything: that EEF2, NF1 and FBXO42 have **0 assay rows each**, with the counts; that the entries below are true but none measures a gene the box scores; and that this is why `route_bank` reports `n_routes_with_purchasable_observable` as 0 on all 346. **Deleting true statements to fix an incomplete one would have made the box less informative, not more.**
+**PROTO6 NEEDED NO CHANGE, and that is the instructive part.** Its text already handles its own genes correctly: *"MED12: no functional assay of any kind. Nor have 36 of the panel's 39 genes; only BRCA1 and HNRNPU of the targets..."* **The prose was right where it was written and misleading only where it was copied.** That is the general hazard in mirroring text between boxes: a sentence whose truth depends on which genes are graded travels badly, and nothing in the mirror checks that. The numeric tables mirror safely; the sentences about them do not.
+**Verified after the edit:** ffff-val unchanged at 40 passed with its one known hard failure (BroadBox's own note write-back loop, D-135) and one scientist flag; `audit_agent_text.py` reports 0 truncations, so the added entry did not reintroduce the defect class of D-137.
