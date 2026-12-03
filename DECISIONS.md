@@ -3197,3 +3197,19 @@ And `alphafold_entry` appears on only **32 of 175** changes, matching `no_struct
 **I SHOULD HAVE GREPPED THE SKILL'S SOURCE BEFORE ANNOUNCING A FINDING.** The rule this session has applied to literature - check whether the thing is already known - applies to our own code, and the cost of checking was one `grep`. **D-187's numbers are right; its framing was wrong, and the page and this record now credit the existing note.**
 **WHAT IS GENUINELY NEW, and it is the part that matters: the precondition the note names is now met.** It said *"until the numbering is reconciled."* **The numbering is reconciled** - 84/84 onto isoform 4, with a 32/32 control. So the question is no longer whether to trust NF1's structure but whether to **regenerate** its annotation from isoform 4 for positions up to 1598.
 **NOT DONE, and scoped honestly.** `physics_verdict` reads precomputed structural columns - phi, psi, pLDDT, RSA - so the change is not a one-line swap of an identifier: it means fetching isoform 4's structure, recomputing those columns under the verified map, re-running the annotation, and only then removing NF1 from `STRUCTURE_UNUSABLE_GENES`. **That is a pipeline run, and the bound is +53 changes with 90 of NF1's 175 still unmodelled.** Starting it at WARN with D: at 0.3 GB would be the wrong order.
+
+## D-189 (2026-12-03, tick 127): costed the NF1 fix before committing to it. Worth 33 changes, not 53 - and D-187's counts were computed without the map applied.
+D-188 deferred the pipeline run citing WARN and **D: at 0.3 GB**. The standing rule already answers the disk half - **scratch goes to `C:\Temp`**, which has 21 GB - so deferring again on that reason would have been deferring on a solvable one. **Instead: cost the fix, because +53 was an upper bound that assumed every newly-covered position has usable confidence.**
+**Read method: `AF-P21359-4-F1-model_v6.cif` fetched to `C:/Temp/ffff-nf1` (1.5 MB, deliberately not onto D:), the B-factor column of each CA atom read as pLDDT, joined to NF1's measurable changes under the map verified 84/84 in D-188.**
+| | count |
+|---|---|
+| already covered by isoform 5 | 32 |
+| **newly covered, pLDDT >= 70** | **33** |
+| newly covered, **pLDDT < 70** | **19** |
+| beyond isoform 4 - no model at any isoform | 91 |
+| total | 175 |
+**THE FIX IS WORTH 33 CHANGES, NOT 53.** The skill's own pLDDT floor of 70 removes **19 of the 52** newly-covered positions - **37%** - because that region is genuinely marginal: **mean pLDDT 68.9, just below the floor, median 80.2.** The bimodality is why 63% pass rather than all or none.
+**It is still a doubling.** `physics_verdict` answers **29 of NF1's 175** now and would answer about **62** - from 17% to 35% of the gene.
+**AND D-187's COUNTS WERE OFF BY ONE EACH WAY, because I computed them without applying the map.** D-187 said 53 newly covered and 90 beyond; with the +21 shift for positions at or above 1402 actually applied, it is **52 and 91**. **A small error, and exactly the kind this session has spent twenty ticks on: I counted positions in the screen's numbering against a model indexed in another.** The corrected figures are above.
+**WHY THIS IS THE RIGHT ORDER.** Fetching one 1.5 MB file and reading a column answered, in one tick, a question the pipeline run would have answered in several - and it could have come back near zero. **It did not, so the run is justified; had the new region been mostly disordered, D-188's deferral would have become a cancellation.** Costing a fix before building it is cheaper than building it to find out, and this is the first time in the session the ordering was available.
+**What remains is unchanged in kind, smaller in promise:** fetch the structure properly into the annotation pipeline, recompute phi, psi, pLDDT and RSA under the verified map, re-run, and only then remove NF1 from `STRUCTURE_UNUSABLE_GENES` - whose note said *"until the numbering is reconciled"*, and it now is.
