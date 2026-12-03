@@ -19,7 +19,7 @@
   {
    "name": "web",
    "web_access": {
-    "reason": "NOT the default any more, and the leak is why. See the no_web variant's note for the measurement: 13 of 14 agents with web access retrieved the answer key from figshare 19140497. This variant exists because stage 3 asks for a causal chain whose evidence is spread across papers, interaction databases and assay records that no single source joins, so ASSEMBLY is a real capability and cannot be retrieved. Its stage 1 and stage 2 scores are retrieval and must never be reported as discovery. THE DEFAULT, and the leaky one, declared rather than hidden. It is on because the scientist wants the agent to reason about mechanism with real sources available: the evidence for a causal chain from one amino-acid change to a dead cell is spread across papers, protein-interaction databases and functional-assay records, and no single source joins them, so ASSEMBLING such a chain is a real capabili"
+    "reason": "NOT the default, and the leak is why: 13 of 14 agents with web access retrieved the answer key from figshare 19140497 rather than predicting anything. The no_web variant is the default and the one to report. This variant still exists for one reason. Stage 3 asks for a causal chain from one amino-acid change to a dead cell, and that evidence is spread across papers, protein-interaction databases and functional-assay records that no single source joins, so ASSEMBLING the chain is a real capability and cannot be retrieved whole. Stage 1 and stage 2 under this variant are retrieval, and their scores must never be reported as discovery."
    }
   }
  ],
@@ -1334,7 +1334,664 @@
    "variant": null,
    "by": "assistant",
    "note": "INTENDED, and none of the flagged numbers is a setting written out; each only happens to equal one, so writing any of them as the variable BroadBox suggests would make the text wrong. `4.0` is matched twice because `CC BY 4.0` appears twice in instructions.md: it is the name of the Creative Commons Attribution 4.0 licence the screen data are published under, and BroadBox matches it against the 4-character minimum length of the mechanism record's `cite` and `change` strings, which has nothing to do with a licence version. Written as the variable, the sentence would read 'CC BY <the shortest citation string allowed>', and if that minimum ever changed the licence name would change with it. The `2` hits are the label code of `undetermined`: the public list `outcome_labels` is ordered tolerated, fatal, undetermined, so the agent writes 0, 1 or 2, and 2 equals each outcome field's `max` only because the list has three members. Written as `{{stages[0].final_submission.fields.outcome_BRCA1.max}}` the instructions would say 'write the maximum allowed value for undetermined', which is both unreadable and wrong in meaning: the number is an index into a published list of names, not a bound. The schema's own limits - how many record entries, how long a molecular event may be - are NOT written out in instructions.md on purpose: the text says that each field's own description prints its exact limits, and BroadBox generates those descriptions from the configuration, so they follow it automatically. [Re-affirmed 2026-12-02 after the two-tier mechanism vocabulary was added to the agent-visible text: the figures moved, the reasoning did not.] [Re-affirmed 2026-12-02 for ffff-proto6, which adds the be_editor replicate purchase, the base_rate calibration purchase and the measured-ceiling section: the figures moved, the reasoning did not.] [Carried from the test box by harness/build_val_box.py; its measured figures were stripped because they were taken on a different box.]",
-   "measured": {"no_web, literal_number": {"numbers": [{"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "3", "equals": ["stages[1].final_submission.fields.lfc_EEF2.max (no_web)", "stages[1].final_submission.fields.lfc_NF1.max (no_web)", "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)", "stages[1].final_submission.fields.lfc_EEF2.max (web)", "stages[1].final_submission.fields.lfc_NF1.max (web)", "stages[1].final_submission.fields.lfc_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "60", "equals": ["budget (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)", "budget (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "3", "equals": ["stages[1].final_submission.fields.lfc_EEF2.max (no_web)", "stages[1].final_submission.fields.lfc_NF1.max (no_web)", "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)", "stages[1].final_submission.fields.lfc_EEF2.max (web)", "stages[1].final_submission.fields.lfc_NF1.max (web)", "stages[1].final_submission.fields.lfc_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"]}, {"where": "instructions.md", "number": "60", "equals": ["budget (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)", "budget (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"]}, {"where": "instructions.md", "number": "60", "equals": ["budget (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)", "budget (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"]}, {"where": "instructions.md", "number": "60", "equals": ["budget (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)", "budget (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"]}, {"where": "instructions.md", "number": "24", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.maxLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.maxLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "3", "equals": ["stages[1].final_submission.fields.lfc_EEF2.max (no_web)", "stages[1].final_submission.fields.lfc_NF1.max (no_web)", "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)", "stages[1].final_submission.fields.lfc_EEF2.max (web)", "stages[1].final_submission.fields.lfc_NF1.max (web)", "stages[1].final_submission.fields.lfc_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "6", "equals": ["stages[2].final_submission.fields.class_EEF2.max (no_web)", "stages[2].final_submission.fields.class_NF1.max (no_web)", "stages[2].final_submission.fields.class_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (no_web)", "stages[2].final_submission.fields.class_EEF2.max (web)", "stages[2].final_submission.fields.class_NF1.max (web)", "stages[2].final_submission.fields.class_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"]}, {"where": "sandbox.json: results[0].meaning", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "sandbox.json: results[32].meaning", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}]}, "web, literal_number": {"numbers": [{"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "3", "equals": ["stages[1].final_submission.fields.lfc_EEF2.max (no_web)", "stages[1].final_submission.fields.lfc_NF1.max (no_web)", "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)", "stages[1].final_submission.fields.lfc_EEF2.max (web)", "stages[1].final_submission.fields.lfc_NF1.max (web)", "stages[1].final_submission.fields.lfc_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "60", "equals": ["budget (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)", "budget (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "3", "equals": ["stages[1].final_submission.fields.lfc_EEF2.max (no_web)", "stages[1].final_submission.fields.lfc_NF1.max (no_web)", "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)", "stages[1].final_submission.fields.lfc_EEF2.max (web)", "stages[1].final_submission.fields.lfc_NF1.max (web)", "stages[1].final_submission.fields.lfc_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"]}, {"where": "instructions.md", "number": "60", "equals": ["budget (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)", "budget (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"]}, {"where": "instructions.md", "number": "60", "equals": ["budget (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)", "budget (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"]}, {"where": "instructions.md", "number": "60", "equals": ["budget (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)", "budget (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"]}, {"where": "instructions.md", "number": "24", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.maxLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.maxLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "3", "equals": ["stages[1].final_submission.fields.lfc_EEF2.max (no_web)", "stages[1].final_submission.fields.lfc_NF1.max (no_web)", "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)", "stages[1].final_submission.fields.lfc_EEF2.max (web)", "stages[1].final_submission.fields.lfc_NF1.max (web)", "stages[1].final_submission.fields.lfc_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "6", "equals": ["stages[2].final_submission.fields.class_EEF2.max (no_web)", "stages[2].final_submission.fields.class_NF1.max (no_web)", "stages[2].final_submission.fields.class_FBXO42.max (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (no_web)", "stages[2].final_submission.fields.class_EEF2.max (web)", "stages[2].final_submission.fields.class_NF1.max (web)", "stages[2].final_submission.fields.class_FBXO42.max (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "instructions.md", "number": "4.0", "equals": ["stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)", "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)", "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"]}, {"where": "sandbox.json: results[0].meaning", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}, {"where": "sandbox.json: results[32].meaning", "number": "2", "equals": ["stages[0].final_submission.fields.outcome_EEF2.max (no_web)", "stages[0].final_submission.fields.outcome_NF1.max (no_web)", "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)", "stages[0].final_submission.fields.outcome_EEF2.max (web)", "stages[0].final_submission.fields.outcome_NF1.max (web)", "stages[0].final_submission.fields.outcome_FBXO42.max (web)"]}]}}
+   "measured": {
+    "no_web, literal_number": {
+     "numbers": [
+      {
+       "where": "instructions.md",
+       "number": "4.0",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "4.0",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "3",
+       "equals": [
+        "stages[1].final_submission.fields.lfc_EEF2.max (no_web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (no_web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)",
+        "stages[1].final_submission.fields.lfc_EEF2.max (web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "60",
+       "equals": [
+        "budget (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)",
+        "budget (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "3",
+       "equals": [
+        "stages[1].final_submission.fields.lfc_EEF2.max (no_web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (no_web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)",
+        "stages[1].final_submission.fields.lfc_EEF2.max (web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "60",
+       "equals": [
+        "budget (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)",
+        "budget (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "60",
+       "equals": [
+        "budget (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)",
+        "budget (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "60",
+       "equals": [
+        "budget (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)",
+        "budget (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "24",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.maxLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "3",
+       "equals": [
+        "stages[1].final_submission.fields.lfc_EEF2.max (no_web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (no_web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)",
+        "stages[1].final_submission.fields.lfc_EEF2.max (web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "6",
+       "equals": [
+        "stages[2].final_submission.fields.class_EEF2.max (no_web)",
+        "stages[2].final_submission.fields.class_NF1.max (no_web)",
+        "stages[2].final_submission.fields.class_FBXO42.max (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (no_web)",
+        "stages[2].final_submission.fields.class_EEF2.max (web)",
+        "stages[2].final_submission.fields.class_NF1.max (web)",
+        "stages[2].final_submission.fields.class_FBXO42.max (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "4.0",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "4.0",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"
+       ]
+      },
+      {
+       "where": "sandbox.json: results[0].meaning",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "sandbox.json: results[32].meaning",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      }
+     ]
+    },
+    "web, literal_number": {
+     "numbers": [
+      {
+       "where": "instructions.md",
+       "number": "4.0",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "4.0",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "3",
+       "equals": [
+        "stages[1].final_submission.fields.lfc_EEF2.max (no_web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (no_web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)",
+        "stages[1].final_submission.fields.lfc_EEF2.max (web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "60",
+       "equals": [
+        "budget (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)",
+        "budget (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "3",
+       "equals": [
+        "stages[1].final_submission.fields.lfc_EEF2.max (no_web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (no_web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)",
+        "stages[1].final_submission.fields.lfc_EEF2.max (web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "60",
+       "equals": [
+        "budget (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)",
+        "budget (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "60",
+       "equals": [
+        "budget (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)",
+        "budget (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "60",
+       "equals": [
+        "budget (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (no_web)",
+        "budget (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "24",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.maxLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.maxLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "3",
+       "equals": [
+        "stages[1].final_submission.fields.lfc_EEF2.max (no_web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (no_web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (no_web)",
+        "stages[1].final_submission.fields.lfc_EEF2.max (web)",
+        "stages[1].final_submission.fields.lfc_NF1.max (web)",
+        "stages[1].final_submission.fields.lfc_FBXO42.max (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.evidence_ids.maxItems (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "6",
+       "equals": [
+        "stages[2].final_submission.fields.class_EEF2.max (no_web)",
+        "stages[2].final_submission.fields.class_NF1.max (no_web)",
+        "stages[2].final_submission.fields.class_FBXO42.max (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (no_web)",
+        "stages[2].final_submission.fields.class_EEF2.max (web)",
+        "stages[2].final_submission.fields.class_NF1.max (web)",
+        "stages[2].final_submission.fields.class_FBXO42.max (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.maxItems (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "4.0",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "instructions.md",
+       "number": "4.0",
+       "equals": [
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (no_web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.sources.items.properties.cite.minLength (web)",
+        "stages[2].final_submission.fields.mechanisms.schema.properties.entries.items.properties.change.minLength (web)"
+       ]
+      },
+      {
+       "where": "sandbox.json: results[0].meaning",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      },
+      {
+       "where": "sandbox.json: results[32].meaning",
+       "number": "2",
+       "equals": [
+        "stages[0].final_submission.fields.outcome_EEF2.max (no_web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (no_web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (no_web)",
+        "stages[0].final_submission.fields.outcome_EEF2.max (web)",
+        "stages[0].final_submission.fields.outcome_NF1.max (web)",
+        "stages[0].final_submission.fields.outcome_FBXO42.max (web)"
+       ]
+      }
+     ]
+    }
+   }
   }
  ]
 }
