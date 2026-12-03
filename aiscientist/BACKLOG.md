@@ -34,7 +34,13 @@
 - [x] ~~Bake the DisMech + functional mechanism vocabulary into proto5~~ **DONE** (D-054): two tiers,
       consequence and mechanism, scored separately; packed and emailed.
 
-- [ ] **Settle metric comparability with hoang/knowledge-harness** before any score comparison: read agent/nested_eval.py and establish whether their MCC includes stop-gains. Ours is missense-only on purpose (D-023). Blocks every cross-team claim about which approach is better.
+- [~] **Metric comparability with hoang/knowledge-harness: PARTLY SETTLED (D-155, tick 92).**
+      STOP-GAINS MATCH - `hillclimb.load_rows` has `rows = [r for r in rows if not r["stop"]]`, so
+      theirs is missense-only too. FATAL CUT MATCHES - `analyse_probe.CUT = -0.8547` equals our
+      `fatal_cut`. BUT THE CALL RULE DOES NOT: their MCC calls the top `frac x k` by severity with
+      `frac` SELECTED over 0.20-0.45, while ours applies the fixed cut to the prediction. A tuned
+      top-k MCC and a threshold MCC are different statistics. Cross-team claims are still blocked,
+      but by the call rule rather than by stop-gains - fixable by scoring both at a common rule.
 - [ ] **Build `ffff-val`**, the validation box, with targets DISJOINT from proto5's (BRCA1, HNRNPU,
       MED12). Assert disjointness in the build script. Blocks all skill tuning.
 - [x] **Measure the ceiling for each box separately** (D-154, tick 91). Replicate ceiling, Spearman,

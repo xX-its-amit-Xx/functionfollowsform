@@ -2651,3 +2651,22 @@ Per gene the floor is **EEF2 +0.7379** and the top **BRCA1 +0.8921** (HNRNPU +0.
 1. **This is NOT the +0.441 the backlog refers to.** That figure is an **MCC ceiling on binary labels** - confirmed by the backlog's own arithmetic, *"missense MCC +0.091, 20% of pooled ceiling"*, and 0.091/0.441 is 20.6%. Mine is a **Spearman ceiling on continuous values**, which is the right comparator for every Spearman number this session has reported, and a different quantity. **I did not re-derive the +0.441.**
 2. **My first pooled figure was over the wrong panel.** `features/residue_features.csv` holds **47** genes, eight of which (ELOF1, HPRT1, KRAS, MCL1, PSMA6, RPS20, SNRPD1, SOX10) are **not in the box**. Pooling over 47 gave +0.8396 against +0.8410 over the box's 39 - **a difference of 0.0015, so it changed nothing, and it was still the wrong denominator.** Caught by the same habit that has caught six other composition errors this session: print the denominator and check it is the set you meant.
 Backlog item closed with its numbers; the ceiling is now on the live page beside the +0.2180 it explains.
+
+## D-155 (2026-12-03, tick 92): the cross-team metric question is answered - stop-gains and the fatal cut MATCH, and the real incomparability is the call rule, which the backlog did not suspect.
+BACKLOG line 37, marked as blocking **every** cross-team claim: *"Settle metric comparability with hoang/knowledge-harness before any score comparison: read agent/nested_eval.py and establish whether their MCC includes stop-gains. Ours is missense-only on purpose (D-023)."* Their code is tracked in this repo, so it was readable. **Read method: `agent/nested_eval.py`, `agent/analyse_probe.py`, `agent/hillclimb.py` in this repository.**
+**TWO AXES MATCH, and the backlog's own question is answered: yes, comparable on stop-gains.**
+| axis | theirs | ours |
+|---|---|---|
+| stop-gains | **excluded**: `hillclimb.load_rows` has `rows = [r for r in rows if not r["stop"]]` | missense-only by D-023 |
+| fatal cut on the TRUTH | `analyse_probe.CUT = -0.8547` | `public.json` `fatal_cut: -0.8547` |
+`analyse_probe` also **marks** stops (`r["stop"] = r["alt_aa"] == "*"`) and analyses them separately in its own H2 section, and `nested_eval` de-stops the held-out rows again at line 198. **Their framework is deliberate about this, not accidental.**
+**BUT A THIRD AXIS DOES NOT MATCH, and I only found it by reading rather than by asking the backlog's question.** How the positive set is formed:
+```python
+call = max(1, min(k - 1, round(cfg["frac"] * k)))
+order = np.argsort(-sev, axis=1, kind="stable")
+tp = np.take_along_axis(self.fat, order, axis=1)[:, :call].sum(axis=1)
+```
+**Theirs is a top-k MCC with k TUNED**: it calls the top `frac x k` changes by severity, and `frac` is **selected** over 0.20 to 0.45 on the selection draws (`FRACS = tuple(round(0.20 + 0.025 * i, 3) for i in range(11))`). **Ours applies the fixed -0.8547 cut to the prediction itself.**
+**Those are different statistics.** A top-k rule emits a fixed NUMBER of positives whatever the model's confidence; a threshold rule emits however many clear the bar. On the same data, with the same truth and stops excluded both times, **the two MCCs still answer different questions** - theirs "how well do you rank, given that you must call this many", ours "how well do you rank and where do you put the line". A tuned `frac` additionally gets to choose the most favourable call rate.
+**SO THE BACKLOG ITEM IS ANSWERED AND THE BLOCK STANDS, for a sharper reason.** Cross-team comparison is not blocked by a stop-gain difference, which does not exist. It is blocked by the call rule, which does - **and that is fixable rather than fatal**: score both approaches at a common call rule, or report each at both. **The useful outcome of reading someone else's evaluator was not the answer to the question I asked, but a difference I had not thought to ask about.**
+Backlog line 37 updated with the finding rather than ticked.
