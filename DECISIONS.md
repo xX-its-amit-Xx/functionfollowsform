@@ -2423,3 +2423,19 @@ The box ships `examples/refused/` - five requests it claims are invalid. If `val
 - **`check`'s own E7 flagged the NEIGHBOUR** of held-out case 477 - position 478 - as "an allowed request [that] reproduces a held-out case". **Had 477 itself been purchasable, E7 would have flagged 477, not its neighbour.**
 **The second defence does NOT apply here, which is worth knowing.** `_possible_requests` refuses held-out cells with a replay-table matcher, but this box reports `refused_requests: None` and `possible_requests: 41,780,934` - it is oracle-backed and has no recorded table, so that path is inert. **The hold-out refusal rests on `validate_request`'s loop alone.**
 **LEFT OPEN, with the decisive test named:** serve the box and call `validate_request` with the **served** `public`, or print `world.public`'s keys. I am not claiming a leak I have not demonstrated, and not dismissing one either. **Recorded as the top item for the next tick.**
+
+## D-141 (2026-12-02, tick 78): SETTLED - the hold-out rule does fire, there is no leak, and D-140's "allowed" was my own incomplete argument for the second time in one investigation.
+D-140 left one question open and named the test. **Answered from the source, then demonstrated.**
+**THE SOURCE.** `runtime/facade.py:_derive` builds the served description as **`public.json` PLUS a public list for every static set whose `listed` is true**:
+```python
+listed = {n: s for n, s in self._static_sets.items() if s.listed}
+for name, s in listed.items():
+    lists[name] = s.public_list()
+```
+All three held-out sets in this box declare **`"mode": "listed"`**, and `runtime/heldout.py:public_list` is documented as returning *"the inputs, never the truths, in sorted order"* - exactly the `gene`/`position`/`alt_aa` shape `validate_request`'s loop matches on. So the served `public` **does** carry `held_out_BRCA1`, `held_out_HNRNPU` and `held_out_MED12`.
+**THE DEMONSTRATION, using BroadBox's own `public_list` rather than a reimplementation.** Rebuilt the served description that way - 17 keys, the three held-out lists present, 36 + 34 + 52 entries of the form `{"id": "BRCA1_Q1200*", "input": {"gene": "BRCA1", "position": 1200, "alt_aa": "*"}}` - and re-ran the five shipped examples:
+> `held_out_change.json` -> **refused**: *"BRCA1 123F is the held-out change BRCA1_S123F. Its base-editing value is what you are asked to predict, so it cannot be bought. A functional assay of the same change is a different measurement and can be."*
+**ALL FIVE ARE REFUSED, ACROSS TWO LAYERS: four by `validate_request`, and `extra_field` by `request_schema`'s `additionalProperties: false`. Refused by neither: none. THERE IS NO LEAK.**
+**AND THE SAME MISTAKE TWICE IN ONE INVESTIGATION, which is the finding worth keeping.** D-140 reported two examples as allowed. **Both were my test, not the box:** `extra_field` because I exercised one of two refusal layers, and `held_out_change` because I passed `public.json` as the `public` argument when the served description is strictly larger. The second time I had *already written down* that the first was an incompleteness error - and still made it again, in the same session, on the leak-critical case. **Testing a component with an argument you assembled yourself tests your assembly.**
+**Written up as `harness/verify_refusals.py`**, which rebuilds the served description the `_derive` way, checks **both** layers, names which layer refused each example, and exits non-zero if any is refused by neither. Its docstring records the trap in full, because the failure mode is not obvious and reads as a leak in one direction and as safety in the other.
+**What this does not settle.** It tests the five examples the box ships, not every possible request; `possible_requests` is 41,780,934. And E7's own near-copy flag (D-133 draft) is about a *neighbour* of a held-out change, which remains Amit's to confirm and is untouched by this.
