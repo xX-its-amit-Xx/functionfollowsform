@@ -57,6 +57,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VAL = os.path.join(ROOT, "starter", "sandboxes", "ffff-val")
 SKILLS = os.path.join(ROOT, "aiscientist", "skills")
 FATAL, TOLERATED, UNDETERMINED = 1, 0, 2
+# The only cell line in the validation box's tables (D-205). Not a default to be inherited
+# blindly if a box ever holds more than one: then it must come from the box, not from here.
+DEFAULT_CELL_LINE = "HAP1"
 
 ADAPTERS = {
     "physics_verdict": "physics_verdict_adapter.py",
@@ -572,8 +575,20 @@ def score_one(name, rel, cases, verbose=False):
     if not ways:
         return {"skill": name, "status": "no recognised entry point "
                                         "(call/handle/handle_batch/handler/tool_call)"}
+    # PASS cell_line (D-205). route_bank requires it - "bad arguments: 'cell_line'. Required: gene,
+    # position, ref_aa, alt_aa, cell_line" - and this function never sent it, so that skill returned an
+    # error for all 125 changes and was reported as "returned a result for every change but committed
+    # to neither label". It was never called correctly. With cell_line it returns candidate_routes,
+    # vetoed_routes, lookalikes and a disclosure; it still emits no label and no number, deliberately,
+    # because "the lethality oracle in this box is a log fold change table, which carries no
+    # information about which death route was taken... a number here would be read as evidence and
+    # would be invention". So this changes no score - measured: no skill gains or loses a call or a
+    # number - but it changes the reported REASON from our error to their abstention, which is the
+    # difference between a skill that cannot answer and a skill we failed to ask.
+    # HAP1 is not a guess: the validation box's tables name exactly one cell line, and `scorability`
+    # independently reports cell_lines_in_table = ['HAP1'] with cell_line_used = 'HAP1'.
     changes = [{"gene": c["gene"], "position": c["position"], "ref_aa": c["ref_aa"],
-                "alt_aa": c["alt_aa"]} for c in cases.values()]
+                "alt_aa": c["alt_aa"], "cell_line": DEFAULT_CELL_LINE} for c in cases.values()]
     ids = list(cases)
     best, how = None, ""
     for label, fn in ways:
