@@ -326,3 +326,50 @@ checked by the agent or by us.
 
 Option 2 costs nothing and makes the box honest immediately. Option 1 is better if the study exists.
 What should not continue is a grading justification that half of which cannot be traced.
+
+
+## Finding 4: stage 3 is one change short of being evaluable anywhere in the box (found 2026-12-03)
+
+The mechanism stage asks for a class per held-out change and scores the distribution with
+`mechanism_class_mix`, which declares itself **"not comparable with fewer than four changes given a
+class other than unexplained."** That floor is sound - a mix statistic on three items says nothing.
+
+**But the box cannot produce four.** Measured end to end:
+
+| | count |
+|---|---|
+| ERBB2 abundance measurements | 9,457 changes |
+| ERBB2 activity measurements | 9,391 changes |
+| ERBB2 changes in the viability screen | **223** |
+| **ERBB2 changes with all three readouts** | **90** |
+| **of those, depleting (lfc < -0.8547)** | **3** |
+
+And every other gene has a complete chain for **zero** changes (census recorded earlier: ERBB2 90,
+all others 0). So **three** is the maximum number of changes anywhere in this box for which a mechanism
+class can be reached by measurement rather than assertion - against a comparability floor of **four**.
+
+**The elimination method itself works.** On those three, using the chained set's own medians as the
+within-library reference:
+
+| change | lfc | abundance | activity | class by elimination |
+|---|---|---|---|---|
+| ERBB2 1022K | -1.0521 | 1.113 | 1.547 | **4** dominant_negative_or_toxic_gain |
+| ERBB2 1089N | -1.2796 | 1.109 | 1.059 | **4** dominant_negative_or_toxic_gain |
+| ERBB2 1233L | -0.9721 | 0.933 | 0.887 | **1** misfolding_or_destabilisation |
+
+Two changes deplete cells while being **more abundant and more active than wild type**, which refutes
+both loss-of-function routes and leaves the gain-of-function one. That answer would pass both of
+`class_mix`'s checks (destabilisation 1 >= lost_interface 0; largest class 67% against a 70% limit) -
+and `class_mix` would still withhold itself, because three is below four.
+
+**What this means for the stage.** The method the stage rewards is demonstrable, the data to demonstrate
+it exists for exactly three changes, and the metric that would score it requires four. The options are
+the ones already on the table from the earlier stage-3 review, now with the arithmetic attached:
+
+1. **Lower the comparability floor** - but a mix over three items is genuinely uninformative, so this
+   trades a withheld number for a meaningless one.
+2. **Keep the class fields and accept that `class_mix` will never report** on this box's data.
+3. **Drop the numeric class fields and keep stage 3 as the reasoning exercise `mechanism_reasoning`
+   already treats it as** - which was the earlier review's surviving option and which this measurement
+   supports: the reasoning score needs no comparability floor and the three ERBB2 cases are excellent
+   material for it.
