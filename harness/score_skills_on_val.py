@@ -502,9 +502,25 @@ def is_error(obj):
 
 
 def verdict_of(obj):
-    """Pull a call out of whatever shape came back; None means the skill made no call."""
+    """Pull a call out of whatever shape came back; None means the skill made no call.
+
+    PARSE A JSON STRING BEFORE SCANNING IT (D-203). `as_dict` was added in tick 87 because some skills
+    return their result as a JSON *string* rather than a dict - and it was wired into number_of and
+    ordered_number_of but NOT into this function, its sibling. The consequence was not a missing value
+    but a WRONG one: a JSON string falls through to the bare-string branch below, which searches the
+    WHOLE serialised blob for "FATAL", including the free-text `reason`. evo_conservation's reason ends
+    "this skill cannot tell a tolerated change from an edit that never happened" and its measure text
+    mentions fatal rates, so all 125 of its results - 94 of them saying `tolerated_by_evolution` and 15
+    saying `no_evolutionary_evidence` - were scored as FATAL calls. That produced a prediction with no
+    variance, an undefined MCC, and a conclusion in D-200 that the skill emitted a degenerate output.
+    The skill was fine. The scorer read prose as a verdict.
+    """
     if obj is None or is_error(obj):
         return None
+    if isinstance(obj, str):
+        parsed = as_dict(obj)
+        if isinstance(parsed, dict):
+            return verdict_of(parsed)       # a structured answer, read structurally
     if isinstance(obj, dict):
         for k in ("verdict", "call", "prediction", "label", "outcome", "classification"):
             if k in obj and obj[k] is not None:

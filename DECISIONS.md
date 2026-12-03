@@ -3438,3 +3438,26 @@ D-200 called a larger validation set "arithmetic, not research" and made it the 
 **THE MOST INFORMATIVE OUTCOME AVAILABLE IS THE ONE WE GOT: the instrument got sharper and the answer did not change.** That rules out "too few changes" as the explanation for D-200's reading. **It does not rule out the remaining possibility - that +/-0.105 is still too wide - and D-201 showed nothing inside this box can do better, so that question cannot be settled here.**
 **ONE DEFECT IN MY OWN SCRIPT, caught before it was reported.** The first run printed `-` in the `called` column for every skill, because `score_one` returns **`n_called`**, not `called`. **A table that prints a dash where a value exists is the same defect as not measuring**, and it is the third time this session that the thing about to be reported was a display bug rather than a measurement. The column names are now taken from the returned dict and the `vs base` margin is shown beside the MCC, so a skill that beats the trivial baseline would be visible as such.
 **WHY A SEPARATE SCRIPT AND NOT A FLAG.** The held-out scorer produced every number in this project's record; changing it risks changing them. **This adds a view without touching the instrument the submission is scored on** - and it reuses that scorer's parsing, because `ordered_number_of` alone was wrong twice and a second copy would drift from the first with no way to tell which was right.
+
+## D-203 (2026-12-03, tick 140): the scorer read PROSE as a verdict. One skill was recorded as degenerate; it is in fact the best we have, at +0.178 - and still inside a two-sided chance band.
+D-200 called `evo_conservation`'s all-one-label output "a degenerate output, not a measurement problem". **That was exactly backwards. It was entirely a measurement problem, and it was mine.**
+**Read method: calling the adapter directly through `as_call`, tabulating the skill's own `verdict` field against `verdict_of`'s output on the same item, then reading `verdict_of` and `score_one` at `harness/score_skills_on_val.py:504` and `:583`.**
+**THE BUG.** `evo_conservation` returns each answer as a **JSON string**. `score_one` calls `verdict_of(res)` on the **raw** item. `verdict_of`, handed a string, falls to its bare-string branch and searches the **entire serialised blob** for `"FATAL"` - including the free-text `reason`, which ends *"this skill cannot tell a tolerated change from an edit that never happened"* and whose `measure` text quotes fatal rates. **So every result matched.**
+| the skill's own verdict | `verdict_of(raw)` | correct | count |
+|---|---|---|---|
+| `tolerated_by_evolution` | **FATAL** | tolerated | **94** |
+| `fatal_by_evolution` | FATAL | fatal | 16 |
+| `no_evolutionary_evidence` | **FATAL** | **no call** | **15** |
+**125 results, all scored as fatal calls** - a prediction with no variance, hence the undefined MCC and the "degenerate" reading.
+**THE CAUSE IS A FIX APPLIED TO ONE PATH AND NOT ITS SIBLING.** `as_dict` was added in tick 87 precisely because some skills return JSON strings, and it was wired into `number_of` and `ordered_number_of` - **but not into `verdict_of`.** So the ordering path read these answers correctly all along while the label path did not, which is why the two disagreed and nobody noticed: **each was separately plausible.**
+**BLAST RADIUS, measured rather than assumed: exactly two skills return a JSON string** - `evo_conservation` (via `tool_call(one change)`) and `route_bank` (via `call(one change)`). No others.
+**WHAT THE FIX REVEALS.**
+| | before | after |
+|---|---|---|
+| evo_conservation, wide set (125) | 125 called, MCC **undefined** | **110 called, MCC +0.178** |
+| evo_conservation, held-out (50) | 45 called, MCC **undefined** | **45 called, MCC +0.036** |
+**+0.178 is the best MCC any skill has recorded in this project**, against `physics_verdict`'s **-0.020**, and it was sitting behind a string-parsing bug.
+**AND THEN THE SAME DISCIPLINE APPLIED TO THE NEW NUMBER, which is the part that matters.** 20,000 shuffles holding each gene's call count and fatal-call rate fixed:
+> **95% of chance falls between -0.205 and +0.178. The observation is +0.1779. One-sided p = 0.0339.**
+**It is inside the two-sided band by a hair.** The honest reading is therefore: **the most promising result this project has produced, suggestive at p = 0.034 one-sided, and NOT past a two-sided 95% test.** Rounding 0.034 up to "significant" or dismissing it as "inside the band" would both be wrong; it is reported as exactly what it is. **The band is asymmetric (-0.205 to +0.178, median +0.006) because the per-gene mean over three genes with 29-45 calls each is skewed - another reason to simulate rather than assume normality.**
+**ONE MORE DEFECT, FOUND AND NOT FIXED: the adapter-selection rule.** `score_one` picks the entry point that returns the most *results*, not the most *calls*. `route_bank` returns a usable JSON string via `call(one change)` but the scorer selects `call(list)`, which commits to nothing - so `route_bank` is reported at 0% coverage while an entry point that answers may exist. **That is the next item, and it is the same class of error as this one: a selection made on a proxy for the thing we care about.**
