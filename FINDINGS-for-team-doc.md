@@ -426,3 +426,38 @@ Three options:
 
 What should not continue is a distribution check whose justification and whose test set come from
 different populations, with the gap undocumented.
+
+
+## Finding 6: the validation box's example submission omits the two fields the judged result reads (found 2026-12-03)
+
+`mechanism_reasoning` declares `reads: ["mechanism.mechanisms", "mechanism.alternatives"]`. Those are
+the only two fields the judge ever sees - the class numbers go to the three deterministic mechanism
+results, not to the judge.
+
+**`ffff-val`'s example submission contains neither.**
+
+| box | `mechanism` block in `examples/submission.json` |
+|---|---|
+| `ffff-proto6` | `class_BRCA1`, `class_HNRNPU`, `class_MED12`, **`mechanisms`**, **`alternatives`** |
+| `ffff-val` | `class_EEF2`, `class_NF1`, `class_FBXO42` |
+
+So an agent that follows the validation box's own worked example produces an answer on which
+`mechanism_reasoning` has nothing to grade. The three deterministic numbers would still compute; the
+only part of the stage that judges reasoning would be unscoreable, and the agent would have no way to
+know from the example that anything was missing.
+
+**Neither existing guard catches it.** `sync.sh`'s drift guard compares the two boxes' purchasable
+`evidence` enums and their `private/` tables - it does not look at `examples/submission.json`.
+`harness/verify_example_submission.py` checks the example's keys against the private case lists, which
+is a different question: it would notice a wrong gene or a missing change, not a missing top-level
+field.
+
+This is the second drift of the same shape. The first was `ffff-val` missing `silent_control` and
+`mechanism_prior` from its purchase menu, which the drift guard was then written to catch. **The guard
+was fitted to the drift we had found, so it does not see this one** - the same failure as a glob fitted
+to the filenames that happened to exist.
+
+**The fix is two lines in the drift guard**: compare the top-level keys of each box's
+`examples/submission.json` mechanism block, and fail when the validation box is missing a field any
+result declares it `reads`. That is a general test rather than one fitted to this instance, and it would
+have caught the earlier menu drift too if the same pattern were applied to `evidence`.
