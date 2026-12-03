@@ -2559,3 +2559,18 @@ D-146 named this work and deliberately did not rush it. **Done for the two skill
 | sidechain_environment | 346 | **3** | **skipped** | only 3 distinct values |
 | the other six | 0 | - | - | abstain on every change |
 **One skill of ten carries signal. Six abstain outright with stated reasons, two are at chance, one publishes a constant.** That is the whole of our skill set on genes it was not built against, and **the only genuine harness bug in it was the single filter fixed last tick.**
+
+## D-149 (2026-12-02, tick 86): put the skill standing on the page as a figure, and measured a gap in our own skills - 2 of 6 abstentions are SILENT.
+**The most interesting thing we have learned about the AI-scientist side was not on the dashboard.** The page quoted one skill's number without saying what the other nine did. Added it to panel 08 as a **table rather than a fifth paragraph** - it is data, and the brief was figures over text. Verified live: 12 panels intact, the table, the abstention row and the crystallisation quote all present.
+The table says what D-148 settled: physics_verdict answers on 346 with **+0.2180 [+0.118, +0.306]**; `evo_substitution_prior` and `evo_witness` are at chance; `sidechain_environment` fires on 3 of 346; **the other six abstain on every change.** Its caption makes the point that is actually ours to claim - **six of ten refuse rather than guess, and name the gap** - and quotes `propagate`'s own refusal, which is better than anything we would have written for it: *"no deposited structure places any partner at this residue. That is a property of what has been crystallised, not an absence."*
+**AND A NEW MEASUREMENT THIS TICK, which is a gap in OUR skills rather than in the box.** Of the six that abstain, how many say **why** in a machine-readable field? **Read method: each adapter through the full `as_call` loop, checking `verdict`, `call`, `reason`, `abstain_reason`, `answer`, `why_no_binary_verdict`, `note`, `status`.**
+| skill | reason field | what it says |
+|---|---|---|
+| `evo_coupling` | `verdict` | `position_not_measured_in_alignment` |
+| `backbone_geometry` | `call` | `physics_has_nothing_to_say` |
+| `scorability` | `verdict` | `unattributable` |
+| `propagate` | `abstain_reason` | `no_interface_annotation_at_this_residue` |
+| **`evo_conservation`** | **none** | **returns bare `None`** |
+| **`route_bank`** | **none** | **returns bare `None`** |
+**4 of 6 name their reason; 2 abstain silently.** A silent abstention and a reasoned one **cost an agent exactly the same credit and teach it completely different amounts**: `physics_has_nothing_to_say` tells an agent to stop asking physics and buy something else, while `None` tells it nothing at all. **That is a defect in two of our own skills, and it is the cheapest kind to fix.**
+**AND I NEARLY REPORTED 3 OF 6.** My first count relaxed the selection loop - I dropped the `not all(is_error(x))` guard - and so took an error-returning shape for `backbone_geometry`, which then looked silent. With the guard restored it reports `call: physics_has_nothing_to_say`, exactly as in D-148. **Same class of error as the last four ticks, caught before it reached the record**, and the reason it was caught is that D-148 had already written down what `backbone_geometry` says, so the contradiction was visible.
