@@ -269,6 +269,36 @@ def enough_variation(values, min_distinct=5, min_share=0.02):
     return (d >= min_distinct and d >= min_share * len(vals)), d
 
 
+def as_dict(obj):
+    """An adapter's answer as a dict, parsing a JSON STRING return if that is what it gave.
+
+    WHY (D-150). Two skills were recorded in D-149 as abstaining SILENTLY, returning bare `None`. That
+    was wrong, and the error was this function's absence. `evo_conservation.tool_call` and
+    `route_bank.call` both return a JSON **string** - their own docstring says "the JSON string the
+    harness hands back to the agent" - and the harness only ever looked at dicts, so everything in them
+    was discarded, including a working prediction.
+
+    Called with one change, evo_conservation returns `score: 0.41064` with `verdict:
+    "tolerated_by_evolution"`, a `reason`, and a `confidence.basis` naming 140 vertebrate species. It is
+    not silent and it is not abstaining; it was unreadable. route_bank returns an `error` saying it
+    needs a `cell_line` argument the harness never passes, plus `why_no_ranking_is_returned` - an
+    articulate refusal, also discarded.
+
+    A skill that answers in text is still answering. Parsing it here costs one call and recovers both.
+    """
+    if isinstance(obj, dict):
+        return obj
+    if isinstance(obj, str):
+        t = obj.strip()
+        if t.startswith("{") and t.endswith("}"):
+            try:
+                got = json.loads(t)
+            except ValueError:
+                return None
+            return got if isinstance(got, dict) else None
+    return None
+
+
 def ordered_number_of(obj):
     """The skill's ordering for this change, for a THRESHOLD-FREE measure, or None.
 
