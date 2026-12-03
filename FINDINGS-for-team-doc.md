@@ -271,6 +271,27 @@ So an E3 note cannot be durably confirmed, and the reason is not author error. W
 attributed the failure to a non-deterministic check and then to a transient directory before measuring
 it; both were wrong.
 
+**How severe was it here? We checked, and the shipped bundle is clean.** `sandbox.json` is one of the
+sixteen files in our public tarball, so anything in it reaches an agent. The bundled copy is 87,457
+bytes and does **not** contain the phrase; our working copy, 105,299 bytes, does. Both carry all six
+notes with their snapshots, and the difference is in what E3 measured:
+
+    bundled snapshot:  4 texts - an assay description, and the readout names abundance, activity,
+                       binding:BARD1
+    current snapshot:  those four, plus "Extremely Skewed X-Chromosome Inactivation"
+
+The four in the shipped bundle are readout names and an assay description, which our note argues are
+legitimately shared with an agent that buys those readouts. The fifth is a mechanism-prior description
+from `private/`, which is not. **So no never-shown value reached an agent in our case - but the
+mechanism that would put one there is real, and it has already added one to our working copy.** We
+report it because the next sandbox may bundle after the write-back rather than before.
+
+**One further consequence for authors.** Our E3 note argues, in its own words, that the shared texts are
+the names of the readouts an agent buys. That was true of the measurement when the note was written. The
+measurement has since acquired a text that is *not* a readout name, so the note's argument no longer
+covers its own measurement - and nothing warns the author of that, because the note still reads as
+answered until the line numbers shift.
+
 **Suggested fix, in order of value.** First, do not write measured *values* for a test whose subject is
 the appearance of values - store a hash, or store the measurement outside the sandbox's public files,
 as suggested for the earlier finding. Second, if a location must be recorded, use an edit-stable

@@ -3071,3 +3071,18 @@ D-178 found a line number in E3's snapshot. **That was the smaller half.** Read 
 **An E3 note cannot be durably confirmed, and no sandbox author can fix it.** D-135 found a write-back blob being read as a leak; this is the same mechanism shown with a single phrase and a pointer, which is far cleaner evidence - **and it shows the write-back is not merely noisy but is itself a disclosure.**
 **Three wrong explanations preceded this**, all mine, all before measuring: a non-deterministic check (D-177), a deleted `lab/` directory (tick 116), and a line-number fragility that was real but partial (D-178). **The final answer came from one `grep -c` and one JSON walk.**
 **`FINDINGS-for-team-doc.md` upgraded** with the decisive version and a fix ordered by value: **do not write measured VALUES for a test whose subject is the appearance of values** - hash them, or store the snapshot outside the sandbox's public files. **That one fix resolves both this and D-135.**
+
+## D-180 (2026-12-03, tick 118): NO LEAK SHIPPED. The public bundle is clean - and E3's note has been outgrown by its own measurement.
+D-179 showed `check`'s write-back putting a never-shown value into `sandbox.json`. **The question that matters is whether an agent could have read it. Read method: extracting `sandbox.json` from `ffff-proto6.public.tar.gz` and comparing it against the working copy.**
+**`sandbox.json` IS shipped** - it is one of the **16** files in the public tarball, alongside `instructions.md`, `public.json`, `public.py`, the five refusal examples and the rubric. So anything in it reaches an agent.
+| | bytes | phrase present |
+|---|---|---|
+| **bundled copy** | 87,457 | **NO** |
+| working copy | 105,299 | yes |
+**Both carry all six notes with snapshots**, so the difference is in what E3 measured:
+> **bundled**: 4 texts - an assay description, and the readout names `abundance`, `activity`, `binding:BARD1`
+> **current**: those four, **plus `"Extremely Skewed X-Chromosome Inactivation"`**
+**The four in the shipped bundle are readout names and an assay description - exactly what E3's note argues are legitimately shared** with an agent that buys those readouts. **The fifth is a mechanism-prior description from `private/`, which is not.**
+**SO NO NEVER-SHOWN VALUE REACHED AN AGENT.** The mechanism is real and has already put one into our working copy, but the bundle was built before that happened. **D-179 is correct about the mechanism and I have now bounded its severity rather than leaving it implied** - the difference between *"we shipped a leak"* and *"this mechanism can ship one"* is the whole of what a reader needs, and I had not established it.
+**AND A SECOND THING FALLS OUT, which is worse in a quieter way.** E3's note argues **in its own words** that the shared texts are *"the NAMES OF THE READOUTS THE AGENT BUYS"*. **That was true of the measurement when the note was written. It is not true of the measurement now**, which includes a mechanism prior. **The note's justification has been outgrown by the thing it justifies, and nothing warns the author** - the note reads as answered right up until the line numbers shift, and then reports `changed` for a reason that has nothing to do with the real problem.
+**Both points added to `FINDINGS-for-team-doc.md`**, so the organizers get the severity bound and the authoring hazard, not just the mechanism.
