@@ -3461,3 +3461,23 @@ D-200 called `evo_conservation`'s all-one-label output "a degenerate output, not
 > **95% of chance falls between -0.205 and +0.178. The observation is +0.1779. One-sided p = 0.0339.**
 **It is inside the two-sided band by a hair.** The honest reading is therefore: **the most promising result this project has produced, suggestive at p = 0.034 one-sided, and NOT past a two-sided 95% test.** Rounding 0.034 up to "significant" or dismissing it as "inside the band" would both be wrong; it is reported as exactly what it is. **The band is asymmetric (-0.205 to +0.178, median +0.006) because the per-gene mean over three genes with 29-45 calls each is skewed - another reason to simulate rather than assume normality.**
 **ONE MORE DEFECT, FOUND AND NOT FIXED: the adapter-selection rule.** `score_one` picks the entry point that returns the most *results*, not the most *calls*. `route_bank` returns a usable JSON string via `call(one change)` but the scorer selects `call(list)`, which commits to nothing - so `route_bank` is reported at 0% coverage while an entry point that answers may exist. **That is the next item, and it is the same class of error as this one: a selection made on a proxy for the thing we care about.**
+
+## D-204 (2026-12-03, tick 141): RETRACTION - the adapter-selection defect I announced in D-203 does not exist. The check that refutes it is one script, and it should have run before the claim.
+D-203 closed with a named next item: *"`score_one` picks the entry point that returns the most results, not the most calls."* **That is false.** `harness/score_skills_on_val.py:584` reads:
+```python
+n = sum(1 for r in got if verdict_of(r) is not None)
+if best is None or n > best[0]:
+```
+**It already selects by COMMITMENTS, not results.** I misread it while looking at something else, and wrote the misreading into a decision record, a commit message and the dashboard.
+**Read method: enumerating every entry point of all 10 adapters on the 125-change wide set and counting, for each, how many results it returns, how many verdicts and how many numbers - then comparing what today's rule selects against what a "most calls" rule would select.**
+**THE SELECTION IS IDENTICAL UNDER BOTH RULES FOR ALL TEN SKILLS.** There was nothing to fix.
+**AND MY SUPPORTING CLAIM ABOUT `route_bank` WAS ALSO WRONG.** D-203 said it "returns a usable JSON string via `call(one change)`" that the scorer passes over. It does return a string there - **125 results - but 0 verdicts and 0 numbers.** The string is not usable; `route_bank` genuinely commits to nothing. **The word doing the damage was "usable", asserted from the shape of the return value rather than from what could be extracted from it.**
+**WHAT THE CHECK DID PRODUCE, which is worth more than the retraction: a map of what each skill contributes to each submission stage.** Across all entry points, on 125 labelled changes:
+| contribution | skills | detail |
+|---|---|---|
+| **both** labels and ordering | **1** | `physics_verdict` - 64 labels, 125 numbers |
+| **labels only** | **2** | `evo_conservation` 110, `backbone_geometry` 9 |
+| **ordering only** | **3** | `evo_substitution_prior` 125, `evo_witness` 110, `sidechain_environment` 125 |
+| **neither** | **4** | `evo_coupling`, `route_bank`, `scorability`, `propagate` |
+**Four of ten skills contribute to no scored stage.** Two of those - `evo_coupling` and `route_bank` - are plainly a gap. **`scorability` and `propagate` may be correct to abstain**: the first judges whether a change is measurable at all, and the second works on pathways rather than single changes, so neither may have a per-change label or value to give. **I have not verified that and am not counting them as failures** (the same caveat D-200 made and this now repeats deliberately, because it is the second time the honest answer has been "I do not know yet").
+**THE LESSON, and it is about me rather than the code.** D-203 was a good tick - it found a real bug by measurement - and then appended an unmeasured claim in the same breath, carried by the momentum of having just been right. **A defect named in a decision record reads exactly like a defect that was measured.** The cost of checking was one script; the cost of not checking was a wrong entry in three places. **Rule for the rest of this session: a named defect gets the same evidence standard as a named finding, including when it is the "still open" line at the bottom.**
