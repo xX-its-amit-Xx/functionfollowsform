@@ -2961,3 +2961,28 @@ D-171 found our skill at **+0.0621** on the held-out set against **+0.3513** on 
 **WHAT I TOLD HIM STANDS FROM THE EARLIER DECKS**, so the reversal is not read as everything collapsing: the leak - **13 of 14 web-enabled agents retrieved the published answer key** - is unchanged and still the most important thing this box demonstrates; the 37% unspent-budget finding stands; the +0.8348 replicate ceiling stands; and our skill still beats the best free tool on the 484 changes where both answer.
 **Sent** to `ashenoydiscovery@gmail.com`, id `1a23b5fba48c80a0`, subject "Judge deck v5 - the number I kept sending you was the practice score, not the exam score". **Bounce-checked: none.** QA: schema validation passed, **0 off-canvas** across 3 slides, and four content assertions checked after the build - `+0.0621` present, `+0.3513` still present, the "does not beat chance" headline present, and the six-change caveat present. **The build was verified by assertion rather than trusted, which is the habit D-164 established after a silent no-op shipped unchanged.**
 **Five decks is a lot, and the churn is the cost of a real method.** Each version changed because a measurement changed, and each change was found by checking our own work rather than by someone else's objection. **The alternative - leaving a number in his hands that I knew to be the wrong answer to the question a judge would ask - is not a smaller error for being quieter.**
+
+## D-173 (2026-12-03, tick 111): quantified the lever I recommended in deck v5 - and it is mostly unavailable. The real recommendation is to lead with the measure the data can resolve.
+Deck v5 told Amit the lever was *"more held-out changes, chosen preferentially from single-edit guides"*. **I had not counted whether the screen contains them. Read method: `continuous_target.universe()` for measurable changes, `private/guide_edits.csv` for edit counts, and a simulated coin flip at the measured 14% fatal rate for the band.**
+**THE CHANCE BAND, as a function of how many changes are scored:**
+| n | +-band |
+|---|---|
+| 6 | 0.707 |
+| 15 | 0.681 |
+| **30 (what the box uses)** | **0.447** |
+| 50 | 0.316 |
+| 100 | 0.216 |
+| 200 | 0.145 |
+| 400 | 0.098 |
+**WHAT THE SCREEN ACTUALLY CONTAINS, per protein, in the measurable pool:**
+| gene | missense | single-edit | **fatal** | **fatal AND single-edit** |
+|---|---|---|---|---|
+| BRCA1 | 89 | 63 | 23 | **16** |
+| HNRNPU | 52 | 31 | 10 | **5** |
+| MED12 | 231 | 140 | 20 | **13** |
+| EEF2 | 89 | 45 | 20 | **9** |
+| NF1 | 175 | 126 | 26 | **14** |
+| **FBXO42** | 82 | 44 | **3** | **1** |
+**THE FATAL COUNT IS THE BINDING CONSTRAINT, NOT OUR CHOICE OF WHAT TO HOLD OUT.** A Matthews coefficient needs both classes. **FBXO42 has ONE fatal single-edit missense change in the entire measurable pool; HNRNPU has five.** So the lever I recommended **cannot be pulled** - re-choosing the held-out set does not create fatal changes that the screen never measured. **The advice was wrong, and it was wrong because I gave it without counting.**
+**THE CORRECTED RECOMMENDATION, which the data does support.** The band needs about **100** scored changes to fall under +-0.22 and **200** to reach +-0.15 - impossible per protein on the MCC. But the **rank correlation keeps every held-out change** rather than only the fatal-or-tolerated ones, giving **52 to 231 per protein instead of 3 to 26.** **So: stop leading with an MCC on 30 changes and lead with the per-gene Spearman** - and **the box already computes `spearman_<GENE>`** (D-170), with its definition stating that *"every held-out change stays in this one"*. **The instrument we need was already built; the headline was simply pointed at the wrong one.**
+**Not sent as a sixth email one tick after the fifth.** This corrects advice about a future run, not a number Amit would present, so it goes on the page and into this record and belongs in the next deck rather than in an immediate re-send. **Proportionality is part of not crying wolf** - the v5 reversal was worth an email because it changed what a judge would be told; this changes what a future maintainer should do.
