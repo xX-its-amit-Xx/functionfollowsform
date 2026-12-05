@@ -39,9 +39,22 @@
       theirs is missense-only too. FATAL CUT MATCHES - `analyse_probe.CUT = -0.8547` equals our
       `fatal_cut`. BUT THE CALL RULE DOES NOT: their MCC calls the top `frac x k` by severity with
       `frac` SELECTED over 0.20-0.45, while ours applies the fixed cut to the prediction. A tuned
-      top-k MCC and a threshold MCC are different statistics. Cross-team claims are still blocked,
-      but by the call rule rather than by stop-gains - fixable by scoring both at a common rule.
-- [x] **Build `ffff-val`: DONE** - it exists with EEF2, NF1, FBXO42, disjoint from the graded three,
+      top-k MCC and a threshold MCC are different statistics.
+      **MEASURED 2026-12-05 (D-243): the call rule is worth +0.014 MCC, so it CANNOT explain a
+      cross-team gap.** `harness/score_skills_common_rule.py` scores our skills at their rule on the
+      val box: physics_verdict +0.049 ours, +0.062 at their best frac. Two harder findings: the same
+      predictions span +0.062 to -0.132 across their six fracs (a 0.19 swing, 14x the rule gap), and
+      6 of 10 skills return no severity at all, so their statistic cannot score them. The two measures
+      are not differently calibrated - one is inapplicable to most of our work. NOT a scaling problem.
+- [~] **Build `ffff-val`: DONE, but "disjoint" is only half true (corrected 2026-12-05, D-242).**
+      The GRADED CASES are disjoint - EEF2, NF1, FBXO42 against BRCA1, HNRNPU, MED12. The PURCHASABLE
+      DATA is not: `measured_conditions` is byte-identical in both boxes (n=3,467) and includes BRCA1
+      142, HNRNPU 93 and MED12 310, and the private assay table is the same file in both, 29% BRCA1.
+      Nothing has read it (the conservation cuts are alignment percentiles, label-free by construction)
+      and the val box discloses it in its own public text - but this line as written claimed more than
+      was true, and it is the line that justifies "the basis of every skill measurement since".
+      OPEN FOR AMIT: a gene allow-list on the val box's purchase path.
+      Original note: it exists with EEF2, NF1, FBXO42, disjoint from the graded three,
       and has been the basis of every skill measurement since. (Was still marked open.) Original note:
       the validation box, with targets DISJOINT from proto5's (BRCA1, HNRNPU,
       MED12). Assert disjointness in the build script. Blocks all skill tuning.
