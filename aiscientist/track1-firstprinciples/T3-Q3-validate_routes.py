@@ -43,7 +43,14 @@ TEST THAT WAS ACTUALLY RUN (2026-12-02, this machine):
     wrote aiscientist/track1-firstprinciples/T3-Q3-audit-rerun.json
     exit 0
 
-ONE WARNING IS A REAL FINDING, not noise: R06 (pyroptosis) carries the verdict
+RESOLVED 2026-12-05 (D-221). The warning below fired for months and is now gone: R06's HAP1
+verdict is `not_excluded_by_derivation_but_unknown`, a term already in the schema's list and already
+used by R14. The builder was changed as well as the route file, so a rebuild cannot restore the
+coinage. This validator now reports 0 failures and 0 warnings, and the veto map did not move,
+because both terms are `unknown`-family. The original note is kept because its REASONING is the
+point and still governs the next such case:
+
+ONE WARNING WAS A REAL FINDING, not noise: R06 (pyroptosis) carried the verdict
 `unknown_derivation_permits` for HAP1, which is not in T3-Q3-SCHEMA.md's verdict vocabulary. It is
 an `unknown`-family verdict, so the skill treats it as neither a veto nor a capability and the route
 still appears as a candidate - which is the safe direction. Either the schema's list or the builder

@@ -1,125 +1,125 @@
 {
-  "route_id": "R06",
-  "route_name": "Pyroptosis",
-  "nccd2018_term": "Pyroptosis",
-  "nccd2018_definition_verbatim": "Pyroptosis. A type of RCD that critically depends on the formation of plasma membrane pores by members of the gasdermin protein family, often (but not always) as a consequence of inflammatory caspase activation.",
-  "is_death": true,
-  "definition_only": false,
-  "summary": "A sensor protein assembles a platform called the inflammasome, which activates caspase-1. Caspase-1 (or caspase-4/5/11 reading bacterial lipopolysaccharide directly) cuts gasdermin D once, in the linker between its two halves. That cut releases the N-terminal half from its own inhibition; the freed N domain binds acidic membrane lipids and sixteen copies of it assemble a pore 10 to 14 nanometres wide. The cell bursts.",
-  "steps": [
-    {
-      "step_id": "R06.S1",
-      "from_molecule": "NALP1 + PYCARD (ASC) + caspase-1 + caspase-5",
-      "to_molecule": "inflammasome, with inflammatory caspases activated",
-      "relation": "assembles into",
-      "source": "Martinon F, Burns K, Tschopp J. The inflammasome: a molecular platform triggering activation of inflammatory caspases and processing of proIL-beta. Mol Cell. 2002;10:417-426.",
-      "source_key": "martinon2002",
-      "source_type": "primary_research",
-      "source_pmid": "12191486",
-      "source_doi": "10.1016/s1097-2765(02)00599-3",
-      "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. Identifies the inflammasome: caspase-1, caspase-5, Pycard/ASC and NALP1. THP-1 (myeloid) cells.",
-      "cell_lines_capable": "see route.cell_line_switch",
-      "distinguishing_observable": "caspase-1 activity and interleukin-1-beta maturation",
-      "purchasable_in_box": false,
-      "box_menu_item": null,
-      "note": "Characterised in THP-1, a myeloid line. Whether our lines express the components is not addressed."
-    },
-    {
-      "step_id": "R06.S2",
-      "from_molecule": "caspase-1 (or caspase-4/-5/-11)",
-      "to_molecule": "GSDMD cleaved between gasdermin-N and gasdermin-C",
-      "relation": "cleaves the linker",
-      "source": "Shi J, Zhao Y, Wang K, et al. Cleavage of GSDMD by inflammatory caspases determines pyroptotic cell death. Nature. 2015;526:660-665.",
-      "source_key": "shi2015",
-      "source_type": "primary_research",
-      "source_pmid": "26375003",
-      "source_doi": "10.1038/nature15514",
-      "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. Caspase-1 and caspase-4/5/11 cleave the linker between GSDMD's gasdermin-N and gasdermin-C domains; the released N domain has intrinsic pyroptosis-inducing activity. Mouse bone-marrow macrophages.",
-      "cell_lines_capable": "see route.cell_line_switch",
-      "distinguishing_observable": "the GSDMD cleavage fragment on an immunoblot, or GSDMD knockout rescue",
-      "purchasable_in_box": false,
-      "box_menu_item": null,
-      "note": "Found by a genome-wide CRISPR screen in MOUSE bone-marrow macrophages. The released gasdermin-N domain has intrinsic pyroptosis-inducing activity, so the cut IS the decision."
-    },
-    {
-      "step_id": "R06.S3",
-      "from_molecule": "gasdermin-N domain",
-      "to_molecule": "pore in the plasma membrane, 10-14 nm inner diameter, 16 protomers",
-      "relation": "binds phosphoinositides and cardiolipin and oligomerises",
-      "source": "Ding J, Wang K, Liu W, et al. Pore-forming activity and structural autoinhibition of the gasdermin family. Nature. 2016;535:111-116.",
-      "source_key": "ding2016",
-      "source_type": "primary_research",
-      "source_pmid": "27281216",
-      "source_doi": "10.1038/nature18590",
-      "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. Gasdermin-N binds phosphoinositides and cardiolipin and forms pores of 10-14 nm inner diameter with 16 protomers; pore formation is required for pyroptosis.",
-      "cell_lines_capable": "see route.cell_line_switch",
-      "distinguishing_observable": "membrane permeability to a size-defined dye, or lactate dehydrogenase release",
-      "purchasable_in_box": false,
-      "box_menu_item": null,
-      "note": null
-    }
-  ],
-  "cell_line_switch": {
-    "HAP1": {
-      "verdict": "unknown_derivation_permits",
-      "basis": "HAP1 is of haematopoietic derivation (KBM-7, chronic myelogenous leukaemia, bone marrow), the lineage in which the inflammasome is characterised. That removes one objection; it does not show the components are expressed.",
-      "source_key": "cellosaurus_hap1"
-    },
-    "OVCAR8": {
-      "verdict": "unknown",
-      "basis": "Non-myeloid. No record read reports CASP1 or GSDMD expression.",
-      "source_key": "none_opened"
-    },
-    "MELJUSO": {
-      "verdict": "unknown",
-      "basis": "Non-myeloid; no expression record read.",
-      "source_key": "none_opened"
-    },
-    "A375": {
-      "verdict": "unknown",
-      "basis": "Non-myeloid; no expression record read.",
-      "source_key": "none_opened"
-    },
-    "HA1E": {
-      "verdict": "unknown",
-      "basis": "Non-myeloid; no expression record read.",
-      "source_key": "none_opened"
-    }
+ "route_id": "R06",
+ "route_name": "Pyroptosis",
+ "nccd2018_term": "Pyroptosis",
+ "nccd2018_definition_verbatim": "Pyroptosis. A type of RCD that critically depends on the formation of plasma membrane pores by members of the gasdermin protein family, often (but not always) as a consequence of inflammatory caspase activation.",
+ "is_death": true,
+ "definition_only": false,
+ "summary": "A sensor protein assembles a platform called the inflammasome, which activates caspase-1. Caspase-1 (or caspase-4/5/11 reading bacterial lipopolysaccharide directly) cuts gasdermin D once, in the linker between its two halves. That cut releases the N-terminal half from its own inhibition; the freed N domain binds acidic membrane lipids and sixteen copies of it assemble a pore 10 to 14 nanometres wide. The cell bursts.",
+ "steps": [
+  {
+   "step_id": "R06.S1",
+   "from_molecule": "NALP1 + PYCARD (ASC) + caspase-1 + caspase-5",
+   "to_molecule": "inflammasome, with inflammatory caspases activated",
+   "relation": "assembles into",
+   "source": "Martinon F, Burns K, Tschopp J. The inflammasome: a molecular platform triggering activation of inflammatory caspases and processing of proIL-beta. Mol Cell. 2002;10:417-426.",
+   "source_key": "martinon2002",
+   "source_type": "primary_research",
+   "source_pmid": "12191486",
+   "source_doi": "10.1016/s1097-2765(02)00599-3",
+   "source_url": null,
+   "read_method": "ABSTRACT",
+   "read_note": "PubMed abstract. Identifies the inflammasome: caspase-1, caspase-5, Pycard/ASC and NALP1. THP-1 (myeloid) cells.",
+   "cell_lines_capable": "see route.cell_line_switch",
+   "distinguishing_observable": "caspase-1 activity and interleukin-1-beta maturation",
+   "purchasable_in_box": false,
+   "box_menu_item": null,
+   "note": "Characterised in THP-1, a myeloid line. Whether our lines express the components is not addressed."
   },
-  "distinguishing_observable_from_lookalikes": "GSDMD cleavage on an immunoblot, plus lactate dehydrogenase release, plus rescue by GSDMD loss. The lytic morphology alone is not enough, because necroptosis looks the same.",
-  "observable_purchasable_in_box": false,
-  "box_menu_item": null,
-  "indirect_test_in_box": "None. No inflammasome, caspase-1 or gasdermin gene is in the panel.",
-  "panel_nodes": [],
-  "cannot_say": [
-    "0 of 47 panel genes are pyroptosis machinery (no NLRP3, NLRP1, PYCARD, CASP1, CASP4, CASP5, GSDMD, GSDME).",
-    "Both execution records are mouse (bone-marrow macrophages) or myeloid human (THP-1). Nothing here is measured in our lines.",
-    "Pyroptosis is mostly triggered by pathogen or danger signals. A pooled screen of edited human cells in medium supplies no lipopolysaccharide, so the canonical trigger is absent."
-  ],
-  "schema": "T3-Q3-SCHEMA.md v1",
-  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
-  "box_menu_at_curation": [
-    "be_screen",
-    "be_screen:A375",
-    "be_screen:HA1E",
-    "be_screen:HAP1",
-    "be_screen:MELJUSO",
-    "be_screen:OVCAR8",
-    "be_guide",
-    "assay:abundance",
-    "assay:activity",
-    "assay:binding:BARD1",
-    "dms_region:abundance",
-    "dms_region:activity",
-    "dms_region:binding:BARD1"
-  ],
-  "n_steps": 3,
-  "n_steps_unsourced": 0,
-  "n_steps_read_full_or_part": 0
+  {
+   "step_id": "R06.S2",
+   "from_molecule": "caspase-1 (or caspase-4/-5/-11)",
+   "to_molecule": "GSDMD cleaved between gasdermin-N and gasdermin-C",
+   "relation": "cleaves the linker",
+   "source": "Shi J, Zhao Y, Wang K, et al. Cleavage of GSDMD by inflammatory caspases determines pyroptotic cell death. Nature. 2015;526:660-665.",
+   "source_key": "shi2015",
+   "source_type": "primary_research",
+   "source_pmid": "26375003",
+   "source_doi": "10.1038/nature15514",
+   "source_url": null,
+   "read_method": "ABSTRACT",
+   "read_note": "PubMed abstract. Caspase-1 and caspase-4/5/11 cleave the linker between GSDMD's gasdermin-N and gasdermin-C domains; the released N domain has intrinsic pyroptosis-inducing activity. Mouse bone-marrow macrophages.",
+   "cell_lines_capable": "see route.cell_line_switch",
+   "distinguishing_observable": "the GSDMD cleavage fragment on an immunoblot, or GSDMD knockout rescue",
+   "purchasable_in_box": false,
+   "box_menu_item": null,
+   "note": "Found by a genome-wide CRISPR screen in MOUSE bone-marrow macrophages. The released gasdermin-N domain has intrinsic pyroptosis-inducing activity, so the cut IS the decision."
+  },
+  {
+   "step_id": "R06.S3",
+   "from_molecule": "gasdermin-N domain",
+   "to_molecule": "pore in the plasma membrane, 10-14 nm inner diameter, 16 protomers",
+   "relation": "binds phosphoinositides and cardiolipin and oligomerises",
+   "source": "Ding J, Wang K, Liu W, et al. Pore-forming activity and structural autoinhibition of the gasdermin family. Nature. 2016;535:111-116.",
+   "source_key": "ding2016",
+   "source_type": "primary_research",
+   "source_pmid": "27281216",
+   "source_doi": "10.1038/nature18590",
+   "source_url": null,
+   "read_method": "ABSTRACT",
+   "read_note": "PubMed abstract. Gasdermin-N binds phosphoinositides and cardiolipin and forms pores of 10-14 nm inner diameter with 16 protomers; pore formation is required for pyroptosis.",
+   "cell_lines_capable": "see route.cell_line_switch",
+   "distinguishing_observable": "membrane permeability to a size-defined dye, or lactate dehydrogenase release",
+   "purchasable_in_box": false,
+   "box_menu_item": null,
+   "note": null
+  }
+ ],
+ "cell_line_switch": {
+  "HAP1": {
+   "verdict": "not_excluded_by_derivation_but_unknown",
+   "basis": "HAP1 is of haematopoietic derivation (KBM-7, chronic myelogenous leukaemia, bone marrow), the lineage in which the inflammasome is characterised. That removes one objection; it does not show the components are expressed.",
+   "source_key": "cellosaurus_hap1"
+  },
+  "OVCAR8": {
+   "verdict": "unknown",
+   "basis": "Non-myeloid. No record read reports CASP1 or GSDMD expression.",
+   "source_key": "none_opened"
+  },
+  "MELJUSO": {
+   "verdict": "unknown",
+   "basis": "Non-myeloid; no expression record read.",
+   "source_key": "none_opened"
+  },
+  "A375": {
+   "verdict": "unknown",
+   "basis": "Non-myeloid; no expression record read.",
+   "source_key": "none_opened"
+  },
+  "HA1E": {
+   "verdict": "unknown",
+   "basis": "Non-myeloid; no expression record read.",
+   "source_key": "none_opened"
+  }
+ },
+ "distinguishing_observable_from_lookalikes": "GSDMD cleavage on an immunoblot, plus lactate dehydrogenase release, plus rescue by GSDMD loss. The lytic morphology alone is not enough, because necroptosis looks the same.",
+ "observable_purchasable_in_box": false,
+ "box_menu_item": null,
+ "indirect_test_in_box": "None. No inflammasome, caspase-1 or gasdermin gene is in the panel.",
+ "panel_nodes": [],
+ "cannot_say": [
+  "0 of 47 panel genes are pyroptosis machinery (no NLRP3, NLRP1, PYCARD, CASP1, CASP4, CASP5, GSDMD, GSDME).",
+  "Both execution records are mouse (bone-marrow macrophages) or myeloid human (THP-1). Nothing here is measured in our lines.",
+  "Pyroptosis is mostly triggered by pathogen or danger signals. A pooled screen of edited human cells in medium supplies no lipopolysaccharide, so the canonical trigger is absent."
+ ],
+ "schema": "T3-Q3-SCHEMA.md v1",
+ "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+ "box_menu_at_curation": [
+  "be_screen",
+  "be_screen:A375",
+  "be_screen:HA1E",
+  "be_screen:HAP1",
+  "be_screen:MELJUSO",
+  "be_screen:OVCAR8",
+  "be_guide",
+  "assay:abundance",
+  "assay:activity",
+  "assay:binding:BARD1",
+  "dms_region:abundance",
+  "dms_region:activity",
+  "dms_region:binding:BARD1"
+ ],
+ "n_steps": 3,
+ "n_steps_unsourced": 0,
+ "n_steps_read_full_or_part": 0
 }

@@ -1094,7 +1094,15 @@ ROUTES.append({
              "membrane permeability to a size-defined dye, or lactate dehydrogenase release"),
     ],
     "cell_line_switch": {
-        "HAP1": {"verdict": "unknown_derivation_permits",
+        # WAS `unknown_derivation_permits`, A COINAGE OUTSIDE THE VOCABULARY (D-221). The validator
+        # and route_bank.md both recorded it as a real finding with an open decision - "either the
+        # schema's list or the builder needs the word added" - and the builder is the right side to
+        # change, because `not_excluded_by_derivation_but_unknown` is already in T3-Q3-SCHEMA.md's
+        # list, already used by R14, and means exactly what this basis says: derivation removes an
+        # objection without showing the components are there. A controlled vocabulary with two words
+        # for one concept is worse than one with one word, so the synonym goes rather than being
+        # blessed. Fixed HERE and not only in the route file, so a rebuild cannot bring it back.
+        "HAP1": {"verdict": "not_excluded_by_derivation_but_unknown",
                  "basis": "HAP1 is of haematopoietic derivation (KBM-7, chronic myelogenous "
                           "leukaemia, bone marrow), the lineage in which the inflammasome is "
                           "characterised. That removes one objection; it does not show the "

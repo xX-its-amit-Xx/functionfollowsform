@@ -2,9 +2,7 @@
  "run_date": "computed at run time; see file mtime",
  "bank_directory": "D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform\\aiscientist\\track1-firstprinciples\\T3-Q3-routes",
  "schema_failures": [],
- "schema_warnings": [
-  "T3-Q3-R06-pyroptosis.json: cell_line_switch[HAP1].verdict 'unknown_derivation_permits' is not in T3-Q3-SCHEMA.md's vocabulary; treated as neither a veto nor a capability"
- ],
+ "schema_warnings": [],
  "audit_a_nccd2018_coverage": {
   "modalities_in_vocabulary": 15,
   "modalities_with_a_file": 15,

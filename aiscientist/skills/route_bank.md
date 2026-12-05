@@ -179,7 +179,15 @@ Ordered by how badly a reader could be misled.
 
 ## Two findings for the project, not for the agent
 
-- **`T3-Q3-R06-pyroptosis.json` carries the verdict `unknown_derivation_permits` for HAP1, which is
+- **RESOLVED 2026-12-05 (D-221): `T3-Q3-R06-pyroptosis.json` used to carry the verdict
+  `unknown_derivation_permits` for HAP1, which was not in `T3-Q3-SCHEMA.md`'s verdict vocabulary.**
+  It is now `not_excluded_by_derivation_but_unknown`, which was already in the list and already
+  used by R14, and which means exactly what R06's basis says. The builder was changed, not just
+  the route file, so a rebuild cannot restore the coinage. The validator now reports **0 warnings**
+  and the veto map is byte-identical, because both terms are `unknown`-family and neither vetoes.
+  The original note follows, because the reasoning in it is why the warning existed at all:
+
+- **(original)** **`T3-Q3-R06-pyroptosis.json` carries the verdict `unknown_derivation_permits` for HAP1, which is
   not in `T3-Q3-SCHEMA.md`'s verdict vocabulary.** The skill treats it as neither a veto nor a
   capability — the safe direction — and the validator prints it as a warning rather than normalising
   it, because a verdict outside the vocabulary is precisely how a new veto would be silently
