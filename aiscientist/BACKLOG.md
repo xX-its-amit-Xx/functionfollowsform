@@ -96,8 +96,18 @@
 > gain; moving rho from 0.35 to 0.40 is not. **Any track below should state its target as changes
 > answered, not as a correlation.**
 
-- [ ] Track 1: first-principles skill — physics and chemistry rule chart, extending the existing
-      baseline (missense MCC +0.091, 20% of pooled ceiling). Needs a rotation/torsion term.
+- [ ] **Track 1: first-principles skill. TARGET RESTATED 2026-12-05 (D-246) - the old one was not
+      measurable on our own instrument.** `+0.091` is a mean per-gene MCC over **123 gene-PAIRS** from
+      **44 genes, 31 of which fail the inclusion gate**; every skill figure we publish is **changes**
+      over the val box's **3 genes** (n=50 held-out, 125 wide). Different unit, population and
+      aggregation - so "beat +0.091" had its target in one currency and its ruler in another. It is
+      also one point on a sweep (0.069, **0.091 chosen**, 0.095, 0.097, 0.075), so it carries an
+      unstated +/-0.014 - the whole size of the cross-team call-rule effect (D-243).
+      **STATE TRACK 1's TARGET IN VAL-BOX CURRENCY:** physics_verdict is **+0.049** MCC / AUROC +0.512
+      on the held-out 50 and **-0.009** / +0.571 on the wide 125, both inside chance. The honest bar is
+      therefore "produce an ordering outside 0.395-0.605 at n=125", not "beat +0.091".
+      Still needs a rotation/torsion term. Original note: extending the existing baseline (missense
+      MCC +0.091, 20% of pooled ceiling). Needs a rotation/torsion term.
 - [~] **Track 2: ANSWERED 2026-12-05 (D-244), and the answer is two-sided.** WHY OURS CANNOT
       OVERFIT THEIRS' WAY: `evo_conservation` has NO TRAINING PROTEINS. Its cut is a per-gene
       percentile of that gene's own alignment, and its builder reads no label, no truth column and

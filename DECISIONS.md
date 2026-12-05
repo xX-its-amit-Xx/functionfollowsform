@@ -4147,3 +4147,22 @@ Bands: **0.395-0.605** at n=125 (+/-0.105); **0.335-0.668** at n=50 (+/-0.167).
 1. **It cannot overfit the way the ESM-2 feature did** - no training proteins, cut is a per-gene alignment percentile, builder reads no label and nothing in any `private/` (D-241). **Unchanged and verified.**
 2. **It does predict**: +0.178 MCC, 88% coverage, 110 changes. **D-244's denial is retracted.** What remains unresolved is whether evolutionary information ORDERS severity - and that is unresolved rather than negative, because both measurements sit inside chance.
 **THE METHOD POINT, which is the standing rule earning its place again.** "One metric's zero is not an absence": D-244 measured one way, got a negative, and wrote a conclusion. **The second measure did not refine it - it reversed it.** The cheap part was running a script that already existed; the expensive part would have been a track abandoned on a one-set reading. **Two sets, four orderings, four signs that do not agree: that is what a chance band looks like from the inside.**
+
+## D-246 (2026-12-05, tick 185): our most-quoted number is not comparable with anything we measure. The +0.091 baseline is a 44-gene, 123-pair, per-gene mean; every skill figure of ours is 3 genes and 50 changes. We flagged this against another team and never checked ourselves.
+D-245's lesson was *"a score without its set attached is not a score"*, after two of our own figures were true-as-measured and wrong-as-quoted. **Applied to the number we quote most.**
+**Read method: OWN-COMPUTATION. Counted every distinct MCC figure in our `.md` and `.py` files by frequency, then read the surrounding text of the top three; plus `score_skills_on_val.truth()` for the val box's own composition. Nothing fetched; D: at 41 MB.**
+**FIRST, THE NEAR-TWINS, CHECKED RATHER THAN ASSUMED.** `+0.091` appears **27 times** - the most-quoted figure in the project. Beside it sit `+0.0906` (7) and `+0.1091` (5).
+- **`+0.091` and `+0.0906` are the SAME quantity**, rounded: *"Scored on missense only (123 pairs, mean physics MCC +0.0906)"*.
+- **`+0.1091` is a DIFFERENT quantity**: *"the mask alone scores per-gene MCC +0.1091 over 41 of 44 genes"* - the measurement-correction mask, not the physics baseline.
+**So no conflation has happened.** Recording the negative result is the point: three numbers within 0.018 of each other, two identical and one unrelated, is exactly the configuration in which a future reader WOULD conflate them.
+**SECOND, AND THIS IS THE FINDING. THE BASELINE AND OUR MEASUREMENTS ARE IN DIFFERENT CURRENCIES.**
+| | the +0.091 baseline | every skill figure we publish |
+|---|---|---|
+| unit | **gene-pairs** | **changes** |
+| n | **123** | **50** (held-out) or 125 (wide) |
+| population | **44 genes**, of which **31 fail the inclusion gate** | **3 genes**: EEF2 16, NF1 17, FBXO42 17 |
+| aggregation | **mean per-gene MCC** | per-gene MCC averaged, or pooled |
+**BACKLOG Track 1 reads: *"extending the existing baseline (missense MCC +0.091, 20% of pooled ceiling)"*.** So Track 1's target is stated in the 44-gene currency while **every measurement we have made for roughly ninety ticks is on the 3-gene validation box.** A track told to beat +0.091 **cannot be evaluated on the instrument we use.**
+**THIS IS D-243's PROBLEM, FOUND AT HOME.** D-243 measured that a cross-team comparison was blocked by a differing call rule, worth +0.014. **The same class of incomparability sits inside our own project between our stated bar and our own ruler - and unlike the cross-team one, nobody had written it in the backlog.** We audited outward and not inward.
+**THIRD: THE BAR HAS A THICKNESS.** `+0.091` is one point on a recorded sweep of inclusion gates: *"0.069, **0.091 (chosen, 123 pairs)**, 0.095, 0.097, 0.075 (fatal>=15/total>=60, 53 pairs)"*. **It is not the maximum** - 0.095 and 0.097 are higher - which is to the credit of whoever chose it. But its value moves **0.014** with the inclusion rule, **the entire size of the cross-team call-rule effect D-243 spent a tick measuring.** "Beat +0.091" is therefore a target with an unstated tolerance of the same order as the effects we are chasing.
+**WHAT TO DO, not done this tick.** Either re-derive the baseline on the validation box's 3 genes so the target and the ruler match, or state Track 1's target in val-box currency from the start. **The second is cheaper and loses nothing**, since the 44-gene baseline was never the thing we can measure against. Recorded for the next tick rather than guessed at now.
