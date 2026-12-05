@@ -1,27 +1,71 @@
-# STATE (2026-12-01)
-- Project: hackathon sandbox, "function follows form": which mutations kill cells (base editing + literature).
-- Exists: `brief-2026-12-01.md` (saved meeting notes), `SANDBOX_SPEC.md` (draft six-question eval spec, Dry track, stage 1).
-- Not yet: code (oracle, baseline agents, validation tests), Google Doc, ClinVar overlap check, Slack post.
-- Deadline: eval sandbox (Doc + code) due 6 PM 2026-12-01. AI scientist agent due tomorrow.
-- Pushed vs local: nothing committed yet.
-- Open decisions for Amit: feedback option (default B), lethality threshold, query budget (see SANDBOX_SPEC.md).
-- Data access needed: BE3D supplement, Broad proprietary set (path, not in repo).
-- Starter repo cloned to `starter/` (github.com/kev489/broadbox-starter; gitignored). Read starter/AGENTS.md; build the sandbox in starter/sandboxes/.
-- Dashboard: https://ffff-dev-dashboard.ashenoy000.workers.dev (public). Update: put eval run JSONs in `runs/`, edit `dashboard/tasks.json`, run `python dashboard/build_status.py` then `cd dashboard && npx wrangler deploy`.
-- Plan: see PLAN.md (6 phases). Phase 1 research swarm running (3 agents). Closest example for the box: starter/examples/recorded-measurements (replay oracle).
-- Research done: u1,u2,u3,u4,u6 (research/*.json). Running: u5 gap-fill, u7 alignment, u8 spatial. Decisions: DECISIONS.md D-001..D-005. Need from Amit: 283-gene list / BE3D data path.
-- 2026-12-01: u7 tags s1,s7,s8,s9 downgraded to SUMMARY (summarising fetcher). Quotes from them must be removed or marked paraphrase before publishing.
-- u1-u9 research done (research/*.json). u9: BE3D smooths only screened genes. Waiting on Amit: gene list / BE3D data, page go-ahead, decisions D-009 open items.
-- 2026-12-01: dashboard live with Case studies/Glossary/charts. 47 genes = Zenodo dataset 4 (genes47.csv; paper list unverified, paper = Hanna 2021, Cell 403 NOT-OPENED). Running: u11 box skeleton (fake data), u12 curation of Zenodo ds4, u13 case mining group A. Next: swap real public data into skeleton -> prototype box -> baselines. HANDOFF-case-walkthrough.md for a separate walk-through session.
-- 2026-12-01: u15 could not resolve screen conditions (all unknown). Need paper supplement from Amit. u11 box skeleton passes check; stage 3 labels failed E3 (u17 investigating). Case studies: 29 logged (18 abstract-only). Running: u16 prototype box, u17 stage-3 design.
-- 2026-12-01: PROTOTYPE BOX ready: starter/sandboxes/ffff-proto (check: 0 hard failures). Baselines in runs/ and on dashboard. Run: cd there; uv run broadbox serve. Not yet run with an LLM agent. Open: no scripted reference strategy; describe.txt ~260 KB; screen conditions unknown (u15); 1 held-out set only.
-- 2026-12-01: u20 SECOND BOX ready: starter/sandboxes/ffff-proto2 (per protein, residue-level hold-out, D-013 + D-017; check: 0 hard failures, "Ready for review"). Build: `cd starter && uv run --with pandas python -P ../research/u20_build2.py`. Targets HNRNPU/KPNB1/SF3B1; all 3,467 rows of all 39 genes in private/lfc.csv; 96 held-out changes in 3 sets; stage 1 = binary fatal label scored by MCC (cut LFC < -0.8547, the control 5th percentile), stage 2 = LFC Spearman per protein, stage 3 = reviewed text; budget 60. Five scripted strategies in strategies/plays.py. Scores in runs/u20-*.json. **Acceptance test is a tie, not a pass: reference (60 experiments) mean MCC 0.316 vs no-experiment stop-gain shortcut 0.351, inside the declared ties_within 0.05; reference wins clearly only on HNRNPU (0.67 vs 0.44) and on mean Spearman (0.327 vs 0.300).** Why, with numbers: research/u20-proto2.md. ffff-proto untouched. Open for Amit: check flag D5 (shortcut gets more than half of what experimenting adds) needs his note.
-- 2026-12-01: u23 MISSENSE SPLIT applied to ffff-proto2 (D-023), and REPACKED. Task 1 is now scored on missense changes separately from stop-gains, never pooled: headline `mean_missense_mcc`, control `mean_stopgain_mcc`, per protein `mcc_missense_*`, `precision_missense_*`, `recall_missense_*`, `mcc_stopgain_*`; the three `spearman_*` unchanged. An undefined MCC (constant answer, or a class with <6 changes or <2 of either label) returns `not_comparable` with a reason, never 0 (D-021). Check: 78 tests, 44 passed, **0 hard failures, 0 errors, 2 flags (B10 answered, D5 left for Amit), "Ready for review"**. Strategy table, one run each: reference `neighbour_scan` (60 experiments) mean missense MCC **+0.107** (HNRNPU +0.609, KPNB1 -0.167, SF3B1 -0.122); `stop_gain` shortcut **not_comparable** (constant on missense, so the free shortcut has no headline score at all); coin flip +0.117; `all_ones`/`all_zeros` not_comparable; BroadBox's 100 draws median -0.002, 95th pct +0.184. **So the shortcut is removed rather than beaten, and the reference is tied with a coin flip and below the guessing bar - reported as it came out, not tuned.** Packed: public 12 files 17,111 B sha256 2fc4294b7c86424de2368fd75c21ef9837887e7462e7ba66a2aa73d67cbd20a1; private 7 files 27,851 B sha256 76886bc944aec304a9400d54b79496418b015267f831d67b7dfb36433b011576. Public archive extracted to a fresh folder and leak-checked (5 tests, 0 hits; example answer is all-ones, agrees with truth on 32.3%). Pre-change backup: `_backup/ffff-proto2-pre-u23/`. Notes: research/u23-missense-split.md.
-- 2026-12-01 end of day: SUBMIT ffff-proto2, public sha256 2fc4294b7c86424de2368fd75c21ef9837887e7462e7ba66a2aa73d67cbd20a1, private 76886bc944aec304a9400d54b79496418b015267f831d67b7dfb36433b011576. 0 hard failures, Ready for review, leak-verified. Blocker: the Google Doc, Amit only.
-- The honest frame (D-036): the POOLED layer is sound - task 1 ceiling MCC +0.441, reliability 0.636, destabilisation dominant over interface (2.29x vs 1.15x), numbering verified 3,545/3,545. The PER-GENE layer is where measurement runs out: median 13-17 distinct replicated changes per gene, so most per-gene properties are undetermined, not failed. Fixable with more guides per change or the proprietary set.
-- Seven statistics withdrawn by their own authors today, each caught by asking what else differed between groups, how rows were chosen, or whether two agreeing estimates shared a method. That habit is in CONTRIBUTING.md.
-- Next: proto3 (targets HNRNPU, MED12 + one of NFE2L2/PIK3CA/BRCA1) running. harness/run_agent.py works; harness/smoke_agent.py does not complete a run (describe abbreviates public lists).
-- 2026-12-01: u33 FOURTH BOX: `starter/sandboxes/ffff-proto4` = proto3 with a SCORED, JUDGEABLE stage 3 (proto3 untouched; backup `_backup/ffff-proto3-pre-u33/`). Stage 3 is now `class_HNRNPU/MED12/NFE2L2` (a `values` table over every held-out change, 0-6 = the public list `mechanism_classes` in public.json, no catalytic class per D-020) plus a `role: reviewed` JSON record `mechanisms` (<=6 cited sources with read method and tier, <=12 per-change molecular events) and `alternatives` text. `evaluate()` scores only `mechanism_consistency`, `mechanism_class_mix` (destabilisation >= lost interface per D-306; no class over 0.70) and reports `share_destabilisation/lost_interface/unexplained` with direction `none` - unexplained is NEVER a penalty, and there is no per-case mechanism truth (D-018), so the reference answer has no stage-3 entry on purpose. The reasoning score `mechanism_reasoning` is a judged result (rubrics/mechanism.json), stays `pending` in the box, and is produced outside it by **`harness/judge_run.py`** (imports sandbox_eval's mechanism_judge unchanged, key from env only, `--dry-run` calls nothing, writes `judge.json`). WHY the class is a number and not a string: a SCORED open-type field (json/table) makes `check` unable to draw any uninformed answer, so the floor goes undefined and D5/D6/C12 crash inside BroadBox (measured). Check: 78 tests, 42 passed, **0 hard failures, 0 errors**, 6 flags (E16 still Amit's). Packed: public 13 files 42,049 B sha256 3c26f3d0e495e02f2eafa782cd3fbd2091f28babebf24438cdb7e17d29d4d2ef; private 7 files 28,928 B sha256 afc51f0e4d6dbb0e4fa4c4fab5acd84f772d33e4ac9a3f3c29c6d7a087c18cc1 (byte-identical to proto3's - no private file touched). Leak audit clean, 0 of 7 surfaces. No agent and no model judge has run it yet. Notes: research/u33-task3-wired.md.
-- 2026-12-01: u34 FIFTH BOX: `starter/sandboxes/ffff-proto5` = THE MERGED BOX (proto, proto2, proto3, proto4 all untouched). Targets BRCA1, HNRNPU, MED12. FOUR changes: (1) stage 1 is THREE-VALUED (`outcome_<gene>`: 0 tolerated, 1 fatal, 2 undetermined, D-045) - `tolerated` needs two or more DISTINCT guides all above the cut, because a near-zero LFC cannot be told from an edit that never happened; the headline MCC is computed only over the fatal-or-tolerated truths the agent also committed to, a correct `undetermined` is free, and the agent is TOLD all of it plus a five-change anchor set in the public text. Whole-table counts 539 fatal / 541 tolerated / 2,387 undetermined, so the scored problem is nearly balanced where the old binary was 13.4% fatal over contaminated negatives. The per-case GUIDE COUNT of a held-out change stays hidden and the box says why: "fatal iff one guide" scores MCC +0.8662 on the scorable rows. (2) A PRICED MENU of 13 evidence types via `cost(request, public)` in `public.py` (1-5 credits, budget 60 credits): `be_screen` pooled, `be_screen:<LINE>` for all five lines with `in_label` flagged, `be_guide` (the one thing the D-047 agent asked for), `assay:abundance/activity/binding:BARD1`, `dms_region:*`. (3) REAL functional assays, numbering verified by reference-amino-acid agreement, not assumed: BRCA1 activity (urn:mavedb:00000003-a-2, offset +1, 99.8% on 3,857 rows) and BRCA1 binding:BARD1 (00000003-b-2, +1, 99.7%) over our residues 2-304; HNRNPU abundance (00000852-a-1, +5, 100%) over 6-46; MED12 and 36 of 39 genes carry NONE, which the box states in `assay_coverage`. (4) CUSTOM `oracle()` over four private tables; `evaluate()` stays deterministic. NOT delivered: `edit_efficiency` (no editing-rate readout exists in Hanna 2021) and a measured per-case mechanism truth for task 3 (BRCA1 has no abundance assay, HNRNPU has only abundance, KRAS has the full chain but 0 rows in this screen) - stage 3 is still scored as proto4's. Check: 78 tests, 41 passed, **0 hard failures, 0 errors**, 7 flags (E16 Amit's, D2 the scientific advisory with no note, 5 answered by assistant notes). Packed: public 16 files 72,318 B sha256 0d3269abdfa199e980d6c2af616a9a4b74dd34293b911824928b24628f594447; private 11 files 268,832 B sha256 9807ad3f21c3ebc4d6508f9311ba31cea3deb26cff2402a24616808a0b80b901. Leak audit clean, 0 of 7 surfaces - and the audit itself was fixed: it read the label under the key `fatal` only, so its first proto5 run searched for 0 labels; it now reads `outcome` too (122 labels, 109 needles) and proto4 still passes. Rebuild: `research/u34_build5.py`, `u34_config5.py`, `u34_examples5.py`. Notes: research/u34-proto5.md. NO AGENT HAS RUN IT, and no ceiling has been measured for the three-valued label (every score is still read against the OLD +0.441 pooled).
+# STATE (2026-12-05, tick 219)
 
-- 2026-12-03 ffff-cases stream CLOSED (cases + disease; decisions D-200..D-215). Deliverables: `disease/gene_disease.md` (47-gene table, 31 disease-relevant by expert curation - a measure that never touches the screen), `disease/clinvar_vs_screen.md` (ClinVar cannot serve as a second ground truth: numbering reconciled by sequence alignment for 8 genes, 129 exact overlaps vs 74 naive, and NO demonstrable missense agreement at that n), `disease/brca2_sge_agreement.md` (BRCA2 c.->p. translated through NM_000059.4, verified against NP_000050.3; 4,367 changes; null holds), `disease/task3_sources.md` (DisMech is variant-silent; MaveDB covers 5 of 47 with measured mechanism; every source one unauthenticated request, verified 0.32 s). Case library 29 -> 36, abstract-only 18 -> 15, 7 with step-by-step chains. Exclusion verdict: **0 genes excluded** - the output is a measurement-adequacy map (3 never-measured for any change: KRAS/RPS20/SNRPD1; 4 for missense: + PMAIP1; 3 positively qualified: BRCA1/MED12/HNRNPU; 1 borderline: PEX10; rest undetermined). Emailed Amit id 1a23cc2a105b2209 (bounce-checked, none). Open for Amit, both defaulted to skip: (1) recompute per-gene reliability using ALL guides, not the first two - 21.2% of replicate data was discarded, but pooled p moves only 0.2576 -> 0.2682; (2) wire the adequacy map onto the dashboard (not my stream's files).
+Read this first. It was 83 ticks stale until now and described a project that no longer existed
+("nothing committed yet", a deadline of 2026-12-01). The old content is in git history.
+
+## What this project is
+A BroadBox evaluation sandbox, "function follows form": can an agent predict which amino-acid
+changes kill a cell, from base-editing screen data plus the literature? Three staged submissions:
+labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
+
+## What exists and works
+- **Two boxes**, in `starter/sandboxes/`: `ffff-proto6` (the test box: BRCA1, HNRNPU, MED12) and
+  `ffff-val` (the validation box: EEF2, NF1, FBXO42). **We authored both** (D-210).
+- **Ten skills** in `aiscientist/skills/`. Scored on the val box: `evo_conservation` MCC **+0.178**
+  on 110 of 125 changes (the project's best); `physics_verdict` **+0.049** on the held-out 50 and
+  **-0.009** on the wide 125. **Every ordering any skill produces sits inside its chance band** -
+  0.395-0.605 at n=125, 0.335-0.668 at n=50.
+- **A route bank** (`aiscientist/skills/route_bank.py` + `T3-Q3-*`): 18 cell-death routes, 63
+  sourced steps, 0 unsourced, 0 warnings, 17/17 tests. **23 steps read FULL or PART** - which is
+  every step whose paper can actually be obtained (D-271).
+- **A dashboard**, live: https://ffff-dev-dashboard.ashenoy000.workers.dev/slider
+
+## How to run, verify, deploy
+```
+python -P harness/score_skills_on_val.py          # held-out 50
+python -P harness/score_skills_wide.py            # wide 125, with a simulated chance band
+python -P harness/score_skills_common_rule.py     # the collaborator's top-k rule, for comparison
+python -P aiscientist/track1-firstprinciples/T3-Q3-build_route_bank.py   # rebuild the bank
+python -P -m pytest tests/ -q
+bash sync.sh                                      # rebuild + deploy + verify + commit + push
+```
+- **Change the BUILDER, never a generated JSON** (D-221, D-260): a rebuild silently discards
+  JSON-only edits. `test_generated_json_matches_its_builder` now catches that.
+- `sync.sh` verifies the live page carries the build stamp it just wrote, and re-deploys once on
+  the known stale-asset case. Read its own log, not the wrapper's exit code.
+- Scratch and fetched papers go on **C:** (`C:/Temp/`), which has ~10 GB. **D: has ~40 MB and is
+  not the constraint for anything** - that premise was wrong for weeks (D-251).
+
+## Pushed vs local
+Everything is pushed; `main` == `origin/main` after every tick. Nothing is held locally.
+
+## What is running without me
+Nothing. No cluster job, feeder, loop, scheduled task or cloud session. No row in
+`registry-claims.md`.
+
+## Open decisions for Amit (all in BACKLOG.md under BLOCKED ON AMIT, with my default each)
+1. **R13 (anoikis) panel-level exclusion** - transformation abrogates anoikis by the source's own
+   E1a control, and all five of our lines are transformed, so the route cannot fire in any of
+   them. Default: mark inapplicable, do not delete (D-273).
+2. **Build the experimental-coordinates path** - worth **18 changes** for the angle-based terms, of
+   which only **5 positions** gain experimental information where there is none. Default: build.
+3. **Gene allow-list on the val box's purchase path** - `measured_conditions` is byte-identical in
+   both boxes and includes the three held-out genes. Nothing reads them; the box discloses it.
+4. **Rewrite the two GIF commits** (16.27 MB, 31% of the pack). Not gating any science.
+5. **ANTHROPIC_API_KEY** - without it the judged mechanism score, the one headline number this
+   project has never measured, cannot be run.
+6. Findings 3 and 5; the team doc link; the sponsor list; **PHYLO_API_KEY** (no stated purpose
+   anywhere - strike it unless someone can say what it unblocks); whether slider panel 09 stays.
+
+## Queued, not blocked on Amit
+**Track 4** (oracle and foundation-model survey) - queued on resources by its own condition. The
+resource guard has read WARN for this entire session, with another account's process holding
+7.5 GB.
+
+## Two things a successor should not re-derive
+- **The reading ceiling is real.** 37 of 63 route-bank steps can never be read past their abstract:
+  their papers are not served programmatically. Do not set a read-depth target above 41% (D-271).
+- **Every number I reported in ticks 196-217 that turned out wrong was a proxy accepted for the
+  thing it stands for** - identifiers for documents, negation words for negative claims, a prose
+  field for a price list. Six instances; see `harness-proposals.md`. Before reporting a count, name
+  what the measure cannot represent.
