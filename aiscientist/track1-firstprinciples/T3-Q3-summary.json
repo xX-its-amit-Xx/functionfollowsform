@@ -1,59 +1,48 @@
 {
- "n_route_files": 18,
- "n_steps_total": 62,
- "n_steps_unsourced": 3,
- "unsourced_steps": [
-  "R02.S1b",
-  "R05.S4",
-  "R07.S8"
- ],
- "nccd_rcd_terms": 15,
- "nccd_rcd_terms_with_a_file": 15,
- "routes_definition_only": [
-  "R11",
-  "R14",
-  "R15"
- ],
- "routes_in_brief_required_set": 9,
- "routes_added_beyond_the_brief": [
-  "R09",
-  "R10",
-  "R11",
-  "R12",
-  "R13",
-  "R14",
-  "R15"
- ],
- "n_routes_naming_a_distinguishing_observable": 18,
- "n_routes_whose_observable_is_purchasable_in_box": 0,
- "n_routes_with_an_indirect_test_in_box": 5,
- "box_menu_items": 13,
- "panel_size": 47,
- "panel_nodes_by_route": {
-  "R01": 6,
-  "R02": 2,
-  "R03": 1,
-  "R04": 0,
-  "R05": 0,
-  "R06": 0,
-  "R07": 5,
-  "R08": 0,
-  "R09": 0,
-  "R10": 0,
-  "R11": 0,
-  "R12": 0,
-  "R13": 0,
-  "R14": 0,
-  "R15": 0,
-  "L01": 0,
-  "L02": 4,
-  "L03": 0
- },
- "read_method_mix": {
-  "ABSTRACT": 46,
-  "PART": 10,
-  "OWN-REASONING": 3,
-  "NOT-OPENED": 3
- },
- "read_method_note": "Counted from the route files themselves on 2026-12-02. The earlier n_steps_unsourced was 2 and the records hold 3: the summary under-counted by one. Also added because it was never reported and it bounds every claim these routes support - of 62 steps, only 10 rest on a read of part of the paper while 46 rest on an abstract alone and 3 on reasoning rather than a source. A route is no stronger than the weakest arrow in it."
+  "n_route_files": 18,
+  "n_steps_total": 62,
+  "n_steps_unsourced": 0,
+  "unsourced_steps": [],
+  "nccd_rcd_terms": 15,
+  "nccd_rcd_terms_with_a_file": 15,
+  "routes_definition_only": [
+    "R11",
+    "R14",
+    "R15"
+  ],
+  "routes_in_brief_required_set": 9,
+  "routes_added_beyond_the_brief": [
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+  ],
+  "n_routes_naming_a_distinguishing_observable": 18,
+  "n_routes_whose_observable_is_purchasable_in_box": 0,
+  "n_routes_with_an_indirect_test_in_box": 5,
+  "box_menu_items": 13,
+  "panel_size": 47,
+  "panel_nodes_by_route": {
+    "R01": 6,
+    "R02": 2,
+    "R03": 1,
+    "R04": 0,
+    "R05": 0,
+    "R06": 0,
+    "R07": 5,
+    "R08": 0,
+    "R09": 0,
+    "R10": 0,
+    "R11": 0,
+    "R12": 0,
+    "R13": 0,
+    "R14": 0,
+    "R15": 0,
+    "L01": 0,
+    "L02": 4,
+    "L03": 0
+  }
 }

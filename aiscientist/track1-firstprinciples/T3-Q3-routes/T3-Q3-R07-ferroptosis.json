@@ -18,13 +18,13 @@
       "source_pmid": "22632970",
       "source_doi": "10.1016/j.cell.2012.03.042",
       "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. Erastin inhibits cystine uptake by system xc-, voiding the cell's antioxidant defences and causing iron-dependent oxidative death; ferrostatin-1 blocks it; the death needs iron and no other metal.",
+      "read_method": "FULL",
+      "read_note": "FULL TEXT read 2026-12-05 via the PMC deposit PMC3367386 (the Elsevier site bars text and data mining, so the publisher's own copy was not fetched). Establishes: system xc- is a disulfide-linked SLC7A11/SLC3A2 heterodimer; erastin abolished Na+-independent [14C]-cystine uptake; blocking system xc- inhibits cysteine-dependent glutathione synthesis; iron but NOT Cu2+, Mn2+, Ni2+ or Co2+ potentiated the death, and DFO suppressed both ROS and death. TWO THINGS THE ABSTRACT DID NOT SHOW. (1) Erastin's affinity target is SLC7A5, and it 'interferes with cystine uptake by the SLC3A2/SLC7A11 complex in trans' - the inhibition is INDIRECT. (2) The paper does NOT establish how iron acts: 'The specific role of iron in ferroptosis remains unclear', and ferroptosis 'cannot be explained by a simple increase in H2O2-dependent, iron-catalyzed ROS production (i.e. Fenton chemistry)'. It claims only 'the overwhelming, iron-dependent accumulation of lethal lipid ROS' and 'one or more iron-dependent enzymes'. See D-259.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "glutathione depletion, and rescue by ferrostatin-1",
       "purchasable_in_box": false,
       "box_menu_item": null,
-      "note": null
+      "note": "THE INHIBITION IS INDIRECT, which only the full text shows (D-259). Erastin's affinity target is SLC7A5 (system L), not SLC7A11; it 'interferes with cystine uptake by the SLC3A2/SLC7A11 complex in trans'. This arrow is therefore coarser than its evidence - correct in outcome, indirect in mechanism. Also measured there: inhibiting system L with excess D-phenylalanine did NOT sensitise to erastin, so system L blockade is not itself the lethal step."
     },
     {
       "step_id": "R07.S2",
@@ -67,7 +67,7 @@
     {
       "step_id": "R07.S4",
       "from_molecule": "intracellular iron",
-      "to_molecule": "propagating lipid peroxidation",
+      "to_molecule": "iron-dependent accumulation of lethal lipid ROS",
       "relation": "is required: the death depends on iron and on no other metal, and iron chelators block it",
       "source": "Dixon SJ, Lemberg KM, Lamprecht MR, et al. Ferroptosis: an iron-dependent form of nonapoptotic cell death. Cell. 2012;149:1060-1072.",
       "source_key": "dixon2012",
@@ -75,13 +75,13 @@
       "source_pmid": "22632970",
       "source_doi": "10.1016/j.cell.2012.03.042",
       "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. Erastin inhibits cystine uptake by system xc-, voiding the cell's antioxidant defences and causing iron-dependent oxidative death; ferrostatin-1 blocks it; the death needs iron and no other metal.",
+      "read_method": "FULL",
+      "read_note": "FULL TEXT read 2026-12-05 via the PMC deposit PMC3367386 (the Elsevier site bars text and data mining, so the publisher's own copy was not fetched). Establishes: system xc- is a disulfide-linked SLC7A11/SLC3A2 heterodimer; erastin abolished Na+-independent [14C]-cystine uptake; blocking system xc- inhibits cysteine-dependent glutathione synthesis; iron but NOT Cu2+, Mn2+, Ni2+ or Co2+ potentiated the death, and DFO suppressed both ROS and death. TWO THINGS THE ABSTRACT DID NOT SHOW. (1) Erastin's affinity target is SLC7A5, and it 'interferes with cystine uptake by the SLC3A2/SLC7A11 complex in trans' - the inhibition is INDIRECT. (2) The paper does NOT establish how iron acts: 'The specific role of iron in ferroptosis remains unclear', and ferroptosis 'cannot be explained by a simple increase in H2O2-dependent, iron-catalyzed ROS production (i.e. Fenton chemistry)'. It claims only 'the overwhelming, iron-dependent accumulation of lethal lipid ROS' and 'one or more iron-dependent enzymes'. See D-259.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "rescue by an iron chelator, which is the single most route-specific pharmacological test in this bank",
       "purchasable_in_box": false,
       "box_menu_item": null,
-      "note": null
+      "note": "CORRECTED 2026-12-05 (D-259). This arrow's endpoint read 'propagating lipid peroxidation', which dixon2012 does NOT establish: that paper says 'The specific role of iron in ferroptosis remains unclear' and explicitly rules out Fenton chemistry, claiming only 'the overwhelming, iron-dependent accumulation of lethal lipid ROS' - which is the wording now used - and 'one or more iron-dependent enzymes'. Propagating peroxidation of specific PE species is kagan2017's result, i.e. step R07.S3, five years later. The citation was always correct and the sentence resting on it was not; an identifier check, a DOI check and the abstract all passed it, and only the discussion caught it."
     },
     {
       "step_id": "R07.S5",
@@ -229,5 +229,5 @@
   ],
   "n_steps": 8,
   "n_steps_unsourced": 0,
-  "n_steps_read_full_or_part": 0
+  "n_steps_read_full_or_part": 2
 }

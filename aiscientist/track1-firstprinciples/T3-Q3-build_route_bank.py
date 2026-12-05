@@ -264,10 +264,21 @@ SOURCES = {
         "citation": "Dixon SJ, Lemberg KM, Lamprecht MR, et al. Ferroptosis: an iron-dependent "
                     "form of nonapoptotic cell death. Cell. 2012;149:1060-1072.",
         "pmid": "22632970", "doi": "10.1016/j.cell.2012.03.042", "type": "primary_research",
-        "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. Erastin inhibits cystine uptake by system xc-, voiding the "
-                     "cell's antioxidant defences and causing iron-dependent oxidative death; "
-                     "ferrostatin-1 blocks it; the death needs iron and no other metal.",
+        "read_method": "FULL",
+        "read_note": "FULL TEXT read 2026-12-05 via the PMC deposit PMC3367386 (the Elsevier site "
+                     "bars text and data mining, so the publisher's own copy was not fetched). "
+                     "Establishes: system xc- is a disulfide-linked SLC7A11/SLC3A2 heterodimer; "
+                     "erastin abolished Na+-independent [14C]-cystine uptake; blocking system xc- "
+                     "inhibits cysteine-dependent glutathione synthesis; iron but NOT Cu2+, Mn2+, "
+                     "Ni2+ or Co2+ potentiated the death, and DFO suppressed both ROS and death. "
+                     "TWO THINGS THE ABSTRACT DID NOT SHOW. (1) Erastin's affinity target is "
+                     "SLC7A5, and it 'interferes with cystine uptake by the SLC3A2/SLC7A11 "
+                     "complex in trans' - the inhibition is INDIRECT. (2) The paper does NOT "
+                     "establish how iron acts: 'The specific role of iron in ferroptosis remains "
+                     "unclear', and ferroptosis 'cannot be explained by a simple increase in "
+                     "H2O2-dependent, iron-catalyzed ROS production (i.e. Fenton chemistry)'. It "
+                     "claims only 'the overwhelming, iron-dependent accumulation of lethal lipid "
+                     "ROS' and 'one or more iron-dependent enzymes'. See D-259.",
     },
     "yang2014": {
         "citation": "Yang WS, SriRamaratnam R, Welsch ME, et al. Regulation of ferroptotic cancer "
@@ -635,6 +646,33 @@ SOURCES["kingplan_f3"] = {
                  "is not normalised (EEF2 runs -0.331 in HAP1 to -0.078 in A375). Quoted here "
                  "only as a measured per-line contrast awaiting Queen 2's normalisation.",
 }
+SOURCES["walczak1997"] = {
+    "citation": "Walczak H, et al. TRAIL-R2: a novel apoptosis-mediating receptor for TRAIL. "
+                "EMBO J 1997;16(17):5386-97.",
+    "pmid": "9311998", "doi": "10.1093/emboj/16.17.5386", "type": "primary_research",
+    "read_method": "ABSTRACT",
+    "read_note": "ABSTRACT via the PubMed API on 2026-12-05; full text not opened. The abstract "
+                 "states that TRAIL binds recombinant cell-surface TRAIL-R2 and that "
+                 "TRAIL-induced apoptosis is blocked by a TRAIL-R2 construct, so the arrow is "
+                 "supported at the level claimed. It does NOT establish receptor-level "
+                 "stoichiometry or which receptor dominates in any of our lines. "
+                 "RESTORED TO THE BUILDER 2026-12-05 (D-260): this source existed only in the "
+                 "generated JSON, so a rebuild silently reverted the step to unsourced.",
+}
+
+SOURCES["quarato2016"] = {
+    "citation": "Quarato G, et al. Sequential engagement of distinct MLKL phosphatidylinositol-"
+                "binding sites executes necroptosis. Mol Cell 2016;61(4):589-601.",
+    "pmid": "26853145", "doi": "10.1016/j.molcel.2016.01.011", "type": "primary_research",
+    "read_method": "ABSTRACT",
+    "read_note": "ABSTRACT via the PubMed API on 2026-12-05; full text not opened. CARRY THE "
+                 "PAPER'S OWN HEDGE: its abstract says how MLKL executes rupture 'remains "
+                 "controversial', so the ARROW (phospho-MLKL executes rupture) is supported while "
+                 "the mechanism of rupture is not settled by this record. "
+                 "RESTORED TO THE BUILDER 2026-12-05 (D-260): this source existed only in the "
+                 "generated JSON, so a rebuild silently reverted the step to unsourced.",
+}
+
 SOURCES["none_opened"] = {
     "citation": "NO SOURCE. This arrow is in the bank because the route is incomplete without it, "
                 "and no primary record for it was opened in this unit.",
@@ -790,10 +828,13 @@ ROUTES.append({
              note="wiley1995 identifies the ligand and its potency. It does NOT name the "
                   "receptor: that is the next arrow, and it is unsourced in this bank."),
         step("R02.S1b", "TRAIL", "TNFRSF10A / TNFRSF10B (TRAIL-R1 / TRAIL-R2, also DR4 / DR5)",
-             "binds", "none_opened",
+             "binds", "walczak1997",
              "receptor-level binding or receptor knockout rescue",
-             note="UNSOURCED ARROW. The receptor identity is textbook but no primary record for "
-                  "it was opened in this unit. Fix before the bank is used for a claim."),
+             note="SOURCED at ABSTRACT level. The abstract states TRAIL binds cell-surface "
+                  "TRAIL-R2 directly, so the arrow is supported as claimed; it does NOT settle "
+                  "receptor stoichiometry or which receptor dominates in our lines. This source "
+                  "was added to the generated JSON at an earlier tick and never to this builder, "
+                  "so the rebuild at tick 199 reverted it to unsourced - restored here (D-260)."),
         step("R02.S2", "aggregated FAS (APO-1/CD95)", "FADD (MORT1)",
              "binds death domain to death domain", "chinnaiyan1995",
              "FADD recruitment to the receptor, by co-immunoprecipitation",
@@ -841,7 +882,7 @@ ROUTES.append({
         "pathway running.",
     "panel_nodes": ["FAS", "TNFSF10"],
     "cannot_say": [
-        "One arrow (R02.S1b, TRAIL to its receptor) has NO source. The route is not fully curated.",
+        "R02.S1b (TRAIL to its receptor) is sourced at ABSTRACT level only (walczak1997); the receptor identity is supported but no full text was read for it.",
         "No record read here reports death-receptor or caspase-8 expression in any of our five "
         "lines, so the switch is 'unknown' five times over, not 'capable'.",
         "The extrinsic route needs a LIGAND from outside. A pooled screen of edited cells in "
@@ -1025,12 +1066,16 @@ ROUTES.append({
         step("R05.S3", "RIPK3", "MLKL phosphorylated at Thr357 / Ser358",
              "phosphorylates", "sun2012",
              "phospho-MLKL, and rescue by necrosulfonamide"),
-        step("R05.S4", "phospho-MLKL", "plasma membrane rupture", "executes", "none_opened",
+        step("R05.S4", "phospho-MLKL", "plasma membrane rupture", "executes", "quarato2016",
              "plasma-membrane rupture with an intact nucleus (the morphology that defines "
              "regulated necrosis)",
-             note="UNSOURCED ARROW at the execution step. sun2012 shows MLKL is required and that "
-                  "blocking it arrests necrosis at a RIP3-punctae stage; the membrane-rupture "
-                  "mechanism itself rests on records not opened here."),
+             note="SOURCED at ABSTRACT level, CARRYING THE PAPER'S OWN HEDGE: its abstract says "
+                  "how MLKL executes rupture 'remains controversial'. So the arrow stands and the "
+                  "rupture mechanism is not settled by this record. sun2012 separately shows MLKL "
+                  "is required and that blocking it arrests necrosis at a RIP3-punctae stage. "
+                  "This source was added to the generated JSON at an earlier tick and never to "
+                  "this builder, so the rebuild at tick 199 reverted it - restored here "
+                  "(D-260)."),
     ],
     "cell_line_switch": {
         ln: {"verdict": "unknown_prior_low",
@@ -1155,7 +1200,13 @@ ROUTES.append({
         step("R07.S1", "erastin (or cystine starvation)",
              "system xc- (SLC7A11/SLC3A2) inhibited, glutathione depleted", "inhibits cystine "
              "uptake, voiding the antioxidant defence", "dixon2012",
-             "glutathione depletion, and rescue by ferrostatin-1"),
+             "glutathione depletion, and rescue by ferrostatin-1",
+             note="THE INHIBITION IS INDIRECT, which only the full text shows (D-259). Erastin's "
+                  "affinity target is SLC7A5 (system L), not SLC7A11; it 'interferes with cystine "
+                  "uptake by the SLC3A2/SLC7A11 complex in trans'. This arrow is therefore "
+                  "coarser than its evidence - correct in outcome, indirect in mechanism. Also "
+                  "measured there: inhibiting system L with excess D-phenylalanine did NOT "
+                  "sensitise to erastin, so system L blockade is not itself the lethal step."),
         step("R07.S2", "glutathione depletion", "GPX4 inactivated", "inactivates", "yang2014",
              "GPX4 activity, or the shift in lethality when GPX4 is over- or under-expressed",
              note="The discriminating design in the record: GPX4 level modulated the lethality of "
@@ -1165,11 +1216,21 @@ ROUTES.append({
              "oxygenates", "kagan2017",
              "redox lipidomics for oxidised arachidonoyl/adrenoyl PE species; or ACSL4 loss as a "
              "specific rescue"),
-        step("R07.S4", "intracellular iron", "propagating lipid peroxidation", "is required: the "
+        step("R07.S4", "intracellular iron",
+             "iron-dependent accumulation of lethal lipid ROS", "is required: the "
              "death depends on iron and on no other metal, and iron chelators block it",
              "dixon2012",
              "rescue by an iron chelator, which is the single most route-specific "
-             "pharmacological test in this bank"),
+             "pharmacological test in this bank",
+             note="CORRECTED 2026-12-05 (D-259). This arrow's endpoint read 'propagating lipid "
+                  "peroxidation', which dixon2012 does NOT establish: that paper says 'The "
+                  "specific role of iron in ferroptosis remains unclear' and explicitly rules out "
+                  "Fenton chemistry, claiming only 'the overwhelming, iron-dependent accumulation "
+                  "of lethal lipid ROS' - which is the wording now used - and 'one or more "
+                  "iron-dependent enzymes'. Propagating peroxidation of specific PE species is "
+                  "kagan2017's result, i.e. step R07.S3, five years later. The citation was "
+                  "always correct and the sentence resting on it was not; an identifier check, a "
+                  "DOI check and the abstract all passed it, and only the discussion caught it."),
         step("R07.S5", "TFRC (transferrin receptor) + STEAP3",
              "ferrous iron delivered into the cell from transferrin", "takes up and reduces: "
              "STEAP3 is the endosomal ferrireductase of the transferrin cycle", "ohgami2005",
