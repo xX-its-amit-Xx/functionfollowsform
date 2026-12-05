@@ -185,7 +185,14 @@ who would read this file or the dashboard, not a commit message.
       read, extrinsic apoptosis 7 / 0, intrinsic apoptosis 8 / 1, while the 3 best-grounded routes are
       the 3 `definition_only` ones with a single step each. Depth is ANTI-correlated with mechanism.
       By our own standard (established = someone read the passage) **84% of the bank is leads, not
-      established mechanism**. Open work, with a measurable target: read the 52.
+      established mechanism**. **TARGET CORRECTED 2026-12-05 (D-268): it is NOT 52 steps - it is
+      17.** Measured across all 63 steps: 16 already FULL/PART, 3 OWN-REASONING, **17 weak but
+      reachable** via a PMC deposit (14 sources), and **27 (43%) UNREACHABLE** - 24 papers with no
+      public deposit whose publishers bar machine reading. **The read-depth ceiling is 36/63 = 57%.**
+      Worse, the unreachable set is the FOUNDATIONAL literature (cytochrome c release, the
+      apoptosome, the extrinsic receptor, the p53 arm, the inflammasome) while the newer specialised
+      work is open. Our deepest claims will permanently rest on abstracts. Do NOT set a read-depth
+      target above 57%, and do not treat abstract depth on those 27 as a fixable defect.
       Original note: curate the known routes first, from primary sources, before generating
       any hypothetical ones.
 - [x] **Harness adapters: DONE** (ticks 84-88, D-147 to D-151). All ten adapters are called through
