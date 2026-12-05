@@ -155,6 +155,26 @@ PYDRIFT
 # something WRITES them every tick; STATE.md had no such coupling, so it decayed silently while every
 # other record stayed accurate. This is that coupling. It WARNS and never blocks: refusing to deploy
 # over documentation would strand real work, and the failure this catches is silence, not error.
+# ---------------------------------------------------------------- script-style check runner
+# WHY (D-284). `pytest tests/` collects 24 tests. The directory also holds THREE files that are
+# standalone check scripts, not pytest modules: they define `check()` / `ok()` and run from a main(),
+# so pytest imports them, finds no `test_` functions, and collects NOTHING from them. Between them
+# they carry 187 assertions - boxaudit 39, harness_integrity 98, knowledge 50 - so the runner everyone
+# calls "the test suite" was exercising 24 of 211 checks, about 11%. All 187 pass today; the risk is
+# that a future failure would be invisible to the only command anyone runs. So the tick runs them.
+for _f in tests/test_boxaudit.py tests/test_harness_integrity.py tests/test_knowledge.py; do
+  if [ -f "$_f" ]; then
+    _out=$(timeout 300 python -P "$_f" 2>&1); _rc=$?
+    _tail=$(printf '%s' "$_out" | tail -2 | tr '
+' ' ')
+    if [ $_rc -ne 0 ]; then
+      echo "  SCRIPT CHECKS FAILED in $_f (exit $_rc): $_tail"
+    else
+      echo "  $_f: $_tail"
+    fi
+  fi
+done
+
 python -P - <<'PYSTATE'
 import datetime
 import io

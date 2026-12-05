@@ -4721,3 +4721,21 @@ D-282 ended by committing to this: *"If the next tick finds nothing new, the hon
 **RESULT: `pytest tests/` now gives 24 passed, 2 skipped.** Before this tick it could not collect. **There were 24 tests I was never running**, across `test_boxaudit`, `test_harness_integrity`, `test_knowledge`, `test_nested_eval` and `test_route_bank`.
 **THIS IS THE SEVENTH INSTANCE OF ONE PATTERN, and practically the costliest.** Negation words for negative claims; salient examples for a distribution; identifiers for documents; an eyeball for a sweep; a prose field for a price list; the same lookup twice; **and now one test file's green for a suite's.** Every one was a proxy accepted for the thing it stands for.
 **AND THE IRONY IS INSTRUCTIVE RATHER THAN FUNNY.** I opened this tick by committing to report emptiness honestly rather than manufacture work - **and the act of running the fuller check, which is what honesty required, is what found the defect.** The tick was not empty; my instrument for judging it empty was too narrow. **"Nothing to do" is itself a measurement, and it can be a proxy too.**
+
+## D-284 (2026-12-05, tick 223): `pytest tests/` was exercising 24 of 211 checks - about 11%. Three files in tests/ are standalone scripts pytest collects nothing from. All 187 hidden checks pass; the tick now runs them.
+D-283's addendum made the suite usable and revealed 24 tests I had never run. **This tick asked what those 24 actually are, and the answer was the eighth instance of one pattern.**
+**Read method: OWN-COMPUTATION. `pytest --collect-only` over `tests/`, then each file read and executed directly. No source consulted.**
+**WHAT THE 24 ARE: 17 in `test_route_bank.py` and 7 in `test_nested_eval.py`. Nothing else.** The other three files - `test_boxaudit.py`, `test_harness_integrity.py`, `test_knowledge.py` - **collect cleanly and contribute zero tests.**
+**WHY: they are not pytest modules.** They define `check()` / `ok()` helpers and run from a `main()`, in the same style as `test_route_bank.py`'s own `sys.exit(main())`. **pytest imports them, finds no `test_` functions, and collects nothing.** No error, no warning - they simply contribute nothing to the only command anyone runs.
+**WHAT THEY CARRY, run directly:**
+| file | checks | result |
+|---|---|---|
+| `test_boxaudit.py` | **39** | all passed |
+| `test_harness_integrity.py` | **98** | all passed |
+| `test_knowledge.py` | **50** | all passed |
+**187 assertions invisible to `pytest tests/`. So real coverage is 24 + 187 = 211, and the runner saw 11% of it.**
+**ALL 187 PASS TODAY, which is why this is a near-miss rather than a defect.** Nothing is broken. **The risk is that a future failure in any of them would be invisible to the only command anyone runs** - and `test_harness_integrity.py` alone carries 98 checks on exactly the things this project has had to retract most often.
+**THE FIX, and it is the same shape as D-281's**: couple them to something that runs. `sync.sh` now executes all three every tick, printing each file's own summary line, and **shouting `SCRIPT CHECKS FAILED` with the exit code and tail on any non-zero exit.**
+**BOTH BRANCHES VERIFIED, per D-261.** Pass: *"tests/test_boxaudit.py: 39 checks all passed"*. Fail, using a disposable stand-in that exits 1 rather than touching a real file: *"SCRIPT CHECKS FAILED in ... (exit 1): 12 checks FAILED: a deliberately broken check"*. The stand-in was removed.
+**THE PATTERN, EIGHTH INSTANCE, and now in the project's own test convention.** "The test suite" was a proxy for "the checks", undercounting by nearly 9x. Previous instances: negation words for negative claims; salient examples for a distribution; identifiers for documents; an eyeball for a sweep; a prose field for a price list; the same lookup twice; one test file's green for a suite's; **and now the suite's green for the project's.**
+**AND THE SEQUENCING LESSON FROM D-283 WAS APPLIED**: this commit's message was composed **after** the work was finished, not before it. Last tick a message written in advance described a commit whose contents arrived while `sync.sh` was in flight.
