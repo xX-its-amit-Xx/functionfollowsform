@@ -106,7 +106,13 @@
       **STATE TRACK 1's TARGET IN VAL-BOX CURRENCY:** physics_verdict is **+0.049** MCC / AUROC +0.512
       on the held-out 50 and **-0.009** / +0.571 on the wide 125, both inside chance. The honest bar is
       therefore "produce an ordering outside 0.395-0.605 at n=125", not "beat +0.091".
-      Still needs a rotation/torsion term. Original note: extending the existing baseline (missense
+      **THE 'ROTATION/TORSION TERM' IS ALREADY BUILT (D-248, correcting D-247).** Q1-rama_rows.csv
+      carries five residue-specific Ramachandran categories over 19,578 rows (general 9,571, glycine
+      2,900, trans-proline 2,448, isoleucine-or-valine 1,637, pre-proline 934), from six Richardson
+      contour tables, agreeing 400/400 with an independent implementation. So this item's remaining
+      gap is NOT residue-specificity. The real openings are: **2,088 rows (10.7%) have NO_GEOMETRY**,
+      and within the general category all 15 pooled installable residues share one verdict (only
+      isoleucine can differ) - a precision limit the module declares itself. Original note: extending the existing baseline (missense
       MCC +0.091, 20% of pooled ceiling). Needs a rotation/torsion term.
 - [~] **Track 2: ANSWERED 2026-12-05 (D-244), and the answer is two-sided.** WHY OURS CANNOT
       OVERFIT THEIRS' WAY: `evo_conservation` has NO TRAINING PROTEINS. Its cut is a per-gene
