@@ -4259,3 +4259,25 @@ Three proteins, each at its C-terminal residue, six condition-rows apiece.
 **THIRD, AND IT COSTS US A HEADLINE: D-236's "64 of 90" WAS COMPUTED IN THE SIFTS FRAME.** That calculation translated observed segments through SIFTS `unp` coordinates - **the frame that just failed a 257/257 identity test on this entry.** The 64 is **not refuted - it is UNVERIFIED**, and re-deriving it with identity verification per entry is the immediate successor. **D-176's per-entry figure of 21 for 2d4q is likewise superseded: the identity-verified count is 18.** **This figure was a headline in the email sent to Amit at tick 184 (id 1a2466e6bb759421), so a correction is owed on that thread and is recorded here as owed.**
 **FOURTH, WHAT IS NOW VERIFIED FOR 2d4q:** of NF1's 90 unreachable positions, **18 are covered, all 18 have BOTH phi and psi measurable, and 18 changes become answerable.** Sample: 1588 V (phi -106.5, psi +92.5), 1617 P (-56.4, +139.0), 1669 T (-70.6, -33.2) - every reference residue matching.
 **FIFTH, THE INVERSION TRAP IS REAL AND WORSE THAN D-240 DESCRIBED - IN THE OPPOSITE DIRECTION.** Measured B-factors at those 18 positions: **min 26.3, median 37.1, max 68.9**. D-240 predicted a naive `plddt >= 70` gate would *admit the most disordered*. **In fact 0 of 18 pass it** - because well-ordered crystallographic B-factors sit in the 20-70 range while pLDDT's "confident" threshold is above 70. **The naive gate does not mis-select; it rejects every usable position.** A total loss rather than a wrong choice, which is easier to notice but would have looked like "experimental coordinates add nothing".
+
+## D-252 (2026-12-05, tick 191): the identity-verified answer is 62, not 64 - and the defensible gain is 18 changes. All 26 entries checked against real residues; unverifiable chains refused.
+D-251 left D-236's "64 of 90" unverified because it was computed in the SIFTS frame, which failed a 257/257 identity test on `2d4q`. **Re-derived from coordinates, across every entry.**
+**Read method: OWN-COMPUTATION. All 26 P21359 entries from PDBe `best_structures` fetched as mmCIF from RCSB into `C:/Temp/ffff-structures/` (cached, generic client name), parsed with Biopython. For EVERY chain the numbering offset was established by REFERENCE-RESIDUE IDENTITY against `residue_annotation.csv` - testing 0, +21, -21 and taking the best - and any chain below 90% identity was REFUSED rather than guessed at. phi/psi via PPBuilder; a position counts only when BOTH angles exist. VALIDATION GENE ONLY (NF1).**
+**THE RESULT:**
+| | |
+|---|---|
+| NF1 positions the pipeline cannot reach | **90** |
+| **identity-verified with both phi and psi** | **62** |
+| the unverified SIFTS-frame figure (D-236) | 64 |
+| changes made answerable | **62** |
+| entries parsed / skipped | **26 / 0** |
+| contributing entries | **`2d4q`, `7pgp`, `8edo`** |
+**The frame concern was real and its effect was small: 62 against 64, about 3%.** What changed is not the magnitude but the grounding - **the number now rests on which amino acid is physically present at each position, rather than on an arithmetic consistency check that validates a segment against itself and cannot detect both ends being shifted together.** D-251's warning was correct to raise and the answer survived it; a figure that survives a stronger test is worth more than the same figure before the test.
+**AND THE SPLIT DECIDES WHAT IT IS WORTH:**
+| resolution of the best entry supplying the position | positions |
+|---|---|
+| **<= 2.5 A** (`2d4q`, 2.3 A) | **18** |
+| **2.5 - 3.5 A** (`7pgp` 3.1 A, `8edo`) | **44** |
+**D-239 settled what that means.** At 3-4 angstroms refinement software *restrains* geometry, clashes, rotamers **and Ramachandran** to compensate for thin density, so *"these structures often score much better on validation than they really are"* (Prisant et al., Protein Science 2020, doi 10.1002/pro.3786, ABSTRACT). **A Ramachandran term computed on those 44 would measure the refinement program, not the protein.**
+**SO THE DEFENSIBLE GAIN IS 18 CHANGES, NOT 62 AND NOT 64** - coverage **178 -> 196 of 346** - with 44 more contingent on a CaBLAM-style peptide-orientation test we have not built. **Tick 176's per-resolution split of 21/43 is superseded by 18/44.**
+**THE ARC, AND ITS DIRECTION.** D-236 claimed 64 positions. D-239 cut what they support to a 21/43 split. D-251 showed the 64's frame was unverified. D-252 makes it 62 verified, 18 usable. **Each step made the number smaller and the ground under it firmer** - which is the correct direction for a claim that began as a lead and is now an input to a build decision. **A correction is being sent on the email thread that carried the 64 as a headline.**
