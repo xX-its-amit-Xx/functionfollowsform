@@ -3881,3 +3881,27 @@ hard = [x for x in rs if x in HARD_ABSTAIN]
 | **8** | **a pre-baked `abstain_reasons` string in a fifth table** | **CONFIRMED by reading `abstention()`** |
 **THE LESSON, and it is the sharpest form of one this session keeps meeting: a cached verdict is indistinguishable from a live one until you read the code that emits it.** Seven data measurements cannot tell them apart - that is precisely what makes a stored conclusion dangerous. **The decisive act was not a better measurement; it was reading the twenty lines that make the decision.** D-227 said the next tick should "test rather than reason toward it", and the test that worked was a code read, not a data probe.
 **THE FIX is now exact: rebuild `Q5-abstain.csv` from the corrected structure** (and, for the same reason, the other four Q-tables, one of which still names `AF-P21359-5-F1`). **Not done this tick** - it is a generator run and this tick's budget went on the diagnosis, which was the part nobody had.
+
+## D-230 (2026-12-05, tick 169): rebuilt Q5-abstain.csv. The backlog's metric moved for the first time in the arc - 146 -> 178 - and NF1 landed on 61, the exact ceiling measured four ticks earlier.
+D-229 located the cause: `abstention()` reads a frozen `abstain_reasons` string from `Q5-abstain.csv`, written 2026-12-02 against the 593-residue isoform. **The fix was a generator run, because `Q5-build_abstain.py` reads the two tables already corrected** (`features/residue_features.csv`, `features/residue_annotation.csv`).
+**Read method: `Q5-build_abstain.py`'s own header for its inputs; the regenerated `Q5-abstain.csv` diffed against a backup per (gene, position, alt_aa); then `physics_verdict` over all 346 measurable validation changes with `ordered_number_of`; then `harness/score_skills_wide.py`.**
+**BLAST RADIUS, measured BEFORE keeping the result, because this input feeds every gene:**
+| | |
+|---|---|
+| rows before / after | **3,270 / 3,270** - no keys added or removed |
+| `abstain_reasons` changed | **64 rows** |
+| genes affected | **1 - NF1 only** |
+| **test-box rows changed (BRCA1, HNRNPU, MED12)** | **0** |
+| NF1 rows carrying `no_structure_model` | **170 -> 106** |
+The three test-box genes carried **zero** such rows to begin with, so the standing constraint was never at risk - **and that is now verified rather than assumed.**
+**THE METRIC MOVED, AND LANDED WHERE PREDICTED:**
+| | before | after |
+|---|---|---|
+| EEF2 | 86 / 89 | 86 / 89 |
+| **NF1** | **29 / 175** | **61 / 175** |
+| FBXO42 | 31 / 82 | 31 / 82 |
+| **TOTAL** | **146 / 346** | **178 / 346  (+32)** |
+**D-226 measured NF1's data ceiling at 61 usable, confident rows while the skill answered 29. The skill now answers 61 - exactly.** Prediction and outcome agree to the change, which is the strongest confirmation available that the diagnosis was right and complete.
+**AND COVERAGE WAS BOUGHT WITHOUT ACCURACY PAID**, which had to be checked rather than hoped: on the 125 labelled changes, calls went **64 -> 76**, MCC **-0.020 -> -0.009** (less negative), AUROC **+0.574 -> +0.571** - both still inside the +/-0.105 chance band, so nothing is claimed about them beyond "did not degrade".
+**146 -> 178 against D-186's goal of 250.** The remaining 168 abstentions are now the honest frontier: 114 of NF1's (91 rows not usable at all, 23 below the pLDDT floor), 51 of FBXO42's, 3 of EEF2's.
+**WHAT MADE THIS WORK, stated because four earlier fixes did not: measuring the ceiling before chasing the cause.** D-226's 61-versus-29 was what turned "the skill ignores our data" into a number, and that number is what let this tick prove the fix complete rather than merely directional. **Eight hypotheses, three ticks of refutation, one line of code and one generator run - and the measurement that mattered was taken before any of them.**
