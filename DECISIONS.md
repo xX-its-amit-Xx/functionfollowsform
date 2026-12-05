@@ -3761,3 +3761,21 @@ D: had fallen to **138 MB** with the repository on it, which threatens the loop'
 **This is the session's recurring failure in miniature: the measure did not represent the thing.** It is the same shape as the chain defined by the combination we already had (D-214) and the verdict read out of prose (D-203) - and the tell was available before the fact, since **52 directories and a 55 MB total is suspiciously close to one megabyte each.**
 **AND D-183'S JUDGEMENT WAS RIGHT THEN AND WRONG NOW.** It dismissed `__pycache__` as *"token cleanup"* at **10.6 MB**. That was correct at the time against a multi-gigabyte shortfall. At 138 MB free, 12 MB is **9% of the remaining space**, and the same 12 MB is now worth taking. **A judgement about whether a quantity matters expires when the denominator changes**, and nothing in the original record flagged that it was conditional on one.
 **STILL OPEN: this bought headroom, not a fix.** 166 MB on a drive holding the repository is days of commits, not weeks, and **the 52 MiB pack is the floor** - it is the mirrored sandboxes' data files committed across 244 commits, so shrinking it means changing what we commit rather than how it is stored.
+
+## D-223 (2026-12-05, tick 162): D-222 blamed the wrong files for the pack. The mirror is 1% of it; the regenerable annotation tables are 26%.
+D-222 closed with *"the 52 MiB pack is the floor - it is the mirrored sandboxes' data files committed across 244 commits."* **I asserted that without measuring the pack's composition. It is wrong, and the mirror is the smallest category of the six.**
+**Read method: `git rev-list --objects --all` piped through `git cat-file --batch-check` for every blob's true size, then summed by path prefix.**
+| category | MB | share | objects |
+|---|---|---|---|
+| everything else | 141.0 | 44% | 1309 |
+| **`features/` (annotation tables)** | **82.1** | **26%** | 258 |
+| `aiscientist/track*/` (working data) | 55.4 | 17% | 368 |
+| `slides/` (gifs, decks) | 30.2 | 9% | 47 |
+| `dashboard/` | 6.6 | 2% | 84 |
+| **`sandboxes/` (the mirror I blamed)** | **3.9** | **1%** | 146 |
+| **all `.gif` versions** | **22.9** | **7%** | - |
+**319.1 MB of blob versions across 2,212 objects**, compressing to the 52 MiB pack - about sixfold.
+**THE BIGGEST SINGLE BLOBS, which is how the error became visible:** `slides/00_master_oneslider_quad.gif` at **10.28 MB**, then `features/residue_features.csv` at **7.92 and 7.75 MB** (two versions - tick 134's re-run), `features/residue_annotation.csv` at **6.68 and 6.63 MB**, and `slides/02_agent_budget_purchasing.gif` at **5.99 MB**. **Not one of the top fourteen is a `sandboxes/` path.**
+**A CAVEAT THAT CUTS AGAINST MY OWN TABLE, stated rather than buried: these are PRE-COMPRESSION sizes.** A GIF is already compressed and will neither zlib nor delta meaningfully; a 7 MB CSV that changes in a few thousand rows deltas extremely well. **So this table OVERSTATES `features/`' share of the actual pack and UNDERSTATES the GIFs'.** The honest ranking of what occupies the 52 MiB on disk is therefore **not** the ranking above, and I have not measured the packed contribution per path - which would need `git verify-pack` and is the right next step if anyone acts on this.
+**WHAT IS ACTIONABLE, AND WHOSE CALL IT IS.** The `features/` tables are **regenerable from a pipeline proved deterministic at D-197** - 46 genes refetched from scratch produced byte-identical annotation - so committing 258 versions of them stores what can be recomputed. The two GIFs are rebuildable presentation artifacts. **But removing either from history means rewriting all 244 commits, which breaks every existing clone, and that is Amit's decision rather than a housekeeping action.** Nothing was rewritten this tick.
+**THE LESSON IS THE ONE THIS SESSION KEEPS RELEARNING, now three ticks running: I named a cause without measuring it.** D-222's sentence was plausible - the mirror *is* data, it *is* committed repeatedly - and one command showed it was 1%. **The tell was that I had never looked inside the pack at all**, and the same tick's other error (the `du -sm` rounding) came from the same habit of reporting a figure whose derivation I had not checked.
