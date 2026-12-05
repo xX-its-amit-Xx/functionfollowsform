@@ -4166,3 +4166,28 @@ D-245's lesson was *"a score without its set attached is not a score"*, after tw
 **THIS IS D-243's PROBLEM, FOUND AT HOME.** D-243 measured that a cross-team comparison was blocked by a differing call rule, worth +0.014. **The same class of incomparability sits inside our own project between our stated bar and our own ruler - and unlike the cross-team one, nobody had written it in the backlog.** We audited outward and not inward.
 **THIRD: THE BAR HAS A THICKNESS.** `+0.091` is one point on a recorded sweep of inclusion gates: *"0.069, **0.091 (chosen, 123 pairs)**, 0.095, 0.097, 0.075 (fatal>=15/total>=60, 53 pairs)"*. **It is not the maximum** - 0.095 and 0.097 are higher - which is to the credit of whoever chose it. But its value moves **0.014** with the inclusion rule, **the entire size of the cross-team call-rule effect D-243 spent a tick measuring.** "Beat +0.091" is therefore a target with an unstated tolerance of the same order as the effects we are chasing.
 **WHAT TO DO, not done this tick.** Either re-derive the baseline on the validation box's 3 genes so the target and the ruler match, or state Track 1's target in val-box currency from the start. **The second is cheaper and loses nothing**, since the 44-gene baseline was never the thing we can measure against. Recorded for the next tick rather than guessed at now.
+
+## D-247 (2026-12-05, tick 186): the torsion gap is residue-specificity, the code admits it, and our own data quantifies it - 47.3% of glycines sit where a generic map calls them disfavoured, and 24 of the val box's 50 changes are in a non-general class.
+D-246 gave Track 1 a measurable target. Its one named gap was *"needs a rotation/torsion term"*. **`physics_verdict` already has a Ramachandran term (`rama_outlier` 1.00, `rama_downgrade` 0.30) - and line 71 of that file flags every verdict with `rama_residue_specific: false`.** The gap is not a missing term; it is a term using **one map for twenty amino acids**.
+**Read method: OWN-COMPUTATION over `features/residue_annotation.csv` - 26,442 usable residues carrying both `phi_deg` and `psi_deg` - and `score_skills_on_val.truth()` for the val box's composition. No source cited, because the claim is measured here rather than asserted. Nothing fetched; D: at 41 MB.**
+**WHY ONE MAP CANNOT BE RIGHT FOR TWENTY RESIDUES - THE MECHANISM, THEN OUR MEASUREMENT.** A backbone residue can rotate about two bonds: **phi** (nitrogen to central carbon) and **psi** (central carbon to carbonyl). Which combinations are reachable depends on **what the side chain collides with**.
+- **Glycine's side chain is a single hydrogen** - there is nothing to collide. So glycine can reach conformations no other residue can, including positive phi (the left-handed region).
+- **Proline's side chain loops back and bonds to its own backbone nitrogen**, forming a five-membered ring that **mechanically locks phi** near -60 degrees.
+**Measured in our own 26,442 residues:**
+| | n | share at **positive phi** | phi mean | phi stdev |
+|---|---|---|---|---|
+| **Gly** | 1,833 | **47.3%** | +1.4 | **103.7** |
+| **Pro** | 1,689 | **0.0%** | -82.1 | **30.1** |
+| all others | 22,920 | 9.4% | -69.0 | 55.5 |
+**Glycine occupies the "disfavoured" region FIVE TIMES more often than average, with twice the angular spread. Proline occupies it ZERO times out of 1,689, with the tightest spread of any class.** The ring constraint and the absent side chain are both visible in the numbers. **A single map scored against both will call roughly half of all glycines abnormal when they are entirely normal for glycine, and will judge proline against a distribution 74 degrees wider than its real one.**
+**AND IT CAN MATTER HERE - CHECKED BEFORE BUILDING, per D-226.** Of the val box's 50 held-out changes, by the Ramachandran class of the **reference** residue:
+| class | n |
+|---|---|
+| general | 26 |
+| **Pro** | **9** |
+| **Ile/Val** (beta-branched) | **7** |
+| **Gly** | **4** |
+| **pre-Pro** | **4** |
+**24 of 50 - 48% - sit at a residue whose correct map is not the general one.** Also measured: **no val-box change mutates TO glycine or proline**, so only the reference residue's class is in play; the alternate residue never creates a new constraint.
+**WHAT THIS DOES NOT YET ESTABLISH, and it is the next measurement.** 48% is the share of changes where the instrument is wrong, **not** the share of verdicts that would change. `rama_outlier` only fires when a position is actually flagged, so the realisable gain is bounded by **how many of those 24 currently receive a Ramachandran verdict at all**. That count is the immediate successor and is unblocked.
+**NOTE ON SCOPE, given tick 178.** That tick found Ramachandran unreliable at 3-4 angstrom resolution because refinement restrains it. **This term runs on predicted models gated by confidence, not on low-resolution experimental ones**, so that failure mode does not apply here - but it does mean a residue-specific term must NOT later be pointed at the 43 low-resolution positions.
