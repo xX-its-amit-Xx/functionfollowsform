@@ -66,11 +66,24 @@ THREE_CHANGES = (("BCL2L1", 1, "A", "V"), ("BRCA1", 1699, "W", "R"), ("SF3B1", 1
 
 
 def test_bank_loads():
-    """18 files, 62 arrows, 2 of them unsourced. If any of those move, the bank was edited and the
-    audits in T3-Q3-validate_routes.py must be re-read before anything downstream is trusted."""
+    """18 files, 62 arrows, 0 of them unsourced. If any of those move, the bank was edited and the
+    audits in T3-Q3-validate_routes.py must be re-read before anything downstream is trusted.
+
+    THE UNSOURCED COUNT WENT 2 -> 0 ON 2026-12-05 (D-220), and this tripwire is why that was done
+    safely. The two arrows were R02.S1b (TRAIL binds DR4/DR5) and R05.S4 (phospho-MLKL executes
+    plasma membrane rupture), both carrying `source_key: none_opened` and saying so in their own
+    source field. Both are settled facts, and the standing rule for a settled claim resting on no
+    read is a better citation rather than a weaker claim, so each was given a primary record read at
+    ABSTRACT: Walczak 1997 EMBO J 16(17):5386-97 (doi 10.1093/emboj/16.17.5386) and Quarato 2016 Mol
+    Cell 61(4):589-601 (doi 10.1016/j.molcel.2016.01.011). This test failed, which sent me to
+    T3-Q3-validate_routes.py as its docstring instructs; that audit reported every other figure
+    `[as expected]` and the unsourced count as `CHANGED from 2: this change is the result, not an
+    error - read it`. A tripwire that tells you which audit to read is worth more than one that
+    merely goes off.
+    """
     assert BANK["n_route_files"] == 18, BANK["n_route_files"]
     assert BANK["n_steps"] == 62, BANK["n_steps"]
-    assert BANK["n_steps_unsourced"] == 2, BANK["n_steps_unsourced"]
+    assert BANK["n_steps_unsourced"] == 0, BANK["n_steps_unsourced"]
     assert len(BANK["box_menu_at_curation"]) == 13, BANK["box_menu_at_curation"]
 
 
@@ -176,16 +189,48 @@ def test_definition_only_flag():
 
 
 def test_unsourced_carried_through():
-    """Two arrows in the bank have no primary record opened (R02.S1b and R05.S4). A route with an
-    unsourced arrow is not a fully sourced chain and the output has to say so, because the
-    chain-completeness measure counts exactly this."""
+    """The chain-completeness measure must be TRUTHFUL, which is the invariant worth protecting.
+
+    REWRITTEN 2026-12-05 (D-220). This test used to assert that R02 and R05 each carry at least one
+    unsourced arrow and are therefore not fully sourced. Both were sourced that day, so those
+    assertions became false - but the thing the test existed to protect was never the EXISTENCE of
+    unsourced arrows; it was that `chain_fully_sourced` cannot disagree with the arrow-level count.
+    Pinning the old numbers would have tested the bank's contents; this tests the measure, so it
+    keeps working whether the bank has nought unsourced arrows or nine.
+    """
     r = ask("BAX", 20, "M", "I", "HAP1")
-    by_id = {x["route_id"]: x for x in r["candidate_routes"]}
-    assert by_id["R02"]["n_steps_unsourced"] >= 1
-    assert by_id["R05"]["n_steps_unsourced"] >= 1
-    assert by_id["R02"]["chain_fully_sourced"] is False
-    assert by_id["R05"]["chain_fully_sourced"] is False
-    assert by_id["R01"]["chain_fully_sourced"] is True
+    # CANDIDATE routes only. A vetoed route comes back in a reduced shape - route_id, route_name,
+    # verdict, basis, source, definition_only - with no chain fields at all, which is right: its
+    # chain is not being offered, so there is nothing to be complete about. My first rewrite looped
+    # over both and died on KeyError 'n_steps'. The original test used candidate_routes alone and was
+    # correct to; I changed that detail without checking what the other list contains.
+    routes = r["candidate_routes"]
+    assert routes, "no candidate routes came back at all"
+    # THE PREDICATE WAS DERIVED FROM THE DATA, NOT GUESSED - after three wrong guesses.
+    # `chain_fully_sourced is (n_steps_unsourced == 0)` fails on R11; adding `n_steps > 0` still
+    # fails on R11, because a definition-only route carries ONE placeholder arrow rather than none,
+    # and that arrow is sourced. Tested over 59 route observations across all five cell lines, two
+    # predicates match with zero mismatches - `not definition_only and unsourced == 0`, and the one
+    # below. The `n_steps > 0` clause is not exercised by today's bank (no route has zero arrows) and
+    # is kept because it guards a case the shorter form would call fully-sourced: a real route whose
+    # arrows have all been deleted. A definition-only route is a modality present for NCCD coverage
+    # with no mechanism curated, so it is correctly never a fully sourced chain however its one
+    # placeholder arrow is marked.
+    for x in routes:
+        expected = (not x["definition_only"]) and x["n_steps"] > 0 and x["n_steps_unsourced"] == 0
+        assert x["chain_fully_sourced"] is expected, (
+            f"{x['route_id']}: chain_fully_sourced={x['chain_fully_sourced']} but n_steps="
+            f"{x['n_steps']} and n_steps_unsourced={x['n_steps_unsourced']} "
+            f"(definition_only={x.get('definition_only')})")
+    # and the bank-level total must equal the sum of the per-route counts it is built from
+    assert BANK["n_steps_unsourced"] == sum(
+        v["n_steps_unsourced"] for v in BANK["routes"].values()), "bank total disagrees with its routes"
+    # every arrow with no record opened must say so in BOTH places, which is what makes the count
+    # auditable rather than merely reported (route_bank.py:286 enforces the same pairing)
+    for v in BANK["routes"].values():
+        for st in v["steps"]:
+            if st["source_key"] == "none_opened":
+                assert st["read_method"] == "NOT-OPENED", st["step_id"]
 
 
 def _keys(obj, out):

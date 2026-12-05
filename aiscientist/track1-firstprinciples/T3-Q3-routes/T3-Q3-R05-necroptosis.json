@@ -1,144 +1,144 @@
 {
-  "route_id": "R05",
-  "route_name": "Necroptosis",
-  "nccd2018_term": "Necroptosis",
-  "nccd2018_definition_verbatim": "Necroptosis. A modality of RCD triggered by perturbations of extracellular or intracellular homeostasis that critically depends on MLKL, RIPK3, and (at least in some settings) on the kinase activity of RIPK1.",
-  "is_death": true,
-  "definition_only": false,
-  "summary": "When a death receptor fires but caspase-8 cannot act, the signal does not stop; it switches tracks. RIPK1's kinase activity and RIPK3 build a phosphorylated complex, RIPK3 phosphorylates MLKL on threonine 357 and serine 358, and MLKL ruptures the plasma membrane. The cell spills instead of packaging itself. Crucially, the route needs caspase-8 BLOCKED, and RIPK3 is silenced in many cancer lines, so it is the route most likely to be unavailable in our instrument.",
-  "steps": [
-    {
-      "step_id": "R05.S1",
-      "from_molecule": "FAS / TRAIL / TNF receptor with caspases inhibited",
-      "to_molecule": "FADD + RIPK1 (RIP) kinase-dependent necrotic death",
-      "relation": "redirects into",
-      "source": "Holler N, Zaru R, Micheau O, et al. Fas triggers an alternative, caspase-8-independent cell death pathway using the kinase RIP as effector molecule. Nat Immunol. 2000;1:489-495.",
-      "source_key": "holler2000",
-      "source_type": "primary_research",
-      "source_pmid": "11101870",
-      "source_doi": "10.1038/82732",
-      "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. With caspases inhibited, Fas kills primary T cells with necrotic morphology and no cytochrome c release; the death needs FADD and RIP, and RIP's own kinase activity.",
-      "cell_lines_capable": "see route.cell_line_switch",
-      "distinguishing_observable": "necrotic morphology WITHOUT cytochrome c release, plus rescue by a RIPK1 kinase inhibitor",
-      "purchasable_in_box": false,
-      "box_menu_item": null,
-      "note": "The clean discriminator in the record: this death shows late mitochondrial damage and NO cytochrome c release, which is the opposite of R01."
-    },
-    {
-      "step_id": "R05.S2",
-      "from_molecule": "RIPK1",
-      "to_molecule": "RIPK1-RIPK3 complex, phosphorylated",
-      "relation": "assembles with and is phosphorylated by",
-      "source": "Cho YS, Challa S, Moquin D, et al. Phosphorylation-driven assembly of the RIP1-RIP3 complex regulates programmed necrosis and virus-induced inflammation. Cell. 2009;137:1112-1123.",
-      "source_key": "cho2009",
-      "source_type": "primary_research",
-      "source_pmid": "19524513",
-      "source_doi": "10.1016/j.cell.2009.05.037",
-      "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. RIP3 is required for TNF-induced programmed necrosis and regulates necrosis-specific RIP1 phosphorylation.",
-      "cell_lines_capable": "see route.cell_line_switch",
-      "distinguishing_observable": "RIPK1/RIPK3 phosphorylation and complex formation",
-      "purchasable_in_box": false,
-      "box_menu_item": null,
-      "note": null
-    },
-    {
-      "step_id": "R05.S3",
-      "from_molecule": "RIPK3",
-      "to_molecule": "MLKL phosphorylated at Thr357 / Ser358",
-      "relation": "phosphorylates",
-      "source": "Sun L, Wang H, Wang Z, et al. Mixed lineage kinase domain-like protein mediates necrosis signaling downstream of RIP3 kinase. Cell. 2012;148:213-227.",
-      "source_key": "sun2012",
-      "source_type": "primary_research",
-      "source_pmid": "22265413",
-      "source_doi": "10.1016/j.cell.2011.11.031",
-      "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. MLKL is phosphorylated by RIP3 at Thr357/Ser358 and these events are critical for necrosis; necrosulfonamide blocks it.",
-      "cell_lines_capable": "see route.cell_line_switch",
-      "distinguishing_observable": "phospho-MLKL, and rescue by necrosulfonamide",
-      "purchasable_in_box": false,
-      "box_menu_item": null,
-      "note": null
-    },
-    {
-      "step_id": "R05.S4",
-      "from_molecule": "phospho-MLKL",
-      "to_molecule": "plasma membrane rupture",
-      "relation": "executes",
-      "source": "NO SOURCE. This arrow is in the bank because the route is incomplete without it, and no primary record for it was opened in this unit.",
-      "source_key": "none_opened",
-      "source_type": "absent",
-      "source_pmid": null,
-      "source_doi": null,
-      "source_url": null,
-      "read_method": "NOT-OPENED",
-      "read_note": "An unsourced arrow. Counted in ROUTES.md as such. Do not quote it as curated.",
-      "cell_lines_capable": "see route.cell_line_switch",
-      "distinguishing_observable": "plasma-membrane rupture with an intact nucleus (the morphology that defines regulated necrosis)",
-      "purchasable_in_box": false,
-      "box_menu_item": null,
-      "note": "UNSOURCED ARROW at the execution step. sun2012 shows MLKL is required and that blocking it arrests necrosis at a RIP3-punctae stage; the membrane-rupture mechanism itself rests on records not opened here."
-    }
-  ],
-  "cell_line_switch": {
-    "HAP1": {
-      "verdict": "unknown_prior_low",
-      "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
-      "source_key": "koo2015"
-    },
-    "OVCAR8": {
-      "verdict": "unknown_prior_low",
-      "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
-      "source_key": "koo2015"
-    },
-    "MELJUSO": {
-      "verdict": "unknown_prior_low",
-      "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
-      "source_key": "koo2015"
-    },
-    "A375": {
-      "verdict": "unknown_prior_low",
-      "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
-      "source_key": "koo2015"
-    },
-    "HA1E": {
-      "verdict": "unknown_prior_low",
-      "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
-      "source_key": "koo2015"
-    }
+ "route_id": "R05",
+ "route_name": "Necroptosis",
+ "nccd2018_term": "Necroptosis",
+ "nccd2018_definition_verbatim": "Necroptosis. A modality of RCD triggered by perturbations of extracellular or intracellular homeostasis that critically depends on MLKL, RIPK3, and (at least in some settings) on the kinase activity of RIPK1.",
+ "is_death": true,
+ "definition_only": false,
+ "summary": "When a death receptor fires but caspase-8 cannot act, the signal does not stop; it switches tracks. RIPK1's kinase activity and RIPK3 build a phosphorylated complex, RIPK3 phosphorylates MLKL on threonine 357 and serine 358, and MLKL ruptures the plasma membrane. The cell spills instead of packaging itself. Crucially, the route needs caspase-8 BLOCKED, and RIPK3 is silenced in many cancer lines, so it is the route most likely to be unavailable in our instrument.",
+ "steps": [
+  {
+   "step_id": "R05.S1",
+   "from_molecule": "FAS / TRAIL / TNF receptor with caspases inhibited",
+   "to_molecule": "FADD + RIPK1 (RIP) kinase-dependent necrotic death",
+   "relation": "redirects into",
+   "source": "Holler N, Zaru R, Micheau O, et al. Fas triggers an alternative, caspase-8-independent cell death pathway using the kinase RIP as effector molecule. Nat Immunol. 2000;1:489-495.",
+   "source_key": "holler2000",
+   "source_type": "primary_research",
+   "source_pmid": "11101870",
+   "source_doi": "10.1038/82732",
+   "source_url": null,
+   "read_method": "ABSTRACT",
+   "read_note": "PubMed abstract. With caspases inhibited, Fas kills primary T cells with necrotic morphology and no cytochrome c release; the death needs FADD and RIP, and RIP's own kinase activity.",
+   "cell_lines_capable": "see route.cell_line_switch",
+   "distinguishing_observable": "necrotic morphology WITHOUT cytochrome c release, plus rescue by a RIPK1 kinase inhibitor",
+   "purchasable_in_box": false,
+   "box_menu_item": null,
+   "note": "The clean discriminator in the record: this death shows late mitochondrial damage and NO cytochrome c release, which is the opposite of R01."
   },
-  "distinguishing_observable_from_lookalikes": "Phospho-MLKL, or rescue by necrosulfonamide or RIPK1 kinase inhibition, together with a membrane-integrity dye. Also diagnostic: death that a pan-caspase inhibitor makes WORSE rather than better.",
-  "observable_purchasable_in_box": false,
-  "box_menu_item": null,
-  "indirect_test_in_box": "None. RIPK1, RIPK3 and MLKL are all absent from the 47-gene panel.",
-  "panel_nodes": [],
-  "cannot_say": [
-    "0 of 47 panel genes are necroptosis machinery.",
-    "The route requires caspase-8 to be blocked. Nothing in a plain proliferation screen blocks caspase-8, so the trigger condition is absent unless a line has lost caspase-8 or cFLIP balance - which no record read here reports for our lines.",
-    "RIPK3 silencing is a statement about cancer cell lines in general. Applying it to our five lines is an inference from a population to its members, and the one line that is NOT a cancer line (HA1E, transformed fetal kidney epithelium) is not covered by it at all."
-  ],
-  "schema": "T3-Q3-SCHEMA.md v1",
-  "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
-  "box_menu_at_curation": [
-    "be_screen",
-    "be_screen:A375",
-    "be_screen:HA1E",
-    "be_screen:HAP1",
-    "be_screen:MELJUSO",
-    "be_screen:OVCAR8",
-    "be_guide",
-    "assay:abundance",
-    "assay:activity",
-    "assay:binding:BARD1",
-    "dms_region:abundance",
-    "dms_region:activity",
-    "dms_region:binding:BARD1"
-  ],
-  "n_steps": 4,
-  "n_steps_unsourced": 1,
-  "n_steps_read_full_or_part": 0
+  {
+   "step_id": "R05.S2",
+   "from_molecule": "RIPK1",
+   "to_molecule": "RIPK1-RIPK3 complex, phosphorylated",
+   "relation": "assembles with and is phosphorylated by",
+   "source": "Cho YS, Challa S, Moquin D, et al. Phosphorylation-driven assembly of the RIP1-RIP3 complex regulates programmed necrosis and virus-induced inflammation. Cell. 2009;137:1112-1123.",
+   "source_key": "cho2009",
+   "source_type": "primary_research",
+   "source_pmid": "19524513",
+   "source_doi": "10.1016/j.cell.2009.05.037",
+   "source_url": null,
+   "read_method": "ABSTRACT",
+   "read_note": "PubMed abstract. RIP3 is required for TNF-induced programmed necrosis and regulates necrosis-specific RIP1 phosphorylation.",
+   "cell_lines_capable": "see route.cell_line_switch",
+   "distinguishing_observable": "RIPK1/RIPK3 phosphorylation and complex formation",
+   "purchasable_in_box": false,
+   "box_menu_item": null,
+   "note": null
+  },
+  {
+   "step_id": "R05.S3",
+   "from_molecule": "RIPK3",
+   "to_molecule": "MLKL phosphorylated at Thr357 / Ser358",
+   "relation": "phosphorylates",
+   "source": "Sun L, Wang H, Wang Z, et al. Mixed lineage kinase domain-like protein mediates necrosis signaling downstream of RIP3 kinase. Cell. 2012;148:213-227.",
+   "source_key": "sun2012",
+   "source_type": "primary_research",
+   "source_pmid": "22265413",
+   "source_doi": "10.1016/j.cell.2011.11.031",
+   "source_url": null,
+   "read_method": "ABSTRACT",
+   "read_note": "PubMed abstract. MLKL is phosphorylated by RIP3 at Thr357/Ser358 and these events are critical for necrosis; necrosulfonamide blocks it.",
+   "cell_lines_capable": "see route.cell_line_switch",
+   "distinguishing_observable": "phospho-MLKL, and rescue by necrosulfonamide",
+   "purchasable_in_box": false,
+   "box_menu_item": null,
+   "note": null
+  },
+  {
+   "step_id": "R05.S4",
+   "from_molecule": "phospho-MLKL",
+   "to_molecule": "plasma membrane rupture",
+   "relation": "executes",
+   "source": "Quarato G, et al. Sequential engagement of distinct MLKL phosphatidylinositol-binding sites executes necroptosis. Mol Cell 2016;61(4):589-601. The abstract frames this arrow in its own words - how MLKL executes plasma membrane rupture upon phosphorylation by RIPK3 - and gives the mechanism: oligomerisation via the brace, PIP binding by the N-terminal helix bundle, a rolling-over that exposes higher-affinity sites, with PI(4,5)P2 preferred.",
+   "source_key": "quarato2016",
+   "source_type": "primary_research",
+   "source_pmid": "26853145",
+   "source_doi": "10.1016/j.molcel.2016.01.011",
+   "source_url": "https://doi.org/10.1016/j.molcel.2016.01.011",
+   "read_method": "ABSTRACT",
+   "read_note": "ABSTRACT via the PubMed API on 2026-12-05; full text not opened. CARRY THE PAPER'S OWN HEDGE: its abstract says how MLKL executes rupture 'remains controversial', so the ARROW (phospho-MLKL executes rupture) is supported while the MECHANISM was contested as of 2016. Do not cite this for a specific membrane-permeabilisation mechanism.",
+   "cell_lines_capable": "see route.cell_line_switch",
+   "distinguishing_observable": "plasma-membrane rupture with an intact nucleus (the morphology that defines regulated necrosis)",
+   "purchasable_in_box": false,
+   "box_menu_item": null,
+   "note": "UNSOURCED ARROW at the execution step. sun2012 shows MLKL is required and that blocking it arrests necrosis at a RIP3-punctae stage; the membrane-rupture mechanism itself rests on records not opened here."
+  }
+ ],
+ "cell_line_switch": {
+  "HAP1": {
+   "verdict": "unknown_prior_low",
+   "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
+   "source_key": "koo2015"
+  },
+  "OVCAR8": {
+   "verdict": "unknown_prior_low",
+   "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
+   "source_key": "koo2015"
+  },
+  "MELJUSO": {
+   "verdict": "unknown_prior_low",
+   "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
+   "source_key": "koo2015"
+  },
+  "A375": {
+   "verdict": "unknown_prior_low",
+   "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
+   "source_key": "koo2015"
+  },
+  "HA1E": {
+   "verdict": "unknown_prior_low",
+   "basis": "RIPK3 expression is often silenced in cancer cells by methylation near its transcriptional start site, which largely represses RIPK3-dependent MLKL activation (koo2015). That abstract does NOT name HAP1, MELJUSO, OVCAR8, HA1E or A375, so for our lines this is a prior, not a measurement.",
+   "source_key": "koo2015"
+  }
+ },
+ "distinguishing_observable_from_lookalikes": "Phospho-MLKL, or rescue by necrosulfonamide or RIPK1 kinase inhibition, together with a membrane-integrity dye. Also diagnostic: death that a pan-caspase inhibitor makes WORSE rather than better.",
+ "observable_purchasable_in_box": false,
+ "box_menu_item": null,
+ "indirect_test_in_box": "None. RIPK1, RIPK3 and MLKL are all absent from the 47-gene panel.",
+ "panel_nodes": [],
+ "cannot_say": [
+  "0 of 47 panel genes are necroptosis machinery.",
+  "The route requires caspase-8 to be blocked. Nothing in a plain proliferation screen blocks caspase-8, so the trigger condition is absent unless a line has lost caspase-8 or cFLIP balance - which no record read here reports for our lines.",
+  "RIPK3 silencing is a statement about cancer cell lines in general. Applying it to our five lines is an inference from a population to its members, and the one line that is NOT a cancer line (HA1E, transformed fetal kidney epithelium) is not covered by it at all."
+ ],
+ "schema": "T3-Q3-SCHEMA.md v1",
+ "curated_by": "Track 3 Queen 3 (route bank), 2026-12-02",
+ "box_menu_at_curation": [
+  "be_screen",
+  "be_screen:A375",
+  "be_screen:HA1E",
+  "be_screen:HAP1",
+  "be_screen:MELJUSO",
+  "be_screen:OVCAR8",
+  "be_guide",
+  "assay:abundance",
+  "assay:activity",
+  "assay:binding:BARD1",
+  "dms_region:abundance",
+  "dms_region:activity",
+  "dms_region:binding:BARD1"
+ ],
+ "n_steps": 4,
+ "n_steps_unsourced": 0,
+ "n_steps_read_full_or_part": 0
 }

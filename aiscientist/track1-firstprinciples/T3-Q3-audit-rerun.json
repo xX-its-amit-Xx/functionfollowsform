@@ -104,7 +104,7 @@
  "bank_version": {
   "n_route_files": 18,
   "n_steps": 62,
-  "n_steps_unsourced": 2,
+  "n_steps_unsourced": 0,
   "box_menu_at_curation": [
    "be_screen",
    "be_screen:A375",
