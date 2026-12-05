@@ -177,7 +177,16 @@ who would read this file or the dashboard, not a commit message.
       honestly whether a sequence-to-function model can run locally, or whether a conservation proxy
       from alignments is what we can actually build.
 - [ ] Track 3: network skill — apoptosis pathway bank, sub-interactome inference, propagation.
-- [ ] Apoptosis pathway bank: curate the known routes first, from primary sources, before generating
+- [~] **Apoptosis pathway bank: DONE AS WRITTEN, depth recorded (D-258).** 18 routes curated
+      2026-12-02, every one named against **NCCD 2018** with its definition verbatim; **62 steps, 0
+      unsourced, 0 hypothetical routes** - the instruction's letter is met, and not inventing routes
+      is the part worth noticing. BUT by the bank's own `n_steps_read_full_or_part`: **only 10 of 62
+      steps (16%) were read FULL or PART**, and the pattern is inverted - ferroptosis 8 steps / 0
+      read, extrinsic apoptosis 7 / 0, intrinsic apoptosis 8 / 1, while the 3 best-grounded routes are
+      the 3 `definition_only` ones with a single step each. Depth is ANTI-correlated with mechanism.
+      By our own standard (established = someone read the passage) **84% of the bank is leads, not
+      established mechanism**. Open work, with a measurable target: read the 52.
+      Original note: curate the known routes first, from primary sources, before generating
       any hypothetical ones.
 - [x] **Harness adapters: DONE** (ticks 84-88, D-147 to D-151). All ten adapters are called through
       `as_call`, their answers read through `ordered_number_of`, and each one's abstention reason is

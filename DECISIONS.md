@@ -4360,3 +4360,25 @@ D-256 noted in passing that the Q2 item *"isn't in BACKLOG.md at all"*. **That w
 **AND THE COST IS NOT BOOKKEEPING - IT IS DELIVERY.** Every item on that list that is blocked on Amit was sitting **in the one place Amit would never look.** He reads this project through `BACKLOG.md`, the dashboard, or an email. **A decision recorded only in a commit message is not a decision he has been asked to make.** The standing instruction is to deliver work rather than wait to be read; a shadow list in a commit footer is the exact opposite.
 **THE FIX, MADE THIS TICK.** All ten promoted into `BACKLOG.md` under a **BLOCKED ON AMIT** heading, each with what it needs and my default if he says nothing - including the 18-vs-5 refinement that D-254 recorded as owed. **One is marked for deletion rather than completion**: `PHYLO_API_KEY` has no stated purpose anywhere, and **if nobody can say what an item unblocks, carrying it is worse than dropping it.** `E7`/`D2` are flagged likewise.
 **WHAT THIS TICK DID NOT DO: discover anything.** No measurement, no fact about proteins. **A list started telling the truth about itself**, which is the kind of work that prevents the next twelve wasted ticks rather than producing a number tonight.
+
+## D-258 (2026-12-05, tick 197): the route bank satisfies its instruction in form - 18 routes, 0 unsourced steps, 0 hypothetical - but only 10 of 62 steps (16%) were read FULL or PART, and the routes carrying the most mechanism are the least deeply read.
+BACKLOG Track 3's instruction: *"Apoptosis pathway bank: curate the known routes first, from primary sources, before generating any hypothetical ones."* **Per the D-248 rule, checked what exists before building.** It is built.
+**Read method: OWN-COMPUTATION over `aiscientist/skills/route_bank.py`'s `load_bank()` - the bank's own `n_steps`, `n_steps_unsourced`, `n_steps_read_full_or_part`, `nccd2018_term` and `definition_only` fields, per route.**
+**WHAT IS THERE, AND IT MEETS THE INSTRUCTION'S LETTER.** 18 routes, curated 2026-12-02. **Every route is named against NCCD 2018** - the Nomenclature Committee on Cell Death's consensus recommendations - and carries `nccd2018_definition_verbatim`. **62 steps, `n_steps_unsourced` = 0 on all 18 routes. Zero hypothetical routes.** 15 routes carry real mechanistic steps; 3 are `definition_only`. `warnings` is empty (it was not, until D-221 fixed R06's out-of-vocabulary verdict).
+**WHAT THE BANK'S OWN BOOKKEEPING THEN SAYS:**
+| route | NCCD 2018 term | steps | read FULL/PART |
+|---|---|---|---|
+| **R07** | Ferroptosis | **8** | **0** |
+| **R01** | Intrinsic apoptosis | **8** | **1** |
+| **R02** | Extrinsic apoptosis | **7** | **0** |
+| R03 | (not a separate modality) | 5 | 0 |
+| R05 | Necroptosis | 4 | 0 |
+| L03 | (not in NCCD vocabulary) | 4 | 0 |
+| R04 | Mitotic catastrophe | 3 | 2 |
+| R09 | Parthanatos | 3 | 2 |
+| R11 / R14 / R15 | Lysosome-dependent / NETotic / Immunogenic | 1 each | **1 each** |
+**TOTAL: 10 of 62 steps (16%) read FULL or PART. 52 rest on an abstract or a database record.**
+**AND THE PATTERN IS INVERTED FROM WHAT YOU WOULD WANT.** The three best-grounded routes (R11, R14, R15 - every step read) are precisely the three `definition_only` ones carrying a single step. **The routes with the most mechanism are the least deeply read: ferroptosis 8 steps / 0, extrinsic apoptosis 7 / 0, intrinsic apoptosis 8 / 1.** Depth of reading is **anti-correlated with mechanistic content**.
+**WHAT THAT MEANS AGAINST OUR OWN STANDARD.** The standing rule: *a claim may be "verified" or "established" only if at least one source was read FULL, PART or SCAN for the passage in question.* **By that standard 84% of this bank's steps are leads, not established mechanism** - well-organised, correctly attributed, and not yet verified. This bears directly on `evidence_grounding`, whose level 2 requires every claim to trace to a cited record (satisfied: 0 unsourced) but which says nothing about whether the passage was read (16%).
+**THE ITEM'S STATUS: DONE AS WRITTEN, with the depth recorded.** The instruction asked for known routes from primary sources before any hypothetical ones, and that is exactly what exists - **zero hypothetical routes is the part worth noticing**, since generating plausible pathways is the easy failure this project was warned against and did not commit.
+**AND THE BANK DESERVES CREDIT FOR MAKING THIS FINDABLE.** It carries `n_steps_read_full_or_part` as a first-class field. **Nothing forced it to.** That single field is why a one-command query could establish the 16% rather than nobody ever asking. **A structure that records its own weakness is worth more than one that looks complete** - and this is the second time this week that a module's own honest self-disclosure did the work (D-248's `rama_residue_specific: false` was the first, where I misread the disclosure as a confession).
