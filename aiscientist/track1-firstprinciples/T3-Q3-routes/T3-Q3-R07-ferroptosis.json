@@ -157,8 +157,8 @@
       "source_pmid": "27015352",
       "source_doi": "10.1002/hep.28574",
       "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. NFE2L2 (NRF2) activation is essential for MT-1G induction, and MT-1G knockdown increases lipid peroxidation and ferroptosis. Hepatocellular carcinoma cells, NOT our lines.",
+      "read_method": "PART",
+      "read_note": "PART, 2026-12-05 (D-273): full text via the PMC deposit PMC4956496, 30,583 characters. CONFIRMED and sharpened on two points. (1) SPECIFICITY AMONG THE FAMILY: 'upregulation of MT-1G (BUT NOT OTHER MTs) contributes to sorafenib resistance through inhibition of ferroptosis' - so the effect is MT-1G-specific among metallothioneins, which the abstract-level note did not carry. (2) THE DIRECTION IS THERAPEUTIC, not merely mechanistic: 'inhibition of MT-1G expression and activity in vitro and in vivo ENHANCES THE ANTICANCER ACTIVITY OF SORAFENIB'. The entire record is framed as a drug-resistance mechanism in hepatocellular carcinoma under sorafenib, a Raf and receptor-tyrosine-kinase inhibitor - so the context is a specific drug in a specific tumour type, and remains NOT our lines. Original ABSTRACT note follows. NFE2L2 (NRF2) activation is essential for MT-1G induction, and MT-1G knockdown increases lipid peroxidation and ferroptosis. Hepatocellular carcinoma cells, NOT our lines.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "lipid peroxidation rising when MT-1G is knocked down",
       "purchasable_in_box": false,
@@ -248,5 +248,5 @@
   ],
   "n_steps": 9,
   "n_steps_unsourced": 0,
-  "n_steps_read_full_or_part": 5
+  "n_steps_read_full_or_part": 6
 }

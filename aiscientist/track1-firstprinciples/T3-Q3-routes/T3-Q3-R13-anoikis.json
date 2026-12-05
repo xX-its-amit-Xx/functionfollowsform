@@ -18,8 +18,8 @@
       "source_pmid": "8106557",
       "source_doi": "10.1083/jcb.124.4.619",
       "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. Names anoikis; bcl-2 overexpression protects; normal fibroblasts do not undergo it and ras/src transformation abrogates it.",
+      "read_method": "PART",
+      "read_note": "PART, 2026-12-05 (D-273): full text via the PMC deposit PMC2119917, 41,846 characters. The abstract-level note below is CONFIRMED VERBATIM and its consequence for this box is severe. The record: 'Cellular sensitivity to anoikis was apparently regulated: (a) anoikis DID NOT OCCUR IN NORMAL FIBROBLASTS; (b) IT WAS ABROGATED IN EPITHELIAL CELLS BY TRANSFORMATION WITH v-Ha-ras, v-src, or treatment with phorbol ester; (c) sensitivity to anoikis was CONFERRED upon HT1080 cells or v-Ha-ras-transformed MDCK cells by REVERSE-TRANSFORMATION with adenovirus E1a; (d) anoikis in MDCK cells was alleviated by the motility factor, scatter factor'. WHY THIS MATTERS HERE: every line in our panel (HAP1, OVCAR8, MELJUSO, A375, HA1E) is transformed or immortalised, and this record says transformation ABROGATES anoikis. So R13 may be inapplicable to our entire panel, and the record says so directly rather than by inference. The E1a arm is the positive control that makes this a statement about TRANSFORMATION STATE rather than about cell identity. ALSO, and our step does not say it: 'Overexpression of bcl-2 protected cells against anoikis' - which couples this route to R01's BCL2-family machinery. Original ABSTRACT note follows. Names anoikis; bcl-2 overexpression protects; normal fibroblasts do not undergo it and ras/src transformation abrogates it.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "anchorage-dependence: death in suspension that does not occur on matrix",
       "purchasable_in_box": false,
@@ -101,5 +101,5 @@
   ],
   "n_steps": 2,
   "n_steps_unsourced": 0,
-  "n_steps_read_full_or_part": 1
+  "n_steps_read_full_or_part": 2
 }

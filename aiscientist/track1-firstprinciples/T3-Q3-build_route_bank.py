@@ -403,10 +403,21 @@ SOURCES = {
         "citation": "Sun X, Niu X, Chen R, et al. Metallothionein-1G facilitates sorafenib "
                     "resistance through inhibition of ferroptosis. Hepatology. 2016;64:488-500.",
         "pmid": "27015352", "doi": "10.1002/hep.28574", "type": "primary_research",
-        "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. NFE2L2 (NRF2) activation is essential for MT-1G induction, "
-                     "and MT-1G knockdown increases lipid peroxidation and ferroptosis. "
-                     "Hepatocellular carcinoma cells, NOT our lines.",
+        "read_method": "PART",
+        "read_note": "PART, 2026-12-05 (D-273): full text via the PMC deposit PMC4956496, 30,583 "
+                     "characters. CONFIRMED and sharpened on two points. (1) SPECIFICITY AMONG "
+                     "THE FAMILY: 'upregulation of MT-1G (BUT NOT OTHER MTs) contributes to "
+                     "sorafenib resistance through inhibition of ferroptosis' - so the effect is "
+                     "MT-1G-specific among metallothioneins, which the abstract-level note did "
+                     "not carry. (2) THE DIRECTION IS THERAPEUTIC, not merely mechanistic: "
+                     "'inhibition of MT-1G expression and activity in vitro and in vivo ENHANCES "
+                     "THE ANTICANCER ACTIVITY OF SORAFENIB'. The entire record is framed as a "
+                     "drug-resistance mechanism in hepatocellular carcinoma under sorafenib, a "
+                     "Raf and receptor-tyrosine-kinase inhibitor - so the context is a specific "
+                     "drug in a specific tumour type, and remains NOT our lines. "
+                     "Original ABSTRACT note follows. NFE2L2 (NRF2) activation is essential for "
+                     "MT-1G induction, and MT-1G knockdown increases lipid peroxidation and "
+                     "ferroptosis. Hepatocellular carcinoma cells, NOT our lines.",
     },
     "kobayashi2004": {
         "citation": "Kobayashi A, Kang MI, Okawa H, et al. Oxidative stress sensor Keap1 functions "
@@ -471,9 +482,28 @@ SOURCES = {
         "citation": "Frisch SM, Francis H. Disruption of epithelial cell-matrix interactions "
                     "induces apoptosis. J Cell Biol. 1994;124:619-626.",
         "pmid": "8106557", "doi": "10.1083/jcb.124.4.619", "type": "primary_research",
-        "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. Names anoikis; bcl-2 overexpression protects; normal "
-                     "fibroblasts do not undergo it and ras/src transformation abrogates it.",
+        "read_method": "PART",
+        "read_note": "PART, 2026-12-05 (D-273): full text via the PMC deposit PMC2119917, 41,846 "
+                     "characters. The abstract-level note below is CONFIRMED VERBATIM and its "
+                     "consequence for this box is severe. The record: 'Cellular sensitivity to "
+                     "anoikis was apparently regulated: (a) anoikis DID NOT OCCUR IN NORMAL "
+                     "FIBROBLASTS; (b) IT WAS ABROGATED IN EPITHELIAL CELLS BY TRANSFORMATION "
+                     "WITH v-Ha-ras, v-src, or treatment with phorbol ester; (c) sensitivity to "
+                     "anoikis was CONFERRED upon HT1080 cells or v-Ha-ras-transformed MDCK cells "
+                     "by REVERSE-TRANSFORMATION with adenovirus E1a; (d) anoikis in MDCK cells "
+                     "was alleviated by the motility factor, scatter factor'. "
+                     "WHY THIS MATTERS HERE: every line in our panel (HAP1, OVCAR8, MELJUSO, "
+                     "A375, HA1E) is transformed or immortalised, and this record says "
+                     "transformation ABROGATES anoikis. So R13 may be inapplicable to our entire "
+                     "panel, and the record says so directly rather than by inference. The E1a "
+                     "arm is the positive control that makes this a statement about "
+                     "TRANSFORMATION STATE rather than about cell identity. "
+                     "ALSO, and our step does not say it: 'Overexpression of bcl-2 protected "
+                     "cells against anoikis' - which couples this route to R01's BCL2-family "
+                     "machinery. "
+                     "Original ABSTRACT note follows. Names anoikis; bcl-2 overexpression "
+                     "protects; normal fibroblasts do not undergo it and ras/src transformation "
+                     "abrogates it.",
     },
     "hanna2021": {
         "citation": "Hanna RE, Hegde M, Fagre CR, et al. Massively parallel assessment of human "
