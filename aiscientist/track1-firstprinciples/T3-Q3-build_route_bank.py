@@ -100,10 +100,26 @@ SOURCES = {
                     "caspase cascade: hierarchical activation of caspases-2, -3, -6, -7, -8 and "
                     "-10 in a caspase-9-dependent manner. J Cell Biol. 1999;144:281-292.",
         "pmid": "9922454", "doi": "10.1083/jcb.144.2.281", "type": "primary_research",
-        "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. Caspase-9 depletion abrogates cytochrome c-inducible "
-                     "activation of caspases-2,-3,-6,-7,-8,-10; caspase-3 is required for four of "
-                     "them. Cell-free extracts, Jurkat.",
+        "read_method": "PART",
+        "read_note": "PART, 2026-12-05 (D-267): full text via the PMC deposit PMC2132895 - one of "
+                     "only 4 of this route pair's 13 sources that HAS a PMC deposit; 47,868 "
+                     "characters, targeted extraction of the ordering and feedback passages. "
+                     "SUPPORTS THE DIRECTION: caspase-9 'is indispensable for cytochrome "
+                     "c-initiated triggering of the death program and occupies an APICAL POINT in "
+                     "the caspase cascade'. TWO QUALIFICATIONS THE ABSTRACT DID NOT CARRY. (1) "
+                     "DIRECTNESS IS HEDGED IN THE PAPER'S OWN WORDS: caspase-9 is 'necessary for "
+                     "the activation (EITHER DIRECTLY OR INDIRECTLY) of caspases-2, -6, -8, and "
+                     "-10', and the phrase 'directly cleav' appears 0 times in the full text. (2) "
+                     "THERE IS FEEDBACK, which a linear arrow cannot represent: 'although "
+                     "caspase-3 was activated downstream of caspase-9 in response to cytochrome c "
+                     "as expected, PARTIAL INHIBITION OF CASPASE-9 PROCESSING was observed in "
+                     "CASPASE-3-DEPLETED, but not in mock-depleted, extracts', and "
+                     "'reintroduced 35S-labeled caspase-3 was processed less efficiently in "
+                     "caspase-3-depleted extracts'. So caspase-3 acts BACK on caspase-9 "
+                     "processing. Cell-free extracts, Jurkat. "
+                     "Original ABSTRACT note follows. Caspase-9 depletion abrogates cytochrome "
+                     "c-inducible activation of caspases-2,-3,-6,-7,-8,-10; caspase-3 is required "
+                     "for four of them.",
     },
     "enari1998": {
         "citation": "Enari M, Sakahira H, Yokoyama H, Okawa K, Iwamatsu A, Nagata S. A "
@@ -816,7 +832,17 @@ ROUTES.append({
              "caspase-9 activity (LEHD cleavage) in single cells"),
         step("R01.S6", "caspase-9", "CASP3 (caspase-3), activated", "cleaves and activates",
              "slee1999",
-             "caspase-3/7 activity (DEVD cleavage), the standard single-cell apoptosis readout"),
+             "caspase-3/7 activity (DEVD cleavage), the standard single-cell apoptosis readout",
+             note="THE DIRECTION HOLDS, THE TOPOLOGY IS INCOMPLETE (D-267, from the full text). "
+                  "caspase-9 'occupies an apical point in the caspase cascade', so the arrow's "
+                  "direction is right. But (a) the paper hedges DIRECTNESS in its own words - "
+                  "caspase-9 is necessary for activating the other caspases 'either directly or "
+                  "indirectly' - so 'cleaves' is the stronger of two readings the record permits; "
+                  "and (b) THERE IS FEEDBACK this arrow cannot show: caspase-9 processing is "
+                  "PARTIALLY INHIBITED in caspase-3-depleted extracts. caspase-3 acts back on "
+                  "caspase-9. A route bank drawn as a chain will always miss this; the limitation "
+                  "is in the representation, not in the citation, and it is recorded rather than "
+                  "silently flattened."),
         step("R01.S7", "caspase-3", "ICAD cleaved, releasing CAD/DFF40 nuclease",
              "cleaves the inhibitor, freeing the nuclease", "enari1998",
              "internucleosomal DNA fragmentation (TUNEL, DNA ladder)"),
