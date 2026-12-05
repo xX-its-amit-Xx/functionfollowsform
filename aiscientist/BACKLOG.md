@@ -98,7 +98,18 @@
 
 - [ ] Track 1: first-principles skill — physics and chemistry rule chart, extending the existing
       baseline (missense MCC +0.091, 20% of pooled ceiling). Needs a rotation/torsion term.
-- [ ] Track 2: evolutionary skill - BUT a collaborator already tested an ESM-2 LLR feature and it LOST (-0.055 and -0.016, overfits 2 training proteins and loses on the third; D-053). Do something structurally different or explain why ours would not overfit the same way.
+- [~] **Track 2: ANSWERED 2026-12-05 (D-244), and the answer is two-sided.** WHY OURS CANNOT
+      OVERFIT THEIRS' WAY: `evo_conservation` has NO TRAINING PROTEINS. Its cut is a per-gene
+      percentile of that gene's own alignment, and its builder reads no label, no truth column and
+      nothing in any box's `private/` (verified from the builder's own text, D-241). There is no
+      training set to memorise, so the ESM-2 failure mode is structurally unavailable to it.
+      BUT NOT OVERFITTING IS NOT WORKING: measured on ffff-val, evo_conservation is **+0.036** MCC
+      (coverage 90%, 45 called, ranks nothing so no AUROC); `evo_substitution_prior` **AUROC 0.483**
+      and `evo_witness` **0.465**, both BELOW the 0.5 coin, and all inside the 0.335-0.668 chance band
+      at n=50. So: cannot overfit, does not predict. ALSO CORRECTED: the audit's '+0.178, best in the
+      project' is the n=125 WIDE set, not this one - on ffff-val physics_verdict (+0.049) beats it.
+      A score without its set attached is not a score.
+      Original note: a collaborator already tested an ESM-2 LLR feature and it LOST (-0.055 and -0.016, overfits 2 training proteins and loses on the third; D-053). Do something structurally different or explain why ours would not overfit the same way.
       honestly whether a sequence-to-function model can run locally, or whether a conservation proxy
       from alignments is what we can actually build.
 - [ ] Track 3: network skill — apoptosis pathway bank, sub-interactome inference, propagation.
