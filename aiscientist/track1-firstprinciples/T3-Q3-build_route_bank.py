@@ -222,8 +222,9 @@ SOURCES = {
         "citation": "Thompson SL, Compton DA. Proliferation of aneuploid human cells is limited by "
                     "a p53-dependent mechanism. J Cell Biol. 2010;188:369-381.",
         "pmid": "20123995", "doi": "10.1083/jcb.200905057", "type": "primary_research",
-        "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. Chromosome missegregation in diploid human cells causes a "
+        "read_method": "PART",
+        "read_note": "PART, 2026-12-05 (D-274): full text via the PMC deposit PMC2819684, 47,535 characters. CONFIRMED WITH A STRONG INTERNAL CONTROL the abstract note did not carry: missegregation was induced by monastrol washout, then 'Staining intensities for both p53 and p21 were LOW in HCT116 cells that segregated the marked chromosome NORMALLY but were ELEVATED in cells that MISSEGREGATED the marked chromosome' - a within-population comparison, so the effect is not a drug artefact. THE TITLE CONFIRMS THIS IS ARREST AND NOT DEATH: 'Proliferation of aneuploid human cells is LIMITED by a p53-dependent mechanism'. A control also rules out a washout artefact: 'the initial drug washout step does not impair subsequent colony growth'. CELL LINE: HCT116, not our panel." 
+                     "Original ABSTRACT note follows. PubMed abstract. Chromosome missegregation in diploid human cells causes a "
                      "cell-cycle delay with nuclear p53 and p21; deleting TP53 permits aneuploid "
                      "cells to accumulate. Note this is ARREST, not death.",
     },
@@ -394,8 +395,9 @@ SOURCES = {
         "citation": "Zhang Z, Guo M, Shen M, et al. The BRD7-P53-SLC25A28 axis regulates "
                     "ferroptosis in hepatic stellate cells. Redox Biol. 2020;36:101619.",
         "pmid": "32863216", "doi": "10.1016/j.redox.2020.101619", "type": "primary_research",
-        "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. Mitochondrial p53 binds SLC25A28 and raises its activity, "
+        "read_method": "PART",
+        "read_note": "PART, 2026-12-05 (D-274): full text via the PMC deposit PMC7330619, 73,242 characters. CONFIRMED, WITH TWO THINGS THE ABSTRACT NOTE DID NOT CARRY. (1) THE PAPER HEDGES ITSELF: its own summary figure legend reads 'The BRD7-P53-SLC25A28 axis MAY regulate ferroptosis in hepatic stellate cells' - 'may', in the authors' own framing of their model. (2) OUR ARROW OMITS AN UPSTREAM STEP: the cascade is 'Xc- inhibition-, GPX4 inhibition-, and GSH depletion-mediated BRD7 UPREGULATION triggers p53 mitochondrial translocation via direct binding with N-terminal transactivation domain' - so BRD7 sits upstream of the mitochondrial p53 our step starts from, and the trigger is the same xc-/GPX4/GSH axis as R07.S1 and R07.S2, which makes this a branch of that route rather than an independent entry. IN VIVO SYSTEM: bile-duct-ligation mouse liver fibrosis with vitamin-A-liposome shRNA delivery - a specific disease model, and still hepatic stellate cells, not our lines." 
+                     "Original ABSTRACT note follows. PubMed abstract. Mitochondrial p53 binds SLC25A28 and raises its activity, "
                      "accumulating redox-active iron and driving ferroptosis. Hepatic stellate "
                      "cells, NOT any of our five lines.",
     },
@@ -529,8 +531,9 @@ SOURCES = {
         "citation": "Forcina GC, Conlon M, Wells A, Cao JY, Dixon SJ. Systematic quantification of "
                     "population cell death kinetics in mammalian cells. Cell Syst. 2017;4:600-610.e6.",
         "pmid": "28601558", "doi": "10.1016/j.cels.2017.05.002", "type": "primary_research",
-        "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. To measure cell DEATH as distinct from growth the authors "
+        "read_method": "PART",
+        "read_note": "PART, 2026-12-05 (D-274): full text via the PMC deposit PMC5509363, 67,545 characters. OUR CLAIM IS NEAR-VERBATIM FROM THE RECORD: the method STACK 'uses live and dead cell markers, high-throughput time-lapse imaging and mathematical modeling to capture the kinetics of cell death'. AND THE PAPER'S MOTIVATION IS EXACTLY L03's PREMISE, which the abstract note did not carry: 'cell death is not examined directly, but rather using bulk biochemical measures of overall population metabolic activity or DNA content. These methods are fast and inexpensive, but SUBJECT TO TECHNICAL CONFOUNDS that can interfere with the analysis of cell death'. A pooled barcode count is such a bulk measure, so this record supports L03 by construction rather than by analogy. Two human cancer lines, 1,800+ compounds." 
+                     "Original ABSTRACT note follows. PubMed abstract. To measure cell DEATH as distinct from growth the authors "
                      "needed live and dead cell markers, high-throughput time-lapse imaging and a "
                      "mathematical model (STACK). This is the cost of the observable our box "
                      "does not sell.",

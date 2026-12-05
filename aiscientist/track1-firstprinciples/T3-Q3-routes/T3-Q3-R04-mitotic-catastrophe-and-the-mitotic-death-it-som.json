@@ -37,8 +37,8 @@
       "source_pmid": "20123995",
       "source_doi": "10.1083/jcb.200905057",
       "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. Chromosome missegregation in diploid human cells causes a cell-cycle delay with nuclear p53 and p21; deleting TP53 permits aneuploid cells to accumulate. Note this is ARREST, not death.",
+      "read_method": "PART",
+      "read_note": "PART, 2026-12-05 (D-274): full text via the PMC deposit PMC2819684, 47,535 characters. CONFIRMED WITH A STRONG INTERNAL CONTROL the abstract note did not carry: missegregation was induced by monastrol washout, then 'Staining intensities for both p53 and p21 were LOW in HCT116 cells that segregated the marked chromosome NORMALLY but were ELEVATED in cells that MISSEGREGATED the marked chromosome' - a within-population comparison, so the effect is not a drug artefact. THE TITLE CONFIRMS THIS IS ARREST AND NOT DEATH: 'Proliferation of aneuploid human cells is LIMITED by a p53-dependent mechanism'. A control also rules out a washout artefact: 'the initial drug washout step does not impair subsequent colony growth'. CELL LINE: HCT116, not our panel.Original ABSTRACT note follows. PubMed abstract. Chromosome missegregation in diploid human cells causes a cell-cycle delay with nuclear p53 and p21; deleting TP53 permits aneuploid cells to accumulate. Note this is ARREST, not death.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "nuclear p53/p21 with a cycle profile; deleting TP53 permits aneuploid cells to accumulate instead",
       "purchasable_in_box": false,
@@ -121,5 +121,5 @@
   ],
   "n_steps": 3,
   "n_steps_unsourced": 0,
-  "n_steps_read_full_or_part": 2
+  "n_steps_read_full_or_part": 3
 }

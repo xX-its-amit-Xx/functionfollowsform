@@ -56,8 +56,8 @@
       "source_pmid": "28601558",
       "source_doi": "10.1016/j.cels.2017.05.002",
       "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. To measure cell DEATH as distinct from growth the authors needed live and dead cell markers, high-throughput time-lapse imaging and a mathematical model (STACK). This is the cost of the observable our box does not sell.",
+      "read_method": "PART",
+      "read_note": "PART, 2026-12-05 (D-274): full text via the PMC deposit PMC5509363, 67,545 characters. OUR CLAIM IS NEAR-VERBATIM FROM THE RECORD: the method STACK 'uses live and dead cell markers, high-throughput time-lapse imaging and mathematical modeling to capture the kinetics of cell death'. AND THE PAPER'S MOTIVATION IS EXACTLY L03's PREMISE, which the abstract note did not carry: 'cell death is not examined directly, but rather using bulk biochemical measures of overall population metabolic activity or DNA content. These methods are fast and inexpensive, but SUBJECT TO TECHNICAL CONFOUNDS that can interfere with the analysis of cell death'. A pooled barcode count is such a bulk measure, so this record supports L03 by construction rather than by analogy. Two human cancer lines, 1,800+ compounds.Original ABSTRACT note follows. PubMed abstract. To measure cell DEATH as distinct from growth the authors needed live and dead cell markers, high-throughput time-lapse imaging and a mathematical model (STACK). This is the cost of the observable our box does not sell.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "THE observable, and its price: STACK-class measurement. This is what the box would have to sell for task 3 to be gradeable.",
       "purchasable_in_box": false,
@@ -139,5 +139,5 @@
   ],
   "n_steps": 4,
   "n_steps_unsourced": 0,
-  "n_steps_read_full_or_part": 0
+  "n_steps_read_full_or_part": 1
 }

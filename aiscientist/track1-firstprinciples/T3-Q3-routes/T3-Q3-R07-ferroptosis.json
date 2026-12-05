@@ -138,8 +138,8 @@
       "source_pmid": "32863216",
       "source_doi": "10.1016/j.redox.2020.101619",
       "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. Mitochondrial p53 binds SLC25A28 and raises its activity, accumulating redox-active iron and driving ferroptosis. Hepatic stellate cells, NOT any of our five lines.",
+      "read_method": "PART",
+      "read_note": "PART, 2026-12-05 (D-274): full text via the PMC deposit PMC7330619, 73,242 characters. CONFIRMED, WITH TWO THINGS THE ABSTRACT NOTE DID NOT CARRY. (1) THE PAPER HEDGES ITSELF: its own summary figure legend reads 'The BRD7-P53-SLC25A28 axis MAY regulate ferroptosis in hepatic stellate cells' - 'may', in the authors' own framing of their model. (2) OUR ARROW OMITS AN UPSTREAM STEP: the cascade is 'Xc- inhibition-, GPX4 inhibition-, and GSH depletion-mediated BRD7 UPREGULATION triggers p53 mitochondrial translocation via direct binding with N-terminal transactivation domain' - so BRD7 sits upstream of the mitochondrial p53 our step starts from, and the trigger is the same xc-/GPX4/GSH axis as R07.S1 and R07.S2, which makes this a branch of that route rather than an independent entry. IN VIVO SYSTEM: bile-duct-ligation mouse liver fibrosis with vitamin-A-liposome shRNA delivery - a specific disease model, and still hepatic stellate cells, not our lines.Original ABSTRACT note follows. PubMed abstract. Mitochondrial p53 binds SLC25A28 and raises its activity, accumulating redox-active iron and driving ferroptosis. Hepatic stellate cells, NOT any of our five lines.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "mitochondrial iron and the rescue when SLC25A28 is knocked down",
       "purchasable_in_box": false,
@@ -248,5 +248,5 @@
   ],
   "n_steps": 9,
   "n_steps_unsourced": 0,
-  "n_steps_read_full_or_part": 6
+  "n_steps_read_full_or_part": 7
 }
