@@ -389,9 +389,20 @@ SOURCES = {
                     "hypoxia-ischemia. Proc Natl Acad Sci U S A. 2013;110:20364-20371.",
         "pmid": "24277826", "doi": "10.1073/pnas.1319661110", "type": "primary_research",
         "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. Tat-Beclin 1 causes death blocked by autophagy inhibition "
-                     "but not by apoptosis or necroptosis inhibition; cardiac glycosides and "
-                     "knockdown of the Na+,K+-ATPase alpha-1 subunit block it. HeLa, rat neurons.",
+        "read_note": "ABSTRACT and title. Tat-Beclin 1 causes death blocked by autophagy "
+                     "inhibition but not by apoptosis or necroptosis inhibition; cardiac "
+                     "glycosides and knockdown of the Na+,K+-ATPase alpha-1 subunit block it. "
+                     "HeLa, rat neurons. ADDED 2026-12-05 (D-266): this note used to stop there, "
+                     "and so recorded only ONE of the three triggers R08.S1 claims - though the "
+                     "citation field beside it carries the title, which names all three, so the "
+                     "support was always in the step record. Making it explicit: the abstract "
+                     "gives 'a subpopulation of nutrient-STARVED cells in vitro' and 'hippocampal "
+                     "neurons of neonatal rats subjected to cerebral HYPOXIA-ISCHEMIA in vivo'. "
+                     "SCOPE LIMIT FOR R08.S3, which the old note did omit outright: knockdown of "
+                     "the alpha-1 subunit 'blocks PEPTIDE AND STARVATION-INDUCED autosis in "
+                     "vitro' - two of the three triggers, not all three - while the cardiac "
+                     "glycosides are the ones shown to act 'in vitro and in vivo'. No full text "
+                     "opened; read method stays ABSTRACT.",
     },
     "yu2002": {
         "citation": "Yu SW, Wang H, Poitras MF, et al. Mediation of poly(ADP-ribose) "
