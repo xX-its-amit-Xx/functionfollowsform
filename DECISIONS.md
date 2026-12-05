@@ -4339,3 +4339,24 @@ The Q2 rebuild had sat in every commit's open list as *"needs 46 structure fetch
 2. **`backbone_geometry`** uses it for proline classes - and that skill **abstains on nearly everything by its own measurement**: 9 of 125 changes, because it found its own branch anti-predictive (fatal rate 16.09% against a 8.77% base rate; negative-claims row 5). In the common-rule run (D-243) it produced **no severity at all**.
 **SO THE REBUILD IS WORTH 0 CHANGES TO ANY VERDICT, NOT "<= 6".** A better input into a zero weight is still zero. The "<= 6" figure presumably counted rows that might become usable after the pipeline corrections - but **usable rows feeding a deliberately zero-weighted term change nothing.** Decided against.
 **THE SHAPE OF THIS RESULT IS WORTH NAMING.** **The obstacle was imaginary, and clearing it revealed the work behind it was never worth doing.** The natural reflex on discovering a false blocker is to immediately do the newly-unblocked work - and that reflex would have spent a day refreshing a table no decision reads. **An unblocked item still has to earn its place.** Three ticks, three items closed (D-255's two and this one), nothing built.
+
+## D-257 (2026-12-05, tick 196): 0 of 10 "still open" items were in BACKLOG.md. The commit footer had become a shadow backlog - and every decision waiting on Amit was in the one place he would never look.
+D-256 noted in passing that the Q2 item *"isn't in BACKLOG.md at all"*. **That was not a one-off.**
+**Read method: OWN-COMPUTATION. Each item from the recurring "STILL OPEN" tail of this loop's commit messages, grepped case-insensitively against `aiscientist/BACKLOG.md` and `DECISIONS.md`.**
+| item | in BACKLOG.md | in DECISIONS.md |
+|---|---|---|
+| ANTHROPIC_API_KEY | **0** | 6 |
+| PHYLO_API_KEY | **0** | **0** |
+| panel 09 | **0** | 1 |
+| sponsor list | **0** | **0** |
+| team doc link | **0** | 2 |
+| Finding 3 | **0** | 3 |
+| Finding 5 | **0** | 1 |
+| E7 | **0** | 17 |
+| experimental-coordinates | **0** | 2 |
+| GIF commits | **0** | 17 |
+**Zero of ten. And two - `PHYLO_API_KEY` and the sponsor list - existed in NO tracked file at all**, only in the prose of commit messages, copied forward from one tick to the next for weeks. Meanwhile `BACKLOG.md` itself held 7 open, 3 partial, 12 done - none of them these.
+**THE MECHANISM: THE COMMIT FOOTER BECAME A SECOND, UNREAD BACKLOG.** Each tick's message ends with a "STILL OPEN" list, and each tick I rewrote that list from the previous one. **It is the list that gets copied, not the list that gets read.** That is precisely how D-256's Q2 item survived twelve ticks on a premise (D: being the constraint) that D-251 had already falsified: nothing ever re-read it against reality, because re-reading a commit footer is not a thing anyone does.
+**AND THE COST IS NOT BOOKKEEPING - IT IS DELIVERY.** Every item on that list that is blocked on Amit was sitting **in the one place Amit would never look.** He reads this project through `BACKLOG.md`, the dashboard, or an email. **A decision recorded only in a commit message is not a decision he has been asked to make.** The standing instruction is to deliver work rather than wait to be read; a shadow list in a commit footer is the exact opposite.
+**THE FIX, MADE THIS TICK.** All ten promoted into `BACKLOG.md` under a **BLOCKED ON AMIT** heading, each with what it needs and my default if he says nothing - including the 18-vs-5 refinement that D-254 recorded as owed. **One is marked for deletion rather than completion**: `PHYLO_API_KEY` has no stated purpose anywhere, and **if nobody can say what an item unblocks, carrying it is worse than dropping it.** `E7`/`D2` are flagged likewise.
+**WHAT THIS TICK DID NOT DO: discover anything.** No measurement, no fact about proteins. **A list started telling the truth about itself**, which is the kind of work that prevents the next twelve wasted ticks rather than producing a number tonight.

@@ -1,5 +1,43 @@
 # Backlog — newest decisions at the top. The loop takes the top unblocked item.
 
+## BLOCKED ON AMIT — added 2026-12-05 (D-257), because NONE of these were in this file
+
+Every item below had been living only in the "STILL OPEN" tail of commit messages. A check this
+tick found **0 of 10 of them present in this file**, and two (`PHYLO_API_KEY`, the sponsor list)
+in no tracked file at all. The commit tail had become a shadow backlog: the list that gets
+copied forward rather than the list that gets read. That is how the Q2 item survived twelve
+ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
+who would read this file or the dashboard, not a commit message.
+
+- [ ] **BUILD THE EXPERIMENTAL-COORDINATES PATH** (D-251..D-254). Default: build it.
+      Worth **18 changes** for the angle-based Ramachandran terms (coverage 178 -> 196 of 346),
+      of which only **5 positions** gain experimental information where there is none today —
+      13 of the 18 already carry an `exp_ss` label. Inputs are validated: 62 of NF1's 90
+      unreachable positions have identity-verified coordinates, 18 from a 2.5 Å-or-better
+      entry, and predicted-vs-experimental angles agree to 6–7° median over 1,392 positions.
+      Requires a source discriminator, a direction-aware confidence field (a B-factor is NOT a
+      pLDDT — 0 of 18 pass a naive `>=70` gate), and `structure_is_predicted` made real and
+      actually read. Emailed on thread `1a2466e6bb759421`; the 18-vs-5 refinement is owed on
+      his reply.
+- [ ] **A GENE ALLOW-LIST ON THE VAL BOX'S PURCHASE PATH** (D-241, D-242). Default: yes.
+      `measured_conditions` is byte-identical in both boxes and includes BRCA1 142, HNRNPU 93,
+      MED12 310. Nothing reads them and the box discloses it in its own public text, so we are
+      protected by disclosure rather than by a rule. Changes box data, so it is his call.
+- [ ] **REWRITE THE TWO GIF COMMITS OUT OF HISTORY** (16.27 MB, 31% of the pack). Default: yes.
+      `git gc` cannot run below ~52 MB free on D:. **Not gating any science** — that premise was
+      wrong (D-251); scratch belongs on C:. Repository hygiene only, and it rewrites history.
+- [ ] **ANTHROPIC_API_KEY** — `harness/judge_run.py` cannot score the stage-3 mechanism rubric
+      without it. The judged score is the one headline number this project has never measured.
+- [ ] **FINDING 3 and FINDING 5** decisions (`FINDINGS-for-team-doc.md`). Finding 4 was retracted
+      (D-214); 3 and 5 have never had a verdict.
+- [ ] **THE TEAM DOC LINK** — findings are written for a document whose address we do not have.
+- [ ] **THE SPONSOR LIST** — existed in no tracked file before this entry.
+- [ ] **PHYLO_API_KEY** — existed in no tracked file before this entry. Purpose to be restated;
+      if nobody can say what it unblocks, it should be struck rather than carried.
+- [ ] **WHETHER SLIDER PANEL 09 STAYS** — a presentation decision, carried since D-0xx.
+- [~] **E7 and D2** — past their window. Carried for completeness; likely to be struck.
+
+
 - [x] ~~**PROTO6: the pending box changes in ONE edit**~~ **BUILT AND TESTED** (D-059): be_editor,
       base_rate and the measured-ceiling text; 0 hard failures, leak audit clean, all four behaviours
       verified on a served box. The measure list was struck - proto5 already published it. REMAINING:
