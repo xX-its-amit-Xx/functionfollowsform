@@ -4514,3 +4514,27 @@ D-267 found that only 4 of R01/R02's 13 sources were reachable and said the figu
 **AND THE PART THAT MATTERS BEYOND BOOKKEEPING: THE UNREACHABLE PAPERS ARE THE FOUNDATIONAL ONES.** The 24 unreachable sources carry the bedrock of the field - `yang1997` (cytochrome c release), `zou1997` and `li1997` (the apoptosome), `enari1998` (the nuclease brake), `wiley1995`, `chinnaiyan1995`, `boldin1996` (the extrinsic receptor and its adaptor), `eldeiry1993`, `oda2000`, `nakano2001` (the p53 arm), `holler2000` and `sun2012` (necroptosis), `martinon2002` (the inflammasome), `certo2006` and `baines2005` and `overholtzer2007` (two steps each). **The newer and more specialised work is open: Redox Biology 2020, Cell Systems 2017, Molecular Cell 2016, PNAS 2013, Hepatology 2016 all have deposits.** **The bedrock does not.**
 **So this bank's deepest claims - the ones about how a cell actually commits to dying - will permanently rest on abstracts, while its peripheral claims can be read in full.** That is the opposite of the distribution anyone would choose, it is a consequence of publishing history rather than of curation, and **no amount of diligence on our side changes it.** The honest response is to carry the ceiling in the record and stop treating abstract-depth on those steps as a defect to be fixed.
 **UNCHANGED AND VERIFIED: 18 routes, 63 steps, 0 unsourced, 0 warnings, 16 of 63 read FULL/PART (25%), 17 of 17 tests pass.** No claim was altered this tick; what changed is what we know about the limit.
+
+## D-269 (2026-12-05, tick 208): D-268's explanation of the ceiling is REFUTED. It is not an era effect (36% vs 38% pre-2000) and not an importance effect (1.21 vs 1.48 steps carried). Reachability is a JOURNAL effect: Cell, Science and Nature are 21 of the 29 unreachable sources.
+D-268 measured the read-depth ceiling correctly at **57%** and then **explained it wrongly**, asserting that *"the unreachable papers are the foundational ones"*, that *"the newer and more specialised work IS open"*, and in the commit that *"depth is inversely correlated with importance."* **I tested that one tick later and it fails.**
+**Read method: OWN-COMPUTATION over the bank's 44 sources - publication year parsed from each citation, steps-carried counted per source, journal parsed from each citation, cross-tabulated against the PMC-availability census of D-268. No fetches.**
+**REFUTATION 1 - NOT AN ERA EFFECT.**
+| | n | median year | pre-2000 |
+|---|---|---|---|
+| reachable | 14 | 2007 | **5 of 14 = 36%** |
+| unreachable | 29 | 2001 | **11 of 29 = 38%** |
+**36% against 38% is no difference.** By decade the shapes match too - unreachable 11/9/8/1 across the 1990s-2020s, reachable 5/3/5/1. **The unreachable pile is about twice as large overall, which is the whole of the raw-count effect I mistook for an age pattern.**
+**REFUTATION 2 - NOT AN IMPORTANCE EFFECT**, by the only proxy available: steps carried per source is **1.21 reachable against 1.48 unreachable**. No meaningful difference, and certainly not the "bedrock versus periphery" split I described.
+**WHAT IT ACTUALLY IS - A JOURNAL EFFECT, and a stark one:**
+| journal | reachable | unreachable |
+|---|---|---|
+| **Cell** | 1 | **12** |
+| **Science** | 0 | **5** |
+| **Nature** | 0 | **4** |
+| EMBO J | 2 | 0 |
+| J Cell Biol | 2 | 1 |
+| Nat Genet, Redox Biol, Hepatology, Mol Cell Biol, Cell Syst | 1 each | 0 |
+**Cell, Science and Nature are 21 of the 29 unreachable sources - 72%.** Every source we hold from a society or specialist journal is reachable.
+**HOW I GOT IT WRONG, because the mechanism is worth naming.** D-268 listed nine unreachable sources **by name** - cytochrome c release, the apoptosome, the nuclease brake, the extrinsic receptor - and those really are foundational and really are in Cell, Nature and Science. **I then generalised from the examples I had chosen to list, which were the memorable ones.** The other fifteen unreachable sources are not famous, and I never looked at them. **That is sampling on salience: the examples that come to mind are selected for being memorable, which is exactly the property that makes them unrepresentative.**
+**AND THE CORRECTED VERSION IS MORE USEFUL THAN THE STORY IT REPLACES.** *"Is it foundational?"* predicts nothing and cannot be evaluated before reading. **"Which journal?" predicts reachability before any fetch is attempted** - so for any future source, its venue tells us whether a full read is even possible. **The ceiling of 57% stands unchanged; only the explanation was wrong.**
+**D-268's ceiling figures are NOT retracted** - 16 read, 3 own-reasoning, 17 reachable, 27 unreachable, 36/63 = 57%. **What is retracted is every sentence in D-268 and its commit about WHY**, and the dashboard panel carrying that story has been withdrawn in place.

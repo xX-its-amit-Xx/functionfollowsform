@@ -189,9 +189,13 @@ who would read this file or the dashboard, not a commit message.
       17.** Measured across all 63 steps: 16 already FULL/PART, 3 OWN-REASONING, **17 weak but
       reachable** via a PMC deposit (14 sources), and **27 (43%) UNREACHABLE** - 24 papers with no
       public deposit whose publishers bar machine reading. **The read-depth ceiling is 36/63 = 57%.**
-      Worse, the unreachable set is the FOUNDATIONAL literature (cytochrome c release, the
-      apoptosome, the extrinsic receptor, the p53 arm, the inflammasome) while the newer specialised
-      work is open. Our deepest claims will permanently rest on abstracts. Do NOT set a read-depth
+      **WHY, corrected 2026-12-05 (D-269): it is a JOURNAL effect, not an era or importance one.**
+      Cell (1 reachable / 12 not), Science (0/5) and Nature (0/4) are **21 of the 29** unreachable
+      sources; every society or specialist journal we cite is reachable. NOT age: 36% of reachable
+      vs 38% of unreachable predate 2000. NOT importance: 1.21 vs 1.48 steps carried per source.
+      D-268's 'the bedrock is locked away' was generalised from the famous examples it happened to
+      list - sampling on salience. Useful consequence: a journal name predicts reachability BEFORE
+      any fetch. Do NOT set a read-depth
       target above 57%, and do not treat abstract depth on those 27 as a fixable defect.
       Original note: curate the known routes first, from primary sources, before generating
       any hypothetical ones.
