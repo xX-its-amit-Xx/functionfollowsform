@@ -943,9 +943,17 @@ ROUTES.append({
                  "source_key": "kingplan_f3"},
     },
     "distinguishing_observable_from_lookalikes":
-        "Caspase-3/7 activity or cytosolic cytochrome c in SINGLE cells, paired with a live/dead "
-        "marker and time-lapse imaging so that the fraction dying is separated from the rate of "
-        "division (the instrument class of forcina2017). A population endpoint cannot do it.",
+        "NEITHER HALF OF THIS DISCRIMINATES R01 FROM R02, and this bank holds the arrows that "
+        "say so (D-276). Caspase-3/7 activity: R02.S5 has caspase-8 inducing pro-caspase-3 "
+        "processing, so R02 produces the same signal. Cytosolic cytochrome c: R02.S6 has "
+        "caspase-8 cleaving BID to tBID at the mitochondrion, which releases cytochrome c, so R02 "
+        "produces that too. WHAT DOES DISCRIMINATE is upstream and exclusionary: caspase-8 "
+        "activity or rescue by FADD loss marks R02 (its own discriminator), so R01 is the case "
+        "with caspase-3/7 activity and cytosolic cytochrome c but WITHOUT caspase-8 activity or "
+        "FADD-dependence. Original text, still correct about the INSTRUMENT: caspase-3/7 activity "
+        "or cytosolic cytochrome c in SINGLE cells, paired with a live/dead marker and time-lapse "
+        "imaging so that the fraction dying is separated from the rate of division (the "
+        "instrument class of forcina2017). A population endpoint cannot do it.",
     "observable_purchasable_in_box": False,
     "box_menu_item": None,
     "indirect_test_in_box":
