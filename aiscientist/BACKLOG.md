@@ -103,7 +103,12 @@
       percentile of that gene's own alignment, and its builder reads no label, no truth column and
       nothing in any box's `private/` (verified from the builder's own text, D-241). There is no
       training set to memorise, so the ESM-2 failure mode is structurally unavailable to it.
-      BUT NOT OVERFITTING IS NOT WORKING: measured on ffff-val, evo_conservation is **+0.036** MCC
+      **AND IT DOES PREDICT (corrected 2026-12-05, D-245): +0.178 MCC on 110 of 125 called
+      changes, 88% coverage, on the WIDE set - the project's best score.** The denial below was a
+      one-set artifact. Unresolved is whether evolutionary information ORDERS severity: the two
+      ranking skills are 0.483/0.465 at n=50 and 0.537/0.522 at n=125 - the SIGN FLIPS, and all four
+      sit inside their chance bands, so that question is open rather than answered negatively.
+      Superseded reading: measured on ffff-val, evo_conservation is **+0.036** MCC
       (coverage 90%, 45 called, ranks nothing so no AUROC); `evo_substitution_prior` **AUROC 0.483**
       and `evo_witness` **0.465**, both BELOW the 0.5 coin, and all inside the 0.335-0.668 chance band
       at n=50. So: cannot overfit, does not predict. ALSO CORRECTED: the audit's '+0.178, best in the
