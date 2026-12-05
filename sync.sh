@@ -146,6 +146,51 @@ for _bp, _label in ((test, "ffff-proto6"), (val, "ffff-val")):
         print(f"  {_label}: its example answer carries every field its results read.")
 PYDRIFT
 
+# ---------------------------------------------------------------- STATE.md staleness guard
+# WHY (D-281). On 2026-12-05 STATE.md was found 83 ticks stale: it still said "nothing committed yet"
+# and "Phase 1 research swarm running", four days after both stopped being true. The standing rules
+# name it the file a successor reads FIRST, so a stale one does not leave them uninformed - it sends
+# them confidently wrong.
+# The diagnosis was structural, not a lapse of care. BRAIN.md and DECISIONS.md stayed current because
+# something WRITES them every tick; STATE.md had no such coupling, so it decayed silently while every
+# other record stayed accurate. This is that coupling. It WARNS and never blocks: refusing to deploy
+# over documentation would strand real work, and the failure this catches is silence, not error.
+python -P - <<'PYSTATE'
+import datetime
+import io
+import os
+import re
+import subprocess
+import sys
+
+if not os.path.exists("STATE.md"):
+    print("  STATE.md: MISSING - the rules require one; a successor has nothing to read first.")
+    sys.exit(0)
+lines = io.open("STATE.md", encoding="utf-8").read().splitlines()
+head = " ".join(lines[:5])
+m = re.search("(20[0-9][0-9])-([0-9][0-9])-([0-9][0-9])", head)
+if not m:
+    print("  STATE.md: no date in its first 5 lines - cannot tell whether it is current.")
+    sys.exit(0)
+stated = datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+try:
+    out = subprocess.run(["git", "log", "-1", "--format=%ad", "--date=short"],
+                         capture_output=True, text=True, timeout=20).stdout.strip()
+    newest = datetime.date(*(int(x) for x in out.split("-")))
+except Exception:
+    sys.exit(0)
+lag = (newest - stated).days
+if lag > 2:
+    print("  STATE.md IS %d DAYS BEHIND the newest commit (%s vs %s). It is the file a successor "
+          "reads first, so a stale one sends them confidently wrong. Update it."
+          % (lag, stated, newest))
+elif len(lines) > 90:
+    print("  STATE.md is current but %d lines - the rule asks for about 80; it is becoming a log."
+          % len(lines))
+else:
+    print("  STATE.md: current (%s), %d lines." % (stated, len(lines)))
+PYSTATE
+
 git add -A
 if git diff --cached --quiet; then echo "nothing to commit"; else
   # A message FILE wins over an argument, for two reasons found the hard way.
