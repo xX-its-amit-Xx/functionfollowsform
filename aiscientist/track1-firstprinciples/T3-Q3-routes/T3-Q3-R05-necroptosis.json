@@ -37,8 +37,8 @@
       "source_pmid": "19524513",
       "source_doi": "10.1016/j.cell.2009.05.037",
       "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. RIP3 is required for TNF-induced programmed necrosis and regulates necrosis-specific RIP1 phosphorylation.",
+      "read_method": "PART",
+      "read_note": "PART, 2026-12-05 (D-272): full text via the PMC deposit PMC2727676, 32,630 characters, targeted extraction of the kinase-direction and complex passages. OUR ARROW'S DIRECTION IS CORRECT AND THE PAPER IS EXPLICIT: 'RIP3 acts upstream to phosphorylate RIP1, which in turn mediates downstream RIP3 phosphorylation. Both RIP3 and the kinase activity of RIP1 are essential for stable formation of the RIP1-RIP3 pro-necrotic complex'. THE IN VITRO ASSAY SETTLES DIRECTIONALITY: 'WT-RIP3 phosphorylated KDRIP1 to a level comparable to that achieved via RIP1 autophosphorylation. In contrast, although WT-RIP1 could undergo autophosphorylation, IT DID NOT PHOSPHORYLATE KD-RIP3'. THREE THINGS THE ABSTRACT DID NOT CARRY. (1) It is MUTUAL, not linear - RIP3 phosphorylates RIP1 'which in turn mediates downstream RIP3 phosphorylation', a second feedback loop this chain-shaped bank cannot express (see D-267). (2) The paper hedges its own strength: 'the level of RIP3-mediated RIP1 phosphorylation was weak, suggesting that other kinases might be involved'. (3) SCOPE: the in vivo arm is vaccinia virus infection - the complex 'was specifically induced in the liver upon vaccinia virus (VV) infection' and 'RIP3-/- mice failed to initiate virus-induced tissue necrosis' - so the organism-level evidence is viral, not general. Original ABSTRACT note follows. RIP3 is required for TNF-induced programmed necrosis and regulates necrosis-specific RIP1 phosphorylation.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "RIPK1/RIPK3 phosphorylation and complex formation",
       "purchasable_in_box": false,
@@ -75,8 +75,8 @@
       "source_pmid": "26853145",
       "source_doi": "10.1016/j.molcel.2016.01.011",
       "source_url": null,
-      "read_method": "ABSTRACT",
-      "read_note": "ABSTRACT via the PubMed API on 2026-12-05; full text not opened. CARRY THE PAPER'S OWN HEDGE: its abstract says how MLKL executes rupture 'remains controversial', so the ARROW (phospho-MLKL executes rupture) is supported while the mechanism of rupture is not settled by this record. RESTORED TO THE BUILDER 2026-12-05 (D-260): this source existed only in the generated JSON, so a rebuild silently reverted the step to unsourced.",
+      "read_method": "PART",
+      "read_note": "PART, 2026-12-05 (D-272): full text via the PMC deposit PMC4769881, 47,490 characters, targeted extraction of the mechanism passages. CORRECTS OUR OWN EARLIER NOTE, WHICH MIS-READ A PROBLEM STATEMENT AS A LIMITATION. The abstract does say 'How MLKL executes plasma membrane rupture upon phosphorylation by RIPK3 remains controversial' - we quoted that correctly - but the NEXT SENTENCE is 'Here, we characterize the hierarchical transduction of structural changes in MLKL that culminate in necroptosis'. 'Remains controversial' is the problem this paper SOLVES, not a hedge on its own result, so the old note understated the record. THE MECHANISM IT GIVES: brace-mediated oligomerization facilitates plasma membrane targeting through LOW-AFFINITY binding of the N-terminal helix bundle to phosphorylated inositol head groups of phosphatidylinositol phosphate (PIP) phospholipids; at the membrane the bundle undergoes a 'rolling over' mechanism exposing HIGHER-AFFINITY PIP sites, giving robust membrane association and displacing the inhibitory brace; PI(4,5)P2 is the preferred PIP. Membrane recruitment 'PRECEDES plasma membrane rupture' - a temporal claim, carried as such - and the induced changes include 'plasma membrane rupture with extravasation of cytosol and organelles'. This source existed only in the generated JSON until D-260 restored it to the builder; a rebuild had silently reverted the step to unsourced.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "plasma-membrane rupture with an intact nucleus (the morphology that defines regulated necrosis)",
       "purchasable_in_box": false,
@@ -140,5 +140,5 @@
   ],
   "n_steps": 4,
   "n_steps_unsourced": 0,
-  "n_steps_read_full_or_part": 0
+  "n_steps_read_full_or_part": 2
 }
