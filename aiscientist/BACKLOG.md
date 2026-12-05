@@ -110,7 +110,12 @@
       carries five residue-specific Ramachandran categories over 19,578 rows (general 9,571, glycine
       2,900, trans-proline 2,448, isoleucine-or-valine 1,637, pre-proline 934), from six Richardson
       contour tables, agreeing 400/400 with an independent implementation. So this item's remaining
-      gap is NOT residue-specificity. The real openings are: **2,088 rows (10.7%) have NO_GEOMETRY**,
+      gap is NOT residue-specificity. **NO_GEOMETRY IS NOW CLOSED TOO (D-249): unfixable by code.** Of its 2,088 rows,
+      2,070 (99.1%) have no usable structure model at all - the coverage problem already measured to
+      its ceiling, NF1 1,020 and BRCA2 954 being 94.5% of it - and the remaining 18 have a structure
+      but no angles, almost certainly chain termini where phi/psi are UNDEFINED rather than missing.
+      So the answer to these is experimental coordinates (the 64 positions of D-236..D-239), not
+      better geometry code. **Track 1's only remaining geometric opening is** that
       and within the general category all 15 pooled installable residues share one verdict (only
       isoleucine can differ) - a precision limit the module declares itself. Original note: extending the existing baseline (missense
       MCC +0.091, 20% of pooled ceiling). Needs a rotation/torsion term.
