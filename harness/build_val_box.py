@@ -128,6 +128,25 @@ def build():
                 shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
             except OSError as e:
                 print(f"  could not remove {n}: {e}")
+    # CARRY FORWARD THIS BOX'S OWN PUBLIC ADDITIONS BEFORE THE TEST BOX OVERWRITES THEM (D-219).
+    # `copytree` below replaces public.json with the test box's, so any entry written FOR the
+    # validation box afterwards is silently lost. On 2026-12-03 that cost the line added in tick 89 -
+    # "THE THREE GENES THIS BOX GRADES HAVE NO FUNCTIONAL ASSAY AT ALL: EEF2, NF1 and FBXO42 have 0
+    # assay rows" - which is the single most useful sentence in this box's public material and is true
+    # of ffff-val and false of ffff-proto6, so it can never come from the copy.
+    # Keep it general: any `assay_coverage` entry present here and absent from the test box is ours,
+    # and goes back at the front. A rebuild that quietly drops a box's own statements about itself is
+    # worse than one that fails, because the box still loads and simply says less than it used to.
+    kept_coverage = []
+    _vp = os.path.join(VAL_BOX, "public.json")
+    if os.path.isfile(_vp):
+        try:
+            _ours = (json.load(open(_vp, encoding="utf-8")).get("assay_coverage") or [])
+            _theirs = set(json.load(open(os.path.join(TEST_BOX, "public.json"),
+                                        encoding="utf-8")).get("assay_coverage") or [])
+            kept_coverage = [e for e in _ours if e not in _theirs]
+        except (OSError, ValueError, KeyError) as e:
+            print(f"  could not read the existing public.json to keep its own entries: {e}")
     os.makedirs(VAL_BOX, exist_ok=True)
     shutil.copytree(TEST_BOX, VAL_BOX, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("*.tar.gz", "runs", ".broadbox", "__pycache__", "local"))
@@ -306,6 +325,11 @@ def build():
         kept.append(f"{r['gene']} {r['ref_aa']}{r['position']}{r['alt_aa']}  log2 fold change "
                     f"{lfc:+.4f}, {ng} guide{'s' if ng != 1 else ''}, so this box labels it {label}")
     pub["anchors"] = kept
+    # put this box's own coverage statements back at the front (D-219)
+    if kept_coverage:
+        pub["assay_coverage"] = kept_coverage + [e for e in (pub.get("assay_coverage") or [])
+                                                 if e not in set(kept_coverage)]
+        print(f"public.json: kept {len(kept_coverage)} assay_coverage entry(ies) of this box's own")
     json.dump(pub, open(os.path.join(VAL_BOX, "public.json"), "w", encoding="utf-8"), indent=1)
     print(f"anchors: kept {sum(1 for a in kept if a not in [str(x) for x in picks])}, "
           f"rebuilt to {len(kept)} from proteins this box does not hold out")
