@@ -65,6 +65,19 @@
 > evolutionary feature or a network prior will not plausibly buy that.**
 >
 > **AIM AT COVERAGE INSTEAD, because coverage is a COUNT and counts have no chance band.**
+> **CORRECTED 2026-12-05 (D-230, D-231). READ THIS BEFORE ACTING ON THE PARAGRAPH BELOW.**
+> The baseline is no longer 146 and the 250 target is **not reachable**. Measured:
+> `physics_verdict` now answers **178 of 346**, and 178 is **exactly the number of changes for
+> which usable, confident structure exists** - EEF2 86/86, NF1 61/61, FBXO42 31/31, no headroom.
+> Of the 168 abstentions, **77 sit below the pLDDT floor of 70** and **91 have no usable model at
+> all**. Sweeping the floor: 60 -> 183, 50 -> 191, 40 -> 207, **no floor at all -> 255**. So 250
+> requires accepting geometry AlphaFold itself marks unreliable or disordered, and even then the
+> answer is 255, not 346. **Do not aim a track at 250.** The honest figures are **178** at the
+> current evidence standard and **191** at the most permissive defensible one. Four pipeline
+> fixes (ticks 134, 165, 169) moved it 146 -> 178; the first three moved it by **zero**, because
+> the binding constraint was a frozen verdict table and not the structure (D-229).
+>
+> **(original, superseded:)**
 > `physics_verdict` answers **146 of 346** validation changes and abstains on 200 - 143 of NF1's 175
 > for want of any AlphaFold model (D-159). Taking that from 146 to 250 is a measurable, defensible
 > gain; moving rho from 0.35 to 0.40 is not. **Any track below should state its target as changes
