@@ -3857,3 +3857,27 @@ HARD_ABSTAIN = {"ref_aa_mismatch_vs_screen_sequence", "no_canonical_position", "
 **ONE CORRECTION TO MY OWN READING, made and then unmade.** I suspected `could_not_evaluate` was a global constant I had been misreading as a diagnosis. **It has two distinct values across the 61** - one shared by the 33 abstentions, one by the 28 calls - so it *is* diagnostic of which group a change is in, identical within a group. **My correction was wrong and the original reading was right.**
 **WHAT IS STILL UNEXPLAINED, stated plainly: the skill reports `no_structure_model` and `annotation_not_usable` for 33 rows that this tick verified carry `annotation_usable: True` and pLDDT >= 70 under the same key the skill uses.** That is a contradiction between a file and a reader of that file, and I have not resolved it.
 **THE TALLY, because it is the honest summary of two ticks: six hypotheses, five refuted by measurement** - score threshold, missing evidence, lookup granularity, stale module, canonical-position keying - **and one open.** The named next action is concrete: **rebuild the four Q-tables from the corrected structure** and re-measure, since one demonstrably carries the old isoform. **That is worth one tick; a seventh hypothesis about the contradiction is not, until the stale inputs are eliminated as a cause.**
+
+## D-229 (2026-12-05, tick 168): RESOLVED. The abstention reads a PRE-BAKED STRING from a fifth table, written against the old isoform. Three ticks, eight explanations, seven refuted - and the answer was one line of code.
+**Read method: resolving `physics_verdict`'s `ROOT`/`FEAT`/`T1` and md5-comparing the file it opens against the one I verified; instantiating its `Store` and probing `self.feat` by the exact key for every file-usable NF1 row; then reading `abstention()` at line 502 where `HARD_ABSTAIN` is consulted; then `Q5-abstain.csv` directly.**
+**THE CAUSE.** `abstention()` does not consult `residue_features.csv` or `residue_annotation.csv` at all:
+```python
+a = st.abst.get(key)                                        # Q5-abstain.csv
+rs = [x for x in (a.get("abstain_reasons") or "").split(";") if x]
+hard = [x for x in rs if x in HARD_ABSTAIN]
+```
+**It reads a stored `abstain_reasons` string and takes it verbatim.** In `Q5-abstain.csv`, modified **2026-12-02** - before every tick of the NF1 work - **1,020 of NF1's 1,248 rows carry `no_structure_model;annotation_not_usable;no_structural_measure`**, computed against the 593-residue isoform. **The verdict is a frozen sentence, not a live evaluation.**
+**WHY THREE TICKS OF MEASUREMENT COULD NOT FIND IT, and this is the part worth keeping: every measurement was correct and none was relevant.** The file did say usable. The score ranges did overlap. The abstentions did carry more terms. The key was right. The md5 matched. The skill's own `self.feat` did contain 438 of 492 usable NF1 rows, the 54 absent being stop-gains it filters by design. **All true, all verified, and all beside the point - because the field deciding the outcome came from a table none of those measurements touched.**
+**THE EIGHT EXPLANATIONS: seven refuted by measurement, one found by reading.**
+| | explanation | outcome |
+|---|---|---|
+| 1 | the score threshold (cut 1.3) | refuted - ranges overlap 0.000-2.6 both ways |
+| 2 | missing evidence | refuted - abstentions carry MORE terms |
+| 3 | lookup granularity (position vs change) | refuted - identical, 61 either way |
+| 4 | a stale loaded module | refuted - fresh load each time |
+| 5 | canonical vs screen position keying | refuted - both tables keyed on screen position |
+| 6 | the skill reading a different file | refuted - same path, **same md5** |
+| 7 | the key absent from the skill's store | refuted - present; the 54 missing are stop-gains, filtered by design |
+| **8** | **a pre-baked `abstain_reasons` string in a fifth table** | **CONFIRMED by reading `abstention()`** |
+**THE LESSON, and it is the sharpest form of one this session keeps meeting: a cached verdict is indistinguishable from a live one until you read the code that emits it.** Seven data measurements cannot tell them apart - that is precisely what makes a stored conclusion dangerous. **The decisive act was not a better measurement; it was reading the twenty lines that make the decision.** D-227 said the next tick should "test rather than reason toward it", and the test that worked was a code read, not a data probe.
+**THE FIX is now exact: rebuild `Q5-abstain.csv` from the corrected structure** (and, for the same reason, the other four Q-tables, one of which still names `AF-P21359-5-F1`). **Not done this tick** - it is a generator run and this tick's budget went on the diagnosis, which was the part nobody had.
