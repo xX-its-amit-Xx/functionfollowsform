@@ -188,7 +188,10 @@ who would read this file or the dashboard, not a commit message.
       established mechanism**. **TARGET CORRECTED 2026-12-05 (D-268): it is NOT 52 steps - it is
       17.** Measured across all 63 steps: 16 already FULL/PART, 3 OWN-REASONING, **17 weak but
       reachable** via a PMC deposit (14 sources), and **27 (43%) UNREACHABLE** - 24 papers with no
-      public deposit whose publishers bar machine reading. **The read-depth ceiling is 36/63 = 57%.**
+      public deposit whose publishers bar machine reading. **The read-depth ceiling is AT MOST 36/63 = 57% (upper bound, D-270).** A PMC
+      deposit record does not mean the deposit serves content: of 6 actually attempted, 4 served and
+      **2 were hollow** (wei2001, deveraux1998). At that rate the true ceiling is nearer 45%. The 9
+      untried deposits must be attempted before the figure is quoted as measured.
       **WHY, corrected 2026-12-05 (D-269): it is a JOURNAL effect, not an era or importance one.**
       Cell (1 reachable / 12 not), Science (0/5) and Nature (0/4) are **21 of the 29** unreachable
       sources; every society or specialist journal we cite is reachable. NOT age: 36% of reachable

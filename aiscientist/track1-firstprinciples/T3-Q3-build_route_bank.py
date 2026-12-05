@@ -703,9 +703,14 @@ SOURCES["deveraux1998"] = {
                 "EMBO J. 1998;17:2215-2223.",
     "pmid": "9545235", "doi": "10.1093/emboj/17.8.2215", "type": "primary_research",
     "read_method": "ABSTRACT",
-    "read_note": "PubMed abstract. States that IAPs 'did not prevent caspase-8-induced proteolytic "
-                 "activation of pro-caspase-3', i.e. the record asserts caspase-8 activates "
-                 "pro-caspase-3. Cytosolic extracts.",
+    "read_note": "ABSTRACT. FULL TEXT NOT-OPENED 2026-12-05 (D-270): the PMC deposit PMC1170566 "
+                 "exists but returns an empty body - 'PMC sent no full text... Some publishers do "
+                 "not let PMC give out their full text as XML'. States that IAPs 'did not prevent "
+                 "caspase-8-induced proteolytic activation of pro-caspase-3', i.e. the record "
+                 "asserts caspase-8 INDUCES that activation; it does not show the cleavage is "
+                 "direct, and the 'directly' in the same sentence belongs to IAP inhibition of "
+                 "active caspase-3. The claim is the CONTRAST ARM of an IAP experiment, not this "
+                 "paper's subject. Cytosolic extracts.",
 }
 SOURCES["kingplan_f3"] = {
     "citation": "aiscientist/track3-network/KING-PLAN.md, fact F3: unweighted mean guide-level LFC "
@@ -942,9 +947,19 @@ ROUTES.append({
         step("R02.S4", "DISC", "CASP8 (caspase-8 / MACH / FLICE), activated",
              "recruits and activates", "boldin1996",
              "caspase-8 activity or cleavage of procaspase-8"),
-        step("R02.S5", "caspase-8", "pro-caspase-3 processed", "cleaves and activates directly",
-             "deveraux1998",
-             "caspase-3/7 activity (DEVD cleavage)"),
+        step("R02.S5", "caspase-8", "pro-caspase-3 processed", "induces the proteolytic "
+             "activation of", "deveraux1998",
+             "caspase-3/7 activity (DEVD cleavage)",
+             note="\"DIRECTLY\" REMOVED 2026-12-05 (D-270). The relation read \"cleaves and "
+                  "activates directly\". The abstract says 'caspase-8-induced proteolytic "
+                  "activation of pro-caspase-3' - induced, not shown to be direct. The word "
+                  "'directly' DOES appear in that sentence, but attached to a different "
+                  "relationship: IAPs 'subsequently inhibited active caspase-3 directly'. The "
+                  "title likewise reserves 'direct' for IAP inhibition. So our arrow had "
+                  "borrowed a qualifier from an adjacent clause about something else. Note also "
+                  "that this claim is BACKGROUND in a paper about IAPs: the activation appears "
+                  "as the contrast arm of an IAP experiment, not as a demonstrated mechanism. "
+                  "FULL TEXT NOT-OPENED: the PMC deposit PMC1170566 returns an empty body."),
         step("R02.S6", "caspase-8", "truncated BID (tBID) at the mitochondrion",
              "cleaves BID, which then translocates and releases cytochrome c", "li1998",
              "cytosolic cytochrome c appearing AFTER caspase-8 activity, and BCL-xL rescue",

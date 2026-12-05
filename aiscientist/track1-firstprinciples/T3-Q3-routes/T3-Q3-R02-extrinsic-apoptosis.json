@@ -106,7 +106,7 @@
       "step_id": "R02.S5",
       "from_molecule": "caspase-8",
       "to_molecule": "pro-caspase-3 processed",
-      "relation": "cleaves and activates directly",
+      "relation": "induces the proteolytic activation of",
       "source": "Deveraux QL, Roy N, Stennicke HR, et al. IAPs block apoptotic events induced by caspase-8 and cytochrome c by direct inhibition of distinct caspases. EMBO J. 1998;17:2215-2223.",
       "source_key": "deveraux1998",
       "source_type": "primary_research",
@@ -114,12 +114,12 @@
       "source_doi": "10.1093/emboj/17.8.2215",
       "source_url": null,
       "read_method": "ABSTRACT",
-      "read_note": "PubMed abstract. States that IAPs 'did not prevent caspase-8-induced proteolytic activation of pro-caspase-3', i.e. the record asserts caspase-8 activates pro-caspase-3. Cytosolic extracts.",
+      "read_note": "ABSTRACT. FULL TEXT NOT-OPENED 2026-12-05 (D-270): the PMC deposit PMC1170566 exists but returns an empty body - 'PMC sent no full text... Some publishers do not let PMC give out their full text as XML'. States that IAPs 'did not prevent caspase-8-induced proteolytic activation of pro-caspase-3', i.e. the record asserts caspase-8 INDUCES that activation; it does not show the cleavage is direct, and the 'directly' in the same sentence belongs to IAP inhibition of active caspase-3. The claim is the CONTRAST ARM of an IAP experiment, not this paper's subject. Cytosolic extracts.",
       "cell_lines_capable": "see route.cell_line_switch",
       "distinguishing_observable": "caspase-3/7 activity (DEVD cleavage)",
       "purchasable_in_box": false,
       "box_menu_item": null,
-      "note": null
+      "note": "\"DIRECTLY\" REMOVED 2026-12-05 (D-270). The relation read \"cleaves and activates directly\". The abstract says 'caspase-8-induced proteolytic activation of pro-caspase-3' - induced, not shown to be direct. The word 'directly' DOES appear in that sentence, but attached to a different relationship: IAPs 'subsequently inhibited active caspase-3 directly'. The title likewise reserves 'direct' for IAP inhibition. So our arrow had borrowed a qualifier from an adjacent clause about something else. Note also that this claim is BACKGROUND in a paper about IAPs: the activation appears as the contrast arm of an IAP experiment, not as a demonstrated mechanism. FULL TEXT NOT-OPENED: the PMC deposit PMC1170566 returns an empty body."
     },
     {
       "step_id": "R02.S6",
