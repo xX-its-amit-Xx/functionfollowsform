@@ -293,8 +293,23 @@ SOURCES = {
         "citation": "Kagan VE, Mao G, Qu F, et al. (Doll S, co-author). Oxidized arachidonic and "
                     "adrenic PEs navigate cells to ferroptosis. Nat Chem Biol. 2017;13:81-90.",
         "pmid": "27842066", "doi": "10.1038/nchembio.2238", "type": "primary_research",
-        "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. Oxidation in ferroptosis occurs on phosphatidylethanolamines "
+        "read_method": "PART",
+        "read_note": "PART, 2026-12-05 (D-262): full text obtained via the PMC deposit PMC5506843 "
+                     "(nature.com redirects automated clients, so the publisher's copy was not "
+                     "fetched); 65,195 characters, read by targeted extraction of the passages on "
+                     "mechanism rather than end to end - hence PART, not FULL. WHAT IT "
+                     "ESTABLISHES: 'lipoxygenases (LOX), among other iron-containing sources of "
+                     "oxidation, can directly oxidize AA- and adrenoyl(AdA)-phosphatidyl"
+                     "ethanolamines (PE) into ferroptotic signals facilitated by ACSL4-driven "
+                     "esterification'; 'A highly organized oxygenation center in the "
+                     "ER-associated compartment'; 'inhibitors of LOX but not COX or CYP450 were "
+                     "effective'. WHAT IT DOES NOT SAY, checked by search over the full text: "
+                     "ZERO instances of 'propagat', 'chain reaction', 'Fenton' or "
+                     "'non-enzymatic'. It explicitly contrasts regio-specific enzymatic products "
+                     "with 'random hydroperoxides as side reaction products', noting radical "
+                     "scavengers act better on the random ones. So the death signal here is "
+                     "ENZYMATIC and species-specific, not a propagating radical chain. "
+                     "Original ABSTRACT note follows. PubMed abstract. Oxidation in ferroptosis occurs on phosphatidylethanolamines "
                      "carrying arachidonoyl or adrenoyl chains; blocking ACSL4 rescues. Note the "
                      "first author is Kagan, not Doll: the paper often cited as 'Doll 2017' in "
                      "this field is a different Nat Chem Biol record (PMID 27842070).",
@@ -1227,10 +1242,19 @@ ROUTES.append({
                   "specific role of iron in ferroptosis remains unclear' and explicitly rules out "
                   "Fenton chemistry, claiming only 'the overwhelming, iron-dependent accumulation "
                   "of lethal lipid ROS' - which is the wording now used - and 'one or more "
-                  "iron-dependent enzymes'. Propagating peroxidation of specific PE species is "
-                  "kagan2017's result, i.e. step R07.S3, five years later. The citation was "
-                  "always correct and the sentence resting on it was not; an identifier check, a "
-                  "DOI check and the abstract all passed it, and only the discussion caught it."),
+                  "iron-dependent enzymes'. CORRECTED AGAIN 2026-12-05 (D-262): D-260 said "
+                  "propagating peroxidation 'is kagan2017's result'. IT IS NOT. kagan2017's full "
+                  "text contains ZERO instances of 'propagat', 'chain reaction' or 'Fenton'; its "
+                  "mechanism is ENZYMATIC and regio-specific - 'lipoxygenases (LOX), among other "
+                  "iron-containing sources of oxidation, can directly oxidize' AA/AdA-PE, at 'a "
+                  "highly organized oxygenation center' - and it explicitly separates those "
+                  "regio-specific products from 'random hydroperoxides as side reaction "
+                  "products'. So propagating peroxidation is in NEITHER paper; it is the folk "
+                  "version of both. What the two records actually do is converge: dixon2012 "
+                  "predicted 'one or more iron-dependent enzymes', and kagan2017 identified one, "
+                  "LOX being iron-containing. The citation was always correct and the sentence "
+                  "resting on it was not; an identifier check, a DOI check and the abstract all "
+                  "passed it, and only the discussion caught it."),
         step("R07.S5", "TFRC (transferrin receptor) + STEAP3",
              "ferrous iron delivered into the cell from transferrin", "takes up and reduces: "
              "STEAP3 is the endosomal ferrireductase of the transferrin cycle", "ohgami2005",
