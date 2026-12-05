@@ -26,7 +26,19 @@ who would read this file or the dashboard, not a commit message.
 - [ ] **REWRITE THE TWO GIF COMMITS OUT OF HISTORY** (16.27 MB, 31% of the pack). Default: yes.
       `git gc` cannot run below ~52 MB free on D:. **Not gating any science** — that premise was
       wrong (D-251); scratch belongs on C:. Repository hygiene only, and it rewrites history.
-- [ ] **ANTHROPIC_API_KEY** — `harness/judge_run.py` cannot score the stage-3 mechanism rubric
+- [ ] **THE JUDGED MECHANISM SCORE IS BLOCKED ON THREE THINGS, NOT ONE (corrected 2026-12-05,
+      D-286).** I told Amit twice that it waits on the API key. **The key is necessary and NOT
+      sufficient.** Verified this tick with `judge_run.py --dry-run`, which calls nothing:
+      1. **ANTHROPIC_API_KEY** - to make the judge's model call.
+      2. **A run that hands in a stage-3 answer.** No run ever has. `judge_run.py` says so itself:
+         *"submission.json does not exist, so this run handed in no answer."* This reconfirms
+         negative-claims row 3 from the other direction.
+      3. **A run that finishes inside its time limit.** `serve.log` for the furthest run gives the
+         cause on every scoring line: *"no score (missing: no final submission; the run ended with
+         time_limit)"*. That is the binding constraint, and it is work rather than a credential.
+      **So handing me the key alone produces no number.** The real next item is a run that completes
+      and submits; the key only matters after that exists.
+      Superseded: ANTHROPIC_API_KEY — `harness/judge_run.py` cannot score the stage-3 mechanism rubric
       without it. The judged score is the one headline number this project has never measured.
 - [ ] **FINDING 3 and FINDING 5** decisions (`FINDINGS-for-team-doc.md`). Finding 4 was retracted
       (D-214); 3 and 5 have never had a verdict.
