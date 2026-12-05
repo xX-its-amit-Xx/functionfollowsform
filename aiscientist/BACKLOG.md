@@ -69,6 +69,14 @@ who would read this file or the dashboard, not a commit message.
       AlphaGenome, CellGemma, Marin, Perturb-seq models, Ensembl VEP, AlphaMissense, stability
       predictors, inverse folding, complex prediction. Brief is aiscientist/FIVE-TRACKS.md. Launch when
       a running workflow finishes; do NOT add a third swarm at WARN with CPU above 55%.
+      **WHAT ACTUALLY BLOCKS THIS, corrected 2026-12-05 (D-285): NOT CPU.** The global rule for WARN
+      permits a swarm only in reduced mode, **'one room or swarm at a time on the whole machine'** -
+      and `registry-claims.md` shows **three live room claims held by other sessions**
+      (room-genyro-evolution 12-02, room-deep-pk-myung 12-02, room-valthos-evals 12-03). So Track 4
+      is blocked by CONCURRENCY, not by load: **at CPU 20% it would still be blocked.** Earlier ticks
+      of mine said 'gated on CPU', which implies it opens when the machine quietens. It does not - it
+      opens when another session finishes a room, which the resource guard cannot predict. Check
+      `registry-claims.md`, not the guard, before concluding this is launchable.
 - [x] ~~Bake the DisMech + functional mechanism vocabulary into proto5~~ **DONE** (D-054): two tiers,
       consequence and mechanism, scored separately; packed and emailed.
 
