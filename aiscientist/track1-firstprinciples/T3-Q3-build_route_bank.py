@@ -284,8 +284,24 @@ SOURCES = {
         "citation": "Yang WS, SriRamaratnam R, Welsch ME, et al. Regulation of ferroptotic cancer "
                     "cell death by GPX4. Cell. 2014;156:317-331.",
         "pmid": "24439385", "doi": "10.1016/j.cell.2013.12.010", "type": "primary_research",
-        "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. GPX4 over- and under-expression modulates the lethality of "
+        "read_method": "PART",
+        "read_note": "PART, 2026-12-05 (D-263): full text via the PMC deposit PMC4076414 (Elsevier "
+                     "bars text and data mining, so the publisher's copy was not fetched); 48,987 "
+                     "characters, targeted extraction of the mechanism and specificity passages, "
+                     "hence PART not FULL. IT IS STRONGER THAN THE ABSTRACT SHOWED. (1) GPX4 "
+                     "among its siblings: 'There are eight isoforms of GPXs in humans... In BJeLR "
+                     "cells, six GPX isoforms are expressed (GPX1, GPX2, GPX3, GPX4, GPX7, and "
+                     "GPX8)... Knockdown of each isoform affected cell viability to varying "
+                     "levels; however, GPX4 knockdown was the most lethal' - so the alternative "
+                     "was TESTED, not assumed. (2) A GPX4-exclusive enzymatic assay: "
+                     "'7alpha-cholesterol-OOH is a specific substrate for GPX4; no other GPX "
+                     "enzyme can catalyze the reduction of 7alpha-cholesterol-OOH'. (3) The "
+                     "abstract's 'directly inhibited' is COVALENT: '(1S, 3R)-RSL3 covalently "
+                     "binds to one or more proteins', targeting 'an enzyme with a nucleophilic "
+                     "active site, such as serine, threonine, cysteine, or selenocysteine' - and "
+                     "GPX4's active site is a selenocysteine. The phrase 'directly inhibit' "
+                     "appears 0 times in the full text. "
+                     "Original ABSTRACT note follows. PubMed abstract. GPX4 over- and under-expression modulates the lethality of "
                      "12 ferroptosis inducers but not 11 other lethal compounds; sensitivity was "
                      "profiled across 177 cancer cell lines.",
     },
@@ -1222,6 +1238,18 @@ ROUTES.append({
                   "coarser than its evidence - correct in outcome, indirect in mechanism. Also "
                   "measured there: inhibiting system L with excess D-phenylalanine did NOT "
                   "sensitise to erastin, so system L blockade is not itself the lethal step."),
+        step("R07.S1c", "RSL3-class inducer (covalent electrophile)", "GPX4 inactivated",
+             "inactivates DIRECTLY, bypassing glutathione and system xc- entirely", "yang2014",
+             "ferroptosis that proceeds WITHOUT glutathione depletion - the observable that "
+             "separates this entry path from R07.S1",
+             note="ADDED 2026-12-05 (D-263) after reading yang2014. The route had only ONE entry "
+                  "path (glutathione depletion) and the record establishes TWO: 'depletion of "
+                  "glutathione causes inactivation of glutathione peroxidases (GPXs) in response "
+                  "to one class of compounds' AND 'GPX4 is directly inhibited by a second class'. "
+                  "The second class does not need system xc- at all - 'RSL3-induced ferroptosis "
+                  "is not dependent on these factors'. This was a MISSING arrow, not a wrong one: "
+                  "a reader of the old route would have expected glutathione depletion as a "
+                  "necessary sign of ferroptosis, and for RSL3-class triggers it is not one."),
         step("R07.S2", "glutathione depletion", "GPX4 inactivated", "inactivates", "yang2014",
              "GPX4 activity, or the shift in lethality when GPX4 is over- or under-expressed",
              note="The discriminating design in the record: GPX4 level modulated the lethality of "

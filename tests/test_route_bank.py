@@ -82,7 +82,11 @@ def test_bank_loads():
     merely goes off.
     """
     assert BANK["n_route_files"] == 18, BANK["n_route_files"]
-    assert BANK["n_steps"] == 62, BANK["n_steps"]
+    # CHANGED from 62 to 63 at tick 202 (D-263): reading yang2014 revealed that R07 had only
+    # one entry path encoded (glutathione depletion) while the record establishes two - the second
+    # being covalent GPX4 inhibition by RSL3-class compounds, which bypasses system xc- entirely.
+    # R07.S1c was added. This change is the RESULT, not an error - read D-263.
+    assert BANK["n_steps"] == 63, BANK["n_steps"]
     assert BANK["n_steps_unsourced"] == 0, BANK["n_steps_unsourced"]
     assert len(BANK["box_menu_at_curation"]) == 13, BANK["box_menu_at_curation"]
 
