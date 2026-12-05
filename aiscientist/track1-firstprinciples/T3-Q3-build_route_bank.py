@@ -52,7 +52,22 @@ SOURCES = {
                     "gateway to mitochondrial dysfunction and death. Science. 2001;292:727-730.",
         "pmid": "11326099", "doi": "10.1126/science.1059108", "type": "primary_research",
         "read_method": "ABSTRACT",
-        "read_note": "PubMed abstract. States cells lacking both Bax and Bak are completely "
+        "read_note": "ABSTRACT only. FULL TEXT NOT-OPENED 2026-12-05 (D-264): the PMC deposit "
+                     "PMC3049805 exists but returns an empty body - 'PMC sent no full text... Some "
+                     "publishers do not let PMC give out their full text as XML' - so nothing "
+                     "beyond the abstract has been read, and the method stays ABSTRACT. TWO "
+                     "THINGS THE ABSTRACT SETTLES. (1) It DOES state the activation mechanism, "
+                     "not merely necessity: 'tBID, the caspase-activated form of a BH3-domain-"
+                     "only BCL-2 family member, TRIGGERS THE HOMOOLIGOMERIZATION of multidomain "
+                     "conserved proapoptotic family members BAK or BAX, resulting in the release "
+                     "of cytochrome c'. So R01.S1's relation is supported AT ABSTRACT LEVEL, and "
+                     "the older note calling this 'necessity, not activation' UNDERSTATED the "
+                     "record. (2) Its tested stimuli are exactly: 'staurosporine, ultraviolet "
+                     "radiation, growth factor deprivation, etoposide, and the endoplasmic "
+                     "reticulum stress stimuli thapsigargin and tunicamycin'. NO ROS AGENT "
+                     "APPEARS IN THAT LIST, which is why R01.S1's from_molecule no longer claims "
+                     "ROS on this source. "
+                     "Original note follows. PubMed abstract. States cells lacking both Bax and Bak are completely "
                      "resistant to tBID-induced cytochrome c release and apoptosis. Mouse cells.",
     },
     "yang1997": {
@@ -760,10 +775,19 @@ ROUTES.append({
         "caspase-3; caspase-3 cuts hundreds of substrates, among them the inhibitor that holds a "
         "DNase shut, and the cell dismantles itself.",
     "steps": [
-        step("R01.S1", "intracellular stress (misfolding, DNA damage, ER stress, ROS)",
+        step("R01.S1", "intracellular stress (misfolding, DNA damage, ER stress)",
              "BAX / BAK1 (BAK)", "activates via BH3-only proteins such as tBID", "wei2001",
              "none at this step: stress itself is not observable in a barcode count",
-             note="The record is mouse cells lacking Bax and Bak, which are COMPLETELY resistant "
+             note="CORRECTED 2026-12-05 (D-264), in two directions. (a) ROS REMOVED from the "
+                  "stress list: wei2001's tested stimuli are exactly staurosporine, UV, growth "
+                  "factor deprivation, etoposide, thapsigargin and tunicamycin - no ROS agent "
+                  "among them. ROS-driven apoptosis may well be real; THIS record does not "
+                  "establish it, and a list is only as sourced as its weakest member. (b) The "
+                  "older note below said this is 'necessity, not activation'. That UNDERSTATED "
+                  "the abstract, which says tBID 'triggers the homooligomerization of... BAK or "
+                  "BAX'. The relation as written is supported at abstract level. Full text "
+                  "NOT-OPENED: the PMC deposit returns an empty body. "
+                  "Superseded note follows. The record is mouse cells lacking Bax and Bak, which are COMPLETELY resistant "
                   "to tBID-induced death. That is a gateway claim, i.e. necessity, not a claim "
                   "about any particular protein's damage."),
         step("R01.S2", "BAX / BAK1 monomers", "homo-oligomeric pore in the outer mitochondrial "
