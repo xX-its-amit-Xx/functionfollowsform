@@ -185,8 +185,12 @@ who would read this file or the dashboard, not a commit message.
       read, extrinsic apoptosis 7 / 0, intrinsic apoptosis 8 / 1, while the 3 best-grounded routes are
       the 3 `definition_only` ones with a single step each. Depth is ANTI-correlated with mechanism.
       By our own standard (established = someone read the passage) **84% of the bank is leads, not
-      established mechanism**. **TARGET CORRECTED 2026-12-05 (D-268): it is NOT 52 steps - it is
-      17.** Measured across all 63 steps: 16 already FULL/PART, 3 OWN-REASONING, **17 weak but
+      established mechanism**. **TARGET MEASURED 2026-12-05 (D-271): it is SEVEN steps.** Not 52 (D-258,
+      wished-for), not 17 (D-268, counted identifiers) - **7**, counting deposits that actually serve
+      a document. All 15 PMC deposits were attempted: **8 serve nothing**. The ceiling is **26/63 =
+      41% MEASURED**, and **37 steps (59%) can never be read past their abstract**. The seven:
+      forcina2017, thompson2010, cho2009, quarato2016, zhang2020, sun2016, frisch1994.
+      Superseded: it is NOT 52 steps - it is 17.** Measured across all 63 steps: 16 already FULL/PART, 3 OWN-REASONING, **17 weak but
       reachable** via a PMC deposit (14 sources), and **27 (43%) UNREACHABLE** - 24 papers with no
       public deposit whose publishers bar machine reading. **The read-depth ceiling is AT MOST 36/63 = 57% (upper bound, D-270).** A PMC
       deposit record does not mean the deposit serves content: of 6 actually attempted, 4 served and

@@ -4556,3 +4556,24 @@ The abstract: *"these IAP family proteins did not prevent **caspase-8-induced pr
 **That is a new defect type, and a quiet one, because the word genuinely is in the source** - a reader checking "does the abstract say 'directly'?" would find it and stop. The check that catches it is *"directly about WHAT?"*
 **Corrected to "induces the proteolytic activation of".** Also recorded: **this claim is the contrast arm of an IAP experiment, not the paper's subject** - the activation is assumed background against which the IAP effect is measured.
 **VERIFIED: 18 routes, 63 steps, 0 unsourced, 0 warnings, read FULL/PART unchanged at 16 of 63 (25%) - correctly, since no full text was obtained - 17 of 17 tests pass.**
+
+## D-271 (2026-12-05, tick 210): the ceiling is MEASURED at 41%, not 57%. 8 of 15 PMC deposits serve nothing. The reading target is SEVEN steps - having been 52, then 17, then this.
+D-270 left the ceiling as an upper bound and named the work: **attempt every untried deposit.** Done - all 13 in one call, 366 KB persisted to disk, emptiness tested programmatically so no article content entered context.
+**Read method: OWN-COMPUTATION over the tool's own returned payload - `len(full_text)` per article - plus the service's explicit message naming the empty ones. No article was read this tick; this is a reachability measurement, not a reading.**
+**THE RESULT: of 13 untried deposits, 7 SERVED and 6 served NOTHING.** The service said so itself: *"PMC sent no full text for PMC394672, PMC479737, PMC2156108, PMC1170170, PMC3870705, PMC40985."*
+**With `wei2001` (D-264) and `deveraux1998` (D-270), that is 8 of 15 PMC deposits - 53% - which exist as records but serve no document.**
+**THE MEASURED CEILING:**
+| | steps |
+|---|---|
+| already read FULL or PART | **16** |
+| OWN-REASONING (needs no source) | 3 |
+| weak, deposit **verified to serve** | **7** - forcina2017, thompson2010, cho2009, quarato2016, zhang2020, sun2016, frisch1994 (one step each) |
+| weak, **unreachable** | **37** |
+**=> 26 of 63 = 41%. Unreachable: 37 steps = 59%.**
+**THE TARGET'S HISTORY IS THE FINDING.** D-258 set it at **52**. D-268 measured **17** reachable (counting deposit records). D-271 measures **7** (counting deposits that serve). **Each narrowing came from testing something previously inferred:**
+- **52** counted the steps we *wished* to read.
+- **17** counted *identifiers*.
+- **7** counts *documents that arrive when asked for*.
+**AND THE SHAPE OF THE ERROR IS THE SAME ONE THREE TIMES RUNNING.** D-265's regex took negation words for negative claims. D-269's explanation took memorable examples for the distribution. D-268's census took a PMC ID for a readable paper. **All three were proxies accepted as the quantity they stand for, all three were cheap to compute, and all three felt like measurements.** The 57% was not a cautious estimate that drifted - **it was a proxy reported as a fact**, and it was 16 points wrong.
+**WHAT THIS MEANS FOR THE BANK, stated without softening: 59% of its mechanistic claims can never be read past their abstract.** Not for want of effort or budget - the documents are not served to anyone programmatically. **The honest posture is to treat abstract depth on those 37 steps as a permanent property of the evidence base, record it where a reader will see it, and spend the remaining effort on the seven that can be settled.**
+**VERIFIED UNCHANGED: 18 routes, 63 steps, 0 unsourced, 0 warnings, 16 of 63 read FULL/PART, 17 of 17 tests pass.** No claim altered this tick.
