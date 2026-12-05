@@ -3984,3 +3984,22 @@ D-234 found 26 experimental structures and stopped at the record, flagging that 
 | 1nf1 | 9-107, 134-206, 215-266, 288-306, 316-332 | 1198-1551 |
 **I compared entity residue numbers against UniProt positions.** For 7pgp the two coincide - it is full-length, so its segments are genuinely in UniProt frame and the 42 stands - but **the X-ray entries' contribution is unmeasured, not zero**, and they cover UniProt 1566-1837, which overlaps the 22-change gap at 1599-1844 exactly. **So the true figure is >= 42 and plausibly around 64**; settling it needs SIFTS residue-level mapping, one more call.
 **AND IT ONLY FAILED SAFE BY LUCK: every position tested is >= 1588 while the entity numbers stop at 332, so no false match occurred.** Had the unusable positions been lower, the comparison would have returned confident nonsense. **This is the same class of error as the +21 isoform offset that started the whole arc - two numbering frames, silently compared - and it is the second time this session that a frame mismatch produced a plausible answer.**
+
+## D-236 (2026-12-05, tick 175): frame-corrected, 64 of NF1's 90 AlphaFold-unreachable positions have measured coordinates - exactly the figure predicted before measuring. It is a floor, and it is not yet an improvement.
+D-235 established 42 from one entry, identified its own frame error, and predicted *">= 42 and plausibly around 64"*. **The measurement gives 64.**
+**Read method: PDBe's `mappings/P21359` (SIFTS), which carries BOTH frames per segment - `unp_start/unp_end` beside `start/end.residue_number` - then `pdb/entry/polymer_coverage/{id}` for observed segments in entity numbering, translated through the per-segment offset. 26 entries, ~27 calls, generic client name, nothing downloaded (D: at 0.1 GB). DATABASE-RECORD.**
+**THE FRAME TRANSLATION, which is what D-235 lacked.** For 2e2x chain A, SIFTS gives `unp 1566-1837` against entity `6-277`: offset **1560**, and 277 + 1560 = 1837. **Each segment's offset is computed and then CHECKED** - any segment where `entity_end + offset != unp_end` is refused rather than guessed at. **25 of 47 segments were refused on that test**, and only 11 of 26 entries yielded usable coverage.
+**THE RESULT:**
+| | |
+|---|---|
+| NF1 unusable positions | **90** (D-235's 91 counted *changes*; some share a position) |
+| **with observed experimental coordinates** | **64** |
+| without, even across all entries | **26**, starting at 2461 - the 2459-2600 gap |
+| last tick's single-entry figure | 42 |
+**64 is a FLOOR, not an estimate**, because refusing 25 inconsistent segments and losing 15 entries can only lose coverage, never invent it.
+**THREE THINGS THIS NUMBER IS NOT, stated with it rather than after it.**
+1. **Not an improvement.** Nothing in the pipeline consumes experimental coordinates today. `physics_verdict` reads `uniprot_exp_ss` and emits `geom_experimental_helix_interior`, so *experimental secondary structure* is in play - but **per-residue experimental geometry from a PDB entry is unbuilt work**, and until it exists the 64 are a lead, not a gain.
+2. **Not uniform in quality.** The full-length maps run **3.1 to 6.25 A**. At 3.1 A a backbone dihedral is sound; **at 4 A and beyond a side-chain rotamer is not**, and our measures include buried-bulk and salt-bridge terms that need side chains. **So these 64 would support some of our measures and not others**, and treating them as equivalent to a 2.2 A X-ray structure would be exactly the overclaim this project keeps catching.
+3. **Not finished.** Fifteen entries contributed nothing, through refused mappings or unavailable coverage.
+**WHAT IT IS: the better lead by a wide margin.** The AlphaFold arc - eleven ticks, four pipeline repairs - bought **+32 changes**. **Reading two public records bought a floor of 64 positions**, and experimental geometry is a measurement, so it is not subject to the pLDDT floor that costs 77 changes elsewhere.
+**AND THE METHOD POINT: this came from asking what our measure could not represent.** D-231 declared a ceiling from "does an AlphaFold model cover this position". **Four ticks later the same question against a different source has roughly doubled the available structure.** The prediction of ~64 before measuring is the part that makes this trustworthy rather than lucky - it followed from knowing *which gap* the X-ray entries covered.
