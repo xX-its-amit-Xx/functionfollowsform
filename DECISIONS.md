@@ -4003,3 +4003,19 @@ D-235 established 42 from one entry, identified its own frame error, and predict
 3. **Not finished.** Fifteen entries contributed nothing, through refused mappings or unavailable coverage.
 **WHAT IT IS: the better lead by a wide margin.** The AlphaFold arc - eleven ticks, four pipeline repairs - bought **+32 changes**. **Reading two public records bought a floor of 64 positions**, and experimental geometry is a measurement, so it is not subject to the pLDDT floor that costs 77 changes elsewhere.
 **AND THE METHOD POINT: this came from asking what our measure could not represent.** D-231 declared a ceiling from "does an AlphaFold model cover this position". **Four ticks later the same question against a different source has roughly doubled the available structure.** The prediction of ~64 before measuring is the part that makes this trustworthy rather than lucky - it followed from knowing *which gap* the X-ray entries covered.
+
+## D-237 (2026-12-05, tick 176): the 64 split 21 / 43 by resolution - full measure set against backbone only. The lead is now a specification, and the banding thresholds are flagged as rules of thumb.
+D-236 listed "not uniform in quality" as the second caveat on its 64 and named the resolution question as the open work. **Resolution decides which geometry may be trusted, so the useful question is not how many positions have a structure but which of OUR measures each one can carry.**
+**Read method: as D-236 - PDBe SIFTS for the frame translation, `polymer_coverage` for observed segments - plus `mappings/best_structures/P21359` for each entry's resolution, then the BEST (lowest) resolution observing each position. DATABASE-RECORD; nothing downloaded.**
+**THE SPLIT, taking the sharpest entry that observes each position:**
+| resolution | positions | what it supports | entries |
+|---|---|---|---|
+| **<= 2.5 A** | **21** | side chains, hydrogen bonds, salt bridges - everything | `2d4q` 2.3 A |
+| **2.5 - 3.5 A** | **43** | backbone dihedrals sound; **side chains unreliable** | `7pgp` 3.1 A, `7pgu` 3.3 A |
+| 3.5 - 4.5 A | 0 | - | - |
+| > 4.5 A | 0 | - | - |
+**Nothing lands below 3.5 A because a sharper entry always wins the per-position minimum** - the 4.0-6.25 A maps add no position that a better one does not already cover.
+**AND IT MAPS ONTO OUR OWN TERM VOCABULARY, which is what makes it a specification rather than a statistic.** From `physics_verdict`'s weights: `rama_outlier` (1.00) and `rama_downgrade` (0.30) read **backbone dihedrals** - **all 64 positions would support them**. `salt_reversal` (1.00) needs a named partner's charged side chain, and `chem_buried_bulk` needs side-chain volume in a packed core - **21 positions would support those**. `helix_interior` (0.60) is secondary structure, so **all 64**.
+**So the honest offer is two numbers, not one: 64 positions for backbone and secondary-structure measures, 21 for the full set.** Reporting "64 positions have experimental structure" would invite the chemistry terms to be computed on 43 positions where the side chains are not reliably placed - **which is precisely the overclaim D-236 warned against, one tick later.**
+**AND THE THRESHOLDS ARE MINE, NOT A SOURCE'S.** The resolutions come from the record; **the 2.5 / 3.5 / 4.5 A bands are conventional crystallographic rules of thumb that I did NOT read anywhere this run.** They are reasonable and widely used, and they are also exactly the kind of number that hardens into a citation if nobody says otherwise. **If any decision rests on the 21-versus-43 boundary, the threshold needs a source before the decision does.**
+**STILL OPEN, unchanged and now better specified: nothing in the pipeline consumes per-residue experimental geometry.** The 64 and the 21 are both leads until that exists - but the build now has a target shape: backbone terms for 64, chemistry terms for 21, and a resolution field carried per position so the distinction cannot be lost downstream.
