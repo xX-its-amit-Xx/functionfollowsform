@@ -356,3 +356,69 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+def test_generated_json_matches_its_builder():
+    """The generated route files must agree with the BUILDER that generates them.
+
+    WHY THIS EXISTS, and it is the second time this bug class has cost us something.
+
+    D-221 found a warning that had been fixed in the generated JSON and not in the builder, so the
+    next rebuild resurrected it. The rule written then: change the BUILDER, because a rebuild
+    cannot undo what the builder knows. At tick 199 a later tick of mine broke that rule in the
+    other direction - two arrows (R02.S1b, R05.S4) were SOURCED in the generated JSON only, so the
+    rebuild silently reverted both to `none_opened`. `test_bank_loads` caught it, but only because
+    it happens to pin the unsourced count: a JSON-only edit that did not change that one number
+    would have survived unnoticed until the next rebuild erased it.
+
+    This test closes the class rather than the instance. It imports the builder (which is
+    side-effect free - every write sits behind `if __name__ == "__main__"`), derives what the
+    builder BELIEVES each step's source, endpoint and read method to be, and compares that against
+    what the shipped JSON actually says. A divergence means someone edited a generated file
+    directly, and names the step.
+
+    It is not a rebuild-and-diff: that would rewrite 18 files as a side effect of running the test
+    suite, and a test that mutates the repository to check it is a worse trade than this one.
+    """
+    import importlib.util
+    import os
+    import sys
+
+    path = os.path.join(_ROOT, "aiscientist", "track1-firstprinciples",
+                        "T3-Q3-build_route_bank.py")
+    spec = importlib.util.spec_from_file_location("_t3q3_builder", path)
+    builder = importlib.util.module_from_spec(spec)
+    sys.modules["_t3q3_builder"] = builder
+    spec.loader.exec_module(builder)
+
+    expected = {}
+    for route in builder.ROUTES:
+        for st in route.get("steps") or []:
+            src = builder.SOURCES.get(st.get("source_key")) or {}
+            expected[st["step_id"]] = (
+                st.get("source_key"),
+                st.get("to_molecule"),
+                src.get("read_method"),
+            )
+
+    actual = {}
+    for route in BANK["routes"].values():
+        for st in route.get("steps") or []:
+            actual[st["step_id"]] = (
+                st.get("source_key"),
+                st.get("to_molecule"),
+                st.get("read_method"),
+            )
+
+    assert set(expected) == set(actual), (
+        "step ids differ between builder and generated JSON: "
+        f"builder-only {sorted(set(expected) - set(actual))}, "
+        f"json-only {sorted(set(actual) - set(expected))}"
+    )
+
+    drift = {k: {"builder": expected[k], "json": actual[k]}
+             for k in expected if expected[k] != actual[k]}
+    assert not drift, (
+        "GENERATED JSON HAS DRIFTED FROM ITS BUILDER. Someone edited a route file directly; a "
+        "rebuild will silently discard that edit. Fix the BUILDER, then rebuild. Drifted: "
+        f"{drift}"
+    )
