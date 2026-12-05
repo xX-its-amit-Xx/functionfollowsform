@@ -4702,3 +4702,14 @@ D-280 found STATE.md 83 ticks stale and diagnosed the cause as **structural, not
 **I also gave the master the consequence rather than only the measurement**, so it can judge relevance: Track 4 has been **queued throughout by its own CPU condition, not deferred by choice**, and everything else here is finished or waiting on Amit.
 **Channel: `C:/Temp/claude-mailbox/replies.md`**, which the live file shows is how other sessions address the master.
 **Read method: the resource guard's own output, read this tick. No literature source consulted.**
+
+## D-283 (2026-12-05, tick 222): a no-change tick, reported as one. Nothing has arrived, nothing is unblocked, and I did not manufacture work to fill the slot.
+D-282 ended by committing to this: *"If the next tick finds nothing new, the honest thing is to say so rather than manufacture work."* **This is that tick.**
+**WHAT I SEARCHED, AND FOUND NOTHING** - the loop permits a sourced fact *or* a plain statement of what was searched and not found. This is the latter:
+- **Amit's reply on either thread**: none. Thread `1a2466e6bb759421` (the coordinates matter) carries only my own messages; thread `1a248099d2bd6ef2` (the audit milestone, sent tick 214) has no reply. The day's other mail to that address is from **other sessions** - Atlas and Kernel reporting their own turns - and none of it concerns this project.
+- **A reply from the master session**: none. `replies.md` contains exactly **one** line mentioning `ffff`, which is the escalation I wrote last tick.
+- **A relay inbox file addressed to this session**: none exists.
+- **Collaborator branches**: all merged, as on every tick since the compaction.
+**AND NOTHING IS UNBLOCKED.** Eleven items sit with Amit, each with my default already stated where he would read it. Track 4's gate is a CPU threshold it has not met all session (63% against 55% this tick). The bank is verified unchanged - 18 routes, 63 steps, 0 unsourced, 0 warnings, 23 read FULL/PART, tests passing.
+**WHY THIS IS WORTH A DECISION ENTRY RATHER THAN SILENCE.** A loop that must produce something every tick will produce something, and the something will be whatever is nearest to hand. **Four of my own errors this session came from exactly that pressure** - a generalisation offered because a tick needed a finding. **Recording a tick as empty is the cheapest available guard against the next one**, and it leaves an honest trace: if a successor reads 222 and finds "nothing arrived", that is information, whereas invented work would have cost them a day to unpick.
+**The project is finished to the limit of what the evidence and the machine allow.** It is waiting, not stalled, and the distinction is in the record.

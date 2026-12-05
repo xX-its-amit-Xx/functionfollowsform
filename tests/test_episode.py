@@ -29,6 +29,20 @@ from mechanismbox.policies import POLICIES  # noqa: E402
 from mechanismbox.run import CHECKPOINTS, build_view, run_episode  # noqa: E402
 
 TSV = Path(os.environ.get("MECHANISMBOX_TSV") or ROOT / "all_genes_mutation_hits.tsv")
+# ADDED 2026-12-05 (D-283). This module reads TSV at IMPORT time, so when the file is absent
+# pytest fails during COLLECTION and the whole suite reports an error rather than a skip. The
+# file has never been in this repository - it is the Broad screen table that the project's own
+# early STATE.md recorded as "Data access needed... (path, not in repo)". So these tests have
+# been erroring since they were written, and running `pytest tests/test_route_bank.py` alone
+# hid that for many ticks. Skipping with a stated reason is the honest state: the data is not
+# mine to supply, and a skip says so where a collection error says only that something broke.
+# Set MECHANISMBOX_TSV to the table's path to run these.
+if not TSV.exists():  # noqa: E402
+    import pytest  # noqa: E402
+    pytest.skip(
+        "needs the Broad screen table %s (set MECHANISMBOX_TSV); never present in this repo"
+        % TSV.name, allow_module_level=True)
+
 FIXTURES = Path(
     os.environ.get(
         "SANDBOX_EVAL",
