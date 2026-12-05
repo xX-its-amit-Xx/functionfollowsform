@@ -3836,3 +3836,24 @@ D-226 left a measured gap: NF1's data supports **61** changes with a usable, con
 **WHAT THE 33 DO CARRY, and it is the whole remaining puzzle: every one reports `could_not_evaluate: ['no_structure_model', 'annotation_not_usable', ...]` and an `abstained`-family term** - for rows this tick verified as usable with pLDDT >= 70. The 28 called ones report no such thing; their only `could_not_evaluate` is about whether the cytosine was edited.
 **SO THE SKILL IS CONSULTING SOMETHING OTHER THAN THE TABLE WE REBUILT, and I have not found what.** The two candidates left: a **third structure source** beyond the two CSVs it names at lines 233 and 239, or a **position-key mismatch** - `residue_annotation.csv` is keyed to the screen's 2,818 positions while the skill may look up `canonical_position`, which for NF1 needs the +21 offset above residue 1402 (D-188). **The second would explain the pattern exactly, and it is one query to test.**
 **WHY I STOPPED.** Four hypotheses in one tick, each plausible, each refuted by its own measurement. **A fifth guess costs as much as the first four and the prior is now against me.** The next tick should test the canonical-position hypothesis directly rather than reason toward it - which is D-226's own rule applied to myself: measure what the consumer actually reads before assuming which table it is.
+
+## D-228 (2026-12-05, tick 167): tested D-227's hypothesis and refuted it. Found the MECHANISM of the abstention and four more stale inputs - but not the cause. Two ticks, six hypotheses, five refuted and one open.
+**Read method: `aiscientist/skills/physics_verdict.py` lines 230-245 (how each table is keyed) and the `HARD_ABSTAIN` definition; then the NF1 coverage and modification dates of the four auxiliary tables it loads; then each result's `could_not_evaluate` and `reasons[]` on exactly the 61 good-data NF1 changes.**
+**D-227'S HYPOTHESIS IS WRONG.** I predicted a canonical-vs-screen position mismatch. **Both tables are keyed on the screen's own positions** - `self.feat` by `(gene, position, alt_aa)` and `self.annot` by `(gene, position)`, both through `inum(r["position"])`. No canonical conversion is involved in the lookup.
+**BUT THE READ FOUND THE MECHANISM, which three measurements had been circling:**
+```python
+HARD_ABSTAIN = {"ref_aa_mismatch_vs_screen_sequence", "no_canonical_position", "no_structure_model",
+                "structure_residue_identity_mismatch", "annotation_not_usable", "no_structural_measure"}
+```
+**A term in that set forces an abstention regardless of score.** That explains, at once, every pattern D-227 measured and could not account for: **the score ranges overlap** (the score is not consulted), **the abstentions carry more terms than the calls** (chemistry terms *plus* a hard-abstain term), and **the 1.3 cut is irrelevant** to them.
+**AND IT FOUND FOUR MORE INPUTS, none regenerated when I rebuilt the first two:**
+| table | NF1 rows | positions | entry | modified |
+|---|---|---|---|---|
+| `Q1-rama_rows.csv` | 1,248 | 6-2804 | - | 2026-12-02 |
+| **`Q2-proline_classes.csv`** | 120 | 6-2533 | **AF-P21359-5-F1** | 2026-12-02 |
+| `Q3-branch_rows.csv` | 1,248 | 6-2804 | - | 2026-12-02 |
+| `Q4-partner_table.csv` | 6 | 544 only | - | 2026-12-02 |
+**`Q2-proline_classes.csv` still names the old 593-residue isoform**, and all four predate every tick of the NF1 work. **But Q1 and Q3 span positions to 2804 - wider than my rebuilt tables - so coverage alone does not explain 33 abstentions**, and I have not shown that any of these four causes them.
+**ONE CORRECTION TO MY OWN READING, made and then unmade.** I suspected `could_not_evaluate` was a global constant I had been misreading as a diagnosis. **It has two distinct values across the 61** - one shared by the 33 abstentions, one by the 28 calls - so it *is* diagnostic of which group a change is in, identical within a group. **My correction was wrong and the original reading was right.**
+**WHAT IS STILL UNEXPLAINED, stated plainly: the skill reports `no_structure_model` and `annotation_not_usable` for 33 rows that this tick verified carry `annotation_usable: True` and pLDDT >= 70 under the same key the skill uses.** That is a contradiction between a file and a reader of that file, and I have not resolved it.
+**THE TALLY, because it is the honest summary of two ticks: six hypotheses, five refuted by measurement** - score threshold, missing evidence, lookup granularity, stale module, canonical-position keying - **and one open.** The named next action is concrete: **rebuild the four Q-tables from the corrected structure** and re-measure, since one demonstrably carries the old isoform. **That is worth one tick; a seventh hypothesis about the contradiction is not, until the stale inputs are eliminated as a cause.**
