@@ -4224,3 +4224,23 @@ Per gene: **NF1 1,020, BRCA2 954**, PELP1 96, BAX 6, ERBB2 6, STEAP3 6. **NF1 an
 - The 2,070 are **the AlphaFold coverage problem we have already measured to its ceiling** (D-231: 178 at the current standard, 191 at the most permissive defensible one, 255 with no confidence floor at all). **NF1's 1,020 is the same 1,020 that D-229's frozen verdict table carried.** Better code cannot recover them; **the real answer to these is the 64 experimental-coordinate positions of D-236 to D-239**, which is already the open build.
 - The 18 are **almost certainly chain termini**: the first residue of a chain has no phi and the last has no psi, because each angle needs a neighbouring residue that does not exist. **For those rows the angles are not missing - they are undefined.** 18 rows over 6 genes is about 3 per gene, which is the right order for termini times installable alternates. **NOT VERIFIED this tick** (it needs a position-against-`protein_length` check) **because the guard halted; recorded as inference, not measurement.**
 **WHAT THIS MEANS FOR TRACK 1.** D-248 left two openings after retracting D-247: the NO_GEOMETRY rows and the declared general-category precision limit. **The first is now closed as unfixable-by-code.** So Track 1's only remaining geometric opening is the precision limit the module already declares - and that is a statement about 15 pooled residues sharing one verdict, which is a real limit but a narrow one. **Track 1 has less headroom in geometry than the backlog implied, and the honest next move for coverage is experimental coordinates, not a better torsion term.**
+
+## D-250 (2026-12-05, tick 189): the 18 are verified as C-terminal residues - psi is undefined there, not missing. All 2,088 NO_GEOMETRY rows are now explained, none is fixable by code, and the geometry track closes.
+Guard re-checked first: **WARN, not HALT** (commit charge 91% -> 86%, RAM free 14% -> 16%), so the deploy D-249 held is released. **Noted: `Devin pid 13336` holds 7.5 GB; another session's process, untouched.**
+D-249 closed the NO_GEOMETRY item but flagged one inference: that its residual 18 rows were chain termini, *"NOT VERIFIED this tick ... recorded as inference, not measurement."* **Verified now.**
+**Read method: OWN-COMPUTATION over `Q1-rama_rows.csv`, comparing each row's `position` against its own `protein_length` column - a field the table already carried, found by the D-248 header rule.**
+**ALL 18 ARE THE LAST RESIDUE OF THEIR PROTEIN:**
+| gene | position / length | change | rows |
+|---|---|---|---|
+| BAX | **192 / 192** | G->S | 6 |
+| ERBB2 | **1255 / 1255** | V->M | 6 |
+| STEAP3 | **488 / 488** | V->I | 6 |
+Three proteins, each at its C-terminal residue, six condition-rows apiece.
+**THE MECHANISM, and it is specific.** The two backbone rotations are **phi** (about the nitrogen-to-central-carbon bond) and **psi** (about the central-carbon-to-carbonyl bond). **Measuring psi requires the backbone nitrogen of the NEXT residue** - it is a dihedral across four atoms, the last of which belongs to the following residue. **At a protein's final residue there is no following residue, so psi is undefined.** The table reports no geometry because there is no geometry to report. **This is an undefined quantity correctly recorded as absent, not a data gap.**
+**AND THE VERIFICATION CORRECTED THE GUESS.** D-249 said *"the first residue of a chain has no phi and the last has no psi"*, naming both ends. **Only the C-terminal case occurs: 18 of 18, with not one first residue.** The symmetric statement was right as physics and wrong as a description of this table - plausible, half-applicable, and exactly the kind of thing that survives unchecked. **One command separated the two.**
+**SO THE FULL ACCOUNTING OF THE 10.7%, with no inference left:**
+| n | cause | fixable by code? |
+|---|---|---|
+| 2,070 | no structural model at all (NF1 1,020 + BRCA2 954 = 94.5%) | **No** - already at its measured ceiling (D-231) |
+| 18 | C-terminal residue, psi undefined | **No** - the quantity does not exist |
+**THE GEOMETRY TRACK CLOSES, AND CLOSING IT WAS MOSTLY SUBTRACTION.** D-247 claimed the torsion term needed rebuilding - **retracted** (D-248: five residue-specific categories already built, cross-checked 400/400). D-248 then named NO_GEOMETRY as an opening - **closed** (D-249, D-250: none of it is a defect). **What remains is the narrow precision limit the module declares itself**: 15 pooled installable residues sharing one verdict inside the general category. **The honest place to spend effort on coverage is experimental coordinates, not better arithmetic on angles that do not exist.**
