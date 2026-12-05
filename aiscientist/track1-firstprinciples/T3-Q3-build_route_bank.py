@@ -1047,8 +1047,15 @@ ROUTES.append({
              "receptor pathway.", "source_key": "none_opened"} for ln in ALL_LINES
     },
     "distinguishing_observable_from_lookalikes":
-        "Caspase-8 activity, or rescue by a caspase-8 inhibitor or FADD loss, measured per cell "
-        "with a live/dead marker.",
+        "Caspase-8 activity, measured per cell with a live/dead marker. CAUTION ADDED 2026-12-05 "
+        "(D-277): this field also offered 'rescue by FADD loss', and FADD LOSS DOES NOT "
+        "DISCRIMINATE - R05.S1 in this same bank produces 'FADD + RIPK1 kinase-dependent necrotic "
+        "death', so FADD loss would rescue necroptosis too. The caspase-8 half DOES discriminate, "
+        "and for a reason worth keeping: R05.S1's trigger is a death receptor WITH CASPASES "
+        "INHIBITED, and R05's own discriminator notes that a pan-caspase inhibitor makes "
+        "necroptosis WORSE. So caspase-8 activity marks R02 and its absence-under-inhibition "
+        "marks R05. Same structural flaw as R01's (D-276): a disjunction one of whose branches "
+        "names a signal a sibling route also produces.",
     "observable_purchasable_in_box": False,
     "box_menu_item": None,
     "indirect_test_in_box":
