@@ -3743,3 +3743,21 @@ Finding 6's drift was in `ffff-val/examples/submission.json`. **Hand-editing it 
 | tests | 16 pass | **16 pass** |
 **The veto map being byte-identical is the proof that this was a vocabulary fix and not a behaviour change**: both terms are `unknown`-family, so no route's availability moved in any cell line. Had the map changed, the rename would have been wrong.
 **AND THE THREE PLACES THAT RECORDED IT AS OPEN ARE NOW CLOSED, with the original reasoning kept.** `route_bank.md`, the validator's docstring and `NEGATIVE-CLAIMS-AUDIT.md` row 11 each now state the resolution **and retain the original note**, because the reasoning - *a verdict outside the vocabulary is how a new veto would be silently ignored* - is what should govern the next such case. **The audit row records the claim as false when made and true now, deliberately, because a row showing only the end state would hide that the bank shipped with a warning for months.**
+
+## D-222 (2026-12-05, tick 161): reclaimed 28 MB on D: to keep the loop able to commit - and my own estimate of the reclaimable space was inflated by a unit-rounding artefact.
+D: had fallen to **138 MB** with the repository on it, which threatens the loop's own commits rather than any science. The guard sanctions exactly one action - *"delete your OWN finished scratch"* - so that is what this tick did.
+**Read method: `df -m /d`, `git count-objects -vH`, and `du -sm` over every `__pycache__` directory, before and after.**
+| | |
+|---|---|
+| D: free before | **138 MB** |
+| D: free after | **166 MB** |
+| **reclaimed** | **28 MB** |
+| loose git objects | 347 (16.85 MiB) -> **0** |
+| pack | 51.24 -> 52.14 MiB |
+| `__pycache__` directories | 52 -> **0** |
+| `git fsck` | clean; **244 commits**, HEAD unchanged |
+**Safety established first**: `git rev-list` showed **0 ahead of origin**, so `gc --prune=now` could not discard anything unreachable that mattered, and every `.pyc` is regenerated on the next import.
+**AND MY ESTIMATE WAS WRONG, by a factor of four, for a reason worth recording.** I measured the `__pycache__` total with `du -sm` over 52 paths and summed them: **55 MB**. The real figure was about **12 MB** (28 reclaimed, less the ~16 from packing loose objects). **`du -sm` reports whole megabytes, so each of 52 directories rounds up to a 1 MB floor - a floor of 52 MB regardless of contents.** My "55 MB" sat barely above it, which is the signature of an almost entirely synthetic number. A directory holding 40 KB of `.pyc` files reports as 1 MB.
+**This is the session's recurring failure in miniature: the measure did not represent the thing.** It is the same shape as the chain defined by the combination we already had (D-214) and the verdict read out of prose (D-203) - and the tell was available before the fact, since **52 directories and a 55 MB total is suspiciously close to one megabyte each.**
+**AND D-183'S JUDGEMENT WAS RIGHT THEN AND WRONG NOW.** It dismissed `__pycache__` as *"token cleanup"* at **10.6 MB**. That was correct at the time against a multi-gigabyte shortfall. At 138 MB free, 12 MB is **9% of the remaining space**, and the same 12 MB is now worth taking. **A judgement about whether a quantity matters expires when the denominator changes**, and nothing in the original record flagged that it was conditional on one.
+**STILL OPEN: this bought headroom, not a fix.** 166 MB on a drive holding the repository is days of commits, not weeks, and **the 52 MiB pack is the floor** - it is the mirrored sandboxes' data files committed across 244 commits, so shrinking it means changing what we commit rather than how it is stored.
