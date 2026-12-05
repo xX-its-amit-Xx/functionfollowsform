@@ -3905,3 +3905,26 @@ The three test-box genes carried **zero** such rows to begin with, so the standi
 **AND COVERAGE WAS BOUGHT WITHOUT ACCURACY PAID**, which had to be checked rather than hoped: on the 125 labelled changes, calls went **64 -> 76**, MCC **-0.020 -> -0.009** (less negative), AUROC **+0.574 -> +0.571** - both still inside the +/-0.105 chance band, so nothing is claimed about them beyond "did not degrade".
 **146 -> 178 against D-186's goal of 250.** The remaining 168 abstentions are now the honest frontier: 114 of NF1's (91 rows not usable at all, 23 below the pLDDT floor), 51 of FBXO42's, 3 of EEF2's.
 **WHAT MADE THIS WORK, stated because four earlier fixes did not: measuring the ceiling before chasing the cause.** D-226's 61-versus-29 was what turned "the skill ignores our data" into a number, and that number is what let this tick prove the fix complete rather than merely directional. **Eight hypotheses, three ticks of refutation, one line of code and one generator run - and the measurement that mattered was taken before any of them.**
+
+## D-231 (2026-12-05, tick 170): the skill is AT the data ceiling - 178 of 346 exactly. The four remaining stale tables would buy nothing, and D-186's goal of 250 is unreachable without abandoning the confidence floor.
+D-230's named next item was rebuilding the other four Q-tables. **D-230's own lesson said to measure the ceiling first, so I did, and the rebuild turns out to be unnecessary.**
+**Read method: joining every measurable validation change to `features/residue_features.csv` on (gene, position, alt_aa) and classifying why each is or is not answerable; then sweeping the pLDDT floor from 70 to 0 over the same join. All on ffff-val, the box a skill may be tuned against.**
+**THE SKILL IS AT THE CEILING, per gene and in total:**
+| gene | measurable | answerable | answered | what blocks the rest |
+|---|---|---|---|---|
+| EEF2 | 89 | **86** | **86** | 3 below pLDDT 70 |
+| NF1 | 175 | **61** | **61** | 23 below the floor, **91 with no usable row** |
+| FBXO42 | 82 | **31** | **31** | 51 below pLDDT 70 |
+| **TOTAL** | **346** | **178** | **178** | **no headroom** |
+**So rebuilding `Q1-rama_rows.csv`, `Q2-proline_classes.csv`, `Q3-branch_rows.csv` and `Q4-partner_table.csv` would gain zero changes.** `Q2` still naming `AF-P21359-5-F1` remains a correctness wart worth fixing for honesty, but **it is not worth a tick on coverage grounds, and saying so is the point of measuring first.**
+**AND THE FLOOR SWEEP RETIRES THE TARGET:**
+| pLDDT floor | answerable | gain |
+|---|---|---|
+| **70** (current; conventional reliability cut) | **178** | - |
+| 60 | 183 | +5 |
+| **50** (the "likely disordered" boundary) | **191** | +13 |
+| 40 | 207 | +29 |
+| **0** (no floor at all) | **255** | **+77** |
+**D-186 set the goal at 250. That requires a floor of essentially zero** - accepting backbone geometry from positions AlphaFold itself marks as unreliable or disordered - **and even then the answer is 255, not 346, because NF1's 91 unmodellable positions are hard-limited whatever the floor.**
+**I AM NOT LOWERING IT, and the reason is a precedent in this project's own record.** D-199 found `backbone_geometry` disabling a branch because its measured fatal rate ran *against* its claim, and D-212 refused to buy coverage with calls the evidence contradicted. **Trading a confidence floor for a coverage number is the same trade.** The floor is D-020's, set at 70 and independently confirmed by Q1 section 6.
+**THE CONCLUSION FOR THE BACKLOG, stated so the target can be corrected rather than silently missed: 178 is the honest ceiling at the current evidence standard, 191 at the most permissive defensible one, and 250 was set before anyone had measured what the box could support.** A target reachable only by lowering the evidence standard is not a target. **D-186 was right that coverage is the better metric than correlation - counts have no chance band - and wrong about where the count could go.**
