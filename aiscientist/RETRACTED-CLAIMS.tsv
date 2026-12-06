@@ -1,0 +1,30 @@
+# RETRACTED CLAIMS - phrases that must never appear in a published artifact again.
+#
+# WHY THIS FILE EXISTS (D-327). At tick 243 the dashboard was found asserting a claim retracted at
+# tick 241: that the box's stated labelling rule was wrong, when in fact OUR builder's threshold was.
+# The correction had been written into DECISIONS.md, BACKLOG.md, TICKS.md, a commit message and an
+# email - every place except the one artifact a reader opens. It stood for three ticks.
+#
+# The rule I wrote in response - 'when a tick retracts a finding, that tick asks whether it was
+# published' - is a behavioural intention, and this session has twice proved that an intention I must
+# remember is not a fix. This file is the mechanical version. `sync.sh` greps every published artifact
+# for each phrase below and warns if one reappears. It cannot judge whether a claim is TRUE - no shell
+# check can - but it can enforce that a claim I have explicitly retracted stays retracted.
+#
+# WHEN YOU RETRACT SOMETHING, ADD A ROW HERE. Pick a phrase distinctive enough that it cannot match
+# the correction itself: the corrected text usually describes the error, so a careless sentinel fires
+# on the fix. Verify with `grep -c` before committing the row.
+#
+# decision	phrase that must not appear	what is true instead
+D-324	stated labelling rule is wrong	The box's stated rule reproduces its own published counts (539/541/2,387) exactly; our TOLERATED_BAND = -0.31 gives 467 tolerated, short by 74.
+D-324	real labels require about -0.31	-0.31 is OUR builder's threshold, not the box's. The box's rule is: at or above the cut, 2+ distinct guides, every guide itself above the cut.
+D-324	stricter than the documentation promises	Backwards. The box's labels are exactly what its documentation promises; ours were stricter than both.
+# REMOVED on the guard's first run (D-327): 'submit early and improve it' fired on panel 12, where the
+# phrase appears INSIDE the retraction - 'We had concluded the fix was to submit early and improve it.
+# The manual names that exact strategy as the trap.' Describing a retracted plan is legitimate and is
+# the most useful sentence on that panel. The risk with D-288 was never the phrase appearing; it was
+# the plan being RECOMMENDED, which no string match can distinguish from the plan being reported. So
+# this claim is not sentinel-checkable, and the row is withdrawn rather than narrowed into something
+# that looks precise and is not. I made this exact mistake in the header's own words, two minutes
+# after writing them, by grep-verifying three sentinels and not these two.
+D-296	purchasing guidance for the same wrong genes	The stage-3 assay sentences are TRUE about what is purchasable; they are irrelevant to the graded genes, which carry 0 assay rows.

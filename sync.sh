@@ -146,6 +146,34 @@ for _bp, _label in ((test, "ffff-proto6"), (val, "ffff-val")):
         print(f"  {_label}: its example answer carries every field its results read.")
 PYDRIFT
 
+# ---------------------------------------------------------------- retracted-claim guard
+# WHY (D-327). At tick 243 the dashboard was found asserting a claim retracted two ticks earlier: that
+# the box's stated labelling rule was wrong, when our own builder's threshold was. The correction had
+# gone into every record EXCEPT the artifact a reader opens, and stood published for three ticks. The
+# content-change guard below could not catch it - it counts commits since the page changed, and the
+# page had not changed, which was the problem rather than the signal. This is the mechanical half of
+# the rule I wrote in response, because this session has twice shown that an intention I must remember
+# is not a fix. It cannot judge whether a claim is true; it enforces that a claim explicitly retracted
+# in aiscientist/RETRACTED-CLAIMS.tsv stays out of every published artifact. Warns, never blocks.
+if [ -f aiscientist/RETRACTED-CLAIMS.tsv ]; then
+  _rc_hits=0
+  while IFS=$(printf "	") read -r _d _phrase _rest; do
+    case "$_d" in ""|"#"*) continue;; esac
+    [ -z "$_phrase" ] && continue
+    for _pub in dashboard/public/*.html; do
+      [ -f "$_pub" ] || continue
+      if grep -qF "$_phrase" "$_pub" 2>/dev/null; then
+        echo "  RETRACTED CLAIM REPUBLISHED in $_pub ($_d): \"$_phrase\""
+        _rc_hits=$((_rc_hits + 1))
+      fi
+    done
+  done < aiscientist/RETRACTED-CLAIMS.tsv
+  if [ "$_rc_hits" -eq 0 ]; then
+    _rc_n=$(grep -cv "^#\|^$" aiscientist/RETRACTED-CLAIMS.tsv 2>/dev/null)
+    echo "  retracted claims: none of the $_rc_n sentinels appear in any published artifact."
+  fi
+fi
+
 # ---------------------------------------------------------------- dashboard content-change guard
 # WHY (D-322). The dashboard went 21 ticks without a content change while this script reported
 # "deploy verified live" on every one of them. That line is true - the deploy did succeed - but it
