@@ -146,6 +146,31 @@ for _bp, _label in ((test, "ffff-proto6"), (val, "ffff-val")):
         print(f"  {_label}: its example answer carries every field its results read.")
 PYDRIFT
 
+# ---------------------------------------------------------------- dashboard content-change guard
+# WHY (D-322). The dashboard went 21 ticks without a content change while this script reported
+# "deploy verified live" on every one of them. That line is true - the deploy did succeed - but it
+# says nothing about whether anything NEW was published; the build stamp was identical in all 21
+# reports and was read as confirmation rather than as a constant. D-279 had recorded the same failure
+# at tick 218, when the gap was 5 ticks, so a convention to remember was not enough. This compares
+# the working tree against the last commit that touched dashboard/ and counts how long it has been.
+# Warns, never blocks - the same contract as the two guards below it.
+if [ -d dashboard ]; then
+  if ! git diff --quiet HEAD -- dashboard/ 2>/dev/null; then
+    echo "  dashboard: content CHANGES this tick (staged against HEAD)."
+  else
+    _last=$(git log -1 --format=%H -- dashboard/ 2>/dev/null)
+    if [ -n "$_last" ]; then
+      _ago=$(git rev-list --count "$_last"..HEAD 2>/dev/null)
+      if [ "${_ago:-0}" -ge 4 ]; then
+        echo "  dashboard: content UNCHANGED for $_ago commits - findings since then are in DECISIONS.md"
+        echo "             and commit footers only, which D-257 and D-279 establish is not delivery."
+      else
+        echo "  dashboard: content unchanged for $_ago commits (under the 4-commit warn threshold)."
+      fi
+    fi
+  fi
+fi
+
 # ---------------------------------------------------------------- DECISIONS.md id guard
 # WHY (D-318). Tick 235 found DECISIONS.md carries 337 entries under only 313 unique ids: 24 ids are
 # used twice (D-008, D-015, D-100-105, D-200-215), from numbering streams that were merged without
