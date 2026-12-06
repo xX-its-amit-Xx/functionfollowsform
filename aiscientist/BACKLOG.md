@@ -9,6 +9,16 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **MINE, next tick (D-331): make `deploy verified live` mean what it says.** It fetches `/slider`
+      and greps for `slider.html`'s content hash. **`index.html` is deployed with no verification at
+      all**, so every "deploy verified live" this session has confirmed one of two published pages -
+      and on tick 247, where the landing page WAS the change, the line that printed "verified"
+      verified nothing about it. Hand-checked live that tick instead; the change is up.
+      **Fix:** stamp `index.html` with its own content hash the same way, and verify both pages.
+      **Not done in the tick that found it**, because editing the deploy path and testing it in the
+      same breath is how the careless sentinel of D-327 happened (D-322's rule: an untested guard in
+      the deploy path is worse than none).
+
 - [ ] **MINE (D-328): bulk-triage the 28 retraction-marked decision entries that predate the sentinel
       watermark.** `aiscientist/RETRACTED-CLAIMS.tsv` carries a `REVIEWED-THROUGH D-327` watermark so
       the guard reports only NEW retractions lacking a sentinel. **That watermark is a starting point,
