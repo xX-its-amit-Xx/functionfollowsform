@@ -12,13 +12,12 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
 - **Two boxes**, in `starter/sandboxes/`: `ffff-proto6` (the test box: BRCA1, HNRNPU, MED12) and
   `ffff-val` (the validation box: EEF2, NF1, FBXO42). **We authored both** (D-210).
 - **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621 (D-329).** That is the box's own headline
-  metric, `mean_missense_mcc`, over `ffff-val`'s 108 held-out changes. **Lead with it.** Until tick 246
-  this section led with +0.178 and never mentioned it, so a successor took a development figure for the
-  result. The four figures in circulation are different quantities, not disagreements:
-  **+0.0621** box's own `mean_missense_mcc`, 108 held-out - *the result*; **+0.178** `evo_conservation`
-  via `score_skills_wide.py`, 110 of 125; **+0.036** same skill via `score_skills_on_val.py`, 45 called
-  of the held-out 50; **+0.3513** a practice figure on committed rows only. **Name the scorer whenever
-  you quote one.**
+  metric, `mean_missense_mcc`, over `ffff-val`'s 108 held-out changes. **Lead with it** - until tick 246
+  this section led with +0.178 and omitted it, so a successor took a development figure for the result.
+  Four figures circulate as "our score"; they are different quantities. **+0.0621** the box's own, 108
+  held-out (*the result*); **+0.178** `evo_conservation` via `score_skills_wide.py`, 110 of 125;
+  **+0.036** same skill via `score_skills_on_val.py`, 45 of the held-out 50; **+0.3513** practice, on
+  committed rows. **Name the scorer whenever you quote one.**
 - **Ten skills** in `aiscientist/skills/`. `physics_verdict` **+0.049** on the held-out 50, **-0.009**
   on the wide 125. **Every ordering any skill produces sits inside its chance band** - 0.395-0.605 at
   n=125, 0.335-0.668 at n=50. And +0.0621 itself rests on labels built with the wrong `tolerated` rule
@@ -49,11 +48,10 @@ bash sync.sh                                      # rebuild + deploy + verify + 
 
 ## Pushed vs local
 Everything is pushed; `main` == `origin/main` after every tick. Nothing is held locally.
-**`git status` always shows `M starter` and every sandbox reads `??`. That is EXPECTED - do not spend
-a tick on it (D-290).** The boxes are versioned through `sync.sh`'s mirror at `/sandboxes/`, minus
-their `private/` folders, which must never be committed: this remote is shared with collaborators, so
-the held-out answers would reach the people being evaluated. **Work in `starter/sandboxes/`, commit
-from `/sandboxes/`** - the mirror is overwritten each sync. Full account: `BRAIN.md` section 2.
+**`git status` always shows `M starter` and every sandbox reads `??`. EXPECTED - do not spend a tick
+on it (D-290).** The boxes are versioned through `sync.sh`'s mirror at `/sandboxes/`, minus their
+`private/` folders, which must never be committed: this remote is shared with collaborators. **Work in
+`starter/sandboxes/`, commit from `/sandboxes/`.** Full account: `BRAIN.md` section 2.
 
 ## What is running without me
 Nothing. No cluster job, feeder, loop, scheduled task or cloud session. No row in
@@ -79,6 +77,6 @@ resource guard has read WARN for this entire session, with another account's pro
 7.5 GB.
 
 ## Two things a successor should not re-derive
-**Moved to `BRAIN.md` section 4 (D-292's rule: depth belongs there, not here).** The short form: the
-route-bank reading ceiling is real at 41% (D-271), and nearly every wrong number this project has
-reported came from one mechanism - a proxy accepted for the thing it stands for, fourteen instances.
+**In `BRAIN.md` section 4** (D-292: depth lives there). Short form: the route-bank reading ceiling is
+real at 41% (D-271), and nearly every wrong number here came from one mechanism - a proxy accepted
+for the thing it stands for, fourteen instances.

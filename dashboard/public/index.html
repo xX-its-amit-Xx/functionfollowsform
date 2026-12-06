@@ -19,6 +19,24 @@ small,.mut{opacity:.7}input{font:inherit;padding:5px;width:100%;box-sizing:borde
 </style></head><body>
 <h1>Function Follows Form: dev dashboard</h1><small id="up"></small>
 <p style="margin:6px 0 14px"><a href="/slider" style="display:inline-block;padding:8px 16px;background:#1d5fbf;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">▶ Open the one-slider &mdash; the sandbox in one scroll</a></p>
+<div style="margin:0 0 16px;padding:13px 16px;border:1px solid #2c3a4e;border-left:4px solid #63b3ff;border-radius:8px;background:#11161f;line-height:1.5">
+  <div style="font-size:13px;letter-spacing:.06em;color:#8fa6c4;margin-bottom:5px">THE RESULT, AS THE BOX ITSELF WOULD REPORT IT</div>
+  <div style="font-size:15px;color:#e6e9ee"><b style="font-size:22px;color:#63b3ff">+0.0621</b> &mdash; the box's own headline metric
+  (<code>mean_missense_mcc</code>, a correlation between our calls and the truth where 0 is chance) over the
+  <b>108 held-out amino-acid changes</b> of the validation sandbox.</div>
+  <div style="font-size:13.5px;color:#aab4c4;margin-top:7px">Every other figure on this dashboard is a development measure on a
+  different subset, and they are <b>not comparable to each other</b>: <b>+0.178</b> is one skill via <code>score_skills_wide.py</code>
+  on 110 of 125 changes, <b>+0.036</b> the same skill via <code>score_skills_on_val.py</code> on the 45 it called of the held-out 50,
+  <b>+0.3513</b> a practice figure over committed rows only. <b style="color:#d6d8dc">Until 2026-12-06 our own front-page summary led
+  with +0.178 and never mentioned +0.0621</b> &mdash; roughly three times the number that counts, presented as the result. Both figures
+  were correct; nothing said which one answered the question.</div>
+  <div style="font-size:13.5px;color:#aab4c4;margin-top:7px">And <b>+0.0621 is itself plausibly flattering.</b> It is computed against
+  labels our builder generated with the wrong rule for calling a change survivable, which drew the test cases from the unambiguous
+  half: the excluded borderline cases sit <b>4.6&times; closer</b> to the lethal threshold with <b>43% noisier</b> guides, at identical
+  guide coverage. By how much it flatters us is <b>unmeasured</b>, and fixing it means rebuilding the sandbox this work was developed
+  against. For the achievable ceiling &mdash; <b>+0.7578</b>, not 1.0 &mdash; and why a third of the labels would flip on a rerun, see
+  panel 12.</div>
+</div>
 <nav id="nav"></nav><div id="view"></div>
 <small>Public literature, decisions and aggregate scores only. No hidden answers or Broad data are published here. Claims show how their source was read (FULL, PART, SCAN, ABSTRACT, SUMMARY, NOT-OPENED).</small>
 <script>
