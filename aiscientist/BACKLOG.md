@@ -38,6 +38,14 @@ who would read this file or the dashboard, not a commit message.
          time_limit)"*. That is the binding constraint, and it is work rather than a credential.
       **So handing me the key alone produces no number.** The real next item is a run that completes
       and submits; the key only matters after that exists.
+      **AND THAT RUN IS MORE TRACTABLE THAN IT LOOKED (D-287).** The run record of the only attempt
+      shows it used the FULL 180 minutes and spent only **13 of 60 credits** - 8 experiments, 2
+      notebook entries, **47 credits left**. It did not run out of allowance; it ran out of clock
+      with three quarters of its budget unused. And `submission.final.before_end` is **False**: it
+      **never attempted a submission at all**, not even a partial one, though the box accepts one at
+      any moment. **So this is a submission-discipline problem, not a capacity problem.** The fix is
+      to hand in a valid answer early and improve it, rather than to work faster. 8 experiments and 2
+      notebook entries is already material to submit from.
       Superseded: ANTHROPIC_API_KEY — `harness/judge_run.py` cannot score the stage-3 mechanism rubric
       without it. The judged score is the one headline number this project has never measured.
 - [ ] **FINDING 3 and FINDING 5** decisions (`FINDINGS-for-team-doc.md`). Finding 4 was retracted

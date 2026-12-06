@@ -4765,3 +4765,24 @@ The judged rubric is the one headline number this project has never measured, an
 **AND THE ORDERING IS NOW RIGHT, WHICH IS THE USEFUL PART.** The real next item is **a run that completes and submits**; the key matters only after that exists. **That reclassifies the item from a credential I was waiting on to work someone has to do** - and it is arguably the central remaining task of the project, since every stage-3 metric is unscored for want of it.
 **Corrected in the backlog in place**, with all three blockers named and the note that the key alone is insufficient. **Amit was told twice that this waits on the key; the correction is owed on that thread and recorded as owed.**
 **THE PATTERN, TENTH INSTANCE.** *"Blocked on ANTHROPIC_API_KEY"* was a proxy for *"blocked"* - one named blocker standing in for the set of them. Nine earlier instances were proxies for quantities, one for a constraint; **this one is a proxy for a blocker, and it had been propagated to Amit in two emails.**
+
+## D-287 (2026-12-05, tick 226): the timed-out run spent 13 of 60 credits and never attempted a submission. It is a submission-discipline problem, not a capacity problem - which makes the judged score far more tractable than "ran out of time" suggested.
+D-286 established that the judged score needs a run that completes and submits, and named the observed failure as *"the run ended with time_limit"*. **Before attempting a run, this tick asked how close the existing one got** - on the principle that a 90%-complete attempt and a 5%-complete attempt call for completely different work.
+**Read method: OWN-COMPUTATION over the box's own run record, `starter/sandboxes/ffff-proto6/runs/r_8aebb9414112/run.json`, plus `serve.log` for the stated limit. No source consulted.**
+**THE RECORD:**
+| | |
+|---|---|
+| time limit | **180 minutes**, stated in serve.log |
+| ran | 13:06:31Z to 16:06:31Z - **exactly the full limit** |
+| experiments charged | **8** (1 refused as invalid_request) |
+| credits spent | **13 of 60 - 47 left** |
+| notebook entries | **2** |
+| `submission.final.source` | **'none'**, reason `time_limit` |
+| `submission.final.before_end` | **False** |
+| `result_class` | **no_answer** |
+| `review` | **clean, 0 flags** |
+**THE DIAGNOSIS, and it inverts the obvious reading.** *"Ran out of time"* suggests a task too large for its window. **But the run left 78% of its credits unspent.** It was not constrained by the box's economy - it consumed three hours while barely using its allowance. **And `before_end: False` means it never attempted a submission at all**, not even a partial one, although the box accepts a submission at any moment and locks whatever it has when the clock stops.
+**So the failure was not slowness and not budget. It was never handing anything in.**
+**WHY THAT MAKES THE JUDGED SCORE TRACTABLE.** The task is not *"complete the whole evaluation inside 180 minutes"* - it is *"submit something valid before the clock stops, then improve it."* **8 experiments and 2 notebook entries is already material to submit from**, and a submitted partial answer scores where an unsubmitted perfect one does not. **The project's own `result_class: no_answer` is the worst available outcome and the easiest to avoid.**
+**WHAT I HAVE NOT ESTABLISHED, said plainly.** I cannot know **why** the agent never submitted - the record says the run was *"played by the coding assistant's trial helper"*, and its reasoning is not in the run record. **So "submit early" is the correct inference from the outcome, not a diagnosis of the agent's behaviour.** The facts are: full clock used, 47 credits unspent, no submission attempted, review clean.
+**AND THIS BEARS ON THE TEST-BOX CONSTRAINT, so it is worth stating.** That run was on **`ffff-proto6`, the test box**. **Reading its run record is not tuning a skill against it** - no skill parameter is involved, and the finding is about submission timing, which is box-agnostic. **Any run I attempt will be on `ffff-val`.**
