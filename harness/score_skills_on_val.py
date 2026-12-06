@@ -80,6 +80,32 @@ def mcc(tp, tn, fp, fn):
     return (tp * tn - fp * fn) / d if d > 0 else float("nan")
 
 
+# The box's own eligibility floor for a headline coefficient, quoted from ffff-val/instructions.md,
+# "Stage 1: what is the outcome? Three answers, not two" (read FULL, tick 232, D-293):
+#   "a coefficient needs at least six changes you committed to, with at least two of each true
+#    label, so an answer that abstains its way out of trouble has no headline score at all"
+# WHY THIS IS HERE. Until tick 232 this harness applied no floor and relied on mcc() returning nan
+# when a denominator collapsed. That let `backbone_geometry` - which committed to 3 of 50 changes -
+# print an MCC of "+nan" in the results table. The box would withhold that coefficient outright, and
+# "+nan" is worse than withholding: it reads as a degenerate computation rather than an ineligible
+# one, and it propagates through any mean that includes it. Report ineligibility as ineligibility.
+FLOOR_N = 6          # committed changes
+FLOOR_PER_LABEL = 2  # of each true label, among those committed
+
+
+def meets_floor(pairs):
+    """(ok, why) for one protein's committed (prediction, truth) pairs, by the box's rule."""
+    n = len(pairs)
+    n_fatal = sum(1 for _p, t in pairs if t == FATAL)
+    n_tol = sum(1 for _p, t in pairs if t == TOLERATED)
+    if n < FLOOR_N:
+        return False, f"committed to {n}, the box needs {FLOOR_N}"
+    if n_fatal < FLOOR_PER_LABEL or n_tol < FLOOR_PER_LABEL:
+        return False, (f"committed to {n} but only {n_fatal} truly fatal and {n_tol} truly "
+                       f"tolerated; the box needs {FLOOR_PER_LABEL} of each")
+    return True, ""
+
+
 def truth():
     """The labelled, missense, held-out changes of ffff-val, per protein."""
     m = json.load(open(os.path.join(VAL, "private", "case_meta.json"), encoding="utf-8"))
@@ -623,12 +649,16 @@ def score_one(name, rel, cases, verbose=False):
                 "n_ranked": len(ranked),
                 "status": f"ran via {how} and returned a result for every change, but committed to "
                           f"neither fatal nor tolerated on any of them"}
-    mccs, bases = [], []
+    mccs, bases, below_floor = [], [], []
     for g, pairs in sorted(per_gene.items()):
         tp = sum(1 for p, t in pairs if p == FATAL and t == FATAL)
         fp = sum(1 for p, t in pairs if p == FATAL and t == TOLERATED)
         fn_ = sum(1 for p, t in pairs if p == TOLERATED and t == FATAL)
         tn = sum(1 for p, t in pairs if p == TOLERATED and t == TOLERATED)
+        ok, why = meets_floor(pairs)
+        if not ok:
+            below_floor.append(f"{g}: {why}")
+            continue                     # the box withholds this coefficient; so do we (D-293)
         m = mcc(tp, tn, fp, fn_)
         if m == m:
             mccs.append(m)
@@ -640,6 +670,7 @@ def score_one(name, rel, cases, verbose=False):
             "n_called": called, "n_total": len(changes),
             "auroc": auroc(ranked) if ranked else float("nan"), "n_ranked": len(ranked),
             "mcc": sum(mccs) / len(mccs) if mccs else float("nan"),
+            "below_floor": below_floor,
             "base": sum(bases) / len(bases) if bases else float("nan"),
             "genes": len(per_gene)}
 
@@ -673,6 +704,13 @@ def main():
         if r.get("status") != "scored":
             print(f"{r['skill']:<{w}} {'-':>9} {'-':>7} {'-':>8} {'-':>11} {'-':>8} {aus} {nr:>7}"
                   f"   {r['status'][:70]}")
+            continue
+        if r["mcc"] != r["mcc"] and r.get("below_floor"):
+            # ineligible under the box's floor, not a degenerate number (D-293)
+            print(f"{r['skill']:<{w}} {100 * r['coverage']:>8.1f}% {r['n_called']:>7} "
+                  f"{'withheld':>8} {'-':>11} {'-':>8} {aus} {nr:>7}")
+            for reason in r["below_floor"]:
+                print(f"{'':<{w}} {'':>8}  below the box's floor - {reason}")
             continue
         print(f"{r['skill']:<{w}} {100 * r['coverage']:>8.1f}% {r['n_called']:>7} "
               f"{r['mcc']:>+8.3f} {r['base']:>+11.3f} {r['mcc'] - r['base']:>+8.3f} {aus} {nr:>7}")
