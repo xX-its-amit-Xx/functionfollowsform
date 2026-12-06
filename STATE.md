@@ -15,6 +15,18 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
   on 110 of 125 changes (the project's best); `physics_verdict` **+0.049** on the held-out 50 and
   **-0.009** on the wide 125. **Every ordering any skill produces sits inside its chance band** -
   0.395-0.605 at n=125, 0.335-0.668 at n=50.
+  **Measure that +0.178 against +0.7578, NOT against 1.0 (D-291).** The box states its own achievable
+  ceiling from a real replicate: A375 was edited twice by two different cytosine base editors, giving
+  3,256 missense changes measured independently twice, and using one editor to predict the other
+  scores **MCC +0.7578, Spearman +0.8359**, with a typical gap of 0.2032 log2 units. That is the best
+  prediction that physically exists, because it is a second experiment rather than a prediction.
+  **So +0.178 is 23.5% of the achievable signal, not 17.8% of perfection.**
+  **And only 64.8% of fatal calls replicate** - about a third of this box's fatal labels would flip if
+  the screen were rerun with a different editor. In the box's words, a model that disagrees with a
+  label *"is sometimes right while the label is wrong, and no score computed against one set of labels
+  can tell those two cases apart"* - which is why an honest `undetermined` beats a confident guess
+  here. For any change in `editor_replicates`, the `be_editor` experiment buys both measurements so
+  the disagreement can be seen directly rather than taken on trust.
 - **A route bank** (`aiscientist/skills/route_bank.py` + `T3-Q3-*`): 18 cell-death routes, 63
   sourced steps, 0 unsourced, 0 warnings, 17/17 tests. **23 steps read FULL or PART** - which is
   every step whose paper can actually be obtained (D-271).
