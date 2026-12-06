@@ -884,10 +884,21 @@ All ten skills, on three proteins none of them was built against. <span style="f
       <b>And the box is more trustworthy than its documentation.</b> Its instructions tell an agent working the validation box that its task is
       BRCA1, HNRNPU and MED12 - the three genes of the <i>test</i> box; the validation box grades EEF2, NF1 and FBXO42, and never mentions
       FBXO42 once. The file was copied and never substituted: data, cases and example answer were all swapped correctly, only the prose
-      was not. Its stated labelling rule is wrong too - it says a change is "tolerated" at or above the fatal cut of -0.8547, while the real
-      labels require about -0.31, and the two disagree on <b>74 of 671</b> changes measured by two or more guides. <b>Every disagreement runs
-      one way:</b> the real labels are stricter than the documentation promises. <b>Nothing we have reported is affected</b> - every measured figure
-      comes from the scorer, which reads the graded cases directly and never opens the instructions.
+      was not.
+      <b style="color:#ffd479">But its labelling rule is right, and ours was wrong - this panel said the opposite for three ticks, and that
+      was our error, published.</b> We had concluded the box's prose misdescribed its own threshold for calling a change
+      "tolerated" (survivable). Then we opened a 41-line file in the box's own private folder, named for exactly that question, which
+      states the rule <i>and</i> the counts it produces: <b>539 fatal, 541 tolerated, 2,387 undetermined</b> - summing to the table's
+      3,467 rows. <b>The box's stated rule reproduces all three exactly. Our builder's threshold of -0.31 gives 467 tolerated, short by
+      74 - 13.7% of them.</b> So the documentation was authoritative and our code was not.
+      <b>No score we have reported is wrong</b> - of the 108 held-out cases exactly one changes label, and all 54 that skills are scored
+      on were already correct. <b>What it cost is a biased sample.</b> Those 18 "tolerated" test cases were drawn from the 467 pool
+      instead of the 541, so every borderline survivor is missing. Measured: the excluded band's weakest supporting guide sits
+      <b>4.6x closer to the lethal threshold</b> (+0.19 against +0.85) and its guides disagree <b>43% more</b> - with <i>identical</i> guide
+      coverage, so it is not thinner evidence but evidence that points less clearly. <b>Our scores are therefore measured on the
+      unambiguous half, and are plausibly flattering.</b> By how much is unmeasured, and saying so is the honest end of this panel.
+      <b>The transferable lesson is not about this box.</b> Reading the files that describe a system is not the same as opening the file
+      that states its answer - and a confident wrong conclusion, computed carefully twice, is what that difference buys you.
       <b>Source:</b> starter/sandboxes/ffff-val/ - instructions.md (read FULL), public.json, private/lfc.csv, private/lfc_by_guide.csv;
       harness/score_skills_on_val.py, harness/build_val_box.py. Decisions D-286 to D-321.</p></div>
   </section>
@@ -953,4 +964,4 @@ All ten skills, on three proteins none of them was built against. <span style="f
 </script>
 </body>
 </html>
-<!--build:be2a6973e5a9-->
+<!--build:3a855623e56a-->
