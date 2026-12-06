@@ -20,12 +20,18 @@ who would read this file or the dashboard, not a commit message.
       test box's instructions have identical counts, which gives the cause: the file was copied from
       `ffff-proto6` and never substituted. Data, graded cases and example answer were all swapped
       correctly; **only the agent-facing prose was not.**
-      **AND IT IS SYSTEMIC, NOT A WRONG HEADING (D-294).** The stage-3 section gives per-gene
-      PURCHASING guidance for the same wrong genes: *"BRCA1 carries activity and binding to BARD1
-      but no abundance assay... HNRNPU carries abundance alone, over its first forty-odd residues...
-      MED12 carries nothing."* **So an agent in the val box would plan its 60 irreversible purchases
-      around assay availability for genes not in its box** - and once stage 1 is locked that budget
-      never reopens (D-288).
+      **SCOPE, CORRECTED 2026-12-05 (D-296). D-294 said the stage-3 assay sentences were wrong
+      guidance; they are not wrong, and the distinction matters.** Stage 3 says *"BRCA1 carries
+      activity and binding to BARD1 but no abundance assay... HNRNPU carries abundance alone... MED12
+      carries nothing."* **Those statements are TRUE about what is purchasable in this box** - it
+      holds 27,778 assay rows (ERBB2 18,848, BRCA1 8,175, HNRNPU 755). **What is wrong is the task
+      section's gene names.** The box's own `public.json` already discloses the consequence in the
+      strongest terms: *"THE THREE GENES THIS BOX GRADES HAVE NO FUNCTIONAL ASSAY AT ALL: EEF2, NF1
+      and FBXO42 have 0 assay rows each... The entries above are true and those assays are
+      purchasable here, but none of them measures a gene you are scored on."* **So the purchasing
+      risk is real but of a different kind**: an agent misled about WHICH genes it is answering would
+      spend irreversible credits on assays that measure genes it is not scored on - and once stage 1
+      is locked that budget never reopens (D-288).
       **WHY IT IS A CONSTRAINT PROBLEM.** The standing instruction on every tick is *"never tune a
       skill against the test box - validation box only"*. **The validation box, as written, tells its
       agent to work on the test box's held-out genes**, so honouring that constraint and honouring
