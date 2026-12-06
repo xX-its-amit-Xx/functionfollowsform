@@ -43,6 +43,14 @@ who would read this file or the dashboard, not a commit message.
       541**, excluding every tolerated change in [-0.8547, -0.31); their LFC range is -0.3061 to
       +0.3895, the minimum clipped 0.0039 above the wrong threshold. **So our measured MCCs are
       plausibly optimistic - a non-representative sample, direction known, magnitude not measured.**
+      **EXPECTED DIRECTION, measured 2026-12-06 (D-333): the correction will most likely make our
+      numbers WORSE, and that is an argument for doing it.** The bias is concentrated in **NF1, which
+      lost 31.6% of its tolerated candidates** against 11.1% for EEF2 and FBXO42 - and NF1 is already
+      our worst gene at **-0.3162 on six** scorable changes, against EEF2 +0.0833 and FBXO42 +0.4193.
+      Since the excluded band is harder (4.6x closer to the lethal threshold, 43% noisier, identical
+      coverage), correcting the sample should make NF1 harder still and the headline +0.0621 lower.
+      **A figure we cannot defend is worth less than a lower figure we can** - but you should know the
+      direction before deciding.
       **MY DEFAULT:** rebuild the val box with the correct rule, **keep the old box beside it**, and
       report both sets of scores so the change is visible rather than silently replacing numbers
       already in the record. Not done in a tick, because it changes the box this session has
