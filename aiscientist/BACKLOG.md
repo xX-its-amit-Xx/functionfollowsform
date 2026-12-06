@@ -9,6 +9,19 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **MINE (D-320): the project holds TWO `tolerated` rules, in two files, unreconciled - and the
+      box's own prose is the one that is wrong.** `harness/build_val_box.py` uses `lfc >= -0.31`,
+      **recovered empirically from the test box's 122 labels and reproducing them 122 of 122**.
+      `aiscientist/track1-firstprinciples/T3-Q1-PROVENANCE.md` records `label_public_rule` as *at or
+      above the cut (-0.8547) with 2+ guides each above it*, computed from the publicly stated rule.
+      **Measured this tick: 127 of 671 multi-guide changes (18.9%) sit in [-0.8547, -0.31)** - which
+      the stated rule calls `tolerated` and the real labels call `undetermined`.
+      **Neither file is dishonest**: each states its own provenance. The gap is that they coexist
+      unremarked, so a reader could take either for the box's rule. **Not fixed under WARN** - the
+      122/122 claim is the builder's and I did not re-verify it, which would mean reading the test
+      box's labels. Default: add a line to each file pointing at the other and at D-320, and leave
+      both computations as they are.
+
 - [ ] **MINE, not Amit's - needs a tick with resource headroom (D-319).** Confirm that our scorers
       restrict to the label cell lines **by construction rather than by accident.** `label_cell_lines`
       (HAP1, MELJUSO, OVCAR8 - against `cell_lines`, which adds the two non-label lines A375 and HA1E)
