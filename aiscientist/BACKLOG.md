@@ -9,6 +9,18 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **MINE, NOT AMIT'S - and I wrongly called it his for seven ticks (D-334). Measure how much the
+      sampling bias flatters our scores.** I had written that this *"needs the box rebuilt... Amit's
+      call"*. **Rebuilding the box and measuring what a rebuild would do are different acts**; the
+      measurement writes no box file and changes nothing this session developed against.
+      **Method, so it is not re-derived:** redraw six held-out `tolerated` cases per gene from the
+      correct 541-candidate pool instead of the 467, using `build_val_box`'s own even-spacing-by-
+      position rule, **in memory**; run the skills through `score_skills_on_val.py`'s existing path
+      against the redrawn set; report the box's headline metric both ways, per gene. **Call out NF1** -
+      D-333 predicts it moves most, having lost 31.6% of its candidates against 11.1% elsewhere.
+      **Blocked only on resources** (HALT at tick 251), not on a decision. Amit's rebuild choice stays
+      his; this number is what it should be decided with.
+
 - [ ] **MINE, next tick (D-331): make `deploy verified live` mean what it says.** It fetches `/slider`
       and greps for `slider.html`'s content hash. **`index.html` is deployed with no verification at
       all**, so every "deploy verified live" this session has confirmed one of two published pages -
