@@ -43,9 +43,18 @@ who would read this file or the dashboard, not a commit message.
       notebook entries, **47 credits left**. It did not run out of allowance; it ran out of clock
       with three quarters of its budget unused. And `submission.final.before_end` is **False**: it
       **never attempted a submission at all**, not even a partial one, though the box accepts one at
-      any moment. **So this is a submission-discipline problem, not a capacity problem.** The fix is
-      to hand in a valid answer early and improve it, rather than to work faster. 8 experiments and 2
-      notebook entries is already material to submit from.
+      **RETRACTED 2026-12-05 (D-288): 'hand in early and improve it' IS THE TRAP THE BOX WARNS
+      ABOUT, and acting on it would have forfeited all 60 experiments.** The box's own instructions
+      carry a section headed *SPEND YOUR BUDGET BEFORE YOU LOCK STAGE 1*: 'Your 60 experiments exist
+      during stage 1 only. Locking stage 1 with `submit` closes experiments for the rest of the run,
+      **and they never reopen**... An agent that hands in a quick stage 1 to get a baseline down,
+      meaning to buy evidence afterwards, **forfeits all 60 without ever being told**.' Not
+      hypothetical: of 32 overnight transcripts, **two runs hit `experiments_closed`**, one having
+      bought 43 of 60 before locking.
+      **THE CORRECT SEQUENCE: spend the 60 experiments, THEN lock stage 1, then answer stages 2-3
+      from what was bought.** So the timed-out run failed twice over - too slow to spend its budget
+      (13 of 60 in 180 minutes) AND never submitting before the clock stopped. Its 47 unspent credits
+      are not idleness to skip past; they are the thing the box tells you to spend FIRST.
       Superseded: ANTHROPIC_API_KEY — `harness/judge_run.py` cannot score the stage-3 mechanism rubric
       without it. The judged score is the one headline number this project has never measured.
 - [ ] **FINDING 3 and FINDING 5** decisions (`FINDINGS-for-team-doc.md`). Finding 4 was retracted
