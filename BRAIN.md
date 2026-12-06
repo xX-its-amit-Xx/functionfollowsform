@@ -101,6 +101,25 @@ confident guess, which should shape how a run answers stage 1.
 For any change in `editor_replicates`, the **`be_editor`** experiment buys both measurements, so the
 disagreement can be seen directly rather than taken on the paragraph's word. (D-291.)
 
+### Two things a successor should not re-derive
+- **The reading ceiling is real.** 37 of 63 route-bank steps can never be read past their abstract -
+  their papers are not served programmatically. **Do not set a read-depth target above 41%** (D-271).
+- **One error mechanism accounts for nearly every wrong number this project has reported: a proxy
+  accepted for the thing it stands for.** Fourteen instances by tick 245 - identifiers for documents,
+  negation words for negative claims, a prose field for a price list, an eyeball for a sweep, CPU for
+  "is a swarm permissible", `??` in git status for "not backed up", `deploy verified live` for "the
+  findings are published", the mean LFC for a three-clause rule, and a marker string for "is this a
+  retraction" inside the guard built to stop the pattern. **Before reporting a count, name what the
+  measure cannot represent.** Two of the fourteen would have destroyed something rather than
+  misreported it: forfeiting a run's 60 experiments, and publishing held-out answers to the
+  collaborators being evaluated. Both were caught by reading the project's own documentation before
+  acting on an artifact's signal.
+- **Five guards now run every tick** (STATE.md staleness and line count, DECISIONS.md ids, dashboard
+  content-change, retracted claims). They have caught six failures, two on their own authoring tick.
+  **All six were bookkeeping.** The session's largest substantive errors - a wrong labelling rule and a
+  front page overstating the result threefold - were caught by reading files, not by checks. **Cheap
+  mechanical checks protect the bookkeeping around the work; they do not protect the work.**
+
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
 2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).

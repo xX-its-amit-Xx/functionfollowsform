@@ -1,4 +1,4 @@
-# STATE (2026-12-05, tick 231)
+# STATE (2026-12-06, tick 246)
 
 **Read this first, then `BRAIN.md` for why.** This file is the operational now and is kept near 80
 lines on purpose; depth belongs in `BRAIN.md` (durable why and how) or `DECISIONS.md` (the record).
@@ -11,10 +11,18 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
 ## What exists and works
 - **Two boxes**, in `starter/sandboxes/`: `ffff-proto6` (the test box: BRCA1, HNRNPU, MED12) and
   `ffff-val` (the validation box: EEF2, NF1, FBXO42). **We authored both** (D-210).
-- **Ten skills** in `aiscientist/skills/`. Scored on the val box: `evo_conservation` MCC **+0.178**
-  on 110 of 125 changes (the project's best); `physics_verdict` **+0.049** on the held-out 50 and
-  **-0.009** on the wide 125. **Every ordering any skill produces sits inside its chance band** -
-  0.395-0.605 at n=125, 0.335-0.668 at n=50.
+- **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621 (D-329).** That is the box's own headline
+  metric, `mean_missense_mcc`, over `ffff-val`'s 108 held-out changes. **Lead with it.** Until tick 246
+  this section led with +0.178 and never mentioned it, so a successor took a development figure for the
+  result. The four figures in circulation are different quantities, not disagreements:
+  **+0.0621** box's own `mean_missense_mcc`, 108 held-out - *the result*; **+0.178** `evo_conservation`
+  via `score_skills_wide.py`, 110 of 125; **+0.036** same skill via `score_skills_on_val.py`, 45 called
+  of the held-out 50; **+0.3513** a practice figure on committed rows only. **Name the scorer whenever
+  you quote one.**
+- **Ten skills** in `aiscientist/skills/`. `physics_verdict` **+0.049** on the held-out 50, **-0.009**
+  on the wide 125. **Every ordering any skill produces sits inside its chance band** - 0.395-0.605 at
+  n=125, 0.335-0.668 at n=50. And +0.0621 itself rests on labels built with the wrong `tolerated` rule
+  over an easy-half sample (D-324, D-325), so it too is plausibly optimistic.
   **Measure +0.178 against +0.7578, not 1.0** - the box's own replicate ceiling, so it is 23.5% of
   the achievable signal. **Only 64.8% of fatal labels replicate**, so a third would flip on a rerun;
   an honest `undetermined` beats a guess. Why, and the `be_editor` affordance: `BRAIN.md` section 4.
@@ -71,9 +79,6 @@ resource guard has read WARN for this entire session, with another account's pro
 7.5 GB.
 
 ## Two things a successor should not re-derive
-- **The reading ceiling is real.** 37 of 63 route-bank steps can never be read past their abstract:
-  their papers are not served programmatically. Do not set a read-depth target above 41% (D-271).
-- **Every number I reported in ticks 196-217 that turned out wrong was a proxy accepted for the
-  thing it stands for** - identifiers for documents, negation words for negative claims, a prose
-  field for a price list. Six instances; see `harness-proposals.md`. Before reporting a count, name
-  what the measure cannot represent.
+**Moved to `BRAIN.md` section 4 (D-292's rule: depth belongs there, not here).** The short form: the
+route-bank reading ceiling is real at 41% (D-271), and nearly every wrong number this project has
+reported came from one mechanism - a proxy accepted for the thing it stands for, fourteen instances.
