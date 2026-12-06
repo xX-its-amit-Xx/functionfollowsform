@@ -31,6 +31,16 @@
 # EXEMPT - retraction-marked entries deliberately given no sentinel, with the reason:
 # EXEMPT	D-288	the risk was the plan being recommended, not a phrase appearing; see the withdrawn row below
 # EXEMPT	D-327	the entry IS about this file; it retracts a sentinel, not a published claim
+# EXEMPT	D-328	an entry ABOUT the guard, not a retraction of a published claim - same reason as D-327.
+#
+# ON FALSE POSITIVES, DECIDED RATHER THAN DRIFTED INTO (D-328, same tick). D-328 tripped the guard on
+# its own authoring tick, because its title contains the word 'retracted' - it is an entry about this
+# mechanism, not a retraction. The marker list is a STRING MATCH standing in for the judgment 'is this
+# a retraction', which is the proxy error this session has catalogued fourteen times, now inside my own
+# guard. I am NOT narrowing the markers to stop it. The asymmetry decides it: a false positive costs
+# one EXEMPT line written while holding full context; a false negative is a retraction that never
+# reaches the page, which is the failure the whole file exists for. So every entry ABOUT retraction
+# will trip this, by design, and the correct response is a one-line answer rather than a quieter guard.
 # EXEMPT	D-321	the wrong figure (127 of 671, 18.9%) was never published - 0 hits in both artifacts, and D-321 corrected it at tick 238, one tick BEFORE panel 12 was authored. Checked, not assumed.
 # EXEMPT	D-326	it retracts a dashboard claim whose three phrasings already have rows under D-324
 #
