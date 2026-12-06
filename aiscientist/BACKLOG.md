@@ -9,6 +9,36 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **THE VALIDATION BOX'S INSTRUCTIONS TELL AN AGENT TO STUDY THE TEST BOX'S THREE GENES.**
+      **The most consequential open item, and it sat only in DECISIONS.md, an email and the commit
+      tail until tick 233 - the exact shadow-backlog failure this section was created to end
+      (D-257). Recorded here properly now (D-289, D-294).**
+      `ffff-val` **grades** EEF2, FBXO42 and NF1 - 36 held-out changes each, and its example answer
+      names them correctly. Its `instructions.md` says the task is *"for each of three target
+      proteins: BRCA1, HNRNPU and MED12"* - the **test** box's genes. Mention counts in the val
+      box's instructions: BRCA1 6, HNRNPU 5, MED12 5, against EEF2 1, NF1 1, **FBXO42 zero**. The
+      test box's instructions have identical counts, which gives the cause: the file was copied from
+      `ffff-proto6` and never substituted. Data, graded cases and example answer were all swapped
+      correctly; **only the agent-facing prose was not.**
+      **AND IT IS SYSTEMIC, NOT A WRONG HEADING (D-294).** The stage-3 section gives per-gene
+      PURCHASING guidance for the same wrong genes: *"BRCA1 carries activity and binding to BARD1
+      but no abundance assay... HNRNPU carries abundance alone, over its first forty-odd residues...
+      MED12 carries nothing."* **So an agent in the val box would plan its 60 irreversible purchases
+      around assay availability for genes not in its box** - and once stage 1 is locked that budget
+      never reopens (D-288).
+      **WHY IT IS A CONSTRAINT PROBLEM.** The standing instruction on every tick is *"never tune a
+      skill against the test box - validation box only"*. **The validation box, as written, tells its
+      agent to work on the test box's held-out genes**, so honouring that constraint and honouring
+      the box's own instructions are currently incompatible. This is what blocks a run on `ffff-val`.
+      **Not contaminated:** every measured figure in this project comes from the scorer, which reads
+      `private/*_cases.json` directly and never opens the instructions.
+      **MY DEFAULT if nothing is said:** substitute the three gene names, their biology paragraph and
+      the stage-3 assay-coverage sentences in `starter/sandboxes/ffff-val/instructions.md` so the
+      prose matches what the box grades, change nothing else, and re-mirror (editing the mirror at
+      `/sandboxes/` is overwritten by the next sync - D-290). Changing box instructions is changing
+      box data, which the gene allow-list established is Amit's call.
+      **Emailed 2026-12-05, message id 1a248cb97a0211e7, bounce-checked clean, `awaiting-amit`.**
+
 - [ ] **BUILD THE EXPERIMENTAL-COORDINATES PATH** (D-251..D-254). Default: build it.
       Worth **18 changes** for the angle-based Ramachandran terms (coverage 178 -> 196 of 346),
       of which only **5 positions** gain experimental information where there is none today —
