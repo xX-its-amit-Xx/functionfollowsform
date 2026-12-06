@@ -96,6 +96,14 @@ A row exists when at least one guide in that cell line's screens is annotated to
 | `mean_lfc`, `min_lfc` | unweighted mean and minimum of the LFC of the guides annotating this change in this cell line | screen table, **computed** |
 | `fatal_cut` | the 5th percentile of that cell line's and editor's non-targeting control guides (`category == "No Mutation"`), linear interpolation between order statistics. A375/be3 -0.8824, A375/be4 -0.9317, HA1E/be3 -0.6398, HAP1/be3 -0.8359, MELJUSO/be3 -0.8323, OVCAR8/be3 -0.8915, each from 31,443-31,537 control rows | screen table, **computed**; the *rule* is proto5's public one |
 | `label_public_rule` | `fatal` if `mean_lfc` below the cut; `tolerated` if at or above the cut with at least 2 guides every one of which is at or above the cut; else `undetermined`. **Recomputed here from the public Zenodo table for testing only. proto5's `private/` was never opened** | **computed** from proto5's publicly stated rule |
+
+> **NOTE (D-320, D-321): `label_public_rule` above is the rule the box's instructions STATE, and it is
+> not the rule the box's labels follow.** `harness/build_val_box.py` uses `lfc >= -0.31`, recovered
+> empirically from the test box's own 122 labels. Measured over `lfc.csv` with `lfc_by_guide.csv`, the
+> two rules differ on **74 of 671 multi-guide changes (11.0%)**, and every disagreement runs one way:
+> the real labels say `undetermined` where this stated rule says `tolerated`. **Nothing computed from
+> `label_public_rule` should be read as reproducing the box's labels.** Which rule is authoritative is
+> an open question - see D-320.
 | `category` | the source `Mutation_Category` values seen for this change | screen table, observed |
 | `editors` | `be3` (BE3.9max) and/or `be4` (BE4max) | screen table, observed |
 | `evidence_note` | free text: the motif status when not `ok`, the bystanders when unattributable, and any non-codon edit | **computed** |

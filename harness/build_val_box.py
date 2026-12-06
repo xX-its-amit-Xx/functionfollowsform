@@ -60,6 +60,12 @@ TEST_BOX = os.path.join(ROOT, "starter", "sandboxes", "ffff-proto6")
 VAL_BOX = os.path.join(ROOT, "starter", "sandboxes", "ffff-val")
 VAL_TARGETS = ("EEF2", "NF1", "FBXO42")
 TOLERATED_BAND = -0.31          # recovered from the test box's labels; exact anywhere in [-0.32, -0.2955]
+# NOTE (D-320, D-321): this is NOT the rule the box's instructions state. They say `tolerated` is
+# "at or above that cut" (-0.8547) with 2+ guides each above it; `T3-Q1-PROVENANCE.md` records that
+# stated rule as `label_public_rule`. Measured over lfc.csv with per-guide data, the two differ on
+# 74 of 671 multi-guide changes (11.0%), and EVERY disagreement runs one way: this rule says
+# `undetermined` where the stated rule says `tolerated`. The recovered rule is strictly the more
+# conservative. Which is authoritative is open - the 122-of-122 claim above is this file's own.
 # How many of each outcome to hold out per protein, evenly spaced by position within the class.
 # `tolerated` is the binding constraint, not a preference: see the note on stratification above.
 HOLD_PER_OUTCOME = {1: 12, 0: 6, 2: 18}

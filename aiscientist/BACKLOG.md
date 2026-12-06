@@ -14,8 +14,12 @@ who would read this file or the dashboard, not a commit message.
       **recovered empirically from the test box's 122 labels and reproducing them 122 of 122**.
       `aiscientist/track1-firstprinciples/T3-Q1-PROVENANCE.md` records `label_public_rule` as *at or
       above the cut (-0.8547) with 2+ guides each above it*, computed from the publicly stated rule.
-      **Measured this tick: 127 of 671 multi-guide changes (18.9%) sit in [-0.8547, -0.31)** - which
-      the stated rule calls `tolerated` and the real labels call `undetermined`.
+      **Measured correctly in tick 238 (D-321): 74 of 671 multi-guide changes - 11.0%.** The earlier
+      figure of 127 omitted the stated rule's third clause (every guide at or above the cut on its
+      own), which `private/lfc_by_guide.csv` makes computable; 53 of the 127 have a guide below the
+      cut, so both rules call them `undetermined`. **Every one of the 74 runs the same way -
+      recovered `undetermined`, stated `tolerated` - so the box's real labels are STRICTLY more
+      conservative than its documentation, in one direction over 671 opportunities.**
       **Neither file is dishonest**: each states its own provenance. The gap is that they coexist
       unremarked, so a reader could take either for the box's rule. **Not fixed under WARN** - the
       122/122 claim is the builder's and I did not re-verify it, which would mean reading the test
