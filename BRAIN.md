@@ -47,6 +47,20 @@ flowchart TD
     CA -->|"verifies all 4 workstreams"| Grading
 ```
 
+### The two-repo layout, and why the answers must stay out of git
+`starter/` is a clone of **github.com/kev489/broadbox-starter** and is **its own git repository**, so
+the parent records it as a bare gitlink (mode 160000, no `.gitmodules`) and cannot track files inside
+it. Every sandbox under it therefore reads `??` in `git status`, and the parent permanently shows
+`M starter`. **None of that is a defect.** `sync.sh` mirrors our sandboxes into `/sandboxes/`
+**without their `private/` folders**, and that mirror is what is committed - 132 files tracked.
+**The exclusion is a safety property, not tidiness.** `.gitignore` drops `**/private/` because this
+remote is shared with collaborators (`aleena/`, `hoang/` branches): committing a box's `private/`
+would hand the held-out answers to the people being evaluated. The answers reach the organizers as
+the `broadbox pack` archive instead. **So: work in `starter/sandboxes/`, commit from `/sandboxes/`** -
+a fix made in the mirror is silently overwritten on the next sync, the same trap as editing a
+generated JSON instead of its builder. (D-290, after an investigation that nearly recommended the
+opposite and would have leaked the answer keys.)
+
 ## 3. How we got here (key decisions, newest last)
 Full log with reserved ID blocks lives in [`DECISIONS.md`](DECISIONS.md) (`D-001..D-099` orchestrator, `D-100..` judging, `D-200..` cases, `D-300..` features):
 
@@ -69,6 +83,23 @@ Full log with reserved ID blocks lives in [`DECISIONS.md`](DECISIONS.md) (`D-001
 - **`Hypothesis` — Multi-modal priced menus (`ffff-proto5`) will separate strong experimental design from recall:** Allowing agents to buy per-cell-line LFC, second-guide replicates, editing-efficiency checks, and ordered abundance -> activity -> partner-binding assays should make credit-spending order itself diagnostic of scientific reasoning (`PROTO5-SPEC.md`).
 
 - **`Measured` — This box cannot resolve a skill improvement below about +0.10, and coverage is the only target with no chance band:** 20,000 simulated random orderings on the held-out set (50 changes, 32 fatal / 18 tolerated) put **95% of pure noise between AUROC 0.335 and 0.668**; every skill we have, and every plausibly good one, sits inside it. Widening to all 125 labellable changes narrows the band only to **±0.105**, and no scoring choice does better because the box holds **three proteins** (`DECISIONS.md` `D-200`, `D-201`, `D-202`). Hence the pivot to **changes answered**, which is a count. But the count has a hard ceiling too: **178 of 346** at the pLDDT floor of 70, **255** with no floor at all (`D-231`). **A target reachable only by lowering the evidence standard is not a target.**
+
+### What the best possible score is here, and why it is not 1.0
+The box measured its own ceiling with a real replicate: **A375 was edited twice over by two different
+cytosine base editors**, giving **3,256 missense changes measured independently, twice, in the same
+cells**. Using one editor's result to predict the other's is, in the box's words, *"the best
+prediction that physically exists, because it is not a prediction at all: it is a second
+experiment."* It scores **MCC +0.7578**, **Spearman +0.8359**, with a typical gap of **0.2032 log2
+units** - and **only 64.8% of fatal calls replicate**.
+**So about a third of this box's fatal labels would flip on a rerun with a different editor.** The box
+draws the consequence: a model that disagrees with a label *"is sometimes right while the label is
+wrong, and no score computed against one set of labels can tell those two cases apart."* **Every MCC
+this project reports carries that irreducible label noise**, and no care in scoring separates a wrong
+model from a wrong label. It is also why the box says an honest `undetermined` is worth more than a
+confident guess, which should shape how a run answers stage 1.
+**Measure our +0.178 against +0.7578, not against 1.0: it is 23.5% of the achievable signal.**
+For any change in `editor_replicates`, the **`be_editor`** experiment buys both measurements, so the
+disagreement can be seen directly rather than taken on the paragraph's word. (D-291.)
 
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
