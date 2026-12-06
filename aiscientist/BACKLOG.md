@@ -9,6 +9,23 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **THE VALIDATION BOX'S LABELS WERE BUILT WITH THE WRONG `tolerated` RULE (D-324). No reported
+      score is wrong; the held-out `tolerated` cases are systematically the EASY half.**
+      The box's own `private/HIDDEN.md` gives the rule AND the counts it produces - 539 fatal, 541
+      tolerated, 2,387 undetermined, summing to `lfc.csv`'s 3,467 rows. **The stated rule (at or above
+      the cut, 2+ guides, every guide itself above the cut) reproduces all three exactly. Our
+      builder's `TOLERATED_BAND = -0.31` gives 467 tolerated, short by 74 - 13.7%.**
+      **Impact, measured:** of the 108 held-out cases, exactly ONE changes label under the correct
+      rule (`undetermined` to `tolerated`), so all 54 scored cases are correctly labelled and the
+      scoreable set should be 55. **But the 18 tolerated cases were drawn from a 467 pool instead of
+      541**, excluding every tolerated change in [-0.8547, -0.31); their LFC range is -0.3061 to
+      +0.3895, the minimum clipped 0.0039 above the wrong threshold. **So our measured MCCs are
+      plausibly optimistic - a non-representative sample, direction known, magnitude not measured.**
+      **MY DEFAULT:** rebuild the val box with the correct rule, **keep the old box beside it**, and
+      report both sets of scores so the change is visible rather than silently replacing numbers
+      already in the record. Not done in a tick, because it changes the box this session has
+      developed against throughout.
+
 - [ ] **MINE (D-320): the project holds TWO `tolerated` rules, in two files, unreconciled - and the
       box's own prose is the one that is wrong.** `harness/build_val_box.py` uses `lfc >= -0.31`,
       **recovered empirically from the test box's 122 labels and reproducing them 122 of 122**.
