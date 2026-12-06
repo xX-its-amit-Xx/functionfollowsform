@@ -9,6 +9,14 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **MINE, not Amit's - needs a tick with resource headroom (D-319).** Confirm that our scorers
+      restrict to the label cell lines **by construction rather than by accident.** `label_cell_lines`
+      (HAP1, MELJUSO, OVCAR8 - against `cell_lines`, which adds the two non-label lines A375 and HA1E)
+      is read by exactly one file in the repository, `research/u34_build5.py`, and there it is WRITTEN,
+      not consumed. **No scorer reads it.** The scorers do restrict correctly as far as their outputs
+      show, and `harness/nonlabel_line_check.py` exists to test the box's own claim about those lines -
+      so this is a question about how the restriction is enforced, not a suspected wrong number.
+
 - [ ] **THE VALIDATION BOX'S INSTRUCTIONS TELL AN AGENT TO STUDY THE TEST BOX'S THREE GENES.**
       **The most consequential open item, and it sat only in DECISIONS.md, an email and the commit
       tail until tick 233 - the exact shadow-backlog failure this section was created to end
