@@ -146,6 +146,27 @@ for _bp, _label in ((test, "ffff-proto6"), (val, "ffff-val")):
         print(f"  {_label}: its example answer carries every field its results read.")
 PYDRIFT
 
+# ---------------------------------------------------------------- DECISIONS.md id guard
+# WHY (D-318). Tick 235 found DECISIONS.md carries 337 entries under only 313 unique ids: 24 ids are
+# used twice (D-008, D-015, D-100-105, D-200-215), from numbering streams that were merged without
+# being reconciled. The file is also NOT in numerical order - D-300 sits near the top while the tail
+# ends in the 280s - so the natural habit of "append at tail+1" produces an id that may already exist
+# higher up. This session appended D-286..D-296 that way and they happened to be free; that was luck.
+# Renumbering would break cross-references in 60+ files, so this does NOT renumber anything. It keeps
+# the collision visible and catches a NEW one on the tick that creates it, which is the only moment
+# it is cheap to fix. Warns, never blocks - the same contract as the STATE.md guard beside it.
+if [ -f DECISIONS.md ]; then
+  _dups=$(grep -oE "^## D-[0-9]+" DECISIONS.md | sort | uniq -d | wc -l | tr -d " ")
+  _hi=$(grep -oE "^## D-[0-9]+" DECISIONS.md | grep -oE "[0-9]+" | sort -n | tail -1)
+  _next=$((_hi + 1))
+  if [ "$_dups" -gt 24 ]; then
+    echo "  DECISIONS.md: $_dups duplicated ids - NEW COLLISION this tick (24 are known and pre-existing)."
+    echo "                the next free id is D-$_next; number new entries from there, not from the tail."
+  else
+    echo "  DECISIONS.md: $_dups duplicated ids (all pre-existing, D-318); next free id is D-$_next."
+  fi
+fi
+
 # ---------------------------------------------------------------- STATE.md staleness guard
 # WHY (D-281). On 2026-12-05 STATE.md was found 83 ticks stale: it still said "nothing committed yet"
 # and "Phase 1 research swarm running", four days after both stopped being true. The standing rules
