@@ -55,6 +55,16 @@ who would read this file or the dashboard, not a commit message.
       541**, excluding every tolerated change in [-0.8547, -0.31); their LFC range is -0.3061 to
       +0.3895, the minimum clipped 0.0039 above the wrong threshold. **So our measured MCCs are
       plausibly optimistic - a non-representative sample, direction known, magnitude not measured.**
+      **MEASURED 2026-12-06 (D-335), not just predicted.** Redrawing the held-out set from the
+      correct pool swaps **7 of 50 cases** (same size, same fatal/tolerated balance, same per-gene
+      counts - a like-for-like exam on a different sample). **`physics_verdict` flips from +0.0487 to
+      -0.0448**; **`evo_conservation` does not move at all** (+0.0364 both); the other eight commit to
+      nothing. The +0.0487 reproduces STATE.md's +0.049, so the redraw is faithful. **Two comparable
+      skills is a thin basis and I will not call it "the correction costs 0.09 MCC"** - what is
+      established is that the exam genuinely differs and **at least one skill's SIGN depends on which
+      version is used.** The headline +0.0621 cannot be recomputed here: it needs a submission, and no
+      run has ever handed one in (D-286).
+      **That is the argument for rebuilding: a result that depends on a labelling bug is not a result.**
       **EXPECTED DIRECTION, measured 2026-12-06 (D-333): the correction will most likely make our
       numbers WORSE, and that is an argument for doing it.** The bias is concentrated in **NF1, which
       lost 31.6% of its tolerated candidates** against 11.1% for EEF2 and FBXO42 - and NF1 is already
