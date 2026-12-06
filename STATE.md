@@ -38,6 +38,16 @@ bash sync.sh                                      # rebuild + deploy + verify + 
 
 ## Pushed vs local
 Everything is pushed; `main` == `origin/main` after every tick. Nothing is held locally.
+**`git status` always shows `M starter`, and that is EXPECTED - do not spend a tick on it (D-290).**
+`starter/` is a clone of github.com/kev489/broadbox-starter and its own git repository, so the parent
+records it as a bare gitlink and cannot track files inside it; every sandbox there reads `??`.
+**The boxes ARE versioned**: `sync.sh` mirrors them into `/sandboxes/` **without their `private/`
+folders** (132 files tracked, mirror verified current). `.gitignore` excludes `**/private/`
+deliberately - **this remote is shared with collaborators (`aleena/`, `hoang/` branches), so
+committing a box's `private/` would hand the held-out answers to the people being evaluated.** The
+answers reach the organizers as the `broadbox pack` archive, never through this repository.
+**So: work in `starter/sandboxes/`, commit from `/sandboxes/`.** A fix made in the mirror is silently
+overwritten on the next sync - the same trap as editing a generated JSON instead of its builder.
 
 ## What is running without me
 Nothing. No cluster job, feeder, loop, scheduled task or cloud session. No row in
