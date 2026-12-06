@@ -15,6 +15,25 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-327
+# The guard reports any retraction-marked decision entry NEWER than the watermark that has no row
+# here. That converts 'remember to add a sentinel when you retract something' - which tick 244 had to
+# admit was still a behavioural step - into a line that appears every tick until it is dealt with.
+# Dealing with it can be adding a row OR adding an exempt line below, and the exemption must say why.
+#
+# WHAT THE WATERMARK DOES NOT MEAN, stated plainly. 29 entries in DECISIONS.md carry a retraction
+# marker and only one has a row here. The watermark is set at D-327 so the guard starts from now; it
+# is NOT a claim that the 28 earlier retractions were individually triaged. I read their titles, not
+# their contents. Most corrected a number inside DECISIONS.md and were never published anywhere a
+# reader looks, which is why this is proportionate rather than lazy - but the bulk triage is a real
+# open item and is recorded in BACKLOG.md as mine, not quietly declared complete by a watermark.
+#
+# EXEMPT - retraction-marked entries deliberately given no sentinel, with the reason:
+# EXEMPT	D-288	the risk was the plan being recommended, not a phrase appearing; see the withdrawn row below
+# EXEMPT	D-327	the entry IS about this file; it retracts a sentinel, not a published claim
+# EXEMPT	D-321	the wrong figure (127 of 671, 18.9%) was never published - 0 hits in both artifacts, and D-321 corrected it at tick 238, one tick BEFORE panel 12 was authored. Checked, not assumed.
+# EXEMPT	D-326	it retracts a dashboard claim whose three phrasings already have rows under D-324
+#
 # decision	phrase that must not appear	what is true instead
 D-324	stated labelling rule is wrong	The box's stated rule reproduces its own published counts (539/541/2,387) exactly; our TOLERATED_BAND = -0.31 gives 467 tolerated, short by 74.
 D-324	real labels require about -0.31	-0.31 is OUR builder's threshold, not the box's. The box's rule is: at or above the cut, 2+ distinct guides, every guide itself above the cut.

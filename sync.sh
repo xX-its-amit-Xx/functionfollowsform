@@ -172,6 +172,22 @@ if [ -f aiscientist/RETRACTED-CLAIMS.tsv ]; then
     _rc_n=$(grep -cv "^#\|^$" aiscientist/RETRACTED-CLAIMS.tsv 2>/dev/null)
     echo "  retracted claims: none of the $_rc_n sentinels appear in any published artifact."
   fi
+  # And the other half: a retraction with no sentinel and no exemption, newer than the watermark.
+  _wm=$(grep -oE "REVIEWED-THROUGH.D-[0-9]+" aiscientist/RETRACTED-CLAIMS.tsv 2>/dev/null | grep -oE "[0-9]+$")
+  if [ -n "$_wm" ]; then
+    _unrev=""
+    for _id in $(grep -oE "^## D-[0-9]+[^|]*" DECISIONS.md 2>/dev/null                  | grep -iE "retract|corrected|overstated|was wrong|backwards|too strong|wrong by"                  | grep -oE "D-[0-9]+" | sort -u); do
+      _n=${_id#D-}
+      [ "$_n" -le "$_wm" ] && continue
+      grep -qE "^(EXEMPT.)?$_id	|^# EXEMPT	$_id	" aiscientist/RETRACTED-CLAIMS.tsv && continue
+      grep -qE "^$_id	" aiscientist/RETRACTED-CLAIMS.tsv && continue
+      _unrev="$_unrev $_id"
+    done
+    if [ -n "$_unrev" ]; then
+      echo "  RETRACTIONS WITH NO SENTINEL AND NO EXEMPTION (newer than D-$_wm):$_unrev"
+      echo "             add a row to aiscientist/RETRACTED-CLAIMS.tsv, or an EXEMPT line saying why not."
+    fi
+  fi
 fi
 
 # ---------------------------------------------------------------- dashboard content-change guard

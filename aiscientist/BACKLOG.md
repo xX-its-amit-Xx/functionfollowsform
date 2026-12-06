@@ -9,6 +9,18 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **MINE (D-328): bulk-triage the 28 retraction-marked decision entries that predate the sentinel
+      watermark.** `aiscientist/RETRACTED-CLAIMS.tsv` carries a `REVIEWED-THROUGH D-327` watermark so
+      the guard reports only NEW retractions lacking a sentinel. **That watermark is a starting point,
+      not a clearance**: 29 entries carry a retraction marker, and I read their titles rather than
+      their contents. Most corrected a number inside `DECISIONS.md` and were never published anywhere
+      a reader looks - which is why starting from now is proportionate - **but the watermark
+      demonstrably hides real cases.** The firing test this tick, run at an artificially lowered
+      watermark, surfaced **D-321**, which needed an exemption and had none; it turned out the wrong
+      figure was never published, verified by 0 grep hits and by the ordering (corrected one tick
+      before the panel was authored). **The work is to do that for the other 27.** Cheap per entry,
+      and the output is either a sentinel row or an EXEMPT line with its reason.
+
 - [ ] **THE VALIDATION BOX'S LABELS WERE BUILT WITH THE WRONG `tolerated` RULE (D-324). No reported
       score is wrong; the held-out `tolerated` cases are systematically the EASY half.**
       The box's own `private/HIDDEN.md` gives the rule AND the counts it produces - 539 fatal, 541
