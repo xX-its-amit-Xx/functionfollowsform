@@ -839,6 +839,58 @@ All ten skills, on three proteins none of them was built against. <span style="f
       — <b>read method: ABSTRACT</b> via the PubMed API, full text not opened. ρ values for the LLMs from
       PG-LLM, doi 10.64898/2026.07.27.741045 (preprint). Our own retrieval finding: DECISIONS.md D-104.</p></div>
   </section>
+
+
+  <!-- 12 -->
+  <section class="panel" data-k="12">
+    <div class="khead"><span class="kn">12 — WHAT THE BOX'S OWN MANUAL SAYS</span></div>
+    <div class="fig">
+      <svg viewBox="0 0 900 330" width="900">
+        <text x="450" y="28" text-anchor="middle" class="lbl2" font-size="17">
+          We built ten skills, a 63-step route bank and a scorer on a box whose instructions we had read one section of.</text>
+        <g transform="translate(60,54)">
+          <rect x="0" y="0" width="360" height="118" rx="11" fill="#11161f" stroke="#232c3b"/>
+          <text x="20" y="28" class="lbl2" fill="#5fd39a">A PERFECT ANSWER SCORES +0.7578</text>
+          <text x="20" y="52" class="lbl">Not 1.0. One cell line was edited twice, by two</text>
+          <text x="20" y="70" class="lbl">different base editors: 3,256 changes measured</text>
+          <text x="20" y="88" class="lbl">independently, twice. Using one to predict the</text>
+          <text x="20" y="106" class="lbl">other IS the best prediction that can exist.</text>
+        </g>
+        <g transform="translate(470,54)">
+          <rect x="0" y="0" width="370" height="118" rx="11" fill="#11161f" stroke="#232c3b"/>
+          <text x="20" y="28" class="lbl2" fill="#ff7b6b">ONLY 64.8% OF FATAL LABELS REPLICATE</text>
+          <text x="20" y="52" class="lbl">About a third would flip if the screen were rerun</text>
+          <text x="20" y="70" class="lbl">with a different editor. So a model that disagrees</text>
+          <text x="20" y="88" class="lbl">with a label is sometimes right while the label is</text>
+          <text x="20" y="106" class="lbl">wrong - and no score can tell those apart.</text>
+        </g>
+        <g transform="translate(60,190)">
+          <rect x="0" y="0" width="780" height="118" rx="11" fill="#141a24" stroke="#2c3a4e"/>
+          <text x="20" y="28" class="lbl2" fill="#63b3ff">TWO THINGS THE BOX DOCUMENTS THAT WOULD HAVE COST US THE RUN</text>
+          <text x="20" y="54" class="lbl"><tspan fill="#d6d8dc">Locking stage 1 early forfeits all 60 experiments, permanently.</tspan> We had concluded the fix was to</text>
+          <text x="20" y="72" class="lbl">submit early and improve it. The manual names that exact strategy as the trap, and audited itself: two</text>
+          <text x="20" y="90" class="lbl">of 32 overnight runs hit it. <tspan fill="#d6d8dc">A coefficient below six committed changes is withheld</tspan> - our scorer</text>
+          <text x="20" y="108" class="lbl">printed "+nan" instead, hiding that one skill had committed to exactly one change per protein.</text>
+        </g>
+      </svg>
+    </div>
+    <div class="foot"><p class="src"><b>Reading a manual beat every instrument we own.</b> Seven sections of the validation box's own
+      <code>instructions.md</code>, read across ticks 227-238, produced more than the preceding twenty ticks of measurement: the achievable
+      ceiling above, the irreversible-budget rule, the scoring floor our harness was violating, and the fact that
+      <b>the judged mechanism stage grades whether each claim is grounded in the evidence you cited - not whether the mechanism is true.</b>
+      That last one matters most: a log fold change cannot distinguish apoptosis from arrest, senescence or slower division, so the box
+      cannot grade mechanistic truth and does not try. <b>Our route bank is the right-shaped asset for it</b> - 18 routes, 63 steps, 0 unsourced,
+      every step carrying how its source was read. Nothing in the project had connected the two.
+      <b>And the box is more trustworthy than its documentation.</b> Its instructions tell an agent working the validation box that its task is
+      BRCA1, HNRNPU and MED12 - the three genes of the <i>test</i> box; the validation box grades EEF2, NF1 and FBXO42, and never mentions
+      FBXO42 once. The file was copied and never substituted: data, cases and example answer were all swapped correctly, only the prose
+      was not. Its stated labelling rule is wrong too - it says a change is "tolerated" at or above the fatal cut of -0.8547, while the real
+      labels require about -0.31, and the two disagree on <b>74 of 671</b> changes measured by two or more guides. <b>Every disagreement runs
+      one way:</b> the real labels are stricter than the documentation promises. <b>Nothing we have reported is affected</b> - every measured figure
+      comes from the scorer, which reads the graded cases directly and never opens the instructions.
+      <b>Source:</b> starter/sandboxes/ffff-val/ - instructions.md (read FULL), public.json, private/lfc.csv, private/lfc_by_guide.csv;
+      harness/score_skills_on_val.py, harness/build_val_box.py. Decisions D-286 to D-321.</p></div>
+  </section>
 </div>
 
 <div class="deck" id="deck"></div>
