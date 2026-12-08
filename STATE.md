@@ -40,11 +40,14 @@ python -P -m pytest tests/ -q
 bash sync.sh                                      # rebuild + deploy + verify + commit + push
 ```
 - **Change the BUILDER, never a generated JSON** (D-221, D-260): a rebuild silently discards
-  JSON-only edits. `test_generated_json_matches_its_builder` now catches that.
-- `sync.sh` verifies the live page carries the build stamp it just wrote, and re-deploys once on
-  the known stale-asset case. Read its own log, not the wrapper's exit code.
-- Scratch and fetched papers go on **C:** (`C:/Temp/`), which has ~10 GB. **D: has ~40 MB and is
-  not the constraint for anything** - that premise was wrong for weeks (D-251).
+  JSON-only edits. `test_generated_json_matches_its_builder` catches that.
+- `sync.sh` verifies the live page carries the stamp it just wrote. **Read its own log, not the
+  wrapper's exit code** - and note it checks `/slider` ONLY, never `index.html` (D-331).
+- Scratch and fetched papers go on **C:** (`C:/Temp/`), ~10 GB. **D: IS THE CONSTRAINT, reversing what
+  this file said until tick 444.** It read *"D: has ~40 MB and is not the constraint for anything"* -
+  true when D-251 wrote it, and false since 2026-12-06: D: has been at or near 100% full for ~190
+  ticks and is the sole reason nothing has deployed. **A statement can be correct when written and
+  become the most misleading line in the file.**
 
 ## Pushed vs local
 Everything is pushed; `main` == `origin/main` after every tick. Nothing is held locally.
