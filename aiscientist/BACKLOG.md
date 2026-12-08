@@ -9,6 +9,16 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **A DEFECT OF THE BOX WE AUTHORED (D-457): its stated within-change replicate gap, 0.2032,
+      understates its own noise.** Measured from A375 edited twice by two base editors. But the box's
+      own `lfc_by_guide.csv` gives a **median guide-to-guide spread of 0.2696** over the 671 changes
+      with 2+ guides, and a **p90 of 0.7808** - so the published figure is about a third low at the
+      median and nearly 4x low at the tail. Every "beyond replicate noise" test in the box uses a bar
+      that is too permissive, and noise varies by gene (EEF2 0.5477 against PIK3CA 0.2100, 2.6x).
+      **My default:** publish the per-change guide spread alongside the global constant and let a
+      caller choose, rather than silently changing a number the box has already reported.
+      Changing the stated constant is Amit's call, since it is a published property of the box.
+
 - [ ] **MINE, waiting on the disk (D-450): wire `harness/check_live_matches_repo.py` into `sync.sh`,**
       and in the same edit make `deploy verified live` cover `index.html` (D-331). Both are changes to
       the deploy path, and D-322's rule is that an untested guard there is worse than none - testing

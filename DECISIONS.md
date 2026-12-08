@@ -5370,3 +5370,29 @@ Every figure this week rested on one threshold, -0.8547, the 5th percentile of 9
 **WHY THIS ONE STINGS.** D-455 called the depth control *"the best-controlled finding of this stretch"* and said the trivial explanation *"predicts the reverse"*. Both sentences were true of the depth confound and **neither was evidence about the threshold** - I had tested the measure's sensitivity to noise and never to its own origin. **Four controls passed and the fifth, the cheapest of them, took the headline back.** The order was wrong: the threshold check costs one script and should have come first, because every later control inherited the cut.
 **THE GENERAL FORM, for the records.** A control tests one assumption. Passing four controls says nothing about the fifth, and **confidence built from a run of passes is not the same as coverage.** The question *"what has every one of my numbers got in common?"* would have found this on day one; the answer was a single constant at the top of every script.
 **EMAILED, because he may pick this pair as the first experiment.** Third correction on thread `1a254ce72e080a8b` today, and the right trade: a 2-3x contrast he can test is worth more than a 10x one that moves when the threshold does.
+
+## D-457 (2026-12-08, tick 457): asked last tick's question again and found the second shared constant. The noise confound is REAL - EEF2 is 2.6x noisier than PIK3CA - and the contrast survives it at 4.1x. Also: the box's own replicate constant understates its own noise by a third.
+D-456's lesson was to ask **what every one of my numbers has in common.** The cut was one answer. **The other is `REPL = 0.2032`, and it is worse than a constant: it is a single GLOBAL noise value applied to every gene.** If one gene's measurements are intrinsically noisier, its lines would disagree more for no biological reason at all - and that is the whole finding.
+**Read method: OWN-COMPUTATION over `lfc_by_guide.csv` and `lfc_by_line.csv` together. Guide-to-guide spread within one change is noise by construction - the same edit, the same cell population, different guides - so it measures per-gene noise directly, independent of the box's constant. No source consulted.**
+**THE CONFOUND IS REAL, AND LARGE:**
+| gene | changes with >=2 guides | median guide spread | p90 |
+|---|---|---|---|
+| **PIK3CA** | 15 | **0.2100** | 0.6176 |
+| **EEF2** | 30 | **0.5477** | **1.9231** |
+| SLC25A28 | 13 | 0.3141 | 0.6157 |
+| BCL2L1 | 7 | 0.1628 | 0.5255 |
+| all | 671 | **0.2696** | 0.7808 |
+**EEF2's measurements are 2.6 times noisier than PIK3CA's at the median, and its p90 spread is 1.92 log2 units** - three times PIK3CA's. This is precisely the mechanism that would manufacture the contrast out of nothing.
+**AND THE CONTRAST SURVIVES IT.** Redoing every call against **each change's own guide half-spread** instead of the global constant:
+| gene | opportunities | disagree | rate | was (global constant) |
+|---|---|---|---|---|
+| **PIK3CA** | 32 | 4 | **12.5%** | 6.2% |
+| **EEF2** | 41 | 21 | **51.2%** | 61.0% |
+| SLC25A28 | 17 | 11 | 64.7% | 70.6% |
+| MED12 | 58 | 23 | 39.7% | 41.4% |
+| BRCA2 | 102 | 26 | 25.5% | 24.5% |
+**The ratio falls from 9.8x to 4.1x and holds.** Note the directions: every noisy gene's rate drops (EEF2 61->51, SLC25A28 70.6->64.7, KPNB1 34.2->31.6) while **PIK3CA's doubles, 6.2->12.5**, because its own noise is smaller than the constant that had been applied to it. **The constant was flattering EEF2 and penalising PIK3CA at the same time.**
+**CONSOLIDATED WITH D-456, THE DEFENSIBLE CLAIM IS NOW NARROW AND STABLE: EEF2 is roughly 2 to 4 times more line-dependent than PIK3CA, robust to the lethality threshold (1.6-3.6x across seven cuts) and to per-gene measurement noise (4.1x).** Not the tenfold effect I published, and not nothing. **Five controls to get one number that stands up.**
+**A FINDING ABOUT THE BOX ITSELF, which matters for the deliverable.** The box states its within-change replicate gap as **0.2032**, measured from A375 edited twice by two base editors. **Our own guide-level data give a median spread of 0.2696 and a p90 of 0.7808.** So the published constant **understates typical noise by about a third at the median**, and by nearly 4x at the tail. Every "beyond replicate noise" test in the box - and every one of mine this week - used a bar that is too permissive. **This belongs in `BACKLOG.md` as a defect of the box we authored**, not as a passing note.
+**THE LIMIT, stated because it is the weak point: only 671 of 3,467 changes have 2 or more guides**, so per-change noise is measurable for 19% of them and the remaining 81% still fall back to the constant. The per-gene medians above rest on 7 to 52 changes each. **The direction is solid; the precise 4.1x is not better powered than the genes behind it.**
+**NOT EMAILED SEPARATELY. Three corrections went to Amit today on thread `1a254ce72e080a8b` and none is answered.** A fourth incremental message makes the thread harder to act on, not easier. **Next tick sends ONE consolidated note: the final controlled numbers, the box's noise defect, and the single decision he owes** - which is the standing rule that one mail he can act on beats five he skims.
