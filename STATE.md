@@ -1,4 +1,4 @@
-# STATE (2026-12-06, tick 246)
+# STATE (2026-12-08, tick 443)
 
 **Read this first, then `BRAIN.md` for why.** This file is the operational now and is kept near 80
 lines on purpose; depth belongs in `BRAIN.md` (durable why and how) or `DECISIONS.md` (the record).
@@ -48,6 +48,11 @@ bash sync.sh                                      # rebuild + deploy + verify + 
 
 ## Pushed vs local
 Everything is pushed; `main` == `origin/main` after every tick. Nothing is held locally.
+**COMMITTED BUT NOT DEPLOYED: `slider.html` panel 13**, carrying D-335's sampling-bias measurement
+(authored tick 442). The live dashboard does NOT show it. **D: has been at or near 100% full since
+2026-12-06** and a build needs more than the ~300 MB free, so `sync.sh` has not run since tick 247.
+Deploying it is the first action of the first tick where D: can take a build. Also waiting on that:
+making `deploy verified live` cover `index.html`, which it has never checked (D-331).
 **`git status` always shows `M starter` and every sandbox reads `??`. EXPECTED - do not spend a tick
 on it (D-290).** The boxes are versioned through `sync.sh`'s mirror at `/sandboxes/`, minus their
 `private/` folders, which must never be committed: this remote is shared with collaborators. **Work in
