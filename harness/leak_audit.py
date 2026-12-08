@@ -151,6 +151,54 @@ def main():
     print(f"Searching for: {len(nd)} distinct strings (values at full 4-decimal stored precision, "
           f"label-vector runs, the reference answer)\n")
 
+    # ------------------------------------------------------------------ does this audit have teeth?
+    # ADDED 2026-12-08 (D-474). Amit's stated end deliverable asks for "leakage-proof ground truths",
+    # and the master session's reading names what that requires beyond a clean run: the audit must
+    # "enumerate the surfaces it checks and assert that the label keys it searched are the keys the box
+    # actually writes, and fail loudly when it finds zero needles."
+    #
+    # It did not. Until this block, the three counts above were PRINTED and nothing acted on them. This
+    # audit has already caught itself reading key `fatal` after the label had become `outcome`, finding
+    # ZERO labels, and reporting clean - the failure that makes an audit worthless, because a scan for
+    # nothing finds nothing and exits 0. `load_truth` now tries both keys, which fixes that one rename
+    # and nothing else: a THIRD name would be silent in exactly the same way.
+    #
+    # So two assertions, both of which fail the run rather than warning. A warning here would be the
+    # wrong instrument: the only reason to run this is to find out whether the answers leaked, and an
+    # audit that cannot tell "nothing leaked" from "I searched for nothing" has no business exiting 0.
+    LABEL_KEYS = ("fatal", "outcome")
+    if os.path.isfile(mp):
+        _m = json.load(open(mp, encoding="utf-8"))
+        _cs = _m.get("cases") if isinstance(_m.get("cases"), dict) else _m
+        _dicts = [c for c in (_cs or {}).values() if isinstance(c, dict)]
+        if _dicts:
+            _seen = set().union(*(set(c) for c in _dicts))
+            _found = [k for k in LABEL_KEYS if k in _seen]
+            if not _found:
+                _plausible = sorted(k for k in _seen
+                                    if any(w in k.lower()
+                                           for w in ("label", "outcome", "fatal", "class", "truth")))
+                raise SystemExit(
+                    "LEAK AUDIT CANNOT RUN: none of the label keys it knows about "
+                    f"({', '.join(LABEL_KEYS)}) appears in {os.path.basename(mp)}. The box writes: "
+                    f"{', '.join(sorted(_seen)[:14])}"
+                    + (f"\n  Did the label become one of these? {', '.join(_plausible)}" if _plausible
+                       else "")
+                    + "\n  This is the renamed-key failure this audit has already had once. Add the new"
+                      " key to LABEL_KEYS and to load_truth(), then re-run. Refusing to scan rather"
+                      " than reporting a clean box found with no labels.")
+            print(f"Label key    : {', '.join(_found)} (of {len(_dicts)} cases; the box's keys were "
+                  f"checked against the ones this audit searches)")
+
+    if not labels or not values or not nd:
+        raise SystemExit(
+            f"LEAK AUDIT HAS NO TEETH: {len(values)} values, {len(labels)} labels, {len(nd)} search "
+            "strings. A scan for nothing finds nothing and would exit 0, which is indistinguishable "
+            "from a clean box. Build the box first (RUNNING.md), or fix what load_truth() reads."
+            + ("\n  NOTE: every value was dropped as coincidence - see the line above. If the box's"
+               " held-out rows are also its measurable rows, nothing is actually held out."
+               if values and not nd else ""))
+
     surfaces, failures = [], 0
 
     # 1. the packed public archive, which is what the organizers and anyone else receives
