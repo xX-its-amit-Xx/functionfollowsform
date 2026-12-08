@@ -88,7 +88,8 @@ Nothing. No cluster job, feeder, loop, scheduled task or cloud session. No row i
 
 ## Open decisions for Amit
 **THE LIST LIVES IN `aiscientist/BACKLOG.md` UNDER `BLOCKED ON AMIT`**, each with my default - not
-repeated here, because the duplicate that used to sit here drifted stale (D-445). Fourteen items. The
+repeated here, because the duplicate that used to sit here drifted stale (D-445). **20 items** -
+this file said "fourteen" until tick 471, which is the same drift D-445 was about. The
 three that matter, all emailed and unanswered: **is joining public per-line expression data in scope**
 (gates the whole mechanism phase, id 1a25511ad4e5d667); **rebuild the val box with the correct
 `tolerated` rule** (1a2497d643afa068, direction is down); **the val box's instructions name the TEST

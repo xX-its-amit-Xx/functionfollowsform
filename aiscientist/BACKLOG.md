@@ -9,6 +9,21 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **MINE, needs design rather than a tick (D-470): the retracted-claim guard greps
+      `dashboard/public/*.html` and NOTHING ELSE, so it cannot see the records that drive the work.**
+      Found by hand at tick 471: this file carried *"the box's own prose is the one that is wrong"* -
+      the exact framing D-324 reversed - as a live open item telling the next person to do the wrong
+      thing. **A retracted claim in the backlog is arguably worse than one on the dashboard**, which
+      only misinforms a reader, where this one misdirects work.
+      **Why it is not a one-line fix.** Extending the glob would fire immediately on that same
+      sentence, which is now deliberately KEPT inside a `[x]` item as the record of the correction.
+      That is the sentinel-fires-on-the-fix trap this project already hit once (D-328), and the
+      header of `RETRACTED-CLAIMS.tsv` warns about it. **So the guard needs to distinguish a live
+      claim from a quoted dead one** - by section, by checkbox state, or by an explicit marker.
+      **My default:** require retracted wording in the records to sit inside a `[x]` item or under a
+      `RETRACTED:` marker, then have the guard flag it anywhere else. Rushing this is how D-328
+      happened.
+
 - [ ] **A DEFECT OF THE BOX WE AUTHORED (D-457): its stated within-change replicate gap, 0.2032,
       understates its own noise.** Measured from A375 edited twice by two base editors. But the box's
       own `lfc_by_guide.csv` gives a **median guide-to-guide spread of 0.2696** over the 671 changes
@@ -19,7 +34,7 @@ who would read this file or the dashboard, not a commit message.
       caller choose, rather than silently changing a number the box has already reported.
       Changing the stated constant is Amit's call, since it is a published property of the box.
 
-- [ ] **MINE, waiting on the disk (D-450): wire `harness/check_live_matches_repo.py` into `sync.sh`,**
+- [x] **DONE at D-469 (tick 470) - it was never disk-blocked.** **MINE, waiting on the disk (D-450): wire `harness/check_live_matches_repo.py` into `sync.sh`,**
       and in the same edit make `deploy verified live` cover `index.html` (D-331). Both are changes to
       the deploy path, and D-322's rule is that an untested guard there is worse than none - testing
       needs a build, which D: cannot give. **The script works standalone now**: run
@@ -28,7 +43,7 @@ who would read this file or the dashboard, not a commit message.
       **Why it exists:** the build stamp cannot answer "does live match the repo" and reads as though
       it can - at tick 449 the stamps were identical while the files differed by a whole panel.
 
-- [ ] **MINE, NOT AMIT'S - and I wrongly called it his for seven ticks (D-334). Measure how much the
+- [x] **DONE at D-335 - measured; panel 13 carries it, authored tick 442 and still undeployed.** 7 of 50 cases swap, `physics_verdict` flips sign, `evo_conservation` unmoved for a structural reason. **MINE, NOT AMIT'S - and I wrongly called it his for seven ticks (D-334). Measure how much the
       sampling bias flatters our scores.** I had written that this *"needs the box rebuilt... Amit's
       call"*. **Rebuilding the box and measuring what a rebuild would do are different acts**; the
       measurement writes no box file and changes nothing this session developed against.
@@ -40,7 +55,7 @@ who would read this file or the dashboard, not a commit message.
       **Blocked only on resources** (HALT at tick 251), not on a decision. Amit's rebuild choice stays
       his; this number is what it should be decided with.
 
-- [ ] **MINE, next tick (D-331): make `deploy verified live` mean what it says.** It fetches `/slider`
+- [x] **DONE at D-469 (tick 470), 139 ticks after being filed as "next tick".** **MINE, next tick (D-331): make `deploy verified live` mean what it says.** It fetches `/slider`
       and greps for `slider.html`'s content hash. **`index.html` is deployed with no verification at
       all**, so every "deploy verified live" this session has confirmed one of two published pages -
       and on tick 247, where the landing page WAS the change, the line that printed "verified"
@@ -97,7 +112,7 @@ who would read this file or the dashboard, not a commit message.
       already in the record. Not done in a tick, because it changes the box this session has
       developed against throughout.
 
-- [ ] **MINE (D-320): the project holds TWO `tolerated` rules, in two files, unreconciled - and the
+- [x] **RESOLVED at D-324, AND THIS ITEM STATED THE ANSWER BACKWARDS until tick 471: the box's prose is RIGHT and OUR BUILDER is wrong** - `private/HIDDEN.md` gives the three-clause rule and the counts it produces (539/541/2,387), reproduced exactly, while `TOLERATED_BAND = -0.31` yields 467 not 541. What remains is Amit's rebuild item, not mine. Original wording kept for the record: **MINE (D-320): the project holds TWO `tolerated` rules, in two files, unreconciled - and the
       box's own prose is the one that is wrong.** `harness/build_val_box.py` uses `lfc >= -0.31`,
       **recovered empirically from the test box's 122 labels and reproducing them 122 of 122**.
       `aiscientist/track1-firstprinciples/T3-Q1-PROVENANCE.md` records `label_public_rule` as *at or
