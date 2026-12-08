@@ -200,6 +200,15 @@ if [ -f aiscientist/RETRACTED-CLAIMS.tsv ]; then
   if [ -f harness/check_retracted_in_records.py ]; then
     python -P harness/check_retracted_in_records.py 2>&1 | sed 's/^/  /' || true
   fi
+  # ADDED 2026-12-08 (D-473). The unreviewed-retraction half used to live further down THIS FILE, and
+  # that was the bug: sync.sh runs only on a deploy, D: has been full since 2026-12-06, so it had not
+  # run for 226 ticks. Its watermark sat 144 decisions behind while the sentinel list quietly went
+  # under-specified. A guard that can only run when a deploy succeeds is not a guard against anything
+  # that blocks deploys. It is now harness/check_retraction_review.py, run every tick independently of
+  # this file; the call here is belt-and-braces for when a deploy does happen.
+  if [ -f harness/check_retraction_review.py ]; then
+    python -P harness/check_retraction_review.py 2>&1 | sed 's/^/  /' || true
+  fi
   # And the other half: a retraction with no sentinel and no exemption, newer than the watermark.
   _wm=$(grep -oE "REVIEWED-THROUGH.D-[0-9]+" aiscientist/RETRACTED-CLAIMS.tsv 2>/dev/null | grep -oE "[0-9]+$")
   if [ -n "$_wm" ]; then

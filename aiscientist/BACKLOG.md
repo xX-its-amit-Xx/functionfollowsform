@@ -9,7 +9,8 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
-- [ ] **MINE (D-472): extract `sync.sh`'s unreviewed-retraction guard into `harness/`, like the other
+- [x] **DONE at D-473 (tick 474): `harness/check_retraction_review.py`, with a SECOND check the old
+      version lacked - whether the watermark itself is stale.** Extract `sync.sh`'s unreviewed-retraction guard into `harness/`, like the other
       two.** It is the half that keeps `RETRACTED-CLAIMS.tsv` honest - it flags a retraction in
       `DECISIONS.md` with no sentinel and no exemption past the watermark. **It only runs inside
       `sync.sh`, which has not run since tick 247, so its watermark sat 144 decisions stale and the

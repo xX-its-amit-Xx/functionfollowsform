@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-471
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-472
 # The guard reports any retraction-marked decision entry NEWER than the watermark that has no row
 # here. That converts 'remember to add a sentinel when you retract something' - which tick 244 had to
 # admit was still a behavioural step - into a line that appears every tick until it is dealt with.
@@ -69,3 +69,4 @@ D-324	prose is the one that is wrong	the val box's own prose describes its toler
 # EXEMPT	D-456	retracted the 9.8x EEF2/PIK3CA contrast, emailed only. Its one record instance (BRAIN.md) correctly describes it as a local maximum at the box's own cut, and harness/measure_line_dependence.py PRINTS it deliberately as part of the threshold series - so a sentinel on '9.8x' would false-positive on the evidence. Verified tick 473.
 # EXEMPT	D-468	corrected my own PROCESS error (conflating 'needs a build' with 'needs a deploy'), not a factual claim about the science. Nothing to keep out of an artifact.
 # EXEMPT	D-470	the FINDING that a retracted claim was live in BACKLOG.md, not a new retraction. The claim it found now has its own sentinel (added tick 472) and sits inside a [x] item. No further row needed.
+# EXEMPT	D-472	the REVIEW itself, not a new retraction: it triaged the seven entries in the watermark gap and found zero live claims. Its heading necessarily contains 'retraction' and 'stale', which is why the new standalone guard flagged it on its own authoring tick (tick 474) - correct behaviour, and the third guard in this session to catch its own author.
