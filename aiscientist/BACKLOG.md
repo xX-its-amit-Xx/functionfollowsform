@@ -20,6 +20,18 @@ who would read this file or the dashboard, not a commit message.
       every tick like `check_live_matches_repo.py` and `check_retracted_in_records.py`, so it does
       not depend on a deploy that the disk has blocked for 226 ticks.
 
+- [ ] **AMIT'S, AND IT IS A PUBLISHING DECISION (D-475): part 2 of your deliverable asks for the
+      shortcut-vs-reference result on the dashboard, and the number it turns on would break the box.**
+      A stop-gain shortcut matched the reference skill at u20/u23, so it was removed rather than
+      beaten. But **"fatal iff one guide" scores MCC +0.8662** - a rule anyone can apply with no
+      biology, against our own +0.0621 headline. **Publishing it hands an answer key to the people the
+      box evaluates**, and part 3 of the same reading says the guide count must stay private for
+      exactly that reason. Currently `shortcut` and `0.8662` are 0 hits on the dashboard.
+      **My default:** publish the FINDING without the recipe - that a free shortcut matched the
+      reference, that it was removed rather than competed against, and that its rule and score are
+      withheld because they would function as an answer key. That satisfies part 2's intent without
+      being the exploit. **I have not published anything here; this is yours to decide.**
+
 - [ ] **MINE, needs design rather than a tick (D-470): the retracted-claim guard greps
       `dashboard/public/*.html` and NOTHING ELSE, so it cannot see the records that drive the work.**
       Found by hand at tick 471: this file carried *"the box's own prose is the one that is wrong"* -
