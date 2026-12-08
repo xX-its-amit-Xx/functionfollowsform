@@ -40,6 +40,17 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
   every step whose paper can actually be obtained (D-271).
 - **A dashboard**, live: https://ffff-dev-dashboard.ashenoy000.workers.dev/slider
 
+## This week's finding, and the one number not to quote
+**Lethality DOES depend on the cell line** - Amit's 12-07 question. **Roughly a quarter to a half of
+lethal calls are line-dependent, rising with how lethal the call is; EEF2 is ~2-4x more line-dependent
+than PIK3CA.** **Never quote a single percentage**: it moves with the threshold (23% / 32% / 40% at
+cuts of -0.65 / -0.8547 / -1.25) and only the direction is stable. Five controls, four withdrawn
+claims; the durable account is `BRAIN.md` section 4, the archive is D-452 to D-463.
+Reproduce: `python -P harness/measure_line_dependence.py`. Locked by `tests/test_line_dependence.py`.
+**The main limit, unclosable with the box's files:** biology versus line-dependent editing efficiency.
+The experiment is D-458. **Sent to Amit, unanswered** (1a25511ad4e5d667), with the one decision that
+gates the mechanism phase: is joining public per-line expression data in scope?
+
 ## How to run, verify, deploy
 ```
 python -P harness/score_skills_on_val.py          # held-out 50

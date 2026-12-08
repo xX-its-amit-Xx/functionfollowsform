@@ -230,6 +230,49 @@ either that reading predates proto6/val, or two understandings of "which box shi
 I have not resolved it: which box is the deliverable is exactly the kind of thing that must not be
 decided twice in two places. **Raised with Amit and the master session rather than chosen (D-451).**
 
+### Does lethality depend on the CELL LINE? Yes - and it took five controls to say so safely (D-452 to D-463)
+**The question is Amit's, from `PROMPTS.md` 2026-12-07: why does an edit kill, and why only in some
+cells.** Reproduce everything here with `python -P harness/measure_line_dependence.py`; six tests in
+`tests/test_line_dependence.py` lock it. Both skip for anyone without `private/`.
+
+**WHAT SURVIVED ALL FIVE CONTROLS - quote these two and nothing else:**
+- **Roughly a quarter to a half of lethal calls are line-dependent, rising with how lethal the call
+  is** (23% at a cut of -0.65, 32% at the box's -0.8547, 40% at -1.25). **Never quote a single
+  figure**: the number moves with the threshold, the direction does not.
+- **EEF2 is about 2 to 4 times more line-dependent than PIK3CA.** Robust to the threshold (1.6-3.6x
+  over seven cuts) and to per-gene noise (4.1x).
+
+**THE FIVE CONTROLS, in the order they SHOULD have been run** - each killed or shrank a claim:
+1. **Opportunity (D-454).** A change lethal in no line cannot disagree. Denominator is the **739**
+   changes lethal somewhere, not all 3,467. Getting this wrong understated the headline fivefold.
+2. **Guide coverage (D-452).** Even for all 3,467, so it explains nothing.
+3. **Global line sensitivity (D-453).** Per-line medians span **0.0681** log2 - a third of the
+   replicate gap - and **105 of 234** disagreements actively violate the ordering.
+4. **Call depth (D-455).** Predicts the reverse: PIK3CA's calls are the *shallowest* and disagree
+   least.
+5. **The threshold itself (D-456).** **The cheapest control, and it took the headline back.** The
+   9.8x contrast is a local maximum at exactly the box's own cut. **Run this one FIRST next time:
+   every other control inherits the cut.**
+6. **Per-gene noise (D-457).** EEF2's measurements are genuinely **2.6x noisier** than PIK3CA's.
+   Scoring each change against its own guide spread narrows the contrast to 4.1x, where it holds.
+
+**WITHDRAWN - do not revive these:** the tenfold EEF2/PIK3CA contrast; ICAM1 as an interesting gene
+(its "0 of 106" was 0 of **3** opportunities); and a lead beside EEF2's K525 methylation site, which
+turned out to be the dataset's single **most common** death pattern (37 of 234).
+
+**WHAT NO FILE IN THE BOX CAN SETTLE, and it is the main limit: biology against line-dependent
+EDITING EFFICIENCY.** The box guarantees only that a guide which never edits fails everywhere
+together; partial, line-dependent editing is not excluded. **The experiment is in D-458**: re-edit the
+EEF2 splitters (G523R, S530F, P532F, V534M - all die in HAP1/MELJUSO/OVCAR8, survive in A375/HA1E)
+against PIK3CA's non-splitters, and **amplicon-sequence the locus per site per line**. Real if
+efficiency is comparable while death is not; artefact if efficiency tracks death.
+
+**TWO HYPOTHESES, held as hypotheses.** HAP1 alone is the second commonest death pattern (13.2%, 31
+changes) and HAP1 is near-haploid (ABSTRACT, [10.1002/pmic.201700386](https://doi.org/10.1002/pmic.201700386)) -
+one allele leaves nothing to buffer an edit. **That inference is ours, not the paper's**, and the tiny
+median spread argues it is not a large global effect. And the box **understates its own replicate
+noise** (0.2032 published; 0.2696 median and 0.7808 p90 measured) - in `BACKLOG.md` as Amit's call.
+
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
 2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).
