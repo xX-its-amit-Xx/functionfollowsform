@@ -283,7 +283,12 @@ fi
 # the collision visible and catches a NEW one on the tick that creates it, which is the only moment
 # it is cheap to fix. Warns, never blocks - the same contract as the STATE.md guard beside it.
 if [ -f DECISIONS.md ]; then
-  _dups=$(grep -oE "^## D-[0-9]+" DECISIONS.md | sort | uniq -d | wc -l | tr -d " ")
+  # The suffix is part of the id (D-481). `^## D-[0-9]+` stripped it, so `D-476b` - written at tick 490
+  # specifically TO resolve a collision without renumbering and dangling the references that already
+  # cited D-476 - still counted as a second D-476. The guard therefore reported "NEW COLLISION" for two
+  # consecutive ticks on a collision that had been fixed, and I went looking for a non-existent third
+  # one. A checker that cannot see the approved fix for the thing it checks will keep reporting it.
+  _dups=$(grep -oE "^## D-[0-9]+[a-z]?" DECISIONS.md | sort | uniq -d | wc -l | tr -d " ")
   _hi=$(grep -oE "^## D-[0-9]+" DECISIONS.md | grep -oE "[0-9]+" | sort -n | tail -1)
   _next=$((_hi + 1))
   if [ "$_dups" -gt 24 ]; then
