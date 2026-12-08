@@ -272,7 +272,19 @@ efficiency is comparable while death is not; artefact if efficiency tracks death
 **TWO HYPOTHESES, held as hypotheses.** HAP1 alone is the second commonest death pattern (13.2%, 31
 changes) and HAP1 is near-haploid (ABSTRACT, [10.1002/pmic.201700386](https://doi.org/10.1002/pmic.201700386)) -
 one allele leaves nothing to buffer an edit. **That inference is ours, not the paper's**, and the tiny
-median spread argues it is not a large global effect. And the box **understates its own replicate
+median spread argues it is not a large global effect.
+**DOWNGRADED at D-496, and the evidence I cited for it does not hold.** Applying D-024's standing check
+to the HAP1 group: of the **12** strictly HAP1-selective changes, **11 rest on a SINGLE GUIDE in HAP1**
+(median 1.0; only `SLC25A28 E25K` has two). The box needs **2+ guides** to call anything tolerated, and
+a single-guide reading is exactly what the **third-to-a-half** editing-failure rate makes unreliable.
+**So the strongest-looking support for near-haploidy is the weakest evidence this box recognises.**
+The "31 changes" above is the LOOSE any-disagreement count; strictly it is 12.
+**And the two groups are not comparable in quality**, which I had not noticed: MELJUSO-selective is
+**6 changes, median 1.5 guides, concentrated in PEX6 (4) and PEX10 (2) - one pathway**, while
+HAP1-selective is **12 scattered across 7 genes with 11 single-guide**. **The MELJUSO group is better
+supported per change despite its stop-codon confound**, and I had treated the larger group as stronger.
+**Near-haploidy stays plausible and mechanistically sensible; it is simply not supported by what I cited.
+The test is cheap: those 12 changes need a second guide before they mean anything.** And the box **understates its own replicate
 noise** (0.2032 published; 0.2696 median and 0.7808 p90 measured) - in `BACKLOG.md` as Amit's call.
 
 ### The one mechanism behind nearly every wrong number in this project: a proxy accepted for the thing it stands for
