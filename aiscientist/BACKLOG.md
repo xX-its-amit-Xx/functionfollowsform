@@ -20,6 +20,18 @@ who would read this file or the dashboard, not a commit message.
       every tick like `check_live_matches_repo.py` and `check_retracted_in_records.py`, so it does
       not depend on a deploy that the disk has blocked for 226 ticks.
 
+- [ ] **MINE (D-487): a `<p class="src">` in panel 08 wraps an entire `<figure>`, so the rendered DOM
+      has never matched the source.** A `<figure>` is not phrasing content, so every browser closes
+      the paragraph before it - meaning the source says one thing and the page does another, and any
+      per-block measurement on that panel is meaningless (it reads as 19,703 words).
+      **Fix:** close the paragraph before the figure and reopen after, splitting the prose into blocks
+      under the spec's 80-word limit while doing so.
+      **Also over the limit (same rule, same panel family):** blocks of 493, 353, 239, 193 and 124
+      words. **Two are mine from this week** - the 239-word terms block (tick 496) and the 124-word
+      dominant-negative paragraph (tick 492), both written before I had read the spec's limits.
+      Not bodged this tick: it is a structural edit to panels I did not write, and the page cannot
+      deploy at 75 MB anyway.
+
 - [ ] **PART 5 OF THE DELIVERABLE HAS NEVER BEEN AN ITEM (D-482): the Cloudflare PAGES site.**
       `Pages` appeared **0 times in this file** until tick 493, 42 ticks after the deliverable was
       recorded in `STATE.md`. A requirement in a summary is not a requirement in a queue.
