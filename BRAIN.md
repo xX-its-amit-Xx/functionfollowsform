@@ -312,6 +312,38 @@ one least like the box's own metric. The other three and why they differ: sectio
 **Track 4** (oracle and foundation-model survey) is queued on resources by its own condition, not
 blocked on Amit; it has never started, because the guard has read WARN or HALT all session.
 
+### The biology we actually found - and BRAIN.md had NONE of it until tick 491
+**Found while trimming `STATE.md`: `PEX6` appeared 0 times in this file and 25 times in
+`DECISIONS.md`.** The durable-why file carried every methodological lesson and **not one scientific
+finding.** Source for all of it: `analysis/P1-P2-FINDINGS.md` (tick 442), reproducible with
+`python -P analysis/P1-between-line-disagreement.py` and `P2-line-selective-genes.py`.
+- **PEX6 and PEX10, one pathway, one line.** Six PEX6 stop codons and four PEX10 changes are flat in
+  four lines and lethal in **MELJUSO** only. They are adjacent steps of one cycle: PEX6 is the
+  **AAA-ATPase motor** that pulls the PEX5 shuttle back out of the peroxisome, PEX10 the **RING
+  ubiquitin ligase** that tags it for extraction. **The control that matters: MELJUSO is not a
+  fragile line** - its genome-wide fatal rate is 14.7%, mid-pack and *below* HAP1's 17.5%.
+- **A dominant-negative inversion, and it is the sharpest thing in the dataset.** PEX6 **T333I** and
+  **G505R** - single swaps leaving a full-length protein - kill **all five lines**, while stop codons
+  *upstream* of them are tolerated in four. **A broken protein is worse than no protein**: a seized
+  motor still gripping PEX1 jams the complex, where absence frees it. Catalytically-dead AAA-ATPase
+  mutants are the textbook dominant negative. **Hypothesis, not confirmed** - our feature table says
+  only "Chain" at both positions, so neither residue is yet shown to sit in an ATP cassette.
+- **SOX10 is the positive control the measure was never told about.** A375 and MELJUSO are the two
+  melanoma lines; SOX10 is the pigment-cell lineage's master transcription factor. Given only numbers,
+  the measure ranked **those two first and second** with the three non-melanoma lines flat near +0.3.
+  **That is worth more than the headline count**: it says the between-line signal is biology.
+- **A trap that applies to every death claim here: depletion is not death.** The screen counts cells
+  vanishing, which cannot distinguish dying from merely stopping. According to PubMed, SOX10 knockdown
+  in melanoma lines *"arrested cell growth ... and induced senescence"* - Cronin et al., *Cancer Res*
+  2013;73(18):5709-18, [DOI](https://doi.org/10.1158/0008-5472.CAN-12-4620), **read method ABSTRACT
+  only**. So our strongest lineage hit has a published mechanism that **is not death at all.**
+
+### The headline's composition, which only STATE.md and the dashboard carried
+**+0.0621 is an UNWEIGHTED mean of three per-gene MCCs**: EEF2 **+0.0833** on 33 scorable changes,
+NF1 **-0.3162** on **six**, FBXO42 **+0.4193** on 15. So **54 changes are scored, not the 108 held
+out**, and a third of the headline is an MCC on six changes - *"not a measurement"* in D-171's own
+words. **Drop that gene and it is +0.2513, four times higher.** The figure is right and unstable.
+
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
 2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).

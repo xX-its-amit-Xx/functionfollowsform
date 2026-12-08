@@ -1,4 +1,4 @@
-# STATE (2026-12-08, tick 466)
+# STATE (2026-12-08, tick 491)
 
 **Read this first, then `BRAIN.md` for why.** This file is the operational now and is kept near 80
 lines on purpose; depth belongs in `BRAIN.md` (durable why and how) or `DECISIONS.md` (the record).
@@ -21,41 +21,30 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
 ## What exists and works
 - **Two boxes**, in `starter/sandboxes/`: `ffff-proto6` (the test box: BRCA1, HNRNPU, MED12) and
   `ffff-val` (the validation box: EEF2, NF1, FBXO42). **We authored both** (D-210).
-- **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621** (D-171 computed it, D-329 put it here) - its
-  own `mean_missense_mcc`. **Lead with it, and NAME THE SCORER whenever you quote any figure**: four
-  numbers circulate as "our score" and they are different quantities (+0.178, +0.036, +0.3513 - all in
-  `BRAIN.md` section 4). Until tick 246 this file led with +0.178.
-  **BUT QUOTE IT WITH ITS COMPOSITION, WHICH THIS FILE OMITTED UNTIL TICK 468.** It is an UNWEIGHTED
-  mean of three per-gene MCCs: **EEF2 +0.0833 on 33 scorable changes, NF1 -0.3162 on SIX, FBXO42
-  +0.4193 on 15.** So **54 changes are scored, not the 108 held out**, and **a third of the headline is
-  an MCC on six changes** - which D-171 called, correctly, "not a measurement". **Drop that gene and the
-  figure is +0.2513, four times higher.** The number is right; it is also unstable, and
-  "+0.0621 over 108 held-out changes" overstates what stands behind it (D-467).
-- **Ten skills** in `aiscientist/skills/`. **Every ordering any skill produces sits inside its chance
-  band**, and +0.0621 rests on labels built with the wrong `tolerated` rule over an easy-half sample
-  (D-324/325), so it is plausibly optimistic. **Measure against the box's +0.7578 ceiling, not 1.0**,
-  and remember only 64.8% of fatal labels replicate. Why: `BRAIN.md` section 4.
+- **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621** (D-171 computed it, D-329 put it here).
+  **NAME THE SCORER whenever you quote any figure** - four circulate as "our score" and they are
+  different quantities. **And never quote it bare: 54 changes are scored, not the 108 held out, and a
+  third of it is an MCC on SIX changes** (composition and the +0.2513 counterfactual: `BRAIN.md` s4).
+- **Ten skills**; every ordering any of them produces **sits inside its chance band**, and +0.0621
+  itself rests on labels built with the wrong `tolerated` rule (D-324/325). **Measure against the box's
+  +0.7578 ceiling, not 1.0.** Why, and the 64.8% replication rate: `BRAIN.md` section 4.
 - **A route bank** (`aiscientist/skills/route_bank.py` + `T3-Q3-*`): 18 cell-death routes, 63
   sourced steps, 0 unsourced, 0 warnings, 17/17 tests. **23 steps read FULL or PART** - which is
   every step whose paper can actually be obtained (D-271).
 - **A dashboard**, live: https://ffff-dev-dashboard.ashenoy000.workers.dev/slider
 
 ## The between-line finding, and a number that was WITHDRAWN - read this before quoting either
-**Lethality does depend on the cell line.** The answer is **8 of 709 strict** (1.1%), from tick 442's
-`analysis/P1-between-line-disagreement.py` - the box's three-valued rule with **per-line** cuts. Full
-account: `analysis/P1-P2-FINDINGS.md`, which also carries the real biology (PEX6+PEX10 selective to
-MELJUSO; SOX10 recovered as a melanoma-lineage control; a dominant-negative inversion).
-**WITHDRAWN, and do not revive from the archive:** "roughly a quarter to a half", and EEF2 being
-2-4x more line-dependent than PIK3CA. Both came from `harness/measure_line_dependence.py`, which
-**omits the box's 2-guide `tolerated` rule** - and **80.6% of measurements rest on one guide**, so only
-671 of 3,467 changes can register the disagreement at all. Corrected: 234 -> 84 -> **33** (D-476b).
-**WHY IT HAPPENED, which is the part that transfers:** tick 442 answered this correctly; my context was
-compacted; at tick 452 I read the question as new, **never looked in my own repository**, and spent five
-ticks re-deriving it worse. **Before measuring anything, grep `analysis/` and `DECISIONS.md` for the
-question.** The scorer carries a header pointing at the strict version.
-**The limit no file in the box can close:** biology versus line-dependent editing efficiency. The
-experiment is D-477/D-458. **Six decisions sit with Amit** (1a25685134c0f5ec), including the one that
-gates the mechanism phase: is joining public per-line expression data in scope?
+**Lethality does depend on the cell line: 8 of 709 strict** (1.1%), from tick 442's
+`analysis/P1-between-line-disagreement.py`. **The biology is the better part** - PEX6+PEX10 selective
+to MELJUSO, SOX10 recovered as a lineage control, a dominant-negative inversion: `BRAIN.md` section 4,
+full account `analysis/P1-P2-FINDINGS.md`.
+**WITHDRAWN, do not revive from the archive (D-476b):** "roughly a quarter to a half", and EEF2 at
+2-4x PIK3CA. `harness/measure_line_dependence.py` **omits the box's 2-guide `tolerated` rule**.
+**WHY IT HAPPENED, which is the part that transfers:** tick 442 answered this correctly, my context was
+compacted, and at tick 452 I re-derived it worse **without looking in my own repository**. **Before
+measuring anything, grep `analysis/` and `DECISIONS.md` for the question.**
+**The limit no box file can close:** biology versus line-dependent editing efficiency (experiment:
+D-477). **Six decisions sit with Amit** (1a25685134c0f5ec), including the mechanism-phase gate.
 
 ## How to run, verify, deploy
 ```
