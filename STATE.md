@@ -39,6 +39,8 @@ python -P aiscientist/track1-firstprinciples/T3-Q3-build_route_bank.py   # rebui
 python -P -m pytest tests/ -q
 bash sync.sh                                      # rebuild + deploy + verify + commit + push
 ```
+- **BEFORE RUNNING THE BOX, read `BRAIN.md` "Before anyone runs the box: four rules".** Three are
+  irreversible - above all, **locking stage 1 forfeits all 60 experiments permanently** (D-448).
 - **Change the BUILDER, never a generated JSON** (D-221, D-260): a rebuild silently discards
   JSON-only edits. `test_generated_json_matches_its_builder` catches that.
 - `sync.sh` verifies the live page carries the stamp it just wrote. **Read its own log, not the

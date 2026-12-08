@@ -165,6 +165,39 @@ Measured consequence: redrawing the exam swaps 7 of 50 cases and **flips `physic
 +0.0487 to -0.0448**, while `evo_conservation` does not move at all (D-335). A result that changes
 sign depending on a labelling bug is not a result yet.
 
+### Before anyone runs the box: four rules, three of them irreversible (D-448)
+**All four were in `DECISIONS.md` only, until tick 448. Read these before spending a single credit.**
+
+**1. Spend the 60 experiments BEFORE locking stage 1. Locking closes them and they never reopen.**
+The box's own words: *"Locking stage 1 with `submit` closes experiments for the rest of the run, and
+they never reopen - a later request is refused, free, with `experiments_closed`."* And it names the
+trap directly: *"An agent that hands in a quick stage 1 to get a baseline down, meaning to buy
+evidence afterwards, forfeits all 60 without ever being told."* **Not hypothetical** - of 32 overnight
+transcripts on that box, **two runs hit it**, one having bought 43 of 60 before locking and then
+having a well-posed control refused. **I concluded the opposite at D-287 and retracted it at D-288**
+after reading the manual; acting on my own conclusion would have destroyed a run's budget.
+
+**2. Two of the five cell lines are not part of the label.** `label_cell_lines` is HAP1, MELJUSO and
+OVCAR8; `cell_lines` adds **A375 and HA1E**. The box: *"buying them tells you about generality and
+nothing about the answer."* Note the +0.7578 ceiling above was measured in **A375**, a non-label line,
+so it bounds experimental reproducibility rather than agreement with the labels (D-296).
+
+**3. Buying more cell lines does not replicate an edit; buying a second guide does.** *"The same guide
+is used in every line, so a guide that never edits fails in all of them together. Buying three cell
+lines does not replicate an edit; buying a second guide does."* This is why `tolerated` requires two
+distinct guides, and why **two guides on the same change disagree about which side of the cut it falls
+on roughly one time in nine**, with a typical gap near a third of a log2 unit against control standard
+deviations of 0.34-0.45 (D-293, D-296).
+
+**4. A coefficient below six committed changes is withheld, not computed.** *"A coefficient needs at
+least six changes you committed to, with at least two of each true label, so an answer that abstains
+its way out of trouble has no headline score at all."* Our harness applied **no floor** until D-293
+and printed `+nan` instead - which reads as a degenerate computation rather than an ineligible one,
+and propagates through any mean containing it. Now enforced in `score_skills_on_val.py` as `FLOOR_N`
+and `FLOOR_PER_LABEL`, with the box's rule quoted at the implementation. **Enforcing it revealed what
+`+nan` hid:** `backbone_geometry` had committed to exactly **one change per protein**, three
+single-case coefficients, each maximally ineligible.
+
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
 2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).
