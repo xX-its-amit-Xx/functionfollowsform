@@ -128,6 +128,43 @@ disagreement can be seen directly rather than taken on the paragraph's word. (D-
   front page overstating the result threefold - were caught by reading files, not by checks. **Cheap
   mechanical checks protect the bookkeeping around the work; they do not protect the work.**
 
+### Three things about the box that a successor must not rediscover (D-447)
+**These were in `DECISIONS.md` and the backlog and nowhere a reader browses, until tick 447.**
+
+**1. The judged mechanism stage grades GROUNDING, not truth** - and this is the most useful thing we
+know about the box. Its own words: *"Your reasoning here is judged on whether each claim is GROUNDED
+IN THE EVIDENCE YOU CITED - not on whether the mechanism is true."* The reason is the measurement: a
+log fold change cannot separate apoptosis from arrest, senescence, slower division or
+differentiation, so it *"carries no information about which death route a cell took"* and the box
+does not pretend otherwise. **So the route bank is the right-shaped asset for stage 3** - 18 routes,
+63 steps, 0 unsourced, every step carrying how its source was read. The 37 permanently abstract-deep
+steps are a stated limitation, not a weakness: the rubric asks *how* a source was read, not that all
+be read deeply. **Nothing in the project had connected the bank to the rubric before D-294.**
+
+**2. The validation box's instructions tell an agent to study the TEST box's genes.** `ffff-val`
+grades EEF2, FBXO42 and NF1 - 36 held-out changes each - and its example answer names them correctly.
+Its `instructions.md` says the task is *"for each of three target proteins: BRCA1, HNRNPU and
+MED12"*, the test box's three. Mention counts there: BRCA1 6, HNRNPU 5, MED12 5, against EEF2 1,
+NF1 1, **FBXO42 zero**. The test box's instructions have identical counts, which gives the cause: the
+file was copied and never substituted - data, cases and example answer all swapped correctly, **only
+the agent-facing prose was not.** **This is what blocks a run**, because honouring *"never tune a
+skill against the test box"* and honouring the box's own instructions are incompatible as written.
+**Nothing measured is contaminated**: every figure comes from the scorer, which reads
+`private/*_cases.json` directly and never opens the instructions. Amit's call (D-289, D-294).
+
+**3. Our builder used the wrong rule for `tolerated`, and the box's prose was right.** The box's own
+`private/HIDDEN.md` states the rule **and** the counts it produces - 539 fatal, 541 tolerated, 2,387
+undetermined, summing to `lfc.csv`'s 3,467 rows. The stated rule (at or above the cut, 2+ distinct
+guides, **every guide itself above the cut**) reproduces all three exactly. `build_val_box.py`'s
+`TOLERATED_BAND = -0.31` gives 467 tolerated, **short by 74**. I had this backwards in two decision
+entries before reading that file (D-320, D-321 corrected by D-324). **No reported score is wrong** -
+one of 108 held-out cases changes label - but the 18 held-out `tolerated` cases were drawn from the
+467 pool instead of 541, so the borderline survivors are absent: **the excluded band's weakest guide
+sits 4.6x closer to the lethal threshold with 43% noisier guides, at identical coverage** (D-325).
+Measured consequence: redrawing the exam swaps 7 of 50 cases and **flips `physics_verdict` from
++0.0487 to -0.0448**, while `evo_conservation` does not move at all (D-335). A result that changes
+sign depending on a labelling bug is not a result yet.
+
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
 2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).
