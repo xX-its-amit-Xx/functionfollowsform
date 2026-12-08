@@ -5223,3 +5223,25 @@ D-447 found three load-bearing facts missing from `BRAIN.md` and named the mecha
 4. **A coefficient below six committed changes is withheld, not computed** - and our harness printed `+nan` instead until D-293, which hid that `backbone_geometry` had committed to exactly one change per protein.
 **WHY THE SPLIT BETWEEN THE TWO FILES IS THE RIGHT ONE.** These are operational, so a reader needs them before acting - which argues for `STATE.md`. But `STATE.md` has a line budget it has already overrun twice this week, and the full account runs thirty lines. **So the account goes where there is room and the fact is durable, and the file read first carries one line naming the single irreversible one and where the rest live.** That is D-445's rule applied rather than quoted: do not synchronise two copies, point from one to the other.
 **WHAT THE LAST THREE TICKS AMOUNT TO, stated plainly.** No code changed, no measurement was made, no deploy happened - D: has blocked a build for 190 ticks. **What changed is that the project's two summaries now contain the three things a successor must not rediscover and the four rules that would otherwise cost them a run's budget to learn.** That is not a substitute for the work waiting on Amit and the disk, but it is the highest-value thing available to a session that cannot build, and it was available the whole time.
+
+## D-449 (2026-12-08, tick 449): the build stamp has now misled me three times, and this one I nearly reported. Matching stamps read as "live matches repo" while the two files differ by a whole panel - because the stamp is only rewritten on build.
+D-444 established a class of defect: a statement true when written and false since. `STATE.md` points a successor at a live dashboard URL and **nothing has deployed in 190 ticks**, so this tick checked whether that link still works.
+**Read method: OWN-COMPUTATION. Live fetches of our own deployed dashboard (`/slider` and `/`), compared against the repository's `dashboard/public/slider.html`. No source consulted.**
+**THE CLAIM HOLDS: the dashboard is alive.** `/slider` returns HTTP 200 at 191,733 bytes, `/` returns 200 at 19,654, and the `+0.0621` lead added at tick 247 is still on the landing page. **`STATE.md` is not sending anyone to a dead link.**
+**BUT THE STAMP COMPARISON I RAN ALONGSIDE IT IS A TRAP, AND I NEARLY REPORTED IT AS GOOD NEWS:**
+| | |
+|---|---|
+| live stamp | `build:3a855623e56a` |
+| repo stamp | `build:3a855623e56a` |
+| live `data-k="13"` | **0** |
+| repo `data-k="13"` | **1** |
+| live bytes | 191,733 |
+| repo bytes | **196,553** |
+**The stamps are identical while the files differ by 4,820 bytes and one entire panel.** The mechanism is now fully understood: **`sync.sh` writes the stamp as a hash of the file's content at build time.** Panel 13 was added at tick 442 without a build, so the repo file still carries the hash of its tick-243 content - **the stamp in the file does not hash the file it sits in.** It self-corrects on the next build, which strips and rehashes; nothing is broken. **But as a sync indicator it is worse than useless, because it reads as agreement.**
+**THIRD INSTANCE OF THE SAME INSTRUMENT MISLEADING ME, and the mechanism differs each time:**
+- **D-322**: *"deploy verified live"* stood proxy for *"the findings are published"* - true line, unchanged content, **21 ticks.**
+- **D-331**: I claimed the stamp was *"a fresh value per build"*; it is a content hash. My reason for choosing the git-based guard was false, though the choice was right for a better reason - **the stamp covers `slider.html` only.**
+- **Now**: matching stamps stand proxy for *"live matches repo"*, **which they cannot, because the stamp is only rewritten on build.**
+**I caught it only because I happened to know panel 13 was undeployed.** A successor comparing those two stamps with no such knowledge would conclude the live page is current. **That is the failure mode in its purest form: an instrument that is accurate about what it measures and silent about what you are asking.**
+**THE HONEST CHECK, which is as cheap:** compare **content**, not stamps - byte count, or the presence of a known marker such as `data-k="13"`. Two `curl`s and a `grep -c` settle it in one line and cannot read as agreement when the files differ.
+**AND THIS VINDICATES D-323's GUARD FOR A THIRD DISTINCT REASON.** I chose a git-based content-change guard over a stamp comparison. D-331 found my stated reason wrong and supplied a better one (the stamp covers one of two files). **This supplies a third: the stamp is not even a valid indicator for the file it does cover, between builds.** Three independent reasons, none of them the one I gave.
