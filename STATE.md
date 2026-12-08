@@ -22,8 +22,12 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
 - **Two boxes**, in `starter/sandboxes/`: `ffff-proto6` (the test box: BRCA1, HNRNPU, MED12) and
   `ffff-val` (the validation box: EEF2, NF1, FBXO42). **We authored both** (D-210).
 - **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621** (D-171 computed it, D-329 put it here).
-  **NAME THE SCORER whenever you quote any figure** - four circulate as "our score" and they are
-  different quantities. **And never quote it bare: 54 changes are scored, not the 108 held out, and a
+  **NAME THE SCORER whenever you quote any figure** - **FIVE** circulate as "our score" and they are
+  different quantities (this file said four until tick 515; `+0.091`, the physics baseline at 20% of
+  the pooled ceiling, is the fifth and appeared in no summary and on no page).
+  **AND THERE ARE TWO CEILINGS, so say which.** `+0.441` is the POOLED ceiling over the whole panel
+  (D-030); `+0.7578` is from one A375 technical replicate (D-057). `HIERARCHY.md` is explicit that
+  **the ceiling is per box** - quoting either as "the box's ceiling" without naming it is wrong. **And never quote it bare: 54 changes are scored, not the 108 held out, and a
   third of it is an MCC on SIX changes** (composition and the +0.2513 counterfactual: `BRAIN.md` s4).
 - **Ten skills**; every ordering any of them produces **sits inside its chance band**, and +0.0621
   itself rests on labels built with the wrong `tolerated` rule (D-324/325). **Measure against the box's

@@ -378,6 +378,29 @@ which is why the box provides it as a third label and why D-045 made it the desi
 **The experiment that closes it is unchanged** (D-477): amplicon-sequence the edited locus per site per
 line. Until then, no between-line claim can distinguish biology from a guide that did not fire.
 
+### What has ALREADY been tried and lost - read before adding a feature (D-498)
+**From `aiscientist/FIVE-TRACKS.md` (Amit, 2026-12-02), read tick 515; uncited until then.** It states
+the bar *"so nobody wastes a week beating nothing"*, and the warning was in neither summary:
+- **A protein language model feature has already been tested and LOST.** A collaborator tried an
+  **ESM-2 150M log-likelihood-ratio** feature: **-0.055 on a hillclimb and -0.016 on a grid**, because
+  it **overfits two training proteins and loses on the third** (D-053). **So "add a PLM score as a
+  feature" is a KNOWN FAILURE here**, not an untried idea. Nine mentions in `DECISIONS.md`, zero in
+  either summary - the single most likely week for a successor to waste.
+- **The bar to beat is the physics baseline at mean missense MCC `+0.091`, which is 20% of the
+  `+0.441` pooled ceiling** (D-030). **`+0.091` appeared in no summary and on no page** while
+  `STATE.md` claimed four figures circulate as our score. **It is the fifth.**
+- **A model earns its place only by beating that, measured on the VALIDATION box, never the test box.**
+
+**AND THERE ARE TWO CEILINGS, which I had been conflating.** `+0.441` is pooled over the whole panel
+(D-030). `+0.7578` is from a single A375 technical replicate (D-057). **`HIERARCHY.md` says the
+ceiling is PER BOX**, because it depends on that box's label reliability - so "23.5% of the achievable"
+means nothing without naming which ceiling and which box. **The dashboard quotes `+0.7578` unqualified.**
+
+**Also settled cheaply: `FIVE-TRACKS.md` does NOT conflict with `HIERARCHY.md`.** Its first line says
+*"Tracks 1-3 are specified in HIERARCHY.md and running. This file adds 4 and 5."* Track 4 is the
+oracle and foundation-model survey this project has carried as "queued on resources" - **its spec was
+in the uncited file.**
+
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
 2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).
