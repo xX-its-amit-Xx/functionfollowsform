@@ -21,10 +21,16 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
 ## What exists and works
 - **Two boxes**, in `starter/sandboxes/`: `ffff-proto6` (the test box: BRCA1, HNRNPU, MED12) and
   `ffff-val` (the validation box: EEF2, NF1, FBXO42). **We authored both** (D-210).
-- **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621 (D-329)** - its own `mean_missense_mcc` over
-  `ffff-val`'s 108 held-out changes. **Lead with it, and NAME THE SCORER whenever you quote any
-  figure**: four different numbers circulate as "our score" and they are different quantities
-  (+0.178, +0.036, +0.3513 - all in `BRAIN.md` section 4). Until tick 246 this file led with +0.178.
+- **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621** (D-171 computed it, D-329 put it here) - its
+  own `mean_missense_mcc`. **Lead with it, and NAME THE SCORER whenever you quote any figure**: four
+  numbers circulate as "our score" and they are different quantities (+0.178, +0.036, +0.3513 - all in
+  `BRAIN.md` section 4). Until tick 246 this file led with +0.178.
+  **BUT QUOTE IT WITH ITS COMPOSITION, WHICH THIS FILE OMITTED UNTIL TICK 468.** It is an UNWEIGHTED
+  mean of three per-gene MCCs: **EEF2 +0.0833 on 33 scorable changes, NF1 -0.3162 on SIX, FBXO42
+  +0.4193 on 15.** So **54 changes are scored, not the 108 held out**, and **a third of the headline is
+  an MCC on six changes** - which D-171 called, correctly, "not a measurement". **Drop that gene and the
+  figure is +0.2513, four times higher.** The number is right; it is also unstable, and
+  "+0.0621 over 108 held-out changes" overstates what stands behind it (D-467).
 - **Ten skills** in `aiscientist/skills/`. **Every ordering any skill produces sits inside its chance
   band**, and +0.0621 rests on labels built with the wrong `tolerated` rule over an easy-half sample
   (D-324/325), so it is plausibly optimistic. **Measure against the box's +0.7578 ceiling, not 1.0**,
