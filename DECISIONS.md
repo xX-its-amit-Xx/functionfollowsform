@@ -5763,3 +5763,20 @@ Mean +0.062133, which matches to four decimals. **So 54 changes are scored, not 
 **ITEM 8 IS AMIT'S OWN TEST FOR MY FINDING, which I had not connected:** *"Genes whose KO/knockdown is tolerated (DepMap, Perturb-seq) but whose edits are lethal: candidate dominant-negative or gain-of-function."* **Losing the protein is survivable while keeping a broken copy is not** - that is the cleanest available discriminator, it needs no new experiment, and **it needs exactly the public per-line dependency data I have been asking permission to join.** So Q5 in his decision block is not a side request; it is the test for the project's sharpest finding.
 **Added to the page in three blocks (62, 42, 48 words) and to the glossary in two (max 47)**, all inside the spec's limit. **The finding is not withdrawn** - it stands as published and remains the sharpest contrast in the dataset. **What changed is that both competing explanations now sit beside it, and the page says which measurement would settle each.**
 **Also recorded from that file for later: item 17 is a STANDING CHECK (D-024) I have never applied by name** - *before trusting any group difference, list what else differs between the groups, variant type first.* I applied its spirit at D-453 and D-456 without knowing it existed as a rule.
+
+## D-495 (2026-12-08, tick 512): applied the project's own standing check for the first time. It found my published finding is confounded with variant type - 83% stop codons against an 11% background - and it points the mechanism away from my headline.
+**Read method: OWN-COMPUTATION over `ffff-val/private/lfc_by_line.csv` - line-selective changes per line, split by variant type, against the background rate. The check itself is D-024, item 17 of `HUMAN_ATTENTION.md`, read last tick.**
+**THE CHECK, in the project's own words:** *"before trusting any group difference in this project, list what else differs between the groups - variant type first."* **I have applied its spirit twice (D-453, D-456) without knowing it existed as a rule. This is the first time I have applied it by name, and the hint - variant type first - was the one that mattered.**
+**THE RESULT:**
+| line | selective changes | stop | missense | stop share |
+|---|---|---|---|---|
+| HAP1 | 12 | 2 | 10 | 16.7% |
+| **MELJUSO** | **6** | **5** | 1 | **83.3%** |
+| OVCAR8 | 1 | 0 | 1 | 0% |
+| A375, HA1E | **0** | - | - | - |
+**Background across all 3,467 changes: 380 stops, 11.0%.** So MELJUSO-selectivity is **7.6x enriched for stop codons**, while HAP1-selectivity sits near background. **Pooled, 7 of 19 line-selective changes are stops - 3.4x.**
+**SO THE GROUP DIFFERENCE I PUBLISHED IS CONFOUNDED WITH VARIANT TYPE, and the confound is the dominant feature rather than a minor one.** Five of six.
+**AND IT POINTS THE MECHANISM AWAY FROM MY HEADLINE.** What happens to a stop codon depends on **whether its exon is kept and whether the transcript survives** - both RNA-level, both line-dependent. **That is not protein-level buffering**, which is what a reader would take from a panel about a jammed motor. **It is quantitative support for the splicing explanation I had recorded only as a rival**, and it means **the six stops and the two whole-protein killers are probably two different phenomena.** My panel presents them as one puzzle.
+**Also worth noting: A375 and HA1E have ZERO line-selective changes**, and they are the two lines **outside the box's label**. Not interpreted - recorded.
+**Put on the page in three blocks (48, 36, 64 words).** The panel now carries, in order: the data, the puzzle, the dominant-negative reading, **and then the three things that could explain it otherwise** - the edit never happening, ordinary destabilisation, and now variant type. **I did not withdraw the finding; I stopped it being the only explanation a reader meets.**
+**THE LESSON ABOUT THE CHECK ITSELF: it is cheap, it is written down, and it took me until tick 512 to run it by name on my own headline.** Three ticks in a row have each added a competing explanation to one published claim. **All three were available before I published it.**
