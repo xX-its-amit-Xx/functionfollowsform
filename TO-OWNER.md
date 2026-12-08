@@ -61,3 +61,12 @@ WHAT SURVIVES: EEF2's rate is high and MONOTONE at every cut - 39.7, 50.9, 61.0,
 THE HEADLINE MOVES TOO: 23.0% at -0.65, 31.7% at the box's cut, 39.7% at -1.25. Honest form is 'roughly a quarter to a half, rising with how lethal the call is', not 31.7%.
 TOLD HIM ABOUT MY OWN PROCESS: yesterday I called the depth control the best-controlled finding of the stretch; four controls passed and the FIFTH, the cheapest, took the headline back. The order was wrong - the threshold check should have been first, since every later control inherited the cut. 'What do all my numbers have in common?' would have caught it on day one.
 Bounce check: CLEAN - mailer-daemon, 'Message blocked', 'Delivery Status Notification' within 1 day; no result.
+
+## 2026-12-08 tick 458 - CONSOLIDATED reply on thread 1a254ce72e080a8b - msg id 1a25511ad4e5d667 - awaiting-amit
+Promised last tick, sent this tick, BEFORE touching disk because D: is at 36 MB and a commit may fail.
+FINAL CONTROLLED NUMBERS: roughly a quarter to a half of lethal calls are line-dependent, rising with lethality (23% at -0.65, 32% at the box's cut, 40% at -1.25); EEF2 2-4x more line-dependent than PIK3CA, surviving all five controls including the per-gene noise one that nearly killed it (EEF2 2.6x noisier; ratio 9.8x -> 4.1x).
+WITHDRAWN AND TOLD HIM SO: the tenfold contrast, ICAM1 as interesting (3 chances not 106), and the EEF2 K525 lead (the dataset's modal pattern).
+BOX DEFECT PUT TO HIM: stated noise 0.2032 vs its own guide data median 0.2696 / p90 0.7808. My default: publish per-change spread ALONGSIDE the constant, do not silently change a published property.
+THE EXPERIMENT, per his 2026-12-05 rule: re-edit the EEF2 splitters (G523R, S530F, P532F, V534M - all die in HAP1/MELJUSO/OVCAR8, survive in A375/HA1E) against PIK3CA non-splitters; THE CONTROL THAT MATTERS is amplicon-sequencing editing efficiency per site per line, since that is the one thing our data cannot separate from biology; real if efficiency is comparable and death is not, artefact if efficiency tracks death.
+THE ONE DECISION ASKED: is joining public per-line expression data in scope - the gate on the whole mechanism phase.
+Bounce check: CLEAN.
