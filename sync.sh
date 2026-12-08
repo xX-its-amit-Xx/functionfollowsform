@@ -69,6 +69,23 @@ else
   echo "DEPLOY NOT VERIFIED: the live page does not carry build:${BUILD_ID} after two attempts." >&2
   echo "The commit below still records what was attempted; the page may be stale." >&2
 fi
+# ---------------------------------------------------------------- what the stamp cannot tell you
+# ADDED 2026-12-08 (D-469). The check above fetches /slider ONLY and looks for a stamp. Two gaps, both
+# of which have actually bitten:
+#   - index.html has NEVER been verified by this script (D-331). It is the page a reader lands on, and
+#     on 2026-12-08 it was the page carrying a misleading claim about the headline figure.
+#   - the stamp is a CONTENT HASH written at build time, so between builds a repo file carries the hash
+#     of its own older content. At tick 449 the live and repo stamps were identical while the files
+#     differed by 4,820 bytes and one entire panel, and I nearly reported that as "in sync" (D-449).
+# So compare CONTENT, for both pages, which is what the question actually is. This WARNS and never
+# blocks, like every other guard in this file: a mismatch is information, and refusing to finish a
+# deploy over it would make the guard more dangerous than the gap. The checker is run standalone and
+# has been exercised independently (ticks 450, 460, 469), which is why adding it here is not the
+# untested-guard-in-the-deploy-path risk that D-322 warns about.
+if [ -f harness/check_live_matches_repo.py ]; then
+  echo "  content check (the stamp cannot answer this):"
+  python -P harness/check_live_matches_repo.py 2>&1 | sed 's/^/  /' || true
+fi
 # ---------------------------------------------------------------- validation-box drift guard
 # ffff-val exists so a skill can be tuned without touching the test box. That only works while it
 # MIRRORS the test box's structure. On 2026-12-02 it had silently fallen six changes behind: it was
