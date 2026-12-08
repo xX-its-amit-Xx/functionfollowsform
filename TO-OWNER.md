@@ -44,3 +44,11 @@ THE BETTER NUMBER: 105 of the 234 (44.9%) ACTIVELY VIOLATE the global ordering -
 ALSO GIVEN HIM, unexplained and possibly the better starting point: per-gene rates run 0% to 21.8% - SLC25A28 12/55, BCL2L1 7/35, EEF2 25/131 at the top; ICAM1 0 of 106, plus BAX, CD33, CD81, HRAS, TNFSF10, PMAIP1 at zero.
 SOURCED FACT, read method ABSTRACT: HAP1 is near-haploid (Lee et al., Proteomics 2018, DOI 10.1002/pmic.201700386, via PubMed). FLAGGED TO HIM AS MY INFERENCE AND NOT THE PAPER'S: that one allele means no second copy to buffer an edit. The abstract says nothing about editing.
 Bounce check: CLEAN - searched for mailer-daemon, 'Message blocked' and 'Delivery Status Notification' within 1 day; no result.
+
+## 2026-12-08 tick 454 - REPLY on thread 1a254ce72e080a8b - msg id 1a254db9ef2954cf - still awaiting-amit
+TWO CORRECTIONS from one measurement, sent because one of them made our own result look WEAKER than it is.
+1. WRONG DENOMINATOR: a change fatal in NO line cannot have a line-dependent call, so the denominator is the 739 changes fatal in at least one line, not all 3,467. The rate is 31.7%, NOT the 6.7% I sent him - close to a third of all lethal calls in this dataset are line-dependent. The 105 ordering-violators become 14.2% of opportunities rather than 3.0% of changes.
+2. MY EXAMPLE WAS AN ARTEFACT: ICAM1's '0 of 106', which I had offered him as a phenomenon and the better starting point, is 0 OF 3 OPPORTUNITIES. Sixteen of 39 genes have under 8 opportunities and cannot carry a rate (CD81 0 of 0 out of 27 changes; HRAS 1 of 32). I built a claim on the worst-powered gene in the set.
+AND MY OWN SCRIPT HAD TOLD ME: it printed 'things DO kill here, so the zero is real' for ICAM1 from a crude anyfatal<=2 cutoff that 3 passed by one - mis-calibrated in the direction that agreed with what I had already written.
+THE REAL CONTRAST, both ends well-powered: PIK3CA 2 of 32 (6.2%, five times below the dataset rate) against EEF2 25 of 41 (61.0%); also SLC25A28 12/17, BCL2L1 7/10, PEX6 9/16.
+Bounce check: CLEAN - mailer-daemon, 'Message blocked', 'Delivery Status Notification' within 1 day; no result.
