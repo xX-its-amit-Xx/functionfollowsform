@@ -20,6 +20,22 @@ who would read this file or the dashboard, not a commit message.
       every tick like `check_live_matches_repo.py` and `check_retracted_in_records.py`, so it does
       not depend on a deploy that the disk has blocked for 226 ticks.
 
+- [ ] **AMIT'S, AND IT IS A ONE-WAY DOOR (D-477): completing part 1 of your deliverable means a
+      submission that LOCKS a box's stage 1 permanently.**
+      Status found at tick 488: a no-model end-to-end run already ran on 2026-12-02 against
+      `ffff-proto6` (`harness/scripted_tour.py` via `run_agent.py --agent custom`). **The machinery
+      works** - every purchase type went through the MCP path and the leak guard correctly refused a
+      held-out change. **But the submit was REFUSED** (`invalid_submission`, `locked=false`,
+      nothing charged), so `scores` was empty, which is why the project believed no run had happened.
+      Problem 1: the placeholder omits the `answer` object. Problem 2 was destroyed by the tour's own
+      300-char print truncation, now fixed.
+      **Why it is yours:** the box's manual says locking stage 1 closes all 60 experiments forever.
+      The 12-02 run was safe only because it was refused. Making the submission valid converts a
+      harmless rehearsal into a permanent commitment on a box other people are evaluated on.
+      **My default:** fix the submission and run it on **`ffff-val` only**, never `ffff-proto6`, and
+      not until you say so. **Also still yours:** `ANTHROPIC_API_KEY` is not set here, so a real
+      LLM-agent run cannot start at all - a key is yours to supply and I will not obtain one.
+
 - [ ] **AMIT'S, AND IT IS A PUBLISHING DECISION (D-475): part 2 of your deliverable asks for the
       shortcut-vs-reference result on the dashboard, and the number it turns on would break the box.**
       A stop-gain shortcut matched the reference skill at u20/u23, so it was removed rather than

@@ -144,7 +144,22 @@ def main():
     ids = {g: [c["id"] for c in (pub.get(f"held_out_{g}") or [])] for g in ()}
     sub = json.load(open(os.path.join(BOX, "examples", "submission.json"), encoding="utf-8"))
     r = call("submit", {"final_submission": sub}, url, cred)
-    print(f"[submit] ok={r.get('ok')} {json.dumps(r)[:300]}", flush=True)
+    # PRINT THE WHOLE REFUSAL (D-477). This was `json.dumps(r)[:300]`, and on the 2026-12-02 proto6
+    # run that cut-off destroyed the only copy of the information needed to act on it: the box replied
+    # "This answer has 2 problems", problem 1 was readable (`answer` is required and missing), and
+    # PROBLEM 2 WAS TRUNCATED AWAY. A diagnostic that is clipped by the thing printing it is worse
+    # than none, because the run looks diagnosed. Each problem now prints on its own line, in full.
+    print(f"[submit] ok={r.get('ok')} code={r.get('code')} "
+          f"charged={r.get('charged')} locked={r.get('locked')}", flush=True)
+    if r.get("message"):
+        print(f"[submit] {r['message']}", flush=True)
+    for n, p in enumerate(r.get("problems") or [], 1):
+        print(f"[submit] problem {n}: field={p.get('field')!r} rule={p.get('rule')!r} "
+              f"got={p.get('got')!r}", flush=True)
+        if p.get("about"):
+            print(f"[submit]   about: {p['about']}", flush=True)
+    if not (r.get("problems") or r.get("message")):
+        print(f"[submit] full response: {json.dumps(r)}", flush=True)
     return 0
 
 
