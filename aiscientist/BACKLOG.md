@@ -9,6 +9,16 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **MINE (D-472): extract `sync.sh`'s unreviewed-retraction guard into `harness/`, like the other
+      two.** It is the half that keeps `RETRACTED-CLAIMS.tsv` honest - it flags a retraction in
+      `DECISIONS.md` with no sentinel and no exemption past the watermark. **It only runs inside
+      `sync.sh`, which has not run since tick 247, so its watermark sat 144 decisions stale and the
+      list went under-specified unnoticed** (proved at tick 472: the wording that actually went live
+      matched no sentinel). I ran it by hand at tick 473 and advanced the watermark to D-471, but
+      **it will go stale again** for exactly the same reason. **Default:** a standalone script, run
+      every tick like `check_live_matches_repo.py` and `check_retracted_in_records.py`, so it does
+      not depend on a deploy that the disk has blocked for 226 ticks.
+
 - [ ] **MINE, needs design rather than a tick (D-470): the retracted-claim guard greps
       `dashboard/public/*.html` and NOTHING ELSE, so it cannot see the records that drive the work.**
       Found by hand at tick 471: this file carried *"the box's own prose is the one that is wrong"* -

@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-327
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-471
 # The guard reports any retraction-marked decision entry NEWER than the watermark that has no row
 # here. That converts 'remember to add a sentinel when you retract something' - which tick 244 had to
 # admit was still a behavioural step - into a line that appears every tick until it is dealt with.
@@ -58,3 +58,14 @@ D-324	stricter than the documentation promises	Backwards. The box's labels are e
 # after writing them, by grep-verifying three sentinels and not these two.
 D-296	purchasing guidance for the same wrong genes	The stage-3 assay sentences are TRUE about what is purchasable; they are irrelevant to the graded genes, which carry 0 assay rows.
 D-324	prose is the one that is wrong	the val box's own prose describes its tolerated rule correctly; OUR BUILDER is wrong (TOLERATED_BAND -0.31 gives 467 not 541). Added tick 472 after D-470 found this exact wording LIVE in BACKLOG.md for 147 ticks while the existing D-324 sentinel ('stated labelling rule is wrong') did not match it. The occurrence in BACKLOG.md is now inside a [x] item and is correctly reported as a quoted dead claim.
+# Watermark advanced 2026-12-08 (tick 473, D-472). It had read D-327 for 144 decisions while sync.sh
+# - the only thing that runs the unreviewed-retraction half of the guard - had not run since tick 247.
+# All 7 correction-flavoured entries in that gap were triaged against the artifacts and records; all 7
+# are exempt, each for the reason in its row. ZERO live retracted claims were found.
+# EXEMPT	D-335	measurement, not a retraction. It measured what a rebuild WOULD do: physics_verdict +0.0487 -> -0.0448. The box is NOT rebuilt, so +0.0487 remains the correct current figure and appears legitimately on the dashboard (2x) and in records (3x). Checked tick 473.
+# EXEMPT	D-336	retracted MY explanation (that evo_conservation abstained on the swapped cases; it committed on all 14). The wording never reached an artifact: the dashboard's one 'abstained' is about evo_substitution_prior's self-declared abstentions and the +0.3513 scoring fix, a different matter. Verified in context, tick 473.
+# EXEMPT	D-445	retracted a STALE DUPLICATE in STATE.md, not a published claim - it said the judged score needs only ANTHROPIC_API_KEY when that is one of three blockers. The wording appears in 0 artifacts and 0 records now; the duplicate was replaced by a pointer. Checked tick 473.
+# EXEMPT	D-454	retracted figures that went to Amit by EMAIL only (6.7% on the wrong denominator; ICAM1's '0 of 106' as a finding). Not on the dashboard. Both now appear in BRAIN.md only inside the WITHDRAWN - do not revive block and the proxy-lesson section, correctly framed as the errors. Verified tick 473.
+# EXEMPT	D-456	retracted the 9.8x EEF2/PIK3CA contrast, emailed only. Its one record instance (BRAIN.md) correctly describes it as a local maximum at the box's own cut, and harness/measure_line_dependence.py PRINTS it deliberately as part of the threshold series - so a sentinel on '9.8x' would false-positive on the evidence. Verified tick 473.
+# EXEMPT	D-468	corrected my own PROCESS error (conflating 'needs a build' with 'needs a deploy'), not a factual claim about the science. Nothing to keep out of an artifact.
+# EXEMPT	D-470	the FINDING that a retracted claim was live in BACKLOG.md, not a new retraction. The claim it found now has its own sentinel (added tick 472) and sits inside a [x] item. No further row needed.
