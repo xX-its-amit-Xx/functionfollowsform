@@ -33,6 +33,16 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
   every step whose paper can actually be obtained (D-271).
 - **A dashboard**, live: https://ffff-dev-dashboard.ashenoy000.workers.dev/slider
 
+## THE NUMBER THAT LIMITS EVERY CONCLUSION HERE - read before quoting any between-line result
+**A near-zero LFC is ambiguous between "tolerated" and "never edited", and the failure rate looks like
+A THIRD TO A HALF** (`PROTO5-SPEC.md` s1, read tick 509; it calls this the merged box's highest
+priority). If the deaminase misses its target cytosine the cell keeps two wild-type copies and grows
+normally, so the table records ~0 for a change that never happened. **Anchors: EEF2 Q415* at +0.15 and
+SF3B1 196* at +0.23 should both be strongly lethal; CD81 88* at +0.20 should be silent.**
+**So a change lethal in one line and ~0 in four may simply have been edited in one and missed in four.**
+That is why the box has a third label, and why an honest `undetermined` is the correct answer rather
+than a cautious one. Full account: `BRAIN.md` s4. Closing experiment: D-477.
+
 ## The between-line finding, and a number that was WITHDRAWN - read this before quoting either
 **Lethality does depend on the cell line: 8 of 709 strict** (1.1%), from tick 442's
 `analysis/P1-between-line-disagreement.py`. **The biology is the better part** - PEX6+PEX10 selective

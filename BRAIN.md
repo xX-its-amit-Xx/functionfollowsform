@@ -344,6 +344,28 @@ NF1 **-0.3162** on **six**, FBXO42 **+0.4193** on 15. So **54 changes are scored
 out**, and a third of the headline is an MCC on six changes - *"not a measurement"* in D-171's own
 words. **Drop that gene and it is +0.2513, four times higher.** The figure is right and unstable.
 
+### Why the box has THREE labels, and the number that limits every conclusion here (D-492)
+**From `PROTO5-SPEC.md` section 1, read FULL at tick 509 - a file nothing had cited.** It calls this
+*"the highest priority"* of the merged box's design, and the reason is a measurement failure a vanilla
+agent found inside proto3 in five experiments:
+- **A near-zero LFC is ambiguous between "tolerated" and "never edited".** The screen's table
+  annotates the edit a guide is *predicted* to make. **If the deaminase misses the target cytosine in
+  its narrow window, the cell keeps two wild-type copies and grows normally** - and the measurement
+  records about zero for a change **that never happened**.
+- Its anchors: **EEF2 Q415\* at +0.15 and SF3B1 196\* at +0.23**, both of which should be strongly
+  lethal, against **CD81 88\* at +0.20**, which should be silent. Same reading, opposite meanings.
+- **AND THE MAGNITUDE: "the failure rate looks like a third to a half."**
+
+**THIS IS THE CONFOUND I TOLD AMIT COULD NOT BE CLOSED WITH THE BOX'S FILES, AND IT IS WORSE THAN I
+CONVEYED.** Every between-line conclusion rests on it: a change reading ~0 in four lines and lethal in
+one may simply have been **edited in one line and missed in four.** I reported the limit correctly and
+**understated it, because the project had already quantified it on 2026-12-01 and I had not read that.**
+`"third to a half"` appears **once** in `DECISIONS.md` and **zero** times in either summary.
+**So: an honest `undetermined` is not caution, it is the only correct answer for a near-zero reading**,
+which is why the box provides it as a third label and why D-045 made it the design's first priority.
+**The experiment that closes it is unchanged** (D-477): amplicon-sequence the edited locus per site per
+line. Until then, no between-line claim can distinguish biology from a guide that did not fire.
+
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
 2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).
