@@ -1,0 +1,68 @@
+{
+  "_what": "The box's own two-tier mechanism vocabulary, with each term explained in plain words. This is the glossary substrate router/specs/dashboard-spec.md requires ('a glossary page lists every term') and the anchor set deep-clickable.md needs for token-level links.",
+  "_why_data_not_html": "Data before presentation. A term list that lives inside a page cannot be tested against its source, and D-482 found that the Pages site is a build rather than a redeploy - so the content comes first and the rendering follows.",
+  "_source_of_truth": "starter/sandboxes/ffff-val/public.json - consequence_classes and mechanism_classes, read this tick. tests/test_vocabulary.py asserts this file still matches it, so the vocabulary cannot drift silently.",
+  "_licence": "The tier-one list is drawn from the Monarch Initiative's DisMech table, CC-BY 4.0, per the box's own instructions.md (read FULL). The term NAMES are theirs under that licence; the plain-words explanations here are ours. Attribution must travel with any published page.",
+  "_read_method": "FULL of starter/sandboxes/ffff-val/instructions.md section 'The vocabulary you name a mechanism in'; OWN-COMPUTATION over public.json for the authoritative lists.",
+  "_not_an_answer_key": "The box states this explicitly: it is a vocabulary, NOT an answer key - almost none of this panel's genes appear in the source table, and nothing in it says what any change here does.",
+  "tier1_consequence": {
+    "loss_of_function": {
+      "plain": "The protein stops doing its job. The commonest thing a damaging change does, and the default a careful answer has to argue against rather than assume.",
+      "ours": "A stop codon early in the gene: there is no protein left to do anything."
+    },
+    "haploinsufficiency": {
+      "plain": "One working copy is not enough. The cell has two copies of most genes; break one and half the normal amount of protein remains. For most genes that is fine. For a few it is not, and those are the haploinsufficient ones.",
+      "ours": "Why HAP1 matters in this panel: it is NEAR-HAPLOID, so one broken copy is often the ONLY copy, and an edit there has no second allele to hide behind."
+    },
+    "gain_of_function": {
+      "plain": "The protein does MORE of what it already did, or does it when it should be switched off. Not the same as doing something new.",
+      "ours": "A kinase stuck in the on position, signalling without its usual upstream permission."
+    },
+    "dominant_negative": {
+      "plain": "The broken protein actively interferes, so having it is WORSE than having none. This is the one that looks backwards in data: a gentle change can be more lethal than total destruction of the same gene.",
+      "ours": "OUR OWN FINDING: PEX6 T333I and G505R kill all five cell lines, while stop codons UPSTREAM of them are tolerated in four. A seized ATP motor still bolted to its partner PEX1 jams the complex; absence frees it. See slider panel 14. HYPOTHESIS - we have not shown those residues sit in the ATP cassettes."
+    },
+    "hypomorphic_partial_loss": {
+      "plain": "The protein still works, just worse. A dial turned down rather than a switch turned off, and the hardest class to see in a screen because the effect can sit inside the noise.",
+      "ours": ""
+    },
+    "neomorphic_new_activity": {
+      "plain": "The protein acquires an activity the normal one never had. Rare, and a strong claim: it requires showing the new thing, not merely that the old thing is gone.",
+      "ours": ""
+    },
+    "tolerated_redundant": {
+      "plain": "Nothing happens, because something else covers for it. The null answer, and a real one - most changes in most genes belong here.",
+      "ours": "Amit's GENE384/GENE383 example is this class: a paralogue compensating, which is why it is testable only with per-line expression data the box does not hold."
+    }
+  },
+  "tier2_mechanism": {
+    "lost_interface": {
+      "plain": "The change sits on the surface where a partner binds, so the partnership fails while the protein itself is intact.",
+      "ours": ""
+    },
+    "misfolding_or_destabilisation": {
+      "plain": "The protein cannot hold its shape and is degraded or aggregates. The commonest tier-two route, and the one a buried hydrophobic-to-charged swap suggests.",
+      "ours": ""
+    },
+    "mislocalisation": {
+      "plain": "The protein is made and folded but ends up in the wrong compartment, so it never meets its substrate.",
+      "ours": ""
+    },
+    "splicing_or_rna_level": {
+      "plain": "The damage is to the RNA rather than the finished protein - an exon skipped, a transcript degraded.",
+      "ours": "RELEVANT TO OUR DATA: four of the MELJUSO-lethal PEX6 stop codons sit in a stretch spliced out of PEX6 isoform 3. A stop codon in an exon a cell SKIPS is harmless to that cell, so the four tolerant lines may simply skip it. That is a rival explanation to buffering and implies a different experiment - the RT-PCR step of D-477."
+    },
+    "dominant_negative_or_toxic_gain": {
+      "plain": "The product is actively harmful, by poisoning a complex or by a new toxicity. Tier two's partner to tier one's dominant_negative.",
+      "ours": "Where our PEX6 inversion lands at tier two."
+    },
+    "all_partners_lost_normal_abundance": {
+      "plain": "Normal amount of protein, no partners left bound. Distinguishes a binding failure from a stability failure, which a plain abundance assay cannot.",
+      "ours": ""
+    },
+    "unexplained": {
+      "plain": "No route named. NOT a hedge: the box's own instructions say an honest `unexplained` at tier two beats a confident guess, because that is what specialists actually do.",
+      "ours": "Of the expert-written mechanism statements in the source table, only about ONE IN FIFTEEN names both a consequence and a mechanism - so committing to one tier and not the other is the commonest expert behaviour, not a failure."
+    }
+  }
+}
