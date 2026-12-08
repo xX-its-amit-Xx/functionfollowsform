@@ -189,6 +189,17 @@ if [ -f aiscientist/RETRACTED-CLAIMS.tsv ]; then
     _rc_n=$(grep -cv "^#\|^$" aiscientist/RETRACTED-CLAIMS.tsv 2>/dev/null)
     echo "  retracted claims: none of the $_rc_n sentinels appear in any published artifact."
   fi
+  # ADDED 2026-12-08 (D-471). The loop above covers PUBLISHED artifacts only. At tick 471 the backlog
+  # was found asserting a retracted claim as a LIVE open item, 147 ticks after the archive corrected
+  # it. A retracted claim on the dashboard misinforms a reader; one in the records MISDIRECTS WORK.
+  # The records must still be able to QUOTE a dead claim - that is how a correction records what was
+  # once believed - so this cannot be a wider glob, which would fire on the correction itself. That bug
+  # has already shipped here once (D-328). The helper distinguishes a live claim from one inside a [x]
+  # item or behind a RETRACTED marker; it was run standalone AND against a synthetic live instance in a
+  # temp copy before being wired here, because "0 hits" proves nothing on its own.
+  if [ -f harness/check_retracted_in_records.py ]; then
+    python -P harness/check_retracted_in_records.py 2>&1 | sed 's/^/  /' || true
+  fi
   # And the other half: a retraction with no sentinel and no exemption, newer than the watermark.
   _wm=$(grep -oE "REVIEWED-THROUGH.D-[0-9]+" aiscientist/RETRACTED-CLAIMS.tsv 2>/dev/null | grep -oE "[0-9]+$")
   if [ -n "$_wm" ]; then

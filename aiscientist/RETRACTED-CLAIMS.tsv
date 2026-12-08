@@ -57,3 +57,4 @@ D-324	stricter than the documentation promises	Backwards. The box's labels are e
 # that looks precise and is not. I made this exact mistake in the header's own words, two minutes
 # after writing them, by grep-verifying three sentinels and not these two.
 D-296	purchasing guidance for the same wrong genes	The stage-3 assay sentences are TRUE about what is purchasable; they are irrelevant to the graded genes, which carry 0 assay rows.
+D-324	prose is the one that is wrong	the val box's own prose describes its tolerated rule correctly; OUR BUILDER is wrong (TOLERATED_BAND -0.31 gives 467 not 541). Added tick 472 after D-470 found this exact wording LIVE in BACKLOG.md for 147 ticks while the existing D-324 sentinel ('stated labelling rule is wrong') did not match it. The occurrence in BACKLOG.md is now inside a [x] item and is correctly reported as a quoted dead claim.
