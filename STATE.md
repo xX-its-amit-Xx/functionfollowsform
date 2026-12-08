@@ -3,6 +3,16 @@
 **Read this first, then `BRAIN.md` for why.** This file is the operational now and is kept near 80
 lines on purpose; depth belongs in `BRAIN.md` (durable why and how) or `DECISIONS.md` (the record).
 
+## What "done" means - READ THIS BEFORE CHOOSING WORK
+**Amit stated the end deliverable on 2026-12-08; it is in `PROMPTS.md` (1:15 am ET entry) and unpacked
+in `BRAIN.md` section 4. It was in no summary until tick 451.** Five parts, all at once: one functioning
+box with `check_all.py` clean **and an LLM agent completing a run through `harness/run_agent.py`** -
+called the single biggest remaining gap, needing *"only a run"*; leakage-proof ground truths whose audit
+fails loudly on zero needles; those ground truths on the dashboard **with per-row provenance**; figures
+checked after; and **a Cloudflare PAGES site, not this Worker**, under the two standing specs.
+**Open and not mine to settle:** that reading says proto5 is the box that ships, while this session has
+used `ffff-proto6` + `ffff-val` throughout. Raised, not chosen (D-451).
+
 ## What this project is
 A BroadBox evaluation sandbox, "function follows form": can an agent predict which amino-acid
 changes kill a cell, from base-editing screen data plus the literature? Three staged submissions:

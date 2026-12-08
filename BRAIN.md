@@ -198,6 +198,38 @@ and `FLOOR_PER_LABEL`, with the box's rule quoted at the implementation. **Enfor
 `+nan` hid:** `backbone_geometry` had committed to exactly **one change per protein**, three
 single-case coefficients, each maximally ineligible.
 
+### What "done" means, in Amit's own words (D-451) - and it was in no summary until tick 451
+**Source: `PROMPTS.md`, entry dated 2026-12-08 about 1:15 am ET, relayed by master-session-maker-ae.**
+His words: *"The end deliverable should be a functioning broadbox with leakage proof ground truths,
+with ground truths logged to dashboard with provenance and sources; and then figures checked; along
+sith the cloudflare dashboard with the project full in depth swarm clickabke dropdownabke figure
+animation seeep"*. The master session's five-part reading is in that file; read it there rather than
+here, so there is one copy (D-445). **The parts, named only so a reader knows what to look for:**
+1. **A functioning box** - one, not five prototypes; `check_all.py` at zero hard failures, **and an
+   actual LLM agent completing a run end to end through `harness/run_agent.py`.** The master's
+   reading calls that last clause *"the single biggest thing between here and his word 'functioning',
+   and it does not need new science, only a run"*. **Both files exist.**
+2. **Leakage-proof ground truths** - stronger than a clean audit: the audit must enumerate the
+   surfaces it checks, assert its label keys are the keys the box writes, and **fail loudly on zero
+   needles**, because it once passed while finding none.
+3. **Ground truths on the dashboard with provenance** - per row: screen and lines, guide count (kept
+   private, since *fatal iff one guide* scores MCC +0.8662), assay accession and offset with its
+   agreement percentage, the paper, and the read-method tier.
+4. **Figures checked after** the ground truths are provenance-complete - axis, n, exclusions, and
+   whether the caption's claim is the claim the numbers support.
+5. **A Cloudflare PAGES site, not the Worker.** The live page
+   (`ffff-dev-dashboard.ashenoy000.workers.dev`) is the dev page; **the deliverable is a public,
+   multi-page, phone-first Pages site** under `router/specs/dashboard-spec.md` and
+   `router/specs/deep-clickable.md`, which this project has never been held to.
+
+**AN UNRESOLVED DISCREPANCY, FLAGGED NOT FIXED.** That reading says *"proto5 is the merged one"* and
+treats picking which prototype ships as a default-and-log choice. **This session has worked throughout
+with `ffff-proto6` as the test box and `ffff-val` as the validation box built from it** (D-210, D-242),
+and every measurement in this file is on `ffff-val`. All twelve sandboxes still exist on disk. **So
+either that reading predates proto6/val, or two understandings of "which box ships" are live at once.**
+I have not resolved it: which box is the deliverable is exactly the kind of thing that must not be
+decided twice in two places. **Raised with Amit and the master session rather than chosen (D-451).**
+
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
 2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).
