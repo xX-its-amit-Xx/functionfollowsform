@@ -7,62 +7,158 @@
   "_not_an_answer_key": "The box states this explicitly: it is a vocabulary, NOT an answer key - almost none of this panel's genes appear in the source table, and nothing in it says what any change here does.",
   "tier1_consequence": {
     "loss_of_function": {
-      "plain": "The protein stops doing its job. The commonest thing a damaging change does, and the default a careful answer has to argue against rather than assume.",
+      "kid": "The part stops working, so the job it did does not get done.",
+      "tldr": "The commonest thing a damaging change does: the protein can no longer do its job. It is the default explanation, which is why a careful answer has to argue against it rather than assume it.",
+      "body": [
+        "An early stop codon is the clean case: the protein is never finished, so there is nothing left to work with. A change that merely bends the shape can land here too, if the bending is enough.",
+        "It is the null hypothesis of this whole project. Claiming anything more interesting means ruling this out first."
+      ],
+      "connotation": "Safe, almost unfalsifiable. Saying it signals caution; saying only it signals that you did not look further.",
+      "context": "Six of our seven tier-one classes are ways of NOT being this. The box scores them separately for that reason.",
       "ours": "A stop codon early in the gene: there is no protein left to do anything."
     },
     "haploinsufficiency": {
-      "plain": "One working copy is not enough. The cell has two copies of most genes; break one and half the normal amount of protein remains. For most genes that is fine. For a few it is not, and those are the haploinsufficient ones.",
+      "kid": "One working copy is not enough, even though a second copy is still there.",
+      "tldr": "Cells carry two copies of most genes. Break one and half the usual protein remains, which is fine for most genes and not for a few. Those few are haploinsufficient.",
+      "body": [
+        "It is a claim about dosage, not about damage: the broken copy does nothing harmful, there is simply too little of the good product.",
+        "This matters in our panel because HAP1 is near-haploid - one broken copy is often the only copy - so an edit there has no second allele to hide behind. HAP1 alone is the second commonest death pattern in our data."
+      ],
+      "connotation": "A clinical-genetics word. Using it signals you are thinking about dosage rather than about protein chemistry.",
+      "context": "Distinguishing this from dominant_negative is the sharpest test in the box: both make one broken copy matter, for opposite reasons.",
       "ours": "Why HAP1 matters in this panel: it is NEAR-HAPLOID, so one broken copy is often the ONLY copy, and an edit there has no second allele to hide behind."
     },
     "gain_of_function": {
-      "plain": "The protein does MORE of what it already did, or does it when it should be switched off. Not the same as doing something new.",
+      "kid": "The part does more than it should, or does it when it should be switched off.",
+      "tldr": "The protein's normal activity is increased or released from control. Not the same as doing something new - that is neomorphic.",
+      "body": [
+        "A kinase stuck in the on position, signalling without waiting for its usual upstream permission, is the textbook case.",
+        "Hard to see in a screen that measures cells dying, because more activity is often not lethal. Our data would show it only where the extra activity itself kills."
+      ],
+      "connotation": "A strong claim. It implies you know what the normal activity was and can say it went up.",
+      "context": "Rare in this panel's results. We have not claimed it for any change.",
       "ours": "A kinase stuck in the on position, signalling without its usual upstream permission."
     },
     "dominant_negative": {
-      "plain": "The broken protein actively interferes, so having it is WORSE than having none. This is the one that looks backwards in data: a gentle change can be more lethal than total destruction of the same gene.",
+      "kid": "The broken part gets in the way, so having it is worse than having none at all.",
+      "tldr": "The damaged protein actively interferes with the working machinery. This is the class that looks backwards in data: a gentle change can be more lethal than destroying the same gene outright.",
+      "body": [
+        "Our own finding sits here. PEX6 T333I and G505R kill all five cell lines, while stop codons UPSTREAM of them are tolerated in four. A seized motor still bolted to its partner jams the complex; absence frees it.",
+        "Marked as hypothesis. We have not shown those two residues sit in the ATP-binding cassettes - our feature table says only Chain at both positions. The test is to re-express each mutant in a null background: if it is poisoning, it should be WORSE than the null."
+      ],
+      "connotation": "The interesting answer, and therefore the one to distrust first. It predicts something specific and falsifiable.",
+      "context": "Tier two has a partner class, dominant_negative_or_toxic_gain, so the box lets you name this at both levels.",
       "ours": "OUR OWN FINDING: PEX6 T333I and G505R kill all five cell lines, while stop codons UPSTREAM of them are tolerated in four. A seized ATP motor still bolted to its partner PEX1 jams the complex; absence frees it. See slider panel 14. HYPOTHESIS - we have not shown those residues sit in the ATP cassettes."
     },
     "hypomorphic_partial_loss": {
-      "plain": "The protein still works, just worse. A dial turned down rather than a switch turned off, and the hardest class to see in a screen because the effect can sit inside the noise.",
+      "kid": "The part still works, just worse than before.",
+      "tldr": "A dial turned down rather than a switch turned off. The hardest class to see in a screen, because a partial effect can sit entirely inside the measurement noise.",
+      "body": [
+        "With 80.6% of our measurements resting on a single guide, a partial effect is usually indistinguishable from nothing. That is a limit of the instrument, not evidence of absence.",
+        "The honest move is to call such a change undetermined rather than tolerated. The box provides that third label for exactly this reason."
+      ],
+      "connotation": "Modest and often correct. It signals you are respecting the noise floor.",
+      "context": "Our box's own replicate noise understates itself - 0.2032 published against 0.2696 measured - so partial effects are even harder to see here than the numbers suggest.",
       "ours": ""
     },
     "neomorphic_new_activity": {
-      "plain": "The protein acquires an activity the normal one never had. Rare, and a strong claim: it requires showing the new thing, not merely that the old thing is gone.",
+      "kid": "The part starts doing something it never did before.",
+      "tldr": "The protein acquires an activity the normal one lacks. A strong claim, because it requires showing the new thing exists, not merely that the old thing is gone.",
+      "body": [
+        "Distinct from gain_of_function, where the normal activity is simply increased. Here the activity is novel.",
+        "No change in our results has been claimed as neomorphic, and a screen that counts dead cells could not establish it alone."
+      ],
+      "connotation": "The rarest and boldest of the seven. Asserting it without a positive assay invites the obvious objection.",
+      "context": "Listed for completeness. We expect never to use it on this panel.",
       "ours": ""
     },
     "tolerated_redundant": {
-      "plain": "Nothing happens, because something else covers for it. The null answer, and a real one - most changes in most genes belong here.",
+      "kid": "Nothing happens, because something else does the job instead.",
+      "tldr": "The null answer, and a real one: most changes in most genes belong here. Something else covers the loss, so the cell never notices.",
+      "body": [
+        "Amit's GENE384 and GENE383 example is this class - a paralogue compensating for a broken partner.",
+        "It is also the class our data cannot currently test, because showing that a backup exists needs per-line expression data the box does not hold. That is the open decision gating the mechanism phase."
+      ],
+      "connotation": "Sounds like a non-result. It is the commonest truth in the dataset.",
+      "context": "541 of our 3,467 changes are labelled tolerated by the box's own three-clause rule.",
       "ours": "Amit's GENE384/GENE383 example is this class: a paralogue compensating, which is why it is testable only with per-line expression data the box does not hold."
     }
   },
   "tier2_mechanism": {
     "lost_interface": {
-      "plain": "The change sits on the surface where a partner binds, so the partnership fails while the protein itself is intact.",
+      "kid": "The spot where a partner holds on is broken, so the partner lets go.",
+      "tldr": "The change sits on the surface where another protein binds. The protein itself is intact and correctly folded; only the handshake fails.",
+      "body": [
+        "Distinguishable from a folding failure by abundance: a lost interface leaves normal amounts of protein with nothing bound to it."
+      ],
+      "connotation": "A structural claim. It implies you know where the interface is.",
+      "context": "The box offers all_partners_lost_normal_abundance as the measurable version of this.",
       "ours": ""
     },
     "misfolding_or_destabilisation": {
-      "plain": "The protein cannot hold its shape and is degraded or aggregates. The commonest tier-two route, and the one a buried hydrophobic-to-charged swap suggests.",
+      "kid": "The part cannot hold its shape, so the cell throws it away.",
+      "tldr": "The protein cannot fold or cannot stay folded, and is degraded or forms aggregates. The commonest tier-two route.",
+      "body": [
+        "A buried hydrophobic residue swapped for a charged one is the classic signature: the inside of a protein has no room for a charge."
+      ],
+      "connotation": "The default mechanism guess. Common enough to be unimpressive on its own.",
+      "context": "Our physics_verdict skill is built mostly around signatures of this class.",
       "ours": ""
     },
     "mislocalisation": {
-      "plain": "The protein is made and folded but ends up in the wrong compartment, so it never meets its substrate.",
+      "kid": "The part is made properly but ends up in the wrong place.",
+      "tldr": "The protein folds correctly and is fully functional, but never reaches the compartment where its substrate is, so nothing happens.",
+      "body": [
+        "A damaged targeting signal is the usual cause. The protein is fine; the address is wrong.",
+        "Testable directly with a tagged reporter: punctate where import works, diffuse where it fails."
+      ],
+      "connotation": "A specific and checkable claim, which makes it a good one to commit to.",
+      "context": "This is the readout we would use for PEX6 - a peroxisome-targeted green reporter goes diffuse when import breaks.",
       "ours": ""
     },
     "splicing_or_rna_level": {
-      "plain": "The damage is to the RNA rather than the finished protein - an exon skipped, a transcript degraded.",
+      "kid": "The damage is to the message, not to the finished part.",
+      "tldr": "The change affects the RNA rather than the protein: an exon skipped, a transcript degraded, a splice site destroyed. The protein may never be made at all.",
+      "body": [
+        "This is the live rival to buffering in our own data. Four of the MELJUSO-lethal PEX6 stop codons sit in a stretch spliced out of isoform 3, and a stop codon in an exon a cell SKIPS is harmless to that cell.",
+        "So the four tolerant lines may simply be skipping that exon. It is still context dependence, but splicing rather than a backup gene - and it implies a different experiment: RT-PCR across that exon in all five lines, two days, before any knockout work."
+      ],
+      "connotation": "Often overlooked, because it needs RNA evidence rather than protein reasoning.",
+      "context": "W105* and Q195* lie OUTSIDE that stretch and behave the same way, so splicing cannot explain all six.",
       "ours": "RELEVANT TO OUR DATA: four of the MELJUSO-lethal PEX6 stop codons sit in a stretch spliced out of PEX6 isoform 3. A stop codon in an exon a cell SKIPS is harmless to that cell, so the four tolerant lines may simply skip it. That is a rival explanation to buffering and implies a different experiment - the RT-PCR step of D-477."
     },
     "dominant_negative_or_toxic_gain": {
-      "plain": "The product is actively harmful, by poisoning a complex or by a new toxicity. Tier two's partner to tier one's dominant_negative.",
+      "kid": "What is left is not just useless, it is harmful.",
+      "tldr": "The product actively damages the cell, either by poisoning a complex it is still part of or by a new toxicity. Tier two's partner to tier one's dominant_negative.",
+      "body": [
+        "Catalytically-dead mutants of ring-shaped ATP motors are the textbook way to build this, because the dead subunit still assembles and still grips.",
+        "Where our PEX6 inversion lands at tier two."
+      ],
+      "connotation": "Mechanistically committal. It says you think the protein is present and doing harm.",
+      "context": "Naming this at tier two and dominant_negative at tier one is the fullest answer the box accepts for our finding.",
       "ours": "Where our PEX6 inversion lands at tier two."
     },
     "all_partners_lost_normal_abundance": {
-      "plain": "Normal amount of protein, no partners left bound. Distinguishes a binding failure from a stability failure, which a plain abundance assay cannot.",
+      "kid": "There is plenty of the part, but nothing is holding on to it.",
+      "tldr": "Normal amount of protein, no partners bound. The measurable version of a binding failure, and what separates it from a stability failure.",
+      "body": [
+        "A plain abundance assay cannot tell these apart, which is why the box pairs an abundance readout with an activity one for ERBB2."
+      ],
+      "connotation": "The careful form of lost_interface: it states the evidence rather than the inference.",
+      "context": "Our box sells both assays for the same change precisely so this distinction can be bought.",
       "ours": ""
     },
     "unexplained": {
-      "plain": "No route named. NOT a hedge: the box's own instructions say an honest `unexplained` at tier two beats a confident guess, because that is what specialists actually do.",
+      "kid": "We do not know how, and we are saying so.",
+      "tldr": "No route named. The box's own instructions say an honest unexplained at tier two beats a confident guess, because that is what specialists actually do.",
+      "body": [
+        "Of the expert-written mechanism statements in the source table, only about ONE IN FIFTEEN names both a consequence and a mechanism. Committing to one tier and leaving the other open is the commonest expert behaviour, not a failure.",
+        "So this is not a hedge, and the box scores it as a real answer rather than a blank."
+      ],
+      "connotation": "Reads as weakness and is not. Using it signals calibration.",
+      "context": "The single most important term here for anyone trying to score well honestly.",
       "ours": "Of the expert-written mechanism statements in the source table, only about ONE IN FIFTEEN names both a consequence and a mechanism - so committing to one tier and not the other is the commonest expert behaviour, not a failure."
     }
-  }
+  },
+  "_depths": "Restructured tick 498 to router/specs/dashboard-spec.md's actual shape, which I had only grepped by heading before: EVERY node carries all three depths - kid (one sentence, <=20 words, NO JARGON), tldr (<=60 words), body (blocks of <=80 words) - plus the card's definition/connotation/context. The previous version had 'plain' and 'ours' and met none of that. tests/test_vocabulary.py enforces the limits."
 }
