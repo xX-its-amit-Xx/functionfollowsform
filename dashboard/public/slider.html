@@ -902,6 +902,59 @@ All ten skills, on three proteins none of them was built against. <span style="f
       <b>Source:</b> starter/sandboxes/ffff-val/ - instructions.md (read FULL), public.json, private/lfc.csv, private/lfc_by_guide.csv;
       harness/score_skills_on_val.py, harness/build_val_box.py. Decisions D-286 to D-321.</p></div>
   </section>
+
+
+  <!-- 13 -->
+  <section class="panel" data-k="13">
+    <div class="khead"><span class="kn">13 — WE MEASURED WHAT OUR OWN BUG COST US</span></div>
+    <div class="fig">
+      <svg viewBox="0 0 900 330" width="900">
+        <text x="450" y="28" text-anchor="middle" class="lbl2" font-size="17">
+          Our builder used the wrong rule for &ldquo;this change was survivable&rdquo;. So we rebuilt the exam and scored both ways.</text>
+        <g transform="translate(60,52)">
+          <rect x="0" y="0" width="780" height="92" rx="11" fill="#11161f" stroke="#232c3b"/>
+          <text x="20" y="27" class="lbl2" fill="#63b3ff">THE TWO EXAMS ARE THE SAME SHAPE, AND 7 OF 50 CASES DIFFER</text>
+          <text x="20" y="51" class="lbl">Both hold 50 scoreable changes: 32 lethal, 18 survivable, same counts per protein.</text>
+          <text x="20" y="69" class="lbl">43 cases are shared. Seven leave, seven arrive - <tspan fill="#d6d8dc">14% of the exam</tspan> - so this is like-for-like</text>
+          <text x="20" y="87" class="lbl">on a genuinely different sample, not a bigger or smaller one.</text>
+        </g>
+        <g transform="translate(60,160)">
+          <rect x="0" y="0" width="380" height="146" rx="11" fill="#141a24" stroke="#ff7b6b"/>
+          <text x="20" y="27" class="lbl2" fill="#ff7b6b">ONE SKILL FLIPS SIGN</text>
+          <text x="20" y="56" class="mono" font-size="19" fill="#d6d8dc">physics_verdict</text>
+          <text x="20" y="86" class="mono" font-size="17">+0.0487  &#8594;  <tspan fill="#ff7b6b">-0.0448</tspan></text>
+          <text x="20" y="112" class="lbl">From a weak positive correlation with cell</text>
+          <text x="20" y="130" class="lbl">fate to a weak negative one. 31 cases called.</text>
+        </g>
+        <g transform="translate(460,160)">
+          <rect x="0" y="0" width="380" height="146" rx="11" fill="#141a24" stroke="#2c3a4e"/>
+          <text x="20" y="27" class="lbl2" fill="#8fa6c4">THE OTHER DOES NOT MOVE AT ALL</text>
+          <text x="20" y="56" class="mono" font-size="19" fill="#d6d8dc">evo_conservation</text>
+          <text x="20" y="86" class="mono" font-size="17">+0.0364  &#8594;  +0.0364</text>
+          <text x="20" y="112" class="lbl">Identical to four decimals across a 14%</text>
+          <text x="20" y="130" class="lbl">change of sample. 45 cases called.</text>
+        </g>
+      </svg>
+    </div>
+    <div class="foot"><p class="src"><b>First we checked the machinery against a figure we already had.</b> Under the builder's rule
+      <code>physics_verdict</code> scores <b>+0.0487</b>, which reproduces the <b>+0.049</b> measured independently days earlier. A measurement whose
+      apparatus disagrees with your existing number is not worth reading, so that check came before anything else.
+      <b>What the correction does, and what it does not.</b> We had predicted the corrected exam would be harder, because the cases our builder
+      wrongly excluded sit closer to the lethal threshold. For the skill that moves, that held - and it is a <b>sign flip, not a shrinkage</b>.
+      But the conservation skill is untouched, so <b style="color:#d6d8dc">there is no clean story in which everything gets worse</b>, and we are not
+      going to tell one. <b>Why the reason is structural:</b> the rule change can only reclassify a <i>survivable</i> change, never a lethal one, so
+      all 14 swapped cases share one true label and the entire difference between the two exams sits in the survivable half.
+      <b>Two limits, stated here rather than in a footnote.</b> Eight of our ten skills commit to no answer on this box, so this rests on
+      <b>31 and 45</b> answered cases: a sign flip on 31 cases is <b>suggestive, not established</b>, and we will not report it as
+      &ldquo;the correction costs 0.09&rdquo;. And the box's own headline figure cannot be recomputed this way at all - it is scored over a
+      <i>submitted</i> answer, and no run of ours has ever handed one in.
+      <b>What is established is enough to act on:</b> the corrected exam genuinely differs, and <b>at least one skill's sign depends on which
+      version you use</b>. A result that changes sign depending on a labelling bug is not a result yet. That is the argument for rebuilding the
+      sandbox - and the measurement exists because producing it was ours to do, not something to wait on a decision for.
+      <b>Source:</b> starter/sandboxes/ffff-val/private/ — lfc.csv, lfc_by_guide.csv, case_meta.json; the held-out set redrawn in memory by
+      harness/build_val_box.py's own selection rule; all ten skills scored through harness/score_skills_on_val.py. No box file was written and
+      no test-box file was read. Decisions D-324 to D-335.</p></div>
+  </section>
 </div>
 
 <div class="deck" id="deck"></div>
