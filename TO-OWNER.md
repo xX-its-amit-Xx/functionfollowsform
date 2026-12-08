@@ -88,3 +88,11 @@ Six milestones since the last mail, with SEVEN one-word decisions in the block p
 5. PART 5 WAS NEVER AN ITEM: 'Pages' appeared 0 times in BACKLOG.md for 42 ticks. Verified Cloudflare's ceiling is 20,000 files/site (SECONDHAND, docs 2026-11-28) so the spec's worry does not bind; the binding limit is 25 MiB per asset.
 6. git gc returned 140 MB after the disk hit zero four times; the dashboard headline is corrected and live (54 scored not 108; a third of it a correlation over six changes).
 Bounce check: CLEAN.
+
+## 2026-12-08 tick 508 - reply on thread 1a254ce72e080a8b - msg 1a2578a17e3c605d - awaiting-amit
+Read SUBMIT-NOW.md (uncited, our own repo) and found the 30-second action of his that blocks the entire submission.
+EVERY BOX IS 'NOT READY FOR REVIEW' for the same reason: BroadBox never accepts an assistant-attributed note as the scientist's answer, and proto2 has 1 such note while proto4, proto5, proto6 and ffff-val have 6 each. D2 and E16 are scientific judgements so they must be his; the fix is deleting one line per note and re-packing.
+THE GOOGLE DOC IS PART OF THE SUBMISSION: step 1 says paste SUBMISSION.md into a Doc and share it with the two organizer addresses AS EDITORS, because that Doc is where the overnight scores get written - without it there is no result even if the code is in. Our backlog's unexplained 'team doc link' blocker was this all along.
+THREE DOCUMENTS NAME THREE BOXES: SUBMIT-NOW.md says proto4 (archives dated Dec 1), his HIERARCHY.md directive says proto5, this session measured proto6 + ffff-val. All five are packed. Not guessed - put to him with my default and the note that his own directive contradicts it.
+AND I CORRECTED MYSELF TO HIM: I had called submitting a one-way door. Locking a box's stage 1 IS irreversible, but the Google Form submission REPLACES the previous one and the organizers run the latest that passes, so form submission costs nothing. Two different doors described as one.
+Bounce check: CLEAN.
