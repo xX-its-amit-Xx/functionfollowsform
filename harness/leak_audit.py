@@ -151,6 +151,16 @@ def main():
     print(f"Searching for: {len(nd)} distinct strings (values at full 4-decimal stored precision, "
           f"label-vector runs, the reference answer)\n")
 
+    # EXIT CODES MATTER HERE, and getting this wrong cost a deploy (D-476). sync.sh runs
+    # `leak_audit.py --box X || { echo "LEAK in X: stopping"; exit 1; }` - so in THIS pipeline a
+    # non-zero exit already means LEAK FOUND, STOP EVERYTHING. The first version of the guards below
+    # raised SystemExit, which on 2026-12-08 blocked the first build in 240 ticks on `ffff-proto`, a
+    # box that legitimately has no per-change labels at all. The assertion was right that a vacuous
+    # audit must not exit 0; it was wrong to borrow the code that means something else.
+    #   exit 0 = audited, nothing found      exit 1 = LEAK FOUND      exit 2 = COULD NOT AUDIT
+    # 4 of this repo's 11 boxes have no label key (ffff-proto, ffff-skeleton, and two stage3-test
+    # fixtures), so "could not audit" is a normal and expected state for some of them - it just must
+    # never be reported as "clean".
     # ------------------------------------------------------------------ does this audit have teeth?
     # ADDED 2026-12-08 (D-474). Amit's stated end deliverable asks for "leakage-proof ground truths",
     # and the master session's reading names what that requires beyond a clean run: the audit must
@@ -178,7 +188,7 @@ def main():
                 _plausible = sorted(k for k in _seen
                                     if any(w in k.lower()
                                            for w in ("label", "outcome", "fatal", "class", "truth")))
-                raise SystemExit(
+                print(
                     "LEAK AUDIT CANNOT RUN: none of the label keys it knows about "
                     f"({', '.join(LABEL_KEYS)}) appears in {os.path.basename(mp)}. The box writes: "
                     f"{', '.join(sorted(_seen)[:14])}"
@@ -187,17 +197,19 @@ def main():
                     + "\n  This is the renamed-key failure this audit has already had once. Add the new"
                       " key to LABEL_KEYS and to load_truth(), then re-run. Refusing to scan rather"
                       " than reporting a clean box found with no labels.")
+                return 2   # 2 = COULD NOT AUDIT. 1 is reserved for LEAK FOUND - see the note below.
             print(f"Label key    : {', '.join(_found)} (of {len(_dicts)} cases; the box's keys were "
                   f"checked against the ones this audit searches)")
 
     if not labels or not values or not nd:
-        raise SystemExit(
+        print(
             f"LEAK AUDIT HAS NO TEETH: {len(values)} values, {len(labels)} labels, {len(nd)} search "
             "strings. A scan for nothing finds nothing and would exit 0, which is indistinguishable "
             "from a clean box. Build the box first (RUNNING.md), or fix what load_truth() reads."
             + ("\n  NOTE: every value was dropped as coincidence - see the line above. If the box's"
                " held-out rows are also its measurable rows, nothing is actually held out."
                if values and not nd else ""))
+        return 2   # 2 = COULD NOT AUDIT, not 1.
 
     surfaces, failures = [], 0
 

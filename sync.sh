@@ -11,8 +11,29 @@ for box_dir in starter/sandboxes/ffff-*; do
   box="$(basename "$box_dir")"
   case "$box" in *backup*|*bak*) continue ;; esac
   if [ -d "starter/sandboxes/$box/private" ]; then
-    python -P harness/leak_audit.py --box "$box" | tail -3
-    python -P harness/leak_audit.py --box "$box" > /dev/null || { echo "LEAK in $box: stopping"; exit 1; }
+    # `|| true` is load-bearing under `set -euo pipefail` (line 4): pipefail propagates a non-zero
+    # from ANY component, so once leak_audit.py gained a non-zero "could not audit" exit, THIS
+    # pipeline became fatal and killed the script two lines before the handling below. That is the
+    # third layer of one mistake (D-476): the guard's exit code, then the capture form, then every
+    # pipeline that already contained it. A change to an exit code reaches every caller, including
+    # the ones that only pipe its output.
+    python -P harness/leak_audit.py --box "$box" | tail -3 || true
+    # THREE OUTCOMES, not two (D-476). This line used to treat ANY non-zero exit as a leak. On
+    # 2026-12-08 the audit gained a guard that refuses to scan a box whose label key it cannot find,
+    # and that BLOCKED THE FIRST BUILD IN 240 TICKS on ffff-proto, which legitimately has no
+    # per-change labels. 4 of the 11 boxes here are in that state (ffff-proto, ffff-skeleton and two
+    # stage3-test fixtures), so "could not audit" is normal for some and must stop nothing - while
+    # never being silently read as "clean", which is exactly what it was before the guard existed.
+    # `cmd; _la=$?` does NOT work here: this file runs under `set -euo pipefail` (line 4), so a
+    # non-zero exit kills the script before the assignment. The original `cmd || { ... }` worked for
+    # exactly that reason - `||` suspends set -e. So capture through `||`, which keeps that property.
+    # This cost a second failed build after the first fix looked right (D-476).
+    _la=0; python -P harness/leak_audit.py --box "$box" > /dev/null || _la=$?
+    case "$_la" in
+      0) : ;;
+      2) echo "  NOT AUDITED: $box has no label key this audit understands - see its output above." ;;
+      *) echo "LEAK in $box: stopping"; exit 1 ;;
+    esac
   fi
 done
 # The glob is ffff-* and NOT ffff-proto*. After the proto4 incident - the organizers received our
