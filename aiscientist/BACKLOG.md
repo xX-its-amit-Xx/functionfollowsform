@@ -20,6 +20,24 @@ who would read this file or the dashboard, not a commit message.
       every tick like `check_live_matches_repo.py` and `check_retracted_in_records.py`, so it does
       not depend on a deploy that the disk has blocked for 226 ticks.
 
+- [ ] **PART 5 OF THE DELIVERABLE HAS NEVER BEEN AN ITEM (D-482): the Cloudflare PAGES site.**
+      `Pages` appeared **0 times in this file** until tick 493, 42 ticks after the deliverable was
+      recorded in `STATE.md`. A requirement in a summary is not a requirement in a queue.
+      **It is a build, not a redeploy.** `dashboard/wrangler.jsonc` is a four-line Worker serving
+      `./public`; switching to Pages is trivial. The two specs are not: measured against
+      `router/specs/dashboard-spec.md` and `deep-clickable.md`, the present slider has **one depth not
+      three**, **no token-level clickability**, **no addressable nodes** (so no deep links, no back
+      button, no cross-depth search), **no glossary**, **fixed 900px figures** against a phone-first
+      rule, and no *"not yet explained"* fallback for unanswered anchors.
+      **Verified so nobody designs around a guess (SECONDHAND, Cloudflare docs 2026-11-28):** the file
+      ceiling is **20,000 per site on Free** (100,000 paid) - a non-constraint for a few hundred nodes.
+      The limit that does bind is **25 MiB per asset**.
+      **Why it is yours and not mine to start publishing:** it means a NEW PUBLIC URL, and **what may
+      appear publicly is itself open** (D-475 - the shortcut's rule and 0.87 score are an answer key).
+      **My default:** build it against both specs **locally and unpublished**, and let your answer on
+      D-475 gate the first deploy. Deploying to the existing dev Worker is established practice;
+      standing up a new public site while that question is open is not the same act.
+
 - [ ] **AMIT'S, AND IT IS A ONE-WAY DOOR (D-477): completing part 1 of your deliverable means a
       submission that LOCKS a box's stage 1 permanently.**
       Status found at tick 488: a no-model end-to-end run already ran on 2026-12-02 against
