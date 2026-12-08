@@ -65,19 +65,15 @@ on it (D-290).** The boxes are versioned through `sync.sh`'s mirror at `/sandbox
 Nothing. No cluster job, feeder, loop, scheduled task or cloud session. No row in
 `registry-claims.md`.
 
-## Open decisions for Amit (all in BACKLOG.md under BLOCKED ON AMIT, with my default each)
-1. **R13 (anoikis) panel-level exclusion** - transformation abrogates anoikis by the source's own
-   E1a control, and all five of our lines are transformed, so the route cannot fire in any of
-   them. Default: mark inapplicable, do not delete (D-273).
-2. **Build the experimental-coordinates path** - worth **18 changes** for the angle-based terms, of
-   which only **5 positions** gain experimental information where there is none. Default: build.
-3. **Gene allow-list on the val box's purchase path** - `measured_conditions` is byte-identical in
-   both boxes and includes the three held-out genes. Nothing reads them; the box discloses it.
-4. **Rewrite the two GIF commits** (16.27 MB, 31% of the pack). Not gating any science.
-5. **ANTHROPIC_API_KEY** - without it the judged mechanism score, the one headline number this
-   project has never measured, cannot be run.
-6. Findings 3 and 5; the team doc link; the sponsor list; **PHYLO_API_KEY** (no stated purpose
-   anywhere - strike it unless someone can say what it unblocks); whether slider panel 09 stays.
+## Open decisions for Amit
+**THE LIST LIVES IN `aiscientist/BACKLOG.md` UNDER `BLOCKED ON AMIT`, each item with my default. It is
+not repeated here, deliberately (D-445): the copy that used to sit in this section had gone stale on
+the point D-286 corrected - it still said the judged score needs only `ANTHROPIC_API_KEY`, when that is
+one of three blockers and the least of them - and it omitted the two newest items entirely. A duplicate
+of an authoritative list is a list that drifts.** Thirteen items as of tick 445. The two that matter
+most, both emailed and unanswered: **rebuild the val box with the correct `tolerated` rule** (id
+1a2497d643afa068; measured argument in D-335, direction is down), and **the val box's instructions name
+the TEST box's genes** (id 1a248cb97a0211e7), which is what blocks a run.
 
 ## Queued, not blocked on Amit
 **Track 4** (oracle and foundation-model survey) - queued on resources by its own condition. The
