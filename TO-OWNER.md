@@ -52,3 +52,12 @@ TWO CORRECTIONS from one measurement, sent because one of them made our own resu
 AND MY OWN SCRIPT HAD TOLD ME: it printed 'things DO kill here, so the zero is real' for ICAM1 from a crude anyfatal<=2 cutoff that 3 passed by one - mis-calibrated in the direction that agreed with what I had already written.
 THE REAL CONTRAST, both ends well-powered: PIK3CA 2 of 32 (6.2%, five times below the dataset rate) against EEF2 25 of 41 (61.0%); also SLC25A28 12/17, BCL2L1 7/10, PEX6 9/16.
 Bounce check: CLEAN - mailer-daemon, 'Message blocked', 'Delivery Status Notification' within 1 day; no result.
+
+## 2026-12-08 tick 456 - REPLY on thread 1a254ce72e080a8b - msg id 1a254f6dc635d38b - still awaiting-amit
+THIRD correction today, and the one that changes what he would test. Sent because he may pick PIK3CA/EEF2 as the first experiment.
+THE UNCONTROLLED ASSUMPTION: every figure this week rests on cut = -0.8547. I controlled guide coverage, global line sensitivity, call depth and pattern frequency - never the threshold every one of those was computed against.
+THE CONTRAST IS LARGELY AN ARTEFACT: across seven cuts the EEF2/PIK3CA ratio is 2.5x, 2.8x, 9.8x, 3.6x, 2.0x, 1.6x. PIK3CA's 6.2% at -0.8547 is a LOCAL MINIMUM of its own series (18.4% just above, 18.5% just below), and the 9.8x I reported is the largest of the seven.
+WHAT SURVIVES: EEF2's rate is high and MONOTONE at every cut - 39.7, 50.9, 61.0, 66.7, 69.0, 75.0% - which no single-cut artefact produces. EEF2 is robustly 1.6-3.6x more line-dependent than PIK3CA and the direction never reverses. Still the right pair to start from, at 2-3x rather than 10x.
+THE HEADLINE MOVES TOO: 23.0% at -0.65, 31.7% at the box's cut, 39.7% at -1.25. Honest form is 'roughly a quarter to a half, rising with how lethal the call is', not 31.7%.
+TOLD HIM ABOUT MY OWN PROCESS: yesterday I called the depth control the best-controlled finding of the stretch; four controls passed and the FIFTH, the cheapest, took the headline back. The order was wrong - the threshold check should have been first, since every later control inherited the cut. 'What do all my numbers have in common?' would have caught it on day one.
+Bounce check: CLEAN - mailer-daemon, 'Message blocked', 'Delivery Status Notification' within 1 day; no result.
