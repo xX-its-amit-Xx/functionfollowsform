@@ -97,7 +97,15 @@ wrong, and no score computed against one set of labels can tell those two cases 
 this project reports carries that irreducible label noise**, and no care in scoring separates a wrong
 model from a wrong label. It is also why the box says an honest `undetermined` is worth more than a
 confident guess, which should shape how a run answers stage 1.
-**Measure our +0.178 against +0.7578, not against 1.0: it is 23.5% of the achievable signal.**
+**AND THE NUMBER TO MEASURE IS +0.0621, not +0.178 (D-329, D-446).** The box's own headline metric,
+`mean_missense_mcc`, over `ffff-val`'s 108 held-out changes - **what the box would report about us.**
+Against the +0.7578 ceiling that is **8.2% of the achievable signal.** This section carried the
+ceiling and not the result until tick 446, so a successor reading it learned what perfect would
+score and never what we score; the same half-told story STATE.md had until tick 246.
+**+0.178 is `evo_conservation` via `score_skills_wide.py` on 110 of 125 - a development figure.**
+Against the ceiling it is 23.5%. **Name the scorer whenever you quote any of them.**
+**And +0.0621 is itself plausibly flattering**, resting on labels our builder generated with the
+wrong `tolerated` rule over an easy-half sample (D-324, D-325, D-335).
 For any change in `editor_replicates`, the **`be_editor`** experiment buys both measurements, so the
 disagreement can be seen directly rather than taken on the paragraph's word. (D-291.)
 
