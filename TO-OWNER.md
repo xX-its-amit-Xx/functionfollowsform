@@ -70,3 +70,11 @@ BOX DEFECT PUT TO HIM: stated noise 0.2032 vs its own guide data median 0.2696 /
 THE EXPERIMENT, per his 2026-12-05 rule: re-edit the EEF2 splitters (G523R, S530F, P532F, V534M - all die in HAP1/MELJUSO/OVCAR8, survive in A375/HA1E) against PIK3CA non-splitters; THE CONTROL THAT MATTERS is amplicon-sequencing editing efficiency per site per line, since that is the one thing our data cannot separate from biology; real if efficiency is comparable and death is not, artefact if efficiency tracks death.
 THE ONE DECISION ASKED: is joining public per-line expression data in scope - the gate on the whole mechanism phase.
 Bounce check: CLEAN.
+
+## 2026-12-08 tick 477 - NEW THREAD 1a2561668726d13f - msg id 1a2561668726d13f - awaiting-amit
+ONE decision, sent on its own thread because it is a new matter (a publishing decision about the box), not a refinement of the line-dependence thread.
+THE CONFLICT: part 2 of his deliverable asks for the shortcut-vs-reference result 'on the dashboard as a published number'; the shortcut is 'lethal iff measured by one guide', which scores 0.87 against our own 0.06, so PUBLISHING IT HANDS A WORKING ANSWER KEY to the people the box evaluates - and part 3 of the same paragraph says the guide count must stay private FOR EXACTLY THAT REASON.
+MY DEFAULT, STATED TO HIM: publish the FINDING and withhold the recipe - a free shortcut matched the reference, it was removed rather than competed against, and its rule and score are deliberately not published because they would function as an answer key.
+WHY NOT UNILATERAL: everything else published this week was a correction to OUR OWN figures; this is the first item where publishing could damage an evaluation other people are sitting, and his standing rules say held-out answers never reach a page. The dashboard is unchanged and stays that way until he answers.
+Also re-raised: whether joining public per-line expression data is in scope (gates the mechanism phase). And that D: is at 30 MB, so two finished corrections sit unpublished.
+Bounce check: CLEAN - mailer-daemon, 'Message blocked', 'Delivery Status Notification' within 1 day; no result.
