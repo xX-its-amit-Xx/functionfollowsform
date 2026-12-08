@@ -9,6 +9,15 @@ copied forward rather than the list that gets read. That is how the Q2 item surv
 ticks on a premise nobody rechecked (D-256). Anything waiting on Amit was invisible to Amit,
 who would read this file or the dashboard, not a commit message.
 
+- [ ] **MINE, waiting on the disk (D-450): wire `harness/check_live_matches_repo.py` into `sync.sh`,**
+      and in the same edit make `deploy verified live` cover `index.html` (D-331). Both are changes to
+      the deploy path, and D-322's rule is that an untested guard there is worse than none - testing
+      needs a build, which D: cannot give. **The script works standalone now**: run
+      `python -P harness/check_live_matches_repo.py` any time; it currently reports the landing page
+      matching and the slider missing panel 13, which is the real undeployed gap.
+      **Why it exists:** the build stamp cannot answer "does live match the repo" and reads as though
+      it can - at tick 449 the stamps were identical while the files differed by a whole panel.
+
 - [ ] **MINE, NOT AMIT'S - and I wrongly called it his for seven ticks (D-334). Measure how much the
       sampling bias flatters our scores.** I had written that this *"needs the box rebuilt... Amit's
       call"*. **Rebuilding the box and measuring what a rebuild would do are different acts**; the
