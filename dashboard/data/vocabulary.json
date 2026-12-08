@@ -44,7 +44,9 @@
       "tldr": "The damaged protein actively interferes with the working machinery. This is the class that looks backwards in data: a gentle change can be more lethal than destroying the same gene outright.",
       "body": [
         "Our own finding sits here. PEX6 T333I and G505R kill all five cell lines, while stop codons UPSTREAM of them are tolerated in four. A seized motor still bolted to its partner jams the complex; absence frees it.",
-        "Marked as hypothesis. We have not shown those two residues sit in the ATP-binding cassettes - our feature table says only Chain at both positions. The test is to re-express each mutant in a null background: if it is poisoning, it should be WORSE than the null."
+        "Marked as hypothesis. We have not shown those two residues sit in the ATP-binding cassettes - our feature table says only Chain at both positions. The test is to re-express each mutant in a null background: if it is poisoning, it should be WORSE than the null.",
+        "The screen cannot separate this from misfolding_or_destabilisation: both leave a full-length protein and both kill, so the LFC is the same. Only a protein-level readout tells them apart - a poisoner is present, a destabilised mutant is degraded.",
+        "Amit's own test, from the human-attention list: a gene whose knockout is TOLERATED but whose single-letter edits are LETHAL is a dominant-negative candidate, because losing it is survivable while keeping a broken copy is not. Needs per-line dependency data."
       ],
       "connotation": "The interesting answer, and therefore the one to distrust first. It predicts something specific and falsifiable.",
       "context": "Tier two has a partner class, dominant_negative_or_toxic_gain, so the box lets you name this at both levels.",
