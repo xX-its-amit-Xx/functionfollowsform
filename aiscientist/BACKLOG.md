@@ -37,7 +37,7 @@ who would read this file or the dashboard, not a commit message.
       recorded in `STATE.md`. A requirement in a summary is not a requirement in a queue.
       **It is a build, not a redeploy.** `dashboard/wrangler.jsonc` is a four-line Worker serving
       `./public`; switching to Pages is trivial. The two specs are not: measured against
-      `router/specs/dashboard-spec.md` and `deep-clickable.md`, the present slider has **one depth not
+      `router/specs/dashboard-spec.md` and `router/specs/deep-clickable.md`, the present slider has **one depth not
       three**, **no token-level clickability**, **no addressable nodes** (so no deep links, no back
       button, no cross-depth search), **no glossary**, **fixed 900px figures** against a phone-first
       rule, and no *"not yet explained"* fallback for unanswered anchors.
