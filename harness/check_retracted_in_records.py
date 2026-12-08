@@ -40,7 +40,14 @@ TSV = os.path.join(ROOT, "aiscientist", "RETRACTED-CLAIMS.tsv")
 RECORDS = ["STATE.md", "BRAIN.md", os.path.join("aiscientist", "BACKLOG.md")]
 
 DEAD_ITEM = re.compile(r"^\s*-\s*\[[x~]\]", re.I)
-DEAD_MARK = re.compile(r"\bRETRACTED\b|\bwas wrong\b|\bcorrected\b|\breversed\b|\bbackwards\b", re.I)
+# The marker list must match the vocabulary THIS PROJECT ACTUALLY WRITES, or the guard cries wolf and
+# trains its author to ignore it. D-470 filed "a RETRACTED: marker" as the default; the records then
+# said WITHDRAWN everywhere, and at tick 490 the guard flagged three correctly-marked dead claims as
+# live. Adding the words in use is the fix. Narrowing what counts as dead would not be: that would let
+# a live claim pass by accident, which is the failure this guard exists to prevent.
+DEAD_MARK = re.compile(
+    r"\bRETRACTED\b|\bWITHDRAWN\b|\bwithdrew\b|\bdo not revive\b|\bwas wrong\b|\bcorrected\b"
+    r"|\breversed\b|\bbackwards\b", re.I)
 
 
 def sentinels():

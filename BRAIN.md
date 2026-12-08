@@ -236,11 +236,13 @@ cells.** Reproduce everything here with `python -P harness/measure_line_dependen
 `tests/test_line_dependence.py` lock it. Both skip for anyone without `private/`.
 
 **WHAT SURVIVED ALL FIVE CONTROLS - quote these two and nothing else:**
-- **Roughly a quarter to a half of lethal calls are line-dependent, rising with how lethal the call
-  is** (23% at a cut of -0.65, 32% at the box's -0.8547, 40% at -1.25). **Never quote a single
-  figure**: the number moves with the threshold, the direction does not.
-- **EEF2 is about 2 to 4 times more line-dependent than PIK3CA.** Robust to the threshold (1.6-3.6x
-  over seven cuts) and to per-gene noise (4.1x).
+- **8 of 709 strict (1.1%)** is the answer, from tick 442's `analysis/P1-between-line-disagreement.py`
+  - the box's three-valued rule with **per-line** cuts. Account: `analysis/P1-P2-FINDINGS.md`.
+- **WITHDRAWN at D-476b, do not revive:** "roughly a quarter to a half", and EEF2 at 2-4x PIK3CA.
+  `harness/measure_line_dependence.py` **omits the box's 2-guide `tolerated` rule**; 80.6% of
+  measurements rest on ONE guide, so only 671 of 3,467 changes are eligible. 234 -> 84 -> **33**.
+  The five controls run on 234 (coverage, global sensitivity, depth, threshold, per-gene noise) were
+  each sound and all of them were applied to the wrong call.
 
 **THE FIVE CONTROLS, in the order they SHOULD have been run** - each killed or shrank a claim:
 1. **Opportunity (D-454).** A change lethal in no line cannot disagree. Denominator is the **739**

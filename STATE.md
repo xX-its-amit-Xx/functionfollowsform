@@ -40,15 +40,21 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
   every step whose paper can actually be obtained (D-271).
 - **A dashboard**, live: https://ffff-dev-dashboard.ashenoy000.workers.dev/slider
 
-## This week's finding, and the one number not to quote
-**Lethality DOES depend on the cell line** - Amit's 12-07 question. **Roughly a quarter to a half of
-lethal calls are line-dependent, rising with how lethal the call is; EEF2 is ~2-4x more line-dependent
-than PIK3CA.** **Never quote a single percentage**: it moves with the threshold (23% / 32% / 40% at
-cuts of -0.65 / -0.8547 / -1.25) and only the direction is stable. Five controls, four withdrawn
-claims; the durable account is `BRAIN.md` section 4, the archive is D-452 to D-463.
-Reproduce: `python -P harness/measure_line_dependence.py`. Locked by `tests/test_line_dependence.py`.
-**The main limit, unclosable with the box's files:** biology versus line-dependent editing efficiency.
-The experiment is D-458. **Sent to Amit, unanswered** (1a25511ad4e5d667), with the one decision that
+## The between-line finding, and a number that was WITHDRAWN - read this before quoting either
+**Lethality does depend on the cell line.** The answer is **8 of 709 strict** (1.1%), from tick 442's
+`analysis/P1-between-line-disagreement.py` - the box's three-valued rule with **per-line** cuts. Full
+account: `analysis/P1-P2-FINDINGS.md`, which also carries the real biology (PEX6+PEX10 selective to
+MELJUSO; SOX10 recovered as a melanoma-lineage control; a dominant-negative inversion).
+**WITHDRAWN, and do not revive from the archive:** "roughly a quarter to a half", and EEF2 being
+2-4x more line-dependent than PIK3CA. Both came from `harness/measure_line_dependence.py`, which
+**omits the box's 2-guide `tolerated` rule** - and **80.6% of measurements rest on one guide**, so only
+671 of 3,467 changes can register the disagreement at all. Corrected: 234 -> 84 -> **33** (D-476b).
+**WHY IT HAPPENED, which is the part that transfers:** tick 442 answered this correctly; my context was
+compacted; at tick 452 I read the question as new, **never looked in my own repository**, and spent five
+ticks re-deriving it worse. **Before measuring anything, grep `analysis/` and `DECISIONS.md` for the
+question.** The scorer carries a header pointing at the strict version.
+**The limit no file in the box can close:** biology versus line-dependent editing efficiency. The
+experiment is D-477/D-458. **Six decisions sit with Amit** (1a25685134c0f5ec), including the one that
 gates the mechanism phase: is joining public per-line expression data in scope?
 
 ## How to run, verify, deploy

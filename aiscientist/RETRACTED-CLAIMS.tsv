@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-472
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-478
 # The guard reports any retraction-marked decision entry NEWER than the watermark that has no row
 # here. That converts 'remember to add a sentinel when you retract something' - which tick 244 had to
 # admit was still a behavioural step - into a line that appears every tick until it is dealt with.
@@ -70,3 +70,7 @@ D-324	prose is the one that is wrong	the val box's own prose describes its toler
 # EXEMPT	D-468	corrected my own PROCESS error (conflating 'needs a build' with 'needs a deploy'), not a factual claim about the science. Nothing to keep out of an artifact.
 # EXEMPT	D-470	the FINDING that a retracted claim was live in BACKLOG.md, not a new retraction. The claim it found now has its own sentinel (added tick 472) and sits inside a [x] item. No further row needed.
 # EXEMPT	D-472	the REVIEW itself, not a new retraction: it triaged the seven entries in the watermark gap and found zero live claims. Its heading necessarily contains 'retraction' and 'stale', which is why the new standalone guard flagged it on its own authoring tick (tick 474) - correct behaviour, and the third guard in this session to catch its own author.
+# EXEMPT	D-477	retracted MY OWN inherited claim that an agent run 'needs only a run' - it needs ANTHROPIC_API_KEY, which is Amit's. No published artifact carries that phrasing: it appeared in my commit messages and tick lines only, which are the record of the error rather than a claim to a reader. Nothing to keep out of a page. Triaged tick 490.
+# EXEMPT	D-478	no retraction: it ADDED tests for the scoring floor. Its heading contains 'breaking the floor', which is a description of a mutation test, not a withdrawn claim. Triaged tick 490.
+D-476b	quarter to a half	the between-line rate. WITHDRAWN at D-476b: measure_line_dependence.py omits the box's 2-guide tolerated rule, and 80.6% of measurements rest on one guide, so only 671 of 3,467 changes are eligible. Correct figure is 8 of 709 strict from tick 442's analysis/P1. Emailed to Amit four times before it was caught; corrected on thread 1a254ce72e080a8b.
+D-476b	2-4x more line-dependent	EEF2 vs PIK3CA. WITHDRAWN at D-476b for the same reason - the five controls run on it were each sound and all were applied to the wrong call.
