@@ -23,7 +23,15 @@ small,.mut{opacity:.7}input{font:inherit;padding:5px;width:100%;box-sizing:borde
   <div style="font-size:13px;letter-spacing:.06em;color:#8fa6c4;margin-bottom:5px">THE RESULT, AS THE BOX ITSELF WOULD REPORT IT</div>
   <div style="font-size:15px;color:#e6e9ee"><b style="font-size:22px;color:#63b3ff">+0.0621</b> &mdash; the box's own headline metric
   (<code>mean_missense_mcc</code>, a correlation between our calls and the truth where 0 is chance) over the
-  <b>108 held-out amino-acid changes</b> of the validation sandbox.</div>
+  held-out set of the validation sandbox.</div>
+  <div style="font-size:13.5px;color:#aab4c4;margin-top:7px"><b style="color:#d6d8dc">Quote it with its composition, which this
+  page omitted until 2026-12-08.</b> It is an <b>unweighted mean of three per-gene correlations</b>, and they rest on very
+  different amounts of evidence: <b>EEF2 +0.0833</b> on <b>33</b> scorable changes, <b>NF1 &minus;0.3162</b> on <b>six</b>,
+  <b>FBXO42 +0.4193</b> on <b>15</b>. So <b>54 changes are actually scored, not the 108 held out</b> &mdash; the rest are
+  stop-gains or undetermined, which this metric excludes &mdash; and <b>a third of the headline is a correlation over six
+  changes</b>, which is not a measurement. <b>Drop that one gene and the figure is +0.2513, four times higher.</b> That is not
+  a reason to drop it; it is the measure of how little weight the number can bear. Our own record said exactly this on
+  2026-12-03 and our summaries lost it for 359 ticks.</div>
   <div style="font-size:13.5px;color:#aab4c4;margin-top:7px">Every other figure on this dashboard is a development measure on a
   different subset, and they are <b>not comparable to each other</b>: <b>+0.178</b> is one skill via <code>score_skills_wide.py</code>
   on 110 of 125 changes, <b>+0.036</b> the same skill via <code>score_skills_on_val.py</code> on the 45 it called of the held-out 50,
