@@ -273,6 +273,43 @@ one allele leaves nothing to buffer an edit. **That inference is ours, not the p
 median spread argues it is not a large global effect. And the box **understates its own replicate
 noise** (0.2032 published; 0.2696 median and 0.7808 p90 measured) - in `BACKLOG.md` as Amit's call.
 
+### The one mechanism behind nearly every wrong number in this project: a proxy accepted for the thing it stands for
+**`STATE.md` has pointed here for this since tick 292 and it was never written down - the pointer was
+dangling for ~170 ticks, found at tick 466 while trimming.** Fifteen-plus instances, every one the same
+shape: **a quantity that is easy to measure stood in for the quantity that mattered, and agreed with it
+until it didn't.** Worked examples, each with its own entry:
+- **"deploy verified live"** stood for *the findings are published*. True line, unchanged content, 21
+  ticks unnoticed (D-322). The build stamp then misled twice more: it is a CONTENT HASH written at
+  build time, so between builds it compares equal while the files differ by a whole panel (D-331,
+  D-449). **Three failures of one instrument, by three different mechanisms.**
+- **"all changes"** stood for *changes that could disagree*. Understated a headline fivefold and made
+  ICAM1's "0 of 106" look like a finding when it was 0 of **3** opportunities (D-454).
+- **One global noise constant** stood for *this gene's noise*. EEF2 is 2.6x noisier than PIK3CA, which
+  is exactly what would fake a context effect (D-457).
+- **A resolving DOI** stood for *the paper supports this sentence*. It never did (global rule, 12-02).
+- **A Murcko scaffold** stood for *chemical similarity*; **a ligand query** stood for *an inhibitor is
+  present* (a peptide is deposited as a polymer chain, so four inhibitor-bound structures were
+  invisible). Both from Amit's own standing rules, both the same error.
+**The operational test, and it is the only one that has ever worked:** do not ask what the measure
+found - ask **what it CANNOT REPRESENT**, then pick the second measure to cover exactly that. Two text
+searches are one measure run twice.
+
+### A statement can be correct when written and become the most misleading line in the file
+`STATE.md` read *"D: has ~40 MB and is not the constraint for anything"* - **true when D-251 wrote it,
+and false from 2026-12-06**, while D: being full was the sole reason nothing deployed, for ~190 ticks.
+Nobody wrote anything wrong; the world moved and the sentence did not. **So a summary needs its claims
+re-read against the machine, not just checked for internal consistency** - which is why the cheap test
+(grep the summaries for the markers of what just happened) is run on `STATE.md` and not only on the
+archive. It caught the same class again at tick 465: thirteen entries of a week's work in no summary,
+**after I had named that exact failure at tick 451** - a failure mode you can name is not one you have
+fixed.
+
+### The fourth "our score" figure, for completeness
+**+0.3513** is practice-mode, scored on committed rows only - the most flattering of the four and the
+one least like the box's own metric. The other three and why they differ: section 4 above and D-329.
+**Track 4** (oracle and foundation-model survey) is queued on resources by its own condition, not
+blocked on Amit; it has never started, because the guard has read WARN or HALT all session.
+
 ## 5. Open questions
 1. **Screen treatment labels for Zenodo Dataset 4 (`HUMAN_ATTENTION.md` #14):** The Zenodo files omit whether each arm was plain dropout viability or drug/stressor selection (the Hanna 2021 *Cell* full text returned HTTP 403 and was not opened). Obtaining the paper's supplementary screen table will verify whether apoptosis regulators (`BAX`, `BAK1`, `MCL1`) reflect baseline survival or drug selection.
 2. **Hackathon Google Doc & Proprietary Evaluation Set (Blocked on Amit):** Sharing the Google Doc with BroadBox organizers (`DEADLINE.md`) and pointing the pipeline at the unpublished 283-gene Broad dataset (which closes the 0.32-second public Zenodo web-retrieval leak documented in `D-029`).

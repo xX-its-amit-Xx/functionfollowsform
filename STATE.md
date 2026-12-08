@@ -1,4 +1,4 @@
-# STATE (2026-12-08, tick 443)
+# STATE (2026-12-08, tick 466)
 
 **Read this first, then `BRAIN.md` for why.** This file is the operational now and is kept near 80
 lines on purpose; depth belongs in `BRAIN.md` (durable why and how) or `DECISIONS.md` (the record).
@@ -21,20 +21,14 @@ labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
 ## What exists and works
 - **Two boxes**, in `starter/sandboxes/`: `ffff-proto6` (the test box: BRCA1, HNRNPU, MED12) and
   `ffff-val` (the validation box: EEF2, NF1, FBXO42). **We authored both** (D-210).
-- **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621 (D-329).** That is the box's own headline
-  metric, `mean_missense_mcc`, over `ffff-val`'s 108 held-out changes. **Lead with it** - until tick 246
-  this section led with +0.178 and omitted it, so a successor took a development figure for the result.
-  Four figures circulate as "our score"; they are different quantities. **+0.0621** the box's own, 108
-  held-out (*the result*); **+0.178** `evo_conservation` via `score_skills_wide.py`, 110 of 125;
-  **+0.036** same skill via `score_skills_on_val.py`, 45 of the held-out 50; **+0.3513** practice, on
-  committed rows. **Name the scorer whenever you quote one.**
-- **Ten skills** in `aiscientist/skills/`. `physics_verdict` **+0.049** on the held-out 50, **-0.009**
-  on the wide 125. **Every ordering any skill produces sits inside its chance band** - 0.395-0.605 at
-  n=125, 0.335-0.668 at n=50. And +0.0621 itself rests on labels built with the wrong `tolerated` rule
-  over an easy-half sample (D-324, D-325), so it too is plausibly optimistic.
-  **Measure +0.178 against +0.7578, not 1.0** - the box's own replicate ceiling, so it is 23.5% of
-  the achievable signal. **Only 64.8% of fatal labels replicate**, so a third would flip on a rerun;
-  an honest `undetermined` beats a guess. Why, and the `be_editor` affordance: `BRAIN.md` section 4.
+- **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621 (D-329)** - its own `mean_missense_mcc` over
+  `ffff-val`'s 108 held-out changes. **Lead with it, and NAME THE SCORER whenever you quote any
+  figure**: four different numbers circulate as "our score" and they are different quantities
+  (+0.178, +0.036, +0.3513 - all in `BRAIN.md` section 4). Until tick 246 this file led with +0.178.
+- **Ten skills** in `aiscientist/skills/`. **Every ordering any skill produces sits inside its chance
+  band**, and +0.0621 rests on labels built with the wrong `tolerated` rule over an easy-half sample
+  (D-324/325), so it is plausibly optimistic. **Measure against the box's +0.7578 ceiling, not 1.0**,
+  and remember only 64.8% of fatal labels replicate. Why: `BRAIN.md` section 4.
 - **A route bank** (`aiscientist/skills/route_bank.py` + `T3-Q3-*`): 18 cell-death routes, 63
   sourced steps, 0 unsourced, 0 warnings, 17/17 tests. **23 steps read FULL or PART** - which is
   every step whose paper can actually be obtained (D-271).
@@ -66,11 +60,9 @@ bash sync.sh                                      # rebuild + deploy + verify + 
   JSON-only edits. `test_generated_json_matches_its_builder` catches that.
 - `sync.sh` verifies the live page carries the stamp it just wrote. **Read its own log, not the
   wrapper's exit code** - and note it checks `/slider` ONLY, never `index.html` (D-331).
-- Scratch and fetched papers go on **C:** (`C:/Temp/`), ~10 GB. **D: IS THE CONSTRAINT, reversing what
-  this file said until tick 444.** It read *"D: has ~40 MB and is not the constraint for anything"* -
-  true when D-251 wrote it, and false since 2026-12-06: D: has been at or near 100% full for ~190
-  ticks and is the sole reason nothing has deployed. **A statement can be correct when written and
-  become the most misleading line in the file.**
+- Scratch and fetched papers go on **C:** (`C:/Temp/`), ~10 GB. **D: IS THE CONSTRAINT**: at or near
+  100% full since 2026-12-06 and the sole reason nothing has deployed. This file said the opposite
+  until tick 444; why that matters is in `BRAIN.md` section 4.
 
 ## Pushed vs local
 Everything is pushed; `main` == `origin/main` after every tick. Nothing is held locally.
@@ -89,21 +81,16 @@ Nothing. No cluster job, feeder, loop, scheduled task or cloud session. No row i
 `registry-claims.md`.
 
 ## Open decisions for Amit
-**THE LIST LIVES IN `aiscientist/BACKLOG.md` UNDER `BLOCKED ON AMIT`, each item with my default. It is
-not repeated here, deliberately (D-445): the copy that used to sit in this section had gone stale on
-the point D-286 corrected - it still said the judged score needs only `ANTHROPIC_API_KEY`, when that is
-one of three blockers and the least of them - and it omitted the two newest items entirely. A duplicate
-of an authoritative list is a list that drifts.** Thirteen items as of tick 445. The two that matter
-most, both emailed and unanswered: **rebuild the val box with the correct `tolerated` rule** (id
-1a2497d643afa068; measured argument in D-335, direction is down), and **the val box's instructions name
-the TEST box's genes** (id 1a248cb97a0211e7), which is what blocks a run.
+**THE LIST LIVES IN `aiscientist/BACKLOG.md` UNDER `BLOCKED ON AMIT`**, each with my default - not
+repeated here, because the duplicate that used to sit here drifted stale (D-445). Fourteen items. The
+three that matter, all emailed and unanswered: **is joining public per-line expression data in scope**
+(gates the whole mechanism phase, id 1a25511ad4e5d667); **rebuild the val box with the correct
+`tolerated` rule** (1a2497d643afa068, direction is down); **the val box's instructions name the TEST
+box's genes** (1a248cb97a0211e7), which is what blocks a run.
 
-## Queued, not blocked on Amit
-**Track 4** (oracle and foundation-model survey) - queued on resources by its own condition. The
-resource guard has read WARN for this entire session, with another account's process holding
-7.5 GB.
-
-## Two things a successor should not re-derive
-**In `BRAIN.md` section 4** (D-292: depth lives there). Short form: the route-bank reading ceiling is
-real at 41% (D-271), and nearly every wrong number here came from one mechanism - a proxy accepted
-for the thing it stands for, fourteen instances.
+## What a successor should not re-derive
+**All in `BRAIN.md` section 4**, and it is now actually written there (the pointer was dangling for
+~170 ticks until tick 466): **nearly every wrong number in this project came from ONE mechanism - a
+proxy accepted for the thing it stands for**, 15+ instances with the operational test that catches it;
+the route-bank reading ceiling, real at 41% (D-271); why a correct sentence rots into a misleading one;
+and **Track 4**, queued on resources by its own condition and never started.
