@@ -1,0 +1,665 @@
+{
+  "question": "for how many verified changes does the kill call differ BETWEEN the five cell lines, beyond replicate noise?",
+  "panel": "be3 only, five lines (be4 exists for A375 alone and would confound editor with line)",
+  "denominators": {
+    "distinct_changes_be3": 3650,
+    "measured_in_all_five_lines": 3650,
+    "and_reference_residue_verified": 3643
+  },
+  "guide_structure": {
+    "n_guides_histogram_over_cells": {
+      "1": 14695,
+      "2": 2915,
+      "3": 555,
+      "4": 75,
+      "5": 10
+    },
+    "changes_with_identical_n_guides_across_lines": 3650,
+    "changes_where_every_line_has_2plus_guides": 709,
+    "changes_where_2plus_lines_have_2plus_guides": 709
+  },
+  "calls_per_line": {
+    "A375": {
+      "undetermined": 2597,
+      "tolerated": 603,
+      "fatal": 443
+    },
+    "HA1E": {
+      "undetermined": 2540,
+      "tolerated": 564,
+      "fatal": 539
+    },
+    "HAP1": {
+      "undetermined": 2449,
+      "tolerated": 556,
+      "fatal": 638
+    },
+    "MELJUSO": {
+      "undetermined": 2530,
+      "tolerated": 576,
+      "fatal": 537
+    },
+    "OVCAR8": {
+      "undetermined": 2541,
+      "tolerated": 583,
+      "fatal": 519
+    }
+  },
+  "fatal_cut_per_line": {
+    "A375": -0.88244,
+    "HA1E": -0.63979,
+    "HAP1": -0.8359,
+    "MELJUSO": -0.83232,
+    "OVCAR8": -0.89146
+  },
+  "M0_any_call_difference_incl_undetermined": 572,
+  "M1_fatal_in_one_line_tolerated_in_another": 55,
+  "M1_under_one_common_cut": 62,
+  "M1_with_HA1E_on_one_side": 45,
+  "M1_but_no_pair_testable_for_noise": 0,
+  "M2_M1_surviving_welch_noise_test": 8,
+  "M3_M2_and_cut_independent": 8,
+  "lfc_spread_across_lines": {
+    "median": 0.3588,
+    "p90": 0.8156,
+    "p99": 2.1718,
+    "max": 4.3786
+  },
+  "common_cut_used_for_control": -0.8359,
+  "M1_examples": [
+    {
+      "change": "BAX T186I",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "fatal",
+        "HAP1": "undetermined",
+        "MELJUSO": "tolerated",
+        "OVCAR8": "undetermined"
+      },
+      "lfc": {
+        "A375": -0.65898,
+        "HA1E": -0.67991,
+        "HAP1": -0.80486,
+        "MELJUSO": -0.54566,
+        "OVCAR8": -0.79153
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "BCL2L1 Q183*",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "tolerated",
+        "HAP1": "fatal",
+        "MELJUSO": "undetermined",
+        "OVCAR8": "fatal"
+      },
+      "lfc": {
+        "A375": 0.07697,
+        "HA1E": -0.41404,
+        "HAP1": -1.12792,
+        "MELJUSO": -0.78886,
+        "OVCAR8": -1.22932
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "BCL2L2 V101I",
+      "calls": {
+        "A375": "fatal",
+        "HA1E": "tolerated",
+        "HAP1": "tolerated",
+        "MELJUSO": "undetermined",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": -1.0235,
+        "HA1E": -0.59536,
+        "HAP1": -0.69015,
+        "MELJUSO": -0.78538,
+        "OVCAR8": -0.74845
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "BRCA1 Q1200*",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "fatal",
+        "HAP1": "fatal",
+        "MELJUSO": "fatal",
+        "OVCAR8": "fatal"
+      },
+      "lfc": {
+        "A375": -0.25853,
+        "HA1E": -1.09017,
+        "HAP1": -1.59746,
+        "MELJUSO": -1.35388,
+        "OVCAR8": -1.06286
+      },
+      "n_guides": {
+        "A375": 3,
+        "HA1E": 3,
+        "HAP1": 3,
+        "MELJUSO": 3,
+        "OVCAR8": 3
+      }
+    },
+    {
+      "change": "BRCA1 Q1327*",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "fatal",
+        "HAP1": "fatal",
+        "MELJUSO": "fatal",
+        "OVCAR8": "fatal"
+      },
+      "lfc": {
+        "A375": -0.67245,
+        "HA1E": -1.03355,
+        "HAP1": -1.52047,
+        "MELJUSO": -1.0423,
+        "OVCAR8": -1.24586
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "BRCA1 Q317*",
+      "calls": {
+        "A375": "undetermined",
+        "HA1E": "tolerated",
+        "HAP1": "fatal",
+        "MELJUSO": "fatal",
+        "OVCAR8": "fatal"
+      },
+      "lfc": {
+        "A375": -0.87733,
+        "HA1E": -0.46767,
+        "HAP1": -0.89104,
+        "MELJUSO": -0.85291,
+        "OVCAR8": -1.55738
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "BRCA2 D1177N",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "undetermined",
+        "HAP1": "fatal",
+        "MELJUSO": "fatal",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": -0.79107,
+        "HA1E": -0.5803,
+        "HAP1": -0.85233,
+        "MELJUSO": -1.09563,
+        "OVCAR8": -0.73769
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "BRCA2 S2072F",
+      "calls": {
+        "A375": "fatal",
+        "HA1E": "tolerated",
+        "HAP1": "fatal",
+        "MELJUSO": "tolerated",
+        "OVCAR8": "undetermined"
+      },
+      "lfc": {
+        "A375": -0.9064,
+        "HA1E": -0.47189,
+        "HAP1": -0.91822,
+        "MELJUSO": -0.61555,
+        "OVCAR8": -0.88582
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "BRCA2 T3249I",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "tolerated",
+        "HAP1": "undetermined",
+        "MELJUSO": "fatal",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": -0.68592,
+        "HA1E": -0.45345,
+        "HAP1": -0.77079,
+        "MELJUSO": -0.8408,
+        "OVCAR8": -0.69353
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "BRCA2 E3403K",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "fatal",
+        "HAP1": "undetermined",
+        "MELJUSO": "tolerated",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": -0.47613,
+        "HA1E": -0.74334,
+        "HAP1": -0.54068,
+        "MELJUSO": -0.36746,
+        "OVCAR8": -0.53893
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "CD33 S342F",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "fatal",
+        "HAP1": "fatal",
+        "MELJUSO": "fatal",
+        "OVCAR8": "fatal"
+      },
+      "lfc": {
+        "A375": -0.87876,
+        "HA1E": -0.76996,
+        "HAP1": -0.93132,
+        "MELJUSO": -1.0009,
+        "OVCAR8": -1.07634
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    },
+    {
+      "change": "CUL3 T549I",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "fatal",
+        "HAP1": "fatal",
+        "MELJUSO": "fatal",
+        "OVCAR8": "fatal"
+      },
+      "lfc": {
+        "A375": -0.74475,
+        "HA1E": -1.15249,
+        "HAP1": -1.21135,
+        "MELJUSO": -1.10139,
+        "OVCAR8": -1.34284
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      }
+    }
+  ],
+  "M3_examples": [
+    {
+      "change": "BCL2L1 Q183*",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "tolerated",
+        "HAP1": "fatal",
+        "MELJUSO": "undetermined",
+        "OVCAR8": "fatal"
+      },
+      "lfc": {
+        "A375": 0.07697,
+        "HA1E": -0.41404,
+        "HAP1": -1.12792,
+        "MELJUSO": -0.78886,
+        "OVCAR8": -1.22932
+      },
+      "lfc_sd": {
+        "A375": 0.09802,
+        "HA1E": 0.18405,
+        "HAP1": 0.05671,
+        "MELJUSO": 0.35325,
+        "OVCAR8": 0.41985
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      },
+      "cut": {
+        "A375": -0.88244,
+        "HA1E": -0.63979,
+        "HAP1": -0.8359,
+        "MELJUSO": -0.83232,
+        "OVCAR8": -0.89146
+      }
+    },
+    {
+      "change": "BRCA1 Q1200*",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "fatal",
+        "HAP1": "fatal",
+        "MELJUSO": "fatal",
+        "OVCAR8": "fatal"
+      },
+      "lfc": {
+        "A375": -0.25853,
+        "HA1E": -1.09017,
+        "HAP1": -1.59746,
+        "MELJUSO": -1.35388,
+        "OVCAR8": -1.06286
+      },
+      "lfc_sd": {
+        "A375": 0.12463,
+        "HA1E": 0.71073,
+        "HAP1": 0.34893,
+        "MELJUSO": 0.33191,
+        "OVCAR8": 0.20002
+      },
+      "n_guides": {
+        "A375": 3,
+        "HA1E": 3,
+        "HAP1": 3,
+        "MELJUSO": 3,
+        "OVCAR8": 3
+      },
+      "cut": {
+        "A375": -0.88244,
+        "HA1E": -0.63979,
+        "HAP1": -0.8359,
+        "MELJUSO": -0.83232,
+        "OVCAR8": -0.89146
+      }
+    },
+    {
+      "change": "MED12 R585*",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "fatal",
+        "HAP1": "fatal",
+        "MELJUSO": "undetermined",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": -0.07932,
+        "HA1E": -0.94183,
+        "HAP1": -1.62428,
+        "MELJUSO": -0.82169,
+        "OVCAR8": -0.40332
+      },
+      "lfc_sd": {
+        "A375": 0.12365,
+        "HA1E": 0.0272,
+        "HAP1": 0.08964,
+        "MELJUSO": 0.19387,
+        "OVCAR8": 0.13167
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      },
+      "cut": {
+        "A375": -0.88244,
+        "HA1E": -0.63979,
+        "HAP1": -0.8359,
+        "MELJUSO": -0.83232,
+        "OVCAR8": -0.89146
+      }
+    },
+    {
+      "change": "PELP1 W459*",
+      "calls": {
+        "A375": "undetermined",
+        "HA1E": "fatal",
+        "HAP1": "fatal",
+        "MELJUSO": "fatal",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": -0.42246,
+        "HA1E": -0.97483,
+        "HAP1": -2.03424,
+        "MELJUSO": -1.57663,
+        "OVCAR8": -0.58735
+      },
+      "lfc_sd": {
+        "A375": 0.65284,
+        "HA1E": 1.00412,
+        "HAP1": 0.43347,
+        "MELJUSO": 0.65226,
+        "OVCAR8": 0.11907
+      },
+      "n_guides": {
+        "A375": 3,
+        "HA1E": 3,
+        "HAP1": 3,
+        "MELJUSO": 3,
+        "OVCAR8": 3
+      },
+      "cut": {
+        "A375": -0.88244,
+        "HA1E": -0.63979,
+        "HAP1": -0.8359,
+        "MELJUSO": -0.83232,
+        "OVCAR8": -0.89146
+      }
+    },
+    {
+      "change": "PEX6 W105*",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "tolerated",
+        "HAP1": "tolerated",
+        "MELJUSO": "fatal",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": -0.14426,
+        "HA1E": 0.05824,
+        "HAP1": -0.10296,
+        "MELJUSO": -1.3838,
+        "OVCAR8": 0.05125
+      },
+      "lfc_sd": {
+        "A375": 0.29622,
+        "HA1E": 0.14711,
+        "HAP1": 0.21835,
+        "MELJUSO": 0.44433,
+        "OVCAR8": 0.19904
+      },
+      "n_guides": {
+        "A375": 3,
+        "HA1E": 3,
+        "HAP1": 3,
+        "MELJUSO": 3,
+        "OVCAR8": 3
+      },
+      "cut": {
+        "A375": -0.88244,
+        "HA1E": -0.63979,
+        "HAP1": -0.8359,
+        "MELJUSO": -0.83232,
+        "OVCAR8": -0.89146
+      }
+    },
+    {
+      "change": "PEX6 Q219*",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "tolerated",
+        "HAP1": "tolerated",
+        "MELJUSO": "fatal",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": -0.05808,
+        "HA1E": 0.21757,
+        "HAP1": -0.19674,
+        "MELJUSO": -2.0164,
+        "OVCAR8": 0.30999
+      },
+      "lfc_sd": {
+        "A375": 0.35598,
+        "HA1E": 0.00696,
+        "HAP1": 0.1761,
+        "MELJUSO": 0.09367,
+        "OVCAR8": 0.14545
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      },
+      "cut": {
+        "A375": -0.88244,
+        "HA1E": -0.63979,
+        "HAP1": -0.8359,
+        "MELJUSO": -0.83232,
+        "OVCAR8": -0.89146
+      }
+    },
+    {
+      "change": "PEX6 Q236*",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "tolerated",
+        "HAP1": "tolerated",
+        "MELJUSO": "fatal",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": 0.04067,
+        "HA1E": 0.00161,
+        "HAP1": -0.1354,
+        "MELJUSO": -1.59921,
+        "OVCAR8": 0.1048
+      },
+      "lfc_sd": {
+        "A375": 0.03809,
+        "HA1E": 0.11071,
+        "HAP1": 0.04023,
+        "MELJUSO": 0.12814,
+        "OVCAR8": 0.1725
+      },
+      "n_guides": {
+        "A375": 2,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 2,
+        "OVCAR8": 2
+      },
+      "cut": {
+        "A375": -0.88244,
+        "HA1E": -0.63979,
+        "HAP1": -0.8359,
+        "MELJUSO": -0.83232,
+        "OVCAR8": -0.89146
+      }
+    },
+    {
+      "change": "PEX6 S807F",
+      "calls": {
+        "A375": "tolerated",
+        "HA1E": "tolerated",
+        "HAP1": "tolerated",
+        "MELJUSO": "fatal",
+        "OVCAR8": "tolerated"
+      },
+      "lfc": {
+        "A375": -0.17863,
+        "HA1E": -0.1532,
+        "HAP1": -0.52169,
+        "MELJUSO": -0.87337,
+        "OVCAR8": -0.17458
+      },
+      "lfc_sd": {
+        "A375": 0.18911,
+        "HA1E": 0.10484,
+        "HAP1": 0.22266,
+        "MELJUSO": 0.39672,
+        "OVCAR8": 0.33398
+      },
+      "n_guides": {
+        "A375": 4,
+        "HA1E": 4,
+        "HAP1": 4,
+        "MELJUSO": 4,
+        "OVCAR8": 4
+      },
+      "cut": {
+        "A375": -0.88244,
+        "HA1E": -0.63979,
+        "HAP1": -0.8359,
+        "MELJUSO": -0.83232,
+        "OVCAR8": -0.89146
+      }
+    }
+  ]
+}

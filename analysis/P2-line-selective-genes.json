@@ -1,0 +1,473 @@
+{
+  "denominator": {
+    "genes": 47,
+    "changes": 3650
+  },
+  "global_fatal_rate_per_line": {
+    "A375": 0.1214,
+    "HA1E": 0.1477,
+    "HAP1": 0.1751,
+    "MELJUSO": 0.1471,
+    "OVCAR8": 0.1427
+  },
+  "rule": "one line's fatal count >= 5 and >= 3x the median of the other four",
+  "n_hits": 3,
+  "hits": [
+    {
+      "gene": "PEX10",
+      "selective_line": "MELJUSO",
+      "n_changes": 51,
+      "fatal_counts": {
+        "A375": 1,
+        "HA1E": 1,
+        "HAP1": 1,
+        "MELJUSO": 5,
+        "OVCAR8": 1
+      },
+      "fatal_rate_in_line": 0.098,
+      "line_global_fatal_rate": 0.1471,
+      "enrichment_over_that_lines_own_rate": 0.67,
+      "gene_mean_lfc_per_line": {
+        "A375": 0.0253,
+        "HA1E": 0.0711,
+        "HAP1": 0.0252,
+        "MELJUSO": -0.0773,
+        "OVCAR8": 0.1302
+      },
+      "n_selective_changes": 4,
+      "n_of_those_stop_gains": 2,
+      "selective_changes": [
+        {
+          "change": "E72K",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": 0.40185,
+            "HA1E": 0.10888,
+            "HAP1": -0.57529,
+            "MELJUSO": -1.49453,
+            "OVCAR8": 0.10758
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "undetermined",
+            "HAP1": "undetermined",
+            "MELJUSO": "fatal",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "Q78*",
+          "is_stop_gain": true,
+          "lfc": {
+            "A375": 0.32496,
+            "HA1E": 0.29189,
+            "HAP1": -0.378,
+            "MELJUSO": -1.64819,
+            "OVCAR8": 0.20595
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "undetermined",
+            "HAP1": "undetermined",
+            "MELJUSO": "fatal",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "P87L",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": 0.16388,
+            "HA1E": -0.02988,
+            "HAP1": -0.18986,
+            "MELJUSO": -1.02049,
+            "OVCAR8": 0.18791
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "undetermined",
+            "HAP1": "undetermined",
+            "MELJUSO": "fatal",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "W294*",
+          "is_stop_gain": true,
+          "lfc": {
+            "A375": -0.58879,
+            "HA1E": -0.1905,
+            "HAP1": -0.74424,
+            "MELJUSO": -1.66816,
+            "OVCAR8": -0.2403
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "undetermined",
+            "HAP1": "undetermined",
+            "MELJUSO": "fatal",
+            "OVCAR8": "undetermined"
+          }
+        }
+      ]
+    },
+    {
+      "gene": "SLC25A28",
+      "selective_line": "HAP1",
+      "n_changes": 55,
+      "fatal_counts": {
+        "A375": 5,
+        "HA1E": 14,
+        "HAP1": 17,
+        "MELJUSO": 4,
+        "OVCAR8": 5
+      },
+      "fatal_rate_in_line": 0.3091,
+      "line_global_fatal_rate": 0.1751,
+      "enrichment_over_that_lines_own_rate": 1.77,
+      "gene_mean_lfc_per_line": {
+        "A375": -0.1598,
+        "HA1E": -0.3838,
+        "HAP1": -0.6293,
+        "MELJUSO": -0.1599,
+        "OVCAR8": -0.2035
+      },
+      "n_selective_changes": 11,
+      "n_of_those_stop_gains": 1,
+      "selective_changes": [
+        {
+          "change": "E25K",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.15082,
+            "HA1E": -0.42482,
+            "HAP1": -1.12389,
+            "MELJUSO": -0.1825,
+            "OVCAR8": -0.41517
+          },
+          "calls": {
+            "A375": "tolerated",
+            "HA1E": "undetermined",
+            "HAP1": "fatal",
+            "MELJUSO": "tolerated",
+            "OVCAR8": "tolerated"
+          }
+        },
+        {
+          "change": "R54*",
+          "is_stop_gain": true,
+          "lfc": {
+            "A375": -0.30547,
+            "HA1E": -0.57344,
+            "HAP1": -1.52486,
+            "MELJUSO": -0.29048,
+            "OVCAR8": -0.25113
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "undetermined",
+            "HAP1": "fatal",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "G79S",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.17896,
+            "HA1E": -1.42009,
+            "HAP1": -1.64961,
+            "MELJUSO": -0.14982,
+            "OVCAR8": -0.1236
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "fatal",
+            "HAP1": "fatal",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "E116K",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.07351,
+            "HA1E": -0.60164,
+            "HAP1": -1.12482,
+            "MELJUSO": -0.10814,
+            "OVCAR8": -0.19025
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "undetermined",
+            "HAP1": "fatal",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "E153K",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.71124,
+            "HA1E": -0.35815,
+            "HAP1": -1.21154,
+            "MELJUSO": -0.717,
+            "OVCAR8": -0.82171
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "undetermined",
+            "HAP1": "fatal",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "V212I",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.25567,
+            "HA1E": -0.68742,
+            "HAP1": -1.06004,
+            "MELJUSO": -0.34073,
+            "OVCAR8": -0.41915
+          },
+          "calls": {
+            "A375": "tolerated",
+            "HA1E": "fatal",
+            "HAP1": "fatal",
+            "MELJUSO": "tolerated",
+            "OVCAR8": "tolerated"
+          }
+        },
+        {
+          "change": "E251K",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.64942,
+            "HA1E": -0.74807,
+            "HAP1": -1.06834,
+            "MELJUSO": -0.74975,
+            "OVCAR8": -0.67545
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "fatal",
+            "HAP1": "fatal",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "L266F",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.3201,
+            "HA1E": -0.72832,
+            "HAP1": -1.80787,
+            "MELJUSO": -0.57035,
+            "OVCAR8": -0.47806
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "fatal",
+            "HAP1": "fatal",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "G268E",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.09213,
+            "HA1E": -1.32744,
+            "HAP1": -1.26213,
+            "MELJUSO": -0.04876,
+            "OVCAR8": -0.26467
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "fatal",
+            "HAP1": "fatal",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "G272R",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.1479,
+            "HA1E": -1.06355,
+            "HAP1": -1.776,
+            "MELJUSO": -0.23687,
+            "OVCAR8": -0.13299
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "fatal",
+            "HAP1": "fatal",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "P337L",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -0.14443,
+            "HA1E": -1.12435,
+            "HAP1": -2.01757,
+            "MELJUSO": -0.68576,
+            "OVCAR8": -0.45097
+          },
+          "calls": {
+            "A375": "undetermined",
+            "HA1E": "fatal",
+            "HAP1": "fatal",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        }
+      ]
+    },
+    {
+      "gene": "SOX10",
+      "selective_line": "A375",
+      "n_changes": 65,
+      "fatal_counts": {
+        "A375": 8,
+        "HA1E": 2,
+        "HAP1": 2,
+        "MELJUSO": 4,
+        "OVCAR8": 0
+      },
+      "fatal_rate_in_line": 0.1231,
+      "line_global_fatal_rate": 0.1214,
+      "enrichment_over_that_lines_own_rate": 1.01,
+      "gene_mean_lfc_per_line": {
+        "A375": -0.1847,
+        "HA1E": 0.1456,
+        "HAP1": 0.1662,
+        "MELJUSO": 0.0025,
+        "OVCAR8": 0.1912
+      },
+      "n_selective_changes": 6,
+      "n_of_those_stop_gains": 1,
+      "selective_changes": [
+        {
+          "change": "V79M",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -2.16702,
+            "HA1E": 0.35475,
+            "HAP1": 0.4453,
+            "MELJUSO": -0.58059,
+            "OVCAR8": 0.51705
+          },
+          "calls": {
+            "A375": "fatal",
+            "HA1E": "undetermined",
+            "HAP1": "undetermined",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "E133K",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -2.52114,
+            "HA1E": 0.25093,
+            "HAP1": 0.44928,
+            "MELJUSO": -1.31681,
+            "OVCAR8": 0.34179
+          },
+          "calls": {
+            "A375": "fatal",
+            "HA1E": "tolerated",
+            "HAP1": "tolerated",
+            "MELJUSO": "fatal",
+            "OVCAR8": "tolerated"
+          }
+        },
+        {
+          "change": "E158K",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -1.19356,
+            "HA1E": 0.01058,
+            "HAP1": 0.27162,
+            "MELJUSO": -0.62656,
+            "OVCAR8": 0.16345
+          },
+          "calls": {
+            "A375": "fatal",
+            "HA1E": "tolerated",
+            "HAP1": "tolerated",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "tolerated"
+          }
+        },
+        {
+          "change": "D293N",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -1.95189,
+            "HA1E": -0.02361,
+            "HAP1": -0.19228,
+            "MELJUSO": -0.57386,
+            "OVCAR8": -0.18856
+          },
+          "calls": {
+            "A375": "fatal",
+            "HA1E": "undetermined",
+            "HAP1": "undetermined",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "S322N",
+          "is_stop_gain": false,
+          "lfc": {
+            "A375": -1.04403,
+            "HA1E": -0.67767,
+            "HAP1": -0.8134,
+            "MELJUSO": -0.6994,
+            "OVCAR8": -0.60276
+          },
+          "calls": {
+            "A375": "fatal",
+            "HA1E": "fatal",
+            "HAP1": "undetermined",
+            "MELJUSO": "undetermined",
+            "OVCAR8": "undetermined"
+          }
+        },
+        {
+          "change": "W333*",
+          "is_stop_gain": true,
+          "lfc": {
+            "A375": -4.06407,
+            "HA1E": 0.31454,
+            "HAP1": 0.30465,
+            "MELJUSO": -1.74037,
+            "OVCAR8": 0.22639
+          },
+          "calls": {
+            "A375": "fatal",
+            "HA1E": "undetermined",
+            "HAP1": "undetermined",
+            "MELJUSO": "fatal",
+            "OVCAR8": "undetermined"
+          }
+        }
+      ]
+    }
+  ]
+}
