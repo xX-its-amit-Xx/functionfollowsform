@@ -1,0 +1,286 @@
+"""Generate dashboard/public/terms.html - the first deep-clickable surface, with its frontier counted.
+
+    python -P dashboard/build_terms.py            # writes dashboard/public/terms.html
+    python -P dashboard/build_terms.py --report   # prints the frontier count and writes nothing
+
+WHY THIS EXISTS AND WHY IT IS NOT A GLOSSARY (D-511).
+Part 5 of the deliverable is a deep-clickable site (D-482). Its hard part was never the deployment -
+`wrangler.jsonc` is four lines - it is content at depth with sourced terms. `dashboard/data/vocabulary.json`
+has held that content as DATA since tick 494, tested against the box, and nothing rendered it.
+
+**Then reading `router/specs/deep-clickable.md` section 9 IN FULL changed what this had to be.** I had
+planned a three-depth glossary page from the kid/tldr/body fields. The spec does not ask for a glossary. It
+asks for a CARD with SIX layers - plain definition; real fetched examples WITH their contrasts and read
+methods; the general trend as a distribution from a dataset; the outliers and the mechanism that puts them
+there; the strange and the generalisable, including a principle that shows up somewhere else entirely; and a
+test on an unknown case the card has not shown. Our data covers layer 1 and part of layer 5. **Shipping it
+as a glossary and calling it spec-compliant would have been the exact failure of the last several ticks:
+building to a requirement I had assumed from headings.**
+
+SO THE PAGE IS BUILT THE WAY THE SPEC ITSELF SAYS AN UNFINISHED ONE SHOULD BE. Section 3: *"the page is
+never finished; it has a frontier"*, *"every anchor the page does not yet answer is a frontier row, visible
+to us and countable"*, and *"it must never bluff. An unanswered anchor renders as 'not yet explained' and
+stays clickable."* So every layer we cannot fill says so, in those words, and the page carries its own
+frontier table with the count. **The gap is measured on the page rather than asserted in a record.**
+
+HOW EACH LAYER IS JUDGED, stated here because a generous mapping would flatter the count:
+  1 plain definition            ANSWERED from `kid` + `tldr` + `body`
+  2 real cited examples         FRONTIER. `ours` is one example and it is OUR OWN finding, not several
+                                named instances from the literature with their contrasts and read methods.
+  3 the general trend           FRONTIER. Needs a distribution computed from a named dataset.
+  4 outliers and why            FRONTIER.
+  5 strange and generalisable   FRONTIER, and this is the judgement call. `connotation` and `context` give
+                                what the term signals and why it matters here, which is close - but the
+                                spec wants the principle underneath AND a second place it appears, and we
+                                have neither. Counted as unanswered deliberately: a half-filled layer
+                                scored as full is how a frontier count stops being worth having.
+  6 test on an unknown          FRONTIER.
+
+NAVIGATION IS BUILT ON THE FRAGMENT, AND THAT IS A SOURCED DECISION, NOT A HABIT. The specs require deep
+links to a node AND a working back button. The HTML Standard's "navigate to a fragment" algorithm fires a
+push/replace navigate event with isSameDocument true and, under "push" handling, increments the history
+index and appends a session history entry before finalizing a same-document navigation - so Back traverses
+a fragment change. A JavaScript-only toggle creates no history entry, and Back would leave the page instead
+of closing the card. Read FULL from
+https://html.spec.whatwg.org/multipage/browsing-the-web.html on 2026-12-09 (plain curl; host recorded as a
+working channel at D-504; no AI-ingestion notice).
+
+ONE TENSION DECLARED RATHER THAN HIDDEN. D-507 established that a closed disclosure's contents are
+specified as unreachable by find-in-page, and used a scroll region on panel 08 for that reason. Here the
+spec DIRECTLY REQUIRES each layer to be *"collapsed by default, opens inline under the thing tapped and
+closes on the same tap"*, so disclosures are what it asks for. The cost is real and the mitigation is that
+every card's name, kid line and tldr line stay OUTSIDE the disclosure and therefore stay searchable, as
+does the whole frontier table. A direct requirement outranks my inference; the cost is recorded, not
+silently accepted.
+
+No network call: the vocabulary is inlined at build time, per the dashboard spec's offline rule.
+"""
+import html
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "dashboard", "data", "vocabulary.json")
+OUT = os.path.join(ROOT, "dashboard", "public", "terms.html")
+
+TIERS = [("tier1_consequence", "Tier one - what the change DID to the protein"),
+         ("tier2_mechanism", "Tier two - HOW it did it")]
+
+LAYERS = [
+    (1, "Plain definition", "A sentence or two a layperson could repeat."),
+    (2, "Real examples, cited, and how they differ",
+     "Several named instances from the literature, each with its source and read method, and the "
+     "contrasts between them. The differences are the content; a list is not."),
+    (3, "The general trend", "What most cases look like, as a distribution computed from a named dataset."),
+    (4, "The outliers, and why", "The cases off the trend, each with the mechanism that puts it there."),
+    (5, "The strange and the generalisable",
+     "What is counter-intuitive here, the principle underneath it, and one other place that same "
+     "principle shows up."),
+    (6, "Test yourself on an unknown",
+     "A case this card has NOT shown, posed as a question, needing layers 3 to 5 together to answer."),
+]
+
+NOT_YET = "not yet explained"
+
+
+def slug(name):
+    return "t-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def pretty(name):
+    return name.replace("_", " ")
+
+
+def esc(s):
+    return html.escape(s, quote=False)
+
+
+def link_terms(text, all_names, self_name):
+    """Token-level clickability: any OTHER term's name appearing in this text becomes an anchor.
+
+    Longest names first so `dominant_negative_or_toxic_gain` is not eaten by `dominant_negative`. Matching
+    is on the human-readable form, case-insensitive, at word boundaries, and each name is linked once -
+    a paragraph that links the same word six times is noise, not navigation."""
+    out = esc(text)
+    done = set()
+    for name in sorted(all_names, key=len, reverse=True):
+        if name == self_name or name in done:
+            continue
+        human = re.escape(pretty(name))
+        pat = re.compile(r"(?<![\w>-])(" + human + r")(?![\w-])", re.I)
+        m = pat.search(out)
+        if not m:
+            continue
+        out = out[:m.start()] + f'<a href="#{slug(name)}">{m.group(1)}</a>' + out[m.end():]
+        done.add(name)
+    return out
+
+
+def layer_content(n, term):
+    """What we can honestly put in layer n, or None meaning frontier. See the module docstring."""
+    if n == 1:
+        blocks = [term["tldr"]] + list(term.get("body") or [])
+        return blocks
+    return None
+
+
+def build():
+    v = json.load(open(DATA, encoding="utf-8"))
+    all_names = [k for tier, _ in TIERS for k in v[tier]]
+    cards, frontier = [], []
+
+    for tier_key, tier_label in TIERS:
+        cards.append(f'<h2 class="tier">{esc(tier_label)}</h2>')
+        for name in v[tier_key]:
+            term = v[tier_key][name]
+            sid = slug(name)
+            parts = [f'<article class="card" id="{sid}">',
+                     f'<h3><a href="#{sid}" class="self">{esc(pretty(name))}</a>'
+                     f'<code class="raw">{esc(name)}</code></h3>',
+                     f'<p class="kid">{link_terms(term["kid"], all_names, name)}</p>']
+            for n, title, want in LAYERS:
+                body = layer_content(n, term)
+                lid = f"{sid}-L{n}"
+                if body:
+                    inner = "".join(f"<p>{link_terms(b, all_names, name)}</p>" for b in body)
+                    parts.append(
+                        f'<details class="layer answered" id="{lid}">'
+                        f'<summary><span class="ln">{n}</span>{esc(title)}</summary>'
+                        f'<div class="lb">{inner}</div></details>')
+                else:
+                    frontier.append((pretty(name), n, title, lid))
+                    parts.append(
+                        f'<details class="layer frontier" id="{lid}">'
+                        f'<summary><span class="ln">{n}</span>{esc(title)}'
+                        f'<em class="ny">{NOT_YET}</em></summary>'
+                        f'<div class="lb"><p class="ny-body"><b>{NOT_YET}.</b> This layer stays clickable '
+                        f'and stays counted. What it needs: {esc(want)}</p></div></details>')
+            # what we DO have that is not yet a layer, shown rather than discarded
+            extra = []
+            for f, lbl in (("connotation", "What it signals, and who says it"),
+                           ("context", "Why it matters in this box"),
+                           ("ours", "Our own worked instance")):
+                if (term.get(f) or "").strip():
+                    extra.append(f'<p><b>{esc(lbl)}.</b> '
+                                 f'{link_terms(term[f], all_names, name)}</p>')
+            if extra:
+                parts.append('<details class="layer partial"><summary><span class="ln">+</span>'
+                             'Material we have that is not yet one of the six layers'
+                             '<em class="ny">partial</em></summary>'
+                             f'<div class="lb">{"".join(extra)}</div></details>')
+            parts.append("</article>")
+            cards.append("\n".join(parts))
+
+    rows = "\n".join(
+        f'<tr><td><a href="#{lid}">{esc(nm)}</a></td><td>{n}</td><td>{esc(title)}</td></tr>'
+        for nm, n, title, lid in frontier)
+    total = len(all_names) * len(LAYERS)
+    answered = total - len(frontier)
+
+    page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms, to the depth we actually have - function follows form</title>
+<style>
+:root{{--bg:#0f1115;--fg:#e8e8ea;--dim:#9aa0a8;--line:#2e3238;--stage:#161920;--accent:#6ea8fe}}
+@media (prefers-color-scheme:light){{:root{{--bg:#fff;--fg:#14161a;--dim:#5b6169;--line:#d8dce1;
+--stage:#f5f6f8;--accent:#1b57c4}}}}
+*{{box-sizing:border-box}}
+body{{margin:0;padding:18px 16px 56px;background:var(--bg);color:var(--fg);
+font:16px/1.55 system-ui,-apple-system,sans-serif;overflow-wrap:break-word}}
+main{{max-width:72ch;margin:0 auto}}
+h1{{font-size:1.5rem;line-height:1.25;margin:0 0 .35em}}
+.lede{{color:var(--dim);margin:0 0 1.4em}}
+h2.tier{{font-size:1.05rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--line)}}
+.card{{background:var(--stage);border:1px solid var(--line);border-radius:12px;
+padding:13px 14px;margin:0 0 14px}}
+.card:target{{outline:2px solid var(--accent);outline-offset:3px}}
+.card h3{{font-size:1.02rem;margin:0 0 .35em;display:flex;gap:.5em;align-items:baseline;flex-wrap:wrap}}
+.card h3 a.self{{color:var(--fg);text-decoration:none}}
+.card h3 a.self:hover{{text-decoration:underline}}
+code.raw{{font:0.74rem/1 ui-monospace,monospace;color:var(--dim)}}
+p.kid{{margin:0 0 .7em}}
+a{{color:var(--accent)}}
+details.layer{{border-top:1px solid var(--line);padding:.42em 0}}
+details.layer>summary{{cursor:pointer;list-style:none;display:flex;gap:.55em;align-items:baseline;
+font-size:.9rem}}
+details.layer>summary::-webkit-details-marker{{display:none}}
+details.layer>summary::after{{content:"+";margin-left:auto;color:var(--accent);
+font:700 .95rem/1 ui-monospace,monospace}}
+details.layer[open]>summary::after{{content:"\\2212"}}
+.ln{{font:700 .72rem/1.5 ui-monospace,monospace;color:var(--dim);min-width:1.1em}}
+em.ny{{font-style:normal;font-size:.72rem;color:var(--dim);border:1px solid var(--line);
+border-radius:999px;padding:.1em .5em}}
+.lb{{padding:.45em 0 .25em}}
+.lb p{{margin:0 0 .5em}}
+.ny-body{{color:var(--dim)}}
+table{{width:100%;border-collapse:collapse;font-size:.86rem;margin:.6em 0 0}}
+th,td{{text-align:left;padding:.32em .5em;border-bottom:1px solid var(--line);vertical-align:top}}
+th{{color:var(--dim);font-weight:600}}
+.count{{background:var(--stage);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+margin:0 0 18px}}
+.count b{{font-size:1.35rem}}
+footer{{color:var(--dim);font-size:.8rem;margin-top:2.2em;border-top:1px solid var(--line);
+padding-top:.9em}}
+</style></head><body><main>
+
+<h1>Terms, to the depth we actually have</h1>
+<p class="lede">Every term the box scores on, as a card. The cards are not finished, and the page says
+where it stops rather than reading as if it were complete.</p>
+
+<div class="count">
+<p style="margin:0 0 .4em"><b>{answered} of {total}</b> card layers are answered.
+<b>{len(frontier)}</b> are the frontier.</p>
+<p style="margin:0 0 .4em;color:var(--dim)">The spec this is built to asks for six layers per term: a
+plain definition, real cited examples with their contrasts, the general trend as a distribution from a
+named dataset, the outliers and the mechanism behind them, the strange-and-generalisable with a
+principle that appears elsewhere too, and a test on a case the card has not shown.</p>
+<p style="margin:0;color:var(--dim)">We have the first. Every layer we cannot fill says
+<em>{NOT_YET}</em> and stays clickable, because a page that bluffs is worse than one that is visibly
+unfinished.</p>
+</div>
+
+{chr(10).join(cards)}
+
+<h2 class="tier">The frontier, counted</h2>
+<p style="color:var(--dim);margin:0 0 .5em">{len(frontier)} unanswered layers across
+{len(all_names)} terms. Each links to the card it belongs to.</p>
+<table><thead><tr><th>Term</th><th>Layer</th><th>What is missing</th></tr></thead>
+<tbody>
+{rows}
+</tbody></table>
+
+<footer>
+<p>Terms and their two tiers come from the box's own <code>public.json</code>; the tier-one list is drawn
+from the Monarch Initiative's DisMech table under CC-BY 4.0. The explanations are ours.
+<b>This page is not an answer key</b> - it carries no held-out case identifier and no held-out
+measurement, and a test asserts that.</p>
+<p>Built by <code>dashboard/build_terms.py</code> from <code>dashboard/data/vocabulary.json</code>.
+Navigation is plain fragment links, so deep links and the browser Back button both work without
+scripting; the page needs no network call.</p>
+</footer>
+</main></body></html>
+"""
+    return page, frontier, answered, total
+
+
+def main():
+    page, frontier, answered, total = build()
+    print(f"  terms page: {answered} of {total} layers answered, {len(frontier)} frontier rows")
+    by_layer = {}
+    for _, n, title, _ in frontier:
+        by_layer[n] = by_layer.get(n, 0) + 1
+    for n in sorted(by_layer):
+        print(f"    layer {n}: {by_layer[n]} unanswered")
+    if "--report" in sys.argv:
+        print("  (report only; nothing written)")
+        return 0
+    open(OUT, "w", encoding="utf-8", newline="").write(page)
+    print(f"  wrote {os.path.relpath(OUT, ROOT)} ({len(page):,} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

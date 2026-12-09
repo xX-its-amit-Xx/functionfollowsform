@@ -35,6 +35,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
     ("slider", "/slider", "dashboard/public/slider.html", 'data-k="0"'),
     ("landing", "/", "dashboard/public/index.html", "<h1>"),
+    # ADDED D-511. A page this check does not know about is a page that can rot while the summary line
+    # says "all pages match the repository" - the same shape as D-509, where a guard's clean report was
+    # narrower than it read as. The marker is the frontier heading, because that is the part of this page
+    # that MUST survive: a terms page that loses its frontier table reads as finished.
+    ("terms", "/terms", "dashboard/public/terms.html", "The frontier, counted"),
 ]
 TIMEOUT = 30
 
