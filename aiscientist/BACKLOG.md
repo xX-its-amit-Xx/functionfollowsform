@@ -352,17 +352,22 @@ who would read this file or the dashboard, not a commit message.
       same breath is how the careless sentinel of D-327 happened (D-322's rule: an untested guard in
       the deploy path is worse than none).
 
-- [ ] **MINE (D-328): bulk-triage the 28 retraction-marked decision entries that predate the sentinel
-      watermark.** `aiscientist/RETRACTED-CLAIMS.tsv` carries a `REVIEWED-THROUGH D-327` watermark so
-      the guard reports only NEW retractions lacking a sentinel. **That watermark is a starting point,
-      not a clearance**: 29 entries carry a retraction marker, and I read their titles rather than
-      their contents. Most corrected a number inside `DECISIONS.md` and were never published anywhere
-      a reader looks - which is why starting from now is proportionate - **but the watermark
-      demonstrably hides real cases.** The firing test this tick, run at an artificially lowered
-      watermark, surfaced **D-321**, which needed an exemption and had none; it turned out the wrong
-      figure was never published, verified by 0 grep hits and by the ordering (corrected one tick
-      before the panel was authored). **The work is to do that for the other 27.** Cheap per entry,
-      and the output is either a sentinel row or an EXEMPT line with its reason.
+- [ ] **MOSTLY DONE AT D-544 (tick 576), AND THE ITEM'S OWN NUMBER WAS STALE BY NEARLY FOUR TIMES.**
+      It said 28 entries; measured today, **104** entries at or below D-327 carried a
+      retraction-flavoured marker with no sentinel row and no exemption. `harness/triage_retractions.py`
+      now does the triage: for each entry it takes the quoted claims of 25+ characters and searches
+      every published page, every record a successor reads first, and all 46 box files - 469 files in
+      all. **79 came back clean, 25 had at least one phrase still present.**
+      **Written this tick: 68 exemption rows** - 64 from the clean set, plus 4 of the 25 read
+      individually. Coverage went from 47 ids to **115**.
+      **WHAT IS LEFT, AND WHY IT IS NOT CLEARED:** 21 of the 25 with hits still need an individual
+      read (the script names them), and **15 of the 79 "clean" ones contained no quoted claim at all**,
+      so the measure had nothing to measure and says nothing about them: D-032, D-034, D-057, D-085,
+      D-094, D-118, D-119, D-162, D-202, D-231, D-249, D-254, D-308, D-311, D-317. **36 entries
+      outstanding, each cheap, and the script reproduces the list.**
+      **And the finding worth keeping:** of the published-page hits I read, the phrase on the page was
+      the CORRECTION rather than the retracted claim - the D-328 trap in its purest form. A sentinel
+      written from those would have fired on the fix.
 
 - [ ] **THE VALIDATION BOX'S LABELS WERE BUILT WITH THE WRONG `tolerated` RULE (D-324). No reported
       score is wrong; the held-out `tolerated` cases are systematically the EASY half.**
