@@ -110,3 +110,22 @@ Master's reading (mine): all five defaults stand.
 - Q3: publish the measured per-change spread beside the stated constant, labelled as measured, with the date; the original number stays visible.
 - Q4: same as his earlier answer today (substitute the three gene names and their biology paragraph, nothing else).
 - Q5 CORRECTS the 12-08 relay: the deliverable is proto6 + ffff-val, not proto5. Where my earlier relay said proto5, this answer wins; note the correction in STATE.md and BRAIN.md.
+
+## 2026-12-09 (decision block answered to the master session, relayed verbatim)
+
+> DECISION BLOCK - function follows form
+> Q1. Should the RT-PCR, if anyone runs it, be redesigned to flank 207-294 as above?
+> A1. Yes - and do not run the 219-236 version (default)
+> Q2. Apply the piecewise map to NF1's 18 features in the box's uniprot_features.json, so its own numbering note becomes true? (asked before)
+> A2. Yes (default)
+> Q3. Authorise rewriting the box's isoform paragraph now the facts are verified? (asked before)
+> A3. Yes (default)
+> Q4. STILL BLOCKING A RESULT AT ALL: remove the "by": "assistant" lines from the D2 and E16 notes so a box can read "ready for review"? All five boxes carry them.
+> A4. Yes (default)
+> Q5. STILL BLOCKING A RESULT AT ALL: create the Google Doc shared with the two organiser addresses as EDITORS? The scores get written there - without it there is no result even if the code is in. Only you can do this.
+> A5. Yes (default)
+
+### The master session's reading (mine, not his)
+- Q1, Q2, Q3: defaults stand. RT-PCR design flanks 207-294, the 219-236 version is not run; apply the piecewise map to NF1's 18 features; rewrite the isoform paragraph from the verified facts.
+- **Q4: yes, with one check first.** Removing the "by": "assistant" lines changes what the box says about who wrote those notes. Before removing them, read the organisers' rules on AI assistance and on what "ready for review" attests. If the rules require AI use to be disclosed, or if that field IS the disclosure, keep the disclosure somewhere the organisers will see it (README, the submission note, the write-up) and say where; if the field exists only as an internal draft marker that a human clears on accepting the note, clearing it on his yes is exactly its purpose. Either way record in TO-OWNER.md that the lines were removed on his instruction of 2026-12-09, and do not describe the notes anywhere as written without AI help. If the rules forbid what this would do, stop and tell him instead.
+- **Q5: his yes, and his action.** You said only he can create the Google Doc shared with the two organiser addresses as editors. He has said yes; until the document exists and you have its link, the result is still blocked. Put the exact steps and the two addresses at the top of your next email to him (direct email, not a task), and say what to paste back.
