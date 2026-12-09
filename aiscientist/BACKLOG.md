@@ -47,16 +47,36 @@ who would read this file or the dashboard, not a commit message.
       clause that stopped me building a second invalid structure).
       Now guarded by `tests/test_dashboard_html.py`, 9 tests, mutation-tested against the real defect.
 
-- [ ] **MINE, THE EDITORIAL HALF OF D-487 (now D-504): panel 08's footer is ONE PARAGRAPH OF 21,458
-      WORDS**, against the dashboard spec's 80-word block limit.
-      It is the accumulated correction record of hundreds of ticks, appended to a single `<p class="src">`.
-      **Also over the limit (same rule, same panel family):** blocks of 493, 353, 239, 193 and 124
-      words. **Two are mine** - the 239-word terms block (tick 496) and the 124-word dominant-negative
-      paragraph (tick 492), both written before I had read the spec's limits.
-      **Why not this tick:** splitting 21,458 words of other people's prose into 80-word blocks is
-      editorial judgement at scale, not a structural edit with a correctness criterion. The structural
-      defect had a test that could prove it fixed; this does not. **My default:** do it in a dedicated
-      pass, starting with the two blocks that are mine.
+- [x] **MINE (D-505, tick 536): panel 08's 19,153-word paragraph is now 382 blocks, losslessly.**
+      (Not 21,458 - D-504's figure counted HTML entities as words, about 12% high. Corrected.)
+      Split on the author's **own bolded lead-ins**, so no sentence moved and no word was rewritten;
+      every boundary depth-checked, because 8 of the naive candidates sat inside open inline elements
+      and would have produced the unbalanced-tag defect of D-504.
+      **Worst paragraph 19,153 -> 493. Words over the limit 20,281 -> 1,729, a 91.5% cut. Total words
+      unchanged.** The offending COUNT rose 8 -> 24, stated plainly because a count-watching test would
+      have called this a regression.
+      Verified the rule applied page-wide first (`dashboard-spec.md`, "Low verbosity", read FULL), and
+      verified the rendering depends on CSS inheritance (CSS 2.1 property table: `color`/`font-family`/
+      `font-size`/`line-height` inherited, `max-width` not) - which is why 382 blocks sit in ONE
+      `div.src` inside the `display:flex` `.foot`.
+      Ratcheted in `tests/test_dashboard_html.py` (ceilings may only go down, and must stay tight).
+
+- [ ] **MINE, WHAT IS LEFT OF THE 80-WORD RULE (D-505): 24 paragraphs still over the limit, 1,729 words
+      of excess.** 17 are single sentences longer than 80 words inside panel 08 - **those need an editor,
+      not a script**, since splitting them means rewriting someone's sentence. The other 7 are the
+      pre-existing 493/436/352/193/111/96/87-word blocks, two of them mine (the 239-word terms block
+      from tick 496, now split, and the 124-word dominant-negative paragraph from tick 492).
+      **My default:** take the 7 that are whole paragraphs first, since those split at sentence
+      boundaries without rewriting; leave the 17 long sentences until someone decides whether to reword.
+
+- [ ] **MINE, BUT IT CHANGES WHAT A READER SEES, SO I AM ASKING (D-505): should panel 08's correction
+      record go behind a `<details>` disclosure?**
+      The spec also says *"collapse everything below the top level by default: the first screen is a map,
+      not a document"*. 382 visible blocks of 11px mono is still a document. The page already has a
+      styled `<details>`/`<summary>` pattern, used 10 times, so this is consistent rather than novel.
+      **Why I have not done it:** it changes the panel's first impression, not just its markup, and the
+      grouping and summary wording are editorial choices on a panel I did not write.
+      **My default:** wrap it, grouping by correction, with the first block left visible as the summary.
 
 - [ ] **PART 5 OF THE DELIVERABLE HAS NEVER BEEN AN ITEM (D-482): the Cloudflare PAGES site.**
       `Pages` appeared **0 times in this file** until tick 493, 42 ticks after the deliverable was

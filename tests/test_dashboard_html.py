@@ -148,6 +148,79 @@ def test_a_figure_holds_at_most_one_figcaption(page):
     assert not bad, "figure/figcaption content model violated (Sec 4.4.12, Sec 4.4.13):\n  " + "\n  ".join(bad)
 
 
+# --------------------------------------------------------- the 80-word paragraph rule (D-505)
+# `router/specs/dashboard-spec.md`, section "Low verbosity", read FULL rather than by heading:
+# **"One idea per block. No paragraph over 80 words."** It is a page-wide rule, not something scoped
+# to the glossary's `body` depth - which is what I checked BEFORE restructuring 19,153 words, because
+# building to an assumed requirement is how tick 494 wasted a vocabulary file.
+#
+# THIS IS A RATCHET, NOT A CONFORMANCE TEST, AND THE DIFFERENCE IS THE POINT.
+# The page does not conform: 24 paragraphs are still over the limit. Asserting conformance would fail
+# today, so the choice is between deleting the rule and locking in the ground already taken. These
+# ceilings are the measured state after D-505, and they may only ever go DOWN. A number here is a
+# violation that has been fenced, never a target to fill up to.
+#
+# WHY WORDS-IN-EXCESS IS THE HEADLINE AND THE COUNT IS NOT.
+# D-505 split one 19,153-word paragraph into 382 blocks. 17 of those pieces are still over 80, so the
+# COUNT of offending paragraphs went UP, 8 to 24, while total words over the limit fell 20,281 to 1,729
+# - a 91.5% reduction - and the worst single paragraph fell from 19,153 words to 493. A test watching
+# only the count would have called a 91.5% improvement a regression. Pick the measure that tracks the
+# harm, then state the one that looks bad anyway.
+WORST_PARAGRAPH_CEILING = 493
+EXCESS_WORDS_CEILING = 1_729
+OVER_LIMIT_COUNT_CEILING = 24
+
+
+def _paragraph_word_counts(text):
+    import html as _html
+    out = []
+    for line, inner in _paragraph_spans(text):
+        if inner is None:
+            continue
+        out.append((line, len(_html.unescape(re.sub(r"<[^>]+>", " ", inner)).split())))
+    return out
+
+
+def test_paragraph_length_ratchet_never_loosens():
+    """The spec's limit is 80. These ceilings record how far short of it the page still is."""
+    counts = []
+    for page in PAGES:
+        counts.extend(_paragraph_word_counts(page.read_text(encoding="utf-8")))
+    assert counts, "no paragraphs found to measure"
+    over = [(ln, w) for ln, w in counts if w > 80]
+    worst = max(w for _, w in counts)
+    excess = sum(w - 80 for _, w in over)
+
+    assert worst <= WORST_PARAGRAPH_CEILING, (
+        f"the longest paragraph grew to {worst} words, past the {WORST_PARAGRAPH_CEILING}-word ceiling. "
+        f"The spec's actual limit is 80 (dashboard-spec.md, 'Low verbosity'). Split it; do not raise this.")
+    assert excess <= EXCESS_WORDS_CEILING, (
+        f"words over the 80-word limit grew to {excess:,}, past the {EXCESS_WORDS_CEILING:,} ceiling. "
+        f"This is the measure that tracks the harm - raising it undoes D-505.")
+    assert len(over) <= OVER_LIMIT_COUNT_CEILING, (
+        f"{len(over)} paragraphs exceed 80 words, past the {OVER_LIMIT_COUNT_CEILING} ceiling. "
+        f"Longest offenders: {sorted(over, key=lambda x: -x[1])[:5]}")
+
+
+def test_the_ratchet_is_actually_tight():
+    """A ceiling far above the real value is a test that passes for years while the page rots.
+
+    So this asserts the ceilings are still CLOSE to measured reality. If a legitimate improvement makes
+    them slack, the fix is to lower them in the same commit - which is the ratchet turning, and the only
+    way these numbers are allowed to move."""
+    counts = []
+    for page in PAGES:
+        counts.extend(_paragraph_word_counts(page.read_text(encoding="utf-8")))
+    over = [w for _, w in counts if w > 80]
+    worst, excess = max(w for _, w in counts), sum(w - 80 for w in over)
+    assert worst == WORST_PARAGRAPH_CEILING, (
+        f"worst paragraph is {worst} but the ceiling says {WORST_PARAGRAPH_CEILING}. If you improved the "
+        f"page, lower the ceiling to {worst} in this commit.")
+    assert excess == EXCESS_WORDS_CEILING, (
+        f"excess words is {excess:,} but the ceiling says {EXCESS_WORDS_CEILING:,}. If you improved the "
+        f"page, lower the ceiling to {excess:,} in this commit.")
+
+
 def test_no_leaked_attribute_text_is_rendered_as_content():
     """The signature of how D-487's figure died: a destroyed start tag leaves its attribute tail as text.
 
