@@ -12,12 +12,12 @@ Amit's own definition, verbatim, is in `PROMPTS.md`; the full reading is `BRAIN.
    scripted submission would lock stage 1 irreversibly (D-477, Q3 with him).
 2. **Ground truths logged to the dashboard with provenance and sources** - done for what is published.
 3. **Figures checked** - the slider's 14 figures all scale (D-514); the terms page has one cited figure.
-4. **The deep-clickable swarm site** - started. `/terms` is live with 14 cards and 30 floors, **39 of
+4. **The deep-clickable swarm site** - started. `/terms` is live with 14 cards and 30 floors, **44 of
    84 layers answered**, closure 0 unresolved / 0 dead ends / 0 unreachable. **The two content pages now
    link to each other** (D-529): 36 term links out of the slider, 6 back, every panel addressable as
-   `/slider#pNN`. Five cards are complete to all six layers: the three tier-one directions (`loss_of_function`,
-   `gain_of_function`, `haploinsufficiency`) plus `dominant_negative` and `splicing_or_rna_level`;
-   9 remain.
+   `/slider#pNN`. Six cards are complete to all six layers: `loss_of_function`, `gain_of_function`,
+   `haploinsufficiency`, `hypomorphic_partial_loss`, `dominant_negative`, `splicing_or_rna_level`;
+   8 remain.
 5. **A Cloudflare PAGES site** - **blocked on D-475**, because it means a new public URL and what may
    appear publicly is unresolved. Built on the existing dev Worker instead, which is established practice.
 

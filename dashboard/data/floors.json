@@ -170,6 +170,16 @@
     "kid": "The fatty parcels that carry cholesterol around in the blood; a cell takes one in by catching it with a receptor on its surface.",
     "why": "Short for low-density lipoprotein. It is a floor because it bottoms out on something physical: a droplet of fat and cholesterol wrapped in protein, too greasy to travel in blood on its own, with a protein tag that a receptor can grip. Too much of it left circulating is what raises cardiovascular risk, which is what makes the receptor's lifetime worth a drug."
   },
+  "PTEN": {
+    "floor": "primitive",
+    "kid": "The name of one instruction in the catalogue, whose protein removes a chemical tag that tells a cell to grow - so losing it leaves the grow signal on.",
+    "why": "A tumour suppressor, and the protein measured in the abundance experiment this dashboard cites for partial loss. Two facts about it matter here: most of its disease-causing changes act by leaving less protein behind rather than by breaking a working protein, and it melts at 40.3 degrees Celsius - barely above body temperature - which is why so many changes tip it over into being degraded."
+  },
+  "TPMT": {
+    "floor": "primitive",
+    "kid": "The name of one instruction in the catalogue, whose protein switches off a family of drugs - so someone with less of it gets a bigger dose than the label intended.",
+    "why": "The second protein in the abundance experiment, and the clearest case where a half-working enzyme is a prescribing problem rather than a disease: 777 of its changes were found likely unable to inactivate thiopurine drugs. It is also the sturdier of the two proteins measured, melting near 60 degrees Celsius against PTEN's 40.3, which is the card's point about margin."
+  },
   "_aliases": {
     "haploinsufficiency": [
       "haploinsufficient"
