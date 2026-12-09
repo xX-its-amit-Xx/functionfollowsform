@@ -124,6 +124,25 @@ who would read this file or the dashboard, not a commit message.
       **My default:** build it against both specs **locally and unpublished**, and let your answer on
       D-475 gate the first deploy. Deploying to the existing dev Worker is established practice;
       standing up a new public site while that question is open is not the same act.
+      **STARTED AT D-511 (tick 542): `/terms` is live on the dev Worker, 14 of 84 card layers answered,
+      70 counted as the frontier.** Reading `router/specs/deep-clickable.md` section 9 IN FULL changed
+      the artifact:
+      the spec asks for a six-layer CARD, not a glossary, so the page renders what we have, says
+      *not yet explained* for every layer we cannot fill, and carries its own frontier table. Navigation
+      is plain fragment links (sourced: a fragment navigation appends a session history entry, so Back
+      works) and needs no scripting. 12 tests, mutation-tested. **The Pages migration itself is still
+      gated on D-475** - this went to the existing dev Worker, not a new public URL.
+
+- [ ] **MINE, THE REAL WORK OF PART 5 (D-511): 70 of 84 card layers are unanswered, and two of them
+      need research rather than rendering.**
+      Layer 2 wants several named instances **from the literature, each with its source and read method,
+      and the contrasts between them**; layer 3 wants the general trend **as a distribution computed
+      from a named dataset**; layers 4 and 6 follow from those two. Layer 5 is scored unanswered
+      deliberately - `connotation` and `context` are close, but the spec wants the principle underneath
+      and a second place it appears, and we have neither.
+      **My default:** fill ONE card to all six layers as a worked exemplar before widening, so the
+      shape is proved on one term rather than half-done on fourteen. `dominant_negative` is the
+      candidate, because our own PEX6 finding already sits in it and layer 6 can test the inversion.
 
 - [ ] **AMIT'S, AND IT IS A ONE-WAY DOOR (D-477): completing part 1 of your deliverable means a
       submission that LOCKS a box's stage 1 permanently.**
