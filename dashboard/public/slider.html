@@ -108,6 +108,15 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 }
 @media (max-width:760px){ .panel{inset:60px 13px 18px} .dots{display:none} }
 @media (prefers-reduced-motion:reduce){ .panel{transition:none} }
+
+/* D-529: a term of art that has a card. Dotted rather than solid, and the prose keeps its own colour,
+   because 36 blue words in a dark panel read as a navigation bar rather than as text. */
+.tlink{color:inherit;text-decoration:underline;text-decoration-style:dotted;
+  text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#63b3ff}
+.tlink:hover,.tlink:focus-visible{color:#9bd0ff;text-decoration-style:solid}
+.tlink:focus-visible{outline:2px solid #63b3ff;outline-offset:2px}
+.toterms{font-family:var(--mono);font-size:11px;color:#63b3ff;text-decoration:none}
+.toterms:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -116,6 +125,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
   <div class="topbar">
     <div class="mark">Function<span>Follows</span>Form</div>
     <div class="where" id="where">01 / 08</div>
+    <a class="toterms" href="/terms">every term, as a card &rarr;</a>
   </div>
   <div class="dots" id="dots"></div>
   <div class="rail" id="rail"></div>
@@ -124,7 +134,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <div class="sticky">
 
   <!-- 00 -->
-  <section class="panel on" data-k="0">
+  <section class="panel on" id="p00" data-k="0">
     <div class="khead"><span class="kn">00 — BASE EDITING</span></div>
     <h2>Rewriting one letter of the genome, without cutting it</h2>
     <div class="fig">
@@ -194,17 +204,17 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
         <text x="60" y="80" class="lbl" font-size="12.5">Tile thousands of guides across a protein and you get a fitness measurement for thousands of single-residue changes at once.</text>
       </svg>
     </div>
-    <div class="foot"><p class="src"><b>Terms used on this page, so it reads alone.</b> <b>VEP</b> &mdash; Ensembl&rsquo;s Variant Effect Predictor, a free public tool that guesses whether a change is damaging. <b>PolyPhen</b> and <b>SIFT</b> are two of its scores: PolyPhen adds structural context, SIFT reads only how conserved the residue is across species. </p>
-    <p class="src"><b>MCC</b> &mdash; Matthews correlation coefficient, a single number for how well our calls match the truth where <b>0 is chance</b> and 1 is perfect; it is the box&rsquo;s own headline metric. <b>LFC</b> &mdash; log2 fold change, the screen&rsquo;s readout: 0 means the edit did nothing, &minus;1 means those cells halved. </p>
+    <div class="foot"><p class="src"><b>Terms used on this page, so it reads alone.</b> <b>VEP</b> &mdash; Ensembl&rsquo;s Variant Effect Predictor, a free public tool that guesses whether a change is damaging. <b>PolyPhen</b> and <b><a class="tlink" href="/terms#f-sift">SIFT</a></b> are two of its scores: PolyPhen adds structural context, SIFT reads only how conserved the residue is across species. </p>
+    <p class="src"><b>MCC</b> &mdash; Matthews correlation coefficient, a single number for how well our calls match the truth where <b>0 is chance</b> and 1 is perfect; it is the box&rsquo;s own headline metric. <b><a class="tlink" href="/terms#f-lfc">LFC</a></b> &mdash; log2 fold change, the screen&rsquo;s readout: 0 means the edit did nothing, &minus;1 means those cells halved. </p>
     <p class="src"><b>AUROC</b> &mdash; area under the ROC curve: the chance that a randomly picked lethal change is ranked above a randomly picked tolerated one, so <b>0.500 is chance</b>. It judges only the ORDERING, which is why it survives a badly placed threshold where MCC does not. </p>
     <p class="src"><b>IQR</b> &mdash; interquartile range, the spread of the middle half of the values, used here instead of a standard deviation because these distributions are not symmetric. </p>
-    <p class="src"><b>HAP1, MELJUSO, OVCAR8, A375, HA1E</b> &mdash; the five cell lines: a near-haploid leukaemia line, two melanoma lines (MELJUSO and A375), an ovarian line, and an immortalised kidney line, the only non-cancer one. </p>
+    <p class="src"><b><a class="tlink" href="/terms#f-hap1">HAP1</a>, <a class="tlink" href="/terms#f-meljuso">MELJUSO</a>, OVCAR8, A375, HA1E</b> &mdash; the five cell lines: a near-haploid leukaemia line, two melanoma lines (MELJUSO and A375), an ovarian line, and an immortalised kidney line, the only non-cancer one. </p>
     <p class="src"><i>Added 2026-12-08 after an audit found VEP, SIFT, MCC, AUROC and IQR used on this page with no expansion &mdash; against the standing rule that every term of art is spelled out at first use, because a document is read alone.</i></p><p class="src"><b>This is the whole premise of the sandbox.</b> Everything that
       follows — the oracle, the specimen, the menu, the three tasks — exists to ask one question about
       edits like this one: which of them kill the cell, and why.</p></div>
   </section>
   <!-- 01 -->
-  <section class="panel" data-k="1">
+  <section class="panel" id="p01" data-k="1">
     <div class="khead"><span class="kn">01 — THE QUESTION</span></div>
     <div class="fig">
       <svg viewBox="0 0 900 330" width="900">
@@ -246,7 +256,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
   </section>
 
   <!-- 02 -->
-  <section class="panel" data-k="2">
+  <section class="panel" id="p02" data-k="2">
     <div class="khead"><span class="kn">02 — THE ORACLE</span></div>
     <h2>Every number is a real measurement, and the answer key is public</h2>
     <div class="fig">
@@ -302,7 +312,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
   </section>
 
   <!-- 03 -->
-  <section class="panel" data-k="3">
+  <section class="panel" id="p03" data-k="3">
     <div class="khead"><span class="kn">03 — THE SPECIMEN</span></div>
     <h2>39 proteins in. Thirty scored changes out.</h2>
     <div class="fig">
@@ -337,12 +347,12 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
         </g>
       </svg>
     </div>
-    <div class="foot"><p class="src"><b>Source:</b> private/lfc.csv · private/case_meta.json ·
+    <div class="foot"><p class="src"><b>Source:</b> private/<a class="tlink" href="/terms#f-lfc">lfc</a>.csv · private/case_meta.json ·
       harness/task_baselines.py (4,000 simulated runs per strategy) · DECISIONS.md D-096</p></div>
   </section>
 
   <!-- 04 -->
-  <section class="panel" data-k="4">
+  <section class="panel" id="p04" data-k="4">
     <div class="khead"><span class="kn">04 — THE ASSAY</span></div>
     <h2>Cytosine base editing, and its three ways of misleading you</h2>
     <div class="fig">
@@ -395,7 +405,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
       <div class="body"><p>A cytosine deaminase strips an amino group (−NH₂) from cytosine, making
       uracil. Uracil pairs like thymine, so when the cell next copies or repairs that strand it writes
       <b>T</b> where <b>C</b> was. The Cas9 is catalytically dead — it only holds the editor in place
-      while the guide RNA finds the matching DNA — so no double-strand break occurs and the cell's
+      while the guide RNA finds the matching <a class="tlink" href="/terms#f-dna">DNA</a> — so no double-strand break occurs and the cell's
       break-repair machinery is never invoked. That is why base editing is cleaner than cutting.</p>
       <p>The deaminase acts on a <b>window</b>, not a point. Every C inside it is a candidate, which is
       where bystanders come from, and why a measured effect may belong to the neighbour.</p></div>
@@ -405,7 +415,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
   </section>
 
   <!-- 05 -->
-  <section class="panel" data-k="5">
+  <section class="panel" id="p05" data-k="5">
     <div class="khead"><span class="kn">05 — THE MENU</span></div>
     <h2>17 experiments, 60 credits, priced by what you should ask first</h2>
     <div class="fig">
@@ -454,7 +464,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
   </section>
 
   <!-- 06 -->
-  <section class="panel" data-k="6">
+  <section class="panel" id="p06" data-k="6">
     <div class="khead"><span class="kn">06 — THE THREE TASKS</span></div>
     <h2>And what counts as chance on each</h2>
     <div class="fig">
@@ -504,7 +514,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
   </section>
 
   <!-- 07 -->
-  <section class="panel" data-k="7">
+  <section class="panel" id="p07" data-k="7">
     <div class="khead"><span class="kn">07 — 32 AGENTS, 60 CREDITS EACH</span></div>
     <h2>Where the budget actually went</h2>
     <div class="fig">
@@ -531,7 +541,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
   </section>
 
   <!-- 08 -->
-  <section class="panel" data-k="8">
+  <section class="panel" id="p08" data-k="8">
     <div class="khead"><span class="kn">08 — WHERE WE ACTUALLY STAND</span></div>
     <h2>A plain language model already carries real signal. Ours does not beat it.</h2>
     <div class="fig">
@@ -622,7 +632,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
     <details><summary>What we do have, and why it is worth more than a leaderboard place</summary>
       <div class="body"><p>A measured account of <b>why this task resists being solved</b>: the 8.6%
       silent-guide floor, 37.3% of guides carrying bystanders, 64.8% fatal replication, and the
-      convergence of silent and missense fatal rates at two edits. Those numbers say what any method is
+      convergence of silent and <a class="tlink" href="/terms#f-missense">missense</a> fatal rates at two edits. Those numbers say what any method is
       fighting, and they do not depend on our skills being good.</p>
       <p><b>On pretraining contamination:</b> PG-LLM tested it directly, with 59 assays whose scores
       became public only after January 2026, and found the same performance and compute-scaling. That is
@@ -633,7 +643,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p><b>Measured six times. Here is what survived, and the aggregate did not.</b> We reported that VEP PolyPhen beat our skill <b>2.0×</b> on the three proteins the box grades. That number was real arithmetic over the wrong weights: MED12 — the hardest of the three — had only <b>44 of its 210</b> changes fetched, giving it a 24% share of a set where it belongs at 60%.</p>
 <p>With its coverage completed the comparison is <b>VEP +0.0821 against ours +0.0526</b> on 348 changes, both near zero.</p>
 <p><b>The per-gene rows are what hold:</b> VEP leads on BRCA1 (+0.2259 to +0.1082) and HNRNPU (+0.5759 to +0.3387); <b>ours leads on MED12</b> (+0.0521 to −0.0390). And on the validation box, where our skill is developed, ours leads on all three genes (+0.3114 against −0.0119 over 133 changes).</p>
-<p><b>Every figure here is per gene with its n, because the aggregate is what kept going wrong.</b> <b>And a second free comparator was sitting in our own cache, unread.</b> Every VEP record stores <b>SIFT</b> beside PolyPhen — 1,147 of them, more coverage than PolyPhen’s 1,098 — and we had never once looked at it. Over all 1,147 changes SIFT scores, its correlation with cell fate is <b>−0.0043, interval [−0.067, +0.051]</b>: indistinguishable from chance.</p>
+<p><b>Every figure here is per gene with its n, because the aggregate is what kept going wrong.</b> <b>And a second free comparator was sitting in our own cache, unread.</b> Every VEP record stores <b><a class="tlink" href="/terms#f-sift">SIFT</a></b> beside PolyPhen — 1,147 of them, more coverage than PolyPhen’s 1,098 — and we had never once looked at it. Over all 1,147 changes SIFT scores, its correlation with cell fate is <b>−0.0043, interval [−0.067, +0.051]</b>: indistinguishable from chance.</p>
 <p><b>That is a result with a mechanism.</b> SIFT reads one thing only — how conserved a residue is across species. PolyPhen adds structural context. Conservation measures what evolution could not afford to lose over millions of years in a whole organism; this assay measures whether one changed residue stops a cultured human cell dividing in twenty-one days.</p>
 <p><b>Those are different questions, and SIFT answers the wrong one.</b> Matched three ways on the same 484 changes: ours <b>+0.2039</b> [+0.12, +0.29], PolyPhen <b>+0.0885</b>, SIFT +0.0150.</p>
 <p><b style="color:#d6d8dc">One honest wrinkle we only saw at full precision.</b> On that matched subset PolyPhen’s interval <i>straddles</i> zero — its lower bound comes out at −0.0003, +0.0010, −0.0012, −0.0011, +0.0009 on five different random seeds, so whether it &ldquo;clears zero&rdquo; there is decided by the seed.</p>
@@ -646,13 +656,13 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p><b style="color:#d6d8dc">And then the obvious objection, tested and killed.</b> Perhaps multi-edit changes are simply measured worse. They are not. The label’s agreement with <i>itself</i> — one base editor against the other on the same change — is <b>+0.8327</b> on single-edit changes and <b>+0.8477</b> on two-edit ones, intervals overlapping, over 1,855 and 1,154 paired changes.</p>
 <p><b>A two-residue label is just as reproducible as a one-residue label.</b> So the lost signal is not noise; it is <b>attribution</b>. The screen faithfully measures what two simultaneous changes do to a cell, and that number simply is not about either residue alone.</p>
 <p><b>&ldquo;Reproducible but unattributable&rdquo; is a different failure from &ldquo;noisy&rdquo;</b>, this box contains both, and one of our own skills had already named the category: it returns the verdict <i>unattributable</i>.</p>
-<p><b style="color:#d6d8dc">And the literature had the same problem first.</b> Searching PubMed for single-cell base-editing screens turns up <b>scSNV-seq</b> (<i>Genome Biology</i> 2024), a method built because — in its authors’ words — <i>&ldquo;genotypes cannot be accurately inferred from guide RNA identity alone&rdquo;</i>. That is the attribution problem we measured, stated independently, and their answer is to <b>genotype each cell</b> rather than trust the guide. They demonstrate it across JAK1, sorting clinical missense variants into benign, loss-of-function and separation-of-function.</p>
+<p><b style="color:#d6d8dc">And the literature had the same problem first.</b> Searching <a class="tlink" href="/terms#f-pubmed">PubMed</a> for single-cell base-editing screens turns up <b>scSNV-seq</b> (<i>Genome Biology</i> 2024), a method built because — in its authors’ words — <i>&ldquo;genotypes cannot be accurately inferred from guide RNA identity alone&rdquo;</i>. That is the attribution problem we measured, stated independently, and their answer is to <b>genotype each cell</b> rather than trust the guide. They demonstrate it across JAK1, sorting clinical missense variants into benign, <a class="tlink" href="/terms#t-loss-of-function">loss-of-function</a> and separation-of-function.</p>
 <p><b>Our screen cannot do that</b> — it reads a pooled growth signal, so a two-residue guide stays unattributable no matter how many replicates we add.</p>
 <p><b>Which is the honest answer to &ldquo;how would you fix the third of the graded set that is unattributable?&rdquo;: not with more of this assay, but with a different one.</b> <b style="color:#d6d8dc">And the same arithmetic tells us what NOT to build.</b> We asked how much better a skill would have to be before this box could tell.</p>
 <p>Simulated over 3,000 paired draws: on the box’s own per-gene scoring, <b>even a +0.30 improvement is not detectable</b> — the worse skill measures higher more than one run in forty. On our larger development set the threshold is about <b>+0.20</b>. Our best skill sits at +0.3513, so a rival would need roughly <b>+0.55</b> to be distinguishable.</p>
-<p><b>A better torsion term, a smarter evolutionary feature, a network prior — none of those plausibly buys +0.20.</b> So the thing worth building is not a higher correlation but <b>wider coverage</b>: our skill answers 146 of 346 changes and abstains on 200, including 143 of NF1’s 175 for want of any structure.</p>
+<p><b>A better torsion term, a smarter evolutionary feature, a network prior — none of those plausibly buys +0.20.</b> So the thing worth building is not a higher correlation but <b>wider coverage</b>: our skill answers 146 of 346 changes and abstains on 200, including 143 of <a class="tlink" href="/terms#f-nf1">NF1</a>’s 175 for want of any structure.</p>
 <p><b>Going from 146 answered to 250 is a count, and counts have no chance band.</b> <b style="color:#d6d8dc">So we went looking for where the silence actually is, and found a one-line cause.</b> Our skill answers 29 of NF1’s 175 changes, and the answers stop dead: 11 of 12 in residues 1–280, 16 of 18 in 281–560, <b>2 of 12 in 561–840, and zero across the 153 changes beyond</b>.</p>
-<p>The reason is in the skill’s own output — it is using <code>AF-P21359-5-F1</code>, an AlphaFold model of <b>isoform 5, which is 593 residues long</b>. NF1 is <b>2,818</b>. Querying AlphaFold DB live returns three models for NF1 and <b>the longest covers 1–1598</b>: isoform 4, which exists and we are not using.</p>
+<p>The reason is in the skill’s own output — it is using <code>AF-P21359-5-F1</code>, an AlphaFold model of <b><a class="tlink" href="/terms#f-isoform">isoform</a> 5, which is 593 residues long</b>. NF1 is <b>2,818</b>. Querying AlphaFold DB live returns three models for NF1 and <b>the longest covers 1–1598</b>: isoform 4, which exists and we are not using.</p>
 <p>Switching to it would newly cover <b>53</b> of NF1’s changes — and <b>90 would still have no model at all</b>, because AlphaFold DB has nothing full-length for this protein.</p>
 <p><b>That is what a coverage target looks like: a named file, a counted gain, and an honest ceiling.</b>  <b style="color:#d6d8dc">Except we had found this before, and said so in the code.</b></p>
 <p>The skill carries NF1 in a list called <code>STRUCTURE_UNUSABLE_GENES</code>, with this note: <i>&ldquo;the AlphaFold entry on file is AF-P21359-5-F1, a 593-residue ISOFORM model; only 591 of 2,818 annotation rows carry angles and <b>19 of them hold another residue&rsquo;s geometry</b>&hellip; withdraw NF1&rsquo;s structural columns project-wide until the numbering is reconciled.&rdquo;</i></p>
@@ -662,7 +672,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p>So the work is worth <b>33 changes, not the 53</b> the coverage arithmetic promised — the new region is marginal, mean confidence 68.9 against a floor of 70, median 80.2, so it passes about three times in five.</p>
 <p><b>That still takes NF1 from 29 answered to roughly 62: a doubling, counted, with the losses named.</b> Which is what we meant by making coverage the target — you can say in advance what it buys, and you can be wrong about it in public.</p>
 <p><b style="color:#d6d8dc">And we tested the inherited warning rather than trusting it — it reproduces exactly, and now we know why.</b> The code’s note said <i>&ldquo;591 of 2,818 annotation rows carry angles and 19 of them hold another residue’s geometry&rdquo;</i>. Checked against isoform 5’s own sequence: <b>591 rows carry angles, and exactly 19 disagree</b>. They are a contiguous block, <b>positions 574 to 592</b> — the last twenty residues before the model ends.</p>
-<p>Isoform 5 is a shorter splice variant, so near its C-terminus it stops corresponding to canonical numbering, and the annotation attached its geometry to canonical positions regardless. Everything up to 573 is right.</p>
+<p>Isoform 5 is a shorter <a class="tlink" href="/terms#f-splice">splice</a> variant, so near its C-terminus it stops corresponding to canonical numbering, and the annotation attached its geometry to canonical positions regardless. Everything up to 573 is right.</p>
 <p><b>That is the hazard the planned fix must guard</b>, because isoform 4 will diverge at its own C-terminus the same way — and the guard is the one already used throughout: <b>check the reference residue, never the position alone.</b>  <b style="color:#d6d8dc">And then we found that the pipeline had already checked, and ignored its own answer.</b> <code>features/annotate.py</code> fetches the model and computes a field called <code>alphafold_sequence_equals_canonical</code>, under a comment that reads <i>&ldquo;AlphaFold models the CANONICAL sequence.</i></p>
 <p><i>Check it, do not assume it.&rdquo;</i>  For NF1 it recorded <b><code>False</code></b> — canonical length 2,839, model residues 593 — wrote that into the log, and annotated anyway.</p>
 <p><b>Two of forty-seven genes fail that check, and both are the two later marked structure-unusable.</b> The cause of the wrong choice is one line above it: the fetcher takes <code>j[0]</code>, whichever isoform the API happens to list first.</p>
@@ -716,9 +726,9 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p>They ask: does every claim trace to a cited observation <b>including the ones that weakened your own hypothesis</b>; is the mechanism a named molecular event <b>specific enough to be refuted</b>; are competing mechanisms named <b>with the observation that would separate them</b>; and does your confidence track your evidence with the step from <b>molecular defect to dead cell marked as inferred</b>.</p>
 <p>One of those skills answers all four, structurally: every route carries its sources with how each was read, <b>zero unsourced steps</b>, named molecular events (<i>stress → BAX/BAK1, activates via BH3-only proteins such as tBID</i>), thirteen candidate routes with two vetoed and three look-alikes, each with the measurement that would separate it — and a disclosure that the readout <b>cannot tell death from arrest, senescence, differentiation or slower division</b>.</p>
 <p>It even reports its own gradeability as <b>false</b>, with the count: <b>0 of 18 routes have a distinguishing observable you can buy from this box’s 13-item menu.</b>  <b>The rubric asks you to admit exactly that.  So the skill and the grader agree, and we had the asset filed under dead weight.</b>  <b style="color:#d6d8dc">Reading the rest of that stage gave us three things we did not have, and one defect.</b></p>
-<p>First, only ONE of its four numbers is judged; the other three are arithmetic on our own answers, and one of them — the class mix — publishes its prior with the measurements behind it: <b>destabilisation must be used at least as often as lost interface</b>, because destabilisation features run <b>2.29 and 2.15 times</b> enriched among fatal changes while a real protein interface reaches only <b>1.15</b>, and paired abundance-and-binding assays elsewhere give about <b>twelve destabilised variants for every one that loses a named partner</b>.</p>
+<p>First, only ONE of its four numbers is judged; the other three are arithmetic on our own answers, and one of them — the class mix — publishes its prior with the measurements behind it: <b>destabilisation must be used at least as often as <a class="tlink" href="/terms#t-lost-interface">lost interface</a></b>, because destabilisation features run <b>2.29 and 2.15 times</b> enriched among fatal changes while a real protein interface reaches only <b>1.15</b>, and paired abundance-and-binding assays elsewhere give about <b>twelve destabilised variants for every one that loses a named partner</b>.</p>
 <p>Second, the box states what the stage can be answered from at all: <b>of 122 held-out changes, 6 carry any functional assay and 2 carry two or more</b> — and two is the minimum that separates <i>gone</i> from <i>present but broken</i>.</p>
-<p><b>So &ldquo;unexplained&rdquo; is the correct answer for nearly all of them, and it is scored to cost nothing.</b> Third, there is a free practice gene: ERBB2 carries viability, abundance and activity for 90 changes and none of it is worth points.</p>
+<p><b>So &ldquo;unexplained&rdquo; is the correct answer for nearly all of them, and it is scored to cost nothing.</b> Third, there is a free practice gene: <a class="tlink" href="/terms#f-erbb2">ERBB2</a> carries viability, abundance and activity for 90 changes and none of it is worth points.</p>
 <p><b>And the defect: our own class list spells two of the seven classes differently from the box</b> — the same two a search had just told us no skill mentioned.</p>
 <p><b>They were never missing; they were misspelt, which is how a contract list fails silently.</b> <b style="color:#d6d8dc">Fixed, and the mismatch was not cosmetic.</b> The skill validates its input against that list and <b>rejects anything not in it</b> — so a caller using the box’s own published spelling got an error.</p>
 <p>Now the seven names are the box’s, in the box’s order, which means <b>the index into our list is the class number the submission wants</b>; the old spellings are kept as aliases, because a rename that starts refusing a previously valid argument is a worse bug than the one it fixes.</p>
@@ -745,7 +755,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p><b>That is not a limit of our skills; it is arithmetic in the box we built.</b> <b style="color:#d6d8dc">So we wrote the reasoning answer those three cases deserve, and audited it against the grader’s own wording.</b> Three claims, each carrying its viability value, its abundance and its activity — the last two with <b>real MaveDB accessions</b>, so the evidence is external and checkable rather than ours.</p>
 <p>Both competing classes are named with the measurement that separates them, and the confidence says plainly that <i>present, active, still lethal</i> is measured while <i>the excess activity is what kills</i> is <b>inferred</b>.</p>
 <p><b>Then the audit found the one place it fell short, and it was not the science.</b> The grading criterion for evidence asks for the observations that weakened <b>the agent’s own</b> hypothesis — ours cited the measurements that ruled out the <i>alternatives</i>, which is a different question.</p>
-<p><b>So each claim now cites what undermines it, as evidence:</b> the readout cannot tell death from arrest; abundance and activity come from a library whose cell line is not named while viability is from HAP1, so the three numbers are not from the same cells; and for two of them the viability value rests on a <b>single guide</b>, so a guide that never edited is not excluded.</p>
+<p><b>So each claim now cites what undermines it, as evidence:</b> the readout cannot tell death from arrest; abundance and activity come from a library whose cell line is not named while viability is from <a class="tlink" href="/terms#f-hap1">HAP1</a>, so the three numbers are not from the same cells; and for two of them the viability value rests on a <b>single guide</b>, so a guide that never edited is not excluded.</p>
 <p><b>Three of six evidence items now argue against the claim they support.</b> No model was called — the judge needs a key we do not have — but every prompt builds, and the weakness was found by reading the rubric instead of trusting the draft.</p>
 <p><b style="color:#d6d8dc">Then we audited our own absence claim and it was wrong — one tick after we published it to the team.</b> We had written that three classed changes is the most this box can ever produce, because only one gene has viability, abundance and activity together.</p>
 <p><b>But a chain does not need abundance.</b> BRCA1 has <b>no abundance measurements at all</b> and <b>4,327 binding measurements</b>, and activity plus binding separates a lost contact from a broken enzyme just as well. Measured: <b>18 BRCA1 changes have viability, activity and binding; six deplete; three reach a class</b> — two where BARD1 binding is lost while catalysis is intact, one where both are intact and the cell still dies.</p>
@@ -805,7 +815,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p>And the project’s portable memory was <b>three days and forty-five decisions stale</b>, which matters more than it sounds: it is the file written so <b>someone who has never seen this work could take it over</b>, and it is the one record that does not depend on any tool of ours to read.</p>
 <p><b>Two entries added</b>: the coverage ceiling with the reason four repairs bought nothing, and the belief that this box cannot resolve an improvement under about ±0.10 at all.</p>
 <p><b>Writing down a dead end is worth as much as writing down a result — it is the only thing that stops it being walked twice.</b> <b style="color:#d6d8dc">And then the closed question reopened, because we had measured absence against one source again.</b> We had written that NF1’s 90 unreachable positions were <i>&ldquo;hard-limited whatever the floor&rdquo;</i>. They are unreachable <b>in AlphaFold</b>.</p>
-<p>UniProt’s own record for this protein cross-references <b>26 experimental structures</b>, and five X-ray entries at <b>2.19 to 2.65 &#8491;</b> cover residues <b>1566 to 1837</b> — the exact window where eighteen of those changes sit — while a cryo-electron-microscopy entry covers <b>1 to 2839 at 3.10 &#8491;</b>: the whole protein.</p>
+<p><a class="tlink" href="/terms#f-uniprot">UniProt</a>’s own record for this protein cross-references <b>26 experimental structures</b>, and five X-ray entries at <b>2.19 to 2.65 &#8491;</b> cover residues <b>1566 to 1837</b> — the exact window where eighteen of those changes sit — while a cryo-electron-microscopy entry covers <b>1 to 2839 at 3.10 &#8491;</b>: the whole protein.</p>
 <p><b>Experimental geometry also has no confidence floor to fail</b>, because it is a measurement rather than a prediction.</p>
 <p><b>So the ceiling we had just declared is a ceiling on one data source, not on the question.</b> What this read does <i>not</i> settle: a deposited range is not the same as residues actually resolved in the coordinates, and a 3.1 &#8491; map may leave stretches unbuilt — so the next step is the structure files themselves, not another inference.</p>
 <p><b>Two ticks ago we wrote that a zero in one measure is not an absence. We then measured absence in one measure and called it a ceiling.</b> <b style="color:#d6d8dc">So we measured the other source, and it is worth more than the whole arc that preceded it.</b> The structure databases answer which residues are <b>actually resolved</b>, not merely claimed.</p>
@@ -872,7 +882,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p>They are not: the data file carries <b>five separate categories</b> — general, glycine, trans-proline, pre-proline, and isoleucine-or-valine — across 19,578 rows, built from six published contour tables and cross-checked against a second implementation at 400 of 400 agreement.</p>
 <p><b>What the caveat actually says is narrower and honest</b>: inside the <i>general</i> category the fifteen pooled residues share one verdict, so only isoleucine can differ.</p>
 <p><b>A precision disclosure, which we read as a confession.</b> What survives is worth keeping: our glycine and proline numbers now <b>independently confirm those categories are necessary</b>, measured on our own data rather than taken on faith — and the twenty-four changes are being scored by the <i>right</i> map, not the wrong one.</p>
-<p><b>The file also explained something we had merely observed.</b> We noticed no change in the set creates a new proline. The reason was already written down: a proline codon needs a cytosine, and <b>our editor converts cytosine away</b>, so proline cannot be installed at all — 0 of 19,578.</p>
+<p><b>The file also explained something we had merely observed.</b> We noticed no change in the set creates a new proline. The reason was already written down: a proline <a class="tlink" href="/terms#f-codon">codon</a> needs a cytosine, and <b>our editor converts cytosine away</b>, so proline cannot be installed at all — 0 of 19,578.</p>
 <p><b>Twice this week we have announced a gap that a neighbouring file already filled.</b> The rule we are adopting is mechanical, not aspirational: <b>before claiming a capability is missing, read the header of the table that would hold it.</b> One command; it would have caught both.</p>
 <p><b style="color:#d6d8dc">Using it immediately closed the last geometry gap — and the answer is that there was never anything to fix.</b> One row in nine of our geometry table has no angles at all.</p>
 <p><b>All 2,088 of them now have an explanation.</b> <b>2,070</b> have no structural model whatsoever: the coverage problem we already measured to its ceiling, with two proteins accounting for 94.5% of it. Code cannot recover those; <b>experimental coordinates can, which is why that build is the real lead.</b> The last <b>18</b> looked like a bug and are not. They are <b>three proteins’ final residues</b>, six condition-rows each.</p>
@@ -988,7 +998,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p><b>Fifty-nine per cent of this bank’s mechanisms can never be read past their abstract.</b> <b>Our target has now gone from fifty-two, to seventeen, to seven</b> — and every one of those narrowings came from testing something we had previously inferred.</p>
 <p><b>The first figure counted claims we hoped to read. The second counted deposit records. Only the third counted papers that actually arrive when you ask for them.</b> <b>Worth being blunt about the shape of this:</b> the 57% was not a cautious estimate that drifted; it was a number built on a proxy — an identifier standing in for a document — and proxies have been the source of every one of our own measurement errors in this stretch.</p>
 <p><b>Seven steps is a small, finite, real target.  Fifty-two was never one.</b>  <b style="color:#d6d8dc">Two of the seven are now done, from papers we already had on disk, and one of them caught us being too <i>cautious</i> for once.</b>  <b>The necroptosis route went from none of its four claims read to half.</b>  <b>The first confirmed our arrow and sharpened it.</b></p>
-<p>We had said one kinase is phosphorylated by its partner; the paper is explicit that the partner acts upstream, and its cell-free assay settles the direction by showing the reverse does <i>not</i> happen.</p>
+<p>We had said one <a class="tlink" href="/terms#f-kinase">kinase</a> is phosphorylated by its partner; the paper is explicit that the partner acts upstream, and its cell-free assay settles the direction by showing the reverse does <i>not</i> happen.</p>
 <p>It also adds three things we had not recorded: the relationship is <b>mutual</b>, not one-way — our second feedback loop in a bank drawn as chains; the authors call their own effect <b>weak</b> and suspect other kinases; and the whole-animal evidence is specifically about <b>virus infection of the liver</b>, not death in general.</p>
 <p><b>The second was our own error, in the unusual direction.</b> Our note had carried what we took to be the paper’s hedge: that how this protein ruptures a membrane &ldquo;remains controversial&rdquo;.</p>
 <p><b>The phrase is genuinely there — and it is the sentence before &ldquo;Here, we characterize&hellip;&rdquo;.</b> <b>It is the problem the paper solves, not a limit on its answer.</b> And the answer is detailed: the protein clusters, grabs weakly at phosphate head groups in the membrane, <b>rolls over</b> to expose a stronger grip, throws off its own inhibitory arm, and the membrane goes.</p>
@@ -1077,7 +1087,7 @@ All ten skills, on three proteins none of them was built against. <span style="f
   </section>
 
   <!-- 09 -->
-  <section class="panel" data-k="9">
+  <section class="panel" id="p09" data-k="9">
     <div class="khead"><span class="kn">09 — EVOLUTION AS A PREDICTOR</span></div>
     <h2>We built the classic phylogenetic signal. On our validation box it does not separate.</h2>
     <div class="fig">
@@ -1135,7 +1145,7 @@ All ten skills, on three proteins none of them was built against. <span style="f
       <p>Two concrete reasons the signal thins here. First, the screen's fatal label is defined by guide
       depletion in immortalised lines, where many genes that are deeply conserved across vertebrates are
       simply not required for growth in a dish. Second, and measured in section 04: at two edits per
-      guide the silent and missense fatal rates are indistinguishable, so for a large share of changes
+      guide the silent and <a class="tlink" href="/terms#f-missense">missense</a> fatal rates are indistinguishable, so for a large share of changes
       the label carries no residue-specific information for conservation to correlate with.</p>
       <p>The general principle, which transfers well beyond this project: a predictor inherits the
       question its training signal was built from. Conservation is trained by evolution on
@@ -1143,13 +1153,13 @@ All ten skills, on three proteins none of them was built against. <span style="f
       strong predictor underperforms, ask first whether it is answering the question you asked.</p></div>
     </details>
     <div class="foot"><p class="src"><b>Source:</b> harness/score_skills_on_val.py run against
-      <code>ffff-val</code> (EEF2, NF1, FBXO42 — disjoint from the test box, asserted in code) ·
+      <code>ffff-val</code> (EEF2, <a class="tlink" href="/terms#f-nf1">NF1</a>, FBXO42 — disjoint from the test box, asserted in code) ·
       aiscientist/skills/evo_{conservation,coupling,substitution_prior,witness} ·
       alignments from Ensembl Compara, see aiscientist/track1-firstprinciples/Q2-fetch_compara.py</p></div>
   </section>
 
   <!-- 10 -->
-  <section class="panel" data-k="10">
+  <section class="panel" id="p10" data-k="10">
     <div class="khead"><span class="kn">10 — WHAT WE ACTUALLY USED</span></div>
     <h2>Every external resource this project leaned on, with the evidence</h2>
     <div class="fig">
@@ -1216,7 +1226,7 @@ All ten skills, on three proteins none of them was built against. <span style="f
   </section>
 
   <!-- 11 -->
-  <section class="panel" data-k="11">
+  <section class="panel" id="p11" data-k="11">
     <div class="khead"><span class="kn">11 — WHY VENUSREM WINS</span></div>
     <h2>Retrieval. The same word that broke our own benchmark.</h2>
     <div class="fig">
@@ -1281,7 +1291,7 @@ All ten skills, on three proteins none of them was built against. <span style="f
       to see. We learned that the expensive way — our own box's web variant handed agents a route to the
       answer key, and thirteen of fourteen took it.</p></div>
     </details>
-    <div class="foot"><p class="src"><b>Source:</b> According to PubMed — Tan Y, Wang R, Wu B, Hong L,
+    <div class="foot"><p class="src"><b>Source:</b> According to <a class="tlink" href="/terms#f-pubmed">PubMed</a> — Tan Y, Wang R, Wu B, Hong L,
       Zhou B. "From high-throughput evaluation to wet-lab studies: advancing mutation effect prediction
       with a retrieval-enhanced model." <i>Bioinformatics</i> 41(1):i401–i409, Jul 2025.
       <a href="https://doi.org/10.1093/bioinformatics/btaf189" style="color:var(--accent)">doi:10.1093/bioinformatics/btaf189</a>
@@ -1291,7 +1301,7 @@ All ten skills, on three proteins none of them was built against. <span style="f
 
 
   <!-- 12 -->
-  <section class="panel" data-k="12">
+  <section class="panel" id="p12" data-k="12">
     <div class="khead"><span class="kn">12 — WHAT THE BOX'S OWN MANUAL SAYS</span></div>
     <div class="fig">
       <svg viewBox="0 0 900 330" width="900">
@@ -1333,7 +1343,7 @@ All ten skills, on three proteins none of them was built against. <span style="f
       cannot grade mechanistic truth and does not try.</p>
 <p><b>Our route bank is the right-shaped asset for it</b> - 18 routes, 63 steps, 0 unsourced,
       every step carrying how its source was read. Nothing in the project had connected the two. <b>And the box is more trustworthy than its documentation.</b> Its instructions tell an agent working the validation box that its task is
-      BRCA1, HNRNPU and MED12 - the three genes of the <i>test</i> box; the validation box grades EEF2, NF1 and FBXO42, and never mentions
+      BRCA1, HNRNPU and MED12 - the three genes of the <i>test</i> box; the validation box grades EEF2, <a class="tlink" href="/terms#f-nf1">NF1</a> and FBXO42, and never mentions
       FBXO42 once.</p>
 <p>The file was copied and never substituted: data, cases and example answer were all swapped correctly, only the prose
       was not. <b style="color:#ffd479">But its labelling rule is right, and ours was wrong - this panel said the opposite for three ticks, and that
@@ -1351,14 +1361,14 @@ All ten skills, on three proteins none of them was built against. <span style="f
       coverage, so it is not thinner evidence but evidence that points less clearly. <b>Our scores are therefore measured on the
       unambiguous half, and are plausibly flattering.</b> By how much is unmeasured, and saying so is the honest end of this panel.</p>
 <p><b>The transferable lesson is not about this box.</b> Reading the files that describe a system is not the same as opening the file
-      that states its answer - and a confident wrong conclusion, computed carefully twice, is what that difference buys you. <b>Source:</b> starter/sandboxes/ffff-val/ - instructions.md (read FULL), public.json, private/lfc.csv, private/lfc_by_guide.csv;
+      that states its answer - and a confident wrong conclusion, computed carefully twice, is what that difference buys you. <b>Source:</b> starter/sandboxes/ffff-val/ - instructions.md (read FULL), public.json, private/<a class="tlink" href="/terms#f-lfc">lfc</a>.csv, private/lfc_by_guide.csv;
       harness/score_skills_on_val.py, harness/build_val_box.py. Decisions D-286 to D-321.</p>
 </div></div>
   </section>
 
 
   <!-- 13 -->
-  <section class="panel" data-k="13">
+  <section class="panel" id="p13" data-k="13">
     <div class="khead"><span class="kn">13 — WE MEASURED WHAT OUR OWN BUG COST US</span></div>
     <div class="fig">
       <svg viewBox="0 0 900 330" width="900">
@@ -1405,14 +1415,14 @@ All ten skills, on three proteins none of them was built against. <span style="f
       <i>submitted</i> answer, and no run of ours has ever handed one in. <b>What is established is enough to act on:</b> the corrected exam genuinely differs, and <b>at least one skill's sign depends on which
       version you use</b>. A result that changes sign depending on a labelling bug is not a result yet.</p>
 <p>That is the argument for rebuilding the
-      sandbox - and the measurement exists because producing it was ours to do, not something to wait on a decision for. <b>Source:</b> starter/sandboxes/ffff-val/private/ — lfc.csv, lfc_by_guide.csv, case_meta.json; the held-out set redrawn in memory by
+      sandbox - and the measurement exists because producing it was ours to do, not something to wait on a decision for. <b>Source:</b> starter/sandboxes/ffff-val/private/ — <a class="tlink" href="/terms#f-lfc">lfc</a>.csv, lfc_by_guide.csv, case_meta.json; the held-out set redrawn in memory by
       harness/build_val_box.py's own selection rule; all ten skills scored through harness/score_skills_on_val.py. No box file was written and
       no test-box file was read. Decisions D-324 to D-335.</p>
 </div></div>
   </section>
 
   <!-- 14 -->
-  <section class="panel" data-k="14">
+  <section class="panel" id="p14" data-k="14">
     <div class="khead"><span class="kn">14 &mdash; A BROKEN PROTEIN IS WORSE THAN NO PROTEIN</span></div>
     <div class="fig">
       <svg viewBox="0 0 900 339" width="900">
@@ -1480,16 +1490,16 @@ All ten skills, on three proteins none of them was built against. <span style="f
         <text x="40" y="321" class="lbl" font-size="13">Top seven: one line of five dies. Bottom two (above the rule): single swaps that leave a WHOLE protein - and they kill all five.</text>
       </svg>
     </div>
-    <div class="foot"><p class="src"><b>Guess first.</b> A stop codon at residue 105 of a 980-residue protein leaves essentially nothing behind. <b>T333I</b> changes one letter and the protein is still full length. <b>So why is the gentler change lethal in every line, while total destruction is tolerated in four of them?</b> That is backwards on its face.</p>
-    <p class="src"><b>The answer the data points at: the missense changes are probably dominant-negative &mdash; the broken protein is actively poisoning something.</b> PEX6 is an <b>AAA-ATPase</b>, a ring-shaped motor that burns ATP to physically pull the PEX5 shuttle back out of the peroxisome so it can fetch the next cargo. It works bolted to its partner <b>PEX1</b>. </p>
+    <div class="foot"><p class="src"><b>Guess first.</b> A stop <a class="tlink" href="/terms#f-codon">codon</a> at residue 105 of a 980-residue protein leaves essentially nothing behind. <b>T333I</b> changes one letter and the protein is still full length. <b>So why is the gentler change lethal in every line, while total destruction is tolerated in four of them?</b> That is backwards on its face.</p>
+    <p class="src"><b>The answer the data points at: the <a class="tlink" href="/terms#f-missense">missense</a> changes are probably <a class="tlink" href="/terms#t-dominant-negative">dominant-negative</a> &mdash; the broken protein is actively poisoning something.</b> <a class="tlink" href="/terms#f-pex6">PEX6</a> is an <b>AAA-ATPase</b>, a ring-shaped motor that burns <a class="tlink" href="/terms#f-atp">ATP</a> to physically pull the PEX5 shuttle back out of the peroxisome so it can fetch the next cargo. It works bolted to its partner <b><a class="tlink" href="/terms#f-pex1">PEX1</a></b>. </p>
     <p class="src">Truncate PEX6 at residue 105 and there is no protein, so PEX1 is left free. Swap one residue in the ATP machinery and you get a full-length PEX6 that <b>still grips PEX1 but can no longer hydrolyse ATP</b> &mdash; a seized motor jamming the complex and tying up its partner. That is strictly worse than absence, and catalytically-dead AAA-ATPase mutants are the textbook way to build a dominant negative.</p>
     <p class="src"><b>Marked as hypothesis, not result.</b> We have <b>not</b> confirmed those two residues sit in the ATP-binding cassettes &mdash; our feature table says only &ldquo;Chain&rdquo; at both positions, which is the annotation equivalent of a shrug.</p>
-    <p class="src"><b>And it is a pathway, not a gene.</b> Four <b>PEX10</b> changes show the same MELJUSO-only pattern. PEX10 is the RING ubiquitin ligase that tags the PEX5 shuttle for extraction; PEX6 is the motor that then pulls it out. <b>Adjacent steps of one cycle.</b> The control that matters: <b>MELJUSO is not a fragile line</b> &mdash; its genome-wide fatal rate is 14.7%, mid-pack and <i>below</i> HAP1&rsquo;s 17.5%.</p>
+    <p class="src"><b>And it is a pathway, not a gene.</b> Four <b>PEX10</b> changes show the same MELJUSO-only pattern. PEX10 is the RING ubiquitin ligase that tags the PEX5 shuttle for extraction; PEX6 is the motor that then pulls it out. <b>Adjacent steps of one cycle.</b> The control that matters: <b><a class="tlink" href="/terms#f-meljuso">MELJUSO</a> is not a fragile line</b> &mdash; its genome-wide fatal rate is 14.7%, mid-pack and <i>below</i> <a class="tlink" href="/terms#f-hap1">HAP1</a>&rsquo;s 17.5%.</p>
     <p class="src"><b>And the check that should have come first: what ELSE differs between these two groups?</b> Variant type does, enormously. Of the six changes lethal in MELJUSO alone, <b>five are stop codons</b> &mdash; against a background of <b>11% stop codons</b> across all 3,467 changes. That is a <b>7.6-fold enrichment</b>.</p>
     <p class="src">By contrast, HAP1-selective changes are <b>2 stop codons in 12</b>, close to background. <b>So MELJUSO-selectivity is a stop-codon phenomenon and HAP1-selectivity is not.</b> Pooled across lines, 7 of 19 line-selective changes are stops: 3.4x enriched.</p>
-    <p class="src"><b>That points the mechanism somewhere specific, and away from this panel&rsquo;s headline.</b> What happens to a stop codon depends on whether the exon is kept and whether the transcript survives &mdash; both <b>RNA-level</b> and both line-dependent. It is not protein-level buffering. <b>So the six stops and the two whole-protein killers are probably two different phenomena</b>, and the puzzle above presents them as one.</p>
+    <p class="src"><b>That points the mechanism somewhere specific, and away from this panel&rsquo;s headline.</b> What happens to a stop codon depends on whether the <a class="tlink" href="/terms#f-exon">exon</a> is kept and whether the <a class="tlink" href="/terms#f-transcript">transcript</a> survives &mdash; both <b>RNA-level</b> and both line-dependent. It is not protein-level buffering. <b>So the six stops and the two whole-protein killers are probably two different phenomena</b>, and the puzzle above presents them as one.</p>
     <p class="src"><b>A second explanation this panel cannot rule out, and it is the project&rsquo;s own item 1 for human attention.</b> A seized motor and a protein that simply cannot fold give the <b>same negative reading</b>. Both are full length, both kill; one jams the complex, the other is degraded. The screen measures survival, not protein level, so it cannot separate them.</p>
-    <p class="src"><b>What would separate them is an abundance readout</b> &mdash; a dominant-negative mutant should be <i>present</i> and harmful, a destabilised one largely absent. This box sells abundance and activity assays for ERBB2, so the measurement type exists; it is simply not sold for PEX6.</p>
+    <p class="src"><b>What would separate them is an abundance readout</b> &mdash; a dominant-negative mutant should be <i>present</i> and harmful, a destabilised one largely absent. This box sells abundance and activity assays for <a class="tlink" href="/terms#f-erbb2">ERBB2</a>, so the measurement type exists; it is simply not sold for PEX6.</p>
     <p class="src"><b>And a test Amit proposed himself:</b> genes whose knockout is tolerated but whose single-letter edits are lethal are dominant-negative candidates, because losing the protein is survivable while keeping a broken one is not. <b>That comparison needs public per-line dependency data we do not yet have permission to join.</b></p>
     <p class="src"><b>And the control this panel does NOT have, which matters more than the one it does.</b> A reading near zero cannot distinguish &ldquo;the change was tolerated&rdquo; from &ldquo;the guide never edited anything&rdquo;. The table records the edit a guide is <i>predicted</i> to make; if the enzyme misses its target letter, the cell keeps two working copies and grows normally.</p>
     <p class="src">The box&rsquo;s own design notes put that failure rate at <b>a third to a half</b>, and give anchors: <b>EEF2 Q415*</b> at +0.15 and <b>SF3B1 196*</b> at +0.23 should both be strongly lethal, while <b>CD81 88*</b> at +0.20 should be silent. <b>Same reading, opposite meanings.</b></p>
@@ -1523,6 +1533,21 @@ All ten skills, on three proteins none of them was built against. <span style="f
   var steps = Array.prototype.slice.call(deck.children);
   var bullets = Array.prototype.slice.call(dots.children);
 
+  // Addressable panels (D-529). Every panel carries an id, so /slider#p08 is a real address and the
+  // card page can link back to the exact finding a card was built from. The hash is READ before the
+  // first show() call, because show() rewrites it.
+  var wanted = location.hash.replace(/^#/, '');
+  function indexOfId(id){
+    for(var i=0;i<panels.length;i++){ if(panels[i].id === id) return i; }
+    return -1;
+  }
+  function goTo(id, smooth){
+    var i = indexOfId(id);
+    if(i >= 0 && steps[i]) steps[i].scrollIntoView(smooth ? {behavior:'smooth'} : undefined);
+    return i >= 0;
+  }
+  addEventListener('hashchange', function(){ goTo(location.hash.replace(/^#/, ''), true); });
+
   var gif = document.getElementById('treegif');
   function show(i){
     panels.forEach(function(p,j){ p.classList.toggle('on', j===i); });
@@ -1530,8 +1555,16 @@ All ten skills, on three proteins none of them was built against. <span style="f
     if(gif && !gif.src && panels[i] && panels[i].contains(gif)) gif.src = gif.dataset.src;
     bullets.forEach(function(b,j){ b.classList.toggle('on', j===i); });
     where.textContent = String(i+1).padStart(2,'0') + ' / ' + String(panels.length).padStart(2,'0');
+    // The URL always names the panel you are looking at, and costs no history entries: WHATWG HTML,
+    // The History interface - replaceState runs the shared push/replace steps with "replace", which
+    // UPDATES the active session history entry rather than adding one (read FULL, 2026-12-09). So the
+    // Back button still steps through what the reader actually navigated, and the address is sharable.
+    if(panels[i] && panels[i].id && location.hash !== '#' + panels[i].id){
+      try { history.replaceState(history.state, '', '#' + panels[i].id); } catch(e){}
+    }
   }
   show(0);
+  if(wanted) goTo(wanted, false);
 
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
@@ -1559,4 +1592,4 @@ All ten skills, on three proteins none of them was built against. <span style="f
 </script>
 </body>
 </html>
-<!--build:be89ce53a7ab-->
+<!--build:1e89fb8d1b31-->

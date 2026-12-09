@@ -155,6 +155,23 @@ who would read this file or the dashboard, not a commit message.
       **My default:** build it against both specs **locally and unpublished**, and let your answer on
       D-475 gate the first deploy. Deploying to the existing dev Worker is established practice;
       standing up a new public site while that question is open is not the same act.
+      **TWO MORE OF THE SPEC'S GAPS CLOSED AT D-529 (tick 562), and the measurement that found them was
+      BETWEEN the pages rather than inside one.** Closure had only ever been measured within `/terms`
+      (0 unresolved, 0 dead ends, D-516). Measured across the site: the slider held **exactly one
+      `<a href>` in 221,459 bytes** - a DOI - and `/terms` held **zero** links back, so the site was a
+      star with the landing page at its centre and the two content pages never referred to each other.
+      Now: **every panel is addressable** (`id="p00".."p14"`, with hash navigation on load and on
+      `hashchange`, and the URL kept naming the visible panel by `replaceState`, which the HTML
+      Standard defines as updating the active session history entry rather than adding one - so Back
+      still steps through what the reader navigated); **36 term links** from the slider's prose into
+      the 44 addressable cards, first occurrence per panel, not one character of prose changed
+      (`harness/link_slider_terms.py`); **6 links back**, including each card's own measurement citing
+      the exact panel it was published on. 5 tests, mutation-tested: a link that does not land fails.
+      **What the token-level measurement actually showed, and it corrects the gap's framing:** only
+      **2 of the 9 mechanism cards are named anywhere in the slider** (`dominant negative`, `loss of
+      function`), because the slider is about the screen and the methods. The jargon it really uses is
+      the floors - `LFC`, `SIFT`, `HAP1`, `MELJUSO`, `PEX6`, `NF1`, `missense`, `codon` - which is why
+      linking the floors as well as the cards turned a 6-link job into a 36-link one.
       **STARTED AT D-511 (tick 542): `/terms` is live on the dev Worker, 14 of 84 card layers answered,
       70 counted as the frontier.** Reading `router/specs/deep-clickable.md` section 9 IN FULL changed
       the artifact:

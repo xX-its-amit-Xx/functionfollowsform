@@ -203,12 +203,29 @@ def figure_svg(fig, sources):
         f'</figure>')
 
 
+def panel_link(text):
+    """Turn "panel 08" in a source note into a link to that panel of the slider (D-529).
+
+    Our own measurements are cited as "published on the dashboard's panel 08", and until the slider
+    had addressable panels there was nowhere for that to point: the card page carried ZERO links back
+    to the findings its cards are built from. Each panel now has `id="pNN"`, so the citation can be
+    the link. Only a two-digit panel number is matched, and only up to the 15 panels that exist.
+    """
+    def one(m):
+        n = int(m.group(2))
+        if n > 14:
+            return m.group(0)
+        return f'{m.group(1)}<a class="toslider" href="/slider#p{n:02d}">{m.group(2)}</a>'
+    return re.sub(r"(panel\s)(\d{2})\b", one, text)
+
+
 def sources_block(sources):
     rows = []
     for s in sources:
         doi = (f' <a href="https://doi.org/{esc(s["doi"])}">doi:{esc(s["doi"])}</a>'
                if s.get("doi") else "")
-        note = f' <span class="snote">{esc(s["note"])}</span>' if s.get("note") else ""
+        note = (f' <span class="snote">{panel_link(esc(s["note"]))}</span>'
+                if s.get("note") else "")
         rows.append(f'<li>{read_tag(s["read"])} {esc(s["cite"])}{doi}{note}</li>')
     return f'<ul class="sources">{"".join(rows)}</ul>'
 
@@ -411,6 +428,8 @@ white-space:nowrap}}
 .read.strong{{background:#1f6f43;color:#fff}}
 .read.weak{{background:#6b5b16;color:#fff}}
 .snote{{display:block;margin-top:.2em;opacity:.85}}
+a.toslider{{color:var(--link,#63b3ff);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}}
+a.toslider:hover,a.toslider:focus-visible{{text-decoration-style:solid}}
 details.inner{{border:1px solid var(--line);border-radius:8px;padding:.4em .6em;margin:.5em 0 0}}
 figure.chart{{margin:.7em 0 .4em;padding:0}}
 figure.chart svg{{max-width:100%;height:auto;display:block;color:var(--fg)}}
@@ -430,6 +449,8 @@ padding-top:.9em}}
 <h1>Terms, to the depth we actually have</h1>
 <p class="lede">Every term the box scores on, as a card. The cards are not finished, and the page says
 where it stops rather than reading as if it were complete.</p>
+<p class="lede"><a class="toslider" href="/slider">&larr; the findings these cards were built from</a>
+&mdash; and every card's own measurement links to the exact panel it was published on.</p>
 
 <div class="count">
 <p style="margin:0 0 .4em"><b>{answered} of {total}</b> card layers are answered.
