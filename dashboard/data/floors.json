@@ -160,5 +160,10 @@
     "floor": "primitive",
     "kid": "The name of one instruction in the catalogue, whose part acts as a brake on a cell's growth signal.",
     "why": "One of the three proteins the validation box scores you on. Its part grips the growth switch and speeds up the switch turning itself off, so breaking the brake leaves the growth signal on. It is also where we published a wrong number: our positions run along isoform P21359-2, which is missing 21 building blocks that the standard sequence has, and those 21 sit inside the gripping region - so its domain ends at 1461 here, not 1482."
+  },
+  "MELJUSO": {
+    "floor": "primitive",
+    "kid": "The name of one of the five cell lines measured, grown from a human skin cancer.",
+    "why": "It is the odd one out in our sharpest unsettled result: six PEX6 changes that cut the part short kill this line and spare the other four. Whether that is a missing backup gene, a stretch the other four omit, or an edit that never happened is exactly what is not yet settled."
   }
 }

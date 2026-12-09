@@ -149,6 +149,52 @@
     "related": "Compare <b>misfolding or destabilisation</b>: this protein folds perfectly well and simply arrives in the wrong compartment, so every assay that measures whether it exists will say it is fine."
   },
   "splicing_or_rna_level": {
+    "2": {
+      "intro": "One worked instance from our own data, with the structural claim behind it checked against the primary record rather than repeated.",
+      "blocks": [
+        "<b>The observation.</b> Six changes in PEX6 that cut the part short are lethal in one cell line, MELJUSO, and tolerated in the other four. The buffering story says a spare gene covers for the loss. The splicing story says something simpler: the four tolerant lines may build a version of the part that never contains the damaged stretch at all.",
+        "<b>The structural claim, verified.</b> PEX6 has a catalogued third version that is the standard one minus residues <b>207 to 294</b> &mdash; an 88-residue stretch. Four of the six changes (at 219, 222, 224 and 236) fall <b>inside</b> it. Two (105 and 195) fall <b>outside</b>. That is exactly what our records claimed, and until this check it had been asserted rather than looked up.",
+        "<b>What that buys and what it does not.</b> A stop instruction inside a stretch a cell omits cannot truncate a part that was never built that way, so for those four the splicing story is live. For the two outside it, the story cannot apply at all &mdash; and they behave the same way, which is the strongest thing we know against splicing being the whole answer.",
+        "<b>One thing the record does NOT say.</b> The catalogue gives a residue range, not an exon map. 88 residues is 264 letters of coding sequence, and whether that is one exon or several is not something this record states. We had been calling it “the exon”, which the source does not support."
+      ],
+      "sources": [
+        {
+          "cite": "UniProtKB Q13608 (PEX6_HUMAN), alternative products and VAR_SEQ features",
+          "doi": null,
+          "read": "DATABASE-RECORD",
+          "note": "Fetched from the UniProt REST API on 2026-12-09 and read field by field: isoform 3 is canonical minus VSP_057137, residues 207-294. No DOI; a database record, not a paper."
+        },
+        {
+          "cite": "This box's own screen, six PEX6 stop codons across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 14. Not settled: three competing explanations are on record."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Where this explanation breaks, and the correction it forced to our own proposed experiment.",
+      "blocks": [
+        "<b>The outlier is fatal to the strong version.</b> Two of the six changes sit outside the omitted stretch and behave like the four inside it. If omission were the whole mechanism those two should differ, and they do not. So splicing can be at most part of the answer here &mdash; which is why the card for the rival explanation is not marked settled either.",
+        "<b>And our own experiment was specified on the wrong coordinates.</b> Our records proposed “RT-PCR across the 219-236 exon”. The omitted stretch is <b>207-294</b>; 219-236 is 18 residues sitting <b>entirely inside</b> it.",
+        "<b>Why that matters rather than being a quibble.</b> A test designed on the 219-236 boundaries places both ends within the region that is missing in the version being tested for, so a cell using that version yields no product at all.",
+        "That is a present-or-absent answer, and it cannot separate “this line omits the stretch” from “this line makes little of this part” or “the reaction failed”. Designed across the true boundaries instead, one reaction gives <b>two products of different length</b>, and the longer one is its own control that the reaction worked."
+      ],
+      "sources": [
+        {
+          "cite": "UniProtKB Q13608 (PEX6_HUMAN), alternative products and VAR_SEQ features",
+          "doi": null,
+          "read": "DATABASE-RECORD",
+          "note": "Fetched from the UniProt REST API on 2026-12-09 and read field by field: isoform 3 is canonical minus VSP_057137, residues 207-294. No DOI; a database record, not a paper."
+        },
+        {
+          "cite": "This box's own screen, six PEX6 stop codons across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 14. Not settled: three competing explanations are on record."
+        }
+      ]
+    },
     "related": "Compare <b>loss of function</b> at the protein level: here the protein is never made from that transcript at all, so a change can be harmless in a cell that skips the affected stretch and fatal in one that does not. That is the rival explanation for our own PEX6 result."
   },
   "tolerated_redundant": {

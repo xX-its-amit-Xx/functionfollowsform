@@ -231,6 +231,38 @@ def _floors():
             if not k.startswith("_") and isinstance(v, dict)}
 
 
+def test_the_human_readable_crawl_report_actually_runs():
+    """ADDED AT D-517 BECAUSE 90 TESTS PASSED OVER A CRASH IN IT.
+
+    Every test here reaches the crawler through `crawl_stats()`, which runs it with `--json` and
+    returns before the printing code. So when a conditional in the human-readable report referenced a
+    name that did not exist in that scope, the whole suite stayed green while the report a PERSON reads
+    died with a NameError. The tested path and the used path were different paths. This runs the one a
+    person uses."""
+    import io
+    import contextlib
+    import importlib.util
+    import sys as _sys
+    path = ROOT / "harness" / "crawl_terms.py"
+    spec = importlib.util.spec_from_file_location("crawl_terms_report", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    saved, _sys.argv[:] = _sys.argv[:], ["crawl_terms"]        # NO --json: the printing path
+    try:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = mod.main()
+        out = buf.getvalue()
+    finally:
+        _sys.argv[:] = saved
+    assert rc == 0, "the report exited non-zero"
+    for needed in ("cards", "UNRESOLVED terms", "DEAD-END cards", "UNREACHABLE cards",
+                   "deepest chain"):
+        assert needed in out, f"the report no longer prints '{needed}'"
+    assert "yardstick" in out, (
+        "the report must still say what 0 does NOT mean - a bare 0 reads stronger than it is")
+
+
 def test_every_floor_declares_which_kind_of_ending_it_is():
     """deep-clickable section 8 permits exactly two floors - an everyday primitive, or an open
     question - and says both are "honest endings that the page states plainly". A terminal node that
@@ -362,20 +394,45 @@ def test_every_source_carries_a_valid_read_method():
 def test_every_published_source_has_an_identifier():
     """Anything we did not compute ourselves must be findable by a reader. OWN-COMPUTATION is exempt
     because there is no DOI for our own screen - and it is tagged as ours precisely so nobody mistakes
-    it for published work."""
-    missing = [(t, n, s["cite"][:50]) for t, n, s in _card_sources()
-               if s["read"] != "OWN-COMPUTATION" and not s.get("doi")]
-    assert not missing, f"cited sources with no DOI: {missing}"
+    it for published work.
+
+    WIDENED AT D-517, AND THE TEST WAS TOO NARROW RATHER THAN THE SOURCE BEING UNDER-CITED. It demanded
+    a DOI of anything not OWN-COMPUTATION, and failed the moment a DATABASE-RECORD source landed: a
+    UniProt entry has no DOI, its identifier is its accession, and `Q13608` is every bit as chaseable as
+    a DOI. The requirement was always "an identifier a reader can follow", and I had written "a DOI" -
+    the same conflation as the `https://` count that would have pushed me to strip citations (D-512).
+    A DATABASE-RECORD still has to NAME its record, which is what is asserted instead."""
+    missing, unnamed = [], []
+    for t, n, s in _card_sources():
+        if s["read"] == "OWN-COMPUTATION":
+            continue
+        if s["read"] == "DATABASE-RECORD":
+            # must name an accession or record id in the citation itself
+            if not re.search(r"\b[A-Z][0-9][A-Z0-9]{3,}\b|\baccession\b", s["cite"]):
+                unnamed.append((t, n, s["cite"][:60]))
+            continue
+        if not s.get("doi"):
+            missing.append((t, n, s["cite"][:50]))
+    assert not missing, f"cited papers with no DOI: {missing}"
+    assert not unnamed, f"database records that do not name the record they came from: {unnamed}"
 
 
 def test_a_filled_card_rests_on_at_least_one_full_read():
     """`teach-it`: a finding specific to one paper can never be stronger than the read of that paper. A
     card whose every source is an ABSTRACT is not a verified card, however many sources it lists."""
+    # WIDENED AT D-517 to include DATABASE-RECORD, and the distinction matters rather than being a
+    # convenience. `teach-it` names FULL / PART / SCAN as the primary reads OF A PAPER, because an
+    # abstract cannot support what a paper omitted. A DATABASE-RECORD is a different object: reading
+    # UniProt's own entry for Q13608 field by field IS the primary read for a fact that entry states,
+    # and the splicing card's structural claim rests on exactly that. ABSTRACT, SUMMARY and SECONDHAND
+    # stay excluded, because each is someone else's account of the thing rather than the thing.
+    PRIMARY = {"FULL", "PART", "SCAN", "DATABASE-RECORD"}
     terms = {t for t, _, _ in _card_sources()}
     for term in terms:
         reads = {s["read"] for t, _, s in _card_sources() if t == term}
-        assert reads & {"FULL", "PART", "SCAN"}, (
-            f"card '{term}' has no source read FULL, PART or SCAN - it cannot carry a verified claim")
+        assert reads & PRIMARY, (
+            f"card '{term}' has no source read FULL, PART, SCAN or DATABASE-RECORD - it rests only on "
+            f"someone else's account of its sources ({sorted(reads)}) and cannot carry a verified claim")
 
 
 def test_the_read_method_is_visible_on_the_page_not_only_in_the_data():

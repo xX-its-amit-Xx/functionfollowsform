@@ -265,7 +265,8 @@ def main():
     # This narrative was hardcoded as "these numbers are NOT 0" when they were not (D-513). They
     # reached 0 at D-516 and the sentence became false - a line that outlived its facts, which is
     # exactly the staleness this project keeps finding in its own records. Conditional now.
-    zeros = all(report[k] == 0 for k in must_zero)
+    zeros = all(report[k] == 0
+                for k in ("unresolved_terms", "dead_end_cards", "unreachable_cards"))
     print()
     if zeros:
         print("  All three of the spec's must-be-zero numbers are 0 BY THIS MEASURE, which is not the")
