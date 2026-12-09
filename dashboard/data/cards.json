@@ -212,6 +212,46 @@
           "note": "The counts, the 33%, the 39-of-85 and the 0.91 are all stated in the structured abstract, which is what we read. The full text was not opened, so what the study does NOT claim is not known to us."
         }
       ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place that principle shows up.",
+      "blocks": [
+        "<b>The strange result: a gene can be switched on, copied out, and still never built.</b> In the mammalian heart the gene MYH7b is transcribed, yet the great majority of its message is spliced in a way that cannot be translated into a working motor part. No protein was detected in adult mouse, rat or human heart. Earlier reports of it were most likely an antibody binding something else.",
+        "<b>Why one cell omits what another keeps.</b> Each intron carries a short recognition sequence at both of its ends. The spliceosome, a large assembly of RNA and protein, grips those two ends and joins the exons on either side. That grip is weak on its own. Nearby stretches of the message act as landing sites: helper proteins bound just outside an exon recruit the spliceosome, while others bound inside it cover the site instead.",
+        "<b>So the choice is a competition, and concentration decides it.</b> Those helper proteins sit at different levels in different cell types. The DNA is identical and the first copy of the message is identical; the mixture of binders is not. The same exon therefore wins in one cell and loses in another. A stop instruction inside an exon a cell leaves out is simply absent from that cell's message.",
+        "<b>And this is the normal state, not a special case.</b> A survey of human tissues reading sequenced messages estimated that transcripts from about 95% of genes with more than one exon are spliced in more than one way, with roughly 100,000 abundant alternative events across the major tissues, many of them specific to one tissue. Choosing which parts to build is what cells ordinarily do.",
+        "<b>The generalisable principle: the genome lists the parts, the cell chooses the build.</b> An effect is then a property of the variant <i>in a context</i>, never of the variant alone. The same shape appears in software built behind feature flags: a defect on a code path compiled out of one build is invisible there and fatal in another, from identical source. <b>The signature is a fault that travels with the build rather than with the text.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "Lee LA, Broadwell LJ, Buvoli M, Leinwand LA. J Am Heart Assoc 2021;10:e020965",
+          "doi": "10.1161/JAHA.121.020965",
+          "read": "ABSTRACT",
+          "note": "Record and abstract retrieved from PubMed (PMID 34227390) on 2026-12-09. The abstract states that most MYH7b RNA is subject to exon skipping, that no protein was detected in adult mouse, rat and human hearts by Western blot, and that earlier reports were likely antibody cross-reactivity. The full text was not opened, so what the paper does NOT show is not known from this read."
+        },
+        {
+          "cite": "Pan Q, Shai O, Lee LJ, Frey BJ, Blencowe BJ. Nat Genet 2008;40:1413-1415",
+          "doi": "10.1038/ng.259",
+          "read": "ABSTRACT",
+          "note": "Record and abstract retrieved from PubMed (PMID 18978789) on 2026-12-09. The abstract gives the two numbers used here - about 95% of multi-exon genes alternatively spliced, and about 100,000 intermediate- to high-abundance events in major human tissues - as the authors' own estimates, and says many newly detected junctions are tissue specific. Both are estimates from 2008 sequencing depth, not counts."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown. You need layers 3, 4 and 5 together.",
+      "blocks": [
+        "<b>The question.</b> A change that inserts a stop instruction lands in the fourth exon of some gene. In blood cells, published message data show that exon present in every transcript. In liver, the same data show it present in about half of them. The person carries one normal copy of the gene and one changed copy.",
+        "<b>In which tissue would you expect the larger shortfall of working protein, and what single measurement would settle it?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>Blood, and the measurement is to look at that person's own RNA rather than at the published average.</b></p><p><b>From layer 5:</b> in blood every transcript from the changed copy carries the stop, so the changed copy contributes nothing usable and the cell runs on one copy. In liver, the transcripts that leave the exon out never contain the stop at all, and they build the shorter version - which, as with PEX6's catalogued third version, may work perfectly well. So the same change costs more in blood.</p><p><b>From layer 3, why the published average cannot settle it:</b> of 257 changes referred for splicing analysis, 85 disturbed splicing themselves, and the commonest fault was a stretch being left out. The inclusion pattern measured on normal copies is not evidence about what the changed copy does. The change may be making its own splicing.</p><p><b>From layer 4, how to design it so the answer is readable:</b> amplify across the exon from each tissue's RNA with both ends of the reaction outside the exon. One reaction then gives two products of different length, and their ratio is the answer. Place either end inside the exon and a skipping transcript yields nothing, which cannot be told apart from a failed reaction.</p><p><b>And the honest limit:</b> \"half the transcripts\" in a tissue is an average over many cells. It is equally consistent with every cell including the exon half the time and with half the cells including it always. Those two predict different things for a single cell, and a measurement on pooled RNA cannot distinguish them.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "This card's layers 2 to 5, and their sources",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "A constructed teaching case, not an observed result. The numbers in it are invented for the exercise; the reasoning steps and the design correction come from the sources cited on layers 2, 3, 4 and 5."
+        }
+      ]
     }
   },
   "tolerated_redundant": {

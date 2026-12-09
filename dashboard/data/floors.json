@@ -150,6 +150,11 @@
     "kid": "Not a real catalogue name: a stand-in label, like saying 'gene A' and 'gene B'.",
     "why": "Amit used GENE384 and GENE383 as a worked example of genetic buffering - a spare gene covering for a broken one - in his own words: an effect that 'is not a property of the variant. It is a property of the variant in a context'. The pair is an illustration, so looking them up would find nothing."
   },
+  "MYH7b": {
+    "floor": "primitive",
+    "kid": "The name of one instruction in the catalogue, for a motor part of muscle that the heart copies out but almost never actually builds.",
+    "why": "It is the cleanest case of this card's point. The heart transcribes this instruction, but nearly all of the copy is spliced into a form that cannot be translated into a working motor, and no protein is detectable in adult mouse, rat or human heart. So a change in it cannot act through a protein that is never there, and the authors argue its disease-linked changes may act through the RNA itself. Read from the abstract only (PubMed 34227390)."
+  },
   "_aliases": {
     "haploinsufficiency": [
       "haploinsufficient"
