@@ -1690,6 +1690,172 @@
     }
   },
   "unexplained": {
-    "related": "Compare <b>dominant negative</b> or any other named mechanism: choosing this one is a refusal, not a failure. In the expert-written source table only about one statement in fifteen names both a consequence and a mechanism, so declining the second is the commonest expert behaviour."
+    "related": "Compare <b>dominant negative</b> or any other named mechanism: choosing this one is a refusal, not a failure. In the expert-written source table only about one statement in fifteen names both a consequence and a mechanism, so declining the second is the commonest expert behaviour.",
+    "2": {
+      "intro": "This is the label for \"we do not know how\", and it is a real answer here rather than a blank. Three readings: what experts actually write, what the clinic does with its own version of this label, and what our box pays for.",
+      "blocks": [
+        "<b>First, what experts actually write.</b> The expert-written mechanism statements this dashboard's vocabulary was built from number <b>1,028</b> distinct phrases. Counting how many name <b>both</b> a consequence and a mechanism gives <b>21</b> on a narrow word list and <b>118</b> on a broader one - between 2% and 12%. <b>Either way, naming both is the minority behaviour.</b>",
+        "<b>And the spread between those two counts is the honest finding.</b> Our own records state this as \"about one in fifteen\" with no word list attached, which sits between my two measures and cannot be reproduced without knowing its yardstick. <b>The robust claim is the direction, not the figure</b>, and this card states the direction with both counts shown.",
+        "<b>And the clinic's version of this label comes with duties attached, in the standards document's own words.</b> The five-tier system in use across laboratories - pathogenic, likely pathogenic, uncertain significance, likely benign, benign - says that <i>\"a variant of uncertain significance (VUS) should not be used in clinical decision-making\"</i>, and that efforts to resolve it to pathogenic or benign should be undertaken. <b>A declared blank is a position with obligations, not a shrug.</b>",
+        "<b>Second, the clinic has a formal version of this label and uses it constantly.</b> Variants that cannot be called pathogenic or benign are filed as uncertain. In one prospective series of <b>1,483</b> non-benign variants followed for up to twenty years, <b>268 (18.1%)</b> were reclassified at least once - the declared blank is a position that gets revisited, not a refusal.",
+        "<b>And the direction of those revisions matters.</b> Of the variants that were reclassified, only <b>9.7%</b> were upgraded toward pathogenic. Most moved the other way. <b>A declared uncertainty resolves far more often into \"harmless\" than into \"harmful\"</b>, which is an argument against treating an unexplained label as a soft yes.",
+        "<b>Third, what our own box pays for.</b> The instructions tell an agent that an honest unexplained at tier two beats a confident guess, and the scorer treats it as a real answer. <b>That is a design decision with a cost</b>: it makes the box reward calibration, and it means a scorer cannot be compared on accuracy alone."
+      ],
+      "sources": [
+        {
+          "cite": "This project's own recount of the 1,028 distinct expert mechanism statements in `vocab/dismech_raw.json`, 2026-12-09",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Counted twice with two different word lists, both stated in the decision record for this card. Narrow list: 21 of 1,028 statements name both a consequence and a mechanism (2.0%, about one in 49). Broader list, built from this dashboard's own tier-one and tier-two vocabularies plus the mechanism words the narrow list had missed: 118 of 1,028 (11.5%, about one in 8.7). Reproducible from the file; the point is that the answer moves with the yardstick."
+        },
+        {
+          "cite": "\"Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation\", Genet Med 2015 (PubMed 25741868)",
+          "doi": "10.1038/gim.2015.30",
+          "read": "PART",
+          "note": "Read on 2026-12-09 through PubMed Central (PMC4544753; record and text retrieved from PubMed): the passage defining the five-tier terminology, and the passage stating what a laboratory may and may not do with an uncertain classification. Named passages of a 94,000-character text, not the whole document, and the citation gives title and identifier because the retrieved text carried no byline."
+        },
+        {
+          "cite": "Slavin TP, Van Tongeren LR, ... Weitzel JN. J Natl Cancer Inst 2018;110:1059-1066",
+          "doi": "10.1093/jnci/djy027",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 29618041) on 2026-12-09; byline, journal, volume and pages from that record. PubMed Central returned NO full text. Cited for what the abstract states: 1,483 non-benign variants, 268 (18.1%) reclassified at least once, few (9.7%) of those a net upgrade in pathogenicity, and uncertain classifications falling disproportionately on variants from understudied ancestries."
+        },
+        {
+          "cite": "This box's own instructions and scoring",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "A fact about the instrument we built: the instructions tell an agent that an honest unexplained at tier two beats a confident guess, and the scorer treats it as a real answer rather than a blank. Described on the dashboard's panels 04 and 08."
+        }
+      ]
+    },
+    "3": {
+      "intro": "The distribution of not-knowing, measured two ways - and the one number on this card that is not about frequency at all.",
+      "blocks": [
+        "<b>The two counts, with their yardsticks.</b> Narrow list - the obvious consequence words against a short mechanism list: <b>21 of 1,028</b>, one in 49. Broader list - this dashboard's own tier-one and tier-two vocabularies plus the mechanism words the narrow list had plainly missed, found by reading its misses: <b>118 of 1,028</b>, one in 8.7.",
+        "<b>What moved between them, and why that is the lesson.</b> Reading the statements the narrow list had filed as neither showed what it was missing - exon skipping, isoform switch, stabilisation, regulatory variants. <b>A fraction like this is not a property of the corpus; it is a property of the word list</b>, and a figure quoted without its list cannot be checked.",
+        "<b>The shape that survives both measures.</b> Statements naming a consequence only: 27% and 35%. Mechanism only: 24% and 23%. <b>Committing to one tier and leaving the other open is what the corpus is mostly made of</b>, on either yardstick - which is the claim the box's instructions rest on.",
+        "<b>And the number that is not about frequency.</b> In the clinical series, uncertain classifications fell disproportionately on variants from understudied ancestries, and reclassification rates differed by ancestry too. <b>A declared blank is not evenly distributed across people</b> - it is commoner where the reference data are thinner, which makes \"we do not know\" a statement about the state of the evidence rather than about the variant."
+      ],
+      "figure": {
+        "kind": "grouped_bars",
+        "title": "How often an expert statement names both a consequence and a mechanism",
+        "caption": "The same 1,028 expert mechanism statements counted with two word lists - a narrow one and one built from this dashboard's own vocabularies. The answer moves from 2% to 12% with the yardstick, and our own records quote 'about one in fifteen' with no list attached. What survives both measures is the direction: naming both tiers is the minority behaviour.",
+        "unit": "fraction of 1,028 statements naming both",
+        "series": [
+          {
+            "label": "fraction naming both",
+            "values": [
+              0.02,
+              0.115
+            ]
+          }
+        ],
+        "groups": [
+          "narrow word list",
+          "vocabulary-based list"
+        ],
+        "source_index": 0
+      },
+      "sources": [
+        {
+          "cite": "This project's own recount of the 1,028 distinct expert mechanism statements in `vocab/dismech_raw.json`, 2026-12-09",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Counted twice with two different word lists, both stated in the decision record for this card. Narrow list: 21 of 1,028 statements name both a consequence and a mechanism (2.0%, about one in 49). Broader list, built from this dashboard's own tier-one and tier-two vocabularies plus the mechanism words the narrow list had missed: 118 of 1,028 (11.5%, about one in 8.7). Reproducible from the file; the point is that the answer moves with the yardstick."
+        },
+        {
+          "cite": "Slavin TP, Van Tongeren LR, ... Weitzel JN. J Natl Cancer Inst 2018;110:1059-1066",
+          "doi": "10.1093/jnci/djy027",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 29618041) on 2026-12-09; byline, journal, volume and pages from that record. PubMed Central returned NO full text. Cited for what the abstract states: 1,483 non-benign variants, 268 (18.1%) reclassified at least once, few (9.7%) of those a net upgrade in pathogenicity, and uncertain classifications falling disproportionately on variants from understudied ancestries."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Four limits, and the first is that this card's own headline number is unstable by construction.",
+      "blocks": [
+        "<b>Both of my counts are keyword matching, not reading.</b> A statement that describes a mechanism in words neither list contains is filed as not naming one, and a statement containing a mechanism word in passing is filed as naming one. <b>The true fraction requires someone to read 1,028 statements</b>, which nobody here has done.",
+        "<b>Distinct statements are not statements.</b> I counted the <b>1,028 distinct</b> phrases, so a phrase used once weighs the same as one used four hundred times. A frequency-weighted count would answer a different and arguably better question - what a reader of this corpus typically encounters - and it would give a different number.",
+        "<b>The clinical numbers are one series, not the field.</b> 1,483 variants from two centres in one region, in cancer-related genes, followed to 2017. The reclassification share and the upgrade share are that series' values; the ancestry finding is the authors' own conclusion about their own cohort.",
+        "<b>And the deepest limit is about this label specifically.</b> An honest unexplained is only honest if the work was done. <b>The same label covers \"I examined four mechanisms and none fits\" and \"I did not look\"</b>, and no scorer can distinguish them from the answer alone. That is a hole in our own box's design, and it is stated here rather than defended."
+      ],
+      "sources": [
+        {
+          "cite": "This project's own recount of the 1,028 distinct expert mechanism statements in `vocab/dismech_raw.json`, 2026-12-09",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Counted twice with two different word lists, both stated in the decision record for this card. Narrow list: 21 of 1,028 statements name both a consequence and a mechanism (2.0%, about one in 49). Broader list, built from this dashboard's own tier-one and tier-two vocabularies plus the mechanism words the narrow list had missed: 118 of 1,028 (11.5%, about one in 8.7). Reproducible from the file; the point is that the answer moves with the yardstick."
+        },
+        {
+          "cite": "Slavin TP, Van Tongeren LR, ... Weitzel JN. J Natl Cancer Inst 2018;110:1059-1066",
+          "doi": "10.1093/jnci/djy027",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 29618041) on 2026-12-09; byline, journal, volume and pages from that record. PubMed Central returned NO full text. Cited for what the abstract states: 1,483 non-benign variants, 268 (18.1%) reclassified at least once, few (9.7%) of those a net upgrade in pathogenicity, and uncertain classifications falling disproportionately on variants from understudied ancestries."
+        },
+        {
+          "cite": "This box's own instructions and scoring",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "A fact about the instrument we built: the instructions tell an agent that an honest unexplained at tier two beats a confident guess, and the scorer treats it as a real answer rather than a blank. Described on the dashboard's panels 04 and 08."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place the same principle shows up.",
+      "blocks": [
+        "<b>The strange result: the clinic's \"we do not know\" resolves toward harmless, not harmful.</b> Of the reclassified variants in that series, only <b>9.7%</b> moved up toward pathogenic. The intuition that an unresolved finding is a hidden danger has the direction wrong - most uncertainty, once resolved, turns out to be nothing.",
+        "<b>Why, mechanically.</b> A variant is filed as uncertain mainly when the evidence is thin, and evidence accumulates fastest for the commonest thing a variant can be - harmless. New population data mostly reclassify variants downward, because seeing a variant in many healthy people is itself the evidence.",
+        "<b>The generalisable principle: an explicit \"unknown\" is a position in the model, not a gap in it.</b> A system that must choose a class will put its uncertainty somewhere invisible - spread across the classes - where nothing can find it later. A declared unknown is addressable: it can be counted, prioritised, and revisited.",
+        "<b>The same shape appears wherever a pipeline forbids abstention.</b> A classifier with no reject option moves its errors into the confident classes; a form with no \"not applicable\" field gets filled with guesses that later read as data. <b>The signature is that forcing a choice does not remove the uncertainty, it only hides where it went.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation\", Genet Med 2015 (PubMed 25741868)",
+          "doi": "10.1038/gim.2015.30",
+          "read": "PART",
+          "note": "Read on 2026-12-09 through PubMed Central (PMC4544753; record and text retrieved from PubMed): the passage defining the five-tier terminology, and the passage stating what a laboratory may and may not do with an uncertain classification. Named passages of a 94,000-character text, not the whole document, and the citation gives title and identifier because the retrieved text carried no byline."
+        },
+        {
+          "cite": "Slavin TP, Van Tongeren LR, ... Weitzel JN. J Natl Cancer Inst 2018;110:1059-1066",
+          "doi": "10.1093/jnci/djy027",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 29618041) on 2026-12-09; byline, journal, volume and pages from that record. PubMed Central returned NO full text. Cited for what the abstract states: 1,483 non-benign variants, 268 (18.1%) reclassified at least once, few (9.7%) of those a net upgrade in pathogenicity, and uncertain classifications falling disproportionately on variants from understudied ancestries."
+        },
+        {
+          "cite": "This box's own instructions and scoring",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "A fact about the instrument we built: the instructions tell an agent that an honest unexplained at tier two beats a confident guess, and the scorer treats it as a real answer rather than a blank. Described on the dashboard's panels 04 and 08."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown, and it is the one that decides what this whole dashboard is for. You need layers 2, 4 and 5 together.",
+      "blocks": [
+        "<b>The question.</b> Two scorers answer the same 100 changes. The first names a tier-one consequence and a tier-two mechanism every time and gets 60 of the mechanisms right. The second names a mechanism for 40 changes, gets 32 of those right, and answers <i>unexplained</i> for the other 60.",
+        "<b>Which one would you rather have scoring your variants, and what single extra number would settle it?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>The second, on this evidence - and the number that settles it is what each scorer's wrong answers cost, which neither total tells you.</b></p><p><b>From layer 2:</b> naming both tiers is the minority behaviour among experts themselves - between 2% and 12% of 1,028 expert statements, on two word lists. A scorer that names both every time is not matching expert practice; it is exceeding it, which for a mechanism claim means inventing.</p><p><b>From layer 5, the asymmetry that makes the second scorer safer:</b> forcing a choice does not remove uncertainty, it hides where it went. The first scorer's 40 errors are spread invisibly through confident answers; the second scorer's uncertainty is addressable - 60 labelled cases somebody can prioritise.</p><p><b>From layer 4, the limit on preferring it:</b> an honest unexplained is only honest if the work was done, and the label covers \"I checked four mechanisms and none fits\" and \"I did not look\" alike. The second scorer could be lazy rather than calibrated, and nothing in those totals can tell you which.</p><p><b>So the extra number:</b> the error rate <i>among answers given</i> - 32 of 40 is 80% against the first scorer's 60% - plus some evidence that the abstentions were examined. In our own box the first part is purchasable and <b>the second is not, which is a hole in the design and this card says so.</b></p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "This project's own recount of the 1,028 distinct expert mechanism statements in `vocab/dismech_raw.json`, 2026-12-09",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Counted twice with two different word lists, both stated in the decision record for this card. Narrow list: 21 of 1,028 statements name both a consequence and a mechanism (2.0%, about one in 49). Broader list, built from this dashboard's own tier-one and tier-two vocabularies plus the mechanism words the narrow list had missed: 118 of 1,028 (11.5%, about one in 8.7). Reproducible from the file; the point is that the answer moves with the yardstick."
+        },
+        {
+          "cite": "Slavin TP, Van Tongeren LR, ... Weitzel JN. J Natl Cancer Inst 2018;110:1059-1066",
+          "doi": "10.1093/jnci/djy027",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 29618041) on 2026-12-09; byline, journal, volume and pages from that record. PubMed Central returned NO full text. Cited for what the abstract states: 1,483 non-benign variants, 268 (18.1%) reclassified at least once, few (9.7%) of those a net upgrade in pathogenicity, and uncertain classifications falling disproportionately on variants from understudied ancestries."
+        },
+        {
+          "cite": "This box's own instructions and scoring",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "A fact about the instrument we built: the instructions tell an agent that an honest unexplained at tier two beats a confident guess, and the scorer treats it as a real answer rather than a blank. Described on the dashboard's panels 04 and 08."
+        }
+      ]
+    }
   }
 }

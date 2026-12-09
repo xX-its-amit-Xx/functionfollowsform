@@ -200,6 +200,11 @@
     "kid": "A small bag inside the cell, wrapped in its own membrane, that holds a set of enzymes doing chemistry too harsh to let loose in the rest of the cell.",
     "why": "It bottoms out on something physical: a sealed compartment whose enzymes chop long fatty acids and make hydrogen peroxide, with another enzyme inside to destroy the peroxide before it escapes. Keeping the harsh chemistry behind a membrane is the whole point, which is why an enzyme stranded outside it is intact and useless - and why the import machinery our own box measures matters at all."
   },
+  "VUS": {
+    "floor": "primitive",
+    "kid": "The label a laboratory gives a change when it cannot say whether it causes disease: short for variant of uncertain significance.",
+    "why": "The clinic's formal version of \"we do not know\", one of the five tiers laboratories use - pathogenic, likely pathogenic, uncertain significance, likely benign, benign. The standards document is explicit that such a change must not drive clinical decisions and that work to resolve it should be undertaken, so the label carries obligations rather than being a shrug. In one series of 1,483 non-benign changes, 18.1% were reclassified at least once and only 9.7% of those moved toward pathogenic."
+  },
   "_aliases": {
     "haploinsufficiency": [
       "haploinsufficient"

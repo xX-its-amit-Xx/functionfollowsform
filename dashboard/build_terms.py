@@ -476,9 +476,13 @@ where it stops rather than reading as if it were complete.</p>
 plain definition, real cited examples with their contrasts, the general trend as a distribution from a
 named dataset, the outliers and the mechanism behind them, the strange-and-generalisable with a
 principle that appears elsewhere too, and a test on a case the card has not shown.</p>
-<p style="margin:0;color:var(--dim)">We have the first. Every layer we cannot fill says
-<em>{NOT_YET}</em> and stays clickable, because a page that bluffs is worse than one that is visibly
-unfinished.</p>
+<p style="margin:0 0 .4em;color:var(--dim)">Any layer that cannot be filled says <em>{NOT_YET}</em>
+and stays clickable, because a page that bluffs is worse than one that is visibly unfinished. As of
+2026-12-09 there are none left to mark.</p>
+<p style="margin:0;color:var(--dim)">That means every layer is answered <b>to this page's own
+standard</b>, with each claim's source and read method beside it. It does not mean the mechanisms are
+settled: several cards say in their own text which claim is an inference, whose read was only an
+abstract, and what our own screen cannot see.</p>
 </div>
 
 {chr(10).join(cards)}

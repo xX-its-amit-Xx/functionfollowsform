@@ -229,20 +229,17 @@ who would read this file or the dashboard, not a commit message.
       **What 0 does NOT mean is stated on the page:** the candidate list is this project's own jargon
       list plus acronym shape, so a term in neither is invisible. 0 against a stated yardstick.
 
-- [ ] **MINE, AND THE PAUSE IS OVER - I UN-PAUSED IT AT D-530 (tick 563) AND SAID WHY.** 5 frontier
-      rows across ONE remaining term; **thirteen cards are complete to all six layers** (D-512,
-      D-527, D-530 to D-541) and **79 of 84 layers are answered**, up from 14. Deepest chain 9.
-      **What is left is `unexplained` alone** - the honest category, and by construction it has no
-      mechanism to cite. Its card has to be about what the label is FOR: how a scorer should behave
-      when no mechanism fits, and why a forced guess is worse than a declared blank.
-      **Both halves of the original pause have expired.** It said "stop widening until Amit has seen
-      one finished card, rather than spend ticks on thirteen more in a shape he may want changed" -
-      but he has had two finished cards for several ticks without comment, the shape is now fixed by
-      the spec and by tests rather than by my guess, and **the 33 unresolved terms in this item's own
-      title went to 0 at D-516 by writing floors, not cards**, so that half of the item was stale.
-      **The real reason to continue is cost:** a card costs one full-text read plus one abstract, and
-      doing one per tick keeps every layer sourced, which a batch of eleven would not.
-      **My default:** one card per tick, working down the tier-one list, newest sourced fact first.
+- [x] **DONE AT D-542 (tick 574): ALL FOURTEEN CARDS ARE COMPLETE TO ALL SIX LAYERS.** 84 of 84
+      layers answered, **0 frontier rows**, closure 0 unresolved / 0 dead ends / 0 unreachable with
+      64 terms and a deepest chain of 9. The work ran from D-512 (one card) to D-542 (the last),
+      with the pause lifted at D-530 and one card per tick after it.
+      **What "finished" means here, in the page's own words:** every layer is answered **to this
+      page's own standard**, each claim carrying its source and read method - not that the mechanisms
+      are settled. Several cards state in their own text which claim is an inference, whose read was
+      only an abstract, and what our own screen cannot see.
+      **Three tests had to change because the work finished**, and that is recorded at D-542: one
+      asserted the frontier was non-empty ("either the page is finished or the check is broken"), and
+      it is now a two-sided check that the frontier table is TRUE in both directions.
 
 - [ ] **AMIT'S, AND IT IS A ONE-WAY DOOR (D-477): completing part 1 of your deliverable means a
       submission that LOCKS a box's stage 1 permanently.**

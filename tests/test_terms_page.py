@@ -94,16 +94,39 @@ def test_terms_link_to_each_other():
 
 def test_it_never_bluffs():
     """Section 3, in the spec's own words. Every unanswered layer must SAY so, in those words, and must
-    still be a disclosure the reader can open - not an omission."""
+    still be a disclosure the reader can open - not an omission.
+
+    REWRITTEN AT D-542 (tick 574), BECAUSE THIS TEST FAILED BY SUCCEEDING. Its first line asserted
+    `frontier` was non-empty, with the comment "either the page is finished or the check is broken" -
+    and at this tick the page became finished: 84 of 84 layers answered, 0 frontier rows. A test that
+    fails when the work is done is a test that will be deleted in a hurry by whoever is in a hurry.
+    What it should assert is that the frontier table is TRUE, in both directions: every unanswered
+    layer is declared and openable, and when there are no unanswered layers, every layer really is
+    answered. That is strictly stronger than requiring rows to exist."""
     mod = _builder()
     _, frontier, answered, total = mod.build()
-    assert frontier, "no frontier rows at all - either the page is finished or the check is broken"
-    assert T.count(mod.NOT_YET) >= len(frontier), (
-        f"{len(frontier)} unanswered layers but only {T.count(mod.NOT_YET)} "
-        f'"{mod.NOT_YET}" markers on the page')
-    # every frontier layer id must exist as an openable disclosure
-    for _, _, _, lid in frontier:
-        assert f'id="{lid}"' in T, f"frontier layer {lid} is not on the page as an anchor"
+    if frontier:
+        assert T.count(mod.NOT_YET) >= len(frontier), (
+            f"{len(frontier)} unanswered layers but only {T.count(mod.NOT_YET)} "
+            f'"{mod.NOT_YET}" markers on the page')
+        # every frontier layer id must exist as an openable disclosure
+        for _, _, _, lid in frontier:
+            assert f'id="{lid}"' in T, f"frontier layer {lid} is not on the page as an anchor"
+    else:
+        assert answered == total, (
+            f"no frontier rows but only {answered} of {total} layers answered - the frontier table is "
+            f"lying, which is the one thing section 3 forbids")
+        # Count the MARKERS, not the page's own sentence explaining what the marker means. The
+        # renderer emits a real marker as <em class="ny">; the lede names the words while describing
+        # the convention. The first version of this branch counted the words and failed on the
+        # explanation - a test that cannot tell a label from a description of the label.
+        # `class="ny"` is ALSO the floor badge ("floor - an everyday primitive"), 56 of them on this
+        # page, so counting the class alone is wrong too. A real unanswered-layer marker is that
+        # class with the marker words as its content.
+        import re as _re
+        real = len(_re.findall(r'class="ny">' + _re.escape(mod.NOT_YET), T))
+        assert real == 0, (
+            f'{real} unanswered-layer markers on a page whose every layer is answered')
 
 
 def test_the_frontier_count_on_the_page_is_the_real_count():
