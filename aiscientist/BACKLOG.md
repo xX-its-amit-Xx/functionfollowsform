@@ -27,10 +27,27 @@ who would read this file or the dashboard, not a commit message.
       - which assays each target carries (lines 256-259, 324-331) - **already true as written, since
         the menu really does hold BRCA1, HNRNPU and ERBB2**; the task header now says so plainly;
       - the isoform facts (lines 357-359): BRCA1 on P38398-7 at 1,884 residues, HNRNPU on Q00839-2 at
-        806. **The equivalent for the val box's genes is unknown to me** - the box's own numbering note
-        says four genes are screened on a non-canonical isoform with verified piecewise maps, and I
-        have not checked which four. **Asserting an isoform I have not verified would be worse than
-        leaving a stale example.**
+        806. **ANSWERED AT D-508 (tick 539), and it found an error of mine rather than a stale example.**
+        The four non-canonical genes are BRCA1, HNRNPU, **NF1** and PELP1 - so one of them is a SCORED
+        TARGET of this box, which the file demotes to a parenthetical about "the other genes", under a
+        sentence that names the wrong three proteins.
+        Verified from the box's own cases against UniProt REST: **NF1 is screened on P21359-2 (2,818
+        residues)**, which differs from canonical by a single 21-residue deletion at 1371-1391
+        (VSP_001628) falling INSIDE the Ras-GAP domain. Piecewise map (p<=1370 -> p; p>1370 -> p+21)
+        agrees **36 of 36**; canonical agrees on only **3 of the 21** discriminating positions.
+        **EEF2 and FBXO42 are canonical, 36 of 36 each.**
+        So lines 357-359 can now be rewritten with real facts whenever you authorise it.
+
+- [ ] **AMIT'S, AND IT IS A DEFECT IN THE BOX'S DATA, NOT ITS PROSE (D-508): `uniprot_features.json`
+      stores NF1's ranges in CANONICAL coordinates while its own `numbering` field asserts they are
+      "in THIS SCREEN'S numbering" and that the four non-canonical genes "are mapped with the verified
+      piecewise maps of D-085."** For NF1 that mapping was never applied: all 18 of its stored features
+      sit at exactly the canonical UniProt position. Its Ras-GAP range of 1251-1482 is 21 residues too
+      long; the domain ends at **1461** on the sequence these measurements use.
+      **I corrected the instructions text (my own error from tick 529) but did NOT touch the data file**,
+      because changing what an agent reads out of the box is a substantive change to the instrument.
+      **My default:** apply the piecewise map to NF1's 18 features and leave a note in the file saying
+      when and how, so its `numbering` claim becomes true. One line of code, and it is your call.
       - a field-name example at line 190 (`decided_missense_BRCA1`), which is illustrative only.
       **My default:** leave them until you say otherwise. The run is unblocked by the header fix; these
       are cosmetic-to-moderate and one of them (the isoform) needs research I would rather do

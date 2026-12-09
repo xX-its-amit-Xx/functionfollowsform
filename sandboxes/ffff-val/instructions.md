@@ -80,7 +80,8 @@ EEF2 (eukaryotic translation elongation factor 2, UniProt P13639) is the motor o
 translational GTPase whose tr-type G domain spans residues 17-362. It binds GTP, and the energy released
 when it cleaves that GTP ratchets the ribosome one codon further along the messenger RNA after each amino
 acid is added. Without it a ribosome loads a new amino acid and then cannot move on. NF1 (neurofibromin,
-UniProt P21359) is a brake rather than an engine: its Ras-GAP domain, residues 1251-1482, grips the
+UniProt P21359) is a brake rather than an engine: its Ras-GAP domain, residues 1251-1461 in this
+screen's numbering, grips the
 signalling switch RAS and accelerates RAS's own cleavage of GTP by orders of magnitude, which is how RAS
 is switched OFF. Break the brake and the growth signal stays on. FBXO42 (UniProt Q6P3S6) is a selector:
 its F-box domain, residues 44-93, docks it into an SCF ubiquitin-ligase complex, where its job is to
@@ -90,9 +91,22 @@ complex does the tagging.
 These three were chosen because their measurements are among the most reproducible in these data, not
 because they are the most interesting proteins. **Note what they do NOT come with: none of the three
 carries any functional-assay data in this box.** The assay menu here holds BRCA1, HNRNPU and ERBB2 only,
-so every assay you can buy measures a protein you are not scored on. Domain coordinates above are from
-this box's own `uniprot_features.json` (UniProtKB REST, reviewed human entries, fetched 2026-12-02) and
-are in THIS SCREEN'S numbering.
+so every assay you can buy measures a protein you are not scored on.
+
+**Where the domain coordinates above come from, and the one place they needed correcting.** They are from
+this box's own `uniprot_features.json` (UniProtKB REST, reviewed human entries, fetched 2026-12-02).
+**EEF2 and FBXO42 are screened on their canonical sequences** - verified residue by residue against
+UniProt P13639 (858 residues) and Q6P3S6 (717 residues), reference amino acid agreeing on 36 of 36
+measured changes each - so that file's ranges for them are already this screen's numbering.
+**NF1 is not.** This screen measures NF1 on **isoform P21359-2 (2,818 residues)**, not the canonical
+P21359-1 (2,839); the two differ by a single 21-residue deletion of canonical positions 1371-1391
+(UniProt VSP_001628), which falls **inside the Ras-GAP domain**. So screen position *p* equals canonical
+*p* up to 1370 and canonical *p+21* beyond it - verified on **36 of 36** NF1 changes, against 3 of 21 for
+the discriminating positions if you assume the canonical sequence. `uniprot_features.json` stores NF1's
+ranges in CANONICAL coordinates despite its own note, so its Ras-GAP range of 1251-1482 reads 21 residues
+too long: **the domain ends at 1461 on the sequence these measurements use.** If you look up NF1 domains,
+motifs or modified residues yourself, subtract 21 from any canonical position above 1370 before comparing
+it with a position in this box.
 
 A list of each protein's amino-acid changes has been held back. You never see their measurements. For each
 held-out change you answer three questions, in three stages.
