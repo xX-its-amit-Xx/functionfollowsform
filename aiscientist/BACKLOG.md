@@ -229,12 +229,14 @@ who would read this file or the dashboard, not a commit message.
       **What 0 does NOT mean is stated on the page:** the candidate list is this project's own jargon
       list plus acronym shape, so a term in neither is invisible. 0 against a stated yardstick.
 
-- [ ] **MINE, AND THE PAUSE IS OVER - I UN-PAUSED IT AT D-530 (tick 563) AND SAID WHY.** 35 frontier
-      rows across the remaining 7 terms; **seven cards are now complete to all six layers**
-      (`dominant_negative` D-512, `splicing_or_rna_level` D-527, `loss_of_function` D-530,
-      `haploinsufficiency` D-531, `gain_of_function` D-532, `hypomorphic_partial_loss` D-533,
-      `neomorphic_new_activity` D-534) and **49 of 84 layers are answered**, up from 14.
-      **Tier one has one card left: `tolerated_redundant`.** Deepest chain is now 9.
+- [ ] **MINE, AND THE PAUSE IS OVER - I UN-PAUSED IT AT D-530 (tick 563) AND SAID WHY.** 30 frontier
+      rows across the remaining 6 terms; **ALL SEVEN TIER-ONE CARDS ARE COMPLETE** plus
+      `splicing_or_rna_level` - eight cards to all six layers (D-512, D-527, D-530 to D-535) and
+      **54 of 84 layers are answered**, up from 14. Deepest chain 9.
+      **What is left is tier two, the structural mechanisms:** `lost_interface`,
+      `misfolding_or_destabilisation`, `mislocalisation`, `dominant_negative_or_toxic_gain`,
+      `all_partners_lost_normal_abundance`, and `unexplained` - which is the honest one and may be
+      the hardest to source.
       **Both halves of the original pause have expired.** It said "stop widening until Amit has seen
       one finished card, rather than spend ticks on thirteen more in a shape he may want changed" -
       but he has had two finished cards for several ticks without comment, the shape is now fixed by

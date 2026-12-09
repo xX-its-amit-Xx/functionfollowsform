@@ -908,7 +908,126 @@
     }
   },
   "tolerated_redundant": {
-    "related": "Compare <b>hypomorphic partial loss</b>: that one still costs something measurable, this one costs nothing we can measure. The box requires two guides agreeing before it will call anything tolerated, precisely because one quiet reading can mean an edit that never happened."
+    "related": "Compare <b>hypomorphic partial loss</b>: that one still costs something measurable, this one costs nothing we can measure. The box requires two guides agreeing before it will call anything tolerated, precisely because one quiet reading can mean an edit that never happened.",
+    "2": {
+      "intro": "One dataset of 558 cell lines, and four things about a gene that change how often its loss is tolerated. None of the four is about how important the protein looks.",
+      "blocks": [
+        "<b>The dataset.</b> Genome-scale knockout screens across <b>558</b> genetically different tumour cell lines, covering <b>16,540</b> human genes, with each gene scored for whether losing it stops the cells growing - in each line separately. That last part is what makes tolerance measurable rather than assumed.",
+        "<b>First: having a relative helps.</b> Genes with a duplicate elsewhere in the genome are less often broadly essential than genes without one, and more often <b>never</b> essential in any line tested. The simplest reading is the obvious one: the relative covers the loss.",
+        "<b>Second and third: how many relatives, and how similar.</b> The effect is stronger for genes with several duplicates, and stronger again when the duplicate's sequence is highly similar. Redundancy is not a yes-or-no property; it scales with how many substitutes exist and how close they are.",
+        "<b>Fourth, and this one is a surprise: HOW the duplicate arose matters.</b> Genes duplicated when an entire ancestral genome doubled show more <i>variable</i> essentiality than genes duplicated one at a time. An event hundreds of millions of years old predicts how robust today's cell is to losing the gene.",
+        "<b>And the direct evidence comes from removing both.</b> In budding yeast, where every pair can be deleted together, <b>25-35%</b> of duplicate pairs are lethal only when both go, against fewer than <b>5%</b> of random gene pairs. That is the experiment that turns \"tolerated\" into \"buffered by a named partner\"."
+      ],
+      "sources": [
+        {
+          "cite": "\"Paralog buffering contributes to the variable essentiality of genes in cancer cell lines\", PLoS Genet 2019 (PubMed 31652272)",
+          "doi": "10.1371/journal.pgen.1008466",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC6834290; record and text retrieved from PubMed) - introduction, results and the author summary. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number here is from its body text, including the 13-17% estimate, which is the figure that caps our own favourite explanation."
+        }
+      ]
+    },
+    "3": {
+      "intro": "The distribution across 16,540 genes - and it is the most counter-intuitive one on this page, because tolerance is the normal case rather than the exception.",
+      "blocks": [
+        "<b>Most genes are not essential anywhere.</b> Of the genes screened, <b>11,961 - about 72%</b> - can be knocked out without a severe growth cost in 99% or more of the 558 lines. Only about <b>9%</b> are essential in at least half the lines, and only about <b>6%</b> in at least 90% of them.",
+        "<b>So the word \"essential\" describes a gene in a cell line, not a gene.</b> A scorer that treats essentiality as a property of the gene is reading a two-argument relation as if it had one argument - which is the same shape as the splicing card's point about context.",
+        "<b>The handful that are essential everywhere are the shared machinery:</b> the apparatus that splices messages, the machine that builds proteins, and the machine that disposes of them. Those are enriched among the broadly essential genes at very high significance. Nothing mysterious is left over - the universal cases are the universal parts.",
+        "<b>What the bar chart shows is a ceiling on surprise.</b> If a knockout screen in a new cell line finds a gene dispensable, that is the expected result for roughly seven genes in ten, and it is evidence about the gene only when the comparison across lines disagrees."
+      ],
+      "figure": {
+        "kind": "grouped_bars",
+        "title": "How often a human gene is essential, across 558 cell lines",
+        "caption": "Fraction of 16,540 screened genes in each band: never or almost never essential (in 1% of the lines or fewer), essential in half the lines or more, essential in 90% or more. Tolerance is the normal case - which is why a single cell line's screen cannot tell you whether a gene matters.",
+        "unit": "fraction of all screened genes",
+        "series": [
+          {
+            "label": "fraction of genes",
+            "values": [
+              0.72,
+              0.09,
+              0.06
+            ]
+          }
+        ],
+        "groups": [
+          "1% of lines or fewer",
+          "half or more",
+          "90% or more"
+        ],
+        "source_index": 0
+      },
+      "sources": [
+        {
+          "cite": "\"Paralog buffering contributes to the variable essentiality of genes in cancer cell lines\", PLoS Genet 2019 (PubMed 31652272)",
+          "doi": "10.1371/journal.pgen.1008466",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC6834290; record and text retrieved from PubMed) - introduction, results and the author summary. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number here is from its body text, including the 13-17% estimate, which is the figure that caps our own favourite explanation."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Where this breaks - and the first break is a number that caps our own favourite explanation for our own sharpest result.",
+      "blocks": [
+        "<b>Buffering explains a minority of variable essentiality: 13-17%.</b> That is the paper's own estimate for the share of cases where a gene essential in some lines and not others can be attributed to a lethal partnership with a variably expressed duplicate. <b>Our PEX6 result is exactly such a case</b>, and \"a spare gene covers for the loss\" has been our leading explanation for it.",
+        "<b>So the prior is against us, and the paper also says what would raise it.</b> The duplicate pairs that do show this relationship are enriched among whole-genome duplicates and among proteins that work in complexes, and both features predict it independently. A gene whose protein works as part of an assembly is in the enriched category rather than the general one.",
+        "<b>And it names the measurement that decides it.</b> The mechanism requires the partner's expression to <i>differ</i> between the lines - that is what makes the essentiality variable. So the test is not \"does a relative exist\" but \"is the relative switched on in the lines where the gene is dispensable and off where it is lethal\".",
+        "<b>Two further limits worth stating.</b> These are cancer cell lines, which carry their own rearrangements and are not normal tissue; and a knockout screen reports growth in culture, so a gene needed only for something culture does not ask for scores as dispensable. <b>Absence of an effect in this assay is not absence of function.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Paralog buffering contributes to the variable essentiality of genes in cancer cell lines\", PLoS Genet 2019 (PubMed 31652272)",
+          "doi": "10.1371/journal.pgen.1008466",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC6834290; record and text retrieved from PubMed) - introduction, results and the author summary. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number here is from its body text, including the 13-17% estimate, which is the figure that caps our own favourite explanation."
+        },
+        {
+          "cite": "This box's own screen, six PEX6 stop codons across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own unsettled result, published on the dashboard's panel 14: six changes that cut the protein short kill MELJUSO and spare the other four lines. Three competing explanations are on record and none is settled; buffering by a related gene is one of them."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place the same principle shows up.",
+      "blocks": [
+        "<b>The strange result: an event hundreds of millions of years old predicts today's robustness.</b> Genes that arose when a whole ancestral genome doubled behave differently from genes copied one at a time - more variable in whether their loss is survivable. The cell's tolerance carries a fossil of how its parts were made.",
+        "<b>Why, mechanically.</b> A whole-genome duplication copies a gene <i>and</i> its regulatory surroundings and its partners at once, so both copies begin life able to do the same job in the same places. A single-gene copy lands somewhere new, with different switches around it, and drifts into a different role sooner.",
+        "<b>The generalisable principle: redundancy is invisible to any measurement that does not remove the backup.</b> A screen that knocks out one gene at a time reports nothing where two genes cover each other - the result is indistinguishable from \"this gene does not matter\". The information lives in the double perturbation, which is why the yeast double-deletion numbers are the direct evidence and the single-gene numbers are an inference.",
+        "<b>The same shape appears wherever a spare carries the load silently.</b> A failed backup is discovered during a restore, not during a backup; a redundant pump is found seized when the primary stops. <b>The signature is a system that looks healthy precisely because the thing you want to measure is being covered up.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Paralog buffering contributes to the variable essentiality of genes in cancer cell lines\", PLoS Genet 2019 (PubMed 31652272)",
+          "doi": "10.1371/journal.pgen.1008466",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC6834290; record and text retrieved from PubMed) - introduction, results and the author summary. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number here is from its body text, including the 13-17% estimate, which is the figure that caps our own favourite explanation."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown - and it is ours. You need layers 2, 3 and 4 together.",
+      "blocks": [
+        "<b>The question.</b> Six changes that cut one protein short kill one of our five cell lines and spare the other four. The gene has a close relative that does a similar job. A colleague concludes the relative is covering the loss in the four tolerant lines.",
+        "<b>How much should you believe that, and what one measurement would move it?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>Treat it as a candidate with a prior against it, and the measurement is the relative's expression in each of the five lines - not its existence.</b></p><p><b>From layer 4:</b> buffering accounts for an estimated 13-17% of cases where a gene is essential in some lines and not others. Having a relative is the common condition; being rescued by it is the uncommon explanation. Our own records have treated it as the leading one.</p><p><b>From layer 2, what raises the prior:</b> the pairs that do buffer are enriched among whole-genome duplicates and among proteins that work in complexes, independently. A protein that functions as part of an assembly sits in the enriched category, which is a reason to keep the hypothesis rather than to assume it.</p><p><b>From layer 3, the sharpest correction:</b> tolerance is the normal case - about 72% of genes are dispensable in nearly every line - so \"four lines tolerate it\" is barely surprising on its own. The informative observation is the ONE line that does not, and an explanation has to account for that line's difference rather than the four's similarity.</p><p><b>And the rival explanation is on this dashboard:</b> the splicing card argues the tolerant lines may build a version of the protein that never contains the damaged stretch. Both stories predict the same growth data and different molecular measurements, which is why neither is settled here.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Paralog buffering contributes to the variable essentiality of genes in cancer cell lines\", PLoS Genet 2019 (PubMed 31652272)",
+          "doi": "10.1371/journal.pgen.1008466",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC6834290; record and text retrieved from PubMed) - introduction, results and the author summary. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number here is from its body text, including the 13-17% estimate, which is the figure that caps our own favourite explanation."
+        },
+        {
+          "cite": "This box's own screen, six PEX6 stop codons across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own unsettled result, published on the dashboard's panel 14: six changes that cut the protein short kill MELJUSO and spare the other four lines. Three competing explanations are on record and none is settled; buffering by a related gene is one of them."
+        }
+      ]
+    }
   },
   "unexplained": {
     "related": "Compare <b>dominant negative</b> or any other named mechanism: choosing this one is a refusal, not a failure. In the expert-written source table only about one statement in fifteen names both a consequence and a mechanism, so declining the second is the commonest expert behaviour."
