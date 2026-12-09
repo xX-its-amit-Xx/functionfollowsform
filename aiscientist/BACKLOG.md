@@ -286,14 +286,23 @@ who would read this file or the dashboard, not a commit message.
       `SCOPE:<substring>` column so D-501's validation-box retraction stops crying wolf on the test
       boxes. Mutation-tested both ways. Remaining limits written into the script's docstring.
 
-- [ ] **MINE, AND IT IS WHAT D-509 COULD NOT FIX: the guard cannot catch a retracted claim that was
-      REWORDED, nor a retracted NUMBER appearing without its phrase.**
-      The second one is live right now: D-508's `1251`/`1482` sit legitimately in
-      `uniprot_features.json` as CANONICAL coordinates, and only the prose claim that they are screen
-      numbering was wrong. No substring can tell those apart.
-      **My default:** leave it. A guard that flagged bare numbers would fire on every correct use, and
-      the honest mitigation is the one already in place - the sync half that flags any retraction in
-      `DECISIONS.md` with no sentinel row, which is what keeps the hand-maintained list honest.
+- [x] **MEASURED AND CLOSED AT D-550 (tick 581). The default stands, and now it has numbers.**
+      The item said the guard cannot catch a REWORDED retracted claim, nor a retracted NUMBER
+      appearing without its phrase, and my default was to leave it. `harness/check_paraphrase_risk.py`
+      measures both halves against the same 97 files the guard covers.
+      **Rewording: 0 candidates** over **4,972 blocks** at word-overlap 0.34. Lowering the threshold
+      gives 5 at 0.25, 10 at 0.20 and 36 at 0.15 - and the top-scoring hits at every level are code
+      comment banners and unrelated card prose. **I read the top three at each level; none is a
+      paraphrase of a retracted claim.**
+      **Numbers: 76 hits** across the 7 sentinels that carry one, every one a legitimate use - "236"
+      in the splicing card's own corrected text, "0.31" as the tolerated band, "1251"/"1482" as
+      canonical coordinates. **That is the false-positive load a bare-number check would impose**, and
+      by D-328 and D-545 a guard that fires on correct content trains its reader to ignore it.
+      **What the measure cannot represent, stated because it bounds the claim from one side only:**
+      word overlap sees similar SUBJECTS, not equivalent CLAIMS, so a rewording in genuinely different
+      vocabulary would score low and be missed. The mitigation remains the review guard that flags any
+      retraction in `DECISIONS.md` with no sentinel row - which is what caught every real defect in
+      D-544 to D-548, none of which was a rewording.
 
 - [ ] **SUPERSEDED TEXT, kept for the record (D-470 as originally written): the retracted-claim guard
       greps `dashboard/public/*.html` and NOTHING ELSE, so it cannot see the records that drive the
