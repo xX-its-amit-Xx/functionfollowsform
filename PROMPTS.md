@@ -81,3 +81,11 @@ He is naming what "done" means for this project, so that the mechanism phase in 
 **What is NOT in scope without his word:** publishing anything containing the private tables, the proprietary Broad set, or the held-out labels; and his earlier blocker stands - the Google Doc is his alone.
 
 **Easy choices you should default and log, not ask:** which prototype ships, what the Pages project is called, figure library, animation format, the order the rungs of the mechanism ladder are swept. **Bring as a guess-first puzzle page:** anything where the data cannot answer the question he is asking, above all the between-line disagreement number from the entry above - because if that number is small, the mechanism phase and this deliverable need a different dataset, and that is his call to make with the numbers in front of him.
+
+## 2026-12-09 (decision block answered to the master session, relayed verbatim)
+
+> Project: functionfollowsform (validation box instructions)
+> Q1: Substitute the three gene names (EEF2, FBXO42, NF1) and their biology paragraph in ffff-val/instructions.md, and change nothing else?
+> A1: Yes (default, the session's own)
+
+Master's reading (mine): he sent the block back unchanged, so the default stands: make that substitution and nothing else.
