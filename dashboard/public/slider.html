@@ -54,6 +54,15 @@ h2{margin:0;font-size:clamp(20px,2.9vw,34px);letter-spacing:-.02em;line-height:1
    flex item and the blocks stack instead of laying out side by side. */
 .src p{margin:0 0 .55em}
 .src p:last-child{margin-bottom:0}
+/* D-507: panel 08's correction record is 382 blocks. It is bounded on the first screen by a SCROLL
+   REGION rather than by a disclosure widget, deliberately. The HTML Standard renders a closed
+   disclosure's content with content-visibility set to hidden, and CSS Contain 2 says such skipped
+   contents "must not be accessible to user-agent features, such as find-in-page" - which would make
+   the project's whole correction archive un-findable by Ctrl+F. Scrolled content stays rendered, so
+   it stays searchable, selectable and tab-reachable. Same pattern as .body above.
+   (Written without angle brackets or the literal property text on purpose: an earlier wording put
+   both into this comment and inflated the page's own tag and property counts by one each.) */
+.src.srcscroll{max-height:52vh;overflow:auto;padding-right:10px}
 details{background:var(--stage);border:1px solid var(--line);border-radius:10px;max-width:74ch}
 summary{cursor:pointer;padding:9px 14px;font-size:13px;font-weight:600;list-style:none;
   display:flex;gap:9px;align-items:center}
@@ -620,7 +629,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
       evidence <i>against</i> contamination explaining the result. Where contamination is real is here —
       our answers <i>are</i> public, which is exactly why <code>no_web</code> is the only honest variant.</p></div>
     </details>
-    <div class="foot"><div class="src">
+    <div class="foot"><div class="src srcscroll">
 <p><b>Measured six times. Here is what survived, and the aggregate did not.</b> We reported that VEP PolyPhen beat our skill <b>2.0×</b> on the three proteins the box grades. That number was real arithmetic over the wrong weights: MED12 — the hardest of the three — had only <b>44 of its 210</b> changes fetched, giving it a 24% share of a set where it belongs at 60%.</p>
 <p>With its coverage completed the comparison is <b>VEP +0.0821 against ours +0.0526</b> on 348 changes, both near zero.</p>
 <p><b>The per-gene rows are what hold:</b> VEP leads on BRCA1 (+0.2259 to +0.1082) and HNRNPU (+0.5759 to +0.3387); <b>ours leads on MED12</b> (+0.0521 to −0.0390). And on the validation box, where our skill is developed, ours leads on all three genes (+0.3114 against −0.0119 over 133 changes).</p>
@@ -1516,4 +1525,4 @@ All ten skills, on three proteins none of them was built against. <span style="f
 </script>
 </body>
 </html>
-<!--build:4b08e07c20aa-->
+<!--build:2f2d135ce9ce-->

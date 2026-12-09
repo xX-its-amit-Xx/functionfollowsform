@@ -78,14 +78,17 @@ who would read this file or the dashboard, not a commit message.
       to hit a word count is a change of voice, and the remaining 540 words are 2.3% of the page's text.
       Say the word and I will reword panel 08's longest dozen.
 
-- [ ] **MINE, BUT IT CHANGES WHAT A READER SEES, SO I AM ASKING (D-505): should panel 08's correction
-      record go behind a `<details>` disclosure?**
-      The spec also says *"collapse everything below the top level by default: the first screen is a map,
-      not a document"*. 382 visible blocks of 11px mono is still a document. The page already has a
-      styled `<details>`/`<summary>` pattern, used 10 times, so this is consistent rather than novel.
-      **Why I have not done it:** it changes the panel's first impression, not just its markup, and the
-      grouping and summary wording are editorial choices on a panel I did not write.
-      **My default:** wrap it, grouping by correction, with the first block left visible as the summary.
+- [x] **CLOSED BY ME, NOT BY AMIT (D-507, tick 538). The answer is NO, and the fact reversed my own
+      default.** I should not have asked: reversible, cheap, clear default means I decide and log it.
+      A closed disclosure's content renders with `content-visibility` set to hidden (HTML Standard,
+      rendering section), and CSS Contain 2 says such skipped contents **"must not be accessible to
+      user-agent features, such as find-in-page, tab-order navigation, etc., nor be selectable or
+      focusable."** Panel 08 is **the correction archive** - its whole purpose is that a withdrawn
+      claim can be found - so collapsing it would have made 381 blocks un-findable by Ctrl+F. I would
+      have shipped that as a readability improvement.
+      **Done instead:** a bounded scroll region, `.src.srcscroll{max-height:52vh;overflow:auto}`, the
+      same pattern `.body` already uses. Scrolled content stays rendered, so it stays searchable.
+      Nothing hidden, moved or reworded - paragraphs, words, worst and excess all identical.
 
 - [ ] **PART 5 OF THE DELIVERABLE HAS NEVER BEEN AN ITEM (D-482): the Cloudflare PAGES site.**
       `Pages` appeared **0 times in this file** until tick 493, 42 ticks after the deliverable was
