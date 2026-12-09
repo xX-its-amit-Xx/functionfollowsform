@@ -190,6 +190,16 @@
     "kid": "The name of one instruction in the catalogue, for a small enzyme that destroys a chemical the body makes from thiopurine drugs - so someone with less of it is poisoned by a normal dose.",
     "why": "One of the two proteins in the paired-assay analysis this dashboard cites for destabilisation, chosen because both its activity and its cellular amount were measured for thousands of changes. It is 164 residues long, works as a pair of copies, and its deficiency is a known cause of thiopurine intolerance - which is why its variants are read as dosing information rather than as a disease."
   },
+  "PEX5": {
+    "floor": "primitive",
+    "kid": "The courier. It reads the address tag on a protein destined for the cell's peroxisome, carries it inside, drops it off, and is pulled back out to collect the next one.",
+    "why": "Named in the catalogue as the peroxisomal targeting signal 1 receptor, 639 building blocks long, and listed as being in two places at once - the cytosol and the inside of the compartment - because travelling between them is its job. It explains why this delivery system can fail with nothing wrong with either the cargo or the courier: the courier has to be recycled, and recycling it is what the two motor proteins our own box measures are for."
+  },
+  "peroxisome": {
+    "floor": "primitive",
+    "kid": "A small bag inside the cell, wrapped in its own membrane, that holds a set of enzymes doing chemistry too harsh to let loose in the rest of the cell.",
+    "why": "It bottoms out on something physical: a sealed compartment whose enzymes chop long fatty acids and make hydrogen peroxide, with another enzyme inside to destroy the peroxide before it escapes. Keeping the harsh chemistry behind a membrane is the whole point, which is why an enzyme stranded outside it is intact and useless - and why the import machinery our own box measures matters at all."
+  },
   "_aliases": {
     "haploinsufficiency": [
       "haploinsufficient"

@@ -929,7 +929,128 @@
     }
   },
   "mislocalisation": {
-    "related": "Compare <b>misfolding or destabilisation</b>: this protein folds perfectly well and simply arrives in the wrong compartment, so every assay that measures whether it exists will say it is fine."
+    "related": "Compare <b>misfolding or destabilisation</b>: this protein folds perfectly well and simply arrives in the wrong compartment, so every assay that measures whether it exists will say it is fine.",
+    "2": {
+      "intro": "Three readings of one delivery system - the address, the machine that recycles the courier, and what happens in people when the machine is faulty. Every protein involved can be perfectly good and the cell still fails.",
+      "blocks": [
+        "<b>The address.</b> Proteins destined for the cell's peroxisome - a small bag of enzymes that handles hydrogen peroxide and long fatty acids - carry a short tag at their tail. A receptor reads that tag in the cytosol, binds the cargo, travels with it through a docking gate into the compartment, releases it, and is then pulled back out to the cytosol for the next trip.",
+        "<b>So the courier is reusable, and that is the weak point.</b> The record lists this receptor in two places at once - cytosol and compartment interior - because being in both is its job. A system that depends on a shuttle returning can fail without anything being wrong with either the shuttle or the cargo.",
+        "<b>The machine that pulls it back.</b> Two related motor proteins form a <b>six-part</b> assembly whose job is to extract the used receptor from the membrane, unfolding it by threading it through, so a new cycle can start. <b>One of those two is the gene our own box measures.</b>",
+        "<b>What a fault there does, and it is not what you would guess.</b> Cargo enzymes are made normally, fold normally and are never imported: they sit in the cytosol, each one intact and useless, because the reactions they perform need the compartment's chemistry around them.",
+        "<b>And in people the gradient is readable.</b> About <b>65%</b> of patients with this family of disorders carry changes in the partner gene. <b>No protein at all gives the severe form; residual protein gives the milder forms</b> - and when cells from patients with the common mild change were grown at <b>30 °C</b>, the protein level rose <b>two- to threefold</b> and peroxisomal function recovered."
+      ],
+      "sources": [
+        {
+          "cite": "UniProtKB P50542 (PEX5_HUMAN), function and subcellular location annotations",
+          "doi": null,
+          "read": "DATABASE-RECORD",
+          "note": "Fetched from the UniProt REST interface on 2026-12-09 and read field by field: the recommended name (peroxisomal targeting signal 1 receptor), the 639-residue length, both function comments and the subcellular-location comment, which lists cytosol AND peroxisome matrix. A database record, not a paper: it carries the curators' summary of the primary literature, each statement with its own references."
+        },
+        {
+          "cite": "Pedrosa AG, Francisco T, ... Azevedo JE. J Biol Chem 2018;293:11553-11563",
+          "doi": "10.1074/jbc.RA118.003669",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 29884772) on 2026-12-09; byline, journal, volume and pages from that record. PubMed Central returned NO full text for it. Cited for what the abstract states: the two proteins are the core of the receptor export module, they form a six-part complex that unfolds substrates by threading, and the ubiquitin-tagged receptor is their direct substrate, globally unfolded as it is pulled out."
+        },
+        {
+          "cite": "Walter C, Gootjes J, ... Dodt G. Am J Hum Genet 2001;69:35-48",
+          "doi": "10.1086/321265",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 11389485) on 2026-12-09; PubMed Central returned no full text. Cited for the genotype-phenotype gradient, the share of patients with changes in this gene, and the temperature result - all stated in the abstract. The two- to threefold figure and the recovery of function are the authors' words; this card does not extrapolate them to patients."
+        }
+      ]
+    },
+    "3": {
+      "intro": "What happens in bulk - and for this class I have to report an absence rather than a distribution. Here is what I searched and what the searches cannot tell you.",
+      "blocks": [
+        "<b>What I searched.</b> Two long queries for a systematic survey or catalogue of variants that change where a protein goes returned <b>zero</b> records. <b>That zero is weak evidence</b>, and the reason is mechanical: the interface requires every term to match, so a long query returns nothing when any single word is absent - which is a fact about my query, not about the field.",
+        "<b>So here is the second measure, the same one the neomorph card uses.</b> Of the classification datasets this dashboard cites - the mined feature comparison, the mechanism classification of 13,050 disease changes, the paired activity-and-abundance analysis, and the interaction-perturbation study - <b>none carries a mislocalisation label at all.</b> Two measures of different kinds, pointing the same way.",
+        "<b>What exists instead is a gradient inside one disorder.</b> Protein level tracks severity across three clinically overlapping syndromes, from no protein and the severe form to residual protein and the mild ones. That is a dose-response in patients, which is worth more than a proteome-wide count would be here - and it is one gene family, not a distribution.",
+        "<b>And the honest reason this class is hard to count.</b> Finding it requires asking <i>where</i> a protein is, which means imaging or fractionating cells one protein at a time. The assays that scale - growth, abundance, binding - all answer \"how much\" or \"what does it touch\". <b>A class is rare in the literature partly because of what is cheap to measure.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "Walter C, Gootjes J, ... Dodt G. Am J Hum Genet 2001;69:35-48",
+          "doi": "10.1086/321265",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 11389485) on 2026-12-09; PubMed Central returned no full text. Cited for the genotype-phenotype gradient, the share of patients with changes in this gene, and the temperature result - all stated in the abstract. The two- to threefold figure and the recovery of function are the authors' words; this card does not extrapolate them to patients."
+        },
+        {
+          "cite": "This box's own screen, six PEX6 stop codons across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own unsettled result, published on the dashboard's panel 14. It is a growth readout with no localisation measurement at all, which is the limitation this card states."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Four limits, and the first two are about my own reading rather than the biology.",
+      "blocks": [
+        "<b>Both papers here were read as abstracts only.</b> PubMed Central returned no full text for either - the publishers do not release it - so this card rests on what two abstracts state positively plus one database record read field by field. Nothing is claimed about what those papers did not find.",
+        "<b>30 °C is a cell-culture result, not a treatment.</b> Patient cells grown cooler made more of the mutant protein and regained compartment function. People cannot be cooled, and the authors' own conclusion is that the useful next step is finding what else stabilises the protein - not that temperature is a therapy.",
+        "<b>The consequence depends on which cargo, and this card does not list them.</b> An import failure withholds a whole set of enzymes at once, and which symptoms follow depends on which of those reactions a tissue most needs. That is why one broken delivery system produces a spectrum of overlapping syndromes rather than one disease.",
+        "<b>And our own screen has no way to see this at all.</b> We read growth; we never ask where a protein is. Our six truncating changes in one of these two motor genes kill one cell line of five, and <b>whether anything is mislocalised in the other four is a question our instrument cannot answer</b> - the splicing and buffering cards hold the rival explanations."
+      ],
+      "sources": [
+        {
+          "cite": "Walter C, Gootjes J, ... Dodt G. Am J Hum Genet 2001;69:35-48",
+          "doi": "10.1086/321265",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 11389485) on 2026-12-09; PubMed Central returned no full text. Cited for the genotype-phenotype gradient, the share of patients with changes in this gene, and the temperature result - all stated in the abstract. The two- to threefold figure and the recovery of function are the authors' words; this card does not extrapolate them to patients."
+        },
+        {
+          "cite": "This box's own screen, six PEX6 stop codons across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own unsettled result, published on the dashboard's panel 14. It is a growth readout with no localisation measurement at all, which is the limitation this card states."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place the same principle shows up.",
+      "blocks": [
+        "<b>The strange result: nothing is broken and the function is gone.</b> The cargo enzymes are intact, correctly folded and present in normal amounts. They are simply in the cytosol instead of inside the compartment, and the reactions they carry out need that compartment's chemistry - its oxidants kept away from the rest of the cell - to work at all.",
+        "<b>And the fix for the common mild version is a folding fix, not a delivery fix.</b> The change makes the motor protein unstable rather than mis-aimed; lower the temperature, more of it survives, and delivery resumes. <b>A transport failure whose cause is a stability problem two steps upstream.</b>",
+        "<b>The generalisable principle: from the destination's point of view, a delivery failure and a production failure look identical.</b> The assay that distinguishes them is not \"how much\" but \"where\" - and that is the one question most high-throughput methods do not ask.",
+        "<b>The same shape appears in any system with addressed delivery.</b> A parcel sitting in the wrong depot is indistinguishable, from the recipient's side, from one never dispatched; a log line written to the wrong file looks like a log line never emitted. <b>The signature is that the missing thing turns up elsewhere, intact, if you go and look.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "UniProtKB P50542 (PEX5_HUMAN), function and subcellular location annotations",
+          "doi": null,
+          "read": "DATABASE-RECORD",
+          "note": "Fetched from the UniProt REST interface on 2026-12-09 and read field by field: the recommended name (peroxisomal targeting signal 1 receptor), the 639-residue length, both function comments and the subcellular-location comment, which lists cytosol AND peroxisome matrix. A database record, not a paper: it carries the curators' summary of the primary literature, each statement with its own references."
+        },
+        {
+          "cite": "Walter C, Gootjes J, ... Dodt G. Am J Hum Genet 2001;69:35-48",
+          "doi": "10.1086/321265",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 11389485) on 2026-12-09; PubMed Central returned no full text. Cited for the genotype-phenotype gradient, the share of patients with changes in this gene, and the temperature result - all stated in the abstract. The two- to threefold figure and the recovery of function are the authors' words; this card does not extrapolate them to patients."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown. You need layers 2, 4 and 5 together.",
+      "blocks": [
+        "<b>The question.</b> A child has a metabolic disease whose cause should be a missing enzyme. The enzyme's own gene is normal by sequencing, and a measurement on whole-cell lysate shows the enzyme protein present at normal levels. The lab is about to conclude that this enzyme is not the problem.",
+        "<b>What is the one experiment that could overturn that, and which gene would you sequence next?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>Separate the cell's compartments and ask where the enzyme is - and sequence the import machinery, not the enzyme.</b></p><p><b>From layer 2:</b> an enzyme that depends on being inside a compartment is useless in the cytosol while remaining intact and countable. A whole-cell measurement answers \"how much\" and this failure is invisible to it; only a measurement of location can see it.</p><p><b>Which gene:</b> not the enzyme's. The receptor that reads the address tag, or the two-protein motor that recycles that receptor - about 65% of patients with this family of disorders carry changes in one of those machinery genes, and one changed machine withholds a whole set of enzymes at once.</p><p><b>From layer 5, what to expect if you are right:</b> the enzyme should appear in the cytosolic fraction rather than the organelle fraction, and other unrelated enzymes of the same compartment should be stranded with it. A single stranded enzyme points at that enzyme's own address tag; a stranded set points at the machinery.</p><p><b>And the limit on the conclusion:</b> protein level and location can both be normal while the compartment itself is faulty. Finding the enzyme in the right place rules this mechanism out for that enzyme; it does not rule out the compartment's chemistry being wrong.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "UniProtKB P50542 (PEX5_HUMAN), function and subcellular location annotations",
+          "doi": null,
+          "read": "DATABASE-RECORD",
+          "note": "Fetched from the UniProt REST interface on 2026-12-09 and read field by field: the recommended name (peroxisomal targeting signal 1 receptor), the 639-residue length, both function comments and the subcellular-location comment, which lists cytosol AND peroxisome matrix. A database record, not a paper: it carries the curators' summary of the primary literature, each statement with its own references."
+        },
+        {
+          "cite": "Walter C, Gootjes J, ... Dodt G. Am J Hum Genet 2001;69:35-48",
+          "doi": "10.1086/321265",
+          "read": "ABSTRACT",
+          "note": "Abstract and record retrieved from PubMed (PMID 11389485) on 2026-12-09; PubMed Central returned no full text. Cited for the genotype-phenotype gradient, the share of patients with changes in this gene, and the temperature result - all stated in the abstract. The two- to threefold figure and the recovery of function are the authors' words; this card does not extrapolate them to patients."
+        }
+      ]
+    }
   },
   "splicing_or_rna_level": {
     "2": {
