@@ -36,17 +36,27 @@ who would read this file or the dashboard, not a commit message.
       are cosmetic-to-moderate and one of them (the isoform) needs research I would rather do
       deliberately than inside a substitution.
 
-- [ ] **MINE (D-487): a `<p class="src">` in panel 08 wraps an entire `<figure>`, so the rendered DOM
-      has never matched the source.** A `<figure>` is not phrasing content, so every browser closes
-      the paragraph before it - meaning the source says one thing and the page does another, and any
-      per-block measurement on that panel is meaningless (it reads as 19,703 words).
-      **Fix:** close the paragraph before the figure and reopen after, splitting the prose into blocks
-      under the spec's 80-word limit while doing so.
+- [x] **MINE (D-487): the STRUCTURAL half is fixed (D-504, tick 535) - and the item named the wrong
+      element, which is why it survived 48 ticks.** It was not a `<figure>`; it was a `<table>`, and the
+      `<figure>` start tag **had been destroyed**, leaving `4rem 0 0;padding:0">` rendering as literal
+      visible characters on the deployed page. `<figure` appeared **0 times** in the file, so searching
+      for the element the item named could not find it: three measures said "never existed".
+      The gap test - *any* block element inside a `<p>`, not just the one tag - found it at line 614.
+      Normative basis read FULL: HTML Standard Sec 4.4.1 (a `p` end tag is omitted before `table`,
+      `figure`, `div`, ...), Sec 4.4.12 and Sec 4.4.13 (one figcaption, first or last child only - the
+      clause that stopped me building a second invalid structure).
+      Now guarded by `tests/test_dashboard_html.py`, 9 tests, mutation-tested against the real defect.
+
+- [ ] **MINE, THE EDITORIAL HALF OF D-487 (now D-504): panel 08's footer is ONE PARAGRAPH OF 21,458
+      WORDS**, against the dashboard spec's 80-word block limit.
+      It is the accumulated correction record of hundreds of ticks, appended to a single `<p class="src">`.
       **Also over the limit (same rule, same panel family):** blocks of 493, 353, 239, 193 and 124
-      words. **Two are mine from this week** - the 239-word terms block (tick 496) and the 124-word
-      dominant-negative paragraph (tick 492), both written before I had read the spec's limits.
-      Not bodged this tick: it is a structural edit to panels I did not write, and the page cannot
-      deploy at 75 MB anyway.
+      words. **Two are mine** - the 239-word terms block (tick 496) and the 124-word dominant-negative
+      paragraph (tick 492), both written before I had read the spec's limits.
+      **Why not this tick:** splitting 21,458 words of other people's prose into 80-word blocks is
+      editorial judgement at scale, not a structural edit with a correctness criterion. The structural
+      defect had a test that could prove it fixed; this does not. **My default:** do it in a dedicated
+      pass, starting with the two blocks that are mine.
 
 - [ ] **PART 5 OF THE DELIVERABLE HAS NEVER BEEN AN ITEM (D-482): the Cloudflare PAGES site.**
       `Pages` appeared **0 times in this file** until tick 493, 42 ticks after the deliverable was
