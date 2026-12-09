@@ -25,6 +25,7 @@ sync.sh's wrapper-exit-code lesson).
 """
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -55,6 +56,15 @@ def fetch(path):
 
 def main():
     bad = 0
+    # A SINGLE CHECK RIGHT AFTER A DEPLOY CAN BE A FALSE NEGATIVE (D-540, tick 572). This guard ran
+    # immediately after `wrangler deploy` and reported one of three pages as not matching; an
+    # immediate re-run reported all three matching, with no edit in between. Two explanations fit -
+    # the edge had not finished serving the new bytes, or the first request hit a node that had not
+    # updated - and nothing here can distinguish them. Either way a one-shot comparison taken seconds
+    # after a deploy is not evidence of a stale deploy, which is exactly the claim this guard exists
+    # to make. So it now retries a mismatching page once after a pause, and SAYS which attempt it is
+    # reporting. A guard that cries wolf teaches its author to ignore it (D-327, in reverse).
+    attempts, pause = 2, 6
     for label, path, rel, marker in PAGES:
         local_path = os.path.join(ROOT, rel)
         if not os.path.exists(local_path):
@@ -62,19 +72,30 @@ def main():
             bad += 1
             continue
         local = open(local_path, encoding="utf-8").read()
-        try:
-            status, live = fetch(path)
-        except (urllib.error.URLError, urllib.error.HTTPError, OSError) as e:
-            print(f"  {label:<8} COULD NOT FETCH {path}: {e}. "
-                  f"No conclusion - this is not evidence the page is wrong.")
-            bad += 1
-            continue
-        if status != 200:
-            print(f"  {label:<8} HTTP {status} from {path} - no conclusion.")
-            bad += 1
-            continue
-        if marker not in live:
-            print(f"  {label:<8} live page served but {marker!r} absent - it may not be our page.")
+        problem, status, live = None, None, None
+        for attempt in range(1, attempts + 1):
+            if attempt > 1:
+                print(f"  {label:<8} retrying in {pause}s (attempt {attempt} of {attempts}) - a "
+                      f"mismatch seconds after a deploy may be propagation, not a stale deploy")
+                time.sleep(pause)
+            try:
+                status, live = fetch(path)
+            except (urllib.error.URLError, urllib.error.HTTPError, OSError) as e:
+                problem = (f"COULD NOT FETCH {path}: {e}. "
+                           f"No conclusion - this is not evidence the page is wrong.")
+                continue
+            if status != 200:
+                problem = f"HTTP {status} from {path} - no conclusion."
+                continue
+            if marker not in live:
+                problem = f"live page served but {marker!r} absent - it may not be our page."
+                continue
+            problem = None
+            if chr(10).join(live.splitlines()).strip() == chr(10).join(local.splitlines()).strip():
+                break
+            problem = "content differs"
+        if problem and problem != "content differs":
+            print(f"  {label:<8} {problem}")
             bad += 1
             continue
 
