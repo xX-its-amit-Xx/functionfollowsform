@@ -229,12 +229,18 @@ who would read this file or the dashboard, not a commit message.
       **What 0 does NOT mean is stated on the page:** the candidate list is this project's own jargon
       list plus acronym shape, so a term in neither is invisible. 0 against a stated yardstick.
 
-- [ ] **MINE, AND MY DEFAULT IS TO PAUSE (D-512, D-513): 65 frontier rows across the other 13 terms,
-      and 33 unresolved terms that would each need a card of their own.**
-      The exemplar now exists and can be judged. **My default: stop widening until Amit has seen one
-      finished card**, rather than spend ticks on thirteen more in a shape he may want changed.
-      Each further card costs roughly what this one did - one full-text read, two or three abstracts,
-      and a distribution from a named dataset. **Say the word and I will work down the tier-one list.**
+- [ ] **MINE, AND THE PAUSE IS OVER - I UN-PAUSED IT AT D-530 (tick 563) AND SAID WHY.** 55 frontier
+      rows across the remaining 11 terms; **three cards are now complete to all six layers**
+      (`dominant_negative` D-512, `splicing_or_rna_level` D-527, `loss_of_function` D-530) and
+      **29 of 84 layers are answered**, up from 14.
+      **Both halves of the original pause have expired.** It said "stop widening until Amit has seen
+      one finished card, rather than spend ticks on thirteen more in a shape he may want changed" -
+      but he has had two finished cards for several ticks without comment, the shape is now fixed by
+      the spec and by tests rather than by my guess, and **the 33 unresolved terms in this item's own
+      title went to 0 at D-516 by writing floors, not cards**, so that half of the item was stale.
+      **The real reason to continue is cost:** a card costs one full-text read plus one abstract, and
+      doing one per tick keeps every layer sourced, which a batch of eleven would not.
+      **My default:** one card per tick, working down the tier-one list, newest sourced fact first.
 
 - [ ] **AMIT'S, AND IT IS A ONE-WAY DOOR (D-477): completing part 1 of your deliverable means a
       submission that LOCKS a box's stage 1 permanently.**

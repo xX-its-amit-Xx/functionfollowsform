@@ -155,6 +155,21 @@
     "kid": "The name of one instruction in the catalogue, for a motor part of muscle that the heart copies out but almost never actually builds.",
     "why": "It is the cleanest case of this card's point. The heart transcribes this instruction, but nearly all of the copy is spliced into a form that cannot be translated into a working motor, and no protein is detectable in adult mouse, rat or human heart. So a change in it cannot act through a protein that is never there, and the authors argue its disease-linked changes may act through the RNA itself. Read from the abstract only (PubMed 34227390)."
   },
+  "LOEUF": {
+    "floor": "primitive",
+    "kid": "A score for how badly a gene is missed when one of its two copies is broken: low means the broken copies are nearly absent from living people, so they were removed.",
+    "why": "Short for loss-of-function observed/expected upper bound fraction, which is the measure itself spelled out: count the broken copies seen, divide by how many you would expect from mutation rates alone, and take the cautious end of the confidence interval so a small gene cannot look constrained by accident. It is a floor here because it bottoms out on counting: a ratio of two counts and an interval around it."
+  },
+  "PCSK9": {
+    "floor": "primitive",
+    "kid": "The name of one instruction in the catalogue, whose protein destroys the liver's cholesterol-catching receptors - so people born without a working copy have low cholesterol.",
+    "why": "It is the cleanest case of a loss of function that helps. The protein binds the LDL receptor and marks it for degradation; losing the protein leaves more receptors on the cell surface clearing cholesterol from the blood. Broken copies found in healthy people led to a drug class that blocks it on purpose, which is why this gene turns up whenever someone argues that a mechanism label is not a severity."
+  },
+  "LDL": {
+    "floor": "primitive",
+    "kid": "The fatty parcels that carry cholesterol around in the blood; a cell takes one in by catching it with a receptor on its surface.",
+    "why": "Short for low-density lipoprotein. It is a floor because it bottoms out on something physical: a droplet of fat and cholesterol wrapped in protein, too greasy to travel in blood on its own, with a protein tag that a receptor can grip. Too much of it left circulating is what raises cardiovascular risk, which is what makes the receptor's lifetime worth a drug."
+  },
   "_aliases": {
     "haploinsufficiency": [
       "haploinsufficient"

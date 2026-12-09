@@ -134,7 +134,142 @@
     }
   },
   "loss_of_function": {
-    "related": "Compare <b>gain of function</b>, which is its mirror: this one removes a job, that one adds or amplifies one. And compare <b>dominant negative</b>, where the difference is not the broken copy but the healthy one - loss of function leaves the second copy working, dominant negative stops it too."
+    "related": "Compare <b>gain of function</b>, which is its mirror: this one removes a job, that one adds or amplifies one. And compare <b>dominant negative</b>, where the difference is not the broken copy but the healthy one - loss of function leaves the second copy working, dominant negative stops it too.",
+    "2": {
+      "intro": "Three real instances from one catalogue of natural human knockouts, and the contrast between them is the content: the same label covers a change that kills an embryo, one that does nothing at all, and one that became a medicine.",
+      "blocks": [
+        "<b>The catalogue.</b> Sequencing of <b>125,748</b> people's protein-coding regions and <b>15,708</b> whole genomes was pooled into one database. After filtering for the annotation and sequencing errors this variant class is notorious for, <b>443,769</b> high-confidence predicted loss-of-function changes remained, <b>413,097</b> of them on the standard form of <b>16,694</b> genes. These are not patients: they are ordinary people carrying broken copies.",
+        "<b>Instance one, and losing both copies is fine.</b> 4,332 of those changes were found in someone carrying two broken copies. Expecting that set to be full of errors, the authors curated it by hand, and kept <b>1,815 genes</b> (2,636 changes) as likely to tolerate having both copies inactivated. For those genes, a complete knockout walks around healthy.",
+        "<b>Instance two, and losing one copy is lethal.</b> For <b>389</b> genes whose mouse counterparts die as embryos when a single copy is deleted, the population measure of tolerance averages <b>0.488</b>, against <b>0.962</b> for the other 18,808 genes. The same kind of change, in a different gene, is not survivable even once.",
+        "<b>Instance three, and the loss is a drug.</b> Loss-of-function changes in <b>PCSK9</b> were causally linked to low cholesterol, and that finding led to PCSK9 inhibitors now in clinical use for reducing cardiovascular risk. The mechanism is the reason: the PCSK9 protein marks the LDL receptor for destruction, so without PCSK9 more receptors stay on the liver cell's surface and more cholesterol is pulled out of the blood.",
+        "<b>So what does the label actually say?</b> All three are loss of function. One is fatal in one copy, one is harmless in two, one is a therapy. <b>The term names what happened to the protein, not what happens to the person</b> - and a scorer that treats the class as a severity is reading a mechanism as a prognosis."
+      ],
+      "sources": [
+        {
+          "cite": "Karczewski KJ, Francioli LC, ... MacArthur DG, and the Genome Aggregation Database Consortium. Nature 2020;581:434-443",
+          "doi": "10.1038/s41586-020-2308-7",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC7334197; record and text retrieved from PubMed). Every number on this layer is from that text, not from the abstract: the counts, the 48% median, the decile bins, the three validation sets and their mean scores, and the limitations the authors state themselves."
+        },
+        {
+          "cite": "Galvan AM, Chorba JS. J Lipid Res 2019;60:71-84",
+          "doi": "10.1194/jlr.M087189",
+          "read": "ABSTRACT",
+          "note": "Abstract retrieved from PubMed (PMID 30463987) on 2026-12-09, cited only for the mechanism sentence it states positively: the protein targets the receptor for degradation, raising circulating cholesterol. The full text was not opened, so nothing about what that paper did not find is claimed here."
+        }
+      ]
+    },
+    "3": {
+      "intro": "What loss of function looks like in bulk, from one named dataset read in full - and the shape of the distribution is the finding, not the average.",
+      "blocks": [
+        "<b>The measure.</b> Count the loss-of-function changes actually seen in a gene; work out how many you would expect from mutation rates alone if nothing were removing them; the ratio is the strength of selection. Because small genes give noisy ratios, the published measure is the conservative upper end of that ratio's confidence interval, named <b>LOEUF</b>.",
+        "<b>The headline, and it refuses to be two classes.</b> The median observed-over-expected ratio across genes is <b>48%</b>: most genes are under at least moderate selection against losing one copy. The earlier measure split genes in two and produced <b>3,230</b> \"intolerant\" ones; the continuous measure bins <b>19,197</b> genes into ten groups of about 1,920, and the most constrained tenth sits near <b>6%</b>.",
+        "<b>Selection is visible in the raw counts, with no model at all.</b> At the genome's most mutable two-letter site, <b>84.9%</b> of all possible silent changes have been seen in 141,456 people - approaching saturation. At the same sites, only <b>52%</b> of the possible stop-creating changes appear. <b>The missing half is selection removing them</b>, not sampling.",
+        "<b>And three independent experiments agree with the population number</b>, which is what makes it more than a statistic: embryonic lethality in mouse, and essentiality measured by inactivating genes one at a time in human cells, both track it in the right direction.",
+        "<b>The clinical end of the same scale.</b> New loss-of-function changes arising in the child fall in the most constrained tenth <b>15 times</b> more often in 5,305 people with intellectual disability or a developmental disorder than in 2,179 controls. <b>The paper's own figure caption says about 11-fold for the same comparison</b>; the difference is in the paper, and both are reported here rather than one being chosen."
+      ],
+      "figure": {
+        "kind": "grouped_bars",
+        "title": "The population measure of tolerance, against three sets defined by experiment",
+        "caption": "Lower means less tolerant of losing a copy. Genes whose mouse counterparts die as embryos when one copy is deleted, and genes a human cell cannot live without, both score well below the rest; genes a cell does not need score above. The population number was computed from who is alive, the three sets from experiments, and they agree.",
+        "unit": "mean LOEUF (lower = loss is less tolerated)",
+        "series": [
+          {
+            "label": "the set",
+            "values": [
+              0.488,
+              0.63,
+              1.34
+            ]
+          },
+          {
+            "label": "all other genes",
+            "values": [
+              0.962,
+              0.964,
+              0.936
+            ]
+          }
+        ],
+        "groups": [
+          "mouse: one copy gone",
+          "cell: needed",
+          "cell: not needed"
+        ],
+        "source_index": 0
+      },
+      "sources": [
+        {
+          "cite": "Karczewski KJ, Francioli LC, ... MacArthur DG, and the Genome Aggregation Database Consortium. Nature 2020;581:434-443",
+          "doi": "10.1038/s41586-020-2308-7",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC7334197; record and text retrieved from PubMed). Every number on this layer is from that text, not from the abstract: the counts, the 48% median, the decile bins, the three validation sets and their mean scores, and the limitations the authors state themselves."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Where this measure breaks, stated by the people who built it - and one of the breaks is the family our own PEX6 result belongs to.",
+      "blocks": [
+        "<b>It measures one copy, not two.</b> The authors say it plainly: these metrics mainly detect selection against having <i>one</i> copy broken, not against having both. So a low score is not evidence that a complete knockout is lethal, and a high score is not permission to assume it is safe.",
+        "<b>About 30% of genes are too small to measure</b> even at this scale, so a high score mixes two different things: genes where loss really is tolerated, and genes where nobody can yet tell. Reading the second as the first is the error the measure's own confidence bound exists to prevent.",
+        "<b>Selection is blind to anything after reproductive age.</b> A gene whose loss is fatal at sixty is invisible to this method, because the people carrying it had already had children. The measure answers \"did carriers reproduce\", which is not the question a clinic asks.",
+        "<b>And the filter that makes the catalogue clean throws away real losses.</b> Truncations near the very end of a gene are removed, because the cell's surveillance system does not destroy those messages - yet cutting off the final part of a protein can still destroy its function.",
+        "<b>That is exactly the family our own PEX6 result sits in:</b> six changes that cut the protein short, lethal in one cell line of five, where the question is what the shortened protein still does."
+      ],
+      "sources": [
+        {
+          "cite": "Karczewski KJ, Francioli LC, ... MacArthur DG, and the Genome Aggregation Database Consortium. Nature 2020;581:434-443",
+          "doi": "10.1038/s41586-020-2308-7",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC7334197; record and text retrieved from PubMed). Every number on this layer is from that text, not from the abstract: the counts, the 48% median, the decile bins, the three validation sets and their mean scores, and the limitations the authors state themselves."
+        },
+        {
+          "cite": "This box's own screen, six PEX6 stop codons across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 14. Not settled: three competing explanations are on record and the splicing card carries one of them."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place the same principle shows up.",
+      "blocks": [
+        "<b>The strange result: the most famous loss-of-function gene in medicine is one where losing it is good for you.</b> People carrying broken copies of PCSK9 have low cholesterol and lower cardiovascular risk, and that observation in healthy people - not a disease study - is what produced a drug class now in clinical use.",
+        "<b>Why, at the molecular level.</b> Liver cells clear cholesterol from the blood with receptors on their surface that grab LDL particles and pull them inside. The PCSK9 protein binds those receptors and marks them for destruction, so fewer come back to the surface. Remove PCSK9 and the receptors survive to work again - the same effect a drug achieves by blocking it.",
+        "<b>The generalisable principle: a constraint measure reports selection, not importance.</b> Absence of broken copies in a population is evidence about one thing only - whether carriers reproduced. It cannot distinguish \"this gene is essential\" from \"this gene matters only after forty\", and it says nothing about whether breaking the gene would help.",
+        "<b>The same shape appears wherever absence is read as a verdict.</b> A component that has never failed in service may be essential, over-engineered, or never actually exercised, and the failure record cannot tell those apart. <b>The signature is always an absence measured in a population that could not have shown the thing you are asking about.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "Karczewski KJ, Francioli LC, ... MacArthur DG, and the Genome Aggregation Database Consortium. Nature 2020;581:434-443",
+          "doi": "10.1038/s41586-020-2308-7",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC7334197; record and text retrieved from PubMed). Every number on this layer is from that text, not from the abstract: the counts, the 48% median, the decile bins, the three validation sets and their mean scores, and the limitations the authors state themselves."
+        },
+        {
+          "cite": "Galvan AM, Chorba JS. J Lipid Res 2019;60:71-84",
+          "doi": "10.1194/jlr.M087189",
+          "read": "ABSTRACT",
+          "note": "Abstract retrieved from PubMed (PMID 30463987) on 2026-12-09, cited only for the mechanism sentence it states positively: the protein targets the receptor for degradation, raising circulating cholesterol. The full text was not opened, so nothing about what that paper did not find is claimed here."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown. You need layers 3, 4 and 5 together.",
+      "blocks": [
+        "<b>The question.</b> A gene sits in the most constrained tenth of the genome: its loss-of-function changes are strongly depleted in 141,456 people. A database entry reports one healthy adult carrying <i>two</i> broken copies of it.",
+        "<b>Is one of the two observations wrong, and what would you measure first?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>Neither has to be wrong, and the first measurement is not a new experiment - it is curating that one variant by hand.</b></p><p><b>From layer 3:</b> the constraint score is computed from counts across the whole population, so it is a statement about the average carrier, not a prohibition. A depleted gene can still have one surviving homozygote.</p><p><b>From layer 4, the decisive point:</b> the score measures selection against ONE broken copy. It was never a claim about two. And this exact situation is why the authors curated their own homozygous calls before publishing them: of 4,332 changes seen in a two-copy state, deep manual review kept 2,636 in 1,815 genes. Most of what looks like a living knockout is an annotation or sequencing artefact.</p><p><b>From layer 5:</b> if the variant survives curation, ask when the phenotype would appear. Selection cannot see anything after reproductive age, so \"healthy adult\" in a database with no clinical follow-up is weak evidence of \"harmless\".</p><p><b>The honest limit:</b> this catalogue holds sequence, not medical records. For most of these people nobody checked whether they were healthy; the authors say so, and say that deep phenotyping of large cohorts is what would settle it.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "Karczewski KJ, Francioli LC, ... MacArthur DG, and the Genome Aggregation Database Consortium. Nature 2020;581:434-443",
+          "doi": "10.1038/s41586-020-2308-7",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC7334197; record and text retrieved from PubMed). Every number on this layer is from that text, not from the abstract: the counts, the 48% median, the decile bins, the three validation sets and their mean scores, and the limitations the authors state themselves."
+        }
+      ]
+    }
   },
   "gain_of_function": {
     "related": "Compare <b>dominant negative</b>. Both are ways of not being a simple loss, and both are missed by the standard predictors, but they separate structurally: dominant-negative changes concentrate at the surfaces where proteins touch, while gain-of-function changes show little such enrichment."
