@@ -171,7 +171,7 @@ def main(argv=None):
 
     bun, df, scored = load(a.root)
     R = {"seed": SEED, "perms": a.perms, "pooled_ceiling_used": POOLED_CEILING,
-         "scored_set": "44 non-test genes of our own panel; ffff-val does not exist yet",
+         "scored_set": "44 non-test genes of our own panel; ffff-val exists (corrected 2026-12-09, D-546) and was not used here",
          "fatal_cut_per_line": FATAL_CUT}
 
     reached = scored[~scored["abstain"]].copy()

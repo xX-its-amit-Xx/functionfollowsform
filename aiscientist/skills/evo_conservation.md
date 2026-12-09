@@ -364,7 +364,7 @@ D-053's share.**
 ## Validation and test split: what was actually done
 
 `HIERARCHY.md` asks for a validation box `ffff-val` with targets disjoint from
-`ffff-proto5` (BRCA1, HNRNPU, MED12). **`ffff-val` does not exist yet** — it is an open
+`ffff-proto5` (BRCA1, HNRNPU, MED12). **CORRECTED 2026-12-09 (D-546): ffff-val EXISTS and has since tick 9 - it is the box this project is scored on, with targets EEF2, NF1 and FBXO42. The sentence below was true when written and stale for 450 ticks; what survives is the narrower point that this skill's own table covers none of ffff-val's three genes (D-105), so it was never tuned on them.** The claim as written was: **`ffff-val` does not exist yet** — it is an open
 item in `BACKLOG.md` ("Blocks all skill tuning") and `starter/sandboxes/` holds
 ffff-proto, proto2, proto3, proto4, proto5 and two skeletons, with no ffff-val among
 them. The split was therefore applied at the **gene** level over

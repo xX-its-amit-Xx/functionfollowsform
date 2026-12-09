@@ -38,7 +38,8 @@ RUN IT
     python -P aiscientist/skills/scorability.py --budget-shift --score
     python -P aiscientist/skills/tests/test_scorability.py
 
-MEASURED, on the 44 non-test genes of our own panel (ffff-val does not exist yet, so these are a
+MEASURED, on the 44 non-test genes of our own panel (ffff-val exists - corrected 2026-12-09,
+D-546, this line said it did not - and was not used here, so these are a
 validation SURROGATE that shares instrument, library and cell lines with the test box):
   34 of 34 regression and behavioural checks pass; 29 of 29 adapter and output checks pass.
   The mask used ALONE scores per-gene missense MCC +0.1091 (41 of 44 genes defined) - the test that

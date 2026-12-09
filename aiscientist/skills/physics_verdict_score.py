@@ -24,7 +24,8 @@ WHAT IS BEING MEASURED, and the measure attached to every number
   protein; predicting it is not chemistry and it inflates everything it touches.
 
 THE SPLIT
-  ffff-val does not exist yet (it is the backlog's top blocker), so the validation set
+  ffff-val EXISTS (corrected 2026-12-09, D-546; this line said it did not - true when written,
+  stale for 450 ticks) and was not used for this score, so the validation set
   here is the SURROGATE: the 44 panel genes that are NOT ffff-proto5 targets. Every
   choice was made on those. --with-test then computes the number for the three proto5
   target genes (BRCA1, HNRNPU, MED12) from OUR OWN curated panel rows - the proto5

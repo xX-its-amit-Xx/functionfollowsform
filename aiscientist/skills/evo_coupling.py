@@ -258,7 +258,10 @@ def _base(gene, position):
             "tuned_on": "no sandbox. The statistic was built from alignments only; the only "
                         "label-touching step is coupling_score.py. 'Validation' means the 44 panel "
                         "genes that are not the test box's three target proteins; the validation "
-                        "box ffff-val does not exist yet (aiscientist/BACKLOG.md).",
+                        "box ffff-val EXISTS (corrected 2026-12-09, D-546; this string said it did not, "
+                        "which was true when written and stale for 450 ticks). This skill's own "
+                        "table covers none of its three genes (D-105), so nothing here was tuned "
+                        "on them.",
             "test_box_target_genes": list(TEST_BOX_GENES),
             "test_box_private_read": False,
             "this_gene_is_a_test_box_target": gene in TEST_BOX_GENES,

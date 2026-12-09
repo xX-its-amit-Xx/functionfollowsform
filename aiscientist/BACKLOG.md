@@ -365,6 +365,14 @@ who would read this file or the dashboard, not a commit message.
       ones - **was published on the slider**, which is what that triage was for. Coverage 122 ids;
       **30 entries outstanding** (17 with hits needing a read, 13 with no quoted claim to measure:
       D-032, D-034, D-094, D-118, D-119, D-162, D-202, D-231, D-249, D-254, D-308, D-311, D-317).
+      **D-546 (tick 578) found the worst one yet, and it was not in the archive at all.** D-121
+      recorded correcting a stale sentence - *"ffff-val does not exist yet"*, a present-tense claim
+      about the box we are scored on - in one skill file at tick 58. It was still live in **eight**
+      more: `evo_conservation.md`, `evo_coupling.py`, `evo_coupling_score.json`,
+      `physics_verdict_score.json` and `.py`, `propagate_eval.json` and `.py`, `scorability.py`.
+      **450 ticks, and `aiscientist/skills/` was outside every guard.** All eight corrected in place
+      with the date and the reason; the directory's `.md`, `.py` and `.json` contracts are now inside
+      the guard (45 files), and the dated captures are named rather than edited.
       **And the batch exposed something bigger than the archive:** `sync.sh` had its own page check
       with no notion of a retraction marker, so it printed "RETRACTED CLAIM REPUBLISHED" on every run
       and I had stopped reading it. Removed; `check_retracted_in_records.py` now covers the three

@@ -9,7 +9,7 @@
   "pooled_ceiling_measure": "one guide's fatal call predicting another's, whole panel, POOLED over genes (D-030/D-307). Not measured for this surrogate subset, so it is a reference line, not this subset's own ceiling.",
   "replicate_ceiling": 0.7578,
   "replicate_ceiling_measure": "measured from a true replicate rather than estimated (D-057). Quote scores against this too.",
-  "validation_set": "the 44 panel genes that are NOT proto5 targets; ffff-val does not exist yet (backlog top blocker)",
+  "validation_set": "CORRECTED 2026-12-09 (D-546): ffff-val EXISTS and is the box this project is scored on (EEF2, NF1, FBXO42); this field said it did not, which was true when written and stale for 450 ticks. It was not used for this score. the 44 panel genes that are NOT proto5 targets; ffff-val exists",
   "test_set": "the three proto5 target genes BRCA1, HNRNPU, MED12, from OUR OWN curated panel rows. The box was not run and its private/ not read.",
   "what_this_does_not_cover": [
    "the box's own three-valued label (D-045): this scorer uses the binary control-derived cut, so the two numbers are not interchangeable",

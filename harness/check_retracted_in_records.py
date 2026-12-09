@@ -83,6 +83,19 @@ PAGES = [os.path.join("dashboard", "public", "slider.html"),
          os.path.join("dashboard", "public", "terms.html"),
          os.path.join("dashboard", "public", "index.html")]
 
+# THE SKILLS JOIN AT D-546, because a whole directory of live contracts was outside every check and
+# the triage walked straight into the consequence: eight skill files still asserted "ffff-val does not
+# exist yet" - a present-tense claim about the box this project is scored on, true when written and
+# stale for 450 ticks. A skill is read to be ACTED ON, so a false present-tense statement in one is
+# worse than the same sentence in a tick report.
+# NOT the `.txt` captures in that directory: `evo_coupling_TEST.txt` says in its own first lines that
+# it is a transcript of tests as they ran, with a capture timestamp. A dated log is not edited after
+# the fact (the rule this project applies to its own tick reports), so it is left as written and named
+# in D-546 instead. Same for the dated analysis outputs under `aiscientist/track1-firstprinciples/`.
+SKILL_GLOBS = [os.path.join("aiscientist", "skills", "*.md"),
+               os.path.join("aiscientist", "skills", "*.py"),
+               os.path.join("aiscientist", "skills", "*.json")]
+
 # The boxes themselves (D-509). A record that misdirects work is bad; a box that states a retracted
 # claim is worse, because it is what other people are evaluated against.
 BOX_GLOBS = [
@@ -168,6 +181,9 @@ def html_blocks(text):
 
 def targets():
     files = [r for r in RECORDS + PAGES if os.path.exists(os.path.join(ROOT, r))]
+    for g in SKILL_GLOBS:
+        for p in sorted(glob.glob(os.path.join(ROOT, g))):
+            files.append(os.path.relpath(p, ROOT))
     for g in BOX_GLOBS:
         for p in sorted(glob.glob(os.path.join(ROOT, g))):
             files.append(os.path.relpath(p, ROOT))
@@ -201,8 +217,10 @@ def main():
             skipped += 1
 
     npages = len([f for f in files if f.endswith(".html")])
+    nskills = len([f for f in files if f.replace("\\", "/").startswith("aiscientist/skills/")])
+    nboxes = len(files) - len(RECORDS) - npages - nskills
     print(f"  {len(pairs)} sentinels x {len(files)} files ({len(RECORDS)} records + {npages} "
-          f"published pages + {len(files) - len(RECORDS) - npages} box files): {len(live)} LIVE, "
+          f"published pages + {nskills} skill contracts + {nboxes} box files): {len(live)} LIVE, "
           f"{dead} quoted inside a closed or marked-retracted block")
     if skipped:
         print(f"    {skipped} sentinel(s) carry a SCOPE and were checked only against their own box")
