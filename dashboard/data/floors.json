@@ -180,6 +180,11 @@
     "kid": "The name of one instruction in the catalogue, whose protein switches off a family of drugs - so someone with less of it gets a bigger dose than the label intended.",
     "why": "The second protein in the abundance experiment, and the clearest case where a half-working enzyme is a prescribing problem rather than a disease: 777 of its changes were found likely unable to inactivate thiopurine drugs. It is also the sturdier of the two proteins measured, melting near 60 degrees Celsius against PTEN's 40.3, which is the card's point about margin."
   },
+  "IDH1": {
+    "floor": "primitive",
+    "kid": "The name of one instruction in the catalogue, for an enzyme that performs one step of the cell's fuel-burning chemistry - and whose mutant form makes a substance the body cannot deal with.",
+    "why": "The textbook case of a new activity. A change at one residue of its active site costs the enzyme its normal reaction and lets it make 2-hydroxyglutarate, which healthy cells do not. Only one of the two copies is mutated in these tumours - the genetic clue that the mutant is doing something rather than failing - and people born unable to clear that molecule have raised brain-tumour risk."
+  },
   "_aliases": {
     "haploinsufficiency": [
       "haploinsufficient"
