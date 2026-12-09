@@ -103,14 +103,20 @@ who would read this file or the dashboard, not a commit message.
       **The lesson worth keeping: a warning your own build prints on every run is not an item in a
       queue, so it is never anybody's turn.** D-482's lesson one layer out.
 
-- [ ] **MINE, BUT IT NEEDS AN EDITOR RATHER THAN A SCRIPT (D-506): 18 paragraphs remain over 80 words,
-      540 words of excess.** 17 are **single sentences longer than 80 words** inside panel 08, plus one
-      99-word block. A greedy sentence split cannot help: the only cut points left are semicolons and
-      em dashes, and cutting there leaves a paragraph ending in `;`, which is rewriting someone's prose
-      rather than reflowing it.
-      **My default:** leave them. Reflowing is mechanical and safe; rewording someone else's sentences
-      to hit a word count is a change of voice, and the remaining 540 words are 2.3% of the page's text.
-      Say the word and I will reword panel 08's longest dozen.
+- [x] **DONE AT D-528 (tick 561), AND THE REASON IT SAT HERE FOR 24 TICKS WAS A PREMISE OF MINE THAT
+      WAS WRONG.** 18 paragraphs over 80 words became 40 paragraphs, excess 540 words down to **7**,
+      worst 329 down to **87**, and **not one word was changed, added or removed** -
+      `harness/split_long_paragraphs.py` cuts at sentence boundaries and repairs inline tags across a
+      cut, so `<b>A. B.</b>` becomes two paragraphs each with its own `<b>`.
+      **RETRACTED, the claim that made this look impossible** (sentinel under D-528): this item said 17
+      of the 18 were single sentences over the limit and that a sentence split therefore could not
+      help. **Measured: zero of the 18 were single sentences** - 2 to 19 sentences each, and only 2
+      contained a sentence over 80 words. The remedy was the reflow this item itself called mechanical
+      and safe; I had ruled it out on an unmeasured count and then defaulted to leaving it.
+      **What survives, and the original conclusion is right about it:** ONE 87-word sentence remains,
+      joined by `because` and `while` with its only cut points a colon and em dashes. Cutting there
+      needs an editor rather than a script. 7 words of excess, 0.03% of the page's text.
+      **My default:** leave that one. Say the word and I will reword it.
 
 - [x] **CLOSED BY ME, NOT BY AMIT (D-507, tick 538). The answer is NO, and the fact reversed my own
       default.** I should not have asked: reversible, cheap, clear default means I decide and log it.

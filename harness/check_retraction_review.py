@@ -26,8 +26,17 @@ TWO CHECKS, and the second is the one whose absence caused the failure:
 
 Read-only. Exit 1 if anything is unreviewed or the watermark is stale beyond the threshold.
 
-WHAT IT CANNOT DO. It matches HEADINGS by keyword, so a correction whose heading avoids every keyword
-is invisible to it, and it cannot tell whether a sentinel's wording actually covers the claim - the
+  3. THE SAME KEYWORDS AGAINST THE ENTRY'S BODY, added at D-528 - because the heading-only limitation
+     below was documented from the start and had never been MEASURED. At tick 561, with the watermark
+     at D-501, this script printed "no unreviewed correction-flavoured entries past the watermark"
+     while THIRTEEN of the 26 entries past it announced a correction in their body text and carried no
+     row: D-502's false safety argument, D-512's wrong test threshold, D-515's false "current",
+     D-522's narrowing of D-520, and nine more. A documented limitation that nobody has counted is
+     still a false sense of coverage. The body check is noisier on purpose - D-524 matches only
+     because `exception_request: False` is a field VALUE - and a row saying "the keyword matched a
+     literal, here is why" is a real review rather than a nuisance.
+
+WHAT IT CANNOT DO. It cannot tell whether a sentinel's wording actually covers the claim - the
 failure of tick 472, where "stated labelling rule is wrong" did not match "the box's own prose is the
 one that is wrong". It flags work to be done by hand; it does not do that work.
 """
@@ -61,6 +70,9 @@ def main():
     covered = set(re.findall(r"^(?:#\s*)?(?:EXEMPT\t)?D-(\d+[a-z]?)\t", tsv, re.M))
 
     dec = io.open(DEC, encoding="utf-8").read()
+    # Each entry's own body, so check 3 can read what the heading leaves out (D-528).
+    chunks = re.split(r"^## D-(\d+[a-z]?) ", dec, flags=re.M)
+    bodies = {chunks[i]: chunks[i + 1] for i in range(1, len(chunks) - 1, 2)}
     heads = re.findall(r"^## D-(\d+[a-z]?) \([^)]*\): (.+)$", dec, re.M)
     numeric = [int(i) for i, _h in heads if re.match(r"^\d+$", i)]
     newest = max(numeric) if numeric else 0
@@ -91,7 +103,23 @@ def main():
         print("    Each needs a sentinel (the retracted wording) or an EXEMPT row saying why not.")
         bad += len(unreviewed)
     else:
-        print("  no unreviewed correction-flavoured entries past the watermark.")
+        print("  no unreviewed correction-flavoured entries past the watermark (by heading).")
+
+    # check 3 (D-528): the same keywords against the BODY, which is where most corrections are stated.
+    body_only = [(i, h) for i, h in heads
+                 if re.match(r"^\d+$", i) and int(i) > wm and i not in covered
+                 and not KEYWORDS.search(h) and KEYWORDS.search(bodies.get(i, ""))]
+    if body_only:
+        print(f"  {len(body_only)} ENTRIES WHOSE BODY ANNOUNCES A CORRECTION THEIR HEADING DOES NOT,")
+        print("  past the watermark and with no row:")
+        for i, h in body_only:
+            hit = KEYWORDS.search(bodies[i]).group(0)
+            print(f"    D-{i}  [{hit}]  {' '.join(h.split())[:92]}")
+        print("    Same remedy: a sentinel, or an EXEMPT row saying why none is needed - including")
+        print("    \"the keyword matched a literal and not a retraction\", which is itself a review.")
+        bad += len(body_only)
+    else:
+        print("  no unreviewed correction-flavoured entries past the watermark (by body).")
 
     if bad:
         print("\n  A hand-maintained sentinel list only stays honest if something counts what is")
