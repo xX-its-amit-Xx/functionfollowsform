@@ -467,3 +467,43 @@ def test_every_card_leaves_its_shallowest_line_outside_the_disclosures():
         before = c.split("<details", 1)[0]
         assert '<p class="kid">' in before, "a card's kid line is inside a disclosure, so it is not findable"
         assert "<h3" in before, "a card's name is inside a disclosure"
+
+
+# ---------------------------------------------------------------------------------------------------
+# D-531. The card renderer escaped the HTML its authors wrote, so `<b>` reached the reader as the
+# literal characters `<b>` and `&mdash;` as `&amp;mdash;`. THREE FINISHED CARDS SHIPPED THAT WAY FOR
+# 20 TICKS - 153 escaped bold tags and 9 escaped italics on the live page - and every test in this
+# file passed throughout, because they all checked structure, citations and closure. None of them
+# looked at whether the markup RENDERED. These two do, and the second is what makes it safe to stop
+# escaping: the blocks are trusted only because a test says what they may contain.
+ESCAPED_MARKUP = ("&lt;b&gt;", "&lt;/b&gt;", "&lt;i&gt;", "&lt;em&gt;", "&lt;details",
+                  "&lt;summary", "&lt;p&gt;", "&lt;div", "&lt;a ", "&amp;mdash;", "&amp;ldquo;",
+                  "&amp;rdquo;", "&amp;nbsp;")
+ALLOWED_TAGS = {"b", "i", "em", "strong", "code", "a", "details", "summary", "div", "p", "br", "span"}
+
+
+def test_authored_markup_reaches_the_reader_as_markup():
+    found = {s: T.count(s) for s in ESCAPED_MARKUP if s in T}
+    assert not found, (
+        f"escaped markup is visible on the page: {found}. The reader sees the angle brackets.")
+
+
+def test_card_blocks_contain_only_a_whitelist_of_tags_and_no_handlers():
+    """The safety half of not escaping. The blocks are our own file, so the risk is not an attacker -
+    it is a stray tag that breaks the page's structure, or a copied-in script. Both are cheap to
+    forbid outright."""
+    raw = CARDS.read_text(encoding="utf-8")
+    assert "<script" not in raw.lower() and "javascript:" not in raw.lower(), (
+        "a script or a javascript: URL in the card data, which is now rendered unescaped")
+    assert not re.search(r'\son[a-z]+\s*=', raw), "an inline event handler in the card data"
+    data = json.loads(raw)
+    for term, card in data.items():
+        if term.startswith("_") or not isinstance(card, dict):
+            continue
+        for key, body in card.items():
+            if not isinstance(body, dict):
+                continue
+            for b in body.get("blocks", []):
+                for tag in re.findall(r"</?([a-zA-Z][a-zA-Z0-9]*)", b):
+                    assert tag.lower() in ALLOWED_TAGS, (
+                        f"{term} layer {key} uses <{tag}>, which is not in the card whitelist")

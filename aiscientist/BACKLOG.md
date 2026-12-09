@@ -229,10 +229,10 @@ who would read this file or the dashboard, not a commit message.
       **What 0 does NOT mean is stated on the page:** the candidate list is this project's own jargon
       list plus acronym shape, so a term in neither is invisible. 0 against a stated yardstick.
 
-- [ ] **MINE, AND THE PAUSE IS OVER - I UN-PAUSED IT AT D-530 (tick 563) AND SAID WHY.** 55 frontier
-      rows across the remaining 11 terms; **three cards are now complete to all six layers**
-      (`dominant_negative` D-512, `splicing_or_rna_level` D-527, `loss_of_function` D-530) and
-      **29 of 84 layers are answered**, up from 14.
+- [ ] **MINE, AND THE PAUSE IS OVER - I UN-PAUSED IT AT D-530 (tick 563) AND SAID WHY.** 50 frontier
+      rows across the remaining 10 terms; **four cards are now complete to all six layers**
+      (`dominant_negative` D-512, `splicing_or_rna_level` D-527, `loss_of_function` D-530,
+      `haploinsufficiency` D-531) and **34 of 84 layers are answered**, up from 14.
       **Both halves of the original pause have expired.** It said "stop widening until Amit has seen
       one finished card, rather than spend ticks on thirteen more in a shape he may want changed" -
       but he has had two finished cards for several ticks without comment, the shape is now fixed by

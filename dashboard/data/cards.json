@@ -271,6 +271,131 @@
       ]
     }
   },
+  "haploinsufficiency": {
+    "2": {
+      "intro": "Three contrasts from one catalogue of a million people's deletions and duplications. All three are called haploinsufficiency, and they differ in how reliably it bites, in whether the opposite dose is worse, and in whether anyone measured the gene at all.",
+      "blocks": [
+        "<b>The catalogue.</b> Rare deletions and duplications from nearly <b>one million</b> people were harmonised and meta-analysed across <b>54</b> disorders, which defined <b>163</b> stretches of the genome whose dosage matters for at least one of them. A model trained on those stretches then scored every gene on the numbered chromosomes, predicting <b>2,987</b> deletion-sensitive and <b>1,559</b> duplication-sensitive genes.",
+        "<b>Contrast one: the population and the clinic point at the same genes.</b> The 77 deletion stretches in the consensus set overlap genes that are <b>34% more depleted</b> of protein-truncating changes in ordinary people than chance would give - average lowest tolerance score <b>0.25</b> observed against <b>0.37</b> expected. Two completely different measurements, one from patients and one from healthy populations, agree.",
+        "<b>Contrast two: the same word covers a forty-fold range in how reliably it causes disease.</b> Splitting those stretches by effect size, the top third carry a mean odds ratio of <b>444.0</b> and the bottom third <b>10.3</b>. Both are dosage-sensitive. One is nearly a diagnosis and the other is a risk factor, and the label does not distinguish them.",
+        "<b>Contrast three: most of it happens outside the famous syndromes.</b> Excluding every known deletion or duplication syndrome, deletions that hit constrained genes still carry significant risk in <b>39 of 54</b> conditions - but with a median odds ratio of <b>1.38</b> against <b>3.38</b> for the named syndromes. The mechanism is common; the large effects are rare.",
+        "<b>So the three readings disagree about what \"haploinsufficient\" promises.</b> It is a statement that dose matters. <b>It is not a statement about how much, how reliably, or in which direction</b> - and 648 of the genes in that catalogue are sensitive to having too many copies rather than too few."
+      ],
+      "sources": [
+        {
+          "cite": "\"A cross-disorder dosage sensitivity map of the human genome\", Cell 2022 (PubMed 35917817; lead contact M. E. Talkowski)",
+          "doi": "10.1016/j.cell.2022.06.036",
+          "read": "PART",
+          "note": "Read on 2026-12-09 through PubMed Central (PMC9742861; record and text retrieved from PubMed): the summary, the results passage on disease risk from rare deletions and duplications, the passage on what the deletion segments overlap, and the discussion passage on what distinguishes the two kinds of dosage sensitivity. Not the whole paper - the methods and most figures were not read, so nothing is claimed here about what the study did not find. The retrieved text carried no byline, so this citation gives the title, the identifier and the lead contact named in the paper's own availability section rather than an author list we did not read."
+        }
+      ]
+    },
+    "3": {
+      "intro": "The distribution, from two named datasets - and the thing worth noticing is that the population-genetics measure everyone uses IS a haploinsufficiency measure, by its own authors' definition.",
+      "blocks": [
+        "<b>The measure is the mechanism.</b> The standard constraint score counts how many gene-breaking changes a gene is missing from a healthy population. Its authors state plainly that it detects selection against having <b>one</b> copy broken, not two. So a constrained gene is, by construction, a gene where one working copy was not enough for the carriers' ancestors.",
+        "<b>And that distribution is continuous.</b> Across 141,456 people the median gene shows <b>48%</b> of the gene-breaking changes expected from mutation alone, with genes binned into ten groups of about 1,920 and the most constrained tenth near <b>6%</b>. There is no line between haploinsufficient and not; there is a gradient, and clinical practice draws a line across it - commonly at a score of <b>0.38</b>.",
+        "<b>The two measures line up where they should.</b> Known haploinsufficient gene sets concentrate in the most constrained groups; genes whose disease mechanism needs both copies broken sit in the middle, where selection on one copy is real but weak; smell receptors are almost unconstrained.",
+        "<b>What the bar chart shows, and what it does not.</b> Most of the measurable effect of a deletion still comes from the named syndromes rather than from constrained genes elsewhere. That is a statement about effect size, not about frequency: the common case is small effects spread across many genes."
+      ],
+      "figure": {
+        "kind": "grouped_bars",
+        "title": "How much risk a rare deletion carries, inside and outside the named syndromes",
+        "caption": "Median odds ratio across the phenotypes where the effect was significant. The named deletion and duplication syndromes carry most of the measurable effect; deletions hitting constrained genes elsewhere carry a real but much smaller one, in 39 of 54 conditions. Both are dosage sensitivity; only one looks like a diagnosis.",
+        "unit": "median odds ratio (1 = no excess risk)",
+        "series": [
+          {
+            "label": "median odds ratio",
+            "values": [
+              3.38,
+              1.38
+            ]
+          }
+        ],
+        "groups": [
+          "named syndromes",
+          "constrained genes elsewhere"
+        ],
+        "source_index": 0
+      },
+      "sources": [
+        {
+          "cite": "\"A cross-disorder dosage sensitivity map of the human genome\", Cell 2022 (PubMed 35917817; lead contact M. E. Talkowski)",
+          "doi": "10.1016/j.cell.2022.06.036",
+          "read": "PART",
+          "note": "Read on 2026-12-09 through PubMed Central (PMC9742861; record and text retrieved from PubMed): the summary, the results passage on disease risk from rare deletions and duplications, the passage on what the deletion segments overlap, and the discussion passage on what distinguishes the two kinds of dosage sensitivity. Not the whole paper - the methods and most figures were not read, so nothing is claimed here about what the study did not find. The retrieved text carried no byline, so this citation gives the title, the identifier and the lead contact named in the paper's own availability section rather than an author list we did not read."
+        },
+        {
+          "cite": "Karczewski KJ, Francioli LC, ... MacArthur DG, and the Genome Aggregation Database Consortium. Nature 2020;581:434-443",
+          "doi": "10.1038/s41586-020-2308-7",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC7334197; record and text retrieved from PubMed). Cited here for the point the authors make explicitly: their metric detects selection against ONE broken copy, which is this card's mechanism, and not against having both broken."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Four places this breaks, and the first one is our own instrument: the screen this project scores cannot see haploinsufficiency at all.",
+      "blocks": [
+        "<b>Our own panel cannot measure it, and that is a fact about the cells.</b> HAP1 carries mostly <b>one</b> copy of each gene. An edit there removes the only copy, so what we observe is complete loss rather than half dosage - the opposite of the situation this card describes. A death in HAP1 is evidence that the gene is needed, not that one copy is insufficient.",
+        "<b>A deletion score says nothing about duplications.</b> Of the genes in the cross-disorder catalogue, <b>648</b> are predicted sensitive only to having extra copies. Reading a deletion-intolerance score as \"dosage-sensitive\" and then applying it to a duplication is a category error that the numbers themselves refuse.",
+        "<b>The 2,987 are a model's predictions, not measurements of those genes.</b> They come from an ensemble machine-learning model trained on the segments that reached significance. For any single gene the score is a hypothesis to test, and the authors present it as a resource for prioritisation rather than as a diagnosis.",
+        "<b>And the score is blind in the same two ways the loss-of-function card describes:</b> selection cannot see a phenotype that arrives after reproductive age, and a gene too small to accumulate expected changes cannot be scored at all. A gene can therefore look dose-tolerant because nobody could measure it."
+      ],
+      "sources": [
+        {
+          "cite": "\"A cross-disorder dosage sensitivity map of the human genome\", Cell 2022 (PubMed 35917817; lead contact M. E. Talkowski)",
+          "doi": "10.1016/j.cell.2022.06.036",
+          "read": "PART",
+          "note": "Read on 2026-12-09 through PubMed Central (PMC9742861; record and text retrieved from PubMed): the summary, the results passage on disease risk from rare deletions and duplications, the passage on what the deletion segments overlap, and the discussion passage on what distinguishes the two kinds of dosage sensitivity. Not the whole paper - the methods and most figures were not read, so nothing is claimed here about what the study did not find. The retrieved text carried no byline, so this citation gives the title, the identifier and the lead contact named in the paper's own availability section rather than an author list we did not read."
+        },
+        {
+          "cite": "Karczewski KJ, Francioli LC, ... MacArthur DG, and the Genome Aggregation Database Consortium. Nature 2020;581:434-443",
+          "doi": "10.1038/s41586-020-2308-7",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC7334197; record and text retrieved from PubMed). Cited here for the point the authors make explicitly: their metric detects selection against ONE broken copy, which is this card's mechanism, and not against having both broken."
+        },
+        {
+          "cite": "This box's own screen, five cell lines including the near-haploid HAP1",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurements, published across the dashboard's panel 08. The limitation on this card is a fact about the instrument, not a result: HAP1 carries mostly one copy of each gene, so an edit there has no second copy to hide behind."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place the same principle shows up.",
+      "blocks": [
+        "<b>The strange result: you can predict dosage sensitivity from a gene's neighbourhood, without knowing what its protein does.</b> In the cross-disorder model, the genes predicted deletion-sensitive tend to be <b>larger</b>, to sit <b>farther from their neighbours</b>, and to be surrounded by stretches of DNA poised to switch them on. The authors call that the archetype of a critical developmental gene.",
+        "<b>Why that is not a coincidence, mechanically.</b> A gene regulated by many distant switches, differently in each tissue and at each stage, needs empty space around it to hold them. Its output is a <i>level</i> that other genes read, tuned rather than switched. Halve the number of working copies and you halve a signal that the next step in the chain treats as a measurement.",
+        "<b>The generalisable principle: sensitivity to dose is a property of the control system, not of the component.</b> A light switch does not care how hard you press it; a volume knob is nothing but dose. Knowing what a part is made of tells you less about its dose sensitivity than knowing how its output is read.",
+        "<b>The same shape appears in anything with a setting rather than a flag.</b> Halving a timeout changes behaviour where the value is read as a level and changes nothing where it is read as on-or-off. <b>The signature is that the sensitive cases cluster by how the output is consumed, not by what produces it</b> - which is why a class label read off protein chemistry cannot predict this."
+      ],
+      "sources": [
+        {
+          "cite": "\"A cross-disorder dosage sensitivity map of the human genome\", Cell 2022 (PubMed 35917817; lead contact M. E. Talkowski)",
+          "doi": "10.1016/j.cell.2022.06.036",
+          "read": "PART",
+          "note": "Read on 2026-12-09 through PubMed Central (PMC9742861; record and text retrieved from PubMed): the summary, the results passage on disease risk from rare deletions and duplications, the passage on what the deletion segments overlap, and the discussion passage on what distinguishes the two kinds of dosage sensitivity. Not the whole paper - the methods and most figures were not read, so nothing is claimed here about what the study did not find. The retrieved text carried no byline, so this citation gives the title, the identifier and the lead contact named in the paper's own availability section rather than an author list we did not read."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown. You need layers 2, 4 and 5 together.",
+      "blocks": [
+        "<b>The question.</b> A gene scores in the top tenth for deletion intolerance. A patient turns up with a <i>duplication</i> covering it, and the clinic asks whether that explains their condition.",
+        "<b>What does the deletion score let you say, and what would you have to look up instead?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>Almost nothing, and the thing to look up is the duplication score for that gene, which is a separate number.</b></p><p><b>From layer 2:</b> the same catalogue predicts 2,987 deletion-sensitive and 1,559 duplication-sensitive genes, and <b>648 of the duplication-sensitive ones are not deletion-sensitive at all</b>. The two properties overlap but are not the same property, so one score does not stand in for the other.</p><p><b>From layer 5, why they come apart:</b> if what matters is a level that downstream genes read, then too much and too little are different failures, and a control system can be robust to one and not the other. Deletion intolerance says the level must not fall; it says nothing about a ceiling.</p><p><b>From layer 4, the two cautions that survive even with the right score in hand:</b> the score is a model's prediction for that gene rather than a measurement of it, and dosage sensitivity spans a forty-fold range in penetrance - a mean odds ratio of 444.0 in the highest third of segments against 10.3 in the lowest. A real score still does not tell you this patient's answer.</p><p><b>And what would settle it</b> is the thing the catalogue was built from: whether people with the same duplication are enriched for the same condition. That is a cohort question, not a question about this gene's protein.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "\"A cross-disorder dosage sensitivity map of the human genome\", Cell 2022 (PubMed 35917817; lead contact M. E. Talkowski)",
+          "doi": "10.1016/j.cell.2022.06.036",
+          "read": "PART",
+          "note": "Read on 2026-12-09 through PubMed Central (PMC9742861; record and text retrieved from PubMed): the summary, the results passage on disease risk from rare deletions and duplications, the passage on what the deletion segments overlap, and the discussion passage on what distinguishes the two kinds of dosage sensitivity. Not the whole paper - the methods and most figures were not read, so nothing is claimed here about what the study did not find. The retrieved text carried no byline, so this citation gives the title, the identifier and the lead contact named in the paper's own availability section rather than an author list we did not read."
+        }
+      ]
+    }
+  },
   "gain_of_function": {
     "related": "Compare <b>dominant negative</b>. Both are ways of not being a simple loss, and both are missed by the standard predictors, but they separate structurally: dominant-negative changes concentrate at the surfaces where proteins touch, while gain-of-function changes show little such enrichment."
   },

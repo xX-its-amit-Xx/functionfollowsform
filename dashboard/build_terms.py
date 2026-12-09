@@ -104,8 +104,19 @@ def link_terms(text, all_names, self_name):
 
     Longest names first so `dominant_negative_or_toxic_gain` is not eaten by `dominant_negative`. Matching
     is on the human-readable form, case-insensitive, at word boundaries, and each name is linked once -
-    a paragraph that links the same word six times is noise, not navigation."""
-    out = esc(text)
+    a paragraph that links the same word six times is noise, not navigation.
+
+    CARD TEXT IS AUTHORED HTML AND IS NO LONGER ESCAPED (D-531). This function used to run `esc()` over
+    the whole block, so every `<b>` an author wrote in `cards.json` reached the reader as the literal
+    characters `<b>`, and `&mdash;` as `&amp;mdash;`. **Three finished cards shipped that way for 20
+    ticks** - 153 escaped bold tags on the live page - because every test here checked structure,
+    citations and closure, and none checked whether the markup RENDERED. The blocks are our own file,
+    not user input; `tests/test_terms_page.py` now asserts a tag whitelist on that file and zero
+    escaped tags on the page, which is the pair of checks that makes not escaping safe.
+
+    One consequence: with live markup, a term name can occur INSIDE a tag (`href="#t-loss-of-function"`).
+    Linking there would produce broken HTML, so matches inside a tag are skipped."""
+    out = text
     done = set()
     for name in sorted(all_names, key=len, reverse=True):
         if name == self_name or name in done:
@@ -115,8 +126,14 @@ def link_terms(text, all_names, self_name):
         # card a dead end - and the crawler the spec asked for is what found it. Separators are now
         # interchangeable: space, hyphen or underscore.
         human = r"[\s_-]+".join(re.escape(w) for w in pretty(name).split())
-        pat = re.compile(r"(?<![\w>-])(" + human + r")(?![\w-])", re.I)
-        m = pat.search(out)
+        # `>` was in this lookbehind to keep a link out of a tag, back when the text arrived escaped.
+        # With live markup (D-531) that guard became a bug: a term written immediately after `<b>` is
+        # preceded by `>`, so EVERY bold lead-in term went unlinked and four cards became dead ends
+        # again - the D-513 failure, by a different route. The tag-span check below is the real guard.
+        pat = re.compile(r"(?<![\w-])(" + human + r")(?![\w-])", re.I)
+        tags = [(t.start(), t.end()) for t in re.finditer(r"<[^>]*>", out)]
+        m = next((x for x in pat.finditer(out)
+                  if not any(a <= x.start() < b for a, b in tags)), None)
         if not m:
             continue
         out = out[:m.start()] + f'<a href="#{slug(name)}">{m.group(1)}</a>' + out[m.end():]
