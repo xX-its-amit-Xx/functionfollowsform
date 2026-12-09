@@ -1,0 +1,109 @@
+{
+  "_what": "Per-term content for layers 2 to 6 of the deep-clickable cards. Layer 1 comes from vocabulary.json.",
+  "_why_separate": "vocabulary.json is pinned to the box's own public.json and tested for exact equality with it. These layers are research we add, at our own pace, for one term at a time. Mixing them would make that equality test meaningless. A term absent here simply has frontier rows, which is what D-511 built the page to show.",
+  "_read_method_rule": "Every source carries exactly one read-method tag: FULL, PART, ABSTRACT, SCAN, SUMMARY, SECONDHAND, DATABASE-RECORD, OWN-COMPUTATION or NOT-OPENED. The tag is a fact about how WE read it in the run that added it, not about the paper. A claim may be called verified only if at least one source was read FULL, PART or SCAN for the passage it rests on.",
+  "_attribution": "Article metadata and full text retrieved from PubMed and PubMed Central. DOI links are carried with every citation on the rendered page.",
+  "dominant_negative": {
+    "2": {
+      "intro": "Three real instances, and the contrast between them is the content. All three are called dominant negative. The poisoning happens somewhere different in each.",
+      "blocks": [
+        "<b>p53, the tumour suppressor.</b> A missense change in one copy can block the protein made by the healthy copy. p53 works as a group of four joined together, so one faulty member is built into the group and the group then reads DNA wrongly. The review covering this describes more than 2,000 distinct mutant p53 proteins, and argues the loss-of-function, gain-of-function and dominant-negative labels are not independent categories but a continuum.",
+        "<b>Von Willebrand factor, the clotting protein, change Cys1149Arg.</b> Here the faulty copy and the healthy copy pair up inside the cell's assembly compartment and the pair is then destroyed by the cell's own disposal machinery. Nothing reaches the bloodstream to work badly - it never arrives at all. The authors propose this as a general route for dominant changes in any protein built from several subunits.",
+        "<b>PEX6, in this box's own data.</b> Two single swaps, T333I and G505R, each leaving a complete protein, kill all five cell lines - while six changes that cut the protein short kill only one line. PEX6 is a ring-shaped motor built of six subunits; a complete but faulty subunit can take its place in the ring and stall it, where a missing subunit leaves a gap the cell can work around.",
+        "<b>So the contrast: the same label, three different places the damage lands.</b> p53 is poisoned <i>at the working surface</i> - the complex assembles and binds the wrong DNA. Von Willebrand factor is poisoned <i>in quality control</i> - both copies are thrown away before use. PEX6 is poisoned <i>in the motor cycle</i> - the subunit is present and correctly folded, and the machine still jams. A card that only listed three dominant-negative genes would teach none of this."
+      ],
+      "sources": [
+        {
+          "cite": "Stiewe T, Haran TE. Drug Resist Updat 2018;38:27-43",
+          "doi": "10.1016/j.drup.2018.05.001",
+          "read": "ABSTRACT",
+          "note": "The counts and the continuum argument are stated in the abstract. The full text was not read, so what the review does NOT claim is not known to us."
+        },
+        {
+          "cite": "Bodó I, Katsumi A, Tuley EA, Eikenboom JC, Dong Z, Sadler JE. Blood 2001;98(10):2973-9",
+          "doi": "10.1182/blood.v98.10.2973",
+          "read": "ABSTRACT",
+          "note": "Heterodimerisation in the endoplasmic reticulum followed by proteasomal degradation, and the proposal that this generalises to other multisubunit proteins, are both in the abstract."
+        },
+        {
+          "cite": "This box's own screen, nine PEX6 changes across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, not a published finding. It has three competing explanations on record and is not settled - see the dashboard's panel 14."
+        }
+      ]
+    },
+    "3": {
+      "intro": "What dominant-negative changes look like in bulk, from one named dataset, read in full.",
+      "blocks": [
+        "<b>The dataset.</b> Missense changes mapped onto three-dimensional protein structures across <b>1,261</b> genes known to cause inherited disease: <b>13,050</b> changes labelled disease-causing in ClinVar, against <b>211,266</b> changes seen in gnomAD v2.1 across more than 140,000 people, which serve as the comparison group.",
+        "<b>The headline trend: dominant-negative changes sit at the joins.</b> <b>45%</b> of them fall at a surface where one protein touches another. Gain-of-function changes show little such enrichment. That is the structural signature of the mechanism - to poison a partner you have to be touching it.",
+        "<b>And they are MILDER than you would guess.</b> Ranked by predicted damage to the protein's own stability, loss-of-function changes are the most damaging; dominant-negative and gain-of-function changes sit between those and the general population. A change that wrecks the fold destroys the protein, and a destroyed protein cannot poison anything.",
+        "<b>The measurement only appears if you model the whole complex.</b> Computing predicted stability change on the isolated subunit gives dominant-negative changes 2.66 kcal/mol; computing it on the full assembled complex gives <b>3.32</b>. Gain-of-function barely moves, 2.42 to 2.65. <b>The effect is invisible in a model of one protein alone</b>, which is the same lesson as the mechanism itself."
+      ],
+      "sources": [
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "Full text read from PubMed Central (PMC9259657) on 2026-12-09. The dataset sizes, the 45% interface figure and both kcal/mol pairs are quoted from the Results."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Where the trend breaks, and what puts those cases off it.",
+      "blocks": [
+        "<b>The majority are the outlier.</b> If 45% of dominant-negative changes sit at an interface, <b>55% do not</b> - so the structural signature is a tendency, not a test. A variant away from every interface can still be dominant negative, and the trend cannot rule it out.",
+        "<b>The enrichment is partly a fact about which proteins, not which positions.</b> The same work notes that dominant-negative changes are more often found in proteins that work in complexes at all. Some of the interface enrichment is therefore inherited from the choice of gene rather than from the choice of residue - the authors say so themselves, and a reader who took 45% as a per-residue property would overread it.",
+        "<b>Our own PEX6 pair is an outlier in the opposite direction.</b> The bulk trend says dominant-negative changes are gentler on the fold than loss-of-function ones. Our two are <b>more</b> lethal than the truncations in the same gene - lethal in five lines against one. If that holds up it is not a counterexample to the trend but a different regime: a motor that jams may be worse than a motor that is absent, which no stability measure would show."
+      ],
+      "sources": [
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "The caveat that dominant-negative mutations are more likely to be found in protein complexes is the authors' own, in the same passage as the 45%."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place that principle shows up.",
+      "blocks": [
+        "<b>The strange result: the standard tools get worse, not better, on these.</b> Nearly every computational variant-effect predictor tested performed <b>worse</b> on dominant-negative and gain-of-function changes than on loss-of-function ones - including predictors built on evolutionary conservation alone. These are severe, disease-causing changes at conserved positions, and the tools that are supposed to find severe changes find them less well.",
+        "<b>Why, mechanically.</b> Those predictors are calibrated on one question: does this substitution damage the protein? A dominant-negative change is defined by a different question: does this protein, still intact, now damage its partner? A tool that only scores the first question is not slightly wrong about the second - it is measuring something else.",
+        "<b>It explains a result of our own.</b> We measured SIFT, which reads conservation across species and nothing else, against cell fate on 1,147 changes in this screen: correlation <b>-0.0043</b>, interval [-0.067, +0.051] - indistinguishable from chance. We had explained that as conservation answering the wrong question. This work shows the shortfall is systematic and concentrated exactly in the non-loss-of-function classes.",
+        "<b>The generalisable principle: a measure calibrated on the part cannot see damage that happens between parts.</b> It appears wherever a system is scored component by component. A test suite that checks each module in isolation and passes while the integration fails is the same error in software; a safety case that certifies each component and misses the interaction between two is the same error in engineering. <b>The signature is always that the measure looks fine and the system does not.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "\"nearly all the VEPs we tested perform worse on DN and GOF mutations\" - the authors' own summary of their result."
+        },
+        {
+          "cite": "This box's own screen, SIFT against cell fate on 1,147 changes",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 08."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown. You need layers 3 to 5 together.",
+      "blocks": [
+        "<b>The question.</b> One gene, two different missense changes, both called damaging by a conservation-based predictor, with almost identical scores.",
+        "Change A sits where several other known disease-causing changes cluster around it in three dimensions. Change B sits alone, far from any other known change. <b>Which is the better candidate for a dominant-negative mechanism, and why?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>Change A, the clustered one.</b> Three things from this card have to be combined. <b>From layer 3:</b> a dominant-negative change works through a specific contact surface, so these changes concentrate where that surface is rather than scattering through the fold.</p><p><b>From layer 5:</b> the predictor scores cannot separate them, because both predictors and conservation answer \"does this break the protein\" and neither asks \"does this protein now break its partner\" - so equal scores carry no information about mechanism here. <b>From layer 4:</b> it is a tendency and not a test, so the right answer is a ranking of candidates, not a diagnosis.</p><p><b>The same work tested exactly this</b> and reports that dominant-negative and gain-of-function changes tend to cluster in three-dimensional space while loss-of-function changes do not - which is what makes clustering usable as a signal when the predictor scores are not.</p><p><b>And the honest limit:</b> that is their finding on their dataset. <b>We have not tested spatial clustering in this box</b>, so for our screen it is a prediction to check, not a result to cite.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "The three-dimensional clustering result is a section of the Results; we read it, and have not reproduced it on our own data."
+        }
+      ]
+    }
+  }
+}

@@ -63,6 +63,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "dashboard", "data", "vocabulary.json")
+CARDS = os.path.join(ROOT, "dashboard", "data", "cards.json")
 OUT = os.path.join(ROOT, "dashboard", "public", "terms.html")
 
 TIERS = [("tier1_consequence", "Tier one - what the change DID to the protein"),
@@ -118,16 +119,45 @@ def link_terms(text, all_names, self_name):
     return out
 
 
-def layer_content(n, term):
-    """What we can honestly put in layer n, or None meaning frontier. See the module docstring."""
+def read_tag(read):
+    """A source's read method, rendered so it travels with the claim rather than sitting in a footnote.
+
+    `teach-it`: a finding specific to one paper can never be stronger than the read of that paper, so a
+    FULL read and an ABSTRACT read must not look the same on the page."""
+    strong = read in ("FULL", "PART", "SCAN", "OWN-COMPUTATION")
+    cls = "read strong" if strong else "read weak"
+    return f'<span class="{cls}">{esc(read)}</span>'
+
+
+def sources_block(sources):
+    rows = []
+    for s in sources:
+        doi = (f' <a href="https://doi.org/{esc(s["doi"])}">doi:{esc(s["doi"])}</a>'
+               if s.get("doi") else "")
+        note = f' <span class="snote">{esc(s["note"])}</span>' if s.get("note") else ""
+        rows.append(f'<li>{read_tag(s["read"])} {esc(s["cite"])}{doi}{note}</li>')
+    return f'<ul class="sources">{"".join(rows)}</ul>'
+
+
+def layer_content(n, term, card):
+    """What we can honestly put in layer n, or None meaning frontier. See the module docstring.
+
+    Layer 1 is always answerable from the vocabulary. Layers 2-6 come from `cards.json` and only when
+    that file actually carries them - D-512. A term absent from cards.json keeps its frontier rows,
+    which is the point: the count must fall only when real content lands."""
     if n == 1:
-        blocks = [term["tldr"]] + list(term.get("body") or [])
-        return blocks
-    return None
+        return {"blocks": [term["tldr"]] + list(term.get("body") or []), "sources": []}
+    if not card:
+        return None
+    entry = card.get(str(n))
+    if not entry or not entry.get("blocks"):
+        return None
+    return entry
 
 
 def build():
     v = json.load(open(DATA, encoding="utf-8"))
+    cardsrc = json.load(open(CARDS, encoding="utf-8")) if os.path.exists(CARDS) else {}
     all_names = [k for tier, _ in TIERS for k in v[tier]]
     cards, frontier = [], []
 
@@ -140,11 +170,20 @@ def build():
                      f'<h3><a href="#{sid}" class="self">{esc(pretty(name))}</a>'
                      f'<code class="raw">{esc(name)}</code></h3>',
                      f'<p class="kid">{link_terms(term["kid"], all_names, name)}</p>']
+            card = cardsrc.get(name)
             for n, title, want in LAYERS:
-                body = layer_content(n, term)
+                body = layer_content(n, term, card)
                 lid = f"{sid}-L{n}"
                 if body:
-                    inner = "".join(f"<p>{link_terms(b, all_names, name)}</p>" for b in body)
+                    inner = ""
+                    if body.get("intro"):
+                        inner += f'<p class="lintro">{link_terms(body["intro"], all_names, name)}</p>'
+                    for b in body["blocks"]:
+                        # a block may already be markup (a nested disclosure for layer 6's answer)
+                        inner += b if b.lstrip().startswith("<details") else \
+                            f'<p>{link_terms(b, all_names, name)}</p>'
+                    if body.get("sources"):
+                        inner += sources_block(body["sources"])
                     parts.append(
                         f'<details class="layer answered" id="{lid}">'
                         f'<summary><span class="ln">{n}</span>{esc(title)}</summary>'
@@ -216,6 +255,16 @@ border-radius:999px;padding:.1em .5em}}
 .lb{{padding:.45em 0 .25em}}
 .lb p{{margin:0 0 .5em}}
 .ny-body{{color:var(--dim)}}
+p.lintro{{color:var(--dim)}}
+ul.sources{{list-style:none;padding:0;margin:.6em 0 0;border-top:1px dashed var(--line)}}
+ul.sources li{{font-size:.79rem;color:var(--dim);padding:.42em 0;border-bottom:1px dashed var(--line)}}
+.read{{font:700 .66rem/1 ui-monospace,monospace;border-radius:3px;padding:.2em .4em;margin-right:.4em;
+white-space:nowrap}}
+.read.strong{{background:#1f6f43;color:#fff}}
+.read.weak{{background:#6b5b16;color:#fff}}
+.snote{{display:block;margin-top:.2em;opacity:.85}}
+details.inner{{border:1px solid var(--line);border-radius:8px;padding:.4em .6em;margin:.5em 0 0}}
+details.inner>summary{{cursor:pointer;font-size:.85rem;font-weight:600}}
 table{{width:100%;border-collapse:collapse;font-size:.86rem;margin:.6em 0 0}}
 th,td{{text-align:left;padding:.32em .5em;border-bottom:1px solid var(--line);vertical-align:top}}
 th{{color:var(--dim);font-weight:600}}
@@ -257,7 +306,11 @@ unfinished.</p>
 from the Monarch Initiative's DisMech table under CC-BY 4.0. The explanations are ours.
 <b>This page is not an answer key</b> - it carries no held-out case identifier and no held-out
 measurement, and a test asserts that.</p>
-<p>Built by <code>dashboard/build_terms.py</code> from <code>dashboard/data/vocabulary.json</code>.
+<p>Article metadata and full text for the cited literature were retrieved from <b>PubMed</b> and
+<b>PubMed Central</b>; every citation carries its DOI as a link, and its read method as a tag, because a
+claim can never be stronger than the read behind it.</p>
+<p>Built by <code>dashboard/build_terms.py</code> from <code>dashboard/data/vocabulary.json</code>
+and <code>dashboard/data/cards.json</code>.
 Navigation is plain fragment links, so deep links and the browser Back button both work without
 scripting; the page needs no network call.</p>
 </footer>

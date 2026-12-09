@@ -111,9 +111,20 @@ def test_it_works_with_no_script_and_no_network():
     links, which is also what makes the browser Back button work (HTML Standard, navigate to a
     fragment, appends a session history entry under push handling)."""
     assert "<script" not in T.lower(), "the page must not need scripting"
-    for bad in ("http://", "fetch(", "src=\"//"):
-        assert bad not in T, f"page makes an external request: {bad}"
-    assert T.count("https://") <= 2, "unexpected external references"
+
+    # CORRECTED at D-512. This read `assert T.count("https://") <= 2`, which conflated two different
+    # things and failed the moment real citations landed. An OUTBOUND LINK a reader may click is not a
+    # resource the page fetches, and DOI links are REQUIRED by this project's citation rules - so the
+    # blunt count would have pushed me to strip citations to satisfy a test. The requirement is that
+    # the page LOADS nothing external; what it links to is a separate matter.
+    for bad in ("http://", "fetch(", 'src="//', "<iframe", "@import", "<link rel=\"stylesheet\""):
+        assert bad not in T, f"page loads an external resource: {bad}"
+    loaded = re.findall(r'(?:src|data-src)="(https?://[^"]+)"', T)
+    assert not loaded, f"page loads from an external host: {loaded[:3]}"
+    # every external link must be a citation target, not a dependency
+    links = set(re.findall(r'href="(https?://[^"]+)"', T))
+    non_doi = sorted(u for u in links if not u.startswith("https://doi.org/"))
+    assert not non_doi, f"external links that are not DOI citations: {non_doi[:3]}"
 
 
 def test_phone_first_no_fixed_pixel_column():
@@ -136,6 +147,71 @@ def test_the_page_carries_no_held_out_answer():
             if isinstance(c.get("lfc"), (int, float))}
     hits = sorted(v for v in vals if v in T)
     assert not hits, f"held-out measurements on the page: {hits[:5]}"
+
+
+# ------------------------------------------------------------------ citation discipline (D-512)
+# The project's own rule: how a source was read travels with every claim built on it, and a claim may be
+# called verified only if something was read FULL, PART or SCAN for the passage it rests on. That rule has
+# been enforced by hand in prose for 500 ticks. On a generated page it can be asserted.
+CARDS = ROOT / "dashboard" / "data" / "cards.json"
+VALID_READ = {"FULL", "PART", "ABSTRACT", "SCAN", "SUMMARY", "SECONDHAND",
+              "DATABASE-RECORD", "OWN-COMPUTATION", "NOT-OPENED"}
+
+
+def _card_sources():
+    if not CARDS.exists():
+        return []
+    data = json.loads(CARDS.read_text(encoding="utf-8"))
+    out = []
+    for term, layers in data.items():
+        if term.startswith("_"):
+            continue
+        for n, entry in layers.items():
+            for s in entry.get("sources", []):
+                out.append((term, n, s))
+    return out
+
+
+def test_every_source_carries_a_valid_read_method():
+    """An untagged source is the failure the read-method rule exists to prevent: a claim whose strength
+    cannot be judged. A typo'd tag is the same thing wearing a label."""
+    bad = [(t, n, s.get("read")) for t, n, s in _card_sources() if s.get("read") not in VALID_READ]
+    assert not bad, f"sources with a missing or invalid read method: {bad}"
+
+
+def test_every_published_source_has_an_identifier():
+    """Anything we did not compute ourselves must be findable by a reader. OWN-COMPUTATION is exempt
+    because there is no DOI for our own screen - and it is tagged as ours precisely so nobody mistakes
+    it for published work."""
+    missing = [(t, n, s["cite"][:50]) for t, n, s in _card_sources()
+               if s["read"] != "OWN-COMPUTATION" and not s.get("doi")]
+    assert not missing, f"cited sources with no DOI: {missing}"
+
+
+def test_a_filled_card_rests_on_at_least_one_full_read():
+    """`teach-it`: a finding specific to one paper can never be stronger than the read of that paper. A
+    card whose every source is an ABSTRACT is not a verified card, however many sources it lists."""
+    terms = {t for t, _, _ in _card_sources()}
+    for term in terms:
+        reads = {s["read"] for t, _, s in _card_sources() if t == term}
+        assert reads & {"FULL", "PART", "SCAN"}, (
+            f"card '{term}' has no source read FULL, PART or SCAN - it cannot carry a verified claim")
+
+
+def test_the_read_method_is_visible_on_the_page_not_only_in_the_data():
+    """The tag has to travel to the reader. A read method recorded in a data file and dropped by the
+    renderer is the exact failure of 2026-11-17: the admission sat in a source note and never reached
+    the synthesis a person reads."""
+    for term, n, s in _card_sources():
+        assert f'>{s["read"]}<' in T, f"read method {s['read']} never rendered on the page"
+    for term, n, s in _card_sources():
+        if s.get("doi"):
+            assert f'https://doi.org/{s["doi"]}' in T, f"DOI {s['doi']} not linked on the page"
+
+
+def test_pubmed_attribution_is_on_the_page():
+    """The PubMed terms require attribution wherever its metadata is used, and this page uses it."""
+    assert "PubMed" in T, "PubMed attribution missing from a page built on its records"
 
 
 def test_the_licence_and_attribution_travel_with_the_page():
