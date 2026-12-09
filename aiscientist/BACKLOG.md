@@ -360,11 +360,16 @@ who would read this file or the dashboard, not a commit message.
       all. **79 came back clean, 25 had at least one phrase still present.**
       **Written this tick: 68 exemption rows** - 64 from the clean set, plus 4 of the 25 read
       individually. Coverage went from 47 ids to **115**.
-      **WHAT IS LEFT, AND WHY IT IS NOT CLEARED:** 21 of the 25 with hits still need an individual
-      read (the script names them), and **15 of the 79 "clean" ones contained no quoted claim at all**,
-      so the measure had nothing to measure and says nothing about them: D-032, D-034, D-057, D-085,
-      D-094, D-118, D-119, D-162, D-202, D-231, D-249, D-254, D-308, D-311, D-317. **36 entries
-      outstanding, each cheap, and the script reproduces the list.**
+      **D-545 (tick 577) took the next batch and found a live one.** Five more read individually, plus
+      a real SENTINEL for D-269: its refuted claim - that the unreachable papers are the foundational
+      ones - **was published on the slider**, which is what that triage was for. Coverage 122 ids;
+      **30 entries outstanding** (17 with hits needing a read, 13 with no quoted claim to measure:
+      D-032, D-034, D-094, D-118, D-119, D-162, D-202, D-231, D-249, D-254, D-308, D-311, D-317).
+      **And the batch exposed something bigger than the archive:** `sync.sh` had its own page check
+      with no notion of a retraction marker, so it printed "RETRACTED CLAIM REPUBLISHED" on every run
+      and I had stopped reading it. Removed; `check_retracted_in_records.py` now covers the three
+      published pages as well, paragraph by paragraph. It immediately found **one genuinely live**
+      retracted claim on the card page, now marked in its own block.
       **And the finding worth keeping:** of the published-page hits I read, the phrase on the page was
       the CORRECTION rather than the retracted claim - the D-328 trap in its purest form. A sentinel
       written from those would have fired on the fix.

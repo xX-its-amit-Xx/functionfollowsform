@@ -193,39 +193,19 @@ PYDRIFT
 # the rule I wrote in response, because this session has twice shown that an intention I must remember
 # is not a fix. It cannot judge whether a claim is true; it enforces that a claim explicitly retracted
 # in aiscientist/RETRACTED-CLAIMS.tsv stays out of every published artifact. Warns, never blocks.
+# THE SHELL PAGE CHECK WAS REMOVED AT D-545, AND THE REASON IS THAT I HAD STOPPED READING IT.
+# It was a flattened grep for each sentinel over dashboard/public/*.html with NO notion of a
+# retraction marker. Panel 08 IS the correction archive - quoting withdrawn claims is its purpose -
+# so it printed "RETRACTED CLAIM REPUBLISHED" on every single run, for many ticks, and I read past it
+# every time. That is D-328's lesson arriving from the other side: a guard that fires on correct
+# content trains its reader to ignore it, and this one trained me.
+# `harness/check_retracted_in_records.py` now covers the three published pages as well as the records
+# and the 46 box files, splitting a page into PARAGRAPHS so a retraction marker counts only when it
+# sits in the same block as the claim - which is the distinction the shell loop could not make. It
+# runs below, in the same place this check used to be. One guard, one rule.
 if [ -f aiscientist/RETRACTED-CLAIMS.tsv ]; then
-  _rc_hits=0
-  while IFS=$(printf "	") read -r _d _phrase _rest; do
-    case "$_d" in ""|"#"*) continue;; esac
-    [ -z "$_phrase" ] && continue
-    # SCOPE support (D-509): a sentinel row may carry `SCOPE:<substring>` in a later column, which
-    # limits it to paths containing that substring. D-501's retraction holds for the validation box's
-    # genes only, and without this the guard cries wolf on every test box - which is how D-328
-    # happened: a guard that fires on correct content trains its author to ignore it.
-    case "$_rest" in
-      *SCOPE:*) _scope=$(printf '%s' "$_rest" | sed 's/.*SCOPE:\([^ 	]*\).*/\1/');;
-      *) _scope="";;
-    esac
-    for _pub in dashboard/public/*.html; do
-      [ -f "$_pub" ] || continue
-      case "$_pub" in *"$_scope"*) ;; *) continue;; esac
-      # FLATTEN BEFORE MATCHING (D-509). This was `grep -qF "$_phrase" "$_pub"`, a LITERAL match
-      # against a file whose prose is hard-wrapped, so any sentinel longer than a few words straddled
-      # a line break and was invisible. Proved, not suspected: at HEAD~16 the D-501 sentinel sat in
-      # the committed validation-box instructions and a literal match found nothing while a
-      # whitespace-normalised match found it. Every "none appear in any published artifact" this
-      # guard printed was weaker than it read as.
-      if tr -s '[:space:]' ' ' < "$_pub" 2>/dev/null | grep -qF "$_phrase"; then
-        echo "  RETRACTED CLAIM REPUBLISHED in $_pub ($_d): \"$_phrase\""
-        _rc_hits=$((_rc_hits + 1))
-      fi
-    done
-  done < aiscientist/RETRACTED-CLAIMS.tsv
-  if [ "$_rc_hits" -eq 0 ]; then
-    _rc_n=$(grep -cv "^#\|^$" aiscientist/RETRACTED-CLAIMS.tsv 2>/dev/null)
-    echo "  retracted claims: none of the $_rc_n sentinels appear in any published artifact."
-  fi
-  # ADDED 2026-12-08 (D-471). The loop above covers PUBLISHED artifacts only. At tick 471 the backlog
+  # ADDED 2026-12-08 (D-471), and since D-545 this one guard covers pages AND records AND boxes. At
+  # tick 471 the backlog
   # was found asserting a retracted claim as a LIVE open item, 147 ticks after the archive corrected
   # it. A retracted claim on the dashboard misinforms a reader; one in the records MISDIRECTS WORK.
   # The records must still be able to QUOTE a dead claim - that is how a correction records what was

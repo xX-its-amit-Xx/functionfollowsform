@@ -1374,7 +1374,7 @@
       "intro": "Where this explanation breaks, and the correction it forced to our own proposed experiment.",
       "blocks": [
         "<b>The outlier is fatal to the strong version.</b> Two of the six changes sit outside the omitted stretch and behave like the four inside it. If omission were the whole mechanism those two should differ, and they do not. So splicing can be at most part of the answer here &mdash; which is why the card for the rival explanation is not marked settled either.",
-        "<b>And our own experiment was specified on the wrong coordinates.</b> Our records proposed “RT-PCR across the 219-236 exon”. The omitted stretch is <b>207-294</b>; 219-236 is 18 residues sitting <b>entirely inside</b> it.",
+        "<b>And our own experiment was specified on the wrong coordinates.</b> Our records proposed “RT-PCR across the 219-236 exon” - <b>Retracted (D-517), and this marker sits in the same block as the quote on purpose.</b> The omitted stretch is <b>207-294</b>; 219-236 is 18 residues sitting <b>entirely inside</b> it.",
         "<b>Why that matters rather than being a quibble.</b> A test designed on the 219-236 boundaries places both ends within the region that is missing in the version being tested for, so a cell using that version yields no product at all.",
         "That is a present-or-absent answer, and it cannot separate “this line omits the stretch” from “this line makes little of this part” or “the reaction failed”. Designed across the true boundaries instead, one reaction gives <b>two products of different length</b>, and the longer one is its own control that the reaction worked."
       ],

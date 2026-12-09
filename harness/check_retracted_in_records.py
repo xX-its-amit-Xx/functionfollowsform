@@ -72,6 +72,17 @@ TSV = os.path.join(ROOT, "aiscientist", "RETRACTED-CLAIMS.tsv")
 # The records that direct work, as opposed to the published artifacts the shell guard already covers.
 RECORDS = ["STATE.md", "BRAIN.md", os.path.join("aiscientist", "BACKLOG.md")]
 
+# THE PUBLISHED PAGES JOIN THE SAME CHECK AT D-545, and the reason is a warning I had been reading
+# past. `sync.sh` carried its OWN page check: a flattened grep for each sentinel over
+# dashboard/public/*.html with no notion of a retraction marker. Panel 08 IS the correction archive -
+# quoting withdrawn claims is its whole purpose - so that check printed "RETRACTED CLAIM REPUBLISHED"
+# on EVERY run, and I stopped seeing it. A guard that fires on correct content trains its reader to
+# ignore it, which is D-328 exactly. One guard with block-level marker awareness beats two with
+# different rules.
+PAGES = [os.path.join("dashboard", "public", "slider.html"),
+         os.path.join("dashboard", "public", "terms.html"),
+         os.path.join("dashboard", "public", "index.html")]
+
 # The boxes themselves (D-509). A record that misdirects work is bad; a box that states a retracted
 # claim is worse, because it is what other people are evaluated against.
 BOX_GLOBS = [
@@ -141,8 +152,22 @@ def blocks(lines):
     return out
 
 
+def html_blocks(text):
+    """(line number, [text]) per paragraph, for the published pages.
+
+    The markdown splitter keys on blank lines, which a built page does not use the same way - a whole
+    panel can be one line. A paragraph is the right block here because it is the unit a reader takes
+    in and the unit a quote gets lifted from, so a retraction marker counts only when it sits in the
+    SAME paragraph as the claim.
+    """
+    out = []
+    for m in re.finditer(r"<p\b[^>]*>(.*?)</p>", text, re.S):
+        out.append((text[:m.start()].count("\n") + 1, [m.group(1)]))
+    return out
+
+
 def targets():
-    files = [r for r in RECORDS if os.path.exists(os.path.join(ROOT, r))]
+    files = [r for r in RECORDS + PAGES if os.path.exists(os.path.join(ROOT, r))]
     for g in BOX_GLOBS:
         for p in sorted(glob.glob(os.path.join(ROOT, g))):
             files.append(os.path.relpath(p, ROOT))
@@ -158,8 +183,9 @@ def main():
 
     live, dead, skipped = [], 0, 0
     for rel in files:
-        lines = open(os.path.join(ROOT, rel), encoding="utf-8").read().split("\n")
-        for start, blk in blocks(lines):
+        text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
+        units = html_blocks(text) if rel.endswith(".html") else blocks(text.split("\n"))
+        for start, blk in units:
             hay = flat(" ".join(blk))
             for did, phrase, scope in pairs:
                 if scope and scope not in rel.replace("\\", "/"):
@@ -174,9 +200,10 @@ def main():
         if scope:
             skipped += 1
 
-    print(f"  {len(pairs)} sentinels x {len(files)} files ({len(RECORDS)} records + "
-          f"{len(files) - len(RECORDS)} box files): {len(live)} LIVE, {dead} quoted inside a closed "
-          f"or marked-retracted block")
+    npages = len([f for f in files if f.endswith(".html")])
+    print(f"  {len(pairs)} sentinels x {len(files)} files ({len(RECORDS)} records + {npages} "
+          f"published pages + {len(files) - len(RECORDS) - npages} box files): {len(live)} LIVE, "
+          f"{dead} quoted inside a closed or marked-retracted block")
     if skipped:
         print(f"    {skipped} sentinel(s) carry a SCOPE and were checked only against their own box")
     if not live:
