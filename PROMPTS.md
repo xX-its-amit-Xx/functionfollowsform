@@ -89,3 +89,24 @@ He is naming what "done" means for this project, so that the mechanism phase in 
 > A1: Yes (default, the session's own)
 
 Master's reading (mine): he sent the block back unchanged, so the default stands: make that substitution and nothing else.
+
+## 2026-12-09, second block (answered to the master session, relayed verbatim)
+
+> This is for project functionfollowsform (BroadBox):
+> Q1: Publish the shortcut's rule and its 0.87 score on the dashboard, or publish only the finding that a free shortcut matched the reference and withhold the recipe?
+> A1: Publish the finding, withhold the rule and the number (default)
+> Q2: Is joining public per-line expression and dependency data in scope for the mechanism phase?
+> A2: Yes - public documented-API sources only, cached, per the source-channels rules (default)
+> Q3: Correct the box's stated replicate-noise constant, or publish the per-change measured spread alongside it?
+> A3: Publish the measured spread alongside; do not silently change a number the box has already reported (default)
+> Q4: Fix the validation box's instructions, which currently tell an agent to study the test box's three genes?
+> A4: Yes - fix the gene names; this is what blocks a run (default)
+> Q5: Which box ships as the deliverable - proto5, as the 12-08 relay says, or proto6 plus ffff-val, which every measurement we have is on?
+> A5: proto6 + ffff-val, since the entire measurement record is on them (default)
+
+Master's reading (mine): all five defaults stand.
+- Q1: the dashboard states the finding (a free shortcut matched the reference) and withholds both the rule and the 0.87; check the built pages and any JSON they load, not only the visible text, so the recipe is not recoverable from the page source.
+- Q2: public documented-API sources only, each response cached, each host checked against router\specs\source-channels.md; nothing from the unpublished Broad dataset is joined into anything public.
+- Q3: publish the measured per-change spread beside the stated constant, labelled as measured, with the date; the original number stays visible.
+- Q4: same as his earlier answer today (substitute the three gene names and their biology paragraph, nothing else).
+- Q5 CORRECTS the 12-08 relay: the deliverable is proto6 + ffff-val, not proto5. Where my earlier relay said proto5, this answer wins; note the correction in STATE.md and BRAIN.md.
