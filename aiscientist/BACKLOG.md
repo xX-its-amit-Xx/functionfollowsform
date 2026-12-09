@@ -114,8 +114,16 @@ who would read this file or the dashboard, not a commit message.
       `./public`; switching to Pages is trivial. The two specs are not: measured against
       `router/specs/dashboard-spec.md` and `router/specs/deep-clickable.md`, the present slider has **one depth not
       three**, **no token-level clickability**, **no addressable nodes** (so no deep links, no back
-      button, no cross-depth search), **no glossary**, **fixed 900px figures** against a phone-first
-      rule, and no *"not yet explained"* fallback for unanswered anchors.
+      button, no cross-depth search), **no glossary**, ~~fixed 900px figures against a phone-first
+      rule~~, and no *"not yet explained"* fallback for unanswered anchors.
+      **CORRECTED AT D-514 (tick 545): the figures gap was WRONG AS STATED and the figures already
+      scale.** All 14 SVGs carry a `viewBox`, 13 have a width attribute and NO height attribute, each
+      sits in a `.fig` that sets no width and is already `max-width:100%; height:auto`, and the one
+      760px figure is a `@media (max-width:760px)` phone breakpoint. CSS Images 3 section 4.3.1: when
+      only one dimension is specified, the other is computed from the natural aspect ratio, which a
+      viewBox supplies - so `width="900"` is a natural-size hint, not a layout floor. **Not rendered
+      here (no layout engine), so this rests on the spec and the file.** The glossary and the
+      "not yet explained" fallback are done (D-511); three depths and addressable nodes are done.
       **Verified so nobody designs around a guess (SECONDHAND, Cloudflare docs 2026-11-28):** the file
       ceiling is **20,000 per site on Free** (100,000 paid) - a non-constraint for a few hundred nodes.
       The limit that does bind is **25 MiB per asset**.
