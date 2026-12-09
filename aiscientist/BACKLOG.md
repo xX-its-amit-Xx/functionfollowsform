@@ -20,6 +20,22 @@ who would read this file or the dashboard, not a commit message.
       every tick like `check_live_matches_repo.py` and `check_retracted_in_records.py`, so it does
       not depend on a deploy that the disk has blocked for 226 ticks.
 
+- [ ] **AMIT'S, THE REST OF THE SAME FILE (D-501): 12 mentions of the TEST box's genes remain in the
+      validation box's instructions, and they are substantive claims rather than names.**
+      His 2026-12-09 answer authorised the task header and biology paragraph **and nothing else**, so
+      I stopped there. What is left needs equivalent FACTS for EEF2, NF1 and FBXO42, not substitution:
+      - which assays each target carries (lines 256-259, 324-331) - **already true as written, since
+        the menu really does hold BRCA1, HNRNPU and ERBB2**; the task header now says so plainly;
+      - the isoform facts (lines 357-359): BRCA1 on P38398-7 at 1,884 residues, HNRNPU on Q00839-2 at
+        806. **The equivalent for the val box's genes is unknown to me** - the box's own numbering note
+        says four genes are screened on a non-canonical isoform with verified piecewise maps, and I
+        have not checked which four. **Asserting an isoform I have not verified would be worse than
+        leaving a stale example.**
+      - a field-name example at line 190 (`decided_missense_BRCA1`), which is illustrative only.
+      **My default:** leave them until you say otherwise. The run is unblocked by the header fix; these
+      are cosmetic-to-moderate and one of them (the isoform) needs research I would rather do
+      deliberately than inside a substitution.
+
 - [ ] **MINE (D-487): a `<p class="src">` in panel 08 wraps an entire `<figure>`, so the rendered DOM
       has never matched the source.** A `<figure>` is not phrasing content, so every browser closes
       the paragraph before it - meaning the source says one thing and the page does another, and any

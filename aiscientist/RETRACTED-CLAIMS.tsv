@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-479
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-501
 # The guard reports any retraction-marked decision entry NEWER than the watermark that has no row
 # here. That converts 'remember to add a sentinel when you retract something' - which tick 244 had to
 # admit was still a behavioural step - into a line that appears every tick until it is dealt with.
@@ -76,3 +76,5 @@ D-476b	quarter to a half	the between-line rate. WITHDRAWN at D-476b: measure_lin
 D-476b	2-4x more line-dependent	EEF2 vs PIK3CA. WITHDRAWN at D-476b for the same reason - the five controls run on it were each sound and all were applied to the wrong call.
 # EXEMPT	D-479	no new retraction: it REMOVED the already-withdrawn figures from STATE.md and BRAIN.md and added their sentinels (the D-476b rows above). Its heading says 'the WITHDRAWN number' because that is what it fixed. Triaged tick 491.
 # NOTE (tick 497, D-485)	DO NOT NARROW THE 'quarter to a half' SENTINEL.	A specificity audit flagged it as SHORT (17 chars) and generic prose, and narrowing it to 'quarter to a half of lethal calls' looked like the fix. IT WOULD HAVE BROKEN IT: the longer form occurs ONCE (DECISIONS.md), while the short form occurs 5 times - and in STATE.md and BRAIN.md the text is 'roughly a quarter to a half' with NOTHING following, so a narrowed sentinel would miss the two files where a live claim does the most damage. The false-positive risk is real but is already handled: all 5 occurrences sit inside WITHDRAWN markers and check_retracted_in_records.py correctly classifies them dead. A sentinel must match the form the RECORDS ACTUALLY USE, not the most quotable form of the claim.
+D-501	two of them carry independent functional-assay data you can buy	WAS IN THE VALIDATION BOX'S OWN INSTRUCTIONS and is FALSE for its genes: EEF2, NF1 and FBXO42 have ZERO rows in assays.csv, while the menu holds BRCA1 (8,175), HNRNPU (755) and ERBB2 (18,848) - none of them a scored target. Removed tick 529 under Amit's authorisation to replace the task header and biology paragraph; the replacement states that every assay you can buy measures a protein you are not scored on. A real sentinel rather than an exemption, because this wording was SHIPPED IN A BOX other people are evaluated on and must not come back on a re-generate.
+# EXEMPT	D-500	no retraction: it RAN the spec's advisory-5 assay-sanity check for the first time and reported that the stop-gain half fails (median -0.321, 72%% above the lethal cut) while the silent half passes (median +0.0857). A failing check is a finding, not a withdrawn claim.
