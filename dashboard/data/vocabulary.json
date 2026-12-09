@@ -126,8 +126,8 @@
         "So the four tolerant lines may simply be skipping that exon. It is still context dependence, but splicing rather than a backup gene - and it implies a different experiment: RT-PCR across that exon in all five lines, two days, before any knockout work."
       ],
       "connotation": "Often overlooked, because it needs RNA evidence rather than protein reasoning.",
-      "context": "W105* and Q195* lie outside that stretch and behave the same way, so splicing cannot explain all six.",
-      "ours": "relevant TO OUR DATA: four of the MELJUSO-lethal PEX6 stop codons sit in a stretch spliced out of PEX6 isoform 3. A stop codon in an exon a cell skips is harmless to that cell, so the four tolerant lines may simply skip it. That is a rival explanation to buffering and implies a different experiment - the RT-PCR step of D-477."
+      "context": "W105* and Q195* lie outside that stretch and behave the same way, so omission cannot explain all six. And the stretch is 207-294, not the 219-236 we first wrote: a test designed on the narrower boundaries would sit inside the missing region and give an uninterpretable present-or-absent answer (D-517).",
+      "ours": "relevant to our data: four of the six MELJUSO-lethal PEX6 stop codons (219, 222, 224, 236) sit inside a stretch the catalogued isoform 3 omits - verified as residues 207-294 of UniProt Q13608, an 88-residue deletion (VSP_057137). A stop instruction inside a stretch a cell omits is harmless to that cell, so the four tolerant lines may simply omit it. Rival to buffering, and it implies a different experiment."
     },
     "dominant_negative_or_toxic_gain": {
       "kid": "What is left is not just useless, it is harmful.",

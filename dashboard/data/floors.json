@@ -165,5 +165,16 @@
     "floor": "primitive",
     "kid": "The name of one of the five cell lines measured, grown from a human skin cancer.",
     "why": "It is the odd one out in our sharpest unsettled result: six PEX6 changes that cut the part short kill this line and spare the other four. Whether that is a missing backup gene, a stretch the other four omit, or an edit that never happened is exactly what is not yet settled."
+  },
+  "UniProt": {
+    "floor": "primitive",
+    "kid": "The public catalogue of proteins: one entry per protein, giving its sequence and what is known about its parts.",
+    "why": "Every domain coordinate and every version of a part named on this page was read from it. It is also where two of our own errors were caught: a residue range we published in the wrong numbering, and an experiment we had specified on the wrong boundaries."
+  },
+  "accession": {
+    "floor": "primitive",
+    "pattern": "^[A-Z][0-9][A-Z0-9]{3}[0-9](-[0-9]+)?$",
+    "kid": "The catalogue number of one protein entry, like a library shelf mark - a letter, then five characters.",
+    "why": "So Q13608 is PEX6 and P21359 is NF1. A number after a dash names one particular version of that protein: P21359-2 is the version our own measurements count along, which is why it matters here rather than being bookkeeping."
   }
 }
