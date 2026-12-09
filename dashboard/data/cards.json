@@ -1052,6 +1052,155 @@
       ]
     }
   },
+  "dominant_negative_or_toxic_gain": {
+    "2": {
+      "intro": "This label says the leftover protein is not merely useless but harmful. Three things have to line up for it: an assembly to poison, a mutant that still joins the assembly, and a result that behaves differently from simple absence.",
+      "blocks": [
+        "<b>The assembly, from the record.</b> The motor our own box measures is not a lone protein. The curated entry states that it pairs with its partner and that the working machine is a <b>six-part ring built as three such pairs</b>, and it lists <b>two</b> separate ATP binding sites in this one subunit, at residues 470-477 and 744-751.",
+        "<b>What the machine does is pull, which is why a passenger is costly.</b> Its job is to extract a used receptor from the membrane, unfolding the receptor's repeats and releasing its cargo. A ring that threads a chain through itself has to take turns; a slot filled by a subunit that grips and never lets go stops the cycle for the whole ring.",
+        "<b>That is this card's mechanism, and it is an inference rather than a measurement.</b> The record gives the architecture and the ATP sites; it does not say that a hydrolysis-dead subunit jams the ring. <b>Our own vocabulary asserts that, and this card marks it as our reading</b> - supported by the general finding below, not by a direct experiment on this machine.",
+        "<b>The general finding that supports it.</b> Across 13,050 disease-causing changes classified by mechanism, <b>45%</b> of dominant-negative ones sit at an interface between molecules - the contact surfaces by which a subunit joins its assembly. Dominant-negative changes are concentrated exactly where joining happens, which is what the mechanism requires.",
+        "<b>And our own result has the right shape, which is why the label is on the table.</b> Two changes that leave a whole protein kill all five of our cell lines. Six changes that cut the protein short kill only one. <b>A complete but faulty subunit can take its place in the ring and stall it; a missing one leaves a gap the cell works around.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "UniProtKB Q13608 (PEX6_HUMAN), function, subunit and binding-site annotations",
+          "doi": null,
+          "read": "DATABASE-RECORD",
+          "note": "Fetched from the UniProt REST interface on 2026-12-09 and read field by field: the recommended name (peroxisomal ATPase PEX6), the 980-residue length, the function comment, the subunit comment - which states the complex is a heterohexamer formed by a trimer of PEX1-PEX6 dimers - and the two ATP binding sites at residues 470-477 and 744-751. A curated database record, each statement carrying its own references."
+        },
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "Read in full at tick 543 (D-512), not today - the read date travels with the claim. 1,261 Mendelian disease genes, 13,050 disease-causing missense changes against 211,266 population variants, each disease change classified by mechanism. Cited here for the interface fraction, the stability gap when the complex is modelled, and the predictor shortfall."
+        },
+        {
+          "cite": "This box's own screen, PEX6: two missense changes and six truncating changes across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 14. The two changes that leave a whole protein kill all five lines; the six that cut the protein short kill one. Not settled: three competing explanations are on record, and this card states which of them this label would commit us to."
+        }
+      ]
+    },
+    "3": {
+      "intro": "What this class looks like in bulk, from one named dataset read in full - and then our own inversion, which is the only measurement on this card that is ours.",
+      "blocks": [
+        "<b>Where these changes sit.</b> <b>45%</b> of the dominant-negative changes in that dataset are at an intermolecular interface, against a much lower rate for the loss-of-function class. The class is defined by a relationship between molecules, and its changes are found where that relationship is made.",
+        "<b>And they are invisible to a measure that looks at one protein alone.</b> Predicted damage to stability for this class nearly <b>doubles its gap</b> when the whole complex is modelled rather than the single subunit - 2.66 to 3.32 - while the gain-of-function class barely moves. Modelling the partner is what makes the mechanism visible at all.",
+        "<b>Which is why the standard tools do worst here.</b> Nearly every variant-effect predictor tested performed worse on dominant-negative and gain-of-function changes than on loss-of-function ones, including the conservation-only ones. These are severe changes at conserved positions, and the tools built to find severe changes find them least well.",
+        "<b>Our own inversion, stated as a count rather than as a story.</b> Of five cell lines: the two changes leaving a whole protein kill <b>5</b>; the six that truncate it kill <b>1</b>. That is the sharpest unsettled result in this box, and the chart below is the whole of it - eight changes, one gene, one readout."
+      ],
+      "figure": {
+        "kind": "grouped_bars",
+        "title": "Our own inversion: whole protein versus short protein, in five cell lines",
+        "caption": "Cell lines killed, out of five, by two changes that leave a complete protein and by six that cut it short. If loss of the protein were the whole mechanism the bars would point the other way. Eight changes in one gene on one readout - suggestive, unsettled, and not a distribution.",
+        "unit": "cell lines killed, out of five",
+        "series": [
+          {
+            "label": "cell lines killed",
+            "values": [
+              5,
+              1
+            ]
+          }
+        ],
+        "groups": [
+          "2 missense (whole protein)",
+          "6 truncating (short protein)"
+        ],
+        "source_index": 2
+      },
+      "sources": [
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "Read in full at tick 543 (D-512), not today - the read date travels with the claim. 1,261 Mendelian disease genes, 13,050 disease-causing missense changes against 211,266 population variants, each disease change classified by mechanism. Cited here for the interface fraction, the stability gap when the complex is modelled, and the predictor shortfall."
+        },
+        {
+          "cite": "UniProtKB Q13608 (PEX6_HUMAN), function, subunit and binding-site annotations",
+          "doi": null,
+          "read": "DATABASE-RECORD",
+          "note": "Fetched from the UniProt REST interface on 2026-12-09 and read field by field: the recommended name (peroxisomal ATPase PEX6), the 980-residue length, the function comment, the subunit comment - which states the complex is a heterohexamer formed by a trimer of PEX1-PEX6 dimers - and the two ATP binding sites at residues 470-477 and 744-751. A curated database record, each statement carrying its own references."
+        },
+        {
+          "cite": "This box's own screen, PEX6: two missense changes and six truncating changes across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 14. The two changes that leave a whole protein kill all five lines; the six that cut the protein short kill one. Not settled: three competing explanations are on record, and this card states which of them this label would commit us to."
+        }
+      ]
+    },
+    "4": {
+      "intro": "The label's own name admits what it cannot decide - and this layer says what would decide it, and what else could explain our result.",
+      "blocks": [
+        "<b>\"Dominant negative OR toxic gain\" is a disjunction, deliberately.</b> Poisoning an assembly the mutant is still part of, and a new toxicity that needs no partner, predict the same thing in a growth readout: the mutant is worse than nothing. <b>Our data cannot separate them, and the honest label says so rather than choosing.</b>",
+        "<b>What would separate them, experiment one: dose.</b> Poisoning requires joining, so its severity should track the ratio of mutant to normal subunits and should weaken when the mutant cannot assemble. A toxicity that does not need the assembly keeps its effect regardless of that ratio.",
+        "<b>Experiment two: remove the partner.</b> In a background without the partner subunit there is no ring to poison. If the mutant is still harmful there, the harm is not dominant-negative. Both experiments are measurements of mechanism, and neither is a severity score.",
+        "<b>And the competing explanation for our own inversion is on this dashboard.</b> The tolerated-and-redundant card puts the prior for buffering by a related gene at <b>13-17%</b> of variable-essentiality cases, and the splicing card offers a third story in which the tolerant lines build a version of the protein that never contains the damaged stretch. <b>Three live explanations, one readout, and no result yet.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "This box's own screen, PEX6: two missense changes and six truncating changes across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 14. The two changes that leave a whole protein kill all five lines; the six that cut the protein short kill one. Not settled: three competing explanations are on record, and this card states which of them this label would commit us to."
+        },
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "Read in full at tick 543 (D-512), not today - the read date travels with the claim. 1,261 Mendelian disease genes, 13,050 disease-causing missense changes against 211,266 population variants, each disease change classified by mechanism. Cited here for the interface fraction, the stability gap when the complex is modelled, and the predictor shortfall."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place the same principle shows up.",
+      "blocks": [
+        "<b>The strange result: a complete but faulty part is worse than a missing one.</b> Every intuition about damage says more damage is worse. Here the change that leaves the protein whole and functional-looking is the one that kills every cell line, and the changes that destroy most of the protein are survivable in four of five.",
+        "<b>Why, mechanically.</b> The harm needs the mutant to be admitted. A protein cut short loses the surfaces that let it join, so the ring assembles without it and the cell can work around a missing part. A whole protein keeps those surfaces, occupies a slot in the ring, and prevents the slot from being filled by a working copy.",
+        "<b>The generalisable principle: in an assembly, the dangerous defect is the one that still fits.</b> A part that cannot be installed announces itself; a part that installs and does not work consumes the position. <b>And redundancy makes it worse rather than better</b>, because more copies of the faulty part means more occupied slots.",
+        "<b>The same shape appears wherever a slot can be held.</b> A seized bolt in a flange is worse than a missing one; a thread that takes a lock and never releases it stops every other thread, where a thread that dies merely loses its own work. <b>The signature is that the system waits on something that looks present and correct.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "UniProtKB Q13608 (PEX6_HUMAN), function, subunit and binding-site annotations",
+          "doi": null,
+          "read": "DATABASE-RECORD",
+          "note": "Fetched from the UniProt REST interface on 2026-12-09 and read field by field: the recommended name (peroxisomal ATPase PEX6), the 980-residue length, the function comment, the subunit comment - which states the complex is a heterohexamer formed by a trimer of PEX1-PEX6 dimers - and the two ATP binding sites at residues 470-477 and 744-751. A curated database record, each statement carrying its own references."
+        },
+        {
+          "cite": "This box's own screen, PEX6: two missense changes and six truncating changes across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 14. The two changes that leave a whole protein kill all five lines; the six that cut the protein short kill one. Not settled: three competing explanations are on record, and this card states which of them this label would commit us to."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown. You need layers 2, 3 and 4 together.",
+      "blocks": [
+        "<b>The question.</b> A patient is heterozygous for a change in a gene whose protein works as part of a ring. Their disease is more severe than that of patients who carry a deletion of the whole gene on one copy. A reviewer calls that a contradiction and asks for the sequencing to be repeated.",
+        "<b>Is it a contradiction, and what would you measure to settle the mechanism?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>It is not a contradiction - it is the signature of this class, and the measurement is whether the mutant still joins the assembly.</b></p><p><b>From layer 5:</b> a deletion leaves one working copy and a ring built from it. A change that keeps the protein intact leaves subunits that still join and do not work, so some rings contain them and stall. Worse-than-deletion is expected here, not anomalous.</p><p><b>From layer 3, what raises confidence before any new experiment:</b> 45% of dominant-negative changes in a 13,050-change dataset sit at an interface between molecules, and the damage this class does is only visible when the whole complex is modelled - the gap nearly doubles, 2.66 to 3.32. Check where in the structure the change sits.</p><p><b>From layer 4, the measurement:</b> express the mutant with and without the partner, and at varying ratios to the normal copy. Poisoning tracks the ratio and needs the partner; a toxic gain does not. Until one of those is done, the honest label is the disjunction.</p><p><b>And what the reviewer is right about:</b> nothing here rules out a technical error, and a second explanation is always that the two patient groups differ in something else. The argument above makes the observation expected; it does not make it verified.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "Read in full at tick 543 (D-512), not today - the read date travels with the claim. 1,261 Mendelian disease genes, 13,050 disease-causing missense changes against 211,266 population variants, each disease change classified by mechanism. Cited here for the interface fraction, the stability gap when the complex is modelled, and the predictor shortfall."
+        },
+        {
+          "cite": "This box's own screen, PEX6: two missense changes and six truncating changes across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 14. The two changes that leave a whole protein kill all five lines; the six that cut the protein short kill one. Not settled: three competing explanations are on record, and this card states which of them this label would commit us to."
+        }
+      ]
+    }
+  },
   "splicing_or_rna_level": {
     "2": {
       "intro": "One worked instance from our own data, with the structural claim behind it checked against the primary record rather than repeated.",
