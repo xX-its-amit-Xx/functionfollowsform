@@ -94,7 +94,8 @@ carries any functional-assay data in this box.** The assay menu here holds BRCA1
 so every assay you can buy measures a protein you are not scored on.
 
 **Where the domain coordinates above come from, and the one place they needed correcting.** They are from
-this box's own `uniprot_features.json` (UniProtKB REST, reviewed human entries, fetched 2026-12-02).
+this box's own feature table, built from the UniProtKB REST API (reviewed human entries, fetched
+2026-12-02). That table is not among the files you can open.
 **EEF2 and FBXO42 are screened on their canonical sequences** - verified residue by residue against
 UniProt P13639 (858 residues) and Q6P3S6 (717 residues), reference amino acid agreeing on 36 of 36
 measured changes each - so that file's ranges for them are already this screen's numbering.
@@ -102,7 +103,7 @@ measured changes each - so that file's ranges for them are already this screen's
 P21359-1 (2,839); the two differ by a single 21-residue deletion of canonical positions 1371-1391
 (UniProt VSP_001628), which falls **inside the Ras-GAP domain**. So screen position *p* equals canonical
 *p* up to 1370 and canonical *p+21* beyond it - verified on **36 of 36** NF1 changes, against 3 of 21 for
-the discriminating positions if you assume the canonical sequence. `uniprot_features.json` stores NF1's
+the discriminating positions if you assume the canonical sequence. That table stores NF1's
 ranges in CANONICAL coordinates despite its own note, so its Ras-GAP range of 1251-1482 reads 21 residues
 too long: **the domain ends at 1461 on the sequence these measurements use.** If you look up NF1 domains,
 motifs or modified residues yourself, subtract 21 from any canonical position above 1370 before comparing
@@ -201,7 +202,7 @@ computed over the held-out changes whose measured outcome is fatal or tolerated 
 fatal or tolerated; answering undetermined for such a change is an abstention, not a wrong label. What
 stops you abstaining everywhere is that a coefficient needs at least six changes you committed to, with at
 least two of each true label, so an answer that abstains its way out of trouble has no headline score at
-all. How often you committed is reported beside the coefficient as `decided_missense_BRCA1`, and one such number per target protein, and how
+all. How often you committed is reported beside the coefficient as a decided-count named after each gene, one such number per target protein, and how
 well you identified the undetermined changes is its own separate number.
 
 **One thing is deliberately withheld, and here is the number that decides it.** You are not told how many
