@@ -129,3 +129,47 @@ Master's reading (mine): all five defaults stand.
 - Q1, Q2, Q3: defaults stand. RT-PCR design flanks 207-294, the 219-236 version is not run; apply the piecewise map to NF1's 18 features; rewrite the isoform paragraph from the verified facts.
 - **Q4: yes, with one check first.** Removing the "by": "assistant" lines changes what the box says about who wrote those notes. Before removing them, read the organisers' rules on AI assistance and on what "ready for review" attests. If the rules require AI use to be disclosed, or if that field IS the disclosure, keep the disclosure somewhere the organisers will see it (README, the submission note, the write-up) and say where; if the field exists only as an internal draft marker that a human clears on accepting the note, clearing it on his yes is exactly its purpose. Either way record in TO-OWNER.md that the lines were removed on his instruction of 2026-12-09, and do not describe the notes anywhere as written without AI help. If the rules forbid what this would do, stop and tell him instead.
 - **Q5: his yes, and his action.** You said only he can create the Google Doc shared with the two organiser addresses as editors. He has said yes; until the document exists and you have its link, the result is still blocked. Put the exact steps and the two addresses at the top of your next email to him (direct email, not a task), and say what to paste back.
+
+## 2026-12-09 (decision block answered to the master session, relayed verbatim)
+
+> DECISION BLOCK - function follows form
+>
+> Q1. Shall I read E3's own source in the BroadBox package to find what it actually compares, before anyone changes the box?
+> A1. Yes - read it, then report what the leak really is (default)
+>
+> Q2. The other part of "not ready": 3 flags without a note. Shall I write those notes?
+> A2. Yes (default)
+>
+> Q3. Do you want the same check run on proto6, so we know both halves of the deliverable?
+> A3. Yes (default)
+>
+> By the way, the hackathon is over. We're just doing this to actually publish this box so that people can actually test their AI scientists or agents within it.
+
+### The master session's reading (mine, not his)
+- Q1 to Q3: defaults stand. Read E3's source and report what the leak really is before anything in the box changes; write the three missing notes; run the same check on proto6.
+- **His last two sentences change the frame, and that matters for three things already in motion.** The hackathon is over; the goal now is a PUBLISHED box that other people can run their AI scientists and agents in.
+  1. Quality bar: it has to work for a stranger, not score for a judge. So the leak check (Q1) matters more, not less - a benchmark box that leaks its answer is useless to the people he wants to serve - and the box needs a README a newcomer can follow, a licence, a clear statement of what is measured, and the known limits.
+  2. This morning's Q4 and Q5 were framed around the hackathon's organisers ("ready for review", a Google Doc shared with two organiser addresses for scores). Re-examine both under the new frame and tell him in your next block whether each is still needed: if no organiser is scoring any more, the Google Doc may be moot, and the "by": "assistant" lines stop being a gate and become simply a question of honest attribution in a public artefact - where the straightforward answer is to say plainly in the published box that the notes were drafted with AI assistance and reviewed by him.
+  3. His earlier ruling stands and now bites: "Publish the finding, withhold the rule and the number" (BroadBox, 2026-12-09), public documented-API sources only, cached. Publishing itself is still his yes at the moment of publishing, with a pre-publication checklist: nothing Broad-internal or unpublished, no credentials, licences of every bundled data source compatible with redistribution, the leak test passing.
+- Add it to router\shareables.md if it is not there (a public evaluation box for AI scientists is exactly that list's purpose).
+
+## 2026-12-09 (decision block answered to the master session, relayed verbatim)
+
+> DECISION BLOCK - function follows form
+>
+> Q1. Confirm the E3 leak exception by deleting "by": "assistant" from that note?
+> A1. Read it first, then yes if you agree - or tell me to ask the organisers instead (default)
+>
+> Q2. Create the Google Doc and send me the link?
+> A2. Yes - and this is still the only hard blocker I cannot touch (default)
+>
+> Q3. Do the same note work on proto6, so both halves of the deliverable are ready?
+> A3. Yes (default)
+>
+> Q4. Repack after all this? It changes both archive hashes, so the submission lines change with it.
+> A4. Yes - repack, then I send you the new hashes (default)
+
+### The master session's reading (mine, not his)
+- **Q1 is NOT yet a yes.** He returned your default unchanged, and your default is conditional on him having read the note ("Read it first, then yes if you agree"). Nothing he wrote says he has read it. Do not delete the line. The master has put a plain summary of the E3 note in front of him and asked for one word: "confirm" or "ask the organisers"; his answer will be relayed. If the note in the box is older than what you found when you read E3's source this morning, update the note first and tell me, because he should confirm the current text, not a stale one.
+- Q2: yes, and the action is his (create the Google Doc, send you the link). Still the blocker.
+- Q3: yes, same note work on proto6. Q4: yes, repack after all of it, then send him the new hashes - but repack only once Q1 is settled, or you will repack twice.
