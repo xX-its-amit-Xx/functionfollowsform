@@ -48,7 +48,34 @@
           "read": "FULL",
           "note": "Full text read from PubMed Central (PMC9259657) on 2026-12-09. The dataset sizes, the 45% interface figure and both kcal/mol pairs are quoted from the Results."
         }
-      ]
+      ],
+      "figure": {
+        "kind": "grouped_bars",
+        "title": "Predicted damage to stability: modelled alone, then modelled in its complex",
+        "caption": "The dominant-negative bar nearly doubles the gap when the whole complex is modelled; the gain-of-function bar barely moves. This is why a measure built on one protein in isolation cannot see this mechanism.",
+        "unit": "kcal/mol, predicted |ΔΔG|",
+        "series": [
+          {
+            "label": "modelled alone (subunit)",
+            "values": [
+              2.66,
+              2.42
+            ]
+          },
+          {
+            "label": "modelled in its complex",
+            "values": [
+              3.32,
+              2.65
+            ]
+          }
+        ],
+        "groups": [
+          "dominant negative",
+          "gain of function"
+        ],
+        "source_index": 0
+      }
     },
     "4": {
       "intro": "Where the trend breaks, and what puts those cases off it.",

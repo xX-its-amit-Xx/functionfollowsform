@@ -133,6 +133,75 @@ def read_tag(read):
     return f'<span class="{cls}">{esc(read)}</span>'
 
 
+def figure_svg(fig, sources):
+    """Draw a grouped bar chart as inline SVG, from the numbers in `cards.json`.
+
+    WHY GENERATED RATHER THAN DRAWN (D-514). `dashboard-spec.md`: *"Prefer a diagram, chart or small
+    interactive to prose wherever the content allows it"*, and *"Real data only. Every number traceable
+    to a named source, cited under the figure."* A hand-drawn SVG would hold a second copy of the
+    numbers that could drift from the prose beside it - D-324's two-files-one-truth. So the bars are
+    computed from the same JSON the sentences are, and a test asserts the rendered labels match it.
+
+    NO FIXED WIDTH, A viewBox, AND NO HEIGHT ATTRIBUTE, which is deliberate and sourced. CSS Images
+    Module Level 3 section 4.3.1: *"If the specified size is only a width or height (but not both) then
+    the concrete object size is given that specified width or height. The other dimension is calculated
+    as follows: If the object has a natural aspect ratio, the missing dimension of the concrete object
+    size is calculated using that aspect ratio and the present dimension."* A viewBox supplies that
+    ratio, so width:100% plus height:auto scales the figure on a phone without any media query.
+    Colours come from the page's CSS variables so it works in both themes."""
+    groups, series = fig["groups"], fig["series"]
+    vmax = max(v for s in series for v in s["values"])
+    top = (int(vmax) + 1) if vmax == int(vmax) else (int(vmax) + 1)
+    W, H, PAD_L, PAD_B, PAD_T = 320, 190, 34, 46, 14
+    plot_w, plot_h = W - PAD_L - 8, H - PAD_B - PAD_T
+    gw = plot_w / len(groups)
+    bw = gw / (len(series) + 1)
+    bars, labels = [], []
+    fills = ["var(--accent)", "var(--dim)"]
+    for gi, g in enumerate(groups):
+        for si, s in enumerate(series):
+            v = s["values"][gi]
+            h = plot_h * v / top
+            x = PAD_L + gi * gw + bw * (si + 0.5)
+            y = PAD_T + plot_h - h
+            bars.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{h:.1f}" '
+                        f'fill="{fills[si % 2]}" rx="1.5"/>')
+            bars.append(f'<text x="{x + bw / 2:.1f}" y="{y - 3:.1f}" text-anchor="middle" '
+                        f'font-size="8.5" fill="currentColor">{v}</text>')
+        labels.append(f'<text x="{PAD_L + gi * gw + gw / 2:.1f}" y="{H - PAD_B + 13:.1f}" '
+                      f'text-anchor="middle" font-size="8.5" fill="currentColor">{esc(g)}</text>')
+    ticks = []
+    for k in range(top + 1):
+        y = PAD_T + plot_h - plot_h * k / top
+        ticks.append(f'<line x1="{PAD_L}" y1="{y:.1f}" x2="{W - 8}" y2="{y:.1f}" '
+                     f'stroke="var(--line)" stroke-width="0.5"/>')
+        ticks.append(f'<text x="{PAD_L - 4}" y="{y + 3:.1f}" text-anchor="end" font-size="7.5" '
+                     f'fill="var(--dim)">{k}</text>')
+    legend = "".join(
+        f'<rect x="{PAD_L + i * 118}" y="{H - 14}" width="8" height="8" fill="{fills[i % 2]}" rx="1.5"/>'
+        f'<text x="{PAD_L + i * 118 + 11}" y="{H - 7}" font-size="8" fill="currentColor">'
+        f'{esc(s["label"])}</text>'
+        for i, s in enumerate(series))
+    src = sources[fig.get("source_index", 0)] if sources else None
+    cite = ""
+    if src:
+        doi = (f' <a href="https://doi.org/{esc(src["doi"])}">doi:{esc(src["doi"])}</a>'
+               if src.get("doi") else "")
+        cite = f'{read_tag(src["read"])}{esc(src["cite"])}{doi}'
+    return (
+        f'<figure class="chart">'
+        f'<svg viewBox="0 0 {W} {H}" role="img" width="100%" '
+        f'aria-label="{esc(fig["title"])}. {esc(fig["unit"])}.">'
+        f'<title>{esc(fig["title"])}</title>'
+        f'{"".join(ticks)}{"".join(bars)}{"".join(labels)}{legend}'
+        f'<text x="{PAD_L - 4}" y="{PAD_T - 5}" font-size="7.5" fill="var(--dim)">'
+        f'{esc(fig["unit"])}</text>'
+        f'</svg>'
+        f'<figcaption><b>{esc(fig["title"])}.</b> {esc(fig["caption"])}'
+        f'<span class="fsrc">{cite}</span></figcaption>'
+        f'</figure>')
+
+
 def sources_block(sources):
     rows = []
     for s in sources:
@@ -218,6 +287,8 @@ def build(stats=None):
                         # a block may already be markup (a nested disclosure for layer 6's answer)
                         inner += b if b.lstrip().startswith("<details") else \
                             f'<p>{link_terms(b, all_names, name)}</p>'
+                    if body.get("figure"):
+                        inner += figure_svg(body["figure"], body.get("sources") or [])
                     if body.get("sources"):
                         inner += sources_block(body["sources"])
                     parts.append(
@@ -309,6 +380,10 @@ white-space:nowrap}}
 .read.weak{{background:#6b5b16;color:#fff}}
 .snote{{display:block;margin-top:.2em;opacity:.85}}
 details.inner{{border:1px solid var(--line);border-radius:8px;padding:.4em .6em;margin:.5em 0 0}}
+figure.chart{{margin:.7em 0 .4em;padding:0}}
+figure.chart svg{{max-width:100%;height:auto;display:block;color:var(--fg)}}
+figure.chart figcaption{{font-size:.78rem;color:var(--dim);margin-top:.35em}}
+.fsrc{{display:block;margin-top:.3em}}
 details.inner>summary{{cursor:pointer;font-size:.85rem;font-weight:600}}
 table{{width:100%;border-collapse:collapse;font-size:.86rem;margin:.6em 0 0}}
 th,td{{text-align:left;padding:.32em .5em;border-bottom:1px solid var(--line);vertical-align:top}}

@@ -182,6 +182,42 @@ def test_unresolved_terms_only_ever_falls():
         f"{UNRESOLVED_TERMS_CEILING}. If you improved the page, lower it in this commit.")
 
 
+def test_the_figure_shows_the_numbers_its_own_data_holds():
+    """dashboard-spec: "Real data only. Every number traceable to a named source, cited under the
+    figure." A chart whose bars disagree with the prose beside them is D-324's two-files-one-truth with
+    a picture on top, and a reader trusts a picture more than a sentence."""
+    data = json.loads(CARDS.read_text(encoding="utf-8"))
+    figs = [(t, n, layer["figure"]) for t, layers in data.items() if not t.startswith("_")
+            and isinstance(layers, dict)
+            for n, layer in layers.items() if n.isdigit() and isinstance(layer, dict)
+            and layer.get("figure")]
+    assert figs, "no figure in cards.json - this test is pointless if it never runs"
+    for term, n, fig in figs:
+        for s in fig["series"]:
+            for v in s["values"]:
+                assert f">{v}<" in T, f"{term} layer {n}: figure value {v} is not rendered on the page"
+            assert s["label"] in T, f"{term} layer {n}: series label '{s['label']}' missing"
+        for g in fig["groups"]:
+            assert g in T, f"{term} layer {n}: group label '{g}' missing"
+        assert fig["unit"] in T, f"{term} layer {n}: the figure's units are not on the page"
+
+
+def test_every_figure_scales_and_is_described():
+    """Phone-first, and sourced: CSS Images 3 section 4.3.1 says that when only one dimension is
+    specified the other is computed from the natural aspect ratio - which a viewBox supplies. So a
+    viewBox with no fixed pixel width scales on a phone with no media query. A fixed pixel width
+    attribute would defeat that, which is the defect D-482 recorded against the slider's figures."""
+    for m in re.finditer(r"<svg[^>]*>", T):
+        tag = m.group(0)
+        assert "viewBox=" in tag, f"svg with no viewBox cannot scale: {tag[:80]}"
+        assert not re.search(r'width="\d+"', tag), f"svg with a fixed pixel width: {tag[:80]}"
+        assert 'role="img"' in tag and "aria-label=" in tag, (
+            f"svg with no accessible name - a figure a screen reader cannot announce: {tag[:80]}")
+    for fig in re.findall(r"<figure[^>]*>(.*?)</figure>", T, re.S):
+        assert "<figcaption" in fig, "a figure with no caption"
+        assert 'class="fsrc"' in fig, "a figure with no citation under it"
+
+
 def test_the_three_must_be_zero_numbers_are_labelled_honestly():
     """The spec says unresolved terms, dead-end cards and unreachable cards must be 0 before shipping.
     They are not all 0. The page must say so rather than present the figures neutrally - a page that

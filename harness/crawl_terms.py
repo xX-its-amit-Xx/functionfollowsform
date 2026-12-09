@@ -90,6 +90,12 @@ def visible_text(h, drop_sources=True):
     if drop_sources:
         h = re.sub(r'<ul class="sources">.*?</ul>', " ", h, flags=re.S)
         h = re.sub(r'<span class="read[^"]*">.*?</span>', " ", h, flags=re.S)
+        # D-514: a figure's citation line is the same bibliography content rendered somewhere else.
+        # Missing it made the count rise 33 -> 35 on `BJ` and `JA`, two author initials, the moment a
+        # cited figure landed. Extending an already-stated exclusion to a place I had not covered is
+        # not the same as inventing a new exemption to flatter the score - the content is identical to
+        # a `sources` row, and the ratchet is what forced me to look.
+        h = re.sub(r'<span class="fsrc">.*?</span>', " ", h, flags=re.S)
     return html.unescape(re.sub(r"<[^>]+>", " ", h))
 
 
