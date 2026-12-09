@@ -154,7 +154,20 @@ who would read this file or the dashboard, not a commit message.
       Read methods are rendered on the page per source, with DOIs; 5 new tests enforce the citation
       rule mechanically for the first time, mutation-tested.
 
-- [ ] **MINE, AND MY DEFAULT IS TO PAUSE (D-512): 65 frontier rows across the other 13 terms.**
+- [x] **DONE AT D-513 (tick 544): the closure crawler the spec asks for by name.**
+      `harness/crawl_terms.py` reports the six required figures and they are PUBLISHED ON THE PAGE.
+      It immediately found that **every one of the 14 cards was a dead end** while my own
+      `test_terms_link_to_each_other` said they were linked - the 84 anchors I had verified were 70
+      frontier-table rows plus 14 self-links, and **zero were card-to-card**. Cause: `link_terms`
+      matched `loss of function` while the prose writes `loss-of-function`.
+      Fixing the regex took dead ends 14 -> 8; giving each remaining dead end **one true distinction
+      from a named sibling** took it to **0**, with the deepest chain 1 -> 8.
+      **Dead-end and unreachable counts are now asserted as requirements, not fenced**; unresolved
+      terms is a ratchet at 33. I corrected my own unresolved count DOWN twice (57 -> 33) after finding
+      it was counting citation initials, my own read-method tags, and ALL-CAPS emphasis as terms of art.
+
+- [ ] **MINE, AND MY DEFAULT IS TO PAUSE (D-512, D-513): 65 frontier rows across the other 13 terms,
+      and 33 unresolved terms that would each need a card of their own.**
       The exemplar now exists and can be judged. **My default: stop widening until Amit has seen one
       finished card**, rather than spend ticks on thirteen more in a shape he may want changed.
       Each further card costs roughly what this one did - one full-text read, two or three abstracts,
