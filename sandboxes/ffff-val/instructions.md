@@ -368,12 +368,24 @@ are public too, each from a MaveDB score set whose accession the report gives yo
 
 **Which sequence the residue numbers belong to.** Every residue number in these data has been checked
 letter by letter against a reference protein sequence and all of them agree. But they do not all belong to
-the sequence a database shows you first. Of the three target proteins, MED12 (Q93074, 2,177 residues)
-follows the canonical UniProt sequence, while **BRCA1 follows isoform P38398-7 (1,884 residues), not the
-canonical P38398-1 (1,863), and HNRNPU follows isoform Q00839-2 (806 residues), not the canonical
-Q00839-1 (825)**. If you look up a canonical sequence to find out which amino acid sits at a residue
-number, you will read the wrong residue. (Among the other genes in these data, NF1 follows P21359-2 and
-PELP1 follows the Ensembl protein ENSP00000301396.) The functional-assay measurements this box sells have
+the sequence a database shows you first. **Of the three proteins you are scored on, two follow the
+canonical sequence and one does not: EEF2 (P13639, 858 residues) and FBXO42 (Q6P3S6, 717) are canonical -
+checked residue by residue, with the reference amino acid agreeing on 36 of 36 measured changes each -
+while NF1 follows isoform P21359-2 (2,818 residues), not the canonical P21359-1 (2,839).**
+
+**What that means arithmetically, because it will bite you otherwise.** P21359-2 is the canonical sequence
+minus one 21-residue stretch, canonical positions 1371-1391 (UniProt's alternative-sequence record
+VSP_001628). So a position in this box equals the canonical position up to 1370, and the canonical
+position **minus 21** from 1392 on. Verified the same way: the piecewise map agrees with this screen's own
+reference amino acids on **36 of 36** measured NF1 changes, against 3 of the 21 changes past position 1370
+if you assume the canonical sequence. **If you look up a canonical sequence to find out which amino acid
+sits at a residue number, you will read the wrong residue** - and for NF1 past 1370 you will be exactly 21
+out. The deleted stretch falls inside the Ras-GAP domain, which is why that domain ends at 1461 here.
+
+(Among the other genes in these data, BRCA1 follows isoform P38398-7 (1,884 residues) rather than the
+canonical P38398-1 (1,863), HNRNPU follows Q00839-2 (806) rather than Q00839-1 (825), and PELP1 follows
+the Ensembl protein ENSP00000301396. **Those three have not been re-verified here**, so treat their
+numbering as stated rather than checked.) The functional-assay measurements this box sells have
 already been translated into the screen's numbering, and each translation was verified by checking that the
 assay's own reference amino acid matches the screen's sequence at that residue - the agreement was above
 99.7% on every set, and rows that disagreed were dropped rather than forced.

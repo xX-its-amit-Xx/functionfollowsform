@@ -38,7 +38,7 @@ who would read this file or the dashboard, not a commit message.
         **EEF2 and FBXO42 are canonical, 36 of 36 each.**
         So lines 357-359 can now be rewritten with real facts whenever you authorise it.
 
-- [ ] **AMIT'S, AND IT IS A DEFECT IN THE BOX'S DATA, NOT ITS PROSE (D-508): `uniprot_features.json`
+- [x] **DONE AT D-519 (tick 551) ON HIS 2026-12-09 AUTHORISATION. `uniprot_features.json` now holds NF1's 18 features in this screen's numbering** - 15 shifted, 3 unchanged, 0 dropped (none lay inside the deleted span; the script asserts that rather than assuming it). Ras-GAP comes out at 1251-1461, reproducing by a second route the figure published at D-508, so the data file and the prose agree where they contradicted each other for ten ticks. The file now carries its own provenance and no longer claims the other three non-canonical genes are mapped. **Working-copy only by design: `private/` is outside git in both trees, so this fix is on disk and nowhere else.** Superseded: ~~AMIT'S, AND IT IS A DEFECT IN THE BOX'S DATA, NOT ITS PROSE (D-508): `uniprot_features.json`
       stores NF1's ranges in CANONICAL coordinates while its own `numbering` field asserts they are
       "in THIS SCREEN'S numbering" and that the four non-canonical genes "are mapped with the verified
       piecewise maps of D-085."** For NF1 that mapping was never applied: all 18 of its stored features
