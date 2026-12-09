@@ -195,7 +195,24 @@
         }
       ]
     },
-    "related": "Compare <b>loss of function</b> at the protein level: here the protein is never made from that transcript at all, so a change can be harmless in a cell that skips the affected stretch and fatal in one that does not. That is the rival explanation for our own PEX6 result."
+    "related": "Compare <b>loss of function</b> at the protein level: here the protein is never made from that transcript at all, so a change can be harmless in a cell that skips the affected stretch and fatal in one that does not. That is the rival explanation for our own PEX6 result.",
+    "3": {
+      "intro": "What happens in bulk when changes are tested for this mechanism rather than assumed to work through the protein.",
+      "blocks": [
+        "<b>The dataset.</b> <b>257</b> changes, coding and non-coding, referred to three laboratories and tested on real RNA taken from blood: the RNA was copied back to DNA, one chosen stretch amplified, and the products read by sequencing and by length on a gel.",
+        "<b>The headline.</b> <b>85 of the 257 - 33% - turned out to disturb splicing.</b> And the single commonest fault was precisely the one our own PEX6 story invokes: <b>a stretch upstream being left out, in 39 of the 85.</b> So “a cell omits the damaged stretch” is not an exotic rescue; it is the most frequent way this class of change acts, once anybody looks.",
+        "<b>The denominator matters and the number is not what it looks like.</b> These 257 were <b>REFERRED</b> for splicing analysis, which means somebody already suspected them. So 33% is the hit rate among suspected cases, <b>not the share of all damaging changes that work through RNA</b>. Read the other way round it would be a much stronger claim than the study supports.",
+        "<b>And the prediction tools are not a substitute.</b> The best performer scored <b>0.91</b> and still beat the others, with the authors concluding that bioinformatic predictions are improving but <i>still make significant errors</i> - which is why they argue the RNA should actually be looked at rather than predicted. That is the same shape as the dominant negative card's finding about protein-level predictors: the tool answers a neighbouring question."
+      ],
+      "sources": [
+        {
+          "cite": "Wai HA, Lord J, Lyon M, et al. Genet Med 2020;22(6):1005-1014",
+          "doi": "10.1038/s41436-020-0766-9",
+          "read": "ABSTRACT",
+          "note": "The counts, the 33%, the 39-of-85 and the 0.91 are all stated in the structured abstract, which is what we read. The full text was not opened, so what the study does NOT claim is not known to us."
+        }
+      ]
+    }
   },
   "tolerated_redundant": {
     "related": "Compare <b>hypomorphic partial loss</b>: that one still costs something measurable, this one costs nothing we can measure. The box requires two guides agreeing before it will call anything tolerated, precisely because one quiet reading can mean an edit that never happened."
