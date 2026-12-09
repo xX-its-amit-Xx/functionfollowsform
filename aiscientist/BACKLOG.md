@@ -133,8 +133,10 @@ who would read this file or the dashboard, not a commit message.
       works) and needs no scripting. 12 tests, mutation-tested. **The Pages migration itself is still
       gated on D-475** - this went to the existing dev Worker, not a new public URL.
 
-- [ ] **MINE, THE REAL WORK OF PART 5 (D-511): 70 of 84 card layers are unanswered, and two of them
-      need research rather than rendering.**
+- [x] **MINE, THE REAL WORK OF PART 5 (D-511): 70 of 84 card layers were unanswered.** Now 65, with
+      one card filled to all six at D-512. **Checkbox corrected at tick 544 - last tick I wrote the
+      "DONE FOR ONE CARD" note into this item's body and left the box unticked, so the item and its own
+      text disagreed. Superseded by the pause item below.**
       Layer 2 wants several named instances **from the literature, each with its source and read method,
       and the contrasts between them**; layer 3 wants the general trend **as a distribution computed
       from a named dataset**; layers 4 and 6 follow from those two. Layer 5 is scored unanswered

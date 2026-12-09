@@ -105,5 +105,29 @@
         }
       ]
     }
+  },
+  "loss_of_function": {
+    "related": "Compare <b>gain of function</b>, which is its mirror: this one removes a job, that one adds or amplifies one. And compare <b>dominant negative</b>, where the difference is not the broken copy but the healthy one - loss of function leaves the second copy working, dominant negative stops it too."
+  },
+  "gain_of_function": {
+    "related": "Compare <b>dominant negative</b>. Both are ways of not being a simple loss, and both are missed by the standard predictors, but they separate structurally: dominant-negative changes concentrate at the surfaces where proteins touch, while gain-of-function changes show little such enrichment."
+  },
+  "hypomorphic_partial_loss": {
+    "related": "Compare <b>loss of function</b>: the difference is degree, not kind - some of the job still gets done. That is also why it is nearly invisible in this screen, where most measurements rest on a single guide and a partial effect looks like noise."
+  },
+  "misfolding_or_destabilisation": {
+    "related": "Compare <b>lost interface</b>. Both end with a partner unbound, but the order differs: here the protein never holds its shape long enough to bind anything, while a lost interface means a correctly folded protein whose grip is gone."
+  },
+  "mislocalisation": {
+    "related": "Compare <b>misfolding or destabilisation</b>: this protein folds perfectly well and simply arrives in the wrong compartment, so every assay that measures whether it exists will say it is fine."
+  },
+  "splicing_or_rna_level": {
+    "related": "Compare <b>loss of function</b> at the protein level: here the protein is never made from that transcript at all, so a change can be harmless in a cell that skips the affected stretch and fatal in one that does not. That is the rival explanation for our own PEX6 result."
+  },
+  "tolerated_redundant": {
+    "related": "Compare <b>hypomorphic partial loss</b>: that one still costs something measurable, this one costs nothing we can measure. The box requires two guides agreeing before it will call anything tolerated, precisely because one quiet reading can mean an edit that never happened."
+  },
+  "unexplained": {
+    "related": "Compare <b>dominant negative</b> or any other named mechanism: choosing this one is a refusal, not a failure. In the expert-written source table only about one statement in fifteen names both a consequence and a mechanism, so declining the second is the commonest expert behaviour."
   }
 }

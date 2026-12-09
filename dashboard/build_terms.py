@@ -109,7 +109,11 @@ def link_terms(text, all_names, self_name):
     for name in sorted(all_names, key=len, reverse=True):
         if name == self_name or name in done:
             continue
-        human = re.escape(pretty(name))
+        # D-513: this matched only the space form, `loss of function`, while the prose almost always
+        # writes `loss-of-function`. The result was ZERO card-to-card links on the whole page - every
+        # card a dead end - and the crawler the spec asked for is what found it. Separators are now
+        # interchangeable: space, hyphen or underscore.
+        human = r"[\s_-]+".join(re.escape(w) for w in pretty(name).split())
         pat = re.compile(r"(?<![\w>-])(" + human + r")(?![\w-])", re.I)
         m = pat.search(out)
         if not m:
@@ -155,8 +159,40 @@ def layer_content(n, term, card):
     return entry
 
 
-def build():
+def crawl_footer(stats):
+    """The closure numbers, ON the page. `dashboard-spec.md` line 271: "Ship the numbers with the
+    dashboard. A human check ('looks nested') does not count." So they are published, including the
+    three that must be 0 and are not - because a page that hides its own score is the bluff the
+    deep-clickable spec forbids, one level up."""
+    if not stats:
+        return ('<p><b>Closure not yet measured.</b> Run <code>harness/crawl_terms.py</code> and '
+                'rebuild with <code>--with-crawl</code> to publish the numbers.</p>')
+    must_zero = ("unresolved_terms", "dead_end_cards", "unreachable_cards")
+    cells = []
+    for k, label in (("cards", "cards"), ("terms", "terms of art on the page"),
+                     ("unresolved_terms", "unresolved terms"),
+                     ("dead_end_cards", "dead-end cards"),
+                     ("unreachable_cards", "unreachable cards"),
+                     ("deepest_chain", "deepest chain")):
+        v = stats[k]
+        flag = ""
+        if k in must_zero:
+            flag = (' <em class="ny">must be 0</em>' if v else ' <em class="ny">0 &#10003;</em>')
+        cells.append(f"<tr><td>{esc(label)}</td><td><b>{v}</b>{flag}</td></tr>")
+    return (
+        '<p><b>Closure, measured rather than asserted.</b> The spec treats this site as a graph and '
+        'requires three of these to be zero before it ships. They are not, and publishing them is the '
+        'point: a page that hides its own score is a bluff one level up.</p>'
+        f'<table>{"".join(cells)}</table>'
+        '<p>Counted by <code>harness/crawl_terms.py</code> against this built page. The unresolved '
+        'count is an <b>upper bound</b>: its candidate list comes from the project\'s own pre-existing '
+        'jargon list and from acronym shape, and a handful of entries are capitalised English words '
+        'used for emphasis rather than terms of art. The script names them when it runs.</p>')
+
+
+def build(stats=None):
     v = json.load(open(DATA, encoding="utf-8"))
+    crawl_html = crawl_footer(stats)
     cardsrc = json.load(open(CARDS, encoding="utf-8")) if os.path.exists(CARDS) else {}
     all_names = [k for tier, _ in TIERS for k in v[tier]]
     cards, frontier = [], []
@@ -204,6 +240,15 @@ def build():
                 if (term.get(f) or "").strip():
                     extra.append(f'<p><b>{esc(lbl)}.</b> '
                                  f'{link_terms(term[f], all_names, name)}</p>')
+            # "No card is a dead end: each one contains at least one further clickable term, so a
+            # reader can always go on" (dashboard-spec line 271). D-513: eight cards had no outgoing
+            # edge, so each got ONE TRUE DISTINCTION from a named sibling - which is the "how they
+            # differ" the spec values, not a link added to satisfy a counter.
+            if card and (card.get("related") or "").strip():
+                parts.append('<details class="layer related"><summary><span class="ln">&rarr;</span>'
+                             'Nearest neighbours, and how this differs</summary>'
+                             f'<div class="lb"><p>'
+                             f'{link_terms(card["related"], all_names, name)}</p></div></details>')
             if extra:
                 parts.append('<details class="layer partial"><summary><span class="ln">+</span>'
                              'Material we have that is not yet one of the six layers'
@@ -302,6 +347,7 @@ unfinished.</p>
 </tbody></table>
 
 <footer>
+{crawl_html}
 <p>Terms and their two tiers come from the box's own <code>public.json</code>; the tier-one list is drawn
 from the Monarch Initiative's DisMech table under CC-BY 4.0. The explanations are ours.
 <b>This page is not an answer key</b> - it carries no held-out case identifier and no held-out
@@ -319,8 +365,54 @@ scripting; the page needs no network call.</p>
     return page, frontier, answered, total
 
 
+def crawl_stats():
+    """Run the crawler against the page on disk and return its numbers.
+
+    TWO-PASS, AND CONVERGENCE IS CHECKED RATHER THAN ASSUMED. The crawler reads the built page and the
+    page publishes the crawler's numbers, which looks circular. It is not, because the footer's numbers
+    are neither card text nor terms of art, so they cannot change what the crawler counts. `--with-crawl`
+    writes the page, crawls it, writes it again with the numbers, and then crawls a THIRD time and
+    asserts the numbers are identical. If they ever differ, the build fails rather than publishing a
+    figure that disagrees with itself."""
+    import importlib.util
+    path = os.path.join(ROOT, "harness", "crawl_terms.py")
+    spec = importlib.util.spec_from_file_location("crawl_terms", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    saved, sys.argv[:] = sys.argv[:], ["crawl_terms", "--json"]
+    try:
+        import io
+        import contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            mod.main()
+        return json.loads(buf.getvalue())
+    finally:
+        sys.argv[:] = saved
+
+
 def main():
-    page, frontier, answered, total = build()
+    if "--with-crawl" in sys.argv:
+        page, frontier, answered, total = build()
+        open(OUT, "w", encoding="utf-8", newline="").write(page)
+        first = crawl_stats()
+        page, frontier, answered, total = build(first)
+        open(OUT, "w", encoding="utf-8", newline="").write(page)
+        second = crawl_stats()
+        keys = ("cards", "terms", "unresolved_terms", "dead_end_cards",
+                "unreachable_cards", "deepest_chain")
+        if {k: first[k] for k in keys} != {k: second[k] for k in keys}:
+            print("  REFUSING: the published numbers do not match a fresh crawl of the page they are on.")
+            print(f"    pass 1: {{{', '.join(f'{k}={first[k]}' for k in keys)}}}")
+            print(f"    pass 2: {{{', '.join(f'{k}={second[k]}' for k in keys)}}}")
+            return 1
+        print(f"  terms page: {answered} of {total} layers answered, {len(frontier)} frontier rows")
+        print("  closure (published on the page, convergence verified): "
+              + ", ".join(f"{k}={second[k]}" for k in keys))
+        print(f"  wrote {os.path.relpath(OUT, ROOT)} ({len(page):,} bytes)")
+        return 0
+
+    page, frontier, answered, total = build(crawl_stats() if os.path.exists(OUT) else None)
     print(f"  terms page: {answered} of {total} layers answered, {len(frontier)} frontier rows")
     by_layer = {}
     for _, n, title, _ in frontier:
