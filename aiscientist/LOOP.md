@@ -31,6 +31,12 @@ read. A tick that tries to do everything finishes nothing and leaves half-writte
 6. **Push, with a note a collaborator can act on.** The commit message says what was attempted, what
    it changed, and what is still open. Append one line to `aiscientist/TICKS.md`: the time, the unit
    advanced, what was found, and what the next tick should do.
+   **WRITE THE MESSAGE BEFORE YOU RUN `sync.sh`, because `sync.sh` commits and pushes for you.**
+   It stages everything and commits with its own generic subject unless you give it yours:
+   `SYNC_COMMIT_MSG_FILE=<path to the message> bash sync.sh`. The mechanism has existed since
+   2026-12-02 and ticks 560 and 561 both forgot it, landing the tick's work under
+   "sync: dashboard, decisions and ground truth" and needing a second commit to carry the note.
+   A commit message is only a note a collaborator can act on if it is attached to the change.
 
 ## What a tick must never do
 
