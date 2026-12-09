@@ -63,3 +63,23 @@ needs nothing from you.
   invalid under our rules, so satisfying one fails the other.
 - Their pipeline raises `RunStateError` rather than reporting when an example answer locks only the
   first of three stages. `.broadbox/check-report.json` is kept for them.
+
+---
+
+## CORRECTION, 2026-12-09 (D-520): two things above are wrong
+
+**1. The claim that "BroadBox never accepts an assistant-attributed note as the scientist's answer"
+is FALSE.** It was written here with no quote from the tool. Running `uv run broadbox check` on the
+validation box gives, in the tool's own words, *"Technical flags your assistant answers: 4, 1
+answered"* - BroadBox **expects** an assistant to answer technical flags, and nothing in its 78
+tests rejects a note for being assistant-written. The narrower true statement is the one in step 4:
+a human should confirm a note before it stands as their judgement, which is what the field marks.
+
+**The real blocker on ffff-val is `1 hard failure; 3 flags without a note`** - the hard failure
+being **E3, a leak test**, reporting a never-shown value readable from the public files. That could
+not be reproduced after four checks (D-520); do not act on it without reading E3's source.
+
+**2. The box named throughout this file is ffff-proto4. Amit's answer of 2026-12-09 moved the
+deliverable to proto6 + ffff-val**, so every archive name and hash below is for the wrong box.
+The proto6 archives were packed 2 December and predate this week's fixes; repacking changes both
+hashes. **ffff-val has never been packed at all.**
