@@ -86,6 +86,23 @@ who would read this file or the dashboard, not a commit message.
       `display:flex` container, so its three got the wrapper; `figure` and `div.body` are ordinary
       blocks and took sibling paragraphs. Ratchet lowered to 329/540/18.
 
+- [x] **DONE AT D-515 (tick 546), AND IT WAS NEVER AN ITEM UNTIL NOW: `STATE.md` was 112 lines and
+      FIFTY-FOUR TICKS BEHIND, while my own build printed "STATE.md is current" every tick.**
+      The currency check compared DATES only - one day of lag, under its two-day threshold - and this
+      project runs dozens of ticks a day, so the clean verdict was narrower than it read as (D-509's
+      shape, in a check I wrote). The header said tick 491; TICKS.md had reached 545; and the file had
+      zero mentions of `terms.html`, `crawl_terms`, `cards.json`, `frontier`, `closure` or the NF1
+      correction - the whole recent stretch absent from what a successor reads first.
+      **Fixed the check before the file**, since the file will drift again: `sync.sh` now also compares
+      the header's tick against the newest in TICKS.md and flags a gap over 15.
+      **The 112 lines were not verbosity but DUPLICATION** - the brainspace spec forbids it, and the
+      ceilings, the between-line finding, the withdrawn number and Amit's definition of done all
+      already lived in `BRAIN.md` in fuller form. Durable sections are now one-line pointers.
+      **112 -> 79 lines, current through tick 546.** The build prints a clean line for the first time
+      in dozens of ticks.
+      **The lesson worth keeping: a warning your own build prints on every run is not an item in a
+      queue, so it is never anybody's turn.** D-482's lesson one layer out.
+
 - [ ] **MINE, BUT IT NEEDS AN EDITOR RATHER THAN A SCRIPT (D-506): 18 paragraphs remain over 80 words,
       540 words of excess.** 17 are **single sentences longer than 80 words** inside panel 08, plus one
       99-word block. A greedy sentence split cannot help: the only cut points left are semicolons and
