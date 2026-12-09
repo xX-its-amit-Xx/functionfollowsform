@@ -425,6 +425,24 @@ That is why +0.7578, not 1.0, is the number to measure yourself against, and why
 change in `editor_replicates` you can buy both experiments and see the disagreement for yourself,
 rather than taking this paragraph's word for it.
 
+### And there is a second kind of noise, larger than the first
+
+The 0.2032 above is the gap between TWO EDITORS on the one true replicate. There is also a spread
+WITHIN a single experiment, between different guides that make the same amino-acid change, and it is
+bigger. Measured on this box's own `lfc_by_guide.csv` over the 671 changes that two or more guides
+reach: median spread **0.2696** log2 units, ninetieth percentile **0.7808**, largest 2.52.
+
+It is also uneven by gene, which matters more than the average. Of the three genes you are scored
+on, the median guide-to-guide spread is **0.5477** for EEF2, **0.4365** for NF1 and **0.2857** for
+FBXO42 - so a difference that is comfortably beyond noise in one of them is inside it in another.
+
+These two numbers measure different things and neither replaces the other: one asks how much a
+result moves when the experiment is repeated with a different editor, the other how much it moves
+between two guides in the same experiment. **If you are deciding whether a gap between two changes
+is bigger than noise, the per-change guide spread is the relevant one**, and `be_guide` sells it for
+the specific change rather than making you trust a global constant. Our own recomputation,
+2026-12-09, decision D-548; the earlier figure stands as published and is not withdrawn.
+
 ## The vocabulary you name a mechanism in
 
 Two tiers, scored separately, because they are different claims.

@@ -311,15 +311,18 @@ who would read this file or the dashboard, not a commit message.
       `RETRACTED:` marker, then have the guard flag it anywhere else. Rushing this is how D-328
       happened.
 
-- [ ] **A DEFECT OF THE BOX WE AUTHORED (D-457): its stated within-change replicate gap, 0.2032,
-      understates its own noise.** Measured from A375 edited twice by two base editors. But the box's
-      own `lfc_by_guide.csv` gives a **median guide-to-guide spread of 0.2696** over the 671 changes
-      with 2+ guides, and a **p90 of 0.7808** - so the published figure is about a third low at the
-      median and nearly 4x low at the tail. Every "beyond replicate noise" test in the box uses a bar
-      that is too permissive, and noise varies by gene (EEF2 0.5477 against PIK3CA 0.2100, 2.6x).
-      **My default:** publish the per-change guide spread alongside the global constant and let a
-      caller choose, rather than silently changing a number the box has already reported.
-      Changing the stated constant is Amit's call, since it is a published property of the box.
+- [x] **DONE AT D-548 (tick 580), MY DEFAULT TAKEN AND THE NUMBERS RE-MEASURED FROM THE FILE.**
+      The validation box now states BOTH noises. The 0.2032 is the two-editor gap on the one true
+      replicate and stands as published, not withdrawn; beside it the box now gives the
+      guide-to-guide spread over the **671** changes two or more guides reach - median **0.2696**,
+      p90 **0.7808**, largest 2.52 - and the per-gene figures for the three scored genes:
+      **EEF2 0.5477, NF1 0.4365, FBXO42 0.2857**, so a gap that clears noise in one is inside it in
+      another. The paragraph says the two measure different things, that neither replaces the other,
+      and that `be_guide` sells the per-change spread rather than asking an agent to trust a constant.
+      **Recomputed from `lfc_by_guide.csv` rather than quoted from D-457**, and it reproduced D-457's
+      figures exactly - the earlier computation was right.
+      **Still Amit's, and deliberately untouched:** changing the stated 0.2032 itself, because it is a
+      published property of the box.
 
 - [x] **DONE at D-469 (tick 470) - it was never disk-blocked.** **MINE, waiting on the disk (D-450): wire `harness/check_live_matches_repo.py` into `sync.sh`,**
       and in the same edit make `deploy verified live` cover `index.html` (D-331). Both are changes to
@@ -357,8 +360,10 @@ who would read this file or the dashboard, not a commit message.
       every one now carries a sentinel or an exemption with its own stated reason. Coverage went
       47 -> 154 ids across four ticks (D-544, D-545, D-546, D-547).
       **Three real defects came out of it, none of which was in the archive:**
-      - **D-269's refuted claim was live on the slider** - that the unreachable papers are the
-        foundational ones - now sentinelled with the marker in its own paragraph (D-545).
+      - **D-269's refuted claim was live on the slider**: the RETRACTED claim that the unreachable
+        papers are the foundational ones, now sentinelled with the marker in its own paragraph
+        (D-545). The marker is in this bullet on purpose - the guard matches per block, and quoting a
+        dead claim without it is exactly what the guard is for.
       - **Eight skill files still said ffff-val does not exist**, 450 ticks after D-121 recorded
         fixing one of them, in a directory no guard covered. Fixed; `aiscientist/skills/` is now
         inside the guard, 45 files (D-546).
