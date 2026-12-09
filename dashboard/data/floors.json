@@ -185,6 +185,11 @@
     "kid": "The name of one instruction in the catalogue, for an enzyme that performs one step of the cell's fuel-burning chemistry - and whose mutant form makes a substance the body cannot deal with.",
     "why": "The textbook case of a new activity. A change at one residue of its active site costs the enzyme its normal reaction and lets it make 2-hydroxyglutarate, which healthy cells do not. Only one of the two copies is mutated in these tumours - the genetic clue that the mutant is doing something rather than failing - and people born unable to clear that molecule have raised brain-tumour risk."
   },
+  "NUDT15": {
+    "floor": "primitive",
+    "kid": "The name of one instruction in the catalogue, for a small enzyme that destroys a chemical the body makes from thiopurine drugs - so someone with less of it is poisoned by a normal dose.",
+    "why": "One of the two proteins in the paired-assay analysis this dashboard cites for destabilisation, chosen because both its activity and its cellular amount were measured for thousands of changes. It is 164 residues long, works as a pair of copies, and its deficiency is a known cause of thiopurine intolerance - which is why its variants are read as dosing information rather than as a disease."
+  },
   "_aliases": {
     "haploinsufficiency": [
       "haploinsufficient"

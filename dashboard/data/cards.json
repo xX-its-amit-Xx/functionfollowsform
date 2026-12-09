@@ -796,7 +796,137 @@
     }
   },
   "misfolding_or_destabilisation": {
-    "related": "Compare <b>lost interface</b>. Both end with a partner unbound, but the order differs: here the protein never holds its shape long enough to bind anything, while a lost interface means a correctly folded protein whose grip is gone."
+    "related": "Compare <b>lost interface</b>. Both end with a partner unbound, but the order differs: here the protein never holds its shape long enough to bind anything, while a lost interface means a correctly folded protein whose grip is gone.",
+    "2": {
+      "intro": "One analysis measured the same thousands of changes twice - once for whether the protein still works, once for whether it is still there - and the comparison is what separates this mechanism from every other on this page.",
+      "blocks": [
+        "<b>The experiment, and why two assays are the whole point.</b> <b>6,749</b> variant effects in two human proteins were assembled from paired measurements: an activity readout, and a separate readout of how much protein the cell holds. One assay alone cannot tell \"broken\" from \"absent\", because a missing protein fails an activity test exactly like a present but useless one.",
+        "<b>The headline split.</b> About <b>a third</b> of all changes cause substantial loss of activity - and about <b>half of those</b> also show low abundance. So roughly one change in six does its damage by leaving less protein behind rather than by spoiling a working one.",
+        "<b>Per protein, the classes come out close.</b> Of the changes in each protein, <b>54%</b> and <b>60%</b> look normal in both assays; <b>18%</b> and <b>14%</b> lose both activity and abundance. Among the low-activity changes specifically, <b>50%</b> and <b>60%</b> are accompanied by loss of abundance.",
+        "<b>And where in the protein decides which.</b> At fully buried positions, loss of abundance is the typical route: in one protein <b>80%</b> of the fully buried positions fall into the unstable categories. The changes that lose activity while keeping abundance cluster instead around the active site - all of them within 14 angstroms of it in one protein, average 9 against 15 across all positions.",
+        "<b>So this card and the lost-interface card are anatomically opposite.</b> Destabilisation is an interior failure that ends in the protein being thrown away; a lost partnership is a surface edit on a protein that is still there. <b>The same severity score fits both, which is why a severity score cannot tell you what to do about either.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Understanding the origins of loss of protein function by analyzing the effects of thousands of variants on activity and abundance\", Mol Biol Evol 2021 (PubMed 33779753)",
+          "doi": "10.1093/molbev/msab095",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC8321532; record and text retrieved from PubMed) - introduction, results and discussion, conclusions, materials and methods, and the figure legends. The retrieved text carried no byline, so the citation gives title and identifier. Every number here is from its body text. Where the paper reports a figure only for positions rather than for individual variants, this card says which it is quoting."
+        }
+      ]
+    },
+    "3": {
+      "intro": "The distribution, and then the result that explains a measurement of our own: each kind of computational tool is better at its own question, and neither is good at the other.",
+      "blocks": [
+        "<b>The mechanism, down to the packing.</b> A protein's interior is held together by greasy side chains pressed against each other. Replace a large buried greasy residue with a polar or charged one and the packing fails, the fold loosens, and the cell's quality control degrades what will not fold. That is why the lowest-abundance positions sit in the water-inaccessible interior and why abundance tracks melting temperature measured in a tube.",
+        "<b>Now the comparison.</b> A stability calculation from the structure predicts the abundance measurement better than the activity measurement - correlation <b>0.57</b> against <b>0.35</b>. An evolutionary conservation score does the reverse: <b>0.52</b> for activity against <b>0.42</b> for abundance. <b>Each tool is answering its own question.</b>",
+        "<b>Which is independent evidence for a measurement of ours that came out at chance.</b> We scored conservation against cell fate on 1,147 changes in this screen and got <b>-0.0043</b>. Conservation is the better of the two tools for activity, and it still only reaches about 0.5 against a clean activity readout - so against a noisy growth readout in five cell lines, chance is not a surprising result.",
+        "<b>And a caution the authors state about their own numbers.</b> About <b>12%</b> of variants supported normal growth at substantially reduced protein levels. The relationship between how much protein there is and whether the cell manages is not a straight line, so \"less protein\" is not automatically \"less function\"."
+      ],
+      "figure": {
+        "kind": "grouped_bars",
+        "title": "Each kind of prediction is better at its own question",
+        "caption": "Correlation of two computational scores with two experimental readouts in one of the two proteins. A stability calculation from the structure tracks how much protein survives; an evolutionary conservation score tracks whether the protein works. Neither is good at the other's question - which is why a single \"damaging\" score cannot say which mechanism is at work.",
+        "unit": "correlation coefficient",
+        "series": [
+          {
+            "label": "stability calculation",
+            "values": [
+              0.57,
+              0.35
+            ]
+          },
+          {
+            "label": "conservation score",
+            "values": [
+              0.42,
+              0.52
+            ]
+          }
+        ],
+        "groups": [
+          "against abundance",
+          "against activity"
+        ],
+        "source_index": 0
+      },
+      "sources": [
+        {
+          "cite": "\"Understanding the origins of loss of protein function by analyzing the effects of thousands of variants on activity and abundance\", Mol Biol Evol 2021 (PubMed 33779753)",
+          "doi": "10.1093/molbev/msab095",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC8321532; record and text retrieved from PubMed) - introduction, results and discussion, conclusions, materials and methods, and the figure legends. The retrieved text carried no byline, so the citation gives title and identifier. Every number here is from its body text. Where the paper reports a figure only for positions rather than for individual variants, this card says which it is quoting."
+        },
+        {
+          "cite": "\"Multiplex assessment of protein variant abundance by massively parallel sequencing\", Nat Genet 2018 (PubMed 29785012)",
+          "doi": "10.1038/s41588-018-0122-z",
+          "read": "PART",
+          "note": "Read on 2026-12-09 (see the partial-loss card for which passages). Cited here for the mechanism: the lowest-abundance positions sit in the water-inaccessible interior, the worst changes replace large buried greasy residues, and the abundance scores track melting temperatures measured in the test tube."
+        },
+        {
+          "cite": "This box's own screen, SIFT against cell fate on 1,147 changes",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 08: correlation -0.0043, interval [-0.067, +0.051], indistinguishable from chance."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Four limits, two of them stated by the authors and one of them ours.",
+      "blocks": [
+        "<b>Two proteins are not a proteome.</b> Every fraction on this card comes from two unrelated human enzymes. The agreement between them is reassuring and is not a population estimate, and the paper presents it as a quantitative estimate for these two rather than for all proteins.",
+        "<b>The two assays were not even run in the same kind of cell.</b> For one protein the activity readout came from yeast and the abundance readout from cultured mammalian cells, which have different quality-control machinery. The authors name this as a possible source of difference between the two numbers they are comparing.",
+        "<b>Low abundance does not always mean low function, and 12% of variants prove it.</b> That fraction kept normal growth at substantially reduced protein levels. A threshold, not a slope, is often what matters - which is the same point the partial-loss card makes about its own scale.",
+        "<b>And our own screen cannot separate this class from the others.</b> A growth readout cannot tell a degraded protein from a present but inactive one; that separation is exactly what the second assay buys, and we do not have one. <b>Any claim of ours about destabilisation in this screen would be an inference from software, not a measurement.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Understanding the origins of loss of protein function by analyzing the effects of thousands of variants on activity and abundance\", Mol Biol Evol 2021 (PubMed 33779753)",
+          "doi": "10.1093/molbev/msab095",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC8321532; record and text retrieved from PubMed) - introduction, results and discussion, conclusions, materials and methods, and the figure legends. The retrieved text carried no byline, so the citation gives title and identifier. Every number here is from its body text. Where the paper reports a figure only for positions rather than for individual variants, this card says which it is quoting."
+        },
+        {
+          "cite": "This box's own screen, SIFT against cell fate on 1,147 changes",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 08: correlation -0.0043, interval [-0.067, +0.051], indistinguishable from chance."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place the same principle shows up.",
+      "blocks": [
+        "<b>The strange result: the protein is not broken, it is thrown away.</b> For most of this class the molecule would work if it survived. Nothing has damaged the active site; the fold merely became loose enough for the cell's quality control to classify the protein as waste and degrade it. <b>The cell, not the mutation, removes the function.</b>",
+        "<b>Which makes the therapeutic question unusual, and the authors ask it themselves:</b> how many of these variants would be active if protein levels could be restored - by small molecules that stabilise the fold, or by turning down the disposal machinery? For this class the repair is not fixing the protein but persuading the cell to keep it.",
+        "<b>The generalisable principle: a failure can live in the system's own safety mechanism rather than in the damaged part.</b> The quality-control apparatus is doing its job correctly. It is a hazard here only because the thing it discards is marginal rather than useless.",
+        "<b>The same shape appears in any system with an automatic reject.</b> A slightly out-of-spec part scrapped by an inspection robot, an email quarantined by a spam filter, a worker process killed by a watchdog for being slow: in each case the lost capability is a correct policy applied to a borderline case. <b>The signature is that the fix targets the policy, not the part.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Understanding the origins of loss of protein function by analyzing the effects of thousands of variants on activity and abundance\", Mol Biol Evol 2021 (PubMed 33779753)",
+          "doi": "10.1093/molbev/msab095",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC8321532; record and text retrieved from PubMed) - introduction, results and discussion, conclusions, materials and methods, and the figure legends. The retrieved text carried no byline, so the citation gives title and identifier. Every number here is from its body text. Where the paper reports a figure only for positions rather than for individual variants, this card says which it is quoting."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown. You need layers 2, 3 and 4 together.",
+      "blocks": [
+        "<b>The question.</b> Two changes in the same enzyme both abolish its activity in a growth assay. A stability calculation says one is strongly destabilising and the other is neutral. You have one experiment's worth of time and money.",
+        "<b>What do you measure, and what will each answer let you do?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>Measure how much protein each variant leaves in the cell. That single readout splits the two changes into different mechanisms with different remedies.</b></p><p><b>From layer 2:</b> about half of all loss-of-activity changes are accompanied by loss of abundance, and at buried positions that is the typical route - in one of the two proteins, 80% of fully buried positions fall into the unstable categories. The destabilising candidate is likely to be the low-abundance one.</p><p><b>From layer 3, why the prediction is not enough on its own:</b> a stability calculation correlates with the abundance readout at about 0.57 and with activity at about 0.35. It is informative and it is not a measurement; the two changes could both be destabilising with one of them mispredicted.</p><p><b>What each answer buys you.</b> Low abundance means the molecule may be intact and discarded, so stabilising it or easing the disposal machinery is on the table. Normal abundance means the protein is present and useless - look at the active site, and remember that those positions cluster within a short distance of it.</p><p><b>And the limit to state either way:</b> 12% of variants in this study kept normal growth at substantially reduced levels, so a moderate drop in abundance does not by itself explain a loss of function. The claim the data supports is about which mechanism to investigate, not about how much protein is enough.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Understanding the origins of loss of protein function by analyzing the effects of thousands of variants on activity and abundance\", Mol Biol Evol 2021 (PubMed 33779753)",
+          "doi": "10.1093/molbev/msab095",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC8321532; record and text retrieved from PubMed) - introduction, results and discussion, conclusions, materials and methods, and the figure legends. The retrieved text carried no byline, so the citation gives title and identifier. Every number here is from its body text. Where the paper reports a figure only for positions rather than for individual variants, this card says which it is quoting."
+        }
+      ]
+    }
   },
   "mislocalisation": {
     "related": "Compare <b>misfolding or destabilisation</b>: this protein folds perfectly well and simply arrives in the wrong compartment, so every assay that measures whether it exists will say it is fine."
