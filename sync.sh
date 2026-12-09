@@ -368,7 +368,30 @@ try:
 except Exception:
     sys.exit(0)
 lag = (newest - stated).days
-if lag > 2:
+
+# TICK LAG, not only day lag (D-515). This check compared DATES and nothing else, so on 2026-12-09 it
+# printed "STATE.md is current" while the file's header said tick 491 and TICKS.md had reached 545 -
+# FIFTY-FOUR TICKS BEHIND, missing the whole terms page, the closure crawler and a correction shipped
+# into the validation box. One day of lag is "current" by the day test and a full working day's work by
+# any honest reading, because this project runs dozens of ticks a day. The clean verdict was narrower
+# than it read as, which is D-509's shape exactly.
+stated_tick = None
+mt = re.search("tick ([0-9]+)", head)
+if mt:
+    stated_tick = int(mt.group(1))
+newest_tick = None
+try:
+    tl = io.open(os.path.join("aiscientist", "TICKS.md"), encoding="utf-8").read()
+    ticks = [int(x) for x in re.findall(r"tick ([0-9]+):", tl)]
+    newest_tick = max(ticks) if ticks else None
+except Exception:
+    pass
+if stated_tick is not None and newest_tick is not None and newest_tick - stated_tick > 15:
+    print("  STATE.md IS %d TICKS BEHIND (header says tick %d; TICKS.md has reached %d). The day test "
+          "below can call this current - a day is dozens of ticks here - so a successor reading it "
+          "first would be confidently out of date. Update it."
+          % (newest_tick - stated_tick, stated_tick, newest_tick))
+elif lag > 2:
     print("  STATE.md IS %d DAYS BEHIND the newest commit (%s vs %s). It is the file a successor "
           "reads first, so a stale one sends them confidently wrong. Update it."
           % (lag, stated, newest))

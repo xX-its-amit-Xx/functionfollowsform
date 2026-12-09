@@ -1,112 +1,79 @@
-# STATE (2026-12-08, tick 491)
+# STATE (2026-12-09, tick 546)
 
-**Read this first, then `BRAIN.md` for why.** This file is the operational now and is kept near 80
-lines on purpose; depth belongs in `BRAIN.md` (durable why and how) or `DECISIONS.md` (the record).
+**The operational now. What the project IS and what it has LEARNED is in `BRAIN.md`** - read this file
+first, then that one. Rewritten at tick 546 because this file had reached 112 lines by absorbing durable
+material that `BRAIN.md` already held in fuller form, which the brainspace spec forbids ("No
+duplication: STATE.md says what is running; BRAIN.md says what the project is and what has been
+learned"). Every section below is a thing you can run, deploy, or must decide.
 
 ## What "done" means - READ THIS BEFORE CHOOSING WORK
-**Amit stated the end deliverable on 2026-12-08; it is in `PROMPTS.md` (1:15 am ET entry) and unpacked
-in `BRAIN.md` section 4. It was in no summary until tick 451.** Five parts, all at once: one functioning
-box with `check_all.py` clean **and an LLM agent completing a run through `harness/run_agent.py`** -
-called the single biggest remaining gap, needing *"only a run"*; leakage-proof ground truths whose audit
-fails loudly on zero needles; those ground truths on the dashboard **with per-row provenance**; figures
-checked after; and **a Cloudflare PAGES site, not this Worker**, under the two standing specs.
-**Open and not mine to settle:** that reading says proto5 is the box that ships, while this session has
-used `ffff-proto6` + `ffff-val` throughout. Raised, not chosen (D-451).
-
-## What this project is
-A BroadBox evaluation sandbox, "function follows form": can an agent predict which amino-acid
-changes kill a cell, from base-editing screen data plus the literature? Three staged submissions:
-labels (scored by MCC), values (Spearman), mechanism (a judged 0-8 rubric).
+Amit's own definition, verbatim, is in `PROMPTS.md`; the full reading is `BRAIN.md` section 4,
+"What done means, in Amit's own words". Five parts. **Where each stands:**
+1. **A functioning box with leakage-proof ground truths** - the box runs; `harness/run_agent.py` and
+   `check_all.py` exist. **Blocked:** a real LLM run needs `ANTHROPIC_API_KEY`, which is Amit's, and a
+   scripted submission would lock stage 1 irreversibly (D-477, Q3 with him).
+2. **Ground truths logged to the dashboard with provenance and sources** - done for what is published.
+3. **Figures checked** - the slider's 14 figures all scale (D-514); the terms page has one cited figure.
+4. **The deep-clickable swarm site** - started. `/terms` is live with 14 cards, 19 of 84 layers
+   answered, closure measured.
+5. **A Cloudflare PAGES site** - **blocked on D-475**, because it means a new public URL and what may
+   appear publicly is unresolved. Built on the existing dev Worker instead, which is established practice.
 
 ## What exists and works
-- **Two boxes**, in `starter/sandboxes/`: `ffff-proto6` (the test box: BRCA1, HNRNPU, MED12) and
-  `ffff-val` (the validation box: EEF2, NF1, FBXO42). **We authored both** (D-210).
-- **THE NUMBER THE BOX WOULD REPORT ABOUT US IS +0.0621** (D-171 computed it, D-329 put it here).
-  **NAME THE SCORER whenever you quote any figure** - **FIVE** circulate as "our score" and they are
-  different quantities (this file said four until tick 515; `+0.091`, the physics baseline at 20% of
-  the pooled ceiling, is the fifth and appeared in no summary and on no page).
-  **AND THERE ARE TWO CEILINGS, so say which.** `+0.441` is the POOLED ceiling over the whole panel
-  (D-030); `+0.7578` is from one A375 technical replicate (D-057). `HIERARCHY.md` is explicit that
-  **the ceiling is per box** - quoting either as "the box's ceiling" without naming it is wrong. **And never quote it bare: 54 changes are scored, not the 108 held out, and a
-  third of it is an MCC on SIX changes** (composition and the +0.2513 counterfactual: `BRAIN.md` s4).
-- **Ten skills**; every ordering any of them produces **sits inside its chance band**, and +0.0621
-  itself rests on labels built with the wrong `tolerated` rule (D-324/325). **Measure against the box's
-  +0.7578 ceiling, not 1.0.** Why, and the 64.8% replication rate: `BRAIN.md` section 4.
-- **A route bank** (`aiscientist/skills/route_bank.py` + `T3-Q3-*`): 18 cell-death routes, 63
-  sourced steps, 0 unsourced, 0 warnings, 17/17 tests. **23 steps read FULL or PART** - which is
-  every step whose paper can actually be obtained (D-271).
-- **A dashboard**, live: https://ffff-dev-dashboard.ashenoy000.workers.dev/slider
+- **Boxes:** `ffff-val` (validation: EEF2, NF1, FBXO42) is the only one tuned against, per standing
+  instruction. `ffff-proto2/4/5/6` and six more sit under `starter/sandboxes/`, with committed mirrors
+  under `sandboxes/`. **Which box ships is still open** (D-451: three documents name three boxes).
+- **Dashboard,** three pages on the dev Worker: `/slider` (15 panels), `/` (landing), `/terms` (cards).
+- **Harness:** `run_agent.py`, `check_all.py`, `measure_line_dependence.py`, `leak_audit.py`, and five
+  standalone guards run every tick - `check_live_matches_repo`, `check_retracted_in_records`,
+  `check_retraction_review`, `check_pointers`, `crawl_terms`.
+- **Tests:** 87 passing, 2 skipped.
+- **Records:** `DECISIONS.md` (the archive, ~420 entries), `BRAIN.md` (durable why),
+  `aiscientist/BACKLOG.md` (the queue), `aiscientist/TICKS.md` (per-tick log), `PROMPTS.md` (his words),
+  `aiscientist/RETRACTED-CLAIMS.tsv` (12 sentinels), `TO-OWNER.md` (what was emailed).
 
-## THE NUMBER THAT LIMITS EVERY CONCLUSION HERE - read before quoting any between-line result
-**A near-zero LFC is ambiguous between "tolerated" and "never edited", and the failure rate looks like
-A THIRD TO A HALF** (`PROTO5-SPEC.md` s1, read tick 509; it calls this the merged box's highest
-priority). If the deaminase misses its target cytosine the cell keeps two wild-type copies and grows
-normally, so the table records ~0 for a change that never happened. **Anchors: EEF2 Q415* at +0.15 and
-SF3B1 196* at +0.23 should both be strongly lethal; CD81 88* at +0.20 should be silent.**
-**So a change lethal in one line and ~0 in four may simply have been edited in one and missed in four.**
-That is why the box has a third label, and why an honest `undetermined` is the correct answer rather
-than a cautious one. Full account: `BRAIN.md` s4. Closing experiment: D-477.
-
-## The between-line finding, and a number that was WITHDRAWN - read this before quoting either
-**Lethality does depend on the cell line: 8 of 709 strict** (1.1%), from tick 442's
-`analysis/P1-between-line-disagreement.py`. **The biology is the better part** - PEX6+PEX10 selective
-to MELJUSO, SOX10 recovered as a lineage control, a dominant-negative inversion: `BRAIN.md` section 4,
-full account `analysis/P1-P2-FINDINGS.md`.
-**WITHDRAWN, do not revive from the archive (D-476b):** "roughly a quarter to a half", and EEF2 at
-2-4x PIK3CA. `harness/measure_line_dependence.py` **omits the box's 2-guide `tolerated` rule**.
-**WHY IT HAPPENED, which is the part that transfers:** tick 442 answered this correctly, my context was
-compacted, and at tick 452 I re-derived it worse **without looking in my own repository**. **Before
-measuring anything, grep `analysis/` and `DECISIONS.md` for the question.**
-**The limit no box file can close:** biology versus line-dependent editing efficiency (experiment:
-D-477). **Six decisions sit with Amit** (1a25685134c0f5ec), including the mechanism-phase gate.
+## Before quoting any number from this project
+Two things will make you wrong if you skip them, and both are in `BRAIN.md` rather than here:
+- **The ceiling on any score** - `BRAIN.md`, "What the best possible score is here, and why it is not
+  1.0". There are two ceilings and they are not interchangeable; the scope matters.
+- **The between-line finding and the number that was WITHDRAWN** - `BRAIN.md` section 4. Do not revive
+  the withdrawn figure; `aiscientist/RETRACTED-CLAIMS.tsv` lists it and a guard checks for it.
 
 ## How to run, verify, deploy
 ```
-python -P harness/score_skills_on_val.py          # held-out 50
-python -P harness/score_skills_wide.py            # wide 125, with a simulated chance band
-python -P harness/score_skills_common_rule.py     # the collaborator's top-k rule, for comparison
-python -P aiscientist/track1-firstprinciples/T3-Q3-build_route_bank.py   # rebuild the bank
-python -P -m pytest tests/ -q
-bash sync.sh                                      # rebuild + deploy + verify + commit + push
+powershell -NoProfile -File D:\Users\ashenoy00000\.pycharm\Master_Session_Maker\global\resource-guard.ps1
+python -m pytest tests/ -q                      # 87 passed, 2 skipped
+python -P harness/crawl_terms.py                # closure numbers for /terms
+python -P dashboard/build_terms.py --with-crawl # regenerate /terms AND publish its own numbers
+bash sync.sh                                    # build, all guards, deploy, push
+python -P harness/check_live_matches_repo.py    # live must match repo on all 3 pages
 ```
-- **BEFORE RUNNING THE BOX, read `BRAIN.md` "Before anyone runs the box: four rules".** Three are
-  irreversible - above all, **locking stage 1 forfeits all 60 experiments permanently** (D-448).
-- **Change the BUILDER, never a generated JSON** (D-221, D-260): a rebuild silently discards
-  JSON-only edits. `test_generated_json_matches_its_builder` catches that.
-- `sync.sh` verifies the live page carries the stamp it just wrote. **Read its own log, not the
-  wrapper's exit code** - and note it checks `/slider` ONLY, never `index.html` (D-331).
-- Scratch and fetched papers go on **C:** (`C:/Temp/`), ~10 GB. **D: IS THE CONSTRAINT**: at or near
-  100% full since 2026-12-06 and the sole reason nothing has deployed. This file said the opposite
-  until tick 444; why that matters is in `BRAIN.md` section 4.
+- **Run every script with `python -P`.** The scratchpad holds a stray module named after the standard
+  library's `re`, which shadows it; `-P` keeps the script's own directory off `sys.path` (D-505).
+- **Never hand-edit `dashboard/public/terms.html`** - it is generated from `dashboard/data/vocabulary.json`
+  and `dashboard/data/cards.json`. A test compares the bytes and will fail.
+- **Never tune anything against a test box.** Validation box only. This is a standing instruction.
 
 ## Pushed vs local
-Everything is pushed; `main` == `origin/main` after every tick. Nothing is held locally.
-**COMMITTED BUT NOT DEPLOYED: `slider.html` panel 13**, carrying D-335's sampling-bias measurement
-(authored tick 442). The live dashboard does NOT show it. **D: has been at or near 100% full since
-2026-12-06** and a build needs more than the ~300 MB free, so `sync.sh` has not run since tick 247.
-Deploying it is the first action of the first tick where D: can take a build. Also waiting on that:
-making `deploy verified live` cover `index.html`, which it has never checked (D-331).
-**`git status` always shows `M starter` and every sandbox reads `??`. EXPECTED - do not spend a tick
-on it (D-290).** The boxes are versioned through `sync.sh`'s mirror at `/sandboxes/`, minus their
-`private/` folders, which must never be committed: this remote is shared with collaborators. **Work in
-`starter/sandboxes/`, commit from `/sandboxes/`.** Full account: `BRAIN.md` section 2.
+Everything is pushed; `main` tracks `origin/main` clean. `starter/` is untracked in the parent repo by
+design - the box's generated and private files must stay out of git (`BRAIN.md`, "The two-repo layout").
+`dashboard/data/cards.json` IS tracked; it was untracked for one tick and a `git checkout` restore
+silently did nothing (D-512).
 
 ## What is running without me
-Nothing. No cluster job, feeder, loop, scheduled task or cloud session. No row in
-`registry-claims.md`.
+Nothing. No cluster job, no feeder, no background loop, no scheduled task. Nothing in
+`C:\Temp\claude-mailbox\registry-claims.md` under this session's name. The three dashboard pages are
+static and serve whether anyone is awake or not.
 
-## Open decisions for Amit
-**THE LIST LIVES IN `aiscientist/BACKLOG.md` UNDER `BLOCKED ON AMIT`**, each with my default - not
-repeated here, because the duplicate that used to sit here drifted stale (D-445). **20 items** -
-this file said "fourteen" until tick 471, which is the same drift D-445 was about. The
-three that matter, all emailed and unanswered: **is joining public per-line expression data in scope**
-(gates the whole mechanism phase, id 1a25511ad4e5d667); **rebuild the val box with the correct
-`tolerated` rule** (1a2497d643afa068, direction is down); **the val box's instructions name the TEST
-box's genes** (1a248cb97a0211e7), which is what blocks a run.
-
-## What a successor should not re-derive
-**All in `BRAIN.md` section 4**, and it is now actually written there (the pointer was dangling for
-~170 ticks until tick 466): **nearly every wrong number in this project came from ONE mechanism - a
-proxy accepted for the thing it stands for**, 15+ instances with the operational test that catches it;
-the route-bank reading ceiling, real at 41% (D-271); why a correct sentence rots into a misleading one;
-and **Track 4**, queued on resources by its own condition and never started.
+## Open decisions for Amit - all five sent, none answered yet
+On thread `1a259348ee1f1663` (2026-12-09, msg id `1a259348ee1f1663`, bounce-checked clean):
+1. **Apply the piecewise map to NF1's 18 features** in the box's `uniprot_features.json`, so its own
+   numbering note becomes true. Default: yes. (D-508)
+2. **Authorise rewriting the box's isoform paragraph** now the facts are verified. Default: yes. (D-508)
+3. **Reword the 18 paragraphs still over 80 words?** Default: no, leave them. (D-506)
+4. **Remove the `"by": "assistant"` lines from the D2 and E16 notes**, so a box can read "ready for
+   review". All five boxes carry them. Default: yes. **This blocks a result at all.**
+5. **Create the Google Doc** shared with the two organiser addresses as EDITORS - the scores get written
+   there, so without it there is no result even if the code is in. **Only Amit can do this.**
+Also still open and older: D-475 (may the shortcut's rule and 0.87 score be published - gates part 5),
+D-477 (the one-way door on part 1), and which box ships.
