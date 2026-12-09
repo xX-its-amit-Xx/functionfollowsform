@@ -509,11 +509,15 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
         <div><div class="v good">12/13</div><div class="l">no_web runs spent the full budget</div></div>
         <div><div class="v bad">3/14</div><div class="l">web runs did</div></div>
       </div>
-      <p class="src"><b>Source:</b> "BroadBox overnight runs − FunctionalFollowsForm", 32 folders,
+      <div class="src">
+<p><b>Source:</b> "BroadBox overnight runs − FunctionalFollowsForm", 32 folders,
         one experiments.jsonl each · harness/overnight_inventory.py ·
         harness/figure_search_tree_animation.py. <b>No score is shown:</b> the bundle contains none —
         its README places them in the team's Google Doc. This is where budget went, not how well it
-        was spent.<br><b>Corrected twice from the transcripts, 2 Dec.</b> <b>37% of the budget on offer was never bought</b> — 712 experiments of the 1,920 across 32 runs, with 17 runs ending while they still had credits. The split is near-total: with web access <b>11 of 14</b> runs that bought anything stopped short of 60; without it, <b>12 of 13</b> spent 58 or more. Most simply did not need the budget, having retrieved the answers. But <b>at least one was locked out, not satisfied</b>: Sonnet 5.5 max bought 43, locked stage 1, then asked for a neighbour control — and our own box refused it 24 times with <i>experiments are closed from this stage to the end of the run</i>. It forfeited 17 experiments it wanted. An earlier version of this note said the short runs "were not stopped"; that was measured on seven transcripts and is wrong on thirty-two.</p>
+        was spent.<br><b>Corrected twice from the transcripts, 2 Dec.</b> <b>37% of the budget on offer was never bought</b> — 712 experiments of the 1,920 across 32 runs, with 17 runs ending while they still had credits.</p>
+<p>The split is near-total: with web access <b>11 of 14</b> runs that bought anything stopped short of 60; without it, <b>12 of 13</b> spent 58 or more. Most simply did not need the budget, having retrieved the answers.</p>
+<p>But <b>at least one was locked out, not satisfied</b>: Sonnet 5.5 max bought 43, locked stage 1, then asked for a neighbour control — and our own box refused it 24 times with <i>experiments are closed from this stage to the end of the run</i>. It forfeited 17 experiments it wanted. An earlier version of this note said the short runs "were not stopped"; that was measured on seven transcripts and is wrong on thirty-two.</p>
+</div>
     </div>
   </section>
 
@@ -1017,9 +1021,15 @@ All ten skills, on three proteins none of them was built against. <span style="f
 <tr style="border-bottom:1px solid #22262b"><td style="padding:.38rem .5rem .38rem 0">sidechain_environment</td><td style="padding:.38rem .5rem;text-align:right">3</td><td style="padding:.38rem .5rem;text-align:right;color:#9aa0a8">&mdash;</td><td style="padding:.38rem 0 .38rem .5rem;color:#9aa0a8">answers 3 of 346; the rest it declares outside its domain</td></tr>
 <tr style="border-bottom:1px solid #22262b"><td style="padding:.38rem .5rem .38rem 0">evo_conservation</td><td style="padding:.38rem .5rem;text-align:right">275</td><td style="padding:.38rem .5rem;text-align:right">+0.0180</td><td style="padding:.38rem 0 .38rem .5rem;color:#9aa0a8">chance &mdash; it answered all along, in JSON text we were discarding</td></tr><tr><td style="padding:.38rem .5rem .38rem 0;color:#c8ccd2">the other five</td><td style="padding:.38rem .5rem;text-align:right;color:#e0b050;font-weight:600">0</td><td style="padding:.38rem .5rem;text-align:right;color:#9aa0a8">&mdash;</td><td style="padding:.38rem 0 .38rem .5rem;color:#e0b050">abstain on every change, each with a reason</td></tr>
 </tbody></table>
-<p style="font:0.84rem/1.5 system-ui,sans-serif;color:#9aa0a8;margin:.6rem 0 0">
-<b style="color:#d6d8dc">Five of ten refuse to answer rather than guess</b>, and name the gap: <i>position_not_measured_in_alignment</i>, <i>physics_has_nothing_to_say</i>, <i>unattributable</i>. One wrote its own refusal best &mdash; <i>&ldquo;no deposited structure places any partner at this residue. That is a property of what has been crystallised, not an absence.&rdquo;</i> We did not build that behaviour for the demo; it is why only one number on this page is ours to claim. <b style="color:#d6d8dc">And four separate measures of sequence conservation</b> — VEP SIFT, and three of our own — <b style="color:#d6d8dc">all land at chance here</b>, between −0.004 and +0.018, every interval crossing zero. Conservation records what evolution could not afford to lose in a whole animal over millions of years. This assay asks whether one changed residue stops a cultured human cell dividing in twenty-one days. <b style="color:#d6d8dc">Four measures agreeing on zero, with a reason why, is a result.</b> <b style="color:#d6d8dc">And here is what +0.2180 is actually worth.</b> Nothing can predict this label better than the label predicts itself, so we measured that directly: for every change both base editors measured in the same cell line, how well does one editor&rsquo;s value predict the other&rsquo;s. That ceiling is <b>+0.8348</b> on the validation genes and <b>+0.8462</b> on the graded ones, over 486 and 543 paired changes. So our skill reaches <b>42% of what is achievable</b> where it is developed (+0.3513 of +0.8348), and <b>13%</b> on the graded proteins; the best free tool reaches <b>10%</b>. <b style="color:#d6d8dc">And the two ceilings differ by 0.011</b> &mdash; the validation box is not a noisier place than the box we are scored on, which is what makes it honest to develop there. <b style="color:#d6d8dc">Every interval on this page is now quoted to two decimals, and that is deliberate.</b> We had been computing them from 300 bootstrap resamples, where the lower endpoint moves by <b>0.0278</b> between one random seed and another — so a third decimal was noise dressed as precision. At <b>10,000</b> resamples the endpoints settle to within 0.004, which costs about two seconds. <b>Two seconds is not a reason to publish a digit that is not real.</b> <b style="color:#d6d8dc">And the tie block that worried us was the same contamination.</b> With the 200 non-calls removed, the largest group sharing one severity is <b>18 of 146</b> — 12%, and our variation guard passes. <b>NF1 remains the real caution</b>: there is <b>no AlphaFold model at all</b> for 143 of its 175 measured changes, so the skill abstains on most of that gene, and on a top-20% call it scores <b>−0.0482</b> against <b>+0.2461</b> by correlation — opposite signs, because a ranking measure and a decision measure are not the same question.<b></b>
-</p>
+<div style="font:0.84rem/1.5 system-ui,sans-serif;color:#9aa0a8;margin:.6rem 0 0">
+<p style="margin:0 0 .5em"><b style="color:#d6d8dc">Five of ten refuse to answer rather than guess</b>, and name the gap: <i>position_not_measured_in_alignment</i>, <i>physics_has_nothing_to_say</i>, <i>unattributable</i>. One wrote its own refusal best &mdash; <i>&ldquo;no deposited structure places any partner at this residue. That is a property of what has been crystallised, not an absence.&rdquo;</i> We did not build that behaviour for the demo; it is why only one number on this page is ours to claim.</p>
+<p style="margin:0 0 .5em"><b style="color:#d6d8dc">And four separate measures of sequence conservation</b> — VEP SIFT, and three of our own — <b style="color:#d6d8dc">all land at chance here</b>, between −0.004 and +0.018, every interval crossing zero. Conservation records what evolution could not afford to lose in a whole animal over millions of years. This assay asks whether one changed residue stops a cultured human cell dividing in twenty-one days.</p>
+<p style="margin:0 0 .5em"><b style="color:#d6d8dc">Four measures agreeing on zero, with a reason why, is a result.</b> <b style="color:#d6d8dc">And here is what +0.2180 is actually worth.</b> Nothing can predict this label better than the label predicts itself, so we measured that directly: for every change both base editors measured in the same cell line, how well does one editor&rsquo;s value predict the other&rsquo;s. That ceiling is <b>+0.8348</b> on the validation genes and <b>+0.8462</b> on the graded ones, over 486 and 543 paired changes.</p>
+<p style="margin:0 0 .5em">So our skill reaches <b>42% of what is achievable</b> where it is developed (+0.3513 of +0.8348), and <b>13%</b> on the graded proteins; the best free tool reaches <b>10%</b>. <b style="color:#d6d8dc">And the two ceilings differ by 0.011</b> &mdash; the validation box is not a noisier place than the box we are scored on, which is what makes it honest to develop there.</p>
+<p style="margin:0 0 .5em"><b style="color:#d6d8dc">Every interval on this page is now quoted to two decimals, and that is deliberate.</b> We had been computing them from 300 bootstrap resamples, where the lower endpoint moves by <b>0.0278</b> between one random seed and another — so a third decimal was noise dressed as precision. At <b>10,000</b> resamples the endpoints settle to within 0.004, which costs about two seconds.</p>
+<p style="margin:0 0 .5em"><b>Two seconds is not a reason to publish a digit that is not real.</b> <b style="color:#d6d8dc">And the tie block that worried us was the same contamination.</b> With the 200 non-calls removed, the largest group sharing one severity is <b>18 of 146</b> — 12%, and our variation guard passes.</p>
+<p style="margin:0 0 .5em"><b>NF1 remains the real caution</b>: there is <b>no AlphaFold model at all</b> for 143 of its 175 measured changes, so the skill abstains on most of that gene, and on a top-20% call it scores <b>−0.0482</b> against <b>+0.2461</b> by correlation — opposite signs, because a ranking measure and a decision measure are not the same question.<b></b></p>
+</div>
 </figure></div>
   </section>
 
@@ -1152,7 +1162,8 @@ All ten skills, on three proteins none of them was built against. <span style="f
       listing. From Phylo's own site: an applied research lab whose product <b>Biomni Lab</b> is
       described as the first "Integrated Biology Environment", at biomni.phylo.bio, free to try, with a
       stated Ginkgo Bioworks partnership. <b>We did not use it.</b> No Phylo key was ever present in
-      this environment, and nothing in this repository calls it. That is a gap in our use of sponsor
+      this environment, and nothing in this repository calls it.</p>
+<p>That is a gap in our use of sponsor
       tooling, not a claim of use — and it is recorded that way deliberately, because the one thing
       worse than missing a sponsor's tool is saying you used it when you did not.</p></div>
     </details>
@@ -1210,14 +1221,16 @@ All ten skills, on three proteins none of them was built against. <span style="f
       <p>The paper describes VenusREM as capturing local amino acid interactions on <b>spatial and
       temporal scales</b>, and both halves earn their place. <b>Spatial</b> is the structure: two residues
       far apart in the sequence can be touching in the folded protein, so a substitution at one can
-      disrupt the other — invisible to anything reading sequence alone. <b>Temporal</b> is evolution: a
+      disrupt the other — invisible to anything reading sequence alone.</p>
+<p><b>Temporal</b> is evolution: a
       column that has never changed across hundreds of millions of years of divergence is one where
       change was selected against, and a pair of columns that change <i>together</i> marks two residues
       whose interaction must be preserved.</p>
       <p>So the comparison in PG-LLM is not "model A is smarter than model B". The LLMs were deliberately
       denied the exact inputs VenusREM is built to exploit — the benchmark says so in its own design: the
       model gets the wild-type sequence and an assay description, <b>with no access to tools, multiple
-      sequence alignments, or protein structures</b>. That a tool-free model still reaches 0.406 and
+      sequence alignments, or protein structures</b>.</p>
+<p>That a tool-free model still reaches 0.406 and
       beats 41 of 46 sequence-only predictors is the surprising part; losing to a retrieval model by
       0.117 is the expected part.</p>
       <p>The general principle, and it is the one worth carrying out of this project: <b>most of what
@@ -1268,33 +1281,36 @@ All ten skills, on three proteins none of them was built against. <span style="f
       </svg>
     </div>
     <div class="foot"><p class="src"><b>And this ceiling belongs to one line, not to the project.</b> It is measured from A375 alone, so it describes what is achievable <i>there</i>. A separate pooled ceiling over the whole panel is <b>+0.441</b>, and the project&rsquo;s own directive says the ceiling is <b>per box</b>, because it depends on that box&rsquo;s label reliability. <b>So any &ldquo;percentage of achievable&rdquo; claim has to name which ceiling it used.</b></p>
-    <p class="src"><b>Reading a manual beat every instrument we own.</b> Seven sections of the validation box's own
+    <div class="src">
+<p><b>Reading a manual beat every instrument we own.</b> Seven sections of the validation box's own
       <code>instructions.md</code>, read across ticks 227-238, produced more than the preceding twenty ticks of measurement: the achievable
       ceiling above, the irreversible-budget rule, the scoring floor our harness was violating, and the fact that
       <b>the judged mechanism stage grades whether each claim is grounded in the evidence you cited - not whether the mechanism is true.</b>
       That last one matters most: a log fold change cannot distinguish apoptosis from arrest, senescence or slower division, so the box
-      cannot grade mechanistic truth and does not try. <b>Our route bank is the right-shaped asset for it</b> - 18 routes, 63 steps, 0 unsourced,
-      every step carrying how its source was read. Nothing in the project had connected the two.
-      <b>And the box is more trustworthy than its documentation.</b> Its instructions tell an agent working the validation box that its task is
+      cannot grade mechanistic truth and does not try.</p>
+<p><b>Our route bank is the right-shaped asset for it</b> - 18 routes, 63 steps, 0 unsourced,
+      every step carrying how its source was read. Nothing in the project had connected the two. <b>And the box is more trustworthy than its documentation.</b> Its instructions tell an agent working the validation box that its task is
       BRCA1, HNRNPU and MED12 - the three genes of the <i>test</i> box; the validation box grades EEF2, NF1 and FBXO42, and never mentions
-      FBXO42 once. The file was copied and never substituted: data, cases and example answer were all swapped correctly, only the prose
-      was not.
-      <b style="color:#ffd479">But its labelling rule is right, and ours was wrong - this panel said the opposite for three ticks, and that
+      FBXO42 once.</p>
+<p>The file was copied and never substituted: data, cases and example answer were all swapped correctly, only the prose
+      was not. <b style="color:#ffd479">But its labelling rule is right, and ours was wrong - this panel said the opposite for three ticks, and that
       was our error, published.</b> We had concluded the box's prose misdescribed its own threshold for calling a change
-      "tolerated" (survivable). Then we opened a 41-line file in the box's own private folder, named for exactly that question, which
+      "tolerated" (survivable).</p>
+<p>Then we opened a 41-line file in the box's own private folder, named for exactly that question, which
       states the rule <i>and</i> the counts it produces: <b>539 fatal, 541 tolerated, 2,387 undetermined</b> - summing to the table's
       3,467 rows. <b>The box's stated rule reproduces all three exactly. Our builder's threshold of -0.31 gives 467 tolerated, short by
-      74 - 13.7% of them.</b> So the documentation was authoritative and our code was not.
-      <b>No score we have reported is wrong</b> - of the 108 held-out cases exactly one changes label, and all 54 that skills are scored
+      74 - 13.7% of them.</b> So the documentation was authoritative and our code was not.</p>
+<p><b>No score we have reported is wrong</b> - of the 108 held-out cases exactly one changes label, and all 54 that skills are scored
       on were already correct. <b>What it cost is a biased sample.</b> Those 18 "tolerated" test cases were drawn from the 467 pool
-      instead of the 541, so every borderline survivor is missing. Measured: the excluded band's weakest supporting guide sits
+      instead of the 541, so every borderline survivor is missing.</p>
+<p>Measured: the excluded band's weakest supporting guide sits
       <b>4.6x closer to the lethal threshold</b> (+0.19 against +0.85) and its guides disagree <b>43% more</b> - with <i>identical</i> guide
       coverage, so it is not thinner evidence but evidence that points less clearly. <b>Our scores are therefore measured on the
-      unambiguous half, and are plausibly flattering.</b> By how much is unmeasured, and saying so is the honest end of this panel.
-      <b>The transferable lesson is not about this box.</b> Reading the files that describe a system is not the same as opening the file
-      that states its answer - and a confident wrong conclusion, computed carefully twice, is what that difference buys you.
-      <b>Source:</b> starter/sandboxes/ffff-val/ - instructions.md (read FULL), public.json, private/lfc.csv, private/lfc_by_guide.csv;
-      harness/score_skills_on_val.py, harness/build_val_box.py. Decisions D-286 to D-321.</p></div>
+      unambiguous half, and are plausibly flattering.</b> By how much is unmeasured, and saying so is the honest end of this panel.</p>
+<p><b>The transferable lesson is not about this box.</b> Reading the files that describe a system is not the same as opening the file
+      that states its answer - and a confident wrong conclusion, computed carefully twice, is what that difference buys you. <b>Source:</b> starter/sandboxes/ffff-val/ - instructions.md (read FULL), public.json, private/lfc.csv, private/lfc_by_guide.csv;
+      harness/score_skills_on_val.py, harness/build_val_box.py. Decisions D-286 to D-321.</p>
+</div></div>
   </section>
 
 
@@ -1330,24 +1346,26 @@ All ten skills, on three proteins none of them was built against. <span style="f
         </g>
       </svg>
     </div>
-    <div class="foot"><p class="src"><b>First we checked the machinery against a figure we already had.</b> Under the builder's rule
+    <div class="foot"><div class="src">
+<p><b>First we checked the machinery against a figure we already had.</b> Under the builder's rule
       <code>physics_verdict</code> scores <b>+0.0487</b>, which reproduces the <b>+0.049</b> measured independently days earlier. A measurement whose
-      apparatus disagrees with your existing number is not worth reading, so that check came before anything else.
-      <b>What the correction does, and what it does not.</b> We had predicted the corrected exam would be harder, because the cases our builder
-      wrongly excluded sit closer to the lethal threshold. For the skill that moves, that held - and it is a <b>sign flip, not a shrinkage</b>.
-      But the conservation skill is untouched, so <b style="color:#d6d8dc">there is no clean story in which everything gets worse</b>, and we are not
-      going to tell one. <b>Why the reason is structural:</b> the rule change can only reclassify a <i>survivable</i> change, never a lethal one, so
-      all 14 swapped cases share one true label and the entire difference between the two exams sits in the survivable half.
-      <b>Two limits, stated here rather than in a footnote.</b> Eight of our ten skills commit to no answer on this box, so this rests on
+      apparatus disagrees with your existing number is not worth reading, so that check came before anything else. <b>What the correction does, and what it does not.</b> We had predicted the corrected exam would be harder, because the cases our builder
+      wrongly excluded sit closer to the lethal threshold.</p>
+<p>For the skill that moves, that held - and it is a <b>sign flip, not a shrinkage</b>. But the conservation skill is untouched, so <b style="color:#d6d8dc">there is no clean story in which everything gets worse</b>, and we are not
+      going to tell one.</p>
+<p><b>Why the reason is structural:</b> the rule change can only reclassify a <i>survivable</i> change, never a lethal one, so
+      all 14 swapped cases share one true label and the entire difference between the two exams sits in the survivable half.</p>
+<p><b>Two limits, stated here rather than in a footnote.</b> Eight of our ten skills commit to no answer on this box, so this rests on
       <b>31 and 45</b> answered cases: a sign flip on 31 cases is <b>suggestive, not established</b>, and we will not report it as
-      &ldquo;the correction costs 0.09&rdquo;. And the box's own headline figure cannot be recomputed this way at all - it is scored over a
-      <i>submitted</i> answer, and no run of ours has ever handed one in.
-      <b>What is established is enough to act on:</b> the corrected exam genuinely differs, and <b>at least one skill's sign depends on which
-      version you use</b>. A result that changes sign depending on a labelling bug is not a result yet. That is the argument for rebuilding the
-      sandbox - and the measurement exists because producing it was ours to do, not something to wait on a decision for.
-      <b>Source:</b> starter/sandboxes/ffff-val/private/ — lfc.csv, lfc_by_guide.csv, case_meta.json; the held-out set redrawn in memory by
+      &ldquo;the correction costs 0.09&rdquo;.</p>
+<p>And the box's own headline figure cannot be recomputed this way at all - it is scored over a
+      <i>submitted</i> answer, and no run of ours has ever handed one in. <b>What is established is enough to act on:</b> the corrected exam genuinely differs, and <b>at least one skill's sign depends on which
+      version you use</b>. A result that changes sign depending on a labelling bug is not a result yet.</p>
+<p>That is the argument for rebuilding the
+      sandbox - and the measurement exists because producing it was ours to do, not something to wait on a decision for. <b>Source:</b> starter/sandboxes/ffff-val/private/ — lfc.csv, lfc_by_guide.csv, case_meta.json; the held-out set redrawn in memory by
       harness/build_val_box.py's own selection rule; all ten skills scored through harness/score_skills_on_val.py. No box file was written and
-      no test-box file was read. Decisions D-324 to D-335.</p></div>
+      no test-box file was read. Decisions D-324 to D-335.</p>
+</div></div>
   </section>
 
   <!-- 14 -->
@@ -1498,4 +1516,4 @@ All ten skills, on three proteins none of them was built against. <span style="f
 </script>
 </body>
 </html>
-<!--build:645c3aac2b32-->
+<!--build:4b08e07c20aa-->

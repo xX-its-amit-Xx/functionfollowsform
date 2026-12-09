@@ -62,13 +62,21 @@ who would read this file or the dashboard, not a commit message.
       `div.src` inside the `display:flex` `.foot`.
       Ratcheted in `tests/test_dashboard_html.py` (ceilings may only go down, and must stay tight).
 
-- [ ] **MINE, WHAT IS LEFT OF THE 80-WORD RULE (D-505): 24 paragraphs still over the limit, 1,729 words
-      of excess.** 17 are single sentences longer than 80 words inside panel 08 - **those need an editor,
-      not a script**, since splitting them means rewriting someone's sentence. The other 7 are the
-      pre-existing 493/436/352/193/111/96/87-word blocks, two of them mine (the 239-word terms block
-      from tick 496, now split, and the 124-word dominant-negative paragraph from tick 492).
-      **My default:** take the 7 that are whole paragraphs first, since those split at sentence
-      boundaries without rewriting; leave the 17 long sentences until someone decides whether to reword.
+- [x] **MINE (D-506, tick 537): the 7 whole multi-sentence paragraphs are split.**
+      Worst paragraph **493 -> 329**; words in excess of 80 **1,729 -> 540, another 68.8% cut**; total
+      words unchanged, so lossless. Six of seven went fully under; one leaves a 99-word block.
+      Each paragraph's parent was checked first against the page's own CSS: `.foot` is the only
+      `display:flex` container, so its three got the wrapper; `figure` and `div.body` are ordinary
+      blocks and took sibling paragraphs. Ratchet lowered to 329/540/18.
+
+- [ ] **MINE, BUT IT NEEDS AN EDITOR RATHER THAN A SCRIPT (D-506): 18 paragraphs remain over 80 words,
+      540 words of excess.** 17 are **single sentences longer than 80 words** inside panel 08, plus one
+      99-word block. A greedy sentence split cannot help: the only cut points left are semicolons and
+      em dashes, and cutting there leaves a paragraph ending in `;`, which is rewriting someone's prose
+      rather than reflowing it.
+      **My default:** leave them. Reflowing is mechanical and safe; rewording someone else's sentences
+      to hit a word count is a change of voice, and the remaining 540 words are 2.3% of the page's text.
+      Say the word and I will reword panel 08's longest dozen.
 
 - [ ] **MINE, BUT IT CHANGES WHAT A READER SEES, SO I AM ASKING (D-505): should panel 08's correction
       record go behind a `<details>` disclosure?**

@@ -166,9 +166,11 @@ def test_a_figure_holds_at_most_one_figcaption(page):
 # - a 91.5% reduction - and the worst single paragraph fell from 19,153 words to 493. A test watching
 # only the count would have called a 91.5% improvement a regression. Pick the measure that tracks the
 # harm, then state the one that looks bad anyway.
-WORST_PARAGRAPH_CEILING = 493
-EXCESS_WORDS_CEILING = 1_729
-OVER_LIMIT_COUNT_CEILING = 24
+# Lowered at D-506 (tick 537) from 493 / 1,729 / 24, after splitting the 7 remaining whole
+# multi-sentence paragraphs. The ratchet turning is the only way these numbers may move.
+WORST_PARAGRAPH_CEILING = 329
+EXCESS_WORDS_CEILING = 540
+OVER_LIMIT_COUNT_CEILING = 18
 
 
 def _paragraph_word_counts(text):
