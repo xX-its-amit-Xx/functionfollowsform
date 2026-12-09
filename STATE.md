@@ -12,11 +12,11 @@ Amit's own definition, verbatim, is in `PROMPTS.md`; the full reading is `BRAIN.
    scripted submission would lock stage 1 irreversibly (D-477, Q3 with him).
 2. **Ground truths logged to the dashboard with provenance and sources** - done for what is published.
 3. **Figures checked** - the slider's 14 figures all scale (D-514); the terms page has one cited figure.
-4. **The deep-clickable swarm site** - started. `/terms` is live with 14 cards and 30 floors, **29 of
+4. **The deep-clickable swarm site** - started. `/terms` is live with 14 cards and 30 floors, **34 of
    84 layers answered**, closure 0 unresolved / 0 dead ends / 0 unreachable. **The two content pages now
    link to each other** (D-529): 36 term links out of the slider, 6 back, every panel addressable as
-   `/slider#pNN`. Three cards are complete to all six layers (`dominant_negative`, `splicing_or_rna_level`,
-   `loss_of_function`); 11 remain.
+   `/slider#pNN`. Four cards are complete to all six layers (`dominant_negative`, `splicing_or_rna_level`,
+   `loss_of_function`, `haploinsufficiency`); 10 remain.
 5. **A Cloudflare PAGES site** - **blocked on D-475**, because it means a new public URL and what may
    appear publicly is unresolved. Built on the existing dev Worker instead, which is established practice.
 
@@ -28,7 +28,7 @@ Amit's own definition, verbatim, is in `PROMPTS.md`; the full reading is `BRAIN.
 - **Harness:** `run_agent.py`, `check_all.py`, `measure_line_dependence.py`, `leak_audit.py`, and five
   standalone guards run every tick - `check_live_matches_repo`, `check_retracted_in_records`,
   `check_retraction_review`, `check_pointers`, `crawl_terms`.
-- **Tests:** 96 passing, 2 skipped.
+- **Tests:** 98 passing, 2 skipped.
 - **Records:** `DECISIONS.md` (the archive, ~420 entries), `BRAIN.md` (durable why),
   `aiscientist/BACKLOG.md` (the queue), `aiscientist/TICKS.md` (per-tick log), `PROMPTS.md` (his words),
   `aiscientist/RETRACTED-CLAIMS.tsv` (15 sentinels, 30 exemptions, watermark D-529), `TO-OWNER.md` (what was emailed).
@@ -43,7 +43,7 @@ Two things will make you wrong if you skip them, and both are in `BRAIN.md` rath
 ## How to run, verify, deploy
 ```
 powershell -NoProfile -File D:\Users\ashenoy00000\.pycharm\Master_Session_Maker\global\resource-guard.ps1
-python -m pytest tests/ -q                      # 96 passed, 2 skipped
+python -m pytest tests/ -q                      # 98 passed, 2 skipped
 python -P harness/crawl_terms.py                # closure numbers for /terms
 python -P dashboard/build_terms.py --with-crawl # regenerate /terms AND publish its own numbers
 SYNC_COMMIT_MSG_FILE=<file> bash sync.sh        # build, all guards, deploy, push WITH your message
