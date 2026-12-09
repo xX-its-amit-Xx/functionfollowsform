@@ -1012,6 +1012,13 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p><b>A correction we had to make twice, and the second time undid the first.</b> We reported <b>+0.2180</b> here, calling it our number measured over everything rather than only where the skill commits. That was wrong. This skill marks its own abstentions — <i>&ldquo;the score 0.00 is reported but NOT used as a call; abstained rows are predicted negative&rdquo;</i> — and our scorer was counting <b>200 of those 346 non-calls as predictions of zero</b>.</p>
 <p>Honouring what the skill says about its own rows gives <b>+0.3513 over the 146 changes it actually calls</b>, interval [+0.20, +0.49]. The &ldquo;cost of 0.13&rdquo; we announced was an artifact of scoring abstentions as answers.</p>
 <p><b>The same fix kept a second skill in</b>, because that one declines only a <i>threshold</i> while publishing a real ordering and says so — it scores <b>+0.0108</b>, which is chance, exactly what it reports of itself.</p>
+<p><b>We published a wrong residue number into the box itself, with an assurance attached.</b> We wrote that NF1&rsquo;s Ras-GAP domain runs <b>1251&ndash;1482</b> and that the coordinates were in this screen&rsquo;s numbering. It ends at <b>1461</b>. The number was wrong and so was the assurance, and the only thing we had checked was that the box&rsquo;s own data file said so.</p>
+<p><b>The mechanism, because it is not a typo.</b> This screen measures NF1 on isoform <b>P21359-2</b>, which lacks 21 amino acids the standard sequence carries (canonical 1371&ndash;1391). <b>Those 21 sit inside the Ras-GAP domain</b>, so every position past 1370 is numbered 21 lower here, and a domain ending at 1482 on the standard sequence ends at 1461 on this one.</p>
+<p><b>Verified, not argued.</b> Each measured change names the amino acid it started from, so the screen&rsquo;s letters can be checked against the real sequence. Standard numbering agrees on <b>3 of the 21</b> changes past position 1370 — chance. The 21-shift map agrees <b>21 of 21</b>. The full piecewise rule agrees <b>36 of 36</b>. EEF2 and FBXO42 are on standard sequences, 36 of 36 each.</p>
+<p><b>And the box&rsquo;s own data file still disagrees with its own note.</b> It stores NF1&rsquo;s 18 features in standard coordinates while claiming its ranges are in this screen&rsquo;s numbering. We corrected our prose, because that was ours. We did not touch the data, because changing what an agent reads out of the box changes the instrument.</p>
+<p><b>Our guard against reviving a withdrawn claim was matching one line at a time.</b> Our files are hard-wrapped, so any withdrawn sentence longer than a few words straddled a line break and was invisible to it. <b>Every clean report it ever gave was a weaker statement than it read as.</b></p>
+<p><b>Proved against our own history, not suspected.</b> Sixteen commits back, the validation box still carried a sentence we had withdrawn as false. A literal search found nothing; the same search with line breaks flattened found it. It now reads whole blocks, covers <b>46 box files</b> it could not see before, and is mutation-tested in both directions.</p>
+<p><b>The pattern across four corrections, stated because it is the transferable part.</b> Each time the subject was fine and <b>our account of it</b> was the defect: an element named that was not present, two mistakes inside our own reader, a rendering failure asserted from a property without reading the algorithm that uses it, and a residue range taken from a file&rsquo;s self-description. <b>Each cost one fetch we had not run.</b></p>
 </div>
 <figure style="margin:1.4rem 0 0;padding:0">
 <figcaption style="font:600 0.95rem/1.4 system-ui,sans-serif;color:#e8e8ea;margin:0 0 .5rem">
@@ -1525,4 +1532,4 @@ All ten skills, on three proteins none of them was built against. <span style="f
 </script>
 </body>
 </html>
-<!--build:2f2d135ce9ce-->
+<!--build:48c88a57f988-->
