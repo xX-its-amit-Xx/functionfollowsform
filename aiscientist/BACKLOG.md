@@ -352,35 +352,23 @@ who would read this file or the dashboard, not a commit message.
       same breath is how the careless sentinel of D-327 happened (D-322's rule: an untested guard in
       the deploy path is worse than none).
 
-- [ ] **MOSTLY DONE AT D-544 (tick 576), AND THE ITEM'S OWN NUMBER WAS STALE BY NEARLY FOUR TIMES.**
-      It said 28 entries; measured today, **104** entries at or below D-327 carried a
-      retraction-flavoured marker with no sentinel row and no exemption. `harness/triage_retractions.py`
-      now does the triage: for each entry it takes the quoted claims of 25+ characters and searches
-      every published page, every record a successor reads first, and all 46 box files - 469 files in
-      all. **79 came back clean, 25 had at least one phrase still present.**
-      **Written this tick: 68 exemption rows** - 64 from the clean set, plus 4 of the 25 read
-      individually. Coverage went from 47 ids to **115**.
-      **D-545 (tick 577) took the next batch and found a live one.** Five more read individually, plus
-      a real SENTINEL for D-269: its refuted claim - that the unreachable papers are the foundational
-      ones - **was published on the slider**, which is what that triage was for. Coverage 122 ids;
-      **30 entries outstanding** (17 with hits needing a read, 13 with no quoted claim to measure:
-      D-032, D-034, D-094, D-118, D-119, D-162, D-202, D-231, D-249, D-254, D-308, D-311, D-317).
-      **D-546 (tick 578) found the worst one yet, and it was not in the archive at all.** D-121
-      recorded correcting a stale sentence - *"ffff-val does not exist yet"*, a present-tense claim
-      about the box we are scored on - in one skill file at tick 58. It was still live in **eight**
-      more: `evo_conservation.md`, `evo_coupling.py`, `evo_coupling_score.json`,
-      `physics_verdict_score.json` and `.py`, `propagate_eval.json` and `.py`, `scorability.py`.
-      **450 ticks, and `aiscientist/skills/` was outside every guard.** All eight corrected in place
-      with the date and the reason; the directory's `.md`, `.py` and `.json` contracts are now inside
-      the guard (45 files), and the dated captures are named rather than edited.
-      **And the batch exposed something bigger than the archive:** `sync.sh` had its own page check
-      with no notion of a retraction marker, so it printed "RETRACTED CLAIM REPUBLISHED" on every run
-      and I had stopped reading it. Removed; `check_retracted_in_records.py` now covers the three
-      published pages as well, paragraph by paragraph. It immediately found **one genuinely live**
-      retracted claim on the card page, now marked in its own block.
-      **And the finding worth keeping:** of the published-page hits I read, the phrase on the page was
-      the CORRECTION rather than the retracted claim - the D-328 trap in its purest form. A sentinel
-      written from those would have fired on the fix.
+- [x] **DONE AT D-547 (tick 579). ALL 104 ARE TRIAGED AND THE COUNT IS 0.** The item said 28; it was
+      104. `harness/triage_retractions.py` reports **0 entries at or below D-327 with no row** -
+      every one now carries a sentinel or an exemption with its own stated reason. Coverage went
+      47 -> 154 ids across four ticks (D-544, D-545, D-546, D-547).
+      **Three real defects came out of it, none of which was in the archive:**
+      - **D-269's refuted claim was live on the slider** - that the unreachable papers are the
+        foundational ones - now sentinelled with the marker in its own paragraph (D-545).
+      - **Eight skill files still said ffff-val does not exist**, 450 ticks after D-121 recorded
+        fixing one of them, in a directory no guard covered. Fixed; `aiscientist/skills/` is now
+        inside the guard, 45 files (D-546).
+      - **A false sentence we shipped in a box** - that buying the two off-label cell lines tells an
+        agent nothing about the answer, when ordering by one of them scores 0.989 against the label -
+        said "now corrected" at tick 21 and was live in THREE of four places. Corrected in ffff-val,
+        the box this session may edit; **proto5 and proto6 are named for Amit** (D-547).
+      **And two guards were wrong rather than the records:** `sync.sh`'s page check cried wolf every
+      run and I had stopped reading it (removed, D-545), and the consolidated guard's own output
+      counted skill contracts as box files (D-546).
 
 - [ ] **THE VALIDATION BOX'S LABELS WERE BUILT WITH THE WRONG `tolerated` RULE (D-324). No reported
       score is wrong; the held-out `tolerated` cases are systematically the EASY half.**
@@ -566,7 +554,9 @@ who would read this file or the dashboard, not a commit message.
 - [ ] **Track 4 launch (QUEUED on resources)**: exhaustive oracle and foundation-model survey - Evo 2,
       AlphaGenome, CellGemma, Marin, Perturb-seq models, Ensembl VEP, AlphaMissense, stability
       predictors, inverse folding, complex prediction. Brief is aiscientist/FIVE-TRACKS.md. Launch when
-      a running workflow finishes; do NOT add a third swarm at WARN with CPU above 55%.
+      a running workflow finishes; do NOT add a third swarm at WARN. **Corrected at D-547: this line
+      read "with CPU above 55%", and D-285 found the binding constraint is CONCURRENCY, not CPU -
+      naming the wrong cause is what cost ticks there.**
       **WHAT ACTUALLY BLOCKS THIS, corrected 2026-12-05 (D-285): NOT CPU.** The global rule for WARN
       permits a swarm only in reduced mode, **'one room or swarm at a time on the whole machine'** -
       and `registry-claims.md` shows **three live room claims held by other sessions**

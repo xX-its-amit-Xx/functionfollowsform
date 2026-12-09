@@ -314,7 +314,12 @@ The menu, in the order it is priced, cheapest and earliest in the causal chain f
   `be_screen:A375` - the same change in ONE named line.
   Essentiality is line-specific, and a pooled mean hides whether an effect is general or one line's
   biology. **A375 and HA1E are not part of the label**, and the report says so in a field of its own:
-  buying them tells you about generality and nothing about the answer.
+  buying them tells you about generality. It does NOT follow that they tell you nothing about the
+  answer: on a sibling box of this lineage, ordering changes by the A375 value alone scored an
+  area under the curve of 0.989 against that box's own label, and HA1E 0.995 (our measurement,
+  2026-12-02, decision D-078). That is a property of how the label was built, not a leak - the
+  label lines and these two are biologically correlated - and it has NOT been measured on this
+  box. Treat the earlier absolute wording as withdrawn.
 - **`be_guide`** - every individual guide's own value for one change, in each label line, and how many
   guides there are. This is the reliability purchase and the one the three-valued label turns on. Over the
   whole table most changes rest on a single guide; where two guides do make the same change they disagree
