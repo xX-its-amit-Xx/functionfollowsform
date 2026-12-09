@@ -153,8 +153,29 @@ who would read this file or the dashboard, not a commit message.
       withheld because they would function as an answer key. That satisfies part 2's intent without
       being the exploit. **I have not published anything here; this is yours to decide.**
 
-- [ ] **MINE, needs design rather than a tick (D-470): the retracted-claim guard greps
-      `dashboard/public/*.html` and NOTHING ELSE, so it cannot see the records that drive the work.**
+- [x] **DONE AT D-509 (tick 540), and the defect was worse than this item said.** The records half was
+      already covered by `check_retracted_in_records.py` since tick 472 - so I nearly closed this item -
+      but asking what my reading could NOT represent found the real fault: the guard tested
+      `phrase not in line`, **matching ONE LINE AT A TIME** against hard-wrapped prose, so any sentinel
+      of more than a few words was invisible. Proved against history: at `HEAD~16` the D-501 sentinel
+      sat in the committed validation-box instructions and a literal match found nothing while a
+      normalised match found it. **Every "0 LIVE" either guard ever printed was weaker than it read.**
+      Fixed in both guards (block-level, whitespace-normalised), extended to 46 box files, and given a
+      `SCOPE:<substring>` column so D-501's validation-box retraction stops crying wolf on the test
+      boxes. Mutation-tested both ways. Remaining limits written into the script's docstring.
+
+- [ ] **MINE, AND IT IS WHAT D-509 COULD NOT FIX: the guard cannot catch a retracted claim that was
+      REWORDED, nor a retracted NUMBER appearing without its phrase.**
+      The second one is live right now: D-508's `1251`/`1482` sit legitimately in
+      `uniprot_features.json` as CANONICAL coordinates, and only the prose claim that they are screen
+      numbering was wrong. No substring can tell those apart.
+      **My default:** leave it. A guard that flagged bare numbers would fire on every correct use, and
+      the honest mitigation is the one already in place - the sync half that flags any retraction in
+      `DECISIONS.md` with no sentinel row, which is what keeps the hand-maintained list honest.
+
+- [ ] **SUPERSEDED TEXT, kept for the record (D-470 as originally written): the retracted-claim guard
+      greps `dashboard/public/*.html` and NOTHING ELSE, so it cannot see the records that drive the
+      work.** Corrected by D-509 above; this wording understated the fault.
       Found by hand at tick 471: this file carried *"the box's own prose is the one that is wrong"* -
       the exact framing D-324 reversed - as a live open item telling the next person to do the wrong
       thing. **A retracted claim in the backlog is arguably worse than one on the dashboard**, which

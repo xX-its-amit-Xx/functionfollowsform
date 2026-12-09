@@ -198,9 +198,24 @@ if [ -f aiscientist/RETRACTED-CLAIMS.tsv ]; then
   while IFS=$(printf "	") read -r _d _phrase _rest; do
     case "$_d" in ""|"#"*) continue;; esac
     [ -z "$_phrase" ] && continue
+    # SCOPE support (D-509): a sentinel row may carry `SCOPE:<substring>` in a later column, which
+    # limits it to paths containing that substring. D-501's retraction holds for the validation box's
+    # genes only, and without this the guard cries wolf on every test box - which is how D-328
+    # happened: a guard that fires on correct content trains its author to ignore it.
+    case "$_rest" in
+      *SCOPE:*) _scope=$(printf '%s' "$_rest" | sed 's/.*SCOPE:\([^ 	]*\).*/\1/');;
+      *) _scope="";;
+    esac
     for _pub in dashboard/public/*.html; do
       [ -f "$_pub" ] || continue
-      if grep -qF "$_phrase" "$_pub" 2>/dev/null; then
+      case "$_pub" in *"$_scope"*) ;; *) continue;; esac
+      # FLATTEN BEFORE MATCHING (D-509). This was `grep -qF "$_phrase" "$_pub"`, a LITERAL match
+      # against a file whose prose is hard-wrapped, so any sentinel longer than a few words straddled
+      # a line break and was invisible. Proved, not suspected: at HEAD~16 the D-501 sentinel sat in
+      # the committed validation-box instructions and a literal match found nothing while a
+      # whitespace-normalised match found it. Every "none appear in any published artifact" this
+      # guard printed was weaker than it read as.
+      if tr -s '[:space:]' ' ' < "$_pub" 2>/dev/null | grep -qF "$_phrase"; then
         echo "  RETRACTED CLAIM REPUBLISHED in $_pub ($_d): \"$_phrase\""
         _rc_hits=$((_rc_hits + 1))
       fi

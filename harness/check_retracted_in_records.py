@@ -1,4 +1,4 @@
-"""Is a retracted claim sitting LIVE in the records that drive the work?
+"""Is a retracted claim sitting LIVE in the records that drive the work, or in a box we ship?
 
 WHY (D-470). `sync.sh`'s retracted-claim guard greps `dashboard/public/*.html` and nothing else. At tick
 471 `aiscientist/BACKLOG.md` was found carrying *"the box's own prose is the one that is wrong"* - the
@@ -12,32 +12,74 @@ at all. So a guard that simply greps the records fires on the correction itself.
 already shipped that bug once (D-328: a sentinel that fired on the fix), and `RETRACTED-CLAIMS.tsv`'s
 own header warns about it.
 
-So this distinguishes a live claim from a quoted dead one, by the rule recorded as my default in
-BACKLOG.md:
+So this distinguishes a live claim from a quoted dead one:
 
   A hit is DEAD (fine) when the markdown list item containing it begins `- [x]` or `- [~]`,
   or when a `RETRACTED` / `was wrong` / `corrected` / `reversed` / `backwards` marker appears in that
-  item before the hit.
+  block before the hit.
   A hit anywhere else is LIVE, and gets flagged.
 
     python -P harness/check_retracted_in_records.py
 
 Read-only. Exit 1 if any live hit is found.
 
-WHAT IT CANNOT DO, stated because "0 live hits" must not be read as more than it is: it cannot tell
-whether a sentence is a retracted claim unless that exact wording is in RETRACTED-CLAIMS.tsv, and it
-cannot judge a paraphrase. The sentinel file is a hand-maintained list, so this guard's coverage is
-exactly as good as that list - which is why the OTHER half of the sync guard (flagging retractions in
-DECISIONS.md that have no sentinel at all) is the part that keeps the list honest.
+================================================================================================
+REBUILT AT D-509 (tick 540), after proving the previous version could not see the thing it exists
+to catch. Two defects, both measured rather than suspected:
+
+**1. IT MATCHED ONE LINE AT A TIME.** The old test was `if phrase not in line`. These records and the
+boxes' `instructions.md` are HARD-WRAPPED prose, so any sentinel longer than a few words straddles a
+line break and was invisible. This is not hypothetical: at `HEAD~16` the D-501 sentinel *"two of them
+carry independent functional-assay data you can buy"* was present in the committed validation-box
+instructions - a claim retracted as FALSE and shipped in a box other people are evaluated on - and a
+literal match found NOTHING while a whitespace-normalised match found it. **Every "0 LIVE" this guard
+has ever printed was weaker evidence than it read as.** Matching now happens on a block whose
+whitespace has been collapsed, so a line break cannot hide a phrase.
+
+**2. IT COULD NOT SEE THE BOXES AT ALL.** Neither this script nor the shell guard scanned
+`starter/sandboxes/*/instructions.md`, `SPECIFICATION.md` or their committed mirrors - the one artifact
+other people are evaluated on, and exactly where a wrong claim of mine lived for ten ticks (D-508).
+Those files are now covered.
+
+**AND THE REASON COVERING THEM NEEDED A SCOPE COLUMN, which is the design problem D-470 flagged.**
+Extending coverage naively produces four immediate hits, in `ffff-proto5` and `ffff-proto6` and their
+mirrors, all of the D-501 sentinel. Those are NOT errors. D-501's row retracts that sentence *for the
+validation box's genes* - EEF2, NF1 and FBXO42 carry no assay rows - whereas the test boxes are scored
+on BRCA1 and HNRNPU, which the assay menu does hold. (Whether the sentence is true there is not
+something this script, or I, have verified; what is established is that D-501's row scopes the
+retraction to the validation box.) A guard that cried wolf four times on every run would train its
+author to ignore it, which is how D-328 happened. So a sentinel row may carry an optional fourth
+column `SCOPE:<substring>`, and is then checked only against paths containing that substring.
+
+WHAT IT STILL CANNOT DO, stated because "0 live hits" must not be read as more than it is: it cannot
+tell whether a sentence is a retracted claim unless that wording is in `RETRACTED-CLAIMS.tsv`, and it
+cannot judge a PARAPHRASE - whitespace is now normalised, but a reworded claim still passes. Nor can it
+catch a retracted NUMBER that appears without its surrounding phrase: D-508's `1251`/`1482` sit
+legitimately in `uniprot_features.json` as canonical coordinates, and only the prose CLAIM that they
+are screen numbering was wrong, which no substring can distinguish. The sentinel file is
+hand-maintained, so this guard's coverage is exactly as good as that list - which is why the OTHER half
+of the sync guard (flagging retractions in DECISIONS.md that have no sentinel at all) is the part that
+keeps the list honest.
 """
+import glob
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TSV = os.path.join(ROOT, "aiscientist", "RETRACTED-CLAIMS.tsv")
-# the records that direct work, as opposed to the published artifacts the shell guard already covers
+
+# The records that direct work, as opposed to the published artifacts the shell guard already covers.
 RECORDS = ["STATE.md", "BRAIN.md", os.path.join("aiscientist", "BACKLOG.md")]
+
+# The boxes themselves (D-509). A record that misdirects work is bad; a box that states a retracted
+# claim is worse, because it is what other people are evaluated against.
+BOX_GLOBS = [
+    os.path.join("starter", "sandboxes", "*", "instructions.md"),
+    os.path.join("starter", "sandboxes", "*", "SPECIFICATION.md"),
+    os.path.join("sandboxes", "*", "instructions.md"),
+    os.path.join("sandboxes", "*", "SPECIFICATION.md"),
+]
 
 DEAD_ITEM = re.compile(r"^\s*-\s*\[[x~]\]", re.I)
 # The marker list must match the vocabulary THIS PROJECT ACTUALLY WRITES, or the guard cries wolf and
@@ -47,11 +89,18 @@ DEAD_ITEM = re.compile(r"^\s*-\s*\[[x~]\]", re.I)
 # a live claim pass by accident, which is the failure this guard exists to prevent.
 DEAD_MARK = re.compile(
     r"\bRETRACTED\b|\bWITHDRAWN\b|\bwithdrew\b|\bdo not revive\b|\bwas wrong\b|\bcorrected\b"
-    r"|\breversed\b|\bbackwards\b", re.I)
+    r"|\breversed\b|\bbackwards\b|\bERRATUM\b", re.I)
+
+
+def flat(s):
+    """Collapse every run of whitespace to one space. The whole point of D-509."""
+    return re.sub(r"\s+", " ", s)
 
 
 def sentinels():
-    """(decision_id, phrase) pairs from the hand-maintained sentinel file."""
+    """(decision_id, phrase, scope) from the hand-maintained sentinel file.
+
+    An optional fourth column `SCOPE:<substring>` limits a sentinel to paths containing <substring>."""
     out = []
     if not os.path.exists(TSV):
         return out
@@ -60,22 +109,44 @@ def sentinels():
             continue
         parts = line.rstrip("\n").split("\t")
         if len(parts) >= 2 and parts[0].strip() and parts[1].strip():
-            out.append((parts[0].strip(), parts[1].strip()))
+            scope = None
+            for p in parts[2:]:
+                m = re.match(r"\s*SCOPE:(\S+)", p)
+                if m:
+                    scope = m.group(1)
+            out.append((parts[0].strip(), parts[1].strip(), scope))
     return out
 
 
-def item_block(lines, i):
-    """The markdown list item containing line i: walk back to its `- ` bullet, forward to the next."""
-    start = i
-    while start > 0 and not re.match(r"^\s*-\s", lines[start]):
-        if not lines[start].strip():      # a blank line ends an item
-            start += 1
-            break
-        start -= 1
-    end = i + 1
-    while end < len(lines) and not re.match(r"^\s*-\s", lines[end]) and lines[end].strip():
-        end += 1
-    return start, end
+def blocks(lines):
+    """Split into (start_index, [lines]) blocks: a markdown list item, or a blank-line paragraph.
+
+    Matching happens per block rather than per line so a hard wrap cannot hide a phrase, while the
+    block still carries the checkbox and marker context that tells live from dead."""
+    out, cur, start = [], [], 0
+    for i, line in enumerate(lines):
+        starts_item = re.match(r"^\s*-\s", line) is not None
+        if (starts_item or not line.strip()) and cur:
+            out.append((start, cur))
+            cur, start = [], i
+        if not line.strip():
+            cur = []
+            start = i + 1
+            continue
+        if not cur:
+            start = i
+        cur.append(line)
+    if cur:
+        out.append((start, cur))
+    return out
+
+
+def targets():
+    files = [r for r in RECORDS if os.path.exists(os.path.join(ROOT, r))]
+    for g in BOX_GLOBS:
+        for p in sorted(glob.glob(os.path.join(ROOT, g))):
+            files.append(os.path.relpath(p, ROOT))
+    return files
 
 
 def main():
@@ -83,36 +154,41 @@ def main():
     if not pairs:
         print("  no sentinels in RETRACTED-CLAIMS.tsv - nothing to check.")
         return 0
+    files = targets()
 
-    live, dead = [], 0
-    for rel in RECORDS:
-        path = os.path.join(ROOT, rel)
-        if not os.path.exists(path):
-            continue
-        lines = open(path, encoding="utf-8").read().split("\n")
-        for i, line in enumerate(lines):
-            for did, phrase in pairs:
-                if phrase not in line:
+    live, dead, skipped = [], 0, 0
+    for rel in files:
+        lines = open(os.path.join(ROOT, rel), encoding="utf-8").read().split("\n")
+        for start, blk in blocks(lines):
+            hay = flat(" ".join(blk))
+            for did, phrase, scope in pairs:
+                if scope and scope not in rel.replace("\\", "/"):
                     continue
-                s, e = item_block(lines, i)
-                head = lines[s] if s < len(lines) else ""
-                before = " ".join(lines[s:i + 1])
-                if DEAD_ITEM.match(head) or DEAD_MARK.search(before):
+                if flat(phrase) not in hay:
+                    continue
+                if DEAD_ITEM.match(blk[0]) or DEAD_MARK.search(hay):
                     dead += 1
                 else:
-                    live.append((rel, i + 1, did, phrase))
+                    live.append((rel, start + 1, did, phrase))
+    for did, phrase, scope in pairs:
+        if scope:
+            skipped += 1
 
-    print(f"  {len(pairs)} sentinels x {len(RECORDS)} record files: "
-          f"{len(live)} LIVE, {dead} quoted inside a closed or marked-retracted item")
+    print(f"  {len(pairs)} sentinels x {len(files)} files ({len(RECORDS)} records + "
+          f"{len(files) - len(RECORDS)} box files): {len(live)} LIVE, {dead} quoted inside a closed "
+          f"or marked-retracted block")
+    if skipped:
+        print(f"    {skipped} sentinel(s) carry a SCOPE and were checked only against their own box")
     if not live:
-        print("  no retracted claim is stated as live in the records.")
+        print("  no retracted claim is stated as live in the records or in any box.")
         return 0
     print()
     for rel, ln, did, phrase in live:
         print(f"  RETRACTED CLAIM STATED AS LIVE  {rel}:{ln}  ({did})")
         print(f"    \"{phrase[:100]}\"")
-    print(f"\n  {len(live)} live. A retracted claim on the dashboard misinforms a reader; one here")
-    print("  misdirects work. Mark the item [x], or add a RETRACTED marker before the quote.")
+    print(f"\n  {len(live)} live. A retracted claim on the dashboard misinforms a reader; one in the")
+    print("  records misdirects work; one in a BOX is what other people are evaluated against.")
+    print("  Mark the item [x], add a RETRACTED marker before the quote, or fix the box.")
     return 1
 
 
