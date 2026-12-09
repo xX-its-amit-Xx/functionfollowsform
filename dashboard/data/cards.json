@@ -397,7 +397,146 @@
     }
   },
   "gain_of_function": {
-    "related": "Compare <b>dominant negative</b>. Both are ways of not being a simple loss, and both are missed by the standard predictors, but they separate structurally: dominant-negative changes concentrate at the surfaces where proteins touch, while gain-of-function changes show little such enrichment."
+    "related": "Compare <b>dominant negative</b>. Both are ways of not being a simple loss, and both are missed by the standard predictors, but they separate structurally: dominant-negative changes concentrate at the surfaces where proteins touch, while gain-of-function changes show little such enrichment.",
+    "2": {
+      "intro": "Two instances and one gene that is both. The contrast that matters is anatomical: a gain of function has to leave the protein working, so it lands in different parts of the molecule than a loss does.",
+      "blocks": [
+        "<b>The catalogue, and how it was built matters.</b> Documented germline gain- and loss-of-function disease changes were collected by running language software over the abstracts of a mutation database, then compared on gene-level and protein-level features. It is a catalogue of what the literature <i>says</i>, assembled automatically - not a set of assays run by one group.",
+        "<b>The contrast it reports.</b> Gain-of-function changes are enriched in essential genes, in dominant inheritance, and <b>in protein binding and interaction regions</b>. Loss-of-function changes are enriched in genes with no close relatives, in protein-truncating changes, and <b>in the protein's buried core</b>. The abstract gives no numbers, so none are quoted here.",
+        "<b>And one gene is both, which is the cleanest instance available.</b> Broken copies of PCSK9 lower cholesterol - the loss of function card calls that a loss that became a medicine. The variant S127R goes the other way: it sits in the protein's own prodomain near a binding site and binds cell-surface molecules more tightly, which the authors offer as a potential explanation of its gain-of-function behaviour.",
+        "<b>Same gene, opposite direction, opposite clinic.</b> Less of this protein means more cholesterol receptors surviving on liver cells and less cholesterol in the blood; more effective protein means fewer receptors and more cholesterol. <b>A mechanism label is therefore a direction, and a severity scale cannot encode a direction.</b>",
+        "<b>Why the anatomy follows from the mechanism.</b> A gain needs the protein present, folded and working, with one thing changed about when or how hard it acts. That is a surface edit - a contact lost, an affinity raised. A change buried in the core tends to destroy the fold, which cannot produce a gain of anything."
+      ],
+      "sources": [
+        {
+          "cite": "\"Identification of discriminative gene-level and protein-level features associated with pathogenic gain-of-function and loss-of-function variants\", Am J Hum Genet 2021 (PubMed 34762822)",
+          "doi": "10.1016/j.ajhg.2021.10.007",
+          "read": "ABSTRACT",
+          "note": "Abstract retrieved from PubMed on 2026-12-09. PubMed Central returned NO full text for this one - the publisher does not release it - so only the abstract was read, and only what it states positively is used: which features each class is enriched for. It gives no numbers, and none are invented here. The byline was not in what was retrieved, so the citation gives the title and the identifier rather than an author list."
+        },
+        {
+          "cite": "Galvan AM, Chorba JS. J Lipid Res 2019;60:71-84",
+          "doi": "10.1194/jlr.M087189",
+          "read": "ABSTRACT",
+          "note": "Abstract retrieved from PubMed (PMID 30463987) on 2026-12-09. Cited for two things it states: that the protein marks the LDL receptor for degradation, and that the gain-of-function variant S127R sits in the prodomain near the binding site and has increased affinity for cell-surface heparin-like molecules, which they offer as a potential explanation of its phenotype. Offered as potential by them, so written as potential here."
+        }
+      ]
+    },
+    "3": {
+      "intro": "What gain-of-function changes look like in bulk, from one named dataset read in full - and the finding is that this is the class the standard measures see least.",
+      "blocks": [
+        "<b>The dataset.</b> 1,261 Mendelian disease genes; 13,050 disease-causing missense changes from a clinical database against 211,266 changes seen in the general population; each disease change labelled by mechanism, so the classes can be compared on the same footing.",
+        "<b>The number for this class.</b> Predicted damage to the protein's stability barely moves for gain-of-function changes when the whole complex is modelled instead of the single subunit - <b>2.42 to 2.65</b> - while the dominant-negative class nearly doubles its gap, 2.66 to 3.32. <b>Modelling more structure does not make these changes easier to see.</b>",
+        "<b>And the tools are worse here than on loss of function.</b> Nearly every computational variant-effect predictor tested performed worse on gain-of-function and dominant-negative changes than on loss-of-function ones - including predictors built on evolutionary conservation alone, which is the oldest and most trusted signal in the field.",
+        "<b>Our own measurement agrees in the only direction it can.</b> Conservation scored against cell fate on 1,147 changes in this screen gives a correlation of <b>-0.0043</b>, interval [-0.067, +0.051] - chance. We had explained that as conservation answering a different question; this dataset shows the shortfall is systematic and concentrated in exactly the non-loss-of-function classes."
+      ],
+      "figure": {
+        "kind": "grouped_bars",
+        "title": "Gain-of-function changes: predicted damage to stability, alone and in the complex",
+        "caption": "The same measure that nearly doubles for dominant-negative changes - see that card's chart for both bars side by side - moves 0.23 for this class. A measure of how much a change destabilises a protein is close to blind to a change whose whole mechanism requires the protein to keep working.",
+        "unit": "kcal/mol, predicted absolute stability change",
+        "series": [
+          {
+            "label": "modelled alone (subunit)",
+            "values": [
+              2.42
+            ]
+          },
+          {
+            "label": "modelled in its complex",
+            "values": [
+              2.65
+            ]
+          }
+        ],
+        "groups": [
+          "gain of function"
+        ],
+        "source_index": 0
+      },
+      "sources": [
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "Read in full at tick 543 (D-512), not today - the read date matters because this card reuses that read rather than repeating it. 1,261 Mendelian disease genes, 13,050 ClinVar pathogenic missense changes against 211,266 population variants, with each disease change classified by mechanism."
+        },
+        {
+          "cite": "This box's own screen, SIFT against cell fate on 1,147 changes",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 08: correlation -0.0043, interval [-0.067, +0.051], indistinguishable from chance."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Four limits, and the first is about the catalogue itself rather than about biology.",
+      "blocks": [
+        "<b>The labels are a literature artefact.</b> They were extracted from abstracts by software, so a change is called gain-of-function when somebody wrote that and the paper was published. Publication bias, fashion in wording, and whichever genes were studied all ride along. It is a map of the field's claims, which is useful and is not the same as a map of mechanisms.",
+        "<b>The class covers at least three physically different things:</b> more of the same activity, the same activity at the wrong time or place, and an activity the protein never had. This dashboard keeps the third as its own card, <b>neomorphic new activity</b>, because a drug that blocks too-much-activity does nothing about a new activity.",
+        "<b>Enrichment in essential genes may be partly ascertainment.</b> A change that increases activity in a gene nothing can do without is more likely to produce a striking patient, be studied, and reach an abstract. The enrichment is real in the catalogue; whether it is real in biology needs a source that did not start from the literature.",
+        "<b>And our own screen cannot see most gains at all.</b> It measures whether cells die. A change that makes cells grow better shows up as no effect or with the opposite sign, so the absence of gain-of-function signal in our data is a property of the readout, not evidence about the genes."
+      ],
+      "sources": [
+        {
+          "cite": "\"Identification of discriminative gene-level and protein-level features associated with pathogenic gain-of-function and loss-of-function variants\", Am J Hum Genet 2021 (PubMed 34762822)",
+          "doi": "10.1016/j.ajhg.2021.10.007",
+          "read": "ABSTRACT",
+          "note": "Abstract retrieved from PubMed on 2026-12-09. PubMed Central returned NO full text for this one - the publisher does not release it - so only the abstract was read, and only what it states positively is used: which features each class is enriched for. It gives no numbers, and none are invented here. The byline was not in what was retrieved, so the citation gives the title and the identifier rather than an author list."
+        },
+        {
+          "cite": "This box's own screen, SIFT against cell fate on 1,147 changes",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 08: correlation -0.0043, interval [-0.067, +0.051], indistinguishable from chance."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place the same principle shows up.",
+      "blocks": [
+        "<b>The strange result: the changes hardest for software to find are the ones that leave the protein intact.</b> Every standard predictor is calibrated on one question - does this substitution damage the protein - and a gain of function requires that the answer be no. The tools are not slightly wrong about this class; they are measuring something else.",
+        "<b>Why, mechanically.</b> A gain usually comes from a folded, working protein with one regulatory contact removed, so a switch that should turn it off no longer can, or with one affinity raised, so it binds a partner it used to release. Both are small surface edits. Neither disturbs the core, and the core is what a stability measure watches.",
+        "<b>The generalisable principle: a detector tuned for destruction cannot see redirection.</b> Conservation, stability and damage scores all ask whether a part was wrecked. A part that still works but now acts at the wrong moment passes every one of those tests.",
+        "<b>The same shape appears wherever a check looks for malformed input.</b> A fraud filter trained on broken transactions misses the well-formed fraudulent one; a test suite that watches for crashes misses the function that returns a confident wrong answer. <b>The signature is that the dangerous cases are the ones that look healthy to the instrument.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "Read in full at tick 543 (D-512), not today - the read date matters because this card reuses that read rather than repeating it. 1,261 Mendelian disease genes, 13,050 ClinVar pathogenic missense changes against 211,266 population variants, with each disease change classified by mechanism."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown. You need layers 2, 3 and 4 together.",
+      "blocks": [
+        "<b>The question.</b> Two changes in the same enzyme. Both sit at positions conserved across species, and a conservation-based tool calls both damaging with nearly identical scores. One is buried in the protein's core; the other sits on a surface loop that touches the regulator which switches the enzyme off.",
+        "<b>Which is the gain-of-function candidate, how confident may you be, and what would you measure?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>The surface one - and the confidence available is a ranking, not a call.</b></p><p><b>From layer 2:</b> gain-of-function changes are enriched in binding and interaction regions while loss-of-function changes are enriched in the buried core, and the reason is mechanical rather than statistical: a gain needs the protein to keep working, and a core change tends to destroy the fold.</p><p><b>From layer 3, why the scores carry no information here:</b> the two tools agree because both answer \"is this position important\". Predictors do worse on this class than on loss of function, and modelling the whole complex moves the stability estimate for it by 0.23 - so equal scores are equal silence, not equal evidence.</p><p><b>From layer 4, the limit on the claim:</b> the enrichment comes from labels mined out of abstracts, so it reports what the literature says. It supports ranking one candidate above the other; it does not support telling a clinic which mechanism this patient has.</p><p><b>What to measure:</b> put the change in a cell and ask whether the enzyme's output goes <i>up</i> with the regulator present - a direction, not a magnitude. A gain and a loss differ in sign, and no damage score has a sign. <b>Our own screen could not answer it:</b> it reads cell death, so a stronger enzyme looks like nothing happening.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Identification of discriminative gene-level and protein-level features associated with pathogenic gain-of-function and loss-of-function variants\", Am J Hum Genet 2021 (PubMed 34762822)",
+          "doi": "10.1016/j.ajhg.2021.10.007",
+          "read": "ABSTRACT",
+          "note": "Abstract retrieved from PubMed on 2026-12-09. PubMed Central returned NO full text for this one - the publisher does not release it - so only the abstract was read, and only what it states positively is used: which features each class is enriched for. It gives no numbers, and none are invented here. The byline was not in what was retrieved, so the citation gives the title and the identifier rather than an author list."
+        },
+        {
+          "cite": "Gerasimavicius L, Livesey BJ, Marsh JA. Nat Commun 2022;13:3895",
+          "doi": "10.1038/s41467-022-31686-6",
+          "read": "FULL",
+          "note": "Read in full at tick 543 (D-512), not today - the read date matters because this card reuses that read rather than repeating it. 1,261 Mendelian disease genes, 13,050 ClinVar pathogenic missense changes against 211,266 population variants, with each disease change classified by mechanism."
+        },
+        {
+          "cite": "This box's own screen, SIFT against cell fate on 1,147 changes",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own measurement, published on the dashboard's panel 08: correlation -0.0043, interval [-0.067, +0.051], indistinguishable from chance."
+        }
+      ]
+    }
   },
   "hypomorphic_partial_loss": {
     "related": "Compare <b>loss of function</b>: the difference is degree, not kind - some of the job still gets done. That is also why it is nearly invisible in this screen, where most measurements rest on a single guide and a partial effect looks like noise."
