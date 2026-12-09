@@ -55,7 +55,8 @@ who would read this file or the dashboard, not a commit message.
       **Worst paragraph 19,153 -> 493. Words over the limit 20,281 -> 1,729, a 91.5% cut. Total words
       unchanged.** The offending COUNT rose 8 -> 24, stated plainly because a count-watching test would
       have called this a regression.
-      Verified the rule applied page-wide first (`dashboard-spec.md`, "Low verbosity", read FULL), and
+      Verified the rule applied page-wide first (`router/specs/dashboard-spec.md`, "Low verbosity",
+      read FULL), and
       verified the rendering depends on CSS inheritance (CSS 2.1 property table: `color`/`font-family`/
       `font-size`/`line-height` inherited, `max-width` not) - which is why 382 blocks sit in ONE
       `div.src` inside the `display:flex` `.foot`.
