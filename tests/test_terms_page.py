@@ -479,7 +479,13 @@ def test_every_card_leaves_its_shallowest_line_outside_the_disclosures():
 ESCAPED_MARKUP = ("&lt;b&gt;", "&lt;/b&gt;", "&lt;i&gt;", "&lt;em&gt;", "&lt;details",
                   "&lt;summary", "&lt;p&gt;", "&lt;div", "&lt;a ", "&amp;mdash;", "&amp;ldquo;",
                   "&amp;rdquo;", "&amp;nbsp;")
-ALLOWED_TAGS = {"b", "i", "em", "strong", "code", "a", "details", "summary", "div", "p", "br", "span"}
+ALLOWED_TAGS = {"b", "i", "em", "strong", "code", "a", "details", "summary", "div", "p", "br", "span",
+                # sup/sub added at D-536, when a P value of 1.7 x 10^-9 needed an exponent and this
+                # test refused it. Widened deliberately rather than worked around: both are
+                # presentational inline elements with no scripting surface and no effect on the
+                # document's block structure, which is what the whitelist exists to protect. The
+                # alternative was writing exponents as prose on a page full of them.
+                "sup", "sub"}
 
 
 def test_authored_markup_reaches_the_reader_as_markup():

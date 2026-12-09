@@ -1029,6 +1029,121 @@
       ]
     }
   },
+  "lost_interface": {
+    "2": {
+      "intro": "One systematic experiment asked what disease mutations actually do to a protein's partnerships - and found that most of them keep the protein, keep the fold, and lose particular partners.",
+      "blocks": [
+        "<b>The experiment.</b> 2,890 mutant versions of 1,140 human disease genes were built one change at a time, then tested for three things: whether the cell's folding minders grabbed them, which protein partners they still bound, and - for the ones that bind DNA - which DNA sites they still recognised.",
+        "<b>First result: most disease mutations do not wreck the protein.</b> Only about <b>28%</b> showed the increased folding-minder binding that marks an unstable protein. The rest keep normal folding and normal amounts, which means the damage has to be somewhere other than the fold.",
+        "<b>Second result: three classes, and the middle one is this card.</b> Of 197 mutations in proteins with at least two known partners, <b>26%</b> lost essentially all their partners, <b>31%</b> lost only some - the edgetic class - and <b>43%</b> lost none that this assay could see.",
+        "<b>And the classes differ physically, not just statistically.</b> The all-or-nothing ones bind the folding minders more and are present at lower levels: they are broken proteins. The partial ones fold and express normally, and their changed residues sit on the <b>exposed surface</b>, enriched at interfaces seen in co-crystal structures - and specifically at the interface with the partner that was lost.",
+        "<b>The instance that makes it concrete.</b> In a muscle protein, three changes each lose <b>5 of its 10</b> partners - including the one that passes on the calcium signal for contraction - and cause one myopathy. A fourth change in the same gene loses no partners and causes a <i>different</i> myopathy. Same gene, different edges, different disease."
+      ],
+      "sources": [
+        {
+          "cite": "\"Widespread macromolecular interaction perturbations in human genetic disorders\", Cell 2015 (PubMed 25910212)",
+          "doi": "10.1016/j.cell.2015.04.013",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC4441215; record and text retrieved from PubMed) - introduction, all results sections, discussion, experimental procedures and the figure legends. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number on this card is from its body text or its figure legends, including the three class percentages, the 8% against 57%, and the muscle-protein example."
+        }
+      ]
+    },
+    "3": {
+      "intro": "The distribution across thousands of tested changes, and the comparison that makes it load-bearing: healthy people's variants behave completely differently.",
+      "blocks": [
+        "<b>The headline split.</b> Two-thirds of disease-associated changes perturbed protein partnerships at all, and <b>half of those lost only a subset</b> rather than everything. Losing a particular partnership, with the protein otherwise intact, is not a curiosity - it is about as common as plain loss of the protein.",
+        "<b>The control is what makes it evidence.</b> Among variants carried by healthy people, only <b>8%</b> lost any interaction, against <b>57%</b> of disease changes - a sevenfold difference at P = 1.7 x 10<sup>-9</sup>. Interaction loss is not something every amino-acid change does.",
+        "<b>Used as a classifier it is precise and insensitive.</b> Of the changes that perturbed interactions, <b>96%</b> (105 of 109) were disease-causing; but only <b>61%</b> (105 of 172) of disease-causing changes perturbed an interaction the assay could see. <b>A positive means a great deal and a negative means little</b> - which is the shape of every incomplete map.",
+        "<b>And severity tracks how many edges go.</b> For pairs of changes causing the same disease, the one perturbing more partnerships was associated with earlier onset more often than chance. The count of lost partners carries information that a damage score does not."
+      ],
+      "figure": {
+        "kind": "grouped_bars",
+        "title": "What a disease mutation does to a protein's partnerships",
+        "caption": "197 disease changes in proteins with at least two known partners, split three ways: lost essentially all partners, lost only some (the edgetic class this card is about), lost none the assay could detect. The last bar is a floor, not a verdict - the interaction map is incomplete, so some of it is missed partners.",
+        "unit": "fraction of 197 tested changes",
+        "series": [
+          {
+            "label": "fraction of changes",
+            "values": [
+              0.26,
+              0.31,
+              0.43
+            ]
+          }
+        ],
+        "groups": [
+          "lost nearly all",
+          "lost some",
+          "lost none detected"
+        ],
+        "source_index": 0
+      },
+      "sources": [
+        {
+          "cite": "\"Widespread macromolecular interaction perturbations in human genetic disorders\", Cell 2015 (PubMed 25910212)",
+          "doi": "10.1016/j.cell.2015.04.013",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC4441215; record and text retrieved from PubMed) - introduction, all results sections, discussion, experimental procedures and the figure legends. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number on this card is from its body text or its figure legends, including the three class percentages, the 8% against 57%, and the muscle-protein example."
+        }
+      ]
+    },
+    "4": {
+      "intro": "Four limits, and the authors state the first two themselves - including the one that makes their own largest class untrustworthy.",
+      "blocks": [
+        "<b>The \"lost nothing\" class is partly missing data.</b> The interaction map is incomplete, so a change can look harmless because the partner it ruined was never in the map. The authors say they expect many such changes to turn out to cause disease. <b>Their own class of 43% is the one to distrust.</b>",
+        "<b>But the edgetic class is a floor, and that argument is worth keeping.</b> As maps improve, a change already known to lose some partners and keep others cannot become \"lost nothing\" or \"lost everything\". <b>So 31% is a reliable lower bound</b> even though 43% is not an upper one. A number can be solid in one direction only.",
+        "<b>The assays test pairs, not assemblies.</b> Binary binding in engineered cells is not the same as a protein's place in a working complex in its own tissue, and nothing here measures how much of a partner is bound in a real cell. The partners that are lost do tend to be ones expressed in the affected tissue, which is the best available check.",
+        "<b>And our own screen cannot tell this class from plain loss.</b> We read growth: one number per change per cell line. A change that loses a single partnership and a change that destroys the whole protein can land on the same score, and we have no second axis to separate them."
+      ],
+      "sources": [
+        {
+          "cite": "\"Widespread macromolecular interaction perturbations in human genetic disorders\", Cell 2015 (PubMed 25910212)",
+          "doi": "10.1016/j.cell.2015.04.013",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC4441215; record and text retrieved from PubMed) - introduction, all results sections, discussion, experimental procedures and the figure legends. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number on this card is from its body text or its figure legends, including the three class percentages, the 8% against 57%, and the muscle-protein example."
+        },
+        {
+          "cite": "This box's own screen, a growth readout across five cell lines",
+          "doi": null,
+          "read": "OWN-COMPUTATION",
+          "note": "Our own instrument, described on the dashboard's panel 08. The limit stated on this card is a property of the readout: growth is one number per change per line, so a change that loses one partner and a change that loses the whole protein can give the same score."
+        }
+      ]
+    },
+    "5": {
+      "intro": "The counter-intuitive part, the principle underneath it, and one other place the same principle shows up.",
+      "blocks": [
+        "<b>The strange result: the unit of disease is the edge, not the gene.</b> Different changes in one gene cause different diseases by losing different partners - and across pleiotropic genes, pairs of changes with different partnership profiles were more likely to be associated with different clinical pictures than pairs with the same profile.",
+        "<b>Why, mechanically.</b> A protein is a hub with several contact surfaces, each used in a different process and often in a different tissue. A surface edit removes one line of communication and leaves the others working, so the body loses one function rather than all of them - and which function depends on which surface.",
+        "<b>The generalisable principle: in a network, the identity of the broken link matters more than the amount of damage.</b> A severity score answers \"how bad\" when the question is \"which connection\". Two changes of identical predicted severity can produce unrelated outcomes, and no one-dimensional measure can tell them apart.",
+        "<b>The same shape appears in any wired system.</b> Cutting one cable in a datacentre and cutting its power both read as \"a fault\", but one takes out a service and the other takes out everything; the repair differs entirely. <b>The signature is that the useful diagnostic is a list of what is no longer reachable, not a number.</b>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Widespread macromolecular interaction perturbations in human genetic disorders\", Cell 2015 (PubMed 25910212)",
+          "doi": "10.1016/j.cell.2015.04.013",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC4441215; record and text retrieved from PubMed) - introduction, all results sections, discussion, experimental procedures and the figure legends. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number on this card is from its body text or its figure legends, including the three class percentages, the 8% against 57%, and the muscle-protein example."
+        }
+      ]
+    },
+    "6": {
+      "intro": "A case this card has not shown. You need layers 2, 3 and 4 together.",
+      "blocks": [
+        "<b>The question.</b> A patient's change sits on a protein's surface. The protein is present at normal levels, folds normally by every stability measure, and still binds six of its eight known partners. A damage predictor calls it benign and the report is about to say \"uncertain significance\".",
+        "<b>What is the strongest thing you can say, and what single fact would move it most?</b>",
+        "<details class=\"inner\"><summary>Show the answer and the reasoning</summary><div><p><b>That the pattern is the commonest disease pattern in this dataset, not a benign one - and the fact that would move it most is whether the two lost partners are expressed in the affected tissue.</b></p><p><b>From layer 2:</b> normal folding, normal abundance and a surface residue is precisely the profile of the partial class, and those changed residues are enriched at the interface with the partner that was lost. Nothing about \"the protein is fine\" argues against disease here.</p><p><b>From layer 3, the number to quote:</b> among variants in healthy people only 8% lost any interaction, against 57% of disease-associated ones. Losing two partners is not what ordinary variation does. And of the changes that did perturb interactions in that study, 96% were disease-causing.</p><p><b>From layer 4, the limit to state in the same breath:</b> the test is precise and insensitive - 61% sensitivity - so this evidence can raise suspicion and cannot clear anything. The two \"lost\" partners are also only those in a map that is incomplete.</p><p><b>Why the tissue question decides it:</b> the perturbed partners in this study tended to be the ones expressed where the disease shows up. A partnership lost in a tissue the patient's phenotype does not involve is weak support; one lost in the affected tissue is the mechanism.</p></div></details>"
+      ],
+      "sources": [
+        {
+          "cite": "\"Widespread macromolecular interaction perturbations in human genetic disorders\", Cell 2015 (PubMed 25910212)",
+          "doi": "10.1016/j.cell.2015.04.013",
+          "read": "FULL",
+          "note": "Main text read in full on 2026-12-09 through PubMed Central (PMC4441215; record and text retrieved from PubMed) - introduction, all results sections, discussion, experimental procedures and the figure legends. The retrieved text carried no byline, so the citation gives the title and the identifier rather than an author list we did not read. Every number on this card is from its body text or its figure legends, including the three class percentages, the 8% against 57%, and the muscle-protein example."
+        }
+      ]
+    }
+  },
   "unexplained": {
     "related": "Compare <b>dominant negative</b> or any other named mechanism: choosing this one is a refusal, not a failure. In the expert-written source table only about one statement in fifteen names both a consequence and a mechanism, so declining the second is the commonest expert behaviour."
   }
