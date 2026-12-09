@@ -1,4 +1,4 @@
-# STATE (2026-12-09, tick 562)
+# STATE (2026-12-09, tick 578)
 
 **The operational now. What the project IS and what it has LEARNED is in `BRAIN.md`** - read this file
 first, then that one. Every section below is a thing you can run, deploy, or must decide; durable
@@ -29,10 +29,12 @@ Amit's own definition, verbatim, is in `PROMPTS.md`; the full reading is `BRAIN.
 - **Harness:** `run_agent.py`, `check_all.py`, `measure_line_dependence.py`, `leak_audit.py`, and five
   standalone guards run every tick - `check_live_matches_repo`, `check_retracted_in_records`,
   `check_retraction_review`, `check_pointers`, `crawl_terms`.
-- **Tests:** 99 passing, 2 skipped.
+- **Tests:** 99 passing, 2 skipped. **Guards:** five standalone, and the retracted-claim one now
+  covers 97 files - 3 records, the 3 published pages, 45 skill contracts and 46 box files (D-546).
 - **Records:** `DECISIONS.md` (the archive, ~420 entries), `BRAIN.md` (durable why),
   `aiscientist/BACKLOG.md` (the queue), `aiscientist/TICKS.md` (per-tick log), `PROMPTS.md` (his words),
-  `aiscientist/RETRACTED-CLAIMS.tsv` (15 sentinels, 30 exemptions, watermark D-529), `TO-OWNER.md` (what was emailed).
+  `aiscientist/RETRACTED-CLAIMS.tsv` (17 sentinels, 117 exemptions, watermark D-528; 20 archive
+  entries still untriaged - `harness/triage_retractions.py` names them), `TO-OWNER.md` (what was emailed).
 
 ## Before quoting any number from this project
 Two things will make you wrong if you skip them, and both are in `BRAIN.md` rather than here:
