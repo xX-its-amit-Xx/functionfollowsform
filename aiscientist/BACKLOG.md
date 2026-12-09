@@ -191,6 +191,21 @@ who would read this file or the dashboard, not a commit message.
       terms is a ratchet at 33. I corrected my own unresolved count DOWN twice (57 -> 33) after finding
       it was counting citation initials, my own read-method tags, and ALL-CAPS emphasis as terms of art.
 
+- [x] **DONE AT D-516 (tick 547): ALL THREE of the spec's must-be-zero closure numbers are 0.**
+      Unresolved terms **33 -> 0**, dead ends 0, unreachable 0, deepest chain 8.
+      **Reading `router/specs/deep-clickable.md` SECTION 8 in full is what stopped me building the
+      wrong thing.** I was about to add a shallow card per vocabulary term, which by the six-layer
+      standard would have added 70 frontier rows to remove 14 unresolved - and I would have reported
+      that as progress. Section 8 says the funnel terminates on exactly two kinds of FLOOR, an everyday
+      primitive or an open question, so a terminal term is a floor and **floors are not frontier**.
+      26 floors written, each bottoming out on something physical (a tape with four symbols, a
+      photocopier skipping pages, a coin in a machine), plus one alias (`haploinsufficient`), one
+      pattern resolving a whole variant notation, and three ALL-CAPS words of my own de-shouted -
+      the detector was right and I changed my prose, not the detector.
+      A test asserts the layer total stays `cards x 6` so floors cannot leak into the frontier.
+      **What 0 does NOT mean is stated on the page:** the candidate list is this project's own jargon
+      list plus acronym shape, so a term in neither is invisible. 0 against a stated yardstick.
+
 - [ ] **MINE, AND MY DEFAULT IS TO PAUSE (D-512, D-513): 65 frontier rows across the other 13 terms,
       and 33 unresolved terms that would each need a card of their own.**
       The exemplar now exists and can be judged. **My default: stop widening until Amit has seen one
