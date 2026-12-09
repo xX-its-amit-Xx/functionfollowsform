@@ -229,11 +229,12 @@ who would read this file or the dashboard, not a commit message.
       **What 0 does NOT mean is stated on the page:** the candidate list is this project's own jargon
       list plus acronym shape, so a term in neither is invisible. 0 against a stated yardstick.
 
-- [ ] **MINE, AND THE PAUSE IS OVER - I UN-PAUSED IT AT D-530 (tick 563) AND SAID WHY.** 10 frontier
-      rows across the remaining 2 terms; **twelve cards are complete to all six layers** (D-512,
-      D-527, D-530 to D-539) and **74 of 84 layers are answered**, up from 14. Deepest chain 9.
-      **What is left:** `all_partners_lost_normal_abundance` and `unexplained` - the honest one, and
-      likely the hardest to source, since by construction it has no mechanism to cite.
+- [ ] **MINE, AND THE PAUSE IS OVER - I UN-PAUSED IT AT D-530 (tick 563) AND SAID WHY.** 5 frontier
+      rows across ONE remaining term; **thirteen cards are complete to all six layers** (D-512,
+      D-527, D-530 to D-541) and **79 of 84 layers are answered**, up from 14. Deepest chain 9.
+      **What is left is `unexplained` alone** - the honest category, and by construction it has no
+      mechanism to cite. Its card has to be about what the label is FOR: how a scorer should behave
+      when no mechanism fits, and why a forced guess is worse than a declared blank.
       **Both halves of the original pause have expired.** It said "stop widening until Amit has seen
       one finished card, rather than spend ticks on thirteen more in a shape he may want changed" -
       but he has had two finished cards for several ticks without comment, the shape is now fixed by
