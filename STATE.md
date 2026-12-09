@@ -1,10 +1,8 @@
-# STATE (2026-12-09, tick 546)
+# STATE (2026-12-09, tick 562)
 
 **The operational now. What the project IS and what it has LEARNED is in `BRAIN.md`** - read this file
-first, then that one. Rewritten at tick 546 because this file had reached 112 lines by absorbing durable
-material that `BRAIN.md` already held in fuller form, which the brainspace spec forbids ("No
-duplication: STATE.md says what is running; BRAIN.md says what the project is and what has been
-learned"). Every section below is a thing you can run, deploy, or must decide.
+first, then that one. Every section below is a thing you can run, deploy, or must decide; durable
+material lives in `BRAIN.md`, because the brainspace spec forbids keeping it in both.
 
 ## What "done" means - READ THIS BEFORE CHOOSING WORK
 Amit's own definition, verbatim, is in `PROMPTS.md`; the full reading is `BRAIN.md` section 4,
@@ -14,8 +12,10 @@ Amit's own definition, verbatim, is in `PROMPTS.md`; the full reading is `BRAIN.
    scripted submission would lock stage 1 irreversibly (D-477, Q3 with him).
 2. **Ground truths logged to the dashboard with provenance and sources** - done for what is published.
 3. **Figures checked** - the slider's 14 figures all scale (D-514); the terms page has one cited figure.
-4. **The deep-clickable swarm site** - started. `/terms` is live with 14 cards, 19 of 84 layers
-   answered, closure measured.
+4. **The deep-clickable swarm site** - started. `/terms` is live with 14 cards and 30 floors, **24 of
+   84 layers answered**, closure 0 unresolved / 0 dead ends / 0 unreachable. **The two content pages now
+   link to each other** (D-529): 36 term links out of the slider, 6 back, every panel addressable as
+   `/slider#pNN`. Two cards are complete to all six layers (`dominant_negative`, `splicing_or_rna_level`).
 5. **A Cloudflare PAGES site** - **blocked on D-475**, because it means a new public URL and what may
    appear publicly is unresolved. Built on the existing dev Worker instead, which is established practice.
 
@@ -27,10 +27,10 @@ Amit's own definition, verbatim, is in `PROMPTS.md`; the full reading is `BRAIN.
 - **Harness:** `run_agent.py`, `check_all.py`, `measure_line_dependence.py`, `leak_audit.py`, and five
   standalone guards run every tick - `check_live_matches_repo`, `check_retracted_in_records`,
   `check_retraction_review`, `check_pointers`, `crawl_terms`.
-- **Tests:** 87 passing, 2 skipped.
+- **Tests:** 96 passing, 2 skipped.
 - **Records:** `DECISIONS.md` (the archive, ~420 entries), `BRAIN.md` (durable why),
   `aiscientist/BACKLOG.md` (the queue), `aiscientist/TICKS.md` (per-tick log), `PROMPTS.md` (his words),
-  `aiscientist/RETRACTED-CLAIMS.tsv` (12 sentinels), `TO-OWNER.md` (what was emailed).
+  `aiscientist/RETRACTED-CLAIMS.tsv` (15 sentinels, 30 exemptions, watermark D-529), `TO-OWNER.md` (what was emailed).
 
 ## Before quoting any number from this project
 Two things will make you wrong if you skip them, and both are in `BRAIN.md` rather than here:
@@ -42,10 +42,12 @@ Two things will make you wrong if you skip them, and both are in `BRAIN.md` rath
 ## How to run, verify, deploy
 ```
 powershell -NoProfile -File D:\Users\ashenoy00000\.pycharm\Master_Session_Maker\global\resource-guard.ps1
-python -m pytest tests/ -q                      # 87 passed, 2 skipped
+python -m pytest tests/ -q                      # 96 passed, 2 skipped
 python -P harness/crawl_terms.py                # closure numbers for /terms
 python -P dashboard/build_terms.py --with-crawl # regenerate /terms AND publish its own numbers
-bash sync.sh                                    # build, all guards, deploy, push
+SYNC_COMMIT_MSG_FILE=<file> bash sync.sh        # build, all guards, deploy, push WITH your message
+python -P harness/link_slider_terms.py           # term links into /terms (report only by default)
+python -P harness/split_long_paragraphs.py <html> # reflow over-long paragraphs, no word changed
 python -P harness/check_live_matches_repo.py    # live must match repo on all 3 pages
 ```
 - **Run every script with `python -P`.** The scratchpad holds a stray module named after the standard
@@ -65,15 +67,16 @@ Nothing. No cluster job, no feeder, no background loop, no scheduled task. Nothi
 `C:\Temp\claude-mailbox\registry-claims.md` under this session's name. The three dashboard pages are
 static and serve whether anyone is awake or not.
 
-## Open decisions for Amit - all five sent, none answered yet
-On thread `1a259348ee1f1663` (2026-12-09, msg id `1a259348ee1f1663`, bounce-checked clean):
-1. **Apply the piecewise map to NF1's 18 features** in the box's `uniprot_features.json`, so its own
-   numbering note becomes true. Default: yes. (D-508)
-2. **Authorise rewriting the box's isoform paragraph** now the facts are verified. Default: yes. (D-508)
-3. **Reword the 18 paragraphs still over 80 words?** Default: no, leave them. (D-506)
-4. **Remove the `"by": "assistant"` lines from the D2 and E16 notes**, so a box can read "ready for
-   review". All five boxes carry them. Default: yes. **This blocks a result at all.**
-5. **Create the Google Doc** shared with the two organiser addresses as EDITORS - the scores get written
-   there, so without it there is no result even if the code is in. **Only Amit can do this.**
+## Open decisions for Amit - TWO are blockers, and only he can clear them
+Items 1 to 3 of the earlier set are CLOSED: the NF1 map and the isoform paragraph were authorised and
+done (D-519), E16's attribution was cleared, and the 18 long paragraphs were fixed at D-528 by reflow
+without rewording - so no decision was needed after all. What remains:
+1. **Confirm the E3 leak exception on `ffff-val`** by deleting `"by": "assistant"` from that note.
+   `note_state` is `needs_scientist`; the request is drafted with six reproductions behind it. **I will
+   not sign a leak exception on his behalf** (D-524). This is the last blocker on the box.
+2. **Create the Google Doc**, paste `SUBMISSION.md`, share it with the two organiser addresses as
+   EDITORS, send the link. The scores are written there, so without it there is no result.
+Also open and older: D-475 (may the shortcut's rule and 0.87 score be published - gates part 5),
+D-477 (the one-way door on part 1), and which box ships.
 Also still open and older: D-475 (may the shortcut's rule and 0.87 score be published - gates part 5),
 D-477 (the one-way door on part 1), and which box ships.
