@@ -155,7 +155,8 @@ def test_a_figure_holds_at_most_one_figcaption(page):
 # building to an assumed requirement is how tick 494 wasted a vocabulary file.
 #
 # THIS IS A RATCHET, NOT A CONFORMANCE TEST, AND THE DIFFERENCE IS THE POINT.
-# The page does not conform: 24 paragraphs are still over the limit. Asserting conformance would fail
+# The page does not conform: 1 paragraph is still over the limit (24 when this was written).
+# Asserting conformance would fail
 # today, so the choice is between deleting the rule and locking in the ground already taken. These
 # ceilings are the measured state after D-505, and they may only ever go DOWN. A number here is a
 # violation that has been fenced, never a target to fill up to.
@@ -168,9 +169,15 @@ def test_a_figure_holds_at_most_one_figcaption(page):
 # harm, then state the one that looks bad anyway.
 # Lowered at D-506 (tick 537) from 493 / 1,729 / 24, after splitting the 7 remaining whole
 # multi-sentence paragraphs. The ratchet turning is the only way these numbers may move.
-WORST_PARAGRAPH_CEILING = 329
-EXCESS_WORDS_CEILING = 540
-OVER_LIMIT_COUNT_CEILING = 18
+# Lowered again at D-528 (tick 561) from 329 / 540 / 18, and THE PREMISE THAT HAD PARKED THAT ITEM FOR
+# 24 TICKS WAS FALSE. D-506 recorded that "17 are single sentences longer than 80 words", so a
+# sentence split could not help and only rewording would. Measured: ZERO of the 18 were single
+# sentences - they held 2 to 19 sentences each, and only 2 contained a sentence over 80 words. The fix
+# was the reflow D-506 itself called mechanical and safe: 18 paragraphs became 40, not one word
+# changed, added or removed. What remains is one 87-word SENTENCE, which is the editor's job.
+WORST_PARAGRAPH_CEILING = 87
+EXCESS_WORDS_CEILING = 7
+OVER_LIMIT_COUNT_CEILING = 1
 
 
 def _paragraph_word_counts(text):
