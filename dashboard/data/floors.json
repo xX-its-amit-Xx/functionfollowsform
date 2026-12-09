@@ -1,0 +1,164 @@
+{
+  "_what": "Terminal nodes - the floors the explanation chain is allowed to stop on.",
+  "_why": "router/specs/deep-clickable.md section 8: the funnel terminates on exactly two kinds of floor, and both are honest endings the page states plainly. An EVERYDAY PRIMITIVE is 'a thing the reader can see, touch or has met before' - the spec's own test is that 'charge attracts opposite charge' is a floor while 'it binds specifically' is not. An OPEN QUESTION is one nobody has answered, and the spec calls it 'the most valuable leaf on the page', to be marked rather than hidden. Anything else that stops is a defect: 'a term defined with another undefined term, a sentence that restates the thing it was asked to explain, or an anchor that answers with the same words in a different order.'",
+  "_why_not_six_layers": "The six-layer card of section 9 is for the things this box actually scores on. A floor is where the chain ENDS, so demanding six layers of it would be the circularity section 8 warns against - and it would make the frontier count meaningless by inflating it with rows nobody intends to fill. Floors are counted separately and are not frontier.",
+  "_rule_each_one_must_pass": "Read it as someone who has never met the term. If the sentence leans on another term of art, it is a defect by the spec's own words, not a floor. Every floor below was written to bottom out on something physical: a length of tape, a recipe, a key in a lock, a photocopier skipping a page.",
+  "DNA": {
+    "floor": "primitive",
+    "kid": "A very long molecule that stores instructions as a sequence of four repeating units, like a tape with four symbols.",
+    "why": "Everything else on this page is downstream of that tape and what gets read off it."
+  },
+  "codon": {
+    "floor": "primitive",
+    "kid": "Three symbols of that tape read together as one instruction, the way three letters can spell one word.",
+    "why": "Each triple names one building block to add next, which is why changing one triple changes one building block."
+  },
+  "missense": {
+    "floor": "primitive",
+    "kid": "A change that swaps one building block of the finished part for a different one, leaving the part complete.",
+    "why": "This is the kind of change this box is scored on. The part is whole; the question is whether it still works."
+  },
+  "allele": {
+    "floor": "primitive",
+    "kid": "One of the two copies of the same instruction you carry, one from each parent.",
+    "why": "Most of the classes here turn on what the SECOND copy does while the first is broken."
+  },
+  "transcript": {
+    "floor": "primitive",
+    "kid": "A working copy of one stretch of the tape, made so the original can stay put while the copy is read.",
+    "why": "A change can be harmless if the copy that carries it is never made, or never read."
+  },
+  "exon": {
+    "floor": "primitive",
+    "kid": "One of the stretches that survives into the working copy, after the cell cuts out the parts it does not keep.",
+    "why": "A change inside a stretch the cell cuts out is a change the finished part never sees."
+  },
+  "splice": {
+    "floor": "primitive",
+    "kid": "The cutting and joining that removes the unwanted stretches from the working copy, like a photocopier told to skip some pages.",
+    "why": "Different cells skip different pages, which is how one change can be fatal in one cell and harmless in another."
+  },
+  "isoform": {
+    "floor": "primitive",
+    "kid": "One of several slightly different finished parts built from the same instruction, because different stretches were kept.",
+    "why": "This matters here for a reason that already bit us: position numbers only mean something once you say WHICH version they count along. See the dashboard's panel 08."
+  },
+  "paralogue": {
+    "floor": "primitive",
+    "kid": "A second, similar part the cell already has, from an older copy of the same instruction.",
+    "why": "If a spare exists and does the same job, breaking the first part may cost nothing measurable."
+  },
+  "ATP": {
+    "floor": "primitive",
+    "kid": "The small molecule a cell spends to make something move or change, like a coin put into a machine.",
+    "why": "Splitting one is the push that makes motors step and switches flip. When a motor jams, this is what stops being spent usefully."
+  },
+  "kinase": {
+    "floor": "primitive",
+    "kid": "A part whose job is to stick a small chemical tag onto another part, which usually switches it on or off.",
+    "why": "A tag that can be added and removed is how a cell makes a reversible switch."
+  },
+  "substrate": {
+    "floor": "primitive",
+    "kid": "The thing a part acts on - what it grabs, cuts, tags or carries.",
+    "why": "Several classes here are about a part that still exists but has lost its grip on the thing it was meant to act on."
+  },
+  "compartment": {
+    "floor": "primitive",
+    "kid": "A walled-off space inside a cell, like a room in a house, where particular work gets done.",
+    "why": "A part that folds perfectly and arrives in the wrong room is useless, and every test that asks only whether it exists will say it is fine."
+  },
+  "ClinVar": {
+    "floor": "primitive",
+    "kid": "A public catalogue where laboratories record which changes they have judged to cause disease.",
+    "why": "It is the source of the disease-causing set in the distribution on the dominant negative card.",
+    "source": {
+      "cite": "ClinVar, US National Center for Biotechnology Information",
+      "read": "SECONDHAND",
+      "note": "Known to us here through the Gerasimavicius 2022 paper's described use of it, not by querying ClinVar ourselves in this run."
+    }
+  },
+  "gnomAD": {
+    "floor": "primitive",
+    "kid": "A public tally of the changes found when many thousands of ordinary people had their instructions read.",
+    "why": "It stands in for 'changes people walk around with', which is what a disease-causing set has to be compared against.",
+    "source": {
+      "cite": "gnomAD v2.1, Genome Aggregation Database",
+      "read": "SECONDHAND",
+      "note": "Known here through the Gerasimavicius 2022 paper, which reports 211,266 of its variants across more than 140,000 people. We did not query gnomAD in this run."
+    }
+  },
+  "SIFT": {
+    "floor": "primitive",
+    "kid": "A free tool that guesses whether a change is damaging by asking how unchanged that spot has stayed across different animals.",
+    "why": "We measured it against cell fate on 1,147 changes in this screen and got a correlation of -0.0043, which is chance. The dominant negative card explains why that is expected rather than surprising.",
+    "source": {
+      "cite": "This box's own screen, SIFT against cell fate on 1,147 changes",
+      "read": "OWN-COMPUTATION",
+      "note": "Published on the dashboard's panel 08."
+    }
+  },
+  "PubMed": {
+    "floor": "primitive",
+    "kid": "The public index of published medical and biological research, and the place the papers cited here were found.",
+    "why": "Named because every citation on this page was retrieved through it, and attribution travels with the records."
+  },
+  "DisMech": {
+    "floor": "primitive",
+    "kid": "A published table in which experts wrote down, for many changes, what went wrong and how.",
+    "why": "The tier-one class names on this page are drawn from it, under a licence that requires the credit shown in the footer. In that table only about one statement in fifteen names both what went wrong AND how, which is why declining to name a mechanism is the commonest expert behaviour rather than a failure.",
+    "source": {
+      "cite": "Monarch Initiative DisMech table, CC-BY 4.0, via this box's own instructions",
+      "read": "SECONDHAND",
+      "note": "The one-in-fifteen figure is stated in the validation box's instructions, which we read FULL; we have not opened the DisMech table itself."
+    }
+  },
+  "LFC": {
+    "floor": "primitive",
+    "kid": "Log fold change: how much a thing grew or shrank, written as a doubling count instead of a ratio.",
+    "why": "Zero means no change, minus one means halved, minus two means quartered. Every measurement in this box is one of these, and the cut this box calls fatal is -0.8547 - set from the 5th percentile of 94,611 controls that target nothing."
+  },
+  "PEX6": {
+    "floor": "primitive",
+    "kid": "The name of one instruction in the catalogue, whose finished part is a ring-shaped motor built from six copies of itself.",
+    "why": "Our sharpest and least settled result lives here: two single swaps that leave a whole part are lethal in all five cell lines, while six changes that cut the part short are lethal in only one. A complete but faulty subunit can take its place in the ring and stall it; a missing one leaves a gap the cell works around. Three competing explanations are on record and none is settled."
+  },
+  "PEX1": {
+    "floor": "primitive",
+    "kid": "The partner instruction whose part joins PEX6's to make the working motor; neither does the job alone.",
+    "why": "It is why a change in one can disable the pair: the ring needs both."
+  },
+  "ERBB2": {
+    "floor": "primitive",
+    "kid": "The name of another instruction in the catalogue, whose part sits in the cell's outer skin and passes growth signals inward.",
+    "why": "Named here only because it is one of three proteins the box sells laboratory measurements for - and NONE of the three is a protein the validation box scores you on."
+  },
+  "HAP1": {
+    "floor": "primitive",
+    "kid": "The name of one of the five cell lines measured, grown from a human cancer and unusual in carrying mostly ONE copy of each instruction rather than two.",
+    "why": "With one copy there is no second copy to cover for a broken one, so changes can look harsher here. We once called that effect our sharpest evidence and had to downgrade it: eleven of the twelve strictly selective changes rested on a single guide, against a box rule needing two."
+  },
+  "variant notation": {
+    "floor": "primitive",
+    "pattern": "^[A-Z]\\d{1,4}[A-Z*]?$",
+    "kid": "A shorthand for one swap: the original building block, where it sits, then what replaced it.",
+    "why": "So T333I means position 333 held a T and now holds an I, and Q195* means position 195 now holds a stop instruction instead of a building block, cutting the part short. One trap that already cost us something: the position only means something once you say which version of the part it counts along - our NF1 numbers run along isoform P21359-2, and a position above 1370 sits 21 lower here than in the standard sequence."
+  },
+  "GENE383": {
+    "floor": "primitive",
+    "pattern": "^GENE\\d+$",
+    "kid": "Not a real catalogue name: a stand-in label, like saying 'gene A' and 'gene B'.",
+    "why": "Amit used GENE384 and GENE383 as a worked example of genetic buffering - a spare gene covering for a broken one - in his own words: an effect that 'is not a property of the variant. It is a property of the variant in a context'. The pair is an illustration, so looking them up would find nothing."
+  },
+  "_aliases": {
+    "haploinsufficiency": [
+      "haploinsufficient"
+    ],
+    "_why": "A card's name and the word the prose actually uses are not always the same form. 'haploinsufficient' is the adjective of the 'haploinsufficiency' card and was counted unresolved for that reason alone - the same morphological near-miss family as the space-versus-hyphen bug of D-513. An ALIAS LIST IS DATA, not a stemming heuristic: it cannot quietly resolve a term nobody explained."
+  },
+  "NF1": {
+    "floor": "primitive",
+    "kid": "The name of one instruction in the catalogue, whose part acts as a brake on a cell's growth signal.",
+    "why": "One of the three proteins the validation box scores you on. Its part grips the growth switch and speeds up the switch turning itself off, so breaking the brake leaves the growth signal on. It is also where we published a wrong number: our positions run along isoform P21359-2, which is missing 21 building blocks that the standard sequence has, and those 21 sit inside the gripping region - so its domain ends at 1461 here, not 1482."
+  }
+}

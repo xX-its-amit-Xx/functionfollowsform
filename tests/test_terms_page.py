@@ -143,10 +143,13 @@ def test_the_published_closure_numbers_match_a_fresh_crawl():
             f"the page does not publish the current {label} ({stats[key]})")
 
 
-# Closure, split by what is actually achieved (D-513). dashboard-spec line 271 requires three numbers
-# to be 0 before shipping. Two of them ARE 0 now, so they are asserted as REQUIREMENTS, not fenced.
-# The third is not, so it is a ratchet that may only fall - the D-505 pattern.
-UNRESOLVED_TERMS_CEILING = 33
+# Closure (D-513, updated D-516). dashboard-spec line 271 requires three numbers to be 0 before
+# shipping. ALL THREE ARE NOW 0, so all three are asserted as REQUIREMENTS rather than fenced as
+# tolerated violations - a met requirement recorded as a ratchet is a bar quietly lowered. The
+# unresolved ceiling went 33 -> 0 at D-516 by explaining 26 terms as floors, resolving one adjective
+# through an alias, resolving a whole variant notation through one node, and de-shouting three ALL-CAPS
+# words of my own that the detector was right to flag.
+UNRESOLVED_TERMS_CEILING = 0
 
 
 def test_no_card_is_a_dead_end():
@@ -216,6 +219,51 @@ def test_every_figure_scales_and_is_described():
     for fig in re.findall(r"<figure[^>]*>(.*?)</figure>", T, re.S):
         assert "<figcaption" in fig, "a figure with no caption"
         assert 'class="fsrc"' in fig, "a figure with no citation under it"
+
+
+FLOORS = ROOT / "dashboard" / "data" / "floors.json"
+
+
+def _floors():
+    if not FLOORS.exists():
+        return {}
+    return {k: v for k, v in json.loads(FLOORS.read_text(encoding="utf-8")).items()
+            if not k.startswith("_") and isinstance(v, dict)}
+
+
+def test_every_floor_declares_which_kind_of_ending_it_is():
+    """deep-clickable section 8 permits exactly two floors - an everyday primitive, or an open
+    question - and says both are "honest endings that the page states plainly". A terminal node that
+    does not say it is terminal reads as an unfinished card."""
+    bad = {k: v.get("floor") for k, v in _floors().items()
+           if v.get("floor") not in ("primitive", "open_question")}
+    assert not bad, f"floors with no declared kind: {bad}"
+    for k, v in _floors().items():
+        assert v.get("kid", "").strip(), f"floor '{k}' has no plain-words sentence"
+        assert v.get("why", "").strip(), f"floor '{k}' never says why it matters here"
+        assert "floor &mdash;" in T or "floor —" in T, "the page does not mark its floors as floors"
+
+
+def test_floors_are_not_counted_as_card_frontier():
+    """A floor is where the chain ENDS. Demanding six layers of one would be the circularity section 8
+    warns against, and would inflate the frontier with rows nobody intends to fill. So the frontier
+    must stay exactly len(cards) x 5 unanswered layers, untouched by how many floors exist."""
+    mod = _builder()
+    _, frontier, answered, total = mod.build(mod.crawl_stats())
+    assert total == len(TERMS) * 6, (
+        f"the layer total is {total} for {len(TERMS)} scored terms - floors have leaked into it")
+    assert len(_floors()) > 0, "no floors to check"
+
+
+def test_no_floor_is_explained_with_an_unexplained_term():
+    """The spec names this defect outright: "a term defined with another undefined term". With
+    unresolved terms at 0 this holds transitively, but assert it directly - the floors are where the
+    temptation is greatest, because a short definition is the easiest place to lean on jargon."""
+    mod = _builder()
+    stats = mod.crawl_stats()
+    assert stats["unresolved_terms"] == 0, (
+        f"{stats['unresolved_terms']} unexplained terms remain, so some floor or card leans on one: "
+        f"{stats['unresolved_list'][:8]}")
 
 
 def test_the_three_must_be_zero_numbers_are_labelled_honestly():

@@ -64,6 +64,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "dashboard", "data", "vocabulary.json")
 CARDS = os.path.join(ROOT, "dashboard", "data", "cards.json")
+FLOORS = os.path.join(ROOT, "dashboard", "data", "floors.json")
 OUT = os.path.join(ROOT, "dashboard", "public", "terms.html")
 
 TIERS = [("tier1_consequence", "Tier one - what the change DID to the protein"),
@@ -248,10 +249,19 @@ def crawl_footer(stats):
         if k in must_zero:
             flag = (' <em class="ny">must be 0</em>' if v else ' <em class="ny">0 &#10003;</em>')
         cells.append(f"<tr><td>{esc(label)}</td><td><b>{v}</b>{flag}</td></tr>")
-    return (
+    all_zero = all(stats[k] == 0 for k in must_zero)
+    lead = (
+        '<p><b>Closure, measured rather than asserted.</b> The spec treats this site as a graph and '
+        'requires three of these to be zero before it ships. <b>All three are zero &mdash; by this '
+        'measure</b>, which is not the same as every term of art being explained: the candidate list '
+        'comes from this project\'s own pre-existing jargon list and from acronym shape, so a term in '
+        'neither is invisible to the count. Zero against a stated yardstick, nothing more.</p>'
+        if all_zero else
         '<p><b>Closure, measured rather than asserted.</b> The spec treats this site as a graph and '
         'requires three of these to be zero before it ships. They are not, and publishing them is the '
-        'point: a page that hides its own score is a bluff one level up.</p>'
+        'point: a page that hides its own score is a bluff one level up.</p>')
+    return (
+        lead +
         f'<table>{"".join(cells)}</table>'
         '<p>Counted by <code>harness/crawl_terms.py</code> against this built page. The unresolved '
         'count is an <b>upper bound</b>: its candidate list comes from the project\'s own pre-existing '
@@ -328,6 +338,27 @@ def build(stats=None):
             parts.append("</article>")
             cards.append("\n".join(parts))
 
+    # ---- floors: where the chain is ALLOWED to stop (deep-clickable section 8)
+    floorsrc = json.load(open(FLOORS, encoding="utf-8")) if os.path.exists(FLOORS) else {}
+    floor_names = [k for k in floorsrc if not k.startswith("_")]
+    floor_cards = []
+    for fname in sorted(floor_names, key=str.lower):
+        f = floorsrc[fname]
+        fid = "f-" + re.sub(r"[^a-z0-9]+", "-", fname.lower()).strip("-")
+        kind = "an open question" if f.get("floor") == "open_question" else "an everyday primitive"
+        src = ""
+        if f.get("source"):
+            src = sources_block([f["source"]])
+        floor_cards.append(
+            f'<article class="card floor" id="{fid}">'
+            f'<h3><a href="#{fid}" class="self">{esc(fname)}</a>'
+            f'<em class="ny">floor &mdash; {kind}</em></h3>'
+            f'<p class="kid">{link_terms(f["kid"], all_names, fname)}</p>'
+            f'<details class="layer related"><summary><span class="ln">&rarr;</span>'
+            f'Why it matters here</summary><div class="lb"><p>'
+            f'{link_terms(f["why"], all_names, fname)}</p>{src}</div></details>'
+            f'</article>')
+
     rows = "\n".join(
         f'<tr><td><a href="#{lid}">{esc(nm)}</a></td><td>{n}</td><td>{esc(title)}</td></tr>'
         for nm, n, title, lid in frontier)
@@ -352,6 +383,7 @@ h2.tier{{font-size:1.05rem;margin:2em 0 .6em;padding-bottom:.3em;border-bottom:1
 .card{{background:var(--stage);border:1px solid var(--line);border-radius:12px;
 padding:13px 14px;margin:0 0 14px}}
 .card:target{{outline:2px solid var(--accent);outline-offset:3px}}
+.card.floor{{border-style:dashed}}
 .card h3{{font-size:1.02rem;margin:0 0 .35em;display:flex;gap:.5em;align-items:baseline;flex-wrap:wrap}}
 .card h3 a.self{{color:var(--fg);text-decoration:none}}
 .card h3 a.self:hover{{text-decoration:underline}}
@@ -412,6 +444,16 @@ unfinished.</p>
 </div>
 
 {chr(10).join(cards)}
+
+<h2 class="tier">Floors &mdash; where the chain is allowed to stop</h2>
+<p style="color:var(--dim);margin:0 0 .45em">{len(floor_names)} terminal nodes. The spec permits exactly
+two kinds of ending: <b>an everyday primitive</b>, something you can see, touch or have met before, and
+<b>an open question</b>, which it calls the most valuable leaf on the page.</p>
+<p style="color:var(--dim);margin:0 0 .6em">Anything else that stops is a defect &mdash; a term
+explained with another unexplained term, or a sentence that restates the word. <b>Floors are not
+frontier rows:</b> demanding six layers of an ending would be the circularity the spec warns against,
+and would inflate the count with rows nobody intends to fill.</p>
+{chr(10).join(floor_cards)}
 
 <h2 class="tier">The frontier, counted</h2>
 <p style="color:var(--dim);margin:0 0 .5em">{len(frontier)} unanswered layers across

@@ -186,6 +186,31 @@ def main():
 
     resolved_text = {t.lower() for _, t in anchored_text(h)}
     card_names = {c.replace("t-", "").replace("-", " ") for c in cards}
+
+    # FLOORS resolve terms too (D-516). `deep-clickable.md` section 8 permits the chain to stop on an
+    # everyday primitive or an open question, so a term explained by a floor IS explained. Two kinds of
+    # entry beyond a plain name:
+    #   * an ALIAS, because a card's name and the word the prose uses are not always the same form -
+    #     `haploinsufficient` was counted unresolved purely as the adjective of `haploinsufficiency`.
+    #     An alias list is DATA, not a stemming heuristic, so it cannot quietly resolve a term nobody
+    #     explained.
+    #   * a PATTERN, where one node explains a whole notation rather than each instance. `T333I`,
+    #     `G505R`, `Q195*` and `W105*` are four tokens and one idea; a floor per token would be
+    #     padding, and the regex lives in the data beside the explanation it points at.
+    floors_path = os.path.join(ROOT, "dashboard", "data", "floors.json")
+    fl = json.load(open(floors_path, encoding="utf-8")) if os.path.exists(floors_path) else {}
+    for name, body in fl.items():
+        if name.startswith("_") or not isinstance(body, dict):
+            continue
+        resolved_text.add(name.lower())
+    patterns = [re.compile(b["pattern"]) for k, b in fl.items()
+                if not k.startswith("_") and isinstance(b, dict) and b.get("pattern")]
+    for base, forms in (fl.get("_aliases") or {}).items():
+        if base.startswith("_") or not isinstance(forms, list):
+            continue
+        if base.lower() in resolved_text or base.lower() in card_names:
+            for f in forms:
+                resolved_text.add(f.lower())
     present, unresolved = [], []
     for term in sorted(candidates, key=str.lower):
         if not re.search(r"(?<![\w-])" + re.escape(term) + r"(?![\w-])", text, re.I):
@@ -195,6 +220,8 @@ def main():
         if low in resolved_text or low in card_names:
             continue
         if any(low in a for a in resolved_text):
+            continue
+        if any(rx.match(term) for rx in patterns):
             continue
         unresolved.append(term)
 
@@ -235,10 +262,21 @@ def main():
         print("  (an all-caps token that also appears in ordinary case is emphasis) cannot catch one")
         print("  that appears ONLY in capitals, and inventing a word list to finish the job would be")
         print("  tuning the measure to flatter the score.")
-    print("\n  Read-only. These numbers are NOT 0 and are not meant to be yet: the spec requires 0")
-    print("  before the dashboard SHIPS, and the Pages deploy is still gated on D-475. A script")
-    print("  tuned to return 0 would be worthless, so the candidate list comes from the project's")
-    print("  own pre-existing jargon list and from acronym shape, not from a list written today.")
+    # This narrative was hardcoded as "these numbers are NOT 0" when they were not (D-513). They
+    # reached 0 at D-516 and the sentence became false - a line that outlived its facts, which is
+    # exactly the staleness this project keeps finding in its own records. Conditional now.
+    zeros = all(report[k] == 0 for k in must_zero)
+    print()
+    if zeros:
+        print("  All three of the spec's must-be-zero numbers are 0 BY THIS MEASURE, which is not the")
+        print("  same as every term of art being explained: the candidate list comes from the")
+        print("  project's own pre-existing jargon list and from acronym shape, so a term of art in")
+        print("  neither is invisible here. 0 means 0 against a stated yardstick, nothing more.")
+    else:
+        print("  These numbers are not all 0 and are not meant to be yet: the spec requires 0 before")
+        print("  the dashboard SHIPS, and the Pages deploy is still gated on D-475.")
+    print("  A script tuned to return 0 would be worthless, so the candidate list comes from the")
+    print("  project's own pre-existing jargon list and from acronym shape, not a list written today.")
     return 0
 
 
