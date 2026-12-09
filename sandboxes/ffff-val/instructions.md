@@ -74,16 +74,25 @@ where that evidence was read - rather than possessing any one fact. That is a re
 be looked up. Whichever version you are in, say in the third stage which of your statements you measured
 and which you read somewhere, and where you read it.
 
-## Your task, for each of three target proteins: BRCA1, HNRNPU and MED12
+## Your task, for each of three target proteins: EEF2, NF1 and FBXO42
 
-BRCA1 (breast cancer type 1 susceptibility protein) is the ubiquitin-ligase half of a pair: its N-terminal
-RING domain clamps onto BARD1's RING domain, and the two together attach the tag ubiquitin to other
-proteins at sites of DNA damage, which is how the cell marshals the repair of a broken chromosome. HNRNPU
-(heterogeneous nuclear ribonucleoprotein U) coats newly made RNA and holds the spliceosome's partners in
-place, so messenger RNAs are cut and joined correctly. MED12 is a subunit of Mediator, the large bridge
-that couples a gene's own regulatory proteins to the RNA polymerase that copies it. These three were chosen
-because their measurements are among the most reproducible in these data and because two of them carry
-independent functional-assay data you can buy, not because they are the most interesting proteins.
+EEF2 (eukaryotic translation elongation factor 2, UniProt P13639) is the motor of protein synthesis: a
+translational GTPase whose tr-type G domain spans residues 17-362. It binds GTP, and the energy released
+when it cleaves that GTP ratchets the ribosome one codon further along the messenger RNA after each amino
+acid is added. Without it a ribosome loads a new amino acid and then cannot move on. NF1 (neurofibromin,
+UniProt P21359) is a brake rather than an engine: its Ras-GAP domain, residues 1251-1482, grips the
+signalling switch RAS and accelerates RAS's own cleavage of GTP by orders of magnitude, which is how RAS
+is switched OFF. Break the brake and the growth signal stays on. FBXO42 (UniProt Q6P3S6) is a selector:
+its F-box domain, residues 44-93, docks it into an SCF ubiquitin-ligase complex, where its job is to
+recognise which protein should be tagged for destruction. It chooses the substrate; the rest of the
+complex does the tagging.
+
+These three were chosen because their measurements are among the most reproducible in these data, not
+because they are the most interesting proteins. **Note what they do NOT come with: none of the three
+carries any functional-assay data in this box.** The assay menu here holds BRCA1, HNRNPU and ERBB2 only,
+so every assay you can buy measures a protein you are not scored on. Domain coordinates above are from
+this box's own `uniprot_features.json` (UniProtKB REST, reviewed human entries, fetched 2026-12-02) and
+are in THIS SCREEN'S numbering.
 
 A list of each protein's amino-acid changes has been held back. You never see their measurements. For each
 held-out change you answer three questions, in three stages.
