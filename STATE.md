@@ -29,7 +29,7 @@ Amit's own definition, verbatim, is in `PROMPTS.md`; the full reading is `BRAIN.
 - **Harness:** `run_agent.py`, `check_all.py`, `measure_line_dependence.py`, `leak_audit.py`, and five
   standalone guards run every tick - `check_live_matches_repo`, `check_retracted_in_records`,
   `check_retraction_review`, `check_pointers`, `crawl_terms`.
-- **Tests:** 98 passing, 2 skipped.
+- **Tests:** 99 passing, 2 skipped.
 - **Records:** `DECISIONS.md` (the archive, ~420 entries), `BRAIN.md` (durable why),
   `aiscientist/BACKLOG.md` (the queue), `aiscientist/TICKS.md` (per-tick log), `PROMPTS.md` (his words),
   `aiscientist/RETRACTED-CLAIMS.tsv` (15 sentinels, 30 exemptions, watermark D-529), `TO-OWNER.md` (what was emailed).
@@ -44,7 +44,7 @@ Two things will make you wrong if you skip them, and both are in `BRAIN.md` rath
 ## How to run, verify, deploy
 ```
 powershell -NoProfile -File D:\Users\ashenoy00000\.pycharm\Master_Session_Maker\global\resource-guard.ps1
-python -m pytest tests/ -q                      # 98 passed, 2 skipped
+python -m pytest tests/ -q                      # 99 passed, 2 skipped
 python -P harness/crawl_terms.py                # closure numbers for /terms
 python -P dashboard/build_terms.py --with-crawl # regenerate /terms AND publish its own numbers
 SYNC_COMMIT_MSG_FILE=<file> bash sync.sh        # build, all guards, deploy, push WITH your message

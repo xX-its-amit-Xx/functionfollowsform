@@ -74,3 +74,20 @@ def test_the_slider_offers_the_card_page_from_every_panel():
     """9 of 15 panels contain a linkable term, so the standing link is what connects the other 6."""
     assert 'class="toterms" href="/terms"' in read(SLIDER), (
         "the slider's chrome must link to the card page, or six panels have no way there")
+
+
+# ---------------------------------------------------------------------------------------------------
+# D-543. At D-529 the slider gained 36 term links, and the measurement alongside them was that only 22
+# of the 44 addressable cards are NAMED anywhere in its prose - so 22 were reachable from the slider
+# only through the standing "every term, as a card" link in its chrome. Prose mentions cannot be
+# invented; an index can be written. Panel 14 now carries one line per MECHANISM card, which is the
+# set the box actually scores, so each of those 14 is one click from the deck. The floors stay
+# reachable from the card page, which is where a reader meets them.
+def test_every_mechanism_card_is_one_click_from_the_slider():
+    slider, terms = read(SLIDER), read(TERMS)
+    mech = set(re.findall(r'<article class="card" id="(t-[a-z0-9-]+)">', terms))
+    assert len(mech) >= 14, f"only {len(mech)} mechanism cards found on the card page"
+    linked = set(re.findall(r'href="/terms#(t-[a-z0-9-]+)"', slider))
+    missing = sorted(mech - linked)
+    assert not missing, (
+        f"{len(missing)} mechanism cards are not linked from the slider at all: {missing}")

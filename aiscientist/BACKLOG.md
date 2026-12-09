@@ -155,6 +155,12 @@ who would read this file or the dashboard, not a commit message.
       **My default:** build it against both specs **locally and unpublished**, and let your answer on
       D-475 gate the first deploy. Deploying to the existing dev Worker is established practice;
       standing up a new public site while that question is open is not the same act.
+      **AND THE LAST REACHABILITY GAP CLOSED AT D-543 (tick 575).** D-529 left 22 of the 44
+      addressable cards reachable from the slider only through the standing link in its chrome,
+      because its prose never names them - and prose mentions cannot be invented. Panel 14 now
+      carries an index line: **all 14 MECHANISM cards, the set the box actually scores, are one click
+      from the deck**, asserted by a test that fails if any card is unlinked. The 30 floors stay
+      reachable from the card page, which is where a reader meets them.
       **TWO MORE OF THE SPEC'S GAPS CLOSED AT D-529 (tick 562), and the measurement that found them was
       BETWEEN the pages rather than inside one.** Closure had only ever been measured within `/terms`
       (0 unresolved, 0 dead ends, D-516). Measured across the site: the slider held **exactly one
