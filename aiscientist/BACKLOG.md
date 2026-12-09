@@ -140,9 +140,23 @@ who would read this file or the dashboard, not a commit message.
       from a named dataset**; layers 4 and 6 follow from those two. Layer 5 is scored unanswered
       deliberately - `connotation` and `context` are close, but the spec wants the principle underneath
       and a second place it appears, and we have neither.
-      **My default:** fill ONE card to all six layers as a worked exemplar before widening, so the
-      shape is proved on one term rather than half-done on fourteen. `dominant_negative` is the
-      candidate, because our own PEX6 finding already sits in it and layer 6 can test the inversion.
+      **DONE FOR ONE CARD AT D-512 (tick 543): `dominant_negative` is filled to all six layers and the
+      frontier fell 70 -> 65.** Layer 3 is a real distribution from a named dataset, read FULL:
+      1,261 Mendelian disease genes, 13,050 ClinVar pathogenic missense against 211,266 gnomAD
+      variants, **45% of dominant-negative changes at an intermolecular interface**, and predicted
+      stability change rising 2.66 -> 3.32 kcal/mol only when the full complex is modelled
+      (Gerasimavicius, Livesey & Marsh, Nat Commun 2022;13:3895, doi 10.1038/s41467-022-31686-6).
+      **Layer 5 explains a result of ours**: nearly every variant-effect predictor, conservation-only
+      ones included, performs WORSE on dominant-negative changes - which is independent published
+      evidence for why our SIFT measurement came out at -0.0043, chance.
+      Read methods are rendered on the page per source, with DOIs; 5 new tests enforce the citation
+      rule mechanically for the first time, mutation-tested.
+
+- [ ] **MINE, AND MY DEFAULT IS TO PAUSE (D-512): 65 frontier rows across the other 13 terms.**
+      The exemplar now exists and can be judged. **My default: stop widening until Amit has seen one
+      finished card**, rather than spend ticks on thirteen more in a shape he may want changed.
+      Each further card costs roughly what this one did - one full-text read, two or three abstracts,
+      and a distribution from a named dataset. **Say the word and I will work down the tier-one list.**
 
 - [ ] **AMIT'S, AND IT IS A ONE-WAY DOOR (D-477): completing part 1 of your deliverable means a
       submission that LOCKS a box's stage 1 permanently.**
