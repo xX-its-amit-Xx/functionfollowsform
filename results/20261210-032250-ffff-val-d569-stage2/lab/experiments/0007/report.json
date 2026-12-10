@@ -1,0 +1,1 @@
+{"evidence":"assay:abundance","gene":"ERBB2","position":1022,"alt_aa":"K","readout":"abundance","value":1.1131282869297898,"direction":"lower_is_worse","system":"LABEL-seq circular-RNA barcode abundance against a tdMCP-tagged competitor in human cells (the line is not named in the record); baseline condition","source_id":"urn:mavedb:00001309-a-1"}

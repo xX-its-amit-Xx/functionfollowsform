@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-568
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-569
 # Advanced from D-528 at D-554 (tick 584). D-529..D-554 are this stretch's own 26 entries, each
 # triaged as it was written rather than in arrears: every correction-flavoured one already
 # carries a sentinel or an exemption, verified by recount before advancing. That is the
@@ -242,3 +242,4 @@ D-559b	`ffff-val` does not exist yet	the same retracted present-tense claim in i
 # EXEMPT	D-566	nothing stated about the world is withdrawn. Two of MY OWN intermediate guard versions are: the first flagged 48 correct amino-acid alphabets, and the second could not see the cross-module form that was the defect's real shape. Both are described in the entry and in the script's own comments, and neither was ever published or acted on.
 # EXEMPT	D-567	one of OUR OWN counts is corrected in place: the backlog item said the silent file holds 10,716 rows and it holds 5,328. The item now carries both numbers with the correction dated, and the figure was never published on any page, so there is no live wording to fence.
 D-568	No run ever has	the claim that no run of this project has ever handed in an answer. True until 2026-12-10 and false afterwards: a run on ffff-val was accepted, ok=True, locked=True, 108 held-out changes, stage 1 of 3 recorded. The sentinel exists because the sentence appears in records and would read as current. SCOPE:aiscientist
+D-569	6 carry any functional-assay readout at all and 2 carry two or more	the claim in the validation box's stage-3 instructions that some held-out changes carry assay readouts. Measured 2026-12-10: 0 of 108 do, because the assay menu covers ERBB2, BRCA1 and HNRNPU only and the three scored genes appear in it zero times. The sentence was inherited from the sibling box where it is true, so it is NOT retracted there. SCOPE:ffff-val

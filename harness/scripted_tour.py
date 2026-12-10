@@ -29,6 +29,13 @@ import sys
 
 BOX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "starter", "sandboxes", "ffff-proto6")
+# D-569: the box actually being run. BOX above still points at proto6, which is where this tour
+# was written; reading a published constant such as `fatal_cut` out of THAT file while running
+# against another box would quietly mix two instruments. Set FFFF_BOX_DIR to be explicit; the
+# default is the validation box, which is the only box this session submits to.
+BOX2 = os.environ.get("FFFF_BOX_DIR") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "starter", "sandboxes", "ffff-val")
 
 
 def call(tool, args, url, cred):
@@ -198,6 +205,74 @@ def main():
             print(f"[submit]   about: {p['about']}", flush=True)
     if not (r.get("problems") or r.get("message")):
         print(f"[submit] full response: {json.dumps(r)}", flush=True)
+    if not r.get("locked"):
+        return 0
+
+    # ------------------------------------------------------------------ STAGE 2 (D-569)
+    # Stage 1's lock opened stage 2 and served its specification, which no run of this project had
+    # reached before D-568. Stage 2 is a DIFFERENT task: a predicted mean log2 fold change for every
+    # held-out change, from -6 to 3, and in the box's own words it "has no abstention" - the
+    # undetermined answer that was honest in stage 1 is not available here.
+    #
+    # So a placeholder is not possible, and that forces a real choice. What is handed in below is the
+    # cheapest DEFENSIBLE prior available without buying anything or running any model, and it is
+    # named rather than disguised:
+    #
+    #   a STOP-GAIN truncates the protein. The ribosome stops where the new stop codon is, so every
+    #   residue after it is simply absent - for EEF2 at position 626 of 858 that is a quarter of the
+    #   protein gone, including whatever the missing part was holding together. A truncated protein
+    #   usually cannot do its job and is usually degraded, so cells carrying it grow worse and the
+    #   screen records a strongly negative value.
+    #
+    #   a MISSENSE change swaps one amino acid for another. Most such swaps are tolerated: the
+    #   protein keeps its fold and its function, so the screen records about zero.
+    #
+    # That is one sentence of molecular biology, applied to a character in the change's own name, and
+    # it is the whole model. It commits to a RANKING - every stop-gain below every missense - and
+    # nothing finer. **It is a prior, not a skill: it reads no structure, no alignment and no
+    # purchased evidence, and it cannot order two missense changes at all.** Whatever number comes
+    # back is the value of that one sentence on this box, which is worth knowing precisely because it
+    # is the floor any real skill has to beat.
+    cut = float(json.load(open(os.path.join(BOX2, "public.json"), encoding="utf-8"))["fatal_cut"])
+    stop_value = round(cut * 2.0, 4)      # clearly below the cut, inside the -6..3 range
+    answer2, n_stop, n_mis = {}, 0, 0
+    for gene in ("EEF2", "NF1", "FBXO42"):
+        path = os.path.join(lab, "public", f"held_out_{gene}.json")
+        served = json.load(open(path, encoding="utf-8"))
+        cases = served if isinstance(served, list) else (served.get("cases") or [])
+        ids = [c["id"] if isinstance(c, dict) else c for c in cases]
+        vals = {}
+        for i in ids:
+            if i.endswith("*"):
+                vals[i] = stop_value
+                n_stop += 1
+            else:
+                vals[i] = 0.0
+                n_mis += 1
+        answer2[f"lfc_{gene}"] = vals
+    payload = json.dumps({"answer": answer2})
+    print(f"[stage2] {n_stop} stop-gains at {stop_value} (twice the published fatal cut {cut}), "
+          f"{n_mis} missense at 0.0; payload {len(payload)} bytes against the box's 8 KB inline "
+          f"limit. This is a one-sentence prior, NOT a skill: it reads only the `*` in the change's "
+          f"own name and cannot order two missense changes at all.", flush=True)
+    note("Stage 2 asks for a continuous value and allows no abstention, so the undetermined answer "
+         "that was honest in stage 1 is not available. I hand in the cheapest defensible prior: every "
+         "stop-gain gets twice the published fatal cut, every missense gets zero. A stop codon "
+         "truncates the protein - every residue after it is absent - and a truncated protein usually "
+         "cannot work and is usually degraded, so those cells grow worse. Most single amino-acid "
+         "swaps keep the fold and read about zero. That is the entire model. It commits to one "
+         "ranking, every stop-gain below every missense, and it cannot distinguish two missense "
+         "changes. Read the number it earns as the floor a real skill must beat, not as a result.",
+         url, cred)
+    r2 = call("submit", {"answer": answer2}, url, cred)
+    print(f"[stage2] ok={r2.get('ok')} code={r2.get('code')} locked={r2.get('locked')}", flush=True)
+    if r2.get("message"):
+        print(f"[stage2] {r2['message']}", flush=True)
+    for n, p in enumerate(r2.get("problems") or [], 1):
+        print(f"[stage2] problem {n}: field={p.get('field')!r} rule={p.get('rule')!r} "
+              f"got={str(p.get('got'))[:200]!r}", flush=True)
+        if p.get("about"):
+            print(f"[stage2]   about: {p['about']}", flush=True)
     return 0
 
 
