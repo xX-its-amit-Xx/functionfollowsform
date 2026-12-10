@@ -1,0 +1,49 @@
+{
+ "_what": "Cached responses behind D-563's structural-coverage measurement, kept so the numbers can be recomputed without re-fetching. Fetched 2026-12-10 with a generic client name and no personal detail, from two documented public interfaces.",
+ "accession": "P21359",
+ "alphafold_api": {
+  "url": "https://alphafold.ebi.ac.uk/api/prediction/P21359",
+  "http": 200,
+  "bytes": 9854,
+  "read": "FULL",
+  "date": "2026-12-10"
+ },
+ "uniprot_api": {
+  "url": "https://rest.uniprot.org/uniprotkb/P21359.fasta",
+  "http": 200,
+  "bytes": 2963,
+  "read": "FULL",
+  "date": "2026-12-10"
+ },
+ "alphafold_entries": [
+  {
+   "entryId": "AF-P21359-5-F1",
+   "uniprotAccession": "P21359-5",
+   "uniprotStart": 1,
+   "uniprotEnd": 593,
+   "latestVersion": 6
+  },
+  {
+   "entryId": "AF-P21359-4-F1",
+   "uniprotAccession": "P21359-4",
+   "uniprotStart": 1,
+   "uniprotEnd": 1598,
+   "latestVersion": 6
+  },
+  {
+   "entryId": "AF-P21359-3-F1",
+   "uniprotAccession": "P21359-3",
+   "uniprotStart": 1,
+   "uniprotEnd": 551,
+   "latestVersion": 6
+  }
+ ],
+ "canonical_length": 2839,
+ "model_entry": "AF-P21359-4-F1",
+ "model_length": 1598,
+ "identical_through": 1590,
+ "screen_sequence_id": "P21359-2",
+ "screen_length": 2818,
+ "verified_rows": 1570,
+ "note": "No model is deposited for the canonical sequence or for the screen's isoform 2. The 193 apparent residue mismatches found on the way were an indexing error of mine: the screen numbers on isoform 2 and the annotation joins through canonical positions, 21 residues apart (D-519). At the canonical index all 193 agree."
+}

@@ -506,6 +506,24 @@ who would read this file or the dashboard, not a commit message.
       evidence and a reader should be able to see what changed.**
 
 - [ ] **BUILD THE EXPERIMENTAL-COORDINATES PATH** (D-251..D-254). Default: build it.
+      **PREMISE RE-MEASURED AT D-563 (2026-12-10) BEFORE BUILDING, AND IT HOLDS - FOR A SHARPER
+      REASON THAN THE ITEM GAVE.** Run `python -P harness/check_structure_coverage.py`. Today, on
+      the box's own purchasable set: **472 positions in the three scored genes, 471 annotated, and
+      110 with no backbone angles - every one of them NF1.** The cause is not a missing fetch: the
+      AlphaFold database holds **no model for the canonical sequence and none for the screen's
+      isoform**; the only deposits for P21359 are isoforms 3, 4 and 5, the longest ending at
+      residue 1598, while the screen runs to 2818. **So 1,220 NF1 screen positions have no
+      predicted model to improve on, and an experimental structure is not an upgrade there - it is
+      the only possible source.** (Read FULL from the AlphaFold and UniProt interfaces, 2026-12-10,
+      both HTTP 200, cached in `research/structure_coverage_cache.json`.)
+      **The existing annotation is sound, checked rather than assumed:** all 1,570 usable NF1 rows
+      match the canonical sequence at their canonical position, and canonical and the modelled
+      isoform are identical over residues 1-1590, so the model is a valid proxy up to there and
+      not beyond. A run of 193 apparent mismatches I found on the way was MY INDEXING - the screen
+      numbers on isoform 2 and the join goes through canonical positions, 21 residues apart.
+      **Still to build:** the source discriminator, the direction-aware confidence field (a
+      B-factor is not a pLDDT), and `structure_is_predicted` made real - it is currently `True` on
+      every usable row and blank on every unusable one, so it carries no information at all.
       Worth **18 changes** for the angle-based Ramachandran terms (coverage 178 -> 196 of 346),
       of which only **5 positions** gain experimental information where there is none today —
       13 of the 18 already carry an `exp_ss` label. Inputs are validated: 62 of NF1's 90
@@ -577,12 +595,27 @@ who would read this file or the dashboard, not a commit message.
       are not idleness to skip past; they are the thing the box tells you to spend FIRST.
       Superseded: ANTHROPIC_API_KEY — `harness/judge_run.py` cannot score the stage-3 mechanism rubric
       without it. The judged score is the one headline number this project has never measured.
-- [ ] **FINDING 3 and FINDING 5** decisions (`FINDINGS-for-team-doc.md`). Finding 4 was retracted
-      (D-214); 3 and 5 have never had a verdict.
-- [ ] **THE TEAM DOC LINK** — findings are written for a document whose address we do not have.
-- [ ] **THE SPONSOR LIST** — existed in no tracked file before this entry.
-- [ ] **PHYLO_API_KEY** — existed in no tracked file before this entry. Purpose to be restated;
-      if nobody can say what it unblocks, it should be struck rather than carried.
+- [x] **STRUCK AT D-563 (2026-12-10): FOUR ITEMS WHOSE PREMISE THE CHALLENGE ENDING REMOVED.** All
+      four existed to feed a submission and a team that this project no longer has: his words were
+      "there is no more submission" and "we are no longer submitting, the challenge is over" (D-560),
+      and nobody is to be contacted. So:
+      - **FINDING 3 and FINDING 5** needed a verdict in order to go into a team document. There is no
+        team document and no team to read it. The findings themselves stay in
+        `FINDINGS-for-team-doc.md`, which is a record, not a queue. **Reverse by** reopening if the
+        write-up is ever revived; nothing was deleted.
+      - **THE TEAM DOC LINK** — the address of a document that will not be created (his answer: "no").
+      - **THE SPONSOR LIST** — wanted for a submission's acknowledgements.
+      - **PHYLO_API_KEY** — its own text said it should be struck if nobody can say what it unblocks.
+        Nobody has, in 300-odd ticks, and the track it belonged to has published its negative result
+        (the evolutionary stack does not separate on our box, panel 09). **Also: a key is a credential,
+        which is never mine to obtain**, so even a revived purpose would wait on him.
+      **Four items carried for weeks on a premise that no longer exists; the lesson is D-560's, which
+      is now the fourth, fifth, sixth and seventh instance: re-read a blocked item's PREMISE before
+      asking for its answer again.** Original text:
+      ~~FINDING 3 and FINDING 5 decisions (`FINDINGS-for-team-doc.md`). Finding 4 was retracted
+      (D-214); 3 and 5 have never had a verdict. / THE TEAM DOC LINK - findings are written for a
+      document whose address we do not have. / THE SPONSOR LIST - existed in no tracked file before
+      this entry. / PHYLO_API_KEY - existed in no tracked file before this entry.~~
 - [x] **DECIDED AT D-556 (tick 585): PANEL 09 STAYS, and its numbers were stale.** An easy,
       reversible, clearly-defaulted decision I should not have been carrying: the panel reports a
       NEGATIVE result with its own caveat - the classic phylogenetic stack does not separate on
