@@ -66,6 +66,15 @@ TOLERATED_BAND = -0.31          # recovered from the test box's labels; exact an
 # 74 of 671 multi-guide changes (11.0%), and EVERY disagreement runs one way: this rule says
 # `undetermined` where the stated rule says `tolerated`. The recovered rule is strictly the more
 # conservative. Which is authoritative is open - the 122-of-122 claim above is this file's own.
+# SETTLED AT D-551, and not in this file's favour. Running the DOCUMENTED three-clause rule end to
+# end against the box's own data reproduces all three counts HIDDEN.md publishes - 539 fatal, 541
+# tolerated, 2,387 undetermined - exactly. This rule gives 467 tolerated, 74 short, 13.7% of the
+# documented pool, and every one of the 74 runs the same way. **So the spec is self-consistent and
+# this constant is the odd one out.** `harness/check_label_rule.py` recomputes both from the box's
+# own files (parsing the cut and the counts out of HIDDEN.md rather than hard-coding them), and
+# `tests/test_label_rule.py` asserts it, including that no disagreement ever runs the other way.
+# NOT CHANGED HERE: rebuilding the box with the documented rule is Amit's call, because it changes
+# the instrument this session has developed against throughout (D-324's own default).
 # How many of each outcome to hold out per protein, evenly spaced by position within the class.
 # `tolerated` is the binding constraint, not a preference: see the note on stratification above.
 HOLD_PER_OUTCOME = {1: 12, 0: 6, 2: 18}

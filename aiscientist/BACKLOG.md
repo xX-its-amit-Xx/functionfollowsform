@@ -418,6 +418,22 @@ who would read this file or the dashboard, not a commit message.
       report both sets of scores so the change is visible rather than silently replacing numbers
       already in the record. Not done in a tick, because it changes the box this session has
       developed against throughout.
+      **SETTLED AND CHECKED AT D-551 (tick 582), WITHOUT REBUILDING ANYTHING.** Nobody had run the
+      documented rule end to end against the spec's own numbers. It reproduces **all three counts
+      HIDDEN.md publishes - 539 / 541 / 2,387 - exactly**, while the builder's constant gives 467
+      tolerated: **74 short, 13.7%**, every disagreement running one way (documented `tolerated`,
+      builder `undetermined`, mean LFC -0.8065 to -0.3137). **So the spec is self-consistent and the
+      builder is the odd one out** - which is the opposite of how this item read before D-324.
+      `harness/check_label_rule.py` recomputes both from the box's own files, parsing the cut and the
+      counts out of HIDDEN.md rather than hard-coding them; `tests/test_label_rule.py` asserts all
+      three facts including that no disagreement ever runs the other way; and the builder now carries
+      the finding beside its constant. **The rebuild itself is still Amit's**, for the reason the
+      default already gives.
+      **AND READING THE SPEC FOUND A THIRD STALE-TEXT DEFECT.** HIDDEN.md's hold-out section said
+      *"BRCA1 (34), HNRNPU (30), MED12 (50)"* - the TEST box's genes and counts, inherited when this
+      box was built from that one. The real held-out set is **EEF2 36, NF1 36, FBXO42 36**, counted
+      from the box's own `case_meta.json`. Corrected in the working copy with the date and the reason;
+      `private/` is outside git by design, so the fix exists nowhere else.
 
 - [x] **RESOLVED at D-324, AND THIS ITEM STATED THE ANSWER BACKWARDS until tick 471: the box's prose is RIGHT and OUR BUILDER is wrong** - `private/HIDDEN.md` gives the three-clause rule and the counts it produces (539/541/2,387), reproduced exactly, while `TOLERATED_BAND = -0.31` yields 467 not 541. What remains is Amit's rebuild item, not mine. Original wording kept for the record: **MINE (D-320): the project holds TWO `tolerated` rules, in two files, unreconciled - and the
       box's own prose is the one that is wrong.** `harness/build_val_box.py` uses `lfc >= -0.31`,
