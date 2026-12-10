@@ -485,9 +485,21 @@ who would read this file or the dashboard, not a commit message.
       `measured_conditions` is byte-identical in both boxes and includes BRCA1 142, HNRNPU 93,
       MED12 310. Nothing reads them and the box discloses it in its own public text, so we are
       protected by disclosure rather than by a rule. Changes box data, so it is his call.
-- [ ] **REWRITE THE TWO GIF COMMITS OUT OF HISTORY** (16.27 MB, 31% of the pack). Default: yes.
-      `git gc` cannot run below ~52 MB free on D:. **Not gating any science** — that premise was
-      wrong (D-251); scratch belongs on C:. Repository hygiene only, and it rewrites history.
+- [x] **DECLINED AT D-554 (tick 584), AND THE CHEAP HALF DONE INSTEAD.** The item's own premise had
+      lapsed: it said `git gc` cannot run below about 52 MB free on D:, and **D: now has 12 GB free**.
+      So I ran `git gc` - which the premise had ruled out - and `.git` went **138 MB to 57 MB**, 937
+      loose objects to 0, with the pack unchanged at 55.25 MiB and `git fsck --connectivity-only`
+      clean. **81 MB recovered by the reversible action.**
+      **The rewrite itself is declined, with the numbers.** It is now **16 gif blobs, 22.94 MB, 42% of
+      the pack** (the item said two commits and 16.27 MB). Against that: the item concedes it is
+      **not gating any science**, and **6 collaborator remote branches exist** - a history rewrite
+      invalidates every one of their refs and makes other people re-clone or rebase. **A one-way door
+      with an external cost, bought with repository tidiness, when the disk pressure that motivated
+      it is gone.**
+      **If disk pressure returns, the first move is `git gc` again, now that it can run at all** - and
+      only if that is not enough does the rewrite deserve a second look, with Amit's yes because it
+      affects collaborators rather than only us.
+
 - [ ] **THE JUDGED MECHANISM SCORE IS BLOCKED ON THREE THINGS, NOT ONE (corrected 2026-12-05,
       D-286).** I told Amit twice that it waits on the API key. **The key is necessary and NOT
       sufficient.** Verified this tick with `judge_run.py --dry-run`, which calls nothing:
