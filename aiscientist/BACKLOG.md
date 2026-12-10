@@ -404,7 +404,16 @@ who would read this file or the dashboard, not a commit message.
       run and I had stopped reading it (removed, D-545), and the consolidated guard's own output
       counted skill contracts as box files (D-546).
 
-- [ ] **THE VALIDATION BOX'S LABELS WERE BUILT WITH THE WRONG `tolerated` RULE (D-324). No reported
+- [x] **DECIDED AT D-557 AND TICKED AT D-562: THE BOX IS NOT REBUILT, and the checkbox had stayed
+      open for five ticks after the decision was taken, which is the record-versus-checkbox gap
+      D-556 closed one of.** It is the instrument every figure so far was measured against;
+      relabelling 74 changes would invalidate the published numbers without telling us by how much.
+      What stands instead: both rules documented, their disagreement measurable on demand with
+      `harness/check_label_rule.py` (which reproduces the box's own published 539 / 541 / 2,387
+      exactly from the documented rule), and the "our labels are plausibly flattering" caveat on the
+      landing page. **Reverse by** changing one constant in `harness/build_val_box.py` - a one-line
+      flip, which is exactly why it can wait. Original text follows.
+      ~~THE VALIDATION BOX'S LABELS WERE BUILT WITH THE WRONG `tolerated` RULE (D-324). No reported
       score is wrong; the held-out `tolerated` cases are systematically the EASY half.**
       The box's own `private/HIDDEN.md` gives the rule AND the counts it produces - 539 fatal, 541
       tolerated, 2,387 undetermined, summing to `lfc.csv`'s 3,467 rows. **The stated rule (at or above
@@ -506,7 +515,19 @@ who would read this file or the dashboard, not a commit message.
       pLDDT — 0 of 18 pass a naive `>=70` gate), and `structure_is_predicted` made real and
       actually read. Emailed on thread `1a2466e6bb759421`; the 18-vs-5 refinement is owed on
       his reply.
-- [ ] **A GENE ALLOW-LIST ON THE VAL BOX'S PURCHASE PATH** (D-241, D-242). Default: yes.
+- [x] **CLOSED AT D-562 (2026-12-10) BY MEASUREMENT, AND MY DEFAULT IS REVERSED: NO ALLOW-LIST.**
+      The item's purpose was to stop the validation box selling base-editing data about the TEST
+      box's three target genes. **With the challenge over (D-560) there is no test box to protect**,
+      and the box's new purpose is to let strangers measure their own agents in it. Measured before
+      deciding: an allow-list would delete **545 of 3,467 purchasable changes, 15.7%** (BRCA1 142,
+      HNRNPU 93, MED12 310) from a public instrument, for no remaining benefit.
+      **And the leak that actually matters is already gated, exercised rather than read:** the
+      held-out lists cover only the three scored genes (`held_out_EEF2`, `held_out_NF1`,
+      `held_out_FBXO42`), and calling `public.validate_request` directly refused a held-out change
+      free ("EEF2 7N is the held-out change EEF2_D7N") and a never-measured change free, while
+      allowing an ordinary BRCA1 change, which is the designed behaviour. **Reverse by** adding the
+      allow-list to `validate_request`; it is a three-line change and the box stays rebuildable.
+      Superseded: ~~A GENE ALLOW-LIST ON THE VAL BOX'S PURCHASE PATH (D-241, D-242). Default: yes.
       `measured_conditions` is byte-identical in both boxes and includes BRCA1 142, HNRNPU 93,
       MED12 310. Nothing reads them and the box discloses it in its own public text, so we are
       protected by disclosure rather than by a rule. Changes box data, so it is his call.
