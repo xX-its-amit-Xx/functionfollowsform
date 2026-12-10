@@ -139,11 +139,49 @@ def main():
          "made and none is claimed. The submission below is a placeholder, which BroadBox will score "
          "as one.", url, cred)
 
-    # A valid, deliberately uninformative submission. Nothing here is a prediction.
-    pub = json.load(open(os.path.join(BOX, "public.json"), encoding="utf-8"))
-    ids = {g: [c["id"] for c in (pub.get(f"held_out_{g}") or [])] for g in ()}
-    sub = json.load(open(os.path.join(BOX, "examples", "submission.json"), encoding="utf-8"))
-    r = call("submit", {"final_submission": sub}, url, cred)
+    # A VALID, DELIBERATELY UNINFORMATIVE SUBMISSION - and until D-568 it was neither (D-477).
+    #
+    # Three faults, all of which the box told us about in its own refusal and none of which anybody
+    # had acted on for eight days:
+    #   1. `submit` takes `answer`. The call passed `final_submission`, and the box replied in those
+    #      words: "not a field of the arguments of submit; submit takes answer".
+    #   2. The payload was `examples/submission.json` from ANOTHER BOX - proto6's example, keyed on
+    #      BRCA1 changes. Against this box those keys name nothing at all.
+    #   3. The ids were never built: the line that gathered them read `for g in ()`, an empty tuple,
+    #      so the dictionary comprehension produced `{}` and was then unused. Dead code that looks
+    #      like preparation is worse than no code, because a reader scanning the file sees ids being
+    #      collected.
+    #
+    # The ids come from the SERVED public lists in the agent's own lab folder, which is what an agent
+    # sees; `run_agent.py` passes that path as {LAB}. Every change is answered `2` - undetermined -
+    # and that is the honest value for this run rather than a hedge: there is no model here and no
+    # inference, so committing to fatal or tolerated would be inventing a prediction. The box's own
+    # field description says a correct undetermined costs nothing and is never a wrong label; it also
+    # means the headline coefficient is computed over ZERO committed changes. **This run therefore
+    # produces no score, by construction, and must never be read as one.**
+    lab = sys.argv[3] if len(sys.argv) > 3 else os.environ.get("FFFF_LAB", "")
+    answer, missing = {}, []
+    for gene in ("EEF2", "NF1", "FBXO42"):
+        path = os.path.join(lab, "public", f"held_out_{gene}.json") if lab else ""
+        if not path or not os.path.exists(path):
+            missing.append(f"held_out_{gene}.json")
+            continue
+        served = json.load(open(path, encoding="utf-8"))
+        cases = served if isinstance(served, list) else (served.get("cases") or [])
+        ids = [c["id"] if isinstance(c, dict) else c for c in cases]
+        answer[f"outcome_{gene}"] = {i: 2 for i in ids}
+    if missing:
+        # Do NOT send a half-built answer and call the result a submission. An empty or partial
+        # payload would be refused for a DIFFERENT reason than the one being fixed, and the run would
+        # look diagnosed when it was not - the same failure as the truncated refusal below.
+        print("[submit] NOT SENDING: the served held-out lists were not found (%s). Pass the lab "
+              "folder as the third argument, which run_agent.py supplies as {LAB}."
+              % ", ".join(missing), flush=True)
+        return
+    print("[submit] answering %d held-out changes across %d genes, every one `undetermined` (2). "
+          "No prediction is made or claimed." %
+          (sum(len(v) for v in answer.values()), len(answer)), flush=True)
+    r = call("submit", {"answer": answer}, url, cred)
     # PRINT THE WHOLE REFUSAL (D-477). This was `json.dumps(r)[:300]`, and on the 2026-12-02 proto6
     # run that cut-off destroyed the only copy of the information needed to act on it: the box replied
     # "This answer has 2 problems", problem 1 was readable (`answer` is required and missing), and

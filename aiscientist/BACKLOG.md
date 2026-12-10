@@ -568,9 +568,17 @@ who would read this file or the dashboard, not a commit message.
       D-286).** I told Amit twice that it waits on the API key. **The key is necessary and NOT
       sufficient.** Verified this tick with `judge_run.py --dry-run`, which calls nothing:
       1. **ANTHROPIC_API_KEY** - to make the judge's model call.
-      2. **A run that hands in a stage-3 answer.** No run ever has. `judge_run.py` says so itself:
-         *"submission.json does not exist, so this run handed in no answer."* This reconfirms
-         negative-claims row 3 from the other direction.
+      2. ~~**A run that hands in a stage-3 answer.** No run ever has.~~ **MOVED AT D-568
+         (2026-12-10): A RUN NOW HANDS IN AN ANSWER AND THE BOX ACCEPTED IT** - `ok=True`,
+         `locked=True`, 108 held-out changes across the three scored genes, *"Your answer for
+         stage 1 of 3 is recorded and cannot be changed ... Stage 2 follows"*. The first accepted
+         submission in this project's history, against **ffff-val only**. Three faults had blocked
+         it for eight days, every one of them stated in the box's own refusal: the call passed
+         `final_submission` where `submit` takes `answer`; the payload was proto6's BRCA1 example,
+         keyed on changes this box does not have; and the ids were never built, because the line
+         gathering them read `for g in ()`. **What is still needed for the judged MECHANISM score
+         is stages 2 and 3**, whose instructions are now on disk for the first time (stage 2 wants
+         `lfc_<gene>`, a continuous prediction per held-out change).
       3. **A run that finishes inside its time limit.** `serve.log` for the furthest run gives the
          cause on every scoring line: *"no score (missing: no final submission; the run ended with
          time_limit)"*. That is the binding constraint, and it is work rather than a credential.

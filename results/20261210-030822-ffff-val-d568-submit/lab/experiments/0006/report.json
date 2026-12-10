@@ -1,0 +1,1 @@
+{"evidence":"be_editor","gene":"ARNT","position":110,"alt_aa":"I","ref_aa":"T","cell_line":"A375","editors":[{"editor":"be3","lfc":-0.4651,"n_guides":1},{"editor":"be4","lfc":-0.7293,"n_guides":1}],"note":"Two independent experiments on the same change in the same cells. Where they disagree, at most one of them is right, and neither is the label."}

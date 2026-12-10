@@ -1,0 +1,1 @@
+{"evidence":"assay:activity","gene":"ERBB2","position":1022,"alt_aa":"K","readout":"activity","value":1.547414989773829,"direction":"lower_is_worse","system":"LABEL-seq circular-RNA barcode readout of kinase activity in human cells (the line is not named in the record); the activity arm of the same library as the abundance set","source_id":"urn:mavedb:00001309-b-1"}
