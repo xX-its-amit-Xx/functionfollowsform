@@ -1094,8 +1094,11 @@ def sidechain_environment(gene, position, alt_aa, ref_aa=None, canonical_positio
         "cannot_evaluate": cannot_evaluate,
         "notes": notes,
         "score_against_ceiling": (
-            "NONE. ffff-val, the validation box, does not exist yet (aiscientist/BACKLOG.md lists "
-            "building it as open and as blocking all skill tuning), so no number is quoted against "
+            "NONE. CORRECTED 2026-12-10 (D-559): ffff-val, the validation box, EXISTS and has since "
+            "tick 9, with targets EEF2, NF1 and FBXO42. This field previously said it did not exist "
+            "and that building it blocked all skill tuning - true when written, stale for over 450 "
+            "ticks. The reason no number is quoted here is simply that THIS skill has not been "
+            "scored against it, so no number is quoted against "
             "the +0.441 POOLED ceiling (D-030) or the +0.7578 POOLED replicate ceiling (D-057). "
             "Nothing here was tuned against ffff-proto5 and its private/ was not read."),
     }

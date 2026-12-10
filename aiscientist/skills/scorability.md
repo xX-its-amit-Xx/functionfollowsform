@@ -115,9 +115,10 @@ It adds two fields the skill itself does not carry: `answer_this_row` (the mask 
 
 ## Its score
 
-**ffff-val, the validation box, does not exist yet** — `aiscientist/BACKLOG.md` lists building it as
-the item that *blocks all skill tuning*. So every number below is on the **44 non-test genes of our
-own panel**, which share instrument, library and cell lines with the test box. That is a validation
+**CORRECTED 2026-12-10 (D-559): ffff-val EXISTS and has since tick 9 (targets EEF2, NF1, FBXO42). This section previously opened “ffff-val, the validation box, does not exist yet” and
+called building it the item that *blocks all skill tuning* — true when written, stale for over 450
+ticks.** What is still true: this skill has not been scored against the box, so every number below
+is on the **44 non-test genes of our own panel**, which share instrument, library and cell lines with the test box. That is a validation
 *surrogate*, not an independent validation box, and the validation-versus-test gap that
 `HIERARCHY.md` asks for cannot be reported yet. Nothing here was tuned: the mask has no parameters,
 and the physics stand-in's weights are fixed a priori and equal.

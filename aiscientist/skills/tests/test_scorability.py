@@ -10,7 +10,9 @@ Exits 0 when every check passes, 1 otherwise. Three layers:
 WHAT THIS TEST DOES NOT COVER. It reproduces Q1's curation, so it cannot find an error IN that
 curation - if the rule was mis-implemented upstream, every number here is consistently wrong. It
 tests no claim about whether any edit occurred, because none can be tested with this data. And it is
-not a test on ffff-val: that box does not exist yet, so the numbers are on the 44 non-test genes of
+not a test on ffff-val. CORRECTED 2026-12-10 (D-559): ffff-val EXISTS and has since tick 9 (targets EEF2, NF1, FBXO42). The clause 'that box does not exist yet' was
+true when written and stale for over 450 ticks; what is still true is that this test has not been run
+against it, so the numbers are on the 44 non-test genes of
 our own panel, which share instrument, library and cell lines with the test box.
 """
 import json

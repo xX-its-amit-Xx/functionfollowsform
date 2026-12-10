@@ -68,7 +68,12 @@ WHAT THIS SCRIPT DOES NOT COVER.
     editing-failure rate near a third, a large minority of the non-fatal class are
     changes that were never made, and no check here can detect that.
   - There is NO HELD-OUT BOX NUMBER. `ffff-proto5` was never run and its `private/`
-    was never read; `ffff-val` does not exist yet (`aiscientist/BACKLOG.md`). The
+    was never read. **CORRECTED 2026-12-10 (D-559): `ffff-val` EXISTS, and has since
+    tick 9 - it is the box this project is scored on, with targets EEF2, NF1 and
+    FBXO42. The clause below was true when written and stale for over 450 ticks.
+    What survives is the narrower and still-true point: THIS scorer's numbers were
+    not computed on it.** The claim as written was: ~~`ffff-val` does not exist yet
+    (`aiscientist/BACKLOG.md`)~~. The
     headline is also reported with proto5's three target genes removed, because
     their names are known from FILE NAMES in that directory.
   - The +0.441 ceiling is POOLED over the whole panel (D-030) and is NOT a per-pair

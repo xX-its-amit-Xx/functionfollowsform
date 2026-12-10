@@ -1,10 +1,10 @@
 {
  "generated": "2026-12-10",
  "totals": {
-  "tracked": 1596,
-  "carded": 1152,
-  "uncarded": 107,
-  "exempt": 337
+  "tracked": 1599,
+  "carded": 1161,
+  "uncarded": 100,
+  "exempt": 338
  },
  "groups": [
   {
@@ -388,6 +388,13 @@
    "why_it_exists": "The published pages and their builders. The pages are data-driven: a builder reads a JSON file and writes HTML, so the page cannot say something the data does not.",
    "files": [
     {
+     "path": "dashboard/build_components.py",
+     "kind": "py",
+     "bytes": 11979,
+     "where_it_sits": "a page builder: data in, HTML out",
+     "what": "A card for every component of the project, built from the files themselves. python -P dashboard/build_components.py # writes dashboard/data/components.json python -P dashboard/build_components.py --report # prints the counts and the uncarded list WHY (D-558). `dashboard-spec.md` section 8 asks for the DEPTH test: \"every component of the project has a card: each file, script, dataset, model, parameter, figure and result ... what it is, what it does, why it is this and not the alternative, and where it sits in the whole\", and - the part that makes it checkable - \"the build lists the project's fi"
+    },
+    {
      "path": "dashboard/build_status.py",
      "kind": "py",
      "bytes": 7047,
@@ -409,6 +416,13 @@
      "what": "Per-term content for layers 2 to 6 of the deep-clickable cards. Layer 1 comes from vocabulary.json."
     },
     {
+     "path": "dashboard/data/components.json",
+     "kind": "json",
+     "bytes": 492630,
+     "where_it_sits": "project-level",
+     "what": "Keys: generated, totals, groups, uncarded, exempt_reasons, exempt_count_by_reason"
+    },
+    {
      "path": "dashboard/data/floors.json",
      "kind": "json",
      "bytes": 20498,
@@ -423,9 +437,16 @@
      "what": "The box's own two-tier mechanism vocabulary, with each term explained in plain words. This is the glossary substrate router/specs/dashboard-spec.md requires ('a glossary page lists every term') and the anchor set deep-clickable.md needs for token-level links."
     },
     {
+     "path": "dashboard/public/components.html",
+     "kind": "html",
+     "bytes": 5765,
+     "where_it_sits": "project-level",
+     "what": null
+    },
+    {
      "path": "dashboard/public/index.html",
      "kind": "html",
-     "bytes": 32996,
+     "bytes": 33675,
      "where_it_sits": "project-level",
      "what": null
     },
@@ -705,14 +726,14 @@
      "kind": "py",
      "bytes": 41966,
      "where_it_sits": "a contract an agent reads and acts on",
-     "what": null
+     "what": "evo_conservation - what the protein's own evolutionary history says about one amino-acid change, and nothing else. Track 2 (evolutionary, sequence and structure to function) of the FunctionFollowsForm AI scientist. call(gene, position, ref_aa, alt_aa) -> {verdict, score, n_eff, reason, measure, ...} verdict is one of exactly three strings: \"fatal_by_evolution\" the column is among the most constrained third of this protein's readable columns AND this particular replacement is one the family avoids there \"tolerated_by_evolution\" the column is readable and does not meet that bar \"no_evolutionary_"
     },
     {
      "path": "aiscientist/skills/evo_conservation_adapter.py",
      "kind": "py",
      "bytes": 26804,
      "where_it_sits": "a contract an agent reads and acts on",
-     "what": null
+     "what": "Harness adapter: serve `evo_conservation` to a BroadBox sandbox agent as a tool. The sandbox's agent is wired up over the Model Context Protocol (MCP): a JSON-RPC conversation on standard input and output, in which the client asks `tools/list` for what exists and then `tools/call` to run one. `harness/run_agent.py` already starts the agent with one MCP server called `lab` (the sandbox itself). This file is a SECOND MCP server the same agent can be given, offering exactly one tool, so the agent can consult vertebrate evolution for free - no credits, no experiment - alongside the paid evidence m"
     },
     {
      "path": "aiscientist/skills/evo_conservation_build.py",
@@ -740,14 +761,7 @@
      "kind": "py",
      "bytes": 21486,
      "where_it_sits": "a contract an agent reads and acts on",
-     "what": null
-    },
-    {
-     "path": "aiscientist/skills/evo_conservation_table.csv.gz",
-     "kind": "gz",
-     "bytes": 1077429,
-     "where_it_sits": "a contract an agent reads and acts on",
-     "what": null
+     "what": "Score `evo_conservation` - on VALIDATION genes, and on the test box's three genes exactly once, side by side. cd D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform python -P aiscientist/skills/evo_conservation_score.py WHY THIS IS A SEPARATE FILE. The skill must not contain a label, a truth column or a path into any sandbox. This script holds all of that and never writes back into the skill or its table, so the skill stays a pure function of the alignments. ------------------------------------------------------------------------------- THE VALIDATION / TEST SPLIT ACTUALLY USED, AND ITS"
     },
     {
      "path": "aiscientist/skills/evo_coupling.md",
@@ -796,14 +810,14 @@
      "kind": "py",
      "bytes": 102680,
      "where_it_sits": "a contract an agent reads and acts on",
-     "what": null
+     "what": "evo_substitution_prior - the family-derived prior over ALL 380 ordered amino-acid substitutions, with an explicit flag saying which of them this box can ever test. WHAT IT DOES call(gene, position, ref_aa, alt_aa) returns how much this protein's own evolutionary family avoids `alt_aa` at `position`, as a log2 odds against a background, together with the evidence depth behind that number and a hard statement of whether the claim is falsifiable in the FunctionFollowsForm base-editing box at all. The thing only this track can give: a *calibrated-where-measured, flagged-elsewhere* answer for the 9"
     },
     {
      "path": "aiscientist/skills/evo_substitution_prior_adapter.py",
      "kind": "py",
      "bytes": 27618,
      "where_it_sits": "a contract an agent reads and acts on",
-     "what": null
+     "what": "Harness adapter: serves evo_substitution_prior to a sandbox agent as one tool. WHAT THE AGENT GETS. A change - gene, position, reference amino acid, substituted amino acid - goes in; JSON comes out carrying the evolutionary prior score, the evidence depth behind it, three different measures of whether our base editors can even make that change, a hard flag saying whether the claim is falsifiable in this box, a confidence class drawn from a fixed enumeration, and an explicit list of what the tool could NOT evaluate. HOW IT PLUGS IN. harness/run_agent.py wires the agent to the sandbox over MCP ("
     },
     {
      "path": "aiscientist/skills/evo_witness.md",
@@ -817,7 +831,7 @@
      "kind": "py",
      "bytes": 36019,
      "where_it_sits": "a contract an agent reads and acts on",
-     "what": null
+     "what": "evo_witness - the two-witness audit: where evolution and physics disagree about one amino-acid change, which of them has evidence behind it, and what the measured fatal rate is in that disagreement cell. Track 2 of the FunctionFollowsForm AI scientist. audit(gene, position, ref_aa, alt_aa) -> dict WHY THIS SKILL AND NOT A FOURTH CONSERVATION SCORE. The conservation verdict itself is a sibling deliverable (`aiscientist/skills/evo_conservation.py`, same registered grid point, same species depth gate). Duplicating it would produce two numbers from one alignment and invite the error `HIERARCHY.md`"
     },
     {
      "path": "aiscientist/skills/evo_witness_build_table.py",
@@ -836,9 +850,9 @@
     {
      "path": "aiscientist/skills/evo_witness_score.py",
      "kind": "py",
-     "bytes": 43792,
+     "bytes": 44162,
      "where_it_sits": "a contract an agent reads and acts on",
-     "what": null
+     "what": "Score the evolutionary witness against the physics baseline, WITH THE CONTROL THAT MAKES OR BREAKS THE CLAIM, and write the cell calibration `evo_witness.py` serves. THE FOUR NUMBERS, all from the SAME evaluator (`features/baseline.py`'s `evaluate`, `mcc`, `confusion`, `control_thresholds` and `score_physics`, imported and called unchanged), missense only, at the 5-fatal/20-total gate, per gene x editor x cell-line pair with the fatal count beside each: (1) the evolutionary witness's mean missense MCC over ALL rows of the pair, with abstained rows filled at the pair's median score. (2) the sam"
     },
     {
      "path": "aiscientist/skills/physics_verdict.md",
@@ -878,7 +892,7 @@
     {
      "path": "aiscientist/skills/physics_verdict_score.py",
      "kind": "py",
-     "bytes": 30089,
+     "bytes": 30363,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "Score physics_verdict. Validation first, the test number once, and the three pre-registered falsifiers run whether they are comfortable or not. python -P aiscientist/skills/physics_verdict_score.py python -P aiscientist/skills/physics_verdict_score.py --with-test WHAT IS BEING MEASURED, and the measure attached to every number *Group* = one (gene, base editor, cell line). That is the unit features/baseline.py uses, because essentiality is a property of the cell, not the molecule (D-016). *Fatal* = mean log fold change below that (editor, cell line)'s own cut, the 5th percentile of its non-targ"
     },
@@ -899,7 +913,7 @@
     {
      "path": "aiscientist/skills/propagate.py",
      "kind": "py",
-     "bytes": 54060,
+     "bytes": 54445,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "propagate - residue -> sub-interactome -> line-specific route, with loud abstention. WHAT IT IS ---------- Given ONE amino-acid change in ONE named cell line, this tool reports: 1. which experimentally OBSERVED protein-protein contacts that residue sits in (from deposited structures, via `features/interface_residues.csv`); 2. which partner proteins those contacts serve, after rejecting non-human orthologues, nucleic acids and synthetic ligands; 3. how much that cell line depends on each admitted partner (DepMap Chronos gene effect via Open Targets, or our own base-editing screen's nonsense-min"
     },
@@ -913,7 +927,7 @@
     {
      "path": "aiscientist/skills/propagate_eval.py",
      "kind": "py",
-     "bytes": 29474,
+     "bytes": 29655,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "propagate_eval - the five prespecified tests for the `propagate` skill, re-runnable. python -P aiscientist/skills/propagate_eval.py python -P aiscientist/skills/propagate_eval.py --out aiscientist/skills/propagate_eval.json WHY THIS FILE EXISTS SEPARATELY FROM THE SKILL ---------------------------------------------- The skill ships as an ANNOTATOR and a VETO, not a predictor, because T1, T2 and T3 were already measured as failing. Shipping the tests beside the skill means the failure is re-checkable rather than quoted, and it means T5 - which the queen specified but did not run - gets run. TER"
     },
@@ -955,7 +969,7 @@
     {
      "path": "aiscientist/skills/scorability.py",
      "kind": "py",
-     "bytes": 44128,
+     "bytes": 44406,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "THE INSTRUMENT MODEL: is this row a row the instrument isolated? Track 3, Q1's deliverable (`aiscientist/track1-firstprinciples/T3-Q1-SPEC.md`), implemented. Pure standard library, offline, no run-time fetching. WHAT IT ANSWERS. Given one amino-acid change and optionally a cell line, it returns a verdict - \"measured\", \"unattributable\" or \"unknown_row\" - with the bystander amino-acid changes the same guide makes, the non-amino-acid edits it makes, and that gene-and-line's silent-guide null. The verdict is about ATTRIBUTABILITY, never OCCURRENCE: it says whether some guide in the library is anno"
     },
@@ -976,7 +990,7 @@
     {
      "path": "aiscientist/skills/sidechain_environment.py",
      "kind": "py",
-     "bytes": 81105,
+     "bytes": 81371,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "sidechain_environment -- THE SIDE-CHAIN LAYER (Track 1, data-agnostic first principles). WHAT IT DOES ------------ For one amino-acid change (gene, residue position, replacement amino acid) it answers three questions about the side chain's immediate physical surroundings, all computed from the SAME AlphaFold **predicted** monomer model, and all three with their own abstention: LAYER 1 `hbond_environment` -- a real backbone hydrogen-bond assignment. A *hydrogen bond* here is the Kabsch & Sander electrostatic energy between a backbone amide N-H (the donor) and a backbone carbonyl C=O (the accept"
     },
@@ -1031,7 +1045,7 @@
     {
      "path": "DECISIONS.md",
      "kind": "md",
-     "bytes": 1488525,
+     "bytes": 1491281,
      "where_it_sits": "project-level",
      "what": "Decision log. Proposal derived from his words, to be confirmed: three tiers. T1 screen (BE LFC, DMS). T2 follow-up cell data (knock-in lines, rescue, Perturb-seq, blots). T3 single-protein assays (activity, binding, stability, structure)"
     },
@@ -1241,14 +1255,14 @@
     {
      "path": "aiscientist/RETRACTED-CLAIMS.tsv",
      "kind": "tsv",
-     "bytes": 76981,
+     "bytes": 77273,
      "where_it_sits": "project-level",
      "what": "RETRACTED CLAIMS - phrases that must never appear in a published artifact again."
     },
     {
      "path": "aiscientist/TICKS.md",
      "kind": "md",
-     "bytes": 1086200,
+     "bytes": 1086829,
      "where_it_sits": "project-level",
      "what": "Tick log \u2014 one line per tick, newest at the bottom. - 2026-12-02 tick 1: guard WARN (24.7 GB free, C: 26 GB) so proceeded in reduced mode. Merged hoang/knowledge-harness (5 commits, 62 files; 2 conflicts in their own files, took theirs). SOURCED FACT: their ESM-2 ablation shows a protein-language-model feature makes the rule worse (-0.055 and -0.016, read FULL from agent/out/overnight-report.md on their branch) because it overfits two training proteins and loses on the third - so Track 2's obvious move is already known to fail. Logged D-053. NEXT TICK: settle whether their MCC includes stop-ga"
     },
@@ -8887,14 +8901,6 @@
   "aiscientist/crosspollination/lens2-scripts/negctrl.py",
   "aiscientist/crosspollination/lens2-scripts/noleak.py",
   "aiscientist/crosspollination/lens2-scripts/silent_test.py",
-  "aiscientist/skills/evo_conservation.py",
-  "aiscientist/skills/evo_conservation_adapter.py",
-  "aiscientist/skills/evo_conservation_score.py",
-  "aiscientist/skills/evo_conservation_table.csv.gz",
-  "aiscientist/skills/evo_substitution_prior.py",
-  "aiscientist/skills/evo_substitution_prior_adapter.py",
-  "aiscientist/skills/evo_witness.py",
-  "aiscientist/skills/evo_witness_score.py",
   "aiscientist/track1-firstprinciples/Q2-model_urls.tsv",
   "aiscientist/track1-firstprinciples/T3-Q6-parse_tree.py",
   "aiscientist/track1-firstprinciples/scripts/T3-Q4-01-partner-survey.py",
@@ -8913,6 +8919,7 @@
   "assays/conditions-scan_gse218306.py",
   "assays/mave-sweep-pubmed.py",
   "cases.json",
+  "dashboard/public/components.html",
   "dashboard/public/index.html",
   "dashboard/public/slider.html",
   "dashboard/public/terms.html",
@@ -8993,7 +9000,7 @@
  ],
  "exempt_count_by_reason": {
   "binary asset; described by the page that embeds it": 44,
-  "bulk measurement rows; the card is the box's dataset card": 149,
+  "bulk measurement rows; the card is the box's dataset card": 150,
   "captured transcript or fixture text": 37,
   "dated run capture; not edited after the fact": 19,
   "per-case data inside a box; the card is the box one level up": 88

@@ -303,10 +303,11 @@ measurement of a polar group's position.
    and has no column frequency): None, never 0. The score is missense-only on purpose
    (D-023).
 7. **There is no held-out box number.** `ffff-proto5` was never run and its `private/`
-   never read; **`ffff-val` does not exist yet** (`aiscientist/BACKLOG.md`), which is
-   why §3 is a panel number with a leakage control rather than a validation score. Per
-   `HIERARCHY.md` rule 1, a test score must be reported beside it when a box exists; it
-   does not yet.
+   never read. **CORRECTED 2026-12-10 (D-559): ffff-val EXISTS and has since tick 9 (targets EEF2, NF1, FBXO42). The sentence below was true when written and stale for over 450
+   ticks; what survives is that THIS skill was never scored on it.** The claim as written
+   was: ~~`ffff-val` does not exist yet (`aiscientist/BACKLOG.md`)~~, which is why §3 is a
+   panel number with a leakage control rather than a validation score. Per `HIERARCHY.md`
+   rule 1, a test score must be reported beside it now that a box exists.
 8. **Nothing here tests the alignment itself** — only the statistic *given* the
    alignment.
 

@@ -795,7 +795,10 @@ def self_test(verbose: bool = True) -> dict:
               f"{len(REGRESSION) + len(probes)} checks passed.")
         print("WHAT THIS DOES NOT COVER: it reproduces Q1's curation, so it cannot detect an error "
               "IN that curation; it says nothing about whether any edit occurred; and it is not a "
-              "test on ffff-val, which does not exist yet.")
+              "test on ffff-val. CORRECTED 2026-12-10 (D-559): ffff-val EXISTS and has since tick 9 "
+              "(targets EEF2, NF1, FBXO42); the clause 'which does not exist yet' was true when "
+              "written and stale for over 450 ticks. What is still true is that this check has not "
+              "been run against it.")
     return {"measured": got, "failures": fails}
 
 

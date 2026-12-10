@@ -12,11 +12,19 @@ the skill or its table, so the skill stays a pure function of the alignments.
 THE VALIDATION / TEST SPLIT ACTUALLY USED, AND ITS LIMIT, STATED FIRST
 -------------------------------------------------------------------------------
 `aiscientist/HIERARCHY.md` asks for a validation box `ffff-val` with targets
-disjoint from the test box `ffff-proto5` (BRCA1, HNRNPU, MED12). **`ffff-val` does
-not exist yet** - it is an open item in `aiscientist/BACKLOG.md` ("Build ffff-val
-... Blocks all skill tuning"), and `starter/sandboxes/` holds ffff-proto, proto2,
-proto3, proto4, proto5 and two skeletons, with no ffff-val among them. So the split
-is applied at the GENE level over the project's own curated screen table instead:
+disjoint from the test box `ffff-proto5` (BRCA1, HNRNPU, MED12).
+**CORRECTED 2026-12-10 (D-559): ffff-val EXISTS, and has since tick 9 - it is the box
+this project is scored on, with targets EEF2, NF1 and FBXO42. The sentence that stood
+here was true when written and stale for over 450 ticks. It was the ELEVENTH such
+site: ten were corrected earlier the same day, and this one was caught minutes later
+by the sentinel added for exactly this wording - which is what a sentinel is for.
+What survives is the narrower true point: this skill's own table covers none of
+ffff-val's three genes (D-105), so it was never tuned on them.** The claim as written
+was: ~~ffff-val does not exist yet - it is an open item in `aiscientist/BACKLOG.md`
+("Build ffff-val ... Blocks all skill tuning"), and `starter/sandboxes/` holds
+ffff-proto, proto2, proto3, proto4, proto5 and two skeletons, with no ffff-val among
+them.~~ So the split is applied at the GENE level over the project's own curated
+screen table instead:
 
   * **VALIDATION = the 44 panel genes that are NOT BRCA1, HNRNPU or MED12.**
     Every number used to describe this skill comes from here.

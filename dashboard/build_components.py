@@ -74,7 +74,8 @@ EXEMPT = [
     (lambda p: p.endswith((".log", ".jsonl")), "dated run capture; not edited after the fact"),
     (lambda p: p.endswith((".png", ".gif", ".sqlite", ".sqlite-wal", ".sqlite-shm")),
      "binary asset; described by the page that embeds it"),
-    (lambda p: p.endswith((".csv", ".fasta")), "bulk measurement rows; the card is the box's dataset card"),
+    (lambda p: p.endswith((".csv", ".csv.gz", ".fasta", ".gz")),
+     "bulk measurement rows; the card is the box's dataset card"),
     (lambda p: re.search(r"(starter/)?sandboxes/[^/]+/(private|examples|rubrics)/", p),
      "per-case data inside a box; the card is the box one level up"),
     (lambda p: p.endswith(".txt"), "captured transcript or fixture text"),
@@ -107,8 +108,22 @@ def describe(path):
     try:
         if path.endswith(".py"):
             src = io.open(full, encoding="utf-8", errors="replace").read()
-            m = re.match(r'\s*(?:#[^\n]*\n)*\s*(?:"""|\'\'\')(.*?)(?:"""|\'\'\')', src, re.S)
-            return first_para(m.group(1)) if m else None
+            # THE STRING PREFIX MATTERS, AND LEAVING IT OUT COST ME A FALSE FINDING (D-559).
+            # A Python string literal may carry a prefix - r, u, b, f, rb, br and their uppercase
+            # forms - and `r"""..."""` is still the module docstring. The first version of this
+            # regex matched only a bare triple quote, so every file whose docstring is a RAW
+            # string read as having NO docstring. Nine were skill contracts, and I published
+            # "nine live skill contracts that say nothing about themselves" on that basis. Each
+            # carries 20 to 100 lines of its own documentation, terms spelled out, with a stated
+            # verdict vocabulary. The defect was in the measure, not in the files.
+            # The prefix class is taken from the Python Language Reference's own grammar, read FULL
+            # 2026-12-10 (docs.python.org/3/reference/lexical_analysis.html, HTTP 200): the rule is
+            # `stringprefix: <("r" | "u" | "b" | "br" | "rb"), case-insensitive>`, and the prefixes
+            # section adds `f` (formatted) and `t` (template, which current Python allows and my
+            # first fix omitted). Two characters is the longest legal combination, so {0,2} is the
+            # bound the grammar gives rather than a guess.
+            m = re.match(r'\s*(?:#[^\n]*\n)*\s*[rRuUbBfFtT]{0,2}("""|\'\'\')(.*?)\1', src, re.S)
+            return first_para(m.group(2)) if m else None
         if path.endswith((".md", ".tsv")):
             lines = io.open(full, encoding="utf-8", errors="replace").read().split("\n")
             body = [l for l in lines if l.strip() and not l.lstrip().startswith("#")]

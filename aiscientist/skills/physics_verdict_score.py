@@ -372,8 +372,11 @@ def main():
         "replicate_ceiling": REPLICATE_CEILING,
         "replicate_ceiling_measure": "measured from a true replicate rather than "
                                      "estimated (D-057). Quote scores against this too.",
-        "validation_set": "the 44 panel genes that are NOT proto5 targets; ffff-val "
-                          "does not exist yet (backlog top blocker)",
+        "validation_set": "the 44 panel genes that are NOT proto5 targets. CORRECTED "
+                          "2026-12-10 (D-559): ffff-val EXISTS and has since tick 9 "
+                          "(targets EEF2, NF1, FBXO42); the words 'does not exist yet "
+                          "(backlog top blocker)' were true when written and stale for "
+                          "over 450 ticks. This scorer simply does not use it",
         "test_set": "the three proto5 target genes BRCA1, HNRNPU, MED12, from OUR OWN "
                     "curated panel rows. The box was not run and its private/ not read.",
         "what_this_does_not_cover": [

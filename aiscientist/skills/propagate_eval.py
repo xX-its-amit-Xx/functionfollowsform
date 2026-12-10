@@ -55,8 +55,10 @@ T5  NEW, not run by the queen: partial Spearman(centred partner COUNT, LFC | RSA
 Fatal threshold: the 5th percentile of non-targeting control guides per line -
 HAP1 -0.836, MELJUSO -0.832, OVCAR8 -0.892, HA1E -0.640, A375 -0.930.
 
-THE SCORED SET IS NOT ffff-val. That box does not exist yet, so there is no validation
-score to report and no test score either. The scored set here is the 44 non-test genes of
+THE SCORED SET IS NOT ffff-val. **CORRECTED 2026-12-10 (D-559): that box EXISTS, and has
+since tick 9, with targets EEF2, NF1 and FBXO42. The reason given here - that it does not
+exist - was true when written and stale for over 450 ticks; the true statement is that this
+evaluation was never run against it.** The scored set here is the 44 non-test genes of
 our own panel, which share instrument, library and cell lines with the test box - so it is
 a weaker check than a real held-out box would be, in a direction that FLATTERS the skill.
 """

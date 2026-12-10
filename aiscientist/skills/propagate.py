@@ -181,9 +181,12 @@ CS_BUCKET = ("24.7% of the partner mentions that exist at all point at a non-hum
 CS_EDITOR_POOLED = ("The lfc_mean carried here pools both base editors, so for A375 cell line and "
                     "editor are partly confounded and any A375-versus-other-line statement inherits "
                     "that.")
-CS_NOT_VAL = ("The scored set is NOT ffff-val, because that box does not exist yet. It is the 44 "
+CS_NOT_VAL = ("The scored set is NOT ffff-val. CORRECTED 2026-12-10 (D-559): ffff-val EXISTS, and has "
+              "since tick 9, with targets EEF2, NF1 and FBXO42 - the earlier reason given here, that "
+              "the box did not exist, was true when written and stale for over 450 ticks. The true "
+              "statement is simply that this number was not computed on it: the scored set is the 44 "
               "non-test genes of our own panel, which share instrument, library and cell lines with "
-              "the test box.")
+              "the test box, so it is a weaker check than the box in a direction that FLATTERS us.")
 
 
 def _project_root() -> str:

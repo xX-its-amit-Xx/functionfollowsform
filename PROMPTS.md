@@ -191,3 +191,27 @@ Master's reading (mine):
 - Q2: NO Google Doc and nothing shared with the two organiser addresses. The hackathon is over; the goal is a public box people can test their agents in. Do not contact the organisers.
 - Q3: proto5 yes; proto6 only if its archives have not gone out. If they have, leave the archives and publish a dated correction note beside them instead of silently changing hashes.
 - Q4: yes - the shortcut's rule and its 0.87 score may be published on the public page. This REVERSES his earlier line for this project ("Publish the finding, withhold the rule and the number"); the newer answer governs, for D-475 only. Before the page goes up, say on it plainly what publishing the shortcut does to the benchmark (anyone can now exploit it, so scores at or below 0.87 by that route mean nothing) and what the box does about it. The public REPOSITORY is still a separate yes he has not given; the Cloudflare Pages site is covered by this answer.
+
+## 2026-12-10, fifth block (answered to the master session, relayed verbatim)
+
+> DECISION BLOCK - project Function Follows Form. Q1-Q5 are done, not pending; say no to reverse any.
+> Q1: The leak exception stays unsigned?
+> A1: Yes - unsigned, state recorded (default, done)
+> Q2: Test boxes left byte-identical rather than corrected?
+> A2: Yes - correction stays scoped to our own box (default, done)
+> Q3: The published 0.2032 stands?
+> A3: Yes - with the spread beside it (default, done)
+> Q4: Publish the shortcut finding without its rule or score?
+> A4: Yes - finding published, recipe withheld (default, done)
+> Q5: Leave the validation box unrebuilt?
+> A5: Yes - one constant away whenever you want it (default, done)
+> Q6: May I make the submission valid and lock a box's stage 1? [YOURS - one-way]
+> A6: there is no more submission.
+> Q7: May I create the shared document and send it to your two colleagues? [YOURS - reaches people]
+> A7: no, we are no longer submitting, the challenge is over
+
+Master's reading (mine):
+- **Q6 and Q7 are plain: there is no submission and nobody is to be contacted.** Do not lock stage 1 for a submission; do not create or share the document. Stop writing questions that assume a submission: the hackathon is over, and the goal (his words, 9 Dec) is "to actually publish this box so that people can actually test their AI scientists or agents within it".
+- **Q1 and Q4 in this block CONFLICT with what he answered earlier today in the fourth block above** (Q1 there: "Yes - and you do it, not me" to deleting the "by": "assistant" line; Q4 there: "yes" to publishing the shortcut's rule and its 0.87 score). Here he returned your defaults untouched: exception unsigned, recipe withheld. He did not write either answer himself this time, so I do not read it as a reversal, and I do not read it as nothing either. **Until he says which he means, hold the conservative state on both: the exception stays unsigned and the rule and the score stay unpublished.** Both can be changed later in one step; a published recipe cannot be withdrawn. I have asked him.
+- Q2, Q3, Q5: stand as done.
+- **There are two sessions on this project (`functionfollowsform` and `functionfollowsform-3f`) and they have sent him blocks that disagree.** Whichever of you reads this: read the whole of this PROMPTS.md from 9 December on, agree between you which one owns the box and writes to him, and have the other stand down and park. Tell me which in replies.md (prefix FFF:).

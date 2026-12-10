@@ -156,7 +156,8 @@ differs (0.936 here, 0.868 hers) and the two numbers are not interchangeable.
 **So the kill criterion fired, and `propagate` ships as a task-3 mechanism annotator and the
 cell-2 veto, not as a predictor.**
 
-**There is no validation score and no test score, because `ffff-val` does not exist yet.**
+**There is no validation score and no test score for this skill.** CORRECTED 2026-12-10 (D-559): ffff-val EXISTS and has since tick 9 (targets EEF2, NF1, FBXO42). The reason given here - that the box did not exist - was true when written and stale for over
+450 ticks. The true statement is narrower: this skill was never scored against it.
 The scored set above is our own panel minus BRCA1, HNRNPU and MED12 — it shares instrument,
 library and cell lines with the test box, so it is a *weaker* check than a held-out box, in
 the direction that flatters the skill. Nothing was tuned on `ffff-proto5`; its 2,376 rows
