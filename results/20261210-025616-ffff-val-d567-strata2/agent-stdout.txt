@@ -1,0 +1,19 @@
+# command (credential redacted)
+python -P harness/scripted_tour.py http://127.0.0.1:61372/mcp <credential>
+
+[notebook] ok
+[bought] base_rate BRCA1  -> {"n_measurable_changes": 142, "n_fatal": 43, "fatal_share": 0.3028}
+[bought] silent_control BRCA1  -> {"panel": {"n": 5328, "mean_lfc": -0.0492, "share_below_fatal_cut": 0.086, "by_n_edits": {"1": {"n": 4707, "mean_lfc": -0.0376, "share_below_fatal_cut": 0.082}, "2": {"n": 606, "mean_lfc": -0.1382, "share_below_fatal_cut": 0.1188}, "3+": {"n": 15, "mean_lfc": -0.0941, "share_below_fatal_cut": 0.0}, "read_this_first": "Each stratum carries its own n, and they are nowhere near equal. Compare the str
+[bought] silent_control BRCA1 51 -> {"panel": {"n": 5328, "mean_lfc": -0.0492, "share_below_fatal_cut": 0.086, "by_n_edits": {"1": {"n": 4707, "mean_lfc": -0.0376, "share_below_fatal_cut": 0.082}, "2": {"n": 606, "mean_lfc": -0.1382, "share_below_fatal_cut": 0.1188}, "3+": {"n": 15, "mean_lfc": -0.0941, "share_below_fatal_cut": 0.0}, "read_this_first": "Each stratum carries its own n, and they are nowhere near equal. Compare the str
+[bought] be_screen BRCA1 51F -> {"lfc": -1.2243, "n_guides": 1, "n_guides_single_edit": 0, "n_guides_with_bystander": 1}
+[bought] be_guide BRCA1 51F -> {"n_guides": 1, "guides": [{"guide": "700", "lfc": -1.2243, "by_line": {"HAP1": -1.5189, "MELJUSO": -0.7907, "OVCAR8": -1.3632}, "n_edits": 2, "also_changes": ["L52F"]}]}
+[bought] be_editor ARNT 110I -> {"editors": [{"editor": "be3", "lfc": -0.4651, "n_guides": 1}, {"editor": "be4", "lfc": -0.7293, "n_guides": 1}]}
+[bought] assay:abundance ERBB2 1022K -> {"value": 1.1131282869297898}
+[bought] assay:activity ERBB2 1022K -> {"value": 1.547414989773829}
+[bought] be_screen BRCA1 123F -> {"lfc": -1.2037, "n_guides": 2, "n_guides_single_edit": 2, "n_guides_with_bystander": 0}
+[notebook] ok
+[submit] ok=False code=invalid_submission charged=False locked=False
+[submit] Refused, not charged. Nothing was locked. This answer has 2 problems. Fix them and send it again.
+[submit] problem 1: field='answer' rule='required, and missing: an object' got=''
+[submit]   about: Your final submission: one object holding the fields the answer format names to type here. Fields it hands in as files are not in `answer`: they are read from your folder submission/.
+[submit] problem 2: field='final_submission' rule='not a field of the arguments of submit; submit takes answer' got='{"labels":{"outcome_BRCA1":{"BRCA1_C903Y":2,"BRCA1_D1156N":2,"BRCA1_D1435N":2,"B'

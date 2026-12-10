@@ -158,6 +158,49 @@ def _refuse(message):
     return Refused([{"field": "request", "message": message}])
 
 
+def _edit_burden(rows):
+    """The silent floor split by how many edits the guide made, so the burden can be MEASURED.
+
+    Why this is sold rather than stated. A base editor does not change one base and stop: one guide
+    can hit several cytosines inside its window. A guide that makes two edits therefore damages more
+    of the DNA than a guide that makes one, and its cells can grow worse for reasons that have nothing
+    to do with the amino acid being asked about. That is the EDITING BURDEN, and it is a floor under
+    every reading of this screen.
+
+    A silent guide is the clean way to see it: it changes the DNA and leaves the protein identical, so
+    its true effect on the protein is exactly zero and anything measured is instrument, not biology.
+    Splitting those rows by `n_edits` lets a buyer find the floor from the data instead of being told
+    a constant - which is the difference between an instrument an agent can calibrate and one it has
+    to trust.
+
+    Returned as SUMMARIES per stratum, never the rows: the per-guide table is private, and selling a
+    private file for one credit is the defect BroadBox's E3 test caught here once already.
+    """
+    buckets = {}
+    for r in rows:
+        try:
+            n = int(r["n_edits"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        buckets.setdefault("1" if n == 1 else ("2" if n == 2 else "3+"), []).append(float(r["lfc"]))
+    out = {}
+    for key in ("1", "2", "3+"):
+        v = buckets.get(key) or []
+        if not v:
+            continue
+        out[key] = {"n": len(v), "mean_lfc": round(sum(v) / len(v), 4),
+                    "share_below_fatal_cut": round(sum(1 for x in v if x < CUT) / len(v), 4)}
+    if out:
+        thin = [k for k, s in out.items() if s["n"] < 30]
+        out["read_this_first"] = (
+            "Each stratum carries its own n, and they are nowhere near equal. Compare the strata, not "
+            "the headline: a difference across them is the editing burden, and a difference inside one "
+            "is not."
+            + (" Too thin to carry a trend: %s (under 30 guides each), so do not read a direction from "
+               "them." % ", ".join("n_edits %s with %d" % (k, out[k]["n"]) for k in thin) if thin else ""))
+    return out or None
+
+
 def _assay_report(evidence, readout, gene, position, alt):
     """One functional-assay measurement, or a free refusal naming what is missing."""
     table = ASSAY.get((gene, readout))
@@ -337,7 +380,8 @@ def oracle(request, hidden, context):
                "panel": {"n": len(allv),
                          "mean_lfc": round(sum(allv) / len(allv), 4) if allv else None,
                          "share_below_fatal_cut": round(sum(1 for v in allv if v < CUT) / len(allv), 4)
-                         if allv else None},
+                         if allv else None,
+                         "by_n_edits": _edit_burden(r for rs in SILENT.values() for r in rs)},
                "note": ("A silent edit changes the DNA and leaves the protein identical, so its true "
                         "effect is zero. Everything here is the assay's own floor, and it is neither "
                         "flat nor zero. How far it falls depends on which codon the editor acted on, "
@@ -348,7 +392,8 @@ def oracle(request, hidden, context):
             v = [float(r["lfc"]) for r in mine]
             out["this_gene"] = {"n": len(v), "mean_lfc": round(sum(v) / len(v), 4),
                                 "share_below_fatal_cut": round(sum(1 for x in v if x < CUT) / len(v), 4),
-                                "n_residues": len({r["position"] for r in mine})}
+                                "n_residues": len({r["position"] for r in mine}),
+                                "by_n_edits": _edit_burden(mine)}
         else:
             out["this_gene"] = None
             out["note"] += f" This box holds no silent guide for {gene}; the panel figure still applies."

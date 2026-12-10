@@ -826,6 +826,20 @@ who would read this file or the dashboard, not a commit message.
       is strongest where the label is cleanest and gone where it is confounded - the opposite of
       what editing burden would produce. NOT reproduced: the +0.572 this item cites, which is a
       different metric on a different set and was not re-derived.
-- [ ] **SELL THE SILENT-GUIDE ROWS AS A PURCHASABLE NEGATIVE CONTROL** (D-069): 10,716 rows, not
-      held-out truth about any protein change, and the one purchase that lets an agent discover the
-      editing-burden floor rather than being told it. Sell `n_edits` alongside.
+- [x] **DONE AT D-567 (2026-12-10), HALF OF IT ALREADY WAS, AND THE ITEM'S OWN COUNT WAS WRONG.**
+      `silent_control` has been purchasable at **1 credit** for some time - the item was written at
+      D-069 and nobody re-read it - returning the panel floor, this gene's floor and, when a residue
+      is named, that residue's synonymous class. **What was genuinely missing is the `n_edits` half,
+      and that is now built:** every silent-floor summary carries `by_n_edits` strata so a buyer can
+      MEASURE the editing burden instead of being told a constant.
+      **Measured, which is also why the strata are worth selling:** n_edits 1 gives mean LFC
+      **-0.0376** with **8.20%** below the fatal cut over **4,707** guides; n_edits 2 gives
+      **-0.1382** and **11.88%** over **606**; n_edits 3+ gives **-0.0941** and **0.00%** over
+      **15**. So one extra edit roughly **3.7x** the mean depression, and the 3+ stratum reverses on
+      15 rows, which is noise - the report says so in its own `read_this_first` line rather than
+      leaving a buyer to infer a trend from 15 guides.
+      **The item said 10,716 rows; the file holds 5,328.** Another number nobody had remeasured.
+      **Verified end to end through the real MCP path inside the container** (`run_agent.py --box
+      ffff-val --agent custom`, 9 experiments): the strata reach an agent's report. Summaries only,
+      never the rows - selling a private table for one credit is the defect E3 caught here once.
+      Validation box only. `leak_audit.py` clean on 4 surfaces; 125 tests pass.

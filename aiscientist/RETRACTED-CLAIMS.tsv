@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-566
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-567
 # Advanced from D-528 at D-554 (tick 584). D-529..D-554 are this stretch's own 26 entries, each
 # triaged as it was written rather than in arrears: every correction-flavoured one already
 # carries a sentinel or an exemption, verified by recount before advancing. That is the
@@ -240,3 +240,4 @@ D-559b	`ffff-val` does not exist yet	the same retracted present-tense claim in i
 # EXEMPT	D-564	nothing is retracted. New machinery (the source discriminator and the direction-aware confidence field) plus two measurements: the pLDDT scale read from the model file's own dictionary items, and a 92-row angle gap explained as geometry (2 per gene, every one at a chain terminus) rather than missing data. The NOT-OPENED FAQ page is recorded as such.
 # EXEMPT	D-565	no sentinel needed: nothing stated about the world is withdrawn. Two code defects are fixed in place with the reasoning beside them - a literal provenance field made derivable, and an adapter that shipped its own caveats as 4,909 single characters while its self-test used an unsatisfiable membership check. The old behaviour is described in the entry and in the code comments, not quoted as a claim.
 # EXEMPT	D-566	nothing stated about the world is withdrawn. Two of MY OWN intermediate guard versions are: the first flagged 48 correct amino-acid alphabets, and the second could not see the cross-module form that was the defect's real shape. Both are described in the entry and in the script's own comments, and neither was ever published or acted on.
+# EXEMPT	D-567	one of OUR OWN counts is corrected in place: the backlog item said the silent file holds 10,716 rows and it holds 5,328. The item now carries both numbers with the correction dated, and the figure was never published on any page, so there is no live wording to fence.

@@ -1,0 +1,1 @@
+{"evidence":"be_screen","gene":"BRCA1","position":123,"alt_aa":"F","ref_aa":"S","lfc":-1.2037,"n_guides":2,"cell_lines":["HAP1","MELJUSO","OVCAR8"],"n_guides_single_edit":2,"n_guides_with_bystander":0,"bystander_note":null}

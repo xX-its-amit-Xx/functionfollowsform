@@ -1,0 +1,16 @@
+{
+ "when": "20261210-025422",
+ "box": "ffff-val",
+ "agent": "custom",
+ "model": null,
+ "label": "d567-silent-strata",
+ "run_url": "http://127.0.0.1:60759/mcp",
+ "experiments_used": null,
+ "scores": {},
+ "saved": [
+  "run-record",
+  "lab"
+ ],
+ "copy_errors": [],
+ "note": "Scores from a run you started yourself are your own rough look, never an official score: an agent started this way can read files on this computer."
+}

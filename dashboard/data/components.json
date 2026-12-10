@@ -1,10 +1,10 @@
 {
  "generated": "2026-12-10",
  "totals": {
-  "tracked": 1599,
-  "carded": 1161,
+  "tracked": 1608,
+  "carded": 1169,
   "uncarded": 100,
-  "exempt": 338
+  "exempt": 339
  },
  "groups": [
   {
@@ -24,6 +24,13 @@
      "bytes": 8200,
      "where_it_sits": "a guard: it can fail the build",
      "what": "Does the live dashboard actually match what is in the repository? WHY THIS EXISTS (D-449). The build stamp cannot answer that question, and it reads as though it can. `sync.sh` writes the stamp as a hash of the page's content AT BUILD TIME, so between builds the stamp in a repo file does not hash the file it sits in. At tick 449 the live and repo stamps were identical - `build:3a855623e56a` both - while the two files differed by 4,820 bytes and one entire panel, because panel 13 had been added without a build. I printed both stamps, saw them equal, and very nearly reported it as \"in sync\". Tha"
+    },
+    {
+     "path": "harness/check_pages_ready.py",
+     "kind": "py",
+     "bytes": 7985,
+     "where_it_sits": "a guard: it can fail the build",
+     "what": "Is the asset set ready to be a Cloudflare PAGES site - measured, not assumed? Nothing is published. python -P harness/check_pages_ready.py # report; exit 1 if anything would break or leak python -P harness/check_pages_ready.py --verbose # list every asset WHY (D-561). Part 5 of this project's own definition of done is a Cloudflare **Pages** site, and that item has sat open since D-482. It is the only remaining item that is a BUILD rather than a decision, and his 2026-12-10 answers removed the thing that framed it: there is no submission any more, and the goal is to publish the box so other peo"
     },
     {
      "path": "harness/check_paraphrase_risk.py",
@@ -52,6 +59,20 @@
      "bytes": 7227,
      "where_it_sits": "a guard: it can fail the build",
      "what": "Has every retraction in DECISIONS.md been reviewed for a sentinel? WHY THIS IS A STANDALONE SCRIPT (D-472). This logic already existed - inside `sync.sh`. It is the half of the retracted-claim machinery that keeps `aiscientist/RETRACTED-CLAIMS.tsv` honest: the sentinel list is hand-maintained, so something has to notice when a correction lands in the archive and no sentinel follows it. It never fired, for a structural reason. `sync.sh` runs only on a deploy, and D: has been full since 2026-12-06, so it had not run for 226 ticks. Its watermark still read D-327 while the archive had reached D-47"
+    },
+    {
+     "path": "harness/check_shredded_strings.py",
+     "kind": "py",
+     "bytes": 9504,
+     "where_it_sits": "a guard: it can fail the build",
+     "what": "Find every place a STRING constant is turned into a list of its own characters. python -P harness/check_shredded_strings.py # exit 1 if any is found python -P harness/check_shredded_strings.py --all # also list the safe cases it checked WHY (D-566). At D-565 one line of an adapter - `list(bg.WHAT_IT_CANNOT_SAY)` - was found to have been shipping the skill's own limits to an agent as **4,909 single-character entries**, because `WHAT_IT_CANNOT_SAY` is a parenthesised run of implicitly concatenated string literals, not a tuple of them, and `list()` of a string is a list of its characters. It surv"
+    },
+    {
+     "path": "harness/check_structure_coverage.py",
+     "kind": "py",
+     "bytes": 6201,
+     "where_it_sits": "a guard: it can fail the build",
+     "what": "Where does the validation box's structural annotation run out, and why - measured, not assumed. python -P harness/check_structure_coverage.py WHY (D-563). The open item \"build the experimental-coordinates path\" rests on a premise recorded months ago: that fetching experimental structures would add backbone-angle coverage. **Before building it, this measures the premise**, which is the rule this project has now relearned four times in two days. It answers three questions from the files and from two public interfaces: 1. How many of the box's PURCHASABLE positions have no backbone angles today, "
     }
    ]
   },
@@ -65,6 +86,13 @@
      "bytes": 6420,
      "where_it_sits": "project-level",
      "what": "Score the same skill three ways, because an abstention has to be counted somehow. python -P harness/abstention_conventions.py WHY. physics_verdict DECLINES to call exactly half of the 760 labelled measurable changes - 380 of 760, measured. Every binary number this project has reported for it was computed on the changes it DID call, which is one of three defensible conventions and the most flattering of them. The choice governs half the data and has never been stated, let alone justified. drop score only the changes the skill called. The CEILING: it asks \"when it speaks, is it right\", and an ab"
+    },
+    {
+     "path": "harness/annotate_structure_source.py",
+     "kind": "py",
+     "bytes": 6899,
+     "where_it_sits": "project-level",
+     "what": "Say WHERE each structural annotation came from, and WHICH WAY its confidence number points. python -P harness/annotate_structure_source.py # writes features/structure_source.csv python -P harness/annotate_structure_source.py --report # counts only, writes nothing WHY (D-564). Two of the three things the open experimental-coordinates item says must exist before that path can be built are a **source discriminator** and a **direction-aware confidence field**. The third, `structure_is_predicted`, exists in `features/residue_annotation.csv` and **carries no information**: measured at D-563 it is th"
     },
     {
      "path": "harness/audit_agent_text.py",
@@ -397,7 +425,7 @@
     {
      "path": "dashboard/build_status.py",
      "kind": "py",
-     "bytes": 7047,
+     "bytes": 8620,
      "where_it_sits": "a page builder: data in, HTML out",
      "what": "Builds dashboard/public/status.json from the project's own files. Public literature, decisions, plan, schema and aggregate scores only. Never held-out answers or Broad data. Run: python dashboard/build_status.py then: cd dashboard && npx wrangler deploy"
     },
@@ -446,7 +474,7 @@
     {
      "path": "dashboard/public/index.html",
      "kind": "html",
-     "bytes": 33675,
+     "bytes": 34355,
      "where_it_sits": "project-level",
      "what": null
     },
@@ -569,6 +597,13 @@
      "what": "Tests for the nested evaluator. Run: uv run --with numpy python -I tests/test_nested_eval.py Assert-and-print, no test framework. Uses synthetic open changes only: no probe data, no private/."
     },
     {
+     "path": "tests/test_published_assets.py",
+     "kind": "py",
+     "bytes": 3862,
+     "where_it_sits": "a ratchet: it pins a measured fact",
+     "what": "The published asset set must not carry the answer key, and the ratchet must stay honest. WHY (D-561). For 86 ticks `dashboard/public/status.json` carried the free shortcut's rule and its score, because `dashboard/build_status.py` copies EVERY `DECISIONS.md` entry verbatim and the landing page fetches that file. It was publicly reachable the whole time - including inside the decision entry that asserted the rule and the number were \"0 hits on the dashboard\". **That claim measured the three HTML pages and called the result the site.** The project's own rule says a zero is a property of the measu"
+    },
+    {
      "path": "tests/test_route_bank.py",
      "kind": "py",
      "bytes": 22807,
@@ -581,6 +616,20 @@
      "bytes": 6731,
      "where_it_sits": "a ratchet: it pins a measured fact",
      "what": "An agent that does no experiments must not receive a score. WHY (D-478). Part 2 of Amit's stated end deliverable asks for leakage-proof ground truths, and the reading under it names two proofs beyond a clean audit: \"an agent with no experiments must score at the floor, and a free shortcut must not beat the reference.\" The first of those was IMPLEMENTED at tick 232 - `meets_floor` in `harness/score_skills_on_val.py` enforces the box's own eligibility rule, and the scorer prints `withheld` instead of a coefficient - and then asserted nowhere. Seven references to it in the scorer, zero in `tests/"
+    },
+    {
+     "path": "tests/test_shredded_strings.py",
+     "kind": "py",
+     "bytes": 3637,
+     "where_it_sits": "a ratchet: it pins a measured fact",
+     "what": "A prose string must never be turned into a list of its own characters. WHY (D-565, D-566). One line of an adapter - `list(bg.WHAT_IT_CANNOT_SAY)` - shipped the skill's own limits to an agent as 4,909 single-character entries for months, because that constant is a string and `list()` of a string is a list of its characters. The output still looked populated, and the self-test that should have caught it used `\"fragment\" in <list>`, which tests element equality and could never pass. These tests hold both halves: the static sweep, and the real response. The planted cases matter more than the clean"
+    },
+    {
+     "path": "tests/test_structure_source.py",
+     "kind": "py",
+     "bytes": 3057,
+     "where_it_sits": "a ratchet: it pins a measured fact",
+     "what": "The source discriminator must never let a confidence number travel without its direction. WHY (D-564). A predicted model and an experimental structure put a number in the same column of the same file format, pointing opposite ways: an AlphaFold B-factor column holds pLDDT (higher is better, 0-100), an experimental one holds a temperature factor in square angstroms (lower is better). A naive `>= 70` gate therefore rejects every well-resolved experimental residue - the open item measured 0 of 18 passing. These tests exist so that failure cannot be reintroduced by a caller who sees a bare number."
     },
     {
      "path": "tests/test_terms_page.py",
@@ -605,7 +654,7 @@
     {
      "path": "aiscientist/skills/adapters/backbone_geometry_adapter.py",
      "kind": "py",
-     "bytes": 24017,
+     "bytes": 25901,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "backbone_geometry_adapter.py -- the harness adapter for the Ramachandran layer. WHAT THIS IS ------------ The sandbox's agent cannot read this repository, and must not: an agent handed our curated files would be tested on our data rather than on its own reasoning (`INTEGRATION.md`, \"Knowledge layer to the agent, not to the box\"). So the skill is served as a TOOL. The agent sends a list of amino-acid changes and gets back, per change, a three-valued call, a reason naming the geometry, the phi/psi/pLDDT used, its confidence, and an explicit list of what the tool could not evaluate. WHICH SIDE OF"
     },
@@ -647,7 +696,7 @@
     {
      "path": "aiscientist/skills/backbone_geometry.py",
      "kind": "py",
-     "bytes": 101097,
+     "bytes": 107273,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "backbone_geometry.py -- THE RAMACHANDRAN LAYER of the Track 1 AI scientist. WHAT IT DOES ------------ Takes one amino-acid substitution -- gene, screen position, reference amino acid, new amino acid -- and returns a THREE-VALUED call: \"fatal_by_physics\" | \"tolerated_by_physics\" | \"physics_has_nothing_to_say\" plus a reason string that names the geometry in words, and the phi, psi and pLDDT it used. It has three layers, each from one queen's measurement: 1. THE CONTOUR LAYER (Q1, `Q1-rama_rule.md`). Look the position's PREDICTED backbone angles up in the Richardson laboratory's Top8000 Ramachand"
     },
@@ -759,7 +808,7 @@
     {
      "path": "aiscientist/skills/evo_conservation_score.py",
      "kind": "py",
-     "bytes": 21486,
+     "bytes": 22076,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "Score `evo_conservation` - on VALIDATION genes, and on the test box's three genes exactly once, side by side. cd D:\\Users\\ashenoy00000\\.antigravity-ide\\functionfollowsform python -P aiscientist/skills/evo_conservation_score.py WHY THIS IS A SEPARATE FILE. The skill must not contain a label, a truth column or a path into any sandbox. This script holds all of that and never writes back into the skill or its table, so the skill stays a pure function of the alignments. ------------------------------------------------------------------------------- THE VALIDATION / TEST SPLIT ACTUALLY USED, AND ITS"
     },
@@ -822,7 +871,7 @@
     {
      "path": "aiscientist/skills/evo_witness.md",
      "kind": "md",
-     "bytes": 23959,
+     "bytes": 24203,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "`evo_witness` \u2014 the two-witness audit. **THE HEADLINE, IN ONE LINE, BECAUSE THE FAILURE CONDITION WAS MET: on the rows where"
     },
@@ -906,7 +955,7 @@
     {
      "path": "aiscientist/skills/propagate.md",
      "kind": "md",
-     "bytes": 19976,
+     "bytes": 20225,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "`propagate` \u2014 residue \u2192 sub-interactome \u2192 line-specific route. Track 3, question 4. Worker build, 2026-12-02. Files:"
     },
@@ -962,7 +1011,7 @@
     {
      "path": "aiscientist/skills/scorability.md",
      "kind": "md",
-     "bytes": 16343,
+     "bytes": 16565,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "`scorability` \u2014 the instrument model (Track 3, Q1's deliverable). One page. Built 2026-12-02 from `aiscientist/track1-firstprinciples/T3-Q1-SPEC.md`. Also reachable as"
     },
@@ -1004,7 +1053,7 @@
     {
      "path": "aiscientist/skills/tests/test_scorability.py",
      "kind": "py",
-     "bytes": 6716,
+     "bytes": 6942,
      "where_it_sits": "a contract an agent reads and acts on",
      "what": "Standalone test for the instrument model. No pytest, no third-party anything. python -P aiscientist/skills/tests/test_scorability.py Exits 0 when every check passes, 1 otherwise. Three layers: 1. Q1's regression table (25 numbers) and the skill's behavioural probes, via self_test(). 2. The adapter: schema shape, the three things its description must say, and its JSON bridge. 3. The two required outputs, budget_shift.json and scorable_mask_score.json, rebuilt and checked. WHAT THIS TEST DOES NOT COVER. It reproduces Q1's curation, so it cannot find an error IN that curation - if the rule was mi"
     }
@@ -1045,7 +1094,7 @@
     {
      "path": "DECISIONS.md",
      "kind": "md",
-     "bytes": 1491281,
+     "bytes": 1520160,
      "where_it_sits": "project-level",
      "what": "Decision log. Proposal derived from his words, to be confirmed: three tiers. T1 screen (BE LFC, DMS). T2 follow-up cell data (knock-in lines, rescue, Perturb-seq, blots). T3 single-protein assays (activity, binding, stability, structure)"
     },
@@ -1101,7 +1150,7 @@
     {
      "path": "PROMPTS.md",
      "kind": "md",
-     "bytes": 24613,
+     "bytes": 27108,
      "where_it_sits": "project-level",
      "what": "PROMPTS.md - Amit's words, verbatim, newest last. Relayed by master-session-maker-ae. His words are quoted exactly; everything labelled \"master's reading\" is mine, not his"
     },
@@ -1206,7 +1255,7 @@
     {
      "path": "aiscientist/BACKLOG.md",
      "kind": "md",
-     "bytes": 70592,
+     "bytes": 77012,
      "where_it_sits": "project-level",
      "what": "Backlog \u2014 newest decisions at the top. The loop takes the top unblocked item.. > **RE-TRIAGED AT D-557 (2026-12-10) UNDER AMIT'S NEW RULE, \"defaults proceed; the email is the"
     },
@@ -1255,14 +1304,14 @@
     {
      "path": "aiscientist/RETRACTED-CLAIMS.tsv",
      "kind": "tsv",
-     "bytes": 77273,
+     "bytes": 81543,
      "where_it_sits": "project-level",
      "what": "RETRACTED CLAIMS - phrases that must never appear in a published artifact again."
     },
     {
      "path": "aiscientist/TICKS.md",
      "kind": "md",
-     "bytes": 1086829,
+     "bytes": 1094761,
      "where_it_sits": "project-level",
      "what": "Tick log \u2014 one line per tick, newest at the bottom. - 2026-12-02 tick 1: guard WARN (24.7 GB free, C: 26 GB) so proceeded in reduced mode. Merged hoang/knowledge-harness (5 commits, 62 files; 2 conflicts in their own files, took theirs). SOURCED FACT: their ESM-2 ablation shows a protein-language-model feature makes the rule worse (-0.055 and -0.016, read FULL from agent/out/overnight-report.md on their branch) because it overfits two training proteins and loses on the third - so Track 2's obvious move is already known to fail. Logged D-053. NEXT TICK: settle whether their MCC includes stop-ga"
     },
@@ -2894,6 +2943,13 @@
      "bytes": 1089,
      "where_it_sits": "counted literature, with read methods",
      "what": "Keys: BRCA1, HNRNPU, MED12, NF1"
+    },
+    {
+     "path": "research/structure_coverage_cache.json",
+     "kind": "json",
+     "bytes": 1564,
+     "where_it_sits": "counted literature, with read methods",
+     "what": "Cached responses behind D-563's structural-coverage measurement, kept so the numbers can be recomputed without re-fetching. Fetched 2026-12-10 with a generic client name and no personal detail, from two documented public interfaces."
     },
     {
      "path": "research/u1-base-editing.json",
@@ -9000,7 +9056,7 @@
  ],
  "exempt_count_by_reason": {
   "binary asset; described by the page that embeds it": 44,
-  "bulk measurement rows; the card is the box's dataset card": 150,
+  "bulk measurement rows; the card is the box's dataset card": 151,
   "captured transcript or fixture text": 37,
   "dated run capture; not edited after the fact": 19,
   "per-case data inside a box; the card is the box one level up": 88

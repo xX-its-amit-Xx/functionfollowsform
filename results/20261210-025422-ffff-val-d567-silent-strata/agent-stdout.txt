@@ -1,0 +1,26 @@
+# command (credential redacted)
+python -P harness/scripted_tour.py
+
+A scripted run that exercises every purchase added to the box since ffff-proto2.
+
+Driven by harness/run_agent.py:
+
+    python -P harness/run_agent.py --box ffff-proto6 --agent custom         --agent-cmd "python -P harness/scripted_tour.py {URL} {CREDENTIAL}" --label tour
+
+WHAT THIS IS, AND IS NOT. There is NO MODEL in this run. Every request and every rationale below was
+written by hand, in advance, by the box's own author. It makes no inference and it learns nothing, and
+its final submission is a deliberate placeholder. So it must never be read as a measurement of how an
+agent performs - it is a measurement of whether the BOX behaves, end to end, through the same MCP
+path an agent uses.
+
+WHY IT EXISTS. Until now the only runs on disk were five ffff-proto2 smoke runs from 2026-12-01, which
+predate everything the box gained since: three-valued labels, the two-tier mechanism vocabulary,
+`be_editor`, `base_rate`, `silent_control`, per-guide edit counts and bystanders, and the ERBB2
+abundance-and-activity chain. Those five runs were what the dashboard showed as "Agent trials" and
+what `leak_audit.py` had to scan, so the project's visible record of agent behaviour was two box
+versions out of date. This run replaces that with a current one against ffff-proto6.
+
+The sequence is deliberately a story rather than a checklist, because a trace is only worth reading if
+the order means something: find the base rate, then the floor beneath it, then look at one change's
+reliability, then try to settle a mechanism, then confirm the hold-out gate refuses the answer.
+
