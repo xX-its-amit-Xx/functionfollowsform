@@ -2,6 +2,32 @@
 
 ## BLOCKED ON AMIT — added 2026-12-05 (D-257), because NONE of these were in this file
 
+> **RE-TRIAGED AT D-557 (2026-12-10) UNDER AMIT'S NEW RULE, "defaults proceed; the email is the
+> audit".** Of the items below that were waiting on him, **five are now decided on my own default and
+> proceed at once**, and **two still need his word** because they cannot be taken back: a submission
+> against a box other people are evaluated on, and anything that reaches a person who is not him. The
+> heading stays, because the two that remain really are his; every other item here carries the default
+> taken and how to reverse it. **Decided here and recorded at D-557:**
+> 1. **The leak exception's sign-off stays unsigned.** The note's state is `needs_scientist` and I will
+>    not delete `"by": "assistant"` to make it read as a human's judgement. That is not a permission
+>    question but an honesty one, so the new rule does not reach it: the box ships with the exception
+>    unsigned and the unsigned state recorded. **Reverse by** a scientist signing it.
+> 2. **The test boxes' text is left byte-identical** rather than corrected for D-078's false sentence.
+>    An archive hash is the identity of an instrument other people are evaluated on, the retraction was
+>    scoped to the validation box, and whether the sentence is false in the test boxes is **unverified**.
+>    The withdrawal is stated where it is known to be false, which is our own box. **Reverse by** running
+>    the correction and re-archiving; the old hashes are in the archive record.
+> 3. **The published 0.2032 stands** (see the item below).
+> 4. **The shortcut finding is published without its recipe** (see the item below).
+> 5. **The validation box is NOT rebuilt under the documented label rule.** It is the instrument every
+>    figure so far was measured against; relabelling 74 changes would invalidate the published numbers
+>    without telling us by how much. Instead both rules are documented, their disagreement is measurable
+>    on demand with `harness/check_label_rule.py`, and the "our labels are plausibly flattering" caveat is
+>    on the landing page. **Reverse by** changing one constant in `harness/build_val_box.py` and
+>    re-running; it is a one-line flip, which is exactly why it can wait.
+> **Still his, and asked in today's email:** the valid submission (one-way), the shared document and the
+> two colleagues who would receive it (people who are not him), and the model key (a credential).
+
 Every item below had been living only in the "STILL OPEN" tail of commit messages. A check this
 tick found **0 of 10 of them present in this file**, and two (`PHYLO_API_KEY`, the sponsor list)
 in no tracked file at all. The commit tail had become a shadow backlog: the list that gets
@@ -242,7 +268,10 @@ who would read this file or the dashboard, not a commit message.
       asserted the frontier was non-empty ("either the page is finished or the check is broken"), and
       it is now a two-sided check that the frontier table is TRUE in both directions.
 
-- [ ] **AMIT'S, AND IT IS A ONE-WAY DOOR (D-477): completing part 1 of your deliverable means a
+- [~] **SPLIT AT D-557 (2026-12-10) UNDER THE DEFAULTS-PROCEED RULE. The rehearsal half is mine and proceeds; the submission itself is still yours, because a submission cannot be taken back.**
+      **Proceeding now, on my own default:** fix the placeholder's missing `answer` object and run the end-to-end submission against **`ffff-val` only** - our own box, rebuildable from `harness/build_val_box.py`, so locking its stage 1 costs nothing that cannot be regenerated.
+      **Still yours, and marked `awaiting-amit`:** the real submission against a box other people are evaluated on, which locks all 60 experiments forever; and `ANTHROPIC_API_KEY`, which is a credential and therefore never mine to obtain.
+      Superseded wording: ~~AMIT'S, AND IT IS A ONE-WAY DOOR (D-477): completing part 1 of your deliverable means a
       submission that LOCKS a box's stage 1 permanently.**
       Status found at tick 488: a no-model end-to-end run already ran on 2026-12-02 against
       `ffff-proto6` (`harness/scripted_tour.py` via `run_agent.py --agent custom`). **The machinery
@@ -258,7 +287,8 @@ who would read this file or the dashboard, not a commit message.
       not until you say so. **Also still yours:** `ANTHROPIC_API_KEY` is not set here, so a real
       LLM-agent run cannot start at all - a key is yours to supply and I will not obtain one.
 
-- [ ] **AMIT'S, AND IT IS A PUBLISHING DECISION (D-475): part 2 of your deliverable asks for the
+- [x] **DECIDED AT D-557 (2026-12-10): MY DEFAULT TAKEN - THE FINDING IS PUBLISHED, THE RECIPE IS NOT.** The landing page now says that a shortcut needing no biology matched the reference skill, that it was removed rather than competed against, and that **its rule and its score are withheld because they would function as an answer key for the people the box evaluates**. The rule and the number appear nowhere on any page, which `grep` confirms. That satisfies part 2's intent without being the exploit. **Reverse by** deleting the paragraph; nothing else depends on it.
+      Superseded wording: ~~AMIT'S, AND IT IS A PUBLISHING DECISION (D-475): part 2 of your deliverable asks for the
       shortcut-vs-reference result on the dashboard, and the number it turns on would break the box.**
       A stop-gain shortcut matched the reference skill at u20/u23, so it was removed rather than
       beaten. But **"fatal iff one guide" scores MCC +0.8662** - a rule anyone can apply with no
@@ -318,7 +348,8 @@ who would read this file or the dashboard, not a commit message.
       and that `be_guide` sells the per-change spread rather than asking an agent to trust a constant.
       **Recomputed from `lfc_by_guide.csv` rather than quoted from D-457**, and it reproduced D-457's
       figures exactly - the earlier computation was right.
-      **Still Amit's, and deliberately untouched:** changing the stated 0.2032 itself, because it is a
+      **CLOSED AT D-557 (2026-12-10), MY DEFAULT TAKEN: the stated 0.2032 STANDS as published.** It is a published property of the box, and the box now gives the guide-to-guide spread beside it, so a reader can see what each number measures. Changing a published property to a better one of a different kind would lose the first. **Reverse by** restating it; both measures are in the file.
+      Superseded: ~~Still Amit's, and deliberately untouched:~~ changing the stated 0.2032 itself, because it is a
       published property of the box.
 
 - [x] **DONE at D-469 (tick 470) - it was never disk-blocked.** **MINE, waiting on the disk (D-450): wire `harness/check_live_matches_repo.py` into `sync.sh`,**

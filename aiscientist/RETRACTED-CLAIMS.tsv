@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-556
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-557
 # Advanced from D-528 at D-554 (tick 584). D-529..D-554 are this stretch's own 26 entries, each
 # triaged as it was written rather than in arrears: every correction-flavoured one already
 # carries a sentinel or an exemption, verified by recount before advancing. That is the
@@ -228,3 +228,4 @@ D-078	tells you about generality and nothing about the answer	A FALSE SENTENCE W
 # EXEMPT	D-554	no sentinel needed: nothing of ours is withdrawn. The entry records that a backlog item's PREMISE had lapsed - "git gc cannot run below 52 MB free" - and that the item's own figures (two commits, 16.27 MB) were superseded by a measurement (16 blobs, 22.94 MB). The corrected numbers are in the closed item; the old ones were never published anywhere a reader looks.
 # EXEMPT	D-555	no sentinel needed: a delivery entry. Nothing is withdrawn; it records which of D-551 to D-554's findings went onto the public page as method and which box internals were deliberately kept off it.
 # EXEMPT	D-556	no sentinel needed, and the correction is on the page in the same block as the figure it corrects. Three published numbers were stale - an ordering of 0.547 now 0.512, a coverage of 100% now 90.0%, and three orderings now four - all re-measured by running our own scorer and fixed in the chart, the caveat and panel 08's two prose references, each carrying the date. No phrase needs fencing because the corrected figures sit where the old ones were.
+# EXEMPT	D-557	no sentinel needed. The retraction here is of OUR OWN STALE PAGE TEXT, not of a claim about the world: the landing page's '22 of 84 card layers answered, 62 counted as the frontier, deepest chain 8, 29 floors' was replaced in place by the measured 84 of 84, 0 frontier, 64 terms, chain 9, 40 floors. Fencing the old phrase would fire on the correction that replaced it, which is the D-328 failure. The five defaults recorded here withdraw nothing: each states what was decided and how to reverse it.

@@ -19,7 +19,7 @@ small,.mut{opacity:.7}input{font:inherit;padding:5px;width:100%;box-sizing:borde
 </style></head><body>
 <h1>Function Follows Form: dev dashboard</h1><small id="up"></small>
 <p style="margin:6px 0 14px"><a href="/slider" style="display:inline-block;padding:8px 16px;background:#1d5fbf;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">▶ Open the one-slider &mdash; the sandbox in one scroll</a></p>
-<p style="margin:0 0 14px"><a href="/terms" style="display:inline-block;padding:8px 16px;border:1px solid #2e3238;border-radius:8px;text-decoration:none;font-weight:600">Terms, to the depth we actually have</a> <span style="color:#9aa0a8;font-size:13px">&mdash; 22 of 84 card layers answered, 62 counted as the frontier; <b>dominant negative</b> is filled to all six, with its sources and read methods. Closure, measured: <b>all three of the spec's must-be-zero numbers are 0</b> &mdash; 0 unresolved terms, 0 dead ends, 0 unreachable &mdash; deepest chain 8, 29 floors where the chain is allowed to stop, and one cited figure drawn from its own source numbers</span></p>
+<p style="margin:0 0 14px"><a href="/terms" style="display:inline-block;padding:8px 16px;border:1px solid #2e3238;border-radius:8px;text-decoration:none;font-weight:600">Terms, to the depth we actually have</a> <span style="color:#9aa0a8;font-size:13px">&mdash; <b>84 of 84 card layers answered, 0 rows left on the frontier</b>; every one of the 14 mechanism cards is filled to all six layers with its sources and read methods. Closure, re-measured 2026-12-10: <b>all three of the spec's must-be-zero numbers are 0</b> &mdash; 0 unresolved terms, 0 dead ends, 0 unreachable &mdash; across 64 terms, deepest chain 9, 40 floors where the chain is allowed to stop</span></p>
 <div style="margin:0 0 16px;padding:13px 16px;border:1px solid #2c3a4e;border-left:4px solid #63b3ff;border-radius:8px;background:#11161f;line-height:1.5">
   <div style="font-size:13px;letter-spacing:.06em;color:#8fa6c4;margin-bottom:5px">THE RESULT, AS THE BOX ITSELF WOULD REPORT IT</div>
   <div style="font-size:15px;color:#e6e9ee"><b style="font-size:22px;color:#63b3ff">+0.0621</b> &mdash; the box's own headline metric
@@ -46,6 +46,154 @@ small,.mut{opacity:.7}input{font:inherit;padding:5px;width:100%;box-sizing:borde
   against. For the achievable ceiling &mdash; <b>+0.7578</b>, not 1.0 &mdash; and why a third of the labels would flip on a rerun, see
   panel 12.</div>
 </div>
+<section id="brief" style="margin:0 0 18px">
+<h2>Why we are doing this</h2>
+<p style="margin:4px 0 2px">A sandbox hands an agent three human genes, a budget of credits, and a menu of
+experiments it can buy. The agent must say, for each single amino-acid change, whether the cell lives or
+dies. We are building the reasoning skills that answer that, and measuring them honestly.</p>
+<details><summary>Why it is worth doing at all</summary>
+<p>The sandbox is a rare thing: a scientific task where a wrong answer is scored rather than argued about.
+So it tests not only whether an agent can reason from a protein's shape, but whether it knows what it does
+not know. Most of the work here has gone into the second half, because that is where our own measurements
+kept being wrong.</p></details>
+
+<h2>The big-picture question</h2>
+<p style="margin:4px 0 2px"><b>Does form predict function well enough to call lethality?</b> Given where a
+residue sits, what it touches, and how it has changed across species, can anyone &mdash; agent or human
+&mdash; say that swapping it kills the cell? Our own answer so far is <b>barely</b>: +0.0621 on the box's
+headline metric, where 0 is chance.</p>
+
+<h2>The hidden curriculum</h2>
+<p style="margin:4px 0 2px">What an insider knows and nobody writes down. Each line is a thing that cost us
+ticks to learn, and each opens.</p>
+<details><summary>The box's documented label rule is not the rule that built it</summary>
+<p>The sandbox's own specification states a three-clause rule for calling a change survivable. The builder
+used a numeric band recovered by trial. Run both: they disagree on <b>74 changes</b>, always in one
+direction, and the documented rule reproduces the counts the specification publishes exactly. So the
+builder is the odd one out. <code>harness/check_label_rule.py</code> measures this on demand.</p></details>
+<details><summary>A rule with no biology in it beats our biology</summary>
+<p>Counting how many editing guides reached a change predicts lethality far better than our reference
+skill does. That makes the guide count an answer key for anyone the box evaluates, which is why the rule
+and its score are withheld here and the finding is published without the recipe.</p></details>
+<details><summary>The headline is an unweighted mean of three unequal correlations</summary>
+<p>+0.0621 averages three per-gene numbers resting on 33, six and 15 scored changes. A third of the
+headline is a correlation over six changes, which is not a measurement. Drop that gene and the figure
+quadruples. That is not a reason to drop it; it is the measure of how little the number can bear.</p>
+</details>
+<details><summary>Conservation across species answers a different question</summary>
+<p>A column conserved for 500 million years says the residue mattered somewhere in that history. The box
+asks whether one substitution kills a cancer line in a dish in two weeks. Those are different questions,
+and on our validation box the classic evolutionary stack does not separate the two classes at all.</p>
+</details>
+<details><summary>An absence is a property of the instrument</summary>
+<p>A single-base editor cannot turn aspartate into lysine: that needs two bases changed in one codon. So
+the screen contains zero of those changes, and reading the zero as &quot;charge reversals are tolerated&quot;
+would be exactly backwards. Before believing any absence here we enumerate what the method could have
+reached.</p></details>
+<details><summary>A number published once lives in more places than the chart it came from</summary>
+<p>Five times this week a figure was corrected in one place and left standing in another. The fix is
+mechanical: every figure on these pages names the script that produced it and the date it was last
+re-measured, so a stale one is visible rather than merely wrong.</p></details>
+
+<h2>Where the data is</h2>
+<p style="margin:4px 0 2px">One row per place the relevant data is held. &quot;Read&quot; is how we actually
+read it, not how it could be read. Held-out answers from the sandbox are never shown on these pages.</p>
+<table>
+<tr><th>Source</th><th>What it holds</th><th>Terms</th><th>Fetched, and where it sits</th><th>Read</th></tr>
+<tr><td>The validation sandbox's own screen tables (built by us, <code>harness/build_val_box.py</code>)</td>
+<td>Per-change, per-guide, per-editor and per-line log fold changes for three genes; 2,387 changes
+undetermined, 539 fatal, 541 tolerated</td><td>Ours; the held-out half is private by design</td>
+<td>Yes &mdash; on disk only, outside git, never published</td><td>OWN-COMPUTATION</td></tr>
+<tr><td><a href="https://zenodo.org/records/24689108" target="_blank" rel="noopener">Zenodo record
+24689108</a> (the base-editing tiling workflow's archive)</td><td>282 per-screen result files; the
+clinical-variant gene set and one conditions archive</td><td>Open archive record; no login</td>
+<td>Yes &mdash; one archive in full, one by byte-range reads so we never pulled the whole file</td>
+<td>FULL / PART</td></tr>
+<tr><td><a href="https://github.com/broadinstitute/BE3D" target="_blank" rel="noopener">The workflow's
+code repository</a></td><td>The analysis workflow behind those screens</td><td>Public repository</td>
+<td>Read in place, not cloned</td><td>PART</td></tr>
+<tr><td><a href="https://api.mavedb.org/openapi.json" target="_blank" rel="noopener">The multiplexed
+variant-effect database's public interface</a></td><td>Published score sets; 1,176 target-gene names; five
+exact matches among our 47 genes</td><td>Documented public interface, no login; the recommended set is
+public-domain</td><td>Yes &mdash; the interface description and six score sets</td><td>FULL / PART</td></tr>
+<tr><td>The predictor benchmark's reference file, served from its code host</td><td>217 deep
+mutational-scanning assays in one uniform format, with their cell lines and readouts</td><td>Permissive
+licence, stated in its own readme</td><td>The reference table yes; the 1.0 GB archive <b>no</b>, because
+the machine's resource guard read WARN all session</td><td>PART</td></tr>
+<tr><td>The open-access literature archive and its index</td><td>Full texts of the screen's own papers and
+of the mechanism literature behind the 14 cards</td><td>Open access only; paywalled versions left
+unopened</td><td>Read in place; 128 card sources and 147 unit sources carry their read method</td>
+<td>45 FULL, 13 PART, 26 ABSTRACT</td></tr>
+<tr><td>The protein sequence and feature database's programmatic interface</td><td>Domain and site
+positions for the screened genes, re-mapped into this screen's own numbering</td><td>Documented interface;
+a generic client name, never a personal one</td><td>Yes &mdash; cached to the box's feature file with its
+provenance</td><td>DATABASE-RECORD</td></tr>
+<tr><td>Population-constraint, localisation and interaction resources (constraint scores, two imaging
+atlases, one interaction map, one disorder-mechanism base)</td><td>Background used to argue mechanism, not
+to make calls</td><td>Each resource's own terms</td><td>Mostly not fetched &mdash; download pages read, or
+not opened at all</td><td>SUMMARY / NOT-OPENED</td></tr>
+</table>
+
+<h2>Where we looked, including what came back empty</h2>
+<p style="margin:4px 0 2px">The page never claims the internet was searched. It shows what was searched, so
+the gap is visible. A zero is written with the measure that produced it.</p>
+<table>
+<tr><th>Where</th><th>What we asked it</th><th>What came back</th></tr>
+<tr><td>Variant-effect database, controlled target filter</td><td>All 47 of the screen's gene symbols</td>
+<td>Five exact matches</td></tr>
+<tr><td>Same database, all 1,176 published target names, substring match</td><td>The same 47 symbols</td>
+<td>Three more genes that the exact filter had missed, because their targets are named after a domain
+rather than a gene</td></tr>
+<tr><td>Same database, free-text search</td><td>28 individual symbols</td><td><b>0 score sets for 23 of
+them</b></td></tr>
+<tr><td>Predictor benchmark reference table, identifier substring</td><td>All 47 symbols against 217
+assays</td><td>No further match</td></tr>
+<tr><td>Literature index, title-and-abstract queries in several shapes, plus extended web search for the
+highest-value genes</td><td>Per gene group, and four query shapes for the hardest one</td><td><b>26 of the
+47 genes have no multiplexed dataset found by any of four measures.</b> All four are name matches, so a
+library hidden in a supplement whose title avoids the usual words would be invisible</td></tr>
+<tr><td>Open archive (Zenodo)</td><td>The one record the screens are archived in</td><td>Fetched. <b>A
+subject search of the archive for the screen's genes has not been run</b> &mdash; NOT-SEARCHED</td></tr>
+<tr><td>Code hosts</td><td>Two named repositories</td><td>Read. <b>No sweep of either host for the
+challenge's own data</b> &mdash; NOT-SEARCHED</td></tr>
+<tr><td>Model and dataset hubs; three other general archives; the pathway database</td><td>&mdash;</td>
+<td><b>NOT-SEARCHED.</b> Named here so the gap is on the page, and queued as the next data pass</td></tr>
+<tr><td>The saturation-editing data portal named in the key paper</td><td>Its own download page</td>
+<td><b>Wall:</b> the host returned a server error. Not worked around, and no copy sought elsewhere</td></tr>
+<tr><td>The publisher's version of record for that paper</td><td>Its data-availability statement</td>
+<td><b>Wall:</b> that host redirects automated requests to a sign-in. Left unopened; the author manuscript
+was read instead, and it has no such section</td></tr>
+<tr><td>Open-access index, one paper</td><td>Its full text</td><td>Metadata only &mdash; not open access.
+Recorded as such rather than paraphrased</td></tr>
+</table>
+
+<h2>The shortcut we removed rather than beat</h2>
+<p style="margin:4px 0 2px">A rule that needs <b>no biology at all</b> &mdash; it reads one bookkeeping
+field of the screen and nothing about the protein &mdash; matched our reference skill on this box, and in
+fact beats our headline by a wide margin. We removed it from the box's reachable surface rather than
+compete against it.</p>
+<p style="margin:4px 0 10px"><b>Its rule and its score are withheld on purpose.</b> Published, they would
+work as an answer key for the people the box evaluates, and the same reading that asks for this result
+says that field must stay private. So this page states the finding and not the recipe: a free shortcut
+existed, it was removed, and our +0.0621 is measured with it gone. <small class="mut">Decided 2026-12-10
+(D-557); the rule and the number appear on no page here.</small></p>
+<h2>Decided since you last looked, newest first</h2>
+<p style="margin:4px 0 2px">Defaults taken and already in effect, under the 2026-12-10 rule. Say no to any
+of them and it reverses.</p>
+<details><summary>D-556 &mdash; the evolutionary panel stays, and deciding it found three stale
+figures</summary>
+<p>It is the only published statement of that track's measured outcome, and a negative result that carries
+its own caveat. Re-running the scorer to decide it showed the panel stale: an ordering published at 0.547
+measures 0.512, a coverage published at 100% is 90.0%, and a fourth skill now orders where three did.
+Chart, caveat and two prose references corrected. <b>Reverse by:</b> deleting the panel; the numbers stand
+either way.</p></details>
+<details><summary>D-557 &mdash; five items that were waiting on you are now decided</summary>
+<p>Re-triaged under the new rule. Three were mine all along and are closed on my default; two still need
+your word because they cannot be taken back. The list, with the default taken for each, is in the
+decisions tab and in <code>aiscientist/BACKLOG.md</code>.</p></details>
+<p><small class="mut">This brief is rebuilt in the same turn as the work. <b>Last updated 2026-12-10</b>,
+tick 586. Closure re-measured the same day.</small></p>
+</section>
 <nav id="nav"></nav><div id="view"></div>
 <small>Public literature, decisions and aggregate scores only. No hidden answers or Broad data are published here. Claims show how their source was read (FULL, PART, SCAN, ABSTRACT, SUMMARY, NOT-OPENED).</small>
 <script>

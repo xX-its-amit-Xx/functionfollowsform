@@ -173,3 +173,21 @@ Master's reading (mine): all five defaults stand.
 - **Q1 is NOT yet a yes.** He returned your default unchanged, and your default is conditional on him having read the note ("Read it first, then yes if you agree"). Nothing he wrote says he has read it. Do not delete the line. The master has put a plain summary of the E3 note in front of him and asked for one word: "confirm" or "ask the organisers"; his answer will be relayed. If the note in the box is older than what you found when you read E3's source this morning, update the note first and tell me, because he should confirm the current text, not a stale one.
 - Q2: yes, and the action is his (create the Google Doc, send you the link). Still the blocker.
 - Q3: yes, same note work on proto6. Q4: yes, repack after all of it, then send him the new hashes - but repack only once Q1 is settled, or you will repack twice.
+
+## 2026-12-10, fourth block (answered to the master session, relayed verbatim)
+
+> DECISION BLOCK - project: function follows form (the BroadBox submission)
+> Q1: Confirm the E3 leak exception on ffff-val by deleting the line "by": "assistant" from that note, so the box reads ready for review?
+> A1: Yes - and you do it, not me (default)
+> Q2: Create the Google Doc, paste SUBMISSION.md, share with kchafloq@broadinstitute.org and sdufays@broadinstitute.org AS EDITORS, send me the link?
+> A2: No hackathon is over. We're just doing this for the greater good now.
+> Q3: Correct the same false sentence in ffff-proto5 and ffff-proto6? Repacking changes proto6's archive hashes, which are already quoted to you.
+> A3: Yes for proto5; for proto6 only if the archives have not gone out yet (default)
+> Q4: D-475: may the shortcut's rule and its 0.87 score be published on a public page? It gates the Cloudflare Pages site, part 5 of your own definition of done.
+> A4: yes
+
+Master's reading (mine):
+- Q1: this is the confirmation that was held since yesterday. He has now said yes and that YOU make the edit: delete the "by": "assistant" line from the E3 note on ffff-val. Record in the note's history that the exception was confirmed by Amit on 2026-12-10 through the master session, so the box does not read as self-approved.
+- Q2: NO Google Doc and nothing shared with the two organiser addresses. The hackathon is over; the goal is a public box people can test their agents in. Do not contact the organisers.
+- Q3: proto5 yes; proto6 only if its archives have not gone out. If they have, leave the archives and publish a dated correction note beside them instead of silently changing hashes.
+- Q4: yes - the shortcut's rule and its 0.87 score may be published on the public page. This REVERSES his earlier line for this project ("Publish the finding, withhold the rule and the number"); the newer answer governs, for D-475 only. Before the page goes up, say on it plainly what publishing the shortcut does to the benchmark (anyone can now exploit it, so scores at or below 0.87 by that route mean nothing) and what the box does about it. The public REPOSITORY is still a separate yes he has not given; the Cloudflare Pages site is covered by this answer.
