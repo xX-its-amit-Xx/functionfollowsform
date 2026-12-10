@@ -700,13 +700,15 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",sans-serif}
 <p>Turning it back on, as its note invites, buys exactly <b>two more calls</b> — both of a kind its own evidence says would be wrong.</p>
 <p><b>So the ceiling was never missing structure. It is that the rules which read structure do not predict on this data, and the skill had already found that out and written it down.</b> Feeding better data to a rule that does not work returns nothing, and that is the most useful thing we learned all week.</p>
 <p><b style="color:#d6d8dc">Then we stopped looking at one skill and scored all ten — and found the instrument, not the skills, is the limit.</b> Of ten skills on the validation box: one makes 27 binary calls at a correlation of <b>−0.102</b>, worse than calling everything fatal; one makes three; one labels all fifty <b>identically</b>, which is no information at all; three produce an ordering but no label; and four produce nothing scoreable. The four orderings measure <b>+0.465 to +0.547</b>.</p>
+<p><b>Re-measured 2026-12-09 (D-556): +0.465 to +0.516.</b> The top of that range was the figure that moved, and a fourth skill now orders where three did.</p>
 <p><b>But here is the number that matters:</b> we simulated 20,000 random orderings on this box’s own 50 changes and 32:18 split, and <b>95 per cent of pure noise lands between 0.335 and 0.668</b>.</p>
 <p><b>Every skill we have is inside that band — and so would be a genuinely good one.</b> A skill ordering at a true 0.60 would be indistinguishable from a coin here.</p>
 <p><b>So the honest reading is not &ldquo;our skills do not work&rdquo;; it is &ldquo;this box cannot tell, and we have been tuning against an instrument with a resolution of ±0.17&rdquo;.</b> The screen holds 2,885 measurable changes. The validation set uses 50 of them.</p>
 <p><b>So we costed the fix — and it is smaller than it looked, for a reason worth knowing.</b> Applying the box’s own labelling rule to every change in its three genes, not just the 36 per gene held out, gives <b>125 labelled changes instead of 50</b>: free, no new science, and it narrows the band from ±0.168 to <b>±0.105</b>. Scoring the continuous target instead uses <b>all 346</b> measurable changes — and lands at <b>±0.106</b>, the same place.</p>
 <p><b>No scoring choice gets below about ±0.10 in this box, because it has three proteins.</b> Reaching ±0.036 would take all 39, which is the exam box’s territory and not ours to score against. The reason so much is thrown away: a change counts as tolerated only with <b>two or more guides agreeing</b> and a mild effect, and as fatal only below −0.8547 — so <b>320 of 445, seventy-two per cent, sit in the undecidable middle</b>.</p>
 <p><b>The honest consequence is a rule, not a number: any skill improvement under about 0.10 is unmeasurable here, and we should stop reporting ones that are.</b> The practice-to-exam gap of 0.35 to 0.06 clears that bar. Most of what we have compared this week does not.</p>
-<p><b style="color:#d6d8dc">So we built the wider set and ran every skill on it.</b> 125 labelled changes instead of 50, the band down to <b>±0.105</b> from ±0.167 — and the skills all look <b>slightly better</b> than the held-out slice said. Three of four orderings rose: <b>0.547 to 0.574</b>, <b>0.483 to 0.537</b>, <b>0.465 to 0.522</b>; and the one negative correlation shrank five-fold, from <b>−0.102 to −0.020</b>.</p>
+<p><b style="color:#d6d8dc">So we built the wider set and ran every skill on it.</b> 125 labelled changes instead of 50, the band down to <b>±0.105</b> from ±0.167 — and the skills all look <b>slightly better</b> than the held-out slice said. Three of four orderings rose: <b>0.547 to 0.574</b>, <b>0.483 to 0.537</b>, <b>0.465 to 0.522</b>;; and the one negative correlation shrank five-fold, from <b>−0.102 to −0.020</b>.</p>
+<p><b>Read that comparison as the shape it showed, not as current figures.</b> The 0.547 baseline in it has since re-measured at <b>0.512</b> (D-556).</p>
 <p>That direction is predicted: the held-out set is stratified two-to-one towards fatal on purpose, which penalises a skill calibrated to the real rate.</p>
 <p><b>And none of them leaves the band.</b> Four of ten skills produce an ordering at all; one labels all 125 identically; one answers nine of 125; four commit to nothing.</p>
 <p><b>The instrument is sharper and the answer has not changed, which is the most informative outcome available — it means the earlier reading was not an artefact of too few changes.</b> It is now a shared script rather than a one-off measurement, so the next person to change a skill can tell whether they helped.</p>
@@ -1124,8 +1126,8 @@ All ten skills, on three proteins none of them was built against. <span style="f
           <line x1="250" y1="0" x2="250" y2="118" stroke="#4a5568" stroke-dasharray="4 3"/>
           <text x="250" y="-2" text-anchor="middle" class="mono" fill="#8c9aab">0.500 = chance</text>
           <g><text x="0" y="18" class="lbl2" font-size="12.5">physics_verdict (not phylo)</text>
-             <rect x="250" y="6" width="47" height="15" rx="3" fill="#3b6fb6"/>
-             <text x="305" y="19" class="mono" fill="#63b3ff">0.547</text></g>
+             <rect x="250" y="6" width="12" height="15" rx="3" fill="#3b6fb6"/>
+             <text x="305" y="19" class="mono" fill="#63b3ff">0.512</text></g>
           <g><text x="0" y="46" class="lbl2" font-size="12.5">evo_substitution_prior</text>
              <rect x="233" y="34" width="17" height="15" rx="3" fill="#8a3f3f"/>
              <text x="305" y="47" class="mono" fill="#ff7b6b">0.483</text></g>
@@ -1133,13 +1135,16 @@ All ten skills, on three proteins none of them was built against. <span style="f
              <rect x="215" y="62" width="35" height="15" rx="3" fill="#8a3f3f"/>
              <text x="305" y="75" class="mono" fill="#ff7b6b">0.465</text></g>
           <g><text x="0" y="102" class="lbl2" font-size="12.5">evo_conservation</text>
-             <text x="258" y="103" class="mono" fill="#8c9aab">100% coverage, but no usable ordering</text></g>
+             <text x="258" y="103" class="mono" fill="#8c9aab">90.0% coverage, but no usable ordering</text></g>
+          <g><text x="0" y="130" class="lbl2" font-size="12.5">sidechain_environment</text>
+             <rect x="250" y="118" width="16" height="15" rx="3" fill="#3b6fb6"/>
+             <text x="305" y="131" class="mono" fill="#63b3ff">0.516</text></g>
         </g>
         <g transform="translate(430,142)">
           <rect x="0" y="0" width="440" height="118" rx="10" fill="#2a2416" stroke="#5a4a2b"/>
           <text x="18" y="26" class="lbl2" fill="#ffc46b">Read this with its caveat</text>
-          <text x="18" y="50" class="lbl">Only 3 of our 10 skill adapters currently return a per-change</text>
-          <text x="18" y="68" class="lbl">severity the scorer can read. So part of what this chart shows is</text>
+          <text x="18" y="50" class="lbl">3 of our 10 adapters produce a score the binary metric reads;</text>
+          <text x="18" y="68" class="lbl">four produce an ordering. Re-measured 2026-12-09 (D-556). So part of what this chart shows is</text>
           <text x="18" y="86" class="lbl">instrumentation, not biology — an unscored skill is not a failed one.</text>
           <text x="18" y="108" class="lbl">Fixing the adapter contract is open work, not a result.</text>
         </g>
@@ -1603,4 +1608,4 @@ All ten skills, on three proteins none of them was built against. <span style="f
 </script>
 </body>
 </html>
-<!--build:cfbf546b791b-->
+<!--build:55ce3e24f757-->

@@ -299,21 +299,14 @@ who would read this file or the dashboard, not a commit message.
       retraction in `DECISIONS.md` with no sentinel row - which is what caught every real defect in
       D-544 to D-548, none of which was a rewording.
 
-- [ ] **SUPERSEDED TEXT, kept for the record (D-470 as originally written): the retracted-claim guard
-      greps `dashboard/public/*.html` and NOTHING ELSE, so it cannot see the records that drive the
-      work.** Corrected by D-509 above; this wording understated the fault.
-      Found by hand at tick 471: this file carried *"the box's own prose is the one that is wrong"* -
-      the exact framing D-324 reversed - as a live open item telling the next person to do the wrong
-      thing. **A retracted claim in the backlog is arguably worse than one on the dashboard**, which
-      only misinforms a reader, where this one misdirects work.
-      **Why it is not a one-line fix.** Extending the glob would fire immediately on that same
-      sentence, which is now deliberately KEPT inside a `[x]` item as the record of the correction.
-      That is the sentinel-fires-on-the-fix trap this project already hit once (D-328), and the
-      header of `RETRACTED-CLAIMS.tsv` warns about it. **So the guard needs to distinguish a live
-      claim from a quoted dead one** - by section, by checkbox state, or by an explicit marker.
-      **My default:** require retracted wording in the records to sit inside a `[x]` item or under a
-      `RETRACTED:` marker, then have the guard flag it anywhere else. Rushing this is how D-328
-      happened.
+- [x] **CLOSED AT D-556 (tick 585) AS A RECORD, NOT WORK.** This entry is D-470's original
+      wording, kept after D-509 corrected it, and it has sat in the open list ever since -
+      an item nobody could ever do. **A record belongs in the archive; an open checkbox is a
+      claim that something is owed.** Ticked, text kept below.
+      ~~Superseded: the retracted-claim guard greps `dashboard/public/*.html` and NOTHING
+      ELSE, so it cannot see the records that drive the work.~~ Corrected by D-509; and since
+      D-545 and D-546 the one guard covers 3 records, the 3 published pages, 45 skill
+      contracts and 46 box files.
 
 - [x] **DONE AT D-548 (tick 580), MY DEFAULT TAKEN AND THE NUMBERS RE-MEASURED FROM THE FILE.**
       The validation box now states BOTH noises. The 0.2032 is the two-editor gap on the one true
@@ -537,7 +530,16 @@ who would read this file or the dashboard, not a commit message.
 - [ ] **THE SPONSOR LIST** — existed in no tracked file before this entry.
 - [ ] **PHYLO_API_KEY** — existed in no tracked file before this entry. Purpose to be restated;
       if nobody can say what it unblocks, it should be struck rather than carried.
-- [ ] **WHETHER SLIDER PANEL 09 STAYS** — a presentation decision, carried since D-0xx.
+- [x] **DECIDED AT D-556 (tick 585): PANEL 09 STAYS, and its numbers were stale.** An easy,
+      reversible, clearly-defaulted decision I should not have been carrying: the panel reports a
+      NEGATIVE result with its own caveat - the classic phylogenetic stack does not separate on
+      our validation box - and explains mechanically why conservation can fail on this task.
+      Removing it would delete the only published statement of the evolutionary track's measured
+      outcome. **Deciding it required re-running the scorer, which found the panel stale:**
+      physics_verdict's ordering is **+0.512, not +0.547**; `evo_conservation`'s coverage is
+      **90.0%, not 100%**; and **a fourth skill now orders** (`sidechain_environment` +0.516)
+      where the chart showed three. Chart, caveat and panel 08's two prose references all
+      corrected and dated.
 - [~] **E7 and D2** — past their window. Carried for completeness; likely to be struck.
 
 
