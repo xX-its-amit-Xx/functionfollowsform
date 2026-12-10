@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-559
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-560
 # Advanced from D-528 at D-554 (tick 584). D-529..D-554 are this stretch's own 26 entries, each
 # triaged as it was written rather than in arrears: every correction-flavoured one already
 # carries a sentinel or an exemption, verified by recount before advancing. That is the
@@ -233,3 +233,4 @@ D-078	tells you about generality and nothing about the answer	A FALSE SENTENCE W
 # EXEMPT	D-559	the retraction is of MY OWN published claim and is corrected in place on both pages in the same block as the claim, so a sentinel would fire on the correction (D-328). The withdrawn claim was 'nine live skill contracts that say nothing about themselves', published on the components page and emailed 2026-12-10; the page now carries the correction and the real counts. The ten 'ffff-val does not exist yet' sites are each struck through in their own file with the date beside them.
 D-559	ffff-val does not exist yet	the present-tense claim that the validation box has not been built. It has existed since tick 9 with targets EEF2, NF1 and FBXO42. D-546 corrected eight files and reported the defect closed; ten more sites were found at D-559, four of them strings printed to an agent at run time. This sentinel is the fix for the gap: the guard can only see a phrase it has been given, so the wording itself is now on the list. Corrected blocks carry a CORRECTED marker and are read as dead, which is how the archive keeps the old claim visible.
 D-559b	`ffff-val` does not exist yet	the same retracted present-tense claim in its BACKTICKED form, which is how our records usually write a file or box name. Added because the plain-text sentinel above cannot match it: a backtick sits between the name and the verb, and whitespace normalisation does not remove punctuation. Both forms were mutation-tested at D-559.
+# EXEMPT	D-560	nothing is retracted. This entry records his own words closing two items (no submission, nobody contacted, the challenge is over) and names three of his answers that contradict each other, with the reversible side held on each. The contradictions are his to resolve and are quoted verbatim rather than paraphrased, so there is no claim of ours to fence.
