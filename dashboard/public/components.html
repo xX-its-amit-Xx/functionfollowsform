@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every component of this project</title>
+<style>
+:root{color-scheme:light dark;--b:#8884;--ok:#2a9d5c;--wip:#d98e04;--ac:#3b7ddd}
+body{font:15px/1.5 system-ui,sans-serif;max-width:960px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:20px 0 4px;text-transform:uppercase;letter-spacing:.05em;opacity:.75}
+p{margin:4px 0}
+a{color:var(--ac)}
+input{font:inherit;padding:6px;width:100%;box-sizing:border-box;margin:8px 0}
+details{border-left:2px solid var(--b);margin:3px 0 3px 4px;padding-left:9px}
+summary{cursor:pointer}
+code{font:13px ui-monospace,monospace}
+.mut{opacity:.72}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.stat{border:1px solid var(--b);border-radius:8px;padding:7px 12px;min-width:112px}
+.stat b{display:block;font-size:21px}
+.pill{font-size:11px;border:1px solid var(--b);border-radius:8px;padding:0 6px;margin-left:6px;opacity:.85}
+.why{border-left:3px solid var(--ac);padding:2px 10px;margin:4px 0 8px}
+table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid var(--b);text-align:left;font-size:13.5px;vertical-align:top}
+</style></head><body>
+<h1>Every component of this project</h1>
+<p class="mut"><a href="/">&larr; the landing page</a> &middot; <a href="/slider">the one-slider</a> &middot; <a href="/terms">the terms</a></p>
+<p>This is the <b>depth</b> half of the dashboard: a card for every file the project tracks, grouped by what
+the group is for. <b>Each card's body is the file's own description</b> &mdash; a Python module's docstring, a
+record's own first paragraph, a data file's own shape &mdash; never a sentence written about it elsewhere. A
+card therefore cannot drift from the thing it describes.</p>
+<p>The price of that rule is honest: <b>a file with no description of its own has no card</b>, and the count
+of those is printed below rather than hidden. Rebuild with
+<code>python -P dashboard/build_components.py --report</code>.</p>
+<div class="row" id="stats"></div>
+<div id="uncarded"></div>
+<input id="q" placeholder="filter by path, kind, or any word in a description">
+<div id="out"></div>
+<p class="mut" id="gen"></p>
+<script>
+const $=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a))x==='class'?e.className=v:e[x]=v;k.flat().forEach(c=>e.append(c));return e};
+const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':n>=1024?Math.round(n/1024)+' kB':n+' B';
+let D;
+function card(f){
+ return $('details',{},
+  $('summary',{},$('code',{textContent:f.path}),$('span',{class:'pill',textContent:f.kind}),$('span',{class:'pill',textContent:kb(f.bytes)})),
+  $('p',{},$('b',{textContent:'Where it sits: '}),f.where_it_sits),
+  $('p',{class:f.what?'':'mut',textContent:f.what||'No description of its own, so no card. Listed in the uncarded count above.'}))}
+function draw(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const out=document.getElementById('out');out.replaceChildren();
+ let shown=0;
+ D.groups.forEach(g=>{
+  const fs=g.files.filter(f=>!q||(f.path+' '+f.kind+' '+(f.what||'')).toLowerCase().includes(q));
+  if(!fs.length)return;shown+=fs.length;
+  out.append($('h2',{textContent:g.group+' — '+fs.length+' of '+g.files.length}));
+  out.append($('div',{class:'why',textContent:g.why_it_exists}));
+  fs.forEach(f=>out.append(card(f)))});
+ out.append($('p',{class:'mut',textContent:shown+' files shown.'}))}
+fetch('data/components.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;
+ const t=d.totals;
+ document.getElementById('stats').replaceChildren(
+  $('div',{class:'stat'},$('b',{textContent:t.tracked.toLocaleString()}),'files tracked'),
+  $('div',{class:'stat'},$('b',{textContent:t.carded.toLocaleString()}),'carry their own description'),
+  $('div',{class:'stat'},$('b',{textContent:String(t.uncarded)}),'no card yet'),
+  $('div',{class:'stat'},$('b',{textContent:String(t.exempt)}),'exempt, with a reason'));
+ const u=document.getElementById('uncarded');
+ u.replaceChildren($('details',{},
+  $('summary',{},$('b',{textContent:'The '+t.uncarded+' files with no card, named one by one'}),
+    ' — the spec says this count goes to 0 or the exceptions are named, so here they are'),
+  $('p',{},'Nine of them are live skill contracts: ',$('code',{textContent:'aiscientist/skills/evo_*.py'}),
+    ' — scripts an agent is told to act on, with no statement of what they do. That is the worst place on this list for a gap, and it was found by this page rather than by reading them.'),
+  $('table',{},$('tr',{},['Path','Kind'].map(h=>$('th',{textContent:h}))),
+   d.uncarded.map(p=>$('tr',{},$('td',{},$('code',{textContent:p})),$('td',{textContent:p.split('.').pop()}))))),
+  $('details',{},$('summary',{},$('b',{textContent:'What is exempt from needing a card, and why'})),
+   $('table',{},$('tr',{},['Reason','Files'].map(h=>$('th',{textContent:h}))),
+    Object.entries(d.exempt_count_by_reason).map(([r,n])=>$('tr',{},$('td',{textContent:r}),$('td',{textContent:String(n)}))))));
+ document.getElementById('gen').textContent='Generated '+d.generated+' by dashboard/build_components.py from the tracked file list. Rebuilt in the same turn as the work.';
+ draw()});
+document.getElementById('q').oninput=draw;
+</script></body></html>
