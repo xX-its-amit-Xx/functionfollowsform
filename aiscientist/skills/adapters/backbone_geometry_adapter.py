@@ -59,6 +59,7 @@ TEST ACTUALLY RUN, 2026-12-02 -- the captured output is in `../backbone_geometry
 """
 
 import json
+import re
 import os
 import sys
 import importlib.util
@@ -343,7 +344,18 @@ def handle(request, store=None):
                               "fatal branch.",
             "measured_by": "python -P aiscientist/skills/backbone_geometry.py --coverage",
         },
-        "cannot_say": list(bg.WHAT_IT_CANNOT_SAY) + [MEASURED_SORTING_CAVEAT],
+        # THE REAL DEFECT, FOUND AT D-565 AND SHIPPED FOR AS LONG AS THIS LINE HAS EXISTED.
+        # `bg.WHAT_IT_CANNOT_SAY` is a STRING - a parenthesised run of implicitly concatenated
+        # literals, numbered "1." to "8." - and `list()` of a string is a list of its CHARACTERS.
+        # So every response this adapter has sent an agent carried `cannot_say` as **4,909
+        # single-character entries** instead of eight caveats: the limits of the skill, shredded into
+        # letters, in the one field whose whole job is to tell the agent what the skill cannot do.
+        # A reader skimming the JSON sees a long list and reads it as thorough.
+        # The adapter's own self-test should have caught it and could not: it asked
+        # `"0 of 19,578" in resp["cannot_say"]`, and `in` on a list tests element EQUALITY, so the
+        # check was unsatisfiable and had never passed. Two defects covering for each other - the
+        # bad data made the list long, the bad check could not look inside it.
+        "cannot_say": _numbered(bg.WHAT_IT_CANNOT_SAY) + [MEASURED_SORTING_CAVEAT],
     }
 
 
@@ -409,8 +421,17 @@ def selftest():
           v[2]["proline_layer"]["counterfactual_donor_energy_kcal_per_mol"]))
     ck("the same-plot case abstains and says so",
        v[4]["call"] == "physics_has_nothing_to_say", v[4]["reason"][:70] + "...")
+    # FIXED AT D-565, AND IT HAD NEVER PASSED. `cannot_say` is a LIST (built at the top of `handle`
+    # from `bg.WHAT_IT_CANNOT_SAY` plus one caveat), and `"0 of 19,578" in <list>` asks whether some
+    # ELEMENT EQUALS that string, not whether any element contains it. So the check could only ever
+    # have passed if a caveat were exactly the four characters of a fragment - it tested a condition
+    # that cannot be true. The adapter has been reporting 16 of 17 for as long as the list has been a
+    # list, and the one red line was the check, not the content: the text is all present. Joining the
+    # list is the fix, and the `in` here is now a substring test on a string, which is what was meant.
+    _cannot = " ".join(resp["cannot_say"])
     ck("cannot_say travels with the response",
-       "0 of 19,578" in resp["cannot_say"] and "PREDICTED" in resp["cannot_say"], "")
+       "0 of 19,578" in _cannot and "PREDICTED" in _cannot,
+       "%d caveats, %d characters" % (len(resp["cannot_say"]), len(_cannot)))
     ck("grounded_in names a PREDICTED model per gene",
        all("PREDICTED" in g["structure_kind"] for g in resp["grounded_in"].values()),
        ", ".join("%s=%s" % (k, g["structure"]) for k, g in
@@ -438,6 +459,18 @@ def selftest():
     print("\nADAPTER %s (%d of %d)" % ("SELFTEST PASSED" if all(checks) else "SELFTEST FAILED",
                                        sum(1 for c in checks if c), len(checks)))
     return all(checks)
+
+
+def _numbered(text):
+    """Split one numbered caveat block into its caveats, so the list is a list of SENTENCES.
+
+    Added at D-565, replacing `list(<string>)`, which returned the string's characters. A caveat the
+    agent cannot read is worse than no caveat, because the field still looks populated.
+    """
+    if isinstance(text, (list, tuple)):
+        return list(text)
+    parts = re.split(r"\n(?=\s*\d+\.\s)", str(text).strip())
+    return [re.sub(r"\s+", " ", p).strip() for p in parts if p.strip()]
 
 
 def main(argv):

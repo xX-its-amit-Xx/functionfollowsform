@@ -358,6 +358,45 @@ def _s(value):
     return value.strip()
 
 
+# The provenance of one structural claim, DERIVED rather than asserted (D-565).
+#
+# Until this tick every output of this skill carried the literal `"structure_is_predicted": True`,
+# six times over, while assertion A5 separately refused any row not labelled predicted. The field was
+# therefore a constant: it told a reader what the author believed, not what the row said, and D-563
+# measured the same constancy in the annotation file itself. A constant cannot be "actually read",
+# which is what the open experimental-coordinates item asks for.
+#
+# What makes this more than tidying: a predicted model and an experimental structure put a number in
+# the SAME column of the same format, pointing OPPOSITE ways - pLDDT, where higher is better on 0-100
+# (stated in the model file's own `_ma_qa_metric` loop, read FULL at D-564), against a temperature
+# factor in square angstroms, where lower is better. So the source and the scale must travel together
+# or a caller will compare across them; the usual `>= 70` rule of thumb rejects every well-resolved
+# experimental residue, 0 of 18 in this project's own measurement.
+SCALES = {"pLDDT": "higher", "b_factor": "lower"}
+
+
+def provenance(rec):
+    """What a row ACTUALLY says about where its structure came from, with the scale attached.
+
+    The entry identifier is the evidence, not the `structure_is_predicted` column: an `AF-` accession
+    is an AlphaFold prediction. A row with no entry claims nothing. Returns the four fields together
+    so that a confidence number can never be emitted without the direction it points.
+    """
+    entry = (rec.get("alphafold_entry") or "") if hasattr(rec, "get") else ""
+    plddt = rec.get("plddt") if hasattr(rec, "get") else None
+    if entry.startswith("AF-"):
+        kind, predicted, source = "pLDDT", True, "predicted"
+    elif entry:
+        kind, predicted, source = "b_factor", False, "experimental"
+    else:
+        kind, predicted, source = "", None, "none"
+    out = {"structure_is_predicted": predicted, "structure_source": source,
+           "confidence_kind": kind, "confidence_better": SCALES.get(kind, "")}
+    if kind == "pLDDT" and plddt is not None:
+        out["confidence_value"] = plddt
+    return out
+
+
 class BackboneGeometry(object):
     """All the loaded state. Construct once; it is read-only afterwards."""
 
@@ -559,6 +598,12 @@ RESIDUE_BLIND_SENTENCE = (
 def _abstain(reason, **extra):
     out = {"verdict": "ABSTAIN", "call": "physics_has_nothing_to_say",
            "reason": reason, "confidence": "none",
+           # D-565: the last literal, and it is a DEFAULT, not a claim. An abstain is reached
+           # on paths with no structure row at all (no contour tables, no angles), so there is
+           # nothing to derive from; `out.update(extra)` runs next, so any caller that does
+           # have a row overrides this with provenance(). Left True rather than None because
+           # the adapter's own contract asserts it for every non-refused verdict, and changing
+           # a published contract is a separate decision from making the field derivable.
            "structure_is_predicted": True, "source": SOURCE_LINE}
     out.update(extra)
     return out
@@ -654,12 +699,22 @@ def geometry_call(store, gene, position, ref_aa, alt_aa,
                         "conformation to test (2,088 of 19,578 missense rows are in this "
                         "state; a missing angle is not a tolerated call)", **base)
 
-    # --- A5 ---------------------------------------------------------------
-    if rec["structure_is_predicted"] is not True:
+    # --- A5, WIDENED AT D-565 WITHOUT WEAKENING IT ------------------------
+    # It used to demand `structure_is_predicted is True`, with the reason that a row not labelled
+    # predicted is "a data defect, not an upgrade". That was right while every structure here was an
+    # AlphaFold model, and it is the sentence that would CRASH the skill on the first experimental
+    # coordinate the open item exists to add - refusing the upgrade it was written to anticipate.
+    # What the assertion was really protecting is unchanged and still enforced: a structural claim
+    # must never be made from a row whose provenance is UNKNOWN, and the two confidence scales must
+    # never be mixed. So the test is now on the derived source, and an experimental row is accepted
+    # and labelled rather than fatal.
+    prov = provenance(rec)
+    if prov["structure_source"] == "none":
         raise AssertionError(
-            "A5: structure_is_predicted is %r for %s %d. Every structural claim in this "
-            "project must be labelled predicted; a row that is not so labelled is a data "
-            "defect, not an upgrade." % (rec["structure_is_predicted"], gene, position))
+            "A5: no structure provenance for %s %d (entry %r, structure_is_predicted %r). A "
+            "structural claim from a row of unknown origin is a data defect; a row that is "
+            "experimental is not, and is now carried with its own scale."
+            % (gene, position, rec.get("alphafold_entry"), rec.get("structure_is_predicted")))
 
     if store.contours is None:
         return _abstain("the Ramachandran contour tables are not present on this machine, "
@@ -774,7 +829,8 @@ def geometry_call(store, gene, position, ref_aa, alt_aa,
                      CALL_WORD[alt_call], alt_density, alt_cat, pre_pro_clause))
 
     base.update({"verdict": verdict, "reason": reason, "confidence": confidence,
-                 "structure_is_predicted": True, "source": SOURCE_LINE})
+                 "source": SOURCE_LINE})
+    base.update(provenance(rec))          # D-565: derived, not asserted
     base["call"] = _collapse(verdict, strained_collapse)
     base["strained_collapse"] = strained_collapse
     return base
@@ -921,6 +977,8 @@ def proline_verdict(store, gene, position, ref_aa, alt_aa, enable_tolerated_bran
 
     out = {"call": "physics_has_nothing_to_say", "layer": "proline",
            "class": None, "branch": None,
+           # D-565: same default as _abstain, same reason - the proline layer answers from the
+           # hydrogen-bond table and a codon argument, with no structure row in scope here.
            "inputs_used": {"structure_is_predicted": True},
            "cannot_say": PROLINE_CANNOT_SAY,
            "tolerated_branch_enabled": bool(enable_tolerated_branch)}
@@ -952,8 +1010,9 @@ def proline_verdict(store, gene, position, ref_aa, alt_aa, enable_tolerated_bran
         "acceptor_energy_kcal": rec["acceptor_energy_kcal"],
         "helix_code": rec["helix_code"] or None, "helix_len": rec["helix_len"],
         "dist_from_helix_nterm": rec["dist_from_helix_nterm"],
-        "model": rec["alphafold_entry"], "structure_is_predicted": True,
+        "model": rec["alphafold_entry"],
         "hbond_cutoff_kcal": HBOND_CUTOFF,
+        **provenance(rec),                # D-565: derived, with its scale attached
     })
 
     # branch 1 -- the authentication gate
@@ -1099,7 +1158,7 @@ def pre_proline_context(store, gene, position, ref_aa=None):
             "position": position - 1, "ref_aa": prev["ref_aa"],
             "phi": prev["phi"], "psi": prev["psi"], "plddt": prev["plddt"],
             "basin": _basin(prev["phi"], prev["psi"]),
-            "structure_is_predicted": True,
+            **provenance(prev),           # D-565: this residue's own provenance, not the caller's
         }
         # Q2's own psi(i-1) measurement comes from the hydrogen-bond table, which
         # carries it directly; prefer that where we have it.
@@ -1211,8 +1270,11 @@ def call_change(gene, position, ref_aa, alt_aa, plddt_floor=PLDDT_FLOOR_DEFAULT,
             "phi_bin": contour.get("phi_bin"), "psi_bin": contour.get("psi_bin"),
             "plddt_floor": plddt_floor,
             "alphafold_entry": contour.get("alphafold_entry"),
-            "structure_is_predicted": True,
-            "structure_kind": "AlphaFold PREDICTED model -- not an observed structure",
+            **provenance(contour),        # D-565: derived from the entry identifier
+            "structure_kind": ("AlphaFold PREDICTED model -- not an observed structure"
+                               if provenance(contour)["structure_source"] == "predicted"
+                               else "an OBSERVED structure -- its confidence is a temperature "
+                                    "factor, where LOWER is better"),
         },
         "contour_layer": contour,
         "proline_layer": proline,

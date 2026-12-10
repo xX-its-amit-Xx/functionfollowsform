@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-564
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-565
 # Advanced from D-528 at D-554 (tick 584). D-529..D-554 are this stretch's own 26 entries, each
 # triaged as it was written rather than in arrears: every correction-flavoured one already
 # carries a sentinel or an exemption, verified by recount before advancing. That is the
@@ -238,3 +238,4 @@ D-559b	`ffff-val` does not exist yet	the same retracted present-tense claim in i
 # EXEMPT	D-562	nothing is retracted about the world. One of MY OWN DEFAULTS is reversed - the gene allow-list, now declined with the 545-of-3,467 cost measured - and the item's text carries the reversal in place with how to undo it. The three false ALLOWED lines from my first probe are described in the entry itself and were never published anywhere else.
 # EXEMPT	D-563	nothing of ours is retracted. A suspected defect (193 residue mismatches in the NF1 structural join) was traced to MY OWN INDEXING inside the same tick, never published and never acted on; the entry records it as the lesson. The four struck items are closed by their premise ending, with their original text kept struck through in the backlog.
 # EXEMPT	D-564	nothing is retracted. New machinery (the source discriminator and the direction-aware confidence field) plus two measurements: the pLDDT scale read from the model file's own dictionary items, and a 92-row angle gap explained as geometry (2 per gene, every one at a chain terminus) rather than missing data. The NOT-OPENED FAQ page is recorded as such.
+# EXEMPT	D-565	no sentinel needed: nothing stated about the world is withdrawn. Two code defects are fixed in place with the reasoning beside them - a literal provenance field made derivable, and an adapter that shipped its own caveats as 4,909 single characters while its self-test used an unsatisfiable membership check. The old behaviour is described in the entry and in the code comments, not quoted as a claim.
