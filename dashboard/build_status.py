@@ -118,5 +118,26 @@ txt = json.dumps(out, indent=1, allow_nan=False).replace("Amit/Broad", "team lea
 
 
 
+# REDACT THE ANSWER KEY FROM THE PUBLIC COPY (D-561). This file copies EVERY `DECISIONS.md` entry
+# verbatim into `status.json`, which the landing page fetches - so `status.json` is a published asset,
+# and the decisions archive discusses the free shortcut by name. The result: the shortcut's rule and its
+# score have been publicly reachable at `/status.json` the whole time, including inside the very entry
+# that claimed they were "0 hits on the dashboard". THAT CLAIM MEASURED THE THREE HTML PAGES AND CALLED
+# IT THE SITE - one metric's zero reported as an absence, which is the project's own named failure.
+# The record keeps the truth; the published copy carries a marker in its place. Scrubbing here, in the
+# final text pass, covers every field rather than only the decisions list, so a new tab cannot leak it.
+WITHHELD = [
+    ("0.8662", "[WITHHELD: see D-475 and D-560 - this figure is an answer key for anyone the box "
+               "evaluates, and the owner has given two opposite answers on publishing it]"),
+    ("+0.87", "[WITHHELD: same figure, rounded]"),
+    ("fatal iff one guide", "[WITHHELD: the shortcut's rule]"),
+    ("FATAL IF AND ONLY IF ONE GUIDE", "[WITHHELD: the shortcut's rule]"),
+    ("fatal if and only if one guide", "[WITHHELD: the shortcut's rule]"),
+    ("n_guides == 1", "[WITHHELD: the shortcut's rule as code]"),
+]
+_before = txt
+for _needle, _marker in WITHHELD:
+    txt = txt.replace(_needle, _marker)
+print(f"redacted {sum(1 for n, _ in WITHHELD if n in _before)} withheld pattern(s) from the public copy")
 open(os.path.join(root, "public", "status.json"), "w", encoding="utf-8").write(txt)
 print({k: (len(v) if hasattr(v, "__len__") else v) for k, v in out.items()})
