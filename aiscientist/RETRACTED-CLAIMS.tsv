@@ -15,7 +15,7 @@
 # the correction itself: the corrected text usually describes the error, so a careless sentinel fires
 # on the fix. Verify with `grep -c` before committing the row.
 #
-# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-563
+# SENTINEL WATERMARK (D-328): REVIEWED-THROUGH	D-564
 # Advanced from D-528 at D-554 (tick 584). D-529..D-554 are this stretch's own 26 entries, each
 # triaged as it was written rather than in arrears: every correction-flavoured one already
 # carries a sentinel or an exemption, verified by recount before advancing. That is the
@@ -237,3 +237,4 @@ D-559b	`ffff-val` does not exist yet	the same retracted present-tense claim in i
 # EXEMPT	D-561	the withdrawn claim is mine from D-557 - that the shortcut's rule and score were "0 hits on all three pages", which was true of the three HTML files and false of the SITE, because status.json is a published asset carrying every decision entry verbatim. A sentinel is the wrong instrument here: the phrase is correct about the pages, the fix is a redaction in the builder, and four tests in tests/test_published_assets.py now hold it, including a mutation test. The answer-key strings themselves must NOT become sentinels - that would put them in a tracked list for the same reason they are being withheld.
 # EXEMPT	D-562	nothing is retracted about the world. One of MY OWN DEFAULTS is reversed - the gene allow-list, now declined with the 545-of-3,467 cost measured - and the item's text carries the reversal in place with how to undo it. The three false ALLOWED lines from my first probe are described in the entry itself and were never published anywhere else.
 # EXEMPT	D-563	nothing of ours is retracted. A suspected defect (193 residue mismatches in the NF1 structural join) was traced to MY OWN INDEXING inside the same tick, never published and never acted on; the entry records it as the lesson. The four struck items are closed by their premise ending, with their original text kept struck through in the backlog.
+# EXEMPT	D-564	nothing is retracted. New machinery (the source discriminator and the direction-aware confidence field) plus two measurements: the pLDDT scale read from the model file's own dictionary items, and a 92-row angle gap explained as geometry (2 per gene, every one at a chain terminus) rather than missing data. The NOT-OPENED FAQ page is recorded as such.
