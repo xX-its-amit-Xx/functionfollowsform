@@ -20,23 +20,18 @@ who would read this file or the dashboard, not a commit message.
       every tick like `check_live_matches_repo.py` and `check_retracted_in_records.py`, so it does
       not depend on a deploy that the disk has blocked for 226 ticks.
 
-- [ ] **AMIT'S, THE REST OF THE SAME FILE (D-501): 12 mentions of the TEST box's genes remain in the
-      validation box's instructions, and they are substantive claims rather than names.**
-      His 2026-12-09 answer authorised the task header and biology paragraph **and nothing else**, so
-      I stopped there. What is left needs equivalent FACTS for EEF2, NF1 and FBXO42, not substitution:
-      - which assays each target carries (lines 256-259, 324-331) - **already true as written, since
-        the menu really does hold BRCA1, HNRNPU and ERBB2**; the task header now says so plainly;
-      - the isoform facts (lines 357-359): BRCA1 on P38398-7 at 1,884 residues, HNRNPU on Q00839-2 at
-        806. **ANSWERED AT D-508 (tick 539), and it found an error of mine rather than a stale example.**
-        The four non-canonical genes are BRCA1, HNRNPU, **NF1** and PELP1 - so one of them is a SCORED
-        TARGET of this box, which the file demotes to a parenthetical about "the other genes", under a
-        sentence that names the wrong three proteins.
-        Verified from the box's own cases against UniProt REST: **NF1 is screened on P21359-2 (2,818
-        residues)**, which differs from canonical by a single 21-residue deletion at 1371-1391
-        (VSP_001628) falling INSIDE the Ras-GAP domain. Piecewise map (p<=1370 -> p; p>1370 -> p+21)
-        agrees **36 of 36**; canonical agrees on only **3 of the 21** discriminating positions.
-        **EEF2 and FBXO42 are canonical, 36 of 36 each.**
-        So lines 357-359 can now be rewritten with real facts whenever you authorise it.
+- [x] **CLOSED AT D-552 (tick 583) BY MEASUREMENT, NOT BY AUTHORISATION - THE PREMISE NO LONGER
+      HOLDS.** It said 12 mentions of the TEST box's genes remain in the validation box's
+      instructions as substantive claims. Counted today in `ffff-val/instructions.md`: **BRCA1 4,
+      HNRNPU 4, MED12 2 against EEF2 6, NF1 11, FBXO42 5** - the ratio the item recorded has
+      reversed. And every remaining mention is a TRUE statement rather than a stale example:
+      - the assay-menu lines (93, 271, 273-274, 344-351) say the menu holds BRCA1, HNRNPU and ERBB2
+        and that MED12 carries nothing, **which is what the menu actually holds**;
+      - the isoform parenthetical (391-393) was rewritten at D-519 and now leads with NF1's own
+        screen numbering, the 21-residue offset and the 1461 domain end, with the other three genes
+        marked **"not re-verified here"** in the file's own words.
+      **The task header names EEF2, NF1 and FBXO42.** Nothing here needs Amit's authorisation any
+      more, so the item is closed rather than left asking for one.
 
 - [x] **DONE AT D-519 (tick 551) ON HIS 2026-12-09 AUTHORISATION. `uniprot_features.json` now holds NF1's 18 features in this screen's numbering** - 15 shifted, 3 unchanged, 0 dropped (none lay inside the deleted span; the script asserts that rather than assuming it). Ras-GAP comes out at 1251-1461, reproducing by a second route the figure published at D-508, so the data file and the prose agree where they contradicted each other for ten ticks. The file now carries its own provenance and no longer claims the other three non-canonical genes are mapped. **Working-copy only by design: `private/` is outside git in both trees, so this fix is on disk and nowhere else.** Superseded: ~~AMIT'S, AND IT IS A DEFECT IN THE BOX'S DATA, NOT ITS PROSE (D-508): `uniprot_features.json`
       stores NF1's ranges in CANONICAL coordinates while its own `numbering` field asserts they are
@@ -452,49 +447,29 @@ who would read this file or the dashboard, not a commit message.
       box's labels. Default: add a line to each file pointing at the other and at D-320, and leave
       both computations as they are.
 
-- [ ] **MINE, not Amit's - needs a tick with resource headroom (D-319).** Confirm that our scorers
-      restrict to the label cell lines **by construction rather than by accident.** `label_cell_lines`
-      (HAP1, MELJUSO, OVCAR8 - against `cell_lines`, which adds the two non-label lines A375 and HA1E)
-      is read by exactly one file in the repository, `research/u34_build5.py`, and there it is WRITTEN,
-      not consumed. **No scorer reads it.** The scorers do restrict correctly as far as their outputs
-      show, and `harness/nonlabel_line_check.py` exists to test the box's own claim about those lines -
-      so this is a question about how the restriction is enforced, not a suspected wrong number.
+- [x] **ANSWERED AT D-553 (tick 583): BY ACCIDENT, AND NOW BY CONSTRUCTION.** The question was
+      whether our scorers restrict to the box's label cell lines by construction or by accident. The
+      answer was accident: the box DECLARES `label_cell_lines = [HAP1, MELJUSO, OVCAR8]` in its
+      `public.json` (against `cell_lines`, which adds A375 and HA1E), and **no scorer read that
+      declaration** - the three names were literals in `measure_line_dependence.py` and
+      `single_edit_control.py`, `score_skills_on_val.py` carried a `DEFAULT_CELL_LINE` literal, and
+      `label_cell_lines` was read by one file in the repository, where it is written rather than
+      consumed. **Correct, and unchecked: a change to the box would have left every scorer using the
+      old three with nothing saying so.**
+      `harness/label_lines.py` is now the single place that reads the declaration, and
+      `tests/test_label_lines.py` asserts that every hard-coded `LABEL_LINES` equals it, that the
+      single-line default is one of them, and that **neither non-label line ever appears in a label
+      tuple**. Mutation-tested: swapping OVCAR8 for A375 in one scorer fails two of the four tests.
+      **Behaviour is unchanged on purpose** - the point was to make a correct thing checked.
 
-- [ ] **THE VALIDATION BOX'S INSTRUCTIONS TELL AN AGENT TO STUDY THE TEST BOX'S THREE GENES.**
-      **The most consequential open item, and it sat only in DECISIONS.md, an email and the commit
-      tail until tick 233 - the exact shadow-backlog failure this section was created to end
-      (D-257). Recorded here properly now (D-289, D-294).**
-      `ffff-val` **grades** EEF2, FBXO42 and NF1 - 36 held-out changes each, and its example answer
-      names them correctly. Its `instructions.md` says the task is *"for each of three target
-      proteins: BRCA1, HNRNPU and MED12"* - the **test** box's genes. Mention counts in the val
-      box's instructions: BRCA1 6, HNRNPU 5, MED12 5, against EEF2 1, NF1 1, **FBXO42 zero**. The
-      test box's instructions have identical counts, which gives the cause: the file was copied from
-      `ffff-proto6` and never substituted. Data, graded cases and example answer were all swapped
-      correctly; **only the agent-facing prose was not.**
-      **SCOPE, CORRECTED 2026-12-05 (D-296). D-294 said the stage-3 assay sentences were wrong
-      guidance; they are not wrong, and the distinction matters.** Stage 3 says *"BRCA1 carries
-      activity and binding to BARD1 but no abundance assay... HNRNPU carries abundance alone... MED12
-      carries nothing."* **Those statements are TRUE about what is purchasable in this box** - it
-      holds 27,778 assay rows (ERBB2 18,848, BRCA1 8,175, HNRNPU 755). **What is wrong is the task
-      section's gene names.** The box's own `public.json` already discloses the consequence in the
-      strongest terms: *"THE THREE GENES THIS BOX GRADES HAVE NO FUNCTIONAL ASSAY AT ALL: EEF2, NF1
-      and FBXO42 have 0 assay rows each... The entries above are true and those assays are
-      purchasable here, but none of them measures a gene you are scored on."* **So the purchasing
-      risk is real but of a different kind**: an agent misled about WHICH genes it is answering would
-      spend irreversible credits on assays that measure genes it is not scored on - and once stage 1
-      is locked that budget never reopens (D-288).
-      **WHY IT IS A CONSTRAINT PROBLEM.** The standing instruction on every tick is *"never tune a
-      skill against the test box - validation box only"*. **The validation box, as written, tells its
-      agent to work on the test box's held-out genes**, so honouring that constraint and honouring
-      the box's own instructions are currently incompatible. This is what blocks a run on `ffff-val`.
-      **Not contaminated:** every measured figure in this project comes from the scorer, which reads
-      `private/*_cases.json` directly and never opens the instructions.
-      **MY DEFAULT if nothing is said:** substitute the three gene names, their biology paragraph and
-      the stage-3 assay-coverage sentences in `starter/sandboxes/ffff-val/instructions.md` so the
-      prose matches what the box grades, change nothing else, and re-mirror (editing the mirror at
-      `/sandboxes/` is overwritten by the next sync - D-290). Changing box instructions is changing
-      box data, which the gene allow-list established is Amit's call.
-      **Emailed 2026-12-05, message id 1a248cb97a0211e7, bounce-checked clean, `awaiting-amit`.**
+- [x] **CLOSED AT D-552 (tick 583): the task header was fixed at D-519 and the measurement now
+      confirms it.** This item said the instructions tell an agent to study the test box's three
+      genes, with mention counts BRCA1 6, HNRNPU 5, MED12 5 against EEF2 1, NF1 1, FBXO42 **zero**.
+      Today: **BRCA1 4, HNRNPU 4, MED12 2 against EEF2 6, NF1 11, FBXO42 5**, and the task line reads
+      *"for each of three target proteins: EEF2, NF1 and FBXO42"*. The remaining mentions are the
+      assay menu and the isoform parenthetical, both true as written - see the item above for the
+      line-by-line check. **Kept as a closed entry rather than deleted, because the counts are the
+      evidence and a reader should be able to see what changed.**
 
 - [ ] **BUILD THE EXPERIMENTAL-COORDINATES PATH** (D-251..D-254). Default: build it.
       Worth **18 changes** for the angle-based Ramachandran terms (coverage 178 -> 196 of 346),
