@@ -1,3 +1,47 @@
+# STATE (2026-12-10, tick 597)
+
+## PAUSED 2026-12-10 — pick up here
+
+**Why:** the master session relayed Amit's instruction to pause all other projects and give the compute
+to the thesis benchmark and the Drug Repurposing Explorer before his 3:30 pm Eastern meeting with
+Dr. Gyori on Thu 10 Dec. Nothing of this project is running: no cluster job, no background loop, no
+agent, no browser run, no claim in `registry-claims.md`. The last tick finished, pushed (`2d1ebb3`) and
+deployed; the three pages match live.
+
+**THE ONE THING TO DO FIRST ON WAKING: answer stage 3 of `ffff-val`, deliberately.**
+Stages 1 and 2 are locked (D-568, D-569). Stage 3's specification is on disk for the first time, at
+`results/20261210-032250-ffff-val-d569-stage2/lab/stage-3/answer-format.md`. Read it before writing
+anything. What makes it different from the first two:
+- It is scored **on the MIX of classes over the changes you labelled fatal**, and on leaving the rest at
+  `unexplained`. Whether a class is true for any one change is **not** scored and cannot be.
+- So a careless submission locks a wrong distribution. That is why it was not answered on the tick that
+  unlocked it.
+- On this box **no held-out change carries a functional-assay readout at all** (0 of 108, measured at
+  D-569), so no mechanism class can be settled by purchase. ERBB2 is the box's named practice gene: 90
+  changes with viability, abundance and activity from the same library, none of them held out.
+- Run it the same way, which is the only way that works:
+  `python -P harness/run_agent.py --box ffff-val --agent custom --agent-cmd "python -P harness/scripted_tour.py {URL} {CREDENTIAL} {LAB}"`
+  The `{LAB}` placeholder is required - without it the tour reads no served lists and refuses to send,
+  by design.
+
+**Then, in order:** the three answers of his that contradict each other (sign the leak exception / leave
+it unsigned; publish the shortcut's rule and 0.87 / withhold it; correct proto5 / leave the boxes
+byte-identical) — **all three are being held on the reversible side** and need his word, not more work.
+Then the Cloudflare **Pages** deploy, which is one command once he settles the content question;
+`harness/check_pages_ready.py` already reports ready. Then spec section 8's audience views, the 100
+uncarded files, and the post-mortem.
+
+**Unsettled between sessions:** `functionfollowsform` has not answered the ownership proposal (sent
+2026-12-10, recorded in `replies.md` with the `FFF:` prefix). Until it does, this session has been
+writing to Amit.
+
+**Last email to Amit:** thread `1a254ce72e080a8b`, message `1a25d80ce3fd9a97`, to
+`ashenoydiscovery@gmail.com`, logged `awaiting-amit`. It still stands: everything since is in
+`DECISIONS.md` D-558 to D-569 and in `aiscientist/TICKS.md`.
+**Dashboard:** https://ffff-dev-dashboard.ashenoy000.workers.dev/
+
+---
+
 # STATE (2026-12-09, tick 578)
 
 **The operational now. What the project IS and what it has LEARNED is in `BRAIN.md`** - read this file
